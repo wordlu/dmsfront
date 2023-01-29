@@ -1,0 +1,32 @@
+import { Message , Notification } from 'element-ui'
+
+// API error
+export function errors(error){
+  if (error.errors) {
+    if(error.errors.length == 1){
+      Message({
+        message: error.errors[0].detail,
+        type: 'error'
+      })
+    }else{
+      // Work with each error from the JSONAPI 'errors' array
+      let errors;
+      for (let i=0;i<error.errors.length;i++) {
+        errors += `<div style="color:red;padding:5px"> ${i}. ${error.errors[i]} </div>`
+      }
+      //Notification
+      Notification({
+        title: 'error',
+        dangerouslyUseHTMLString: true,
+        message: errors,
+        type: 'error'
+      });
+    }
+  } else {
+    // Some other type of error
+    Message({
+      message: error.message,
+      type: 'warning'
+    })
+  }
+}
