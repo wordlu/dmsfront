@@ -368,3 +368,12 @@ export function pole_ranges() {
   });
 }
 
+// 获取rtk_size
+
+export function kpis_rtk_size() {
+  return request({
+    url: `/api/ld_kpi/kpis_rtk_size`,
+    method: "GET",
+  });
+}
+
