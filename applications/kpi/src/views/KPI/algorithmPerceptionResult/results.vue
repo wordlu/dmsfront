@@ -149,9 +149,9 @@
               </div>
             </template>
           </el-table-column>
-          <el-table-column prop="frames_count" fixed :label="$t('KPI_management.Frames')" align="center">
+          <el-table-column prop="frames_count"  :label="$t('KPI_management.Frames')" align="center">
           </el-table-column>
-          <el-table-column prop="duration_s" fixed :label="$t('KPI_management.duration')+'/s'"  align="center">
+          <el-table-column prop="duration_s"  :label="$t('KPI_management.duration')+'/s'"  align="center">
           </el-table-column>
           <!-- 以下为index ['alls','car','van','truck','motorcycle','cyclist','pedestrian'] "-->
           <el-table-column  v-for="(item,index) in ranserData_kpi_indexs" :key="index" :label="item" border align="center">
