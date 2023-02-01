@@ -1,6 +1,6 @@
 <template>
   <div id="SystemSelection">
-    <img class="SystemSelection-background" src="@/assets/b_5d7f4e3651282.png" alt="">
+    <!-- <img class="SystemSelection-background" src="@/assets/b_5d7f4e3651282.png" alt=""> -->
     <el-card shadow="hover">
       <div class="SystemHeader">
         车端系统
@@ -24,7 +24,7 @@
 
 <script>
 export default {
-    
+
     methods:{
         openSystem(System_id){
             console.log(System_id)

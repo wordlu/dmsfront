@@ -1,13 +1,13 @@
 
-/** 
+/**
  * Set to Front Base Configuration
  * @param { Type } arg:definition
- * 
+ *
  * @param { String } name: System ID
  * @param { String } entry: Deployment path, relative path (relative to the base root directory or http address)
  * @param { String } container: Container (read-only option is required and cannot be changed)
  * @param { String , Array } activeRule: Formulation of page routing matching rules (must be filled in according to the actual project configuration)
- * 
+ *
  * */
 
 const registerMicroApps = [
@@ -26,7 +26,7 @@ const registerMicroApps = [
     container: "#Appmicro",
     activeRule: "/ps",
     props:{
-      
+
     }
   },
   {
@@ -42,16 +42,17 @@ const registerMicroApps = [
       '/sm/sceneReview'
     ],
     props:{
-      
+
     }
   },
   {
     name: "kpi",
-    entry: "/Kpi_FrontEnd/",
+    entry: process.env.NODE_ENV === 'development'?"http://localhost:9528/Kpi_FrontEnd/":"/Kpi_FrontEnd/",
+    // entry: "/Kpi_FrontEnd/",
     container: "#Appmicro",
     activeRule: ["/kpi"],
     props:{
-      
+
     }
   },
   {
@@ -60,7 +61,7 @@ const registerMicroApps = [
     container: "#Appmicro",
     activeRule: ["/pt"],
     props:{
-      
+
     }
   },
   {
@@ -69,7 +70,7 @@ const registerMicroApps = [
     container: "#Appmicro",
     activeRule: "/sm/pipelineManage/cexunPipelineList",
     props:{
-      
+
     }
   },
   {
@@ -80,7 +81,7 @@ const registerMicroApps = [
     defaultRule:'/sm/pipelineManage',
     activeRule: ["/sm/pipelineManage/roadList","/sm/pipelineManage/InnovizList","/sm/pipelineManage/h7List"],
     props:{
-      
+
     }
   },
   {
@@ -89,7 +90,7 @@ const registerMicroApps = [
     container: "#Appmicro",
     activeRule: ["/project/versionManage"],
     props:{
-      
+
     }
   }
 ]

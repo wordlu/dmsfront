@@ -155,14 +155,6 @@ module.exports = {
           '^/smp_web': '/smp_web'
         }
       },
-      '/kpi': {
-        target: 'http://192.168.1.31:8019',
-        changeOrigin: true,
-        ws: true,
-        pathRewrite: {
-          '^/kpi': '/kpi'
-        }
-      },
       '/statics': {
         target: 'http://192.168.1.31:8020',
         changeOrigin: true,
