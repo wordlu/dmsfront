@@ -140,6 +140,7 @@ export default {
       },
       multipleSelection:[],
       rtk_SHOW:false,//RTK显示隐藏  从配置文件读取
+      // rtk_SHOW:true,//RTK显示隐藏  从配置文件读取
       comparisonShow:false,//kpi 列表对比
 
     }

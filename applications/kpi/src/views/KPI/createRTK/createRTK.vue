@@ -66,8 +66,8 @@
           <!-- 切换坐标 -->
           <el-form-item label="'">
             <el-radio-group v-model="ruleForm.roi_type">
-            <el-radio-button label="points">多边形-相对坐标(米)</el-radio-button>
-            <el-radio-button label="gps">多边形-wgs84坐标</el-radio-button>
+            <el-radio-button label="points">{{$store.getters.language === 'zh'?'多边形-相对坐标(米)':'Polygons - relative coordinates (m)'}}</el-radio-button>
+            <el-radio-button label="gps">{{$store.getters.language === 'zh'?'多边形-wgs84坐标':'Polygon -wgs84 coordinates'}}</el-radio-button>
           </el-radio-group>
           </el-form-item>
 
@@ -161,23 +161,23 @@ export default {
       car_height:0,
       polygon:[
       `0  0
-0  0
-0  0
-0  0
-0  0
-0  0`,
-      `0  0
-0  0
-0  0
-0  0
-0  0
-0  0`,
-      `0  0
-0  0
-0  0
-0  0
-0  0
-0  0`
+      0  0
+      0  0
+      0  0
+      0  0
+      0  0`,
+            `0  0
+      0  0
+      0  0
+      0  0
+      0  0
+      0  0`,
+            `0  0
+      0  0
+      0  0
+      0  0
+      0  0
+      0  0`
       ],
       textarea:null,
       roicheck:[false,false,false],
@@ -205,7 +205,7 @@ export default {
           { required: true, message: this.$t('KPI_management.message2'), trigger: "blur" }
         ],
         rtk_size: [
-          { required: true, message: this.$t('KPI_management.message1'), trigger: "blur" }
+          { required: true, message: this.$t('KPI_management.message1'), trigger: ["blur"] }
         ],
         roi_area: [
           { required: true, message: this.$t('KPI_management.message1'), trigger: "blur" }
@@ -488,13 +488,9 @@ export default {
     //请求车辆长宽高
     set_rtk_size(){
       kpis_rtk_size().then(res=>{
-
             this.$nextTick(() => {
               this.ruleForm.rtk_size = []
-
-              // this.ruleForm.rtk_size = res.rtk_size
-
-
+              this.ruleForm.rtk_size = res.rtk_size
               let length = res.rtk_size[0]||0
               let width = res.rtk_size[1]||0
               let height = res.rtk_size[2]||0
