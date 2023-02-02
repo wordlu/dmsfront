@@ -151,11 +151,11 @@
                 <!-- 下载 -->
                 {{ $t('KPI_management.DownLoad')}}PDF
               </el-button>
-                <a v-clipboard:copy="scope.row.data_file_name" v-clipboard:success="onCopy" v-clipboard:error="onError" ><i id="copy" class="el-icon-document-copy"></i></a>
+                <a @click.stop="" v-clipboard:copy="scope.row.data_file_name" v-clipboard:success="onCopy" v-clipboard:error="onError" ><i id="copy" class="el-icon-document-copy"></i></a>
               </div>
               <div v-else>
                 {{ scope.row.perception_set_name }}<br/>
-                <a v-clipboard:copy="scope.row.perception_set_name" v-clipboard:success="onCopy" v-clipboard:error="onError" ><i id="copy" class="el-icon-document-copy"></i></a>
+                <a  @click.stop="" v-clipboard:copy="scope.row.perception_set_name" v-clipboard:success="onCopy" v-clipboard:error="onError" ><i id="copy" class="el-icon-document-copy"></i></a>
               </div>
             </template>
           </el-table-column>
@@ -341,6 +341,9 @@ export default {
     }
   },
   methods: {
+    stop_a(){
+      console.log('复制');
+    },
     // 九宫格
     openDetail(row) {
       // console.log(row);
