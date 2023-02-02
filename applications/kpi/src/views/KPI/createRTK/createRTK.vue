@@ -57,15 +57,23 @@
               {{$store.getters.language === 'zh'?'长（米）':'Length (m)'}}：<el-input-number v-model.number="car_length" @change="handleChange('car_length')"  :min="0" :max="100" label="描述文字" @blur=" (e, name) => {blurNumber(e, 'car_length'); } "></el-input-number>
             </span>
             <span>
-             {{$store.getters.language === 'zh'?'宽（米）':'width (m)'}}：<el-input-number v-model="car_width" @change="handleChange('car_width')" :min="0" :max="100" label="描述文字" @blur=" (e, name) => {blurNumber(e, 'car_width'); } "></el-input-number>
+            {{$store.getters.language === 'zh'?'宽（米）':'width (m)'}}：<el-input-number v-model="car_width" @change="handleChange('car_width')" :min="0" :max="100" label="描述文字" @blur=" (e, name) => {blurNumber(e, 'car_width'); } "></el-input-number>
             </span>
             <span>
               {{$store.getters.language === 'zh'?'高（米）':'height (m)'}}：<el-input-number v-model="car_height" @change="handleChange('car_height')" :min="0" :max="100" label="描述文字" @blur=" (e, name) => {blurNumber(e, 'car_height'); } "></el-input-number>
             </span>
           </el-form-item>
+          <!-- 切换坐标 -->
+          <el-form-item label="'">
+            <el-radio-group v-model="ruleForm.roi_type">
+            <el-radio-button label="points">{{$store.getters.language === 'zh'?'多边形-相对坐标(米)':'Polygons - relative coordinates (m)'}}</el-radio-button>
+            <el-radio-button label="gps">{{$store.getters.language === 'zh'?'多边形-wgs84坐标':'Polygon -wgs84 coordinates'}}</el-radio-button>
+          </el-radio-group>
+          </el-form-item>
+
           <!-- ROI -->
           <div class="roiClass">
-            <el-form-item :label="$store.getters.language === 'zh'?'多边形':'Polygon' +`${index+1} \n `+$store.getters.language === 'zh'?'顶点坐标序列：':'Vertex coordinate sequence'" :required="index>=2?false:true" v-for="(item,index) in polygon" :key="index">
+            <el-form-item :label="$store.getters.language === 'zh'?'多边形':'Polygon' +`${index+1} \n `+$store.getters.language === 'zh'?'顶点坐标序列：':'Vertex coordinate sequence'" :required="index>=1?false:true" v-for="(item,index) in polygon" :key="index">
               <el-input
                 type="textarea"
                 style="width:90px"
@@ -110,7 +118,7 @@
 </template>
 
 <script>
-import { bagPatgTime , createKpis_rtk } from "@/api/kpi.js";
+import { bagPatgTime , createKpis_rtk ,kpis_rtk_size } from "@/api/kpi.js";
 export default {
   props:{
     createRTKProps:{
@@ -153,23 +161,23 @@ export default {
       car_height:0,
       polygon:[
       `0  0
-0  0
-0  0
-0  0
-0  0
-0  0`,
-      `0  0
-0  0
-0  0
-0  0
-0  0
-0  0`,
-      `0  0
-0  0
-0  0
-0  0
-0  0
-0  0`
+      0  0
+      0  0
+      0  0
+      0  0
+      0  0`,
+            `0  0
+      0  0
+      0  0
+      0  0
+      0  0
+      0  0`,
+            `0  0
+      0  0
+      0  0
+      0  0
+      0  0
+      0  0`
       ],
       textarea:null,
       roicheck:[false,false,false],
@@ -184,7 +192,8 @@ export default {
         evaluated_version: "",
         rtk_size:[0,0,0],
         roi_area:[[],[],[]],
-        rtk_ids:''
+        rtk_ids:'',
+        roi_type:'points'
       },
       rules: {
         // 请输入真值文件地址
@@ -196,7 +205,7 @@ export default {
           { required: true, message: this.$t('KPI_management.message2'), trigger: "blur" }
         ],
         rtk_size: [
-          { required: true, message: this.$t('KPI_management.message1'), trigger: "blur" }
+          { required: true, message: this.$t('KPI_management.message1'), trigger: ["blur"] }
         ],
         roi_area: [
           { required: true, message: this.$t('KPI_management.message1'), trigger: "blur" }
@@ -226,9 +235,13 @@ export default {
       return this.$store.getters.language
     }
   },
+  created () {
+
+  },
   mounted() {
     this.seturl()
     this.setrtkVal()
+    this.set_rtk_size()
   },
   methods: {
     blurNumber(e, name) {
@@ -471,6 +484,27 @@ export default {
           done();
         })
         .catch(_ => {});
+    },
+    //请求车辆长宽高
+    set_rtk_size(){
+      kpis_rtk_size().then(res=>{
+            this.$nextTick(() => {
+              this.ruleForm.rtk_size = []
+              this.ruleForm.rtk_size = res.rtk_size
+              let length = res.rtk_size[0]||0
+              let width = res.rtk_size[1]||0
+              let height = res.rtk_size[2]||0
+
+              this.car_length = parseFloat(length)
+              this.car_width = parseFloat(width)
+              this.car_height = parseFloat(height)
+              console.log(length,width,height,'ckg');
+
+
+              console.log(this.ruleForm.rtk_size,'this.ruleForm.rtk_size',res.rtk_size);
+            })
+
+      })
     }
   }
 }
