@@ -103,8 +103,8 @@
         <span>{{$t('KPI_management.result')}}</span>
       </div>
       <!-- 筛选 -->
-      <el-checkbox v-model="precision_recall">显示准召2</el-checkbox>
-      <el-checkbox v-model="tps">显示TP等2</el-checkbox><br><br>
+      <el-checkbox v-model="precision_recall">{{$store.getters.language === 'zh'?'显示准召':'Show precision-recall'}}</el-checkbox>
+      <el-checkbox v-model="tps">{{$store.getters.language === 'zh'?'显示TP等':'Show TP etc.'}}</el-checkbox><br><br>
 
       <!-- 1、仅显示已经勾选的总任务 -->
       <el-button v-if="!isfilter"  type="primary" @click="filter" size="mini" style="margin-bottom:10px">
@@ -146,10 +146,16 @@
             <template slot-scope="scope">
               <div v-if="scope.row.results_sub_tasks">
                 {{$t('KPI_management.SceneType')}}：{{ $store.getters.language === 'zh'?scope.row.data_file_tags_cn:scope.row.data_file_tags}}<br/>
-                {{$t('KPI_management.file')}}：{{ scope.row.data_file_name }}
+                {{$t('KPI_management.file')}}：{{ scope.row.data_file_name }}<br/>
+                <el-button @click.stop="pdfdDownload(scope.row)" type="text" size="small">
+                <!-- 下载 -->
+                {{ $t('KPI_management.DownLoad')}}PDF
+              </el-button>
+                <a v-clipboard:copy="scope.row.data_file_name" v-clipboard:success="onCopy" v-clipboard:error="onError" ><i id="copy" class="el-icon-document-copy"></i></a>
               </div>
               <div v-else>
-                {{ scope.row.perception_set_name }}
+                {{ scope.row.perception_set_name }}<br/>
+                <a v-clipboard:copy="scope.row.perception_set_name" v-clipboard:success="onCopy" v-clipboard:error="onError" ><i id="copy" class="el-icon-document-copy"></i></a>
               </div>
             </template>
           </el-table-column>
@@ -223,7 +229,7 @@
 </template>
 
 <script>
-import { obj_List,perception_set_kpi_results_list ,perception_set_kpi_results_sub_tasks,getTask_id } from '@/api/kpi.js'
+import { obj_List,perception_set_kpi_results_list ,perception_set_kpi_results_sub_tasks,getTask_id ,get_kpi_pdf_path} from '@/api/kpi.js'
 
 
 
@@ -308,7 +314,7 @@ export default {
         dialogVisible:false,
       },
       precision_recall:true,//显示准召
-      tps:true,//显示TP等
+      tps:false,//显示TP等
     }
   },
   created() {
@@ -337,6 +343,61 @@ export default {
     }
   },
   methods: {
+    // pdf下载
+    pdfdDownload(row) {
+      console.log(row,'pdf');
+      get_kpi_pdf_path(row.kpi_id).then(res=>{
+        console.log(res);
+
+
+              // pdf文件名
+      // let name = row.kpi_task_id+'.pdf'
+      let name =  row.computing_task_id+'.pdf'
+
+      let report_add = process.env.VUE_APP_BASE_API+'/'+res.report_add
+      const a = document.createElement('a')
+      // 这里是将url转成blob地址，
+      fetch(report_add).then(res => res.blob()).then(blob => { // 将链接地址字符内容转变成blob地址
+        a.href = URL.createObjectURL(blob)
+        a.download = name || '' // 下载文件的名字
+        document.body.appendChild(a)
+        a.click()
+      })
+      })
+
+
+
+    },
+    onCopy(e) {  // 复制成功
+      this.$message({
+        message: this.$t('KPI_management.Copysucceeded'),
+        type: 'success'
+      })
+    },
+    onError(e) { // 复制失败
+      this.$message({
+        message: this.$t('KPI_management.copyfailed'),
+        type: 'error'
+      })
+    },
+    // 剪切板
+    copyToClip(value) {
+      let _this = this
+      // 等待数据写入label
+      setTimeout(() => {
+        _this.$copyText(value).then(function (e) {
+          // alert('Copied')
+          _this.$message({
+            message: this.$t('KPI_management.Copysucceeded'),
+            type: 'success'
+          });
+          console.log(e)
+        }, function (e) {
+          // alert('Can not copy')
+          console.log(e)
+        })
+      }, 0);
+    },
     layouttable(){
       this.$nextTick(() => {
         this.$refs.singleTable.doLayout();// 解决表格错
