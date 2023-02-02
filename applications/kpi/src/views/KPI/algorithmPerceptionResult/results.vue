@@ -102,6 +102,10 @@
       <div slot="header" class="clearfix">
         <span>{{$t('KPI_management.result')}}</span>
       </div>
+      <!-- 筛选 -->
+      <el-checkbox v-model="precision_recall">显示准召2</el-checkbox>
+      <el-checkbox v-model="tps">显示TP等2</el-checkbox><br><br>
+
       <!-- 1、仅显示已经勾选的总任务 -->
       <el-button v-if="!isfilter"  type="primary" @click="filter" size="mini" style="margin-bottom:10px">
         {{$t('KPI_management.show_selected_tasks_only')}}
@@ -154,40 +158,40 @@
           <el-table-column prop="duration_s"  :label="$t('KPI_management.duration')+'/s'"  align="center">
           </el-table-column>
           <!-- 以下为index ['alls','car','van','truck','motorcycle','cyclist','pedestrian'] "-->
-          <el-table-column  v-for="(item,index) in ranserData_kpi_indexs" :key="index" :label="item" border align="center">
-            <el-table-column label="tp"  align="center">
+          <el-table-column  v-if="precision_recall||tps" v-for="(item,index) in ranserData_kpi_indexs" :key="index" :label="item" border align="center">
+            <el-table-column label="tp"  align="center" v-if="tps">
               <template v-if="scope.row.kpi_indexs&&scope.row.kpi_indexs[item]" slot-scope="scope">
                   {{scope.row.kpi_indexs[item].tp}}
               </template>
             </el-table-column>
-            <el-table-column label="fp"  align="center">
+            <el-table-column label="fp"  align="center" v-if="tps">
               <template v-if="scope.row.kpi_indexs&&scope.row.kpi_indexs[item]" slot-scope="scope">
                   {{scope.row.kpi_indexs[item].fp}}
               </template>
             </el-table-column>
-            <el-table-column label="fn"  align="center">
+            <el-table-column label="fn"  align="center" v-if="tps">
               <template v-if="scope.row.kpi_indexs&&scope.row.kpi_indexs[item]" slot-scope="scope">
                   {{scope.row.kpi_indexs[item].fn}}
               </template>
             </el-table-column>
-            <el-table-column label="precision"  align="center">
+            <el-table-column label="precision" v-if="precision_recall"  align="center">
               <template v-if="scope.row.kpi_indexs&&scope.row.kpi_indexs[item]" slot-scope="scope">
                 <span v-bind:class="{ green: scope.row.kpi_indexs[item].precision>=0.95, blue: (scope.row.kpi_indexs[item].precision>=0.7&&scope.row.kpi_indexs[item].precision<0.9), red: scope.row.kpi_indexs[item].precision<0.7}" >
                   {{ Math.round((scope.row.kpi_indexs[item].precision+Number.EPSILON)*1000)/10}}%</span>
               </template>
             </el-table-column>
-            <el-table-column label="recall"  align="center">
+            <el-table-column  label="recall" v-if="precision_recall"  align="center">
               <template v-if="scope.row.kpi_indexs&&scope.row.kpi_indexs[item]" slot-scope="scope">
                 <span v-bind:class="{ green: scope.row.kpi_indexs[item].recall>=0.95, blue: (scope.row.kpi_indexs[item].recall>=0.7&&scope.row.kpi_indexs[item].recall<0.9), red: scope.row.kpi_indexs[item].recall<0.7}" >
                   {{ Math.round((scope.row.kpi_indexs[item].recall+Number.EPSILON)*1000)/10}}%</span>
               </template>
             </el-table-column>
-            <el-table-column label="f1_score"  align="center">
+            <el-table-column label="f1_score"  align="center" v-if="tps">
               <template v-if="scope.row.kpi_indexs&&scope.row.kpi_indexs[item]" slot-scope="scope">
                   {{scope.row.kpi_indexs[item].f1_score}}
               </template>
             </el-table-column>
-            <el-table-column  label="idsw"  align="center">
+            <el-table-column  label="idsw"  align="center" v-if="tps">
               <template v-if="scope.row.kpi_indexs&&scope.row.kpi_indexs[item]" slot-scope="scope">
                   {{scope.row.kpi_indexs[item].idsw}}
               </template>
@@ -302,7 +306,9 @@ export default {
       // computing_task_id:’‘,//请求到的对比 computing_task_id
       import_file_perception_set_data:{//文件导入感知集合
         dialogVisible:false,
-      }
+      },
+      precision_recall:true,//显示准召
+      tps:true,//显示TP等
     }
   },
   created() {
@@ -310,11 +316,32 @@ export default {
     this.getList()
   },
   mounted(){
-    this.$nextTick(() => {
-      this.$refs.singleTable.doLayout();// 解决表格错位
-    });
+    this.layouttable()// 解决表格错位
+  },
+  watch: {
+    precision_recall: {
+      handler(newName, oldName) {
+        this.layouttable()
+        this.$refs.singleTable.doLayout();// 解决表格错
+
+      },
+      immediate: true
+    },
+    tps: {
+      handler(newName, oldName) {
+        this.layouttable()
+        this.$refs.singleTable.doLayout();// 解决表格错
+
+      },
+      immediate: true
+    }
   },
   methods: {
+    layouttable(){
+      this.$nextTick(() => {
+        this.$refs.singleTable.doLayout();// 解决表格错
+      });
+    },
     openExportBox(id,row){
       this.$alert('数据导出为csv格式文件', '数据导出', {
         confirmButtonText: '导 出',
@@ -524,7 +551,7 @@ export default {
       this.$message(this.$t('KPI_management.Corresponding_file')+'：'+val.data_file_name);
 
     },
-  // 过滤 布尔值返回
+    // 过滤 布尔值返回
     filterHandler(value, row, column) {
       let istrue = false
       this.multipleSelection.forEach(item => {
