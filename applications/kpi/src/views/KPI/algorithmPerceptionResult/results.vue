@@ -222,8 +222,7 @@
     <!-- 将文件导入感知集合  1、当前展开选中的父任务，2、弹窗显示隐藏 3、当前选择文件-->
     <import_file_perception_set  :expands_sub_tasks_file="computing_task_id_save_sub_tasks_maps.get(this.expands[0].computing_task_id)" @close_i="import_file_perception_set_data.dialogVisible = false" :import_file_perception_set_data="import_file_perception_set_data" :currentRow="currentRow"     v-if="import_file_perception_set_data.dialogVisible"/>
 
-    <!-- 结果对比-相对位置 -->
-    <RelativePosition :relativeDataProps="relativeDataProps"  v-if="relativeDataProps.dialogVisible"></RelativePosition>
+
 
   </div>
 </template>
@@ -244,8 +243,7 @@ export const time = function (value, formater = "YYYY-MM-DD HH:mm:ss") {
 import keyIndicatorsVue from '../components/keyIndicators.vue'
 import objListVue from '../components/objList.vue'
 
-// 结果对比相对位置2022.12.29
-import RelativePosition from '../components/Relative_position.vue'
+
 
 // import keyIndicatorsVue from '../components/keyIndicators.vue'
 // 将场景从 集合结果页面导回 感知集合
@@ -253,7 +251,7 @@ import import_file_perception_set from '../components/import_file_perception_set
 import CsvExportor from 'csv-exportor'
 
 export default {
-  components: { keyIndicatorsVue , objListVue , RelativePosition, import_file_perception_set},
+  components: { keyIndicatorsVue , objListVue , import_file_perception_set},
   data() {
     return {
       ranserData_kpi_indexs:['alls','car','van','truck','motorcycle','cyclist','pedestrian'],//渲染数据列名字
@@ -343,6 +341,20 @@ export default {
     }
   },
   methods: {
+    // 九宫格
+    openDetail(row) {
+      // console.log(row);
+      let self = this
+      let routeUrl = self.$router.resolve({
+        name: 'algorithmRelativePositionPage',//修改场景搜索结果详情页路由地址
+        params: {
+          // id: self.$Base64.encode(JSON.stringify(params))
+          id: self.$Base64.encode(JSON.stringify(row))
+        }
+      })
+      window.open(routeUrl.href, '_blank');
+
+    },
     // pdf下载
     pdfdDownload(row) {
       console.log(row,'pdf');
@@ -784,7 +796,10 @@ export default {
         // this.relativeDataProps.dialogVisible = true
         if (this.multipleSelection.length == 1) {
           this.relativeDataProps.computing_task_id = this.multipleSelection[0].computing_task_id
-          this.relativeDataProps.dialogVisible = true
+          // this.relativeDataProps.dialogVisible = true
+          // 新标签页打开
+          this.openDetail(this.relativeDataProps)
+
         }else{
           this.$message({
             message: '位置对比需要只勾选一个父任务',
