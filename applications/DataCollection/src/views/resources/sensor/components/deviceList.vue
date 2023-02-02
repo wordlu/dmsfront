@@ -67,27 +67,25 @@ export default {
       pagesize:10,
       total:0,
       tableHeight: window.innerHeight * 0.65,
-      currentPage:1
+      currentPage:1,
+      formInline:{
+        limit:10,
+        offset:0
+      },
     }
   },
   watch:{
     updateNewList(newV,oldV){
-      console.log('刷新了',newV)
-      lookDeviceList().then(res=>{
-        this.tableData = res.message
-        this.total = res.message.length
-      }).catch(err=>{
-        console.log(err)
-      })
+      this.getList()
     }
   },
   created(){
-    lookDeviceList().then(res=>{
-      this.tableData = res.message
-      this.total = res.message.length
-    }).catch(err=>{
-      console.log(err)
-    })
+    // lookDeviceList().then(res=>{
+    //   this.tableData = res.message
+    //   this.total = res.message.length
+    // }).catch(err=>{
+    //   console.log(err)
+    // })
     // bus.$on('success',(val)=>{
     //   lookDeviceList().then(res=>{
     //     this.tableData = res.message
@@ -96,14 +94,28 @@ export default {
     //     console.log(err)
     //   })
     // })
+    this.getList()
   },
   methods:{
+    getList(){
+      let self = this
+      this.$api['findAll']('device',{
+        'page[limit]':self.formInline.limit,
+        'page[offset]':self.formInline.offset
+      }).then(res=>{
+        self.tableData = res.data
+        self.total = res.count
+      })
+    },
     // 初始页currentPage、初始每页数据数pagesize和数据data
     handleSizeChange: function (size) {
       this.pagesize = size;
+      this.formInline.limit = size;
     },
     handleCurrentChange: function(currentPage){
       this.currentPage = currentPage;
+      this.formInline.offset = (currentPage - 1) * this.formInline.limit;
+      this.getList()
     },
   }
 }

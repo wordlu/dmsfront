@@ -9,20 +9,20 @@
       <div>
         <el-form size="mini" :model="ruleForm" :rules="rules" ref="ruleForm" label-width="100px" class="demo-ruleForm">
           <!-- Device name -->
-          <el-form-item :label="$t('Resourcemanagement.Device_name')" prop="name">
-            <el-input v-model.trim="ruleForm.name"></el-input>
+          <el-form-item :label="$t('Resourcemanagement.Device_name')" prop="device_type">
+            <el-input v-model.trim="ruleForm.device_type"></el-input>
           </el-form-item>
           <!-- Device model -->
-          <el-form-item :label="$t('Resourcemanagement.Device_model')" prop="Brand">
-            <el-input v-model.trim="ruleForm.Brand"></el-input>
+          <el-form-item :label="$t('Resourcemanagement.Device_model')" prop="device_model">
+            <el-input v-model.trim="ruleForm.device_model"></el-input>
           </el-form-item>
           <!-- Device sn -->
-          <el-form-item :label="$t('Resourcemanagement.Device_sn')" prop="sn">
-            <el-input v-model.trim="ruleForm.sn"></el-input>
+          <el-form-item :label="$t('Resourcemanagement.Device_sn')" prop="device_sn">
+            <el-input v-model.trim="ruleForm.device_sn"></el-input>
           </el-form-item>
           <!-- Device provider -->
-          <el-form-item :label="$t('Resourcemanagement.Device_provider')" prop="deviceInfo">
-            <el-input type="textarea" v-model.trim="ruleForm.deviceInfo"></el-input>
+          <el-form-item :label="$t('Resourcemanagement.Device_provider')" prop="device_provider">
+            <el-input type="textarea" v-model.trim="ruleForm.device_provider"></el-input>
           </el-form-item>
           <el-form-item>
             <el-button type="primary" @click="establish('ruleForm',transmit)">{{$t('KPI_management.Created')}}</el-button>
@@ -47,24 +47,24 @@ export default {
   data(){
     return{
       ruleForm: {
-        name: '',
+        device_type: '',
         Brand: '',
         deviceInfo: '',
         sn:''
       },
       rules: {
-        name: [
+        device_type: [
           { required: true, trigger: 'blur',message:'请输入设备名称' },
           { min: 1, max: 50, message: '长度在 1 到 50 个字符', trigger: 'blur' }
         ],
-        Brand: [
+        device_model: [
           { required: true, trigger: 'blur',message:'请输入设备型号' },
           { min: 1, max: 50, message: '长度在 1 到 50 个字符', trigger: 'blur' }
         ],
-        sn:[
+        device_sn:[
           { min: 0, max: 50, message: '长度在 1 到 50 个字符', trigger: 'blur' }
         ],
-        deviceInfo: [
+        device_provider: [
           { min: 0, max: 250, message: '长度在 1 到 250 个字符', trigger: 'blur' }
         ]
       },
@@ -88,24 +88,19 @@ export default {
       self.$refs[formName].validate((valid) => {
         if (valid) {
           let params = {
-            device_type:self.ruleForm.name,
-            device_model:self.ruleForm.Brand,
-            device_provider:self.ruleForm.deviceInfo,
-            device_sn:self.ruleForm.sn,
+            device_type:self.ruleForm.device_type,
+            device_model:self.ruleForm.device_model,
+            device_provider:self.ruleForm.device_provider,
+            device_sn:self.ruleForm.device_sn,
             register_time:this.dateFormat(this.date)
           }
-          createDevice(params).then(res=>{
+
+          this.$api['addItem']('device',params).then(res=>{
+            this.$refs[formName].resetFields();
             v = false
             self.$emit('getDialogVisible', v);
-            self.$notify({
-              title: '成功',
-              message: '设备添加成功',
-              type: 'success'
-            });
-            // bus.$emit('success',true)
-          }).catch(err=>{
-            console.log(err)
           })
+
         } else {
           self.$notify({
             title: '警告',

@@ -11,19 +11,19 @@
             <div class="form-item">
               <el-checkbox label="storage_status_online" @change="isIndeterminate('storage_status_online')" :indeterminate="setTripStorageStatusProps.online_Indeterminate"></el-checkbox>
               <el-form-item :label="$t('new.Online_storage_address_prefix')" prop="path_prefix_online">
-                <el-input v-model.trim="ruleForm.path_prefix_online" style="width:300px" :disabled="ruleForm.storage_status_online == copyRuleForm.storage_status_online"></el-input>
+                <el-input v-model.trim="ruleForm.path_prefix_online" style="width:300px" :disabled="ruleForm.storage_status_online == copyRuleForm.storage_status_online && ruleForm.path_prefix_online == copyRuleForm.path_prefix_online"></el-input>
               </el-form-item>
             </div>
             <div class="form-item">
               <el-checkbox label="storage_status_half_online" @change="isIndeterminate('storage_status_half_online')" :indeterminate="setTripStorageStatusProps.half_online_Indeterminate"></el-checkbox>
               <el-form-item :label="$t('new.Semi_online_storage_address_prefix')" prop="path_prefix_half_online">
-                <el-input v-model.trim="ruleForm.path_prefix_half_online" style="width:300px" :disabled="ruleForm.storage_status_half_online == copyRuleForm.storage_status_half_online"></el-input>
+                <el-input v-model.trim="ruleForm.path_prefix_half_online" style="width:300px" :disabled="ruleForm.storage_status_half_online == copyRuleForm.storage_status_half_online && ruleForm.path_prefix_half_online == copyRuleForm.path_prefix_half_online"></el-input>
               </el-form-item>
             </div>
             <div class="form-item">
               <el-checkbox label="storage_status_offline" @change="isIndeterminate('storage_status_offline')" :indeterminate="setTripStorageStatusProps.offline_Indeterminate"></el-checkbox>
               <el-form-item :label="$t('new.Offline_storage_address_prefix')" prop="path_prefix_offline">
-                <el-input v-model.trim="ruleForm.path_prefix_offline" style="width:300px" :disabled="ruleForm.storage_status_offline == copyRuleForm.storage_status_offline"></el-input>
+                <el-input v-model.trim="ruleForm.path_prefix_offline" style="width:300px" :disabled="ruleForm.storage_status_offline == copyRuleForm.storage_status_offline && ruleForm.path_prefix_offline == copyRuleForm.path_prefix_offline"></el-input>
               </el-form-item>
             </div>
           </el-checkbox-group>
@@ -113,7 +113,6 @@ export default {
       this.indeterminate = true
     }
     this.copyRuleForm = JSON.parse(JSON.stringify(this.ruleForm))
-    console.log(this.setTripStorageStatusProps,'this.setTripStorageStatusProps')
   },
   methods: {
     close(){
@@ -123,6 +122,7 @@ export default {
       this.setTripStorageStatusProps.offline_Indeterminate = false;
     },
     isIndeterminate(e){
+      console.log(this.setTripStorageStatusProps.online_Indeterminate,'this.setTripStorageStatusProps.online_Indeterminate')
       if(e == 'storage_status_online'){
         this.setTripStorageStatusProps.online_Indeterminate = false
       }else if(e == 'storage_status_half_online'){
@@ -132,6 +132,7 @@ export default {
       }
     },
     getCheckList(e){
+      console.log('getCheckList')
       if(this.checkList.includes('storage_status_online')){
         this.ruleForm.storage_status_online = true
       }
@@ -234,6 +235,26 @@ export default {
             });
             return;
           }
+
+
+          if(this.ruleForm.path_prefix_online !== '' || this.ruleForm.path_prefix_online !== null){
+            if(this.ruleForm.path_prefix_online !== this.copyRuleForm.path_prefix_online){
+              params.path_prefix_online = this.ruleForm.path_prefix_online
+            }
+          }
+
+          if(this.ruleForm.path_prefix_half_online !== '' || this.ruleForm.path_prefix_half_online !== null){
+            if(this.ruleForm.path_prefix_half_online !== this.copyRuleForm.path_prefix_half_online){
+              params.path_prefix_half_online = this.ruleForm.path_prefix_half_online
+            }
+          }
+
+          if(this.ruleForm.path_prefix_offline !== '' || this.ruleForm.path_prefix_offline !== null){
+            if(this.ruleForm.path_prefix_offline !== this.copyRuleForm.path_prefix_offline){
+              params.path_prefix_offline = this.ruleForm.path_prefix_offline
+            }
+          }
+
           params.trip_ids = this.setTripStorageStatusProps.trip_ids
           edit_trip_storage_status(params).then(res=>{
             this.$message({

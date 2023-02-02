@@ -60,7 +60,6 @@
 </template>
 
 <script>
-// import bus from './bus'
 import { getDeviceCombinationList } from '@/api/resources'
 export default {
   props:{
@@ -74,42 +73,39 @@ export default {
       pagesize:10,
       total:0,
       tableHeight: window.innerHeight * 0.65,
-      currentPage:1
+      currentPage:1,
+      formInline:{
+        limit:10,
+        offset:0
+      },
     }
   },
   watch:{
     updateNewList(newV,oldV){
-      console.log('刷新了 组合列表',newV)
-      getDeviceCombinationList().then(res=>{
-        this.tableData = res.message
-        this.total = res.message.length
-      }).catch(err=>{
-        console.log(err)
-      })
+      this.getList()
     }
   },
   created(){
-    getDeviceCombinationList().then(res=>{
-      this.tableData = res.message
-      this.total = res.message.length
-    }).catch(err=>{
-      console.log(err)
-    })
-    // bus.$on('success',(val)=>{
-    //   getDeviceCombinationList().then(res=>{
-    //     this.tableData = res.message
-    //     this.total = res.message.length
-    //   }).catch(err=>{
-    //     console.log(err)
-    //   })
-    // })
+    this.getList()
   },
   methods:{
+    getList(){
+      let self = this
+      this.$api['findAll']('device_combination',{
+        'page[limit]':self.formInline.limit,
+        'page[offset]':self.formInline.offset
+      }).then(res=>{
+        self.tableData = res.data
+        self.total = res.count
+      })
+    },
     handleSizeChange: function (size) {
       this.pagesize = size;
     },
     handleCurrentChange: function(currentPage){
       this.currentPage = currentPage;
+      this.formInline.offset = (currentPage - 1) * this.formInline.limit;
+      this.getList()
     },
   }
 }

@@ -97,11 +97,12 @@
     },
     created(){
       // get device list
-      lookDeviceList().then(res=>{
-        this.deviceList = res.message
-        this.options = res.message
-      }).catch(er=>{
-        console.log(err)
+      let self = this;
+      this.$api['findAll']('device',{
+        'page[limit]':0
+      }).then(res=>{
+        self.deviceList = res.data
+        self.options = res.data
       })
     },
     mounted(){
@@ -126,37 +127,42 @@
               type:'Ref',
               device_combination_desc:this.ruleForm.desc
             }
-            console.log(params,'params')
-            device_combination(params).then(res=>{
-              this.$message({
-                message: `组合 ${this.ruleForm.name} 新增成功`,
-                type: 'success'
-              });
+  
+            this.$api['addItem']('device_combination',params).then(res=>{
+              this.$refs[formName].resetFields();
               this.addDeviceTransmit.dialogVisible = false
-              // bus.$emit('success',true)
               this.$emit('getDialogAddDevice', false);
-            }).catch(err=>{
-              console.log(err)
-              if(err.error_message == 'name_user_def 该字段必须唯一'){
-                this.$notify({
-                  title: '警告',
-                  message: '请检查组合名称是否重复',
-                  type: 'warning'
-                });
-              }else if(err.error_message == 'name_user_def This field must be unique.'){
-                this.$notify({
-                  title: '警告',
-                  message: '组合名称已存在  ',
-                  type: 'warning'
-                });
-              }else{
-                this.$notify({
-                  title: '警告',
-                  message: '创建失败',
-                  type: 'warning'
-                });
-              }
             })
+  
+            // device_combination(params).then(res=>{
+            //   this.$message({
+            //     message: `组合 ${this.ruleForm.name} 新增成功`,
+            //     type: 'success'
+            //   });
+            //   this.addDeviceTransmit.dialogVisible = false
+            //   // bus.$emit('success',true)
+            //   this.$emit('getDialogAddDevice', false);
+            // }).catch(err=>{
+            //   if(err.error_message == 'name_user_def 该字段必须唯一'){
+            //     this.$notify({
+            //       title: '警告',
+            //       message: '请检查组合名称是否重复',
+            //       type: 'warning'
+            //     });
+            //   }else if(err.error_message == 'name_user_def This field must be unique.'){
+            //     this.$notify({
+            //       title: '警告',
+            //       message: '组合名称已存在  ',
+            //       type: 'warning'
+            //     });
+            //   }else{
+            //     this.$notify({
+            //       title: '警告',
+            //       message: '创建失败',
+            //       type: 'warning'
+            //     });
+            //   }
+            // })
           } else {
             // this.$message.error('error submit!!');
             return false;

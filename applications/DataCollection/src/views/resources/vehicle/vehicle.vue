@@ -24,7 +24,7 @@
       </div>
       <div>
         <el-table
-          :data="tableData.slice((currentPage - 1) * pagesize, currentPage * pagesize)"
+          :data="tableData"
           :header-cell-style="{ background: '#eef1f6', color: '#606266' }"
           border
           :height="tableHeight"
@@ -101,29 +101,19 @@ export default {
       modifytransmit:{
         dialogVisible: false,
         data:[]
-      }
+      },
+      formInline:{
+        limit:10,
+        offset:0
+      },
     }
   },
   created(){
     let self = this;
-    getVehicleList().then(res=>{
-      self.tableData = res.message
-      self.total = res.message.length
-    }).catch(err=>{
-      console.log(err)
-    })
+    self.getList()
   },
   mounted(){
-    actions.setGlobalState({
-      type:'api',
-      api:{
-        module:'vehicle',
-        method:'get'
-      }
-    })
-    // this.$store.dispatch('app/getApiData').then(res=>{
-    //   console.log(res,'子应用已获取到数据')
-    // })
+    
   },
   methods:{
     delectVehicleList(row) {
@@ -167,9 +157,13 @@ export default {
     // 初始页currentPage、初始每页数据数pagesize和数据data
     handleSizeChange: function (size) {
       this.pagesize = size;
+      this.formInline.limit = size
+      this.getList()
     },
     handleCurrentChange: function(currentPage){
       this.currentPage = currentPage;
+      this.formInline.offset = (currentPage - 1) * this.formInline.limit
+      this.getList()
     },
     openAddVehicleModel(){
       let self = this;
@@ -178,17 +172,20 @@ export default {
     bindingDevice(){
 
     },
+    getList(){
+      let self = this
+      this.$api['findAll']('vehicle',{
+        'page[limit]':self.formInline.limit,
+        'page[offset]':self.formInline.offset
+      }).then(res=>{
+        self.tableData = res.data
+        self.total = res.count
+      })
+    },
     getDialogVisible(v){
       let self = this;
       self.dialogVisible = v;
-      getVehicleList().then(res=>{
-        this.tableData = res.message
-        this.total = res.message.length
-        this.$set(this.tableData)
-        this.$set(this.total)
-      }).catch(err=>{
-        console.log(err)
-      })
+      this.getList()
     },
     modifygetDialogVisible(v){
       let self = this;

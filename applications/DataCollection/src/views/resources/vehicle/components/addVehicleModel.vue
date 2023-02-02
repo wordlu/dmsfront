@@ -7,17 +7,17 @@
       :before-close="handleClose">
       <div>
         <el-form :model="ruleForm" :rules="rules" size="mini" ref="ruleForm" label-width="100px" class="demo-ruleForm">
-          <el-form-item :label="$t('Resourcemanagement.vehicle_model')" prop="name">
-            <el-input v-model.trim="ruleForm.name"></el-input>
+          <el-form-item :label="$t('Resourcemanagement.vehicle_model')" prop="vehicle_model">
+            <el-input v-model.trim="ruleForm.vehicle_model"></el-input>
           </el-form-item>
-          <el-form-item :label="$t('Resourcemanagement.vehicle_identity')" prop="Brand">
-            <el-input v-model.trim="ruleForm.Brand"></el-input>
+          <el-form-item :label="$t('Resourcemanagement.vehicle_identity')" prop="vehicle_identity">
+            <el-input v-model.trim="ruleForm.vehicle_identity"></el-input>
           </el-form-item>
           <el-form-item :label="$t('Resourcemanagement.Device_list')">
             <el-select
-              v-model="ruleForm.selectSensor"
+              v-model="ruleForm.device_combination_id"
               style="width:100%"
-               :clearable="true" @clear="delete ruleForm.selectSensor">
+               :clearable="true" @clear="delete ruleForm.device_combination_id">
               <el-option
                 v-for="item in options"
                 :key="item.device_combination_id"
@@ -26,8 +26,8 @@
               </el-option>
             </el-select>
           </el-form-item> 
-          <el-form-item :label="$t('Resourcemanagement.vehicle_desc')" prop="deviceInfo">
-            <el-input type="textarea" v-model="ruleForm.deviceInfo"></el-input>
+          <el-form-item :label="$t('Resourcemanagement.vehicle_desc')" prop="vehicle_desc_cn">
+            <el-input type="textarea" v-model="ruleForm.vehicle_desc_cn"></el-input>
           </el-form-item>
           <el-form-item>
             <el-button type="primary" @click="establish('ruleForm',transmitDialogVisible)">{{$t('KPI_management.Created')}}</el-button>
@@ -51,40 +51,39 @@ export default {
   data(){
     return{
       ruleForm: {
-        name: '',
-        Brand: '',
-        deviceInfo: '',
-        selectSensor:[]
+        vehicle_model: '',
+        vehicle_identity: '',
+        device_combination_id: '',
+        vehicle_desc_cn:''
       },
       options: [],
       rules: {
-        name: [
+        vehicle_model: [
           { required: true, trigger: 'blur', message: '请输入车辆型号' },
           { min: 1, max: 50, message: '长度在 1 到 50 个字符', trigger: 'blur' }
         ],
-        Brand: [
+        vehicle_identity: [
           { required: true, trigger: 'blur', message: '请输入车牌号' },
           { min: 1, max: 50, message: '长度在 1 到 50 个字符', trigger: 'blur' }
         ],
-        selectSensor:[
+        device_combination_id:[
           { required: true, trigger: 'blur' }
         ],
-        deviceInfo:[
+        vehicle_desc_cn:[
           { min: 0, max: 250, message: '长度在 0 到 250 个字符', trigger: 'blur' }
         ]
       }
     }
   },
   created(){
-    device_model().then(res=>{
-      console.log(res,'resresres')
-      res.message.forEach(item => {
-        if(item.type == "Ref"){
+    this.$api['findAll']('device_combination',{
+      'page[limit]':0
+    }).then(res=>{
+      res.data.forEach(item => {
+        if(item.categories == "Ref"){
           this.options.push(item)
         }
       });
-    }).catch(err=>{
-      console.log(err)
     })
   },
   mounted(){
@@ -103,28 +102,17 @@ export default {
       let self = this
       self.$refs[formName].validate((valid) => {
         if (valid) {
-          console.log(self.ruleForm.name.trim(),self.ruleForm.Brand.trim())
-          if(self.ruleForm.name.trim().length !== 0 || self.ruleForm.Brand.trim().length !== 0){
+          if(self.ruleForm.vehicle_model.trim().length !== 0 || self.ruleForm.vehicle_identity.trim().length !== 0){
             let params = {
-              vehicle_model:self.ruleForm.name,
-              vehicle_identity:self.ruleForm.Brand,
-              vehicle_desc_cn:self.ruleForm.deviceInfo,
-              device_combination_id:self.ruleForm.selectSensor
+              vehicle_model:self.ruleForm.vehicle_model,
+              vehicle_identity:self.ruleForm.vehicle_identity,
+              vehicle_desc_cn:self.ruleForm.vehicle_desc_cn,
+              device_combination_id:self.ruleForm.device_combination_id
             }
-            createVehicle(params).then(res=>{
-              this.$notify({
-                title: this.$t('sceanrioBank.success'),
-                message: this.$t('sceanrioBank.addSuccess'),
-                type: 'success'
-              });
+            this.$api['addItem']('vehicle',params).then(res=>{
               this.$refs[formName].resetFields();
               v = false
               self.$emit('getDialogVisible', v);
-            }).catch(err=>{
-              this.$notify.error({
-                title: this.$t('sceanrioBank.fail'),
-                message: this.$t('sceanrioBank.addFailed')
-              });
             })
           }else{
             this.$notify.error({
