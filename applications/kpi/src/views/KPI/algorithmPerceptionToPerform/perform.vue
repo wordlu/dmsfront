@@ -270,7 +270,7 @@
 </template>
 
 <script>
-import {  algorithms_list , algorithm_exec_tasks_create , obj_List,perception_set_tasks_list ,perception_set_tasks_sub_tasks,perception_simple_list,perception_set_tasks_create,perception_set_tasks_kill_task } from '@/api/kpi.js'
+import {  algorithms_list , algorithm_exec_tasks_create , obj_List,perception_set_tasks_list ,perception_set_tasks_sub_tasks,perception_simple_list,perception_set_tasks_create,perception_set_tasks_kill_task,get_kpi_log_path } from '@/api/kpi.js'
 import moment from "moment"; //引入moment时间处理方法
 // moment.locale("zh-cn");
 // 长时间
@@ -619,40 +619,41 @@ export default {
       // algorithm_result_path
       // 文件名
       let name = row.computing_task_id+'.log'
-      console.log(row);
-      // arr = row.algorithm_result_path.split('/');
 
-      let report_add = process.env.VUE_APP_BASE_API+'/ld_kpi_algorithm_statics' +row.algorithm_log_path
-      console.log(report_add);
-      // window.open(report_add)
-      // return
+      get_kpi_log_path(row.computing_task_id).then(res=>{
+        // let report_add = process.env.VUE_APP_BASE_API+'/ld_kpi_algorithm_statics' +row.log_path
+        let report_add = process.env.VUE_APP_BASE_API+'/' +res.log_path
 
-      const a = document.createElement('a')
-      // 这里是将url转成blob地址，
-      fetch(report_add).then(res => res.blob()).then(blob => { // 将链接地址字符内容转变成blob地址
-        a.href = URL.createObjectURL(blob)
+        const a = document.createElement('a')
+        // 这里是将url转成blob地址，
+        fetch(report_add).then(res => res.blob()).then(blob => { // 将链接地址字符内容转变成blob地址
+          a.href = URL.createObjectURL(blob)
 
-        a.download = name || '' // 下载文件的名字
-        document.body.appendChild(a)
-        a.click()
+          a.download = name || '' // 下载文件的名字
+          document.body.appendChild(a)
+          a.click()
+        })
+
       })
     },
     // kpi评测 下载log
     DownloadLog2(row) {
       // log文件名
       let name = row.computing_task_id+'kpi_info_error.log'
-      let log_url = process.env.VUE_APP_BASE_API+'/'+row.kpi_info.log_add
 
-      // let name = row.kpi_task_id+'.log'
+      get_kpi_log_path(row.computing_task_id).then(res=>{
+        let report_add = process.env.VUE_APP_BASE_API+'/' +res.log_path
 
-      // let log_url = process.env.VUE_APP_BASE_API+'/'+row.log_add
-      const a = document.createElement('a')
-      // 这里是将url转成blob地址，
-      fetch(log_url).then(res => res.blob()).then(blob => { // 将链接地址字符内容转变成blob地址
-        a.href = URL.createObjectURL(blob)
-        a.download = name || '' // 下载文件的名字
-        document.body.appendChild(a)
-        a.click()
+        const a = document.createElement('a')
+        // 这里是将url转成blob地址，
+        fetch(report_add).then(res => res.blob()).then(blob => { // 将链接地址字符内容转变成blob地址
+          a.href = URL.createObjectURL(blob)
+
+          a.download = name || '' // 下载文件的名字
+          document.body.appendChild(a)
+          a.click()
+        })
+
       })
     },
     // 算法执行 下载log
@@ -662,21 +663,23 @@ export default {
       let name = row.computing_task_id+'all.log'
       console.log(row);
       // arr = row.algorithm_result_path.split('/');
+      get_kpi_log_path(row.computing_task_id).then(res=>{
+        // let report_add = process.env.VUE_APP_BASE_API+'/ld_kpi_algorithm_statics' +row.log_path
+        let report_add = process.env.VUE_APP_BASE_API+'/' +res.log_path
 
-      let report_add = process.env.VUE_APP_BASE_API+'/ld_kpi_algorithm_statics' +row.log_path
-      console.log(report_add);
-      // window.open(report_add)
-      // return
+        const a = document.createElement('a')
+        // 这里是将url转成blob地址，
+        fetch(report_add).then(res => res.blob()).then(blob => { // 将链接地址字符内容转变成blob地址
+          a.href = URL.createObjectURL(blob)
 
-      const a = document.createElement('a')
-      // 这里是将url转成blob地址，
-      fetch(report_add).then(res => res.blob()).then(blob => { // 将链接地址字符内容转变成blob地址
-        a.href = URL.createObjectURL(blob)
+          a.download = name || '' // 下载文件的名字
+          document.body.appendChild(a)
+          a.click()
+        })
 
-        a.download = name || '' // 下载文件的名字
-        document.body.appendChild(a)
-        a.click()
       })
+
+
     },
     // 强制终止
     Forced(row){

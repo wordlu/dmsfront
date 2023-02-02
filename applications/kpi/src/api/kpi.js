@@ -368,8 +368,8 @@ export function pole_ranges() {
   });
 }
 
-// 获取rtk_size
 
+// 获取rtk_size
 export function kpis_rtk_size() {
   return request({
     url: `/api/ld_kpi/kpis_rtk_size`,
@@ -377,3 +377,11 @@ export function kpis_rtk_size() {
   });
 }
 
+
+//KPI流水线迁移至airflow后前端接口修改适配 下载前
+export function get_kpi_log_path(id) {
+  return request({
+    url: `/api/ld_kpi_algorithms/algorithm_exec_tasks/${id}/log_path`,
+    method: "GET",
+  });
+}
