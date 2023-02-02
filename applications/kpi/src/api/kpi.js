@@ -385,3 +385,12 @@ export function get_kpi_log_path(id) {
     method: "GET",
   });
 }
+
+
+// kpi下载id换地址
+export function get_kpi_pdf_path(kpi_id) {
+  return request({
+    url: `/api/ld_kpi/kpis/${kpi_id}`,
+    method: "GET",
+  });
+}
