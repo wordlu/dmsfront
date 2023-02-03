@@ -24,7 +24,7 @@
 
 <script>
 export default {
-  methods:{
+    methods:{
         openSystem(System_id){
             console.log(System_id)
             this.$router.push({path:'/home'})

@@ -1,13 +1,12 @@
 <template>
   <div id="realtive_position" >
-    <el-dialog
+    <el-dialog v-if="0"
       :title="$store.getters.language === 'zh'?'结果对比-相对位置':'Result comparison - relative position'"
       :visible.sync="relativeDataProps.dialogVisible"
-      width="45%"
-      top="50px"
-      v-dialogDrag
-      :before-close="handleClose">
-      <span class="spanBox" style="width:100%">
+      width="100%"
+      top="0px"
+      v-dialogDrag>
+      <span class="spanBox" style="width:50%">
         <el-radio-group v-model="tabPosition" size="mini" style="margin-bottom: 30px;">
           <el-radio-button label="all">{{$t('KPI_management.All')}}</el-radio-button>
           <el-radio-button label="car">{{$t('KPI_management.car')}}</el-radio-button>
@@ -84,6 +83,89 @@
         <el-button size="mini" type="primary" @click="relativeDataProps.dialogVisible = false">{{$t('table.confirm')}}</el-button>
       </span> -->
     </el-dialog>
+    <!-- 全屏展示九宫格 -->
+    <div class="wrap">
+      <span class="spanBox" >
+        <el-radio-group v-model="tabPosition" size="mini" style="margin-bottom: 30px;">
+          <el-radio-button label="all">{{$t('KPI_management.All')}}</el-radio-button>
+          <el-radio-button label="car">{{$t('KPI_management.car')}}</el-radio-button>
+          <el-radio-button label="van">{{$t('KPI_management.van')}}</el-radio-button>
+          <el-radio-button label="truck">{{$t('KPI_management.truck')}}</el-radio-button>
+          <el-radio-button label="motorcycle">{{$t('KPI_management.motorcycle')}}</el-radio-button>
+          <el-radio-button label="cyclist">{{$t('KPI_management.cyclist')}}</el-radio-button>
+          <el-radio-button label="pedestrian">{{$t('KPI_management.pedestrian')}}</el-radio-button>
+        </el-radio-group>
+        <!-- 筛选 -->
+        <el-checkbox-group v-model="checkList">
+          <el-checkbox label="准确率">{{$store.getters.language === 'zh'?'准确率':'Precision'}}</el-checkbox>
+          <el-checkbox label="召回率">{{$store.getters.language === 'zh'?'召回率':'Recall'}}</el-checkbox>
+          <el-checkbox label="TP"></el-checkbox>
+          <el-checkbox label="FP"></el-checkbox>
+          <el-checkbox label="FN"></el-checkbox>
+        </el-checkbox-group>
+        <div id="realtive_position-label">
+
+          <div v-for='(item,index) in tableData.data' :key="index">
+            <el-row>
+              <el-col :span="2" class="numcenter">
+                {{84-7*index}}
+              </el-col>
+              <el-col :span="22" class="table_content">
+                <el-col :span="4"  v-for='itemchildren in item' :key="'itemchildren'+index">
+                  <div class="itembg  ego "  v-if="itemchildren.name=='EGO'" style="background:red">
+                    EGO<br/>
+                    <span v-if="checkList.includes('准确率')"  ><br/></span>
+                    <span v-if="checkList.includes('召回率')"  ><br/></span>
+                    <span v-if="checkList.includes('TP')"><br/></span>
+                    <span v-if="checkList.includes('FP')"><br/></span>
+                    <span v-if="checkList.includes('FN')"><br/></span>
+                  </div>
+                  <div class="itembg" v-else  v-bind:class="{bgpink: itemchildren.frames_count&&(((itemchildren.precisions>0.95)?4:((itemchildren.precisions>0.9&&itemchildren.precisions<=0.95)?3:(((itemchildren.precisions>0.7&&itemchildren.precisions<=0.9)?2:(((itemchildren.precisions>0.5&&itemchildren.precisions<=0.7)?1:((itemchildren.precisions<=0.5)?1:(0))))))))+( (itemchildren.recall>0.95)?4:((itemchildren.recall>0.9&&itemchildren.recall<=0.95)?3:(((itemchildren.recall>0.7&&itemchildren.recall<=0.9)?2:(((itemchildren.recall>0.5&&itemchildren.recall<=0.7)?1:((itemchildren.recall<=0.5)?1:(0)))))))) )<3,
+                  bgyellow:((((itemchildren.precisions>0.95)?4:((itemchildren.precisions>0.9&&itemchildren.precisions<=0.95)?3:(((itemchildren.precisions>0.7&&itemchildren.precisions<=0.9)?2:(((itemchildren.precisions>0.5&&itemchildren.precisions<=0.7)?1:((itemchildren.precisions<=0.5)?1:(0))))))))+( (itemchildren.recall>0.95)?4:((itemchildren.recall>0.9&&itemchildren.recall<=0.95)?3:(((itemchildren.recall>0.7&&itemchildren.recall<=0.9)?2:(((itemchildren.recall>0.5&&itemchildren.recall<=0.7)?1:((itemchildren.recall<=0.5)?1:(0)))))))) )>=3)&&(((itemchildren.precisions>0.95)?4:((itemchildren.precisions>0.9&&itemchildren.precisions<=0.95)?3:(((itemchildren.precisions>0.7&&itemchildren.precisions<=0.9)?2:(((itemchildren.precisions>0.5&&itemchildren.precisions<=0.7)?1:((itemchildren.precisions<=0.5)?1:(0))))))))+( (itemchildren.recall>0.95)?4:((itemchildren.recall>0.9&&itemchildren.recall<=0.95)?3:(((itemchildren.recall>0.7&&itemchildren.recall<=0.9)?2:(((itemchildren.recall>0.5&&itemchildren.recall<=0.7)?1:((itemchildren.recall<=0.5)?1:(0)))))))) )<5,
+                  bgblue:((((itemchildren.precisions>0.95)?4:((itemchildren.precisions>0.9&&itemchildren.precisions<=0.95)?3:(((itemchildren.precisions>0.7&&itemchildren.precisions<=0.9)?2:(((itemchildren.precisions>0.5&&itemchildren.precisions<=0.7)?1:((itemchildren.precisions<=0.5)?1:(0))))))))+( (itemchildren.recall>0.95)?4:((itemchildren.recall>0.9&&itemchildren.recall<=0.95)?3:(((itemchildren.recall>0.7&&itemchildren.recall<=0.9)?2:(((itemchildren.recall>0.5&&itemchildren.recall<=0.7)?1:((itemchildren.recall<=0.5)?1:(0)))))))) )>=5)&&(((itemchildren.precisions>0.95)?4:((itemchildren.precisions>0.9&&itemchildren.precisions<=0.95)?3:(((itemchildren.precisions>0.7&&itemchildren.precisions<=0.9)?2:(((itemchildren.precisions>0.5&&itemchildren.precisions<=0.7)?1:((itemchildren.precisions<=0.5)?1:(0))))))))+( (itemchildren.recall>0.95)?4:((itemchildren.recall>0.9&&itemchildren.recall<=0.95)?3:(((itemchildren.recall>0.7&&itemchildren.recall<=0.9)?2:(((itemchildren.recall>0.5&&itemchildren.recall<=0.7)?1:((itemchildren.recall<=0.5)?1:(0)))))))) )<7,
+                  bggreen:((((itemchildren.precisions>0.95)?4:((itemchildren.precisions>0.9&&itemchildren.precisions<=0.95)?3:(((itemchildren.precisions>0.7&&itemchildren.precisions<=0.9)?2:(((itemchildren.precisions>0.5&&itemchildren.precisions<=0.7)?1:((itemchildren.precisions<=0.5)?1:(0))))))))+( (itemchildren.recall>0.95)?4:((itemchildren.recall>0.9&&itemchildren.recall<=0.95)?3:(((itemchildren.recall>0.7&&itemchildren.recall<=0.9)?2:(((itemchildren.recall>0.5&&itemchildren.recall<=0.7)?1:((itemchildren.recall<=0.5)?1:(0)))))))) )>=7),
+                  bggary:(!itemchildren.frames_count)
+                  }">
+                    <span>{{$store.getters.language === 'zh'?'帧':'Frame'}}:{{itemchildren.frames_count}}<br/></span>
+                    <span v-if="checkList.includes('准确率')"  >{{$store.getters.language === 'zh'?'准确':'Precision'}}:<span v-bind:class="{ green: (itemchildren.precisions>=0.95), blue: (itemchildren.precisions>=0.7&&itemchildren.precisions<0.9), red: itemchildren.precisions<0.7}"><span v-if="itemchildren.precisions||itemchildren.precisions ==0">{{ Math.round((itemchildren.precisions+Number.EPSILON)*1000)/10}}%</span></span><br/></span>
+                    <span v-if="checkList.includes('召回率')"  >{{$store.getters.language === 'zh'?'召回':'Recall'}}:<span v-bind:class="{ green: itemchildren.recall>=0.95, blue: (itemchildren.recall>=0.7&&itemchildren.recall<0.9), red: itemchildren.recall<0.7}"><span v-if="itemchildren.recall||itemchildren.recall ==0">{{ Math.round((itemchildren.recall+Number.EPSILON)*1000)/10}}%</span></span><br/></span>
+                    <span v-if="checkList.includes('TP')">TP:{{itemchildren.tp}}<br/></span>
+                    <span v-if="checkList.includes('FP')">FP:{{itemchildren.fp}}<br/></span>
+                    <span v-if="checkList.includes('FN')">FN:{{itemchildren.fn}}</span>
+                  </div>
+
+                </el-col>
+              </el-col>
+            </el-row>
+          </div>
+            <!-- 底部 -->
+            <!-- 横轴 -->
+            <el-row>
+              <el-col :span="2" class="numcenter">
+              <!--  -->
+              </el-col>
+              <el-col :span="22" class="table_content">
+                <el-col :span="4" >
+                  <div >-7.6</div>
+                </el-col>
+                <el-col :span="4" >
+                  <div >-3.8</div>
+                </el-col>
+                <el-col :span="4" >
+                  <div >0</div>
+                </el-col>
+                <el-col :span="4" >
+                  <div >3.8</div>
+                </el-col>
+                <el-col :span="4" >
+                  <div >7.6</div>
+                </el-col>
+              </el-col>
+            </el-row>
+        </div>
+      </span>
+    </div>
+
   </div>
 </template>
 
@@ -214,6 +296,13 @@ export default {
 </script>
 
 <style lang="scss">
+.wrap{
+  width: 980px;
+  // background: red;
+  .spanBox{
+    width: 50%;
+  }
+}
 #realtive_position{
   .el-dialog__body{
     padding: 15px 20px;

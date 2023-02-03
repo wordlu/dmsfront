@@ -12,11 +12,12 @@ import layout from '@/layout'
 import kpiList from '@/views/KPI/KPIList/KPIList.vue'
 import ObjListDetails from '@/views/KPI/components/details'
 import createNewKpi from '@/views/KPI/createKPI/index.vue'
-import filechoose from '@/views/KPI/createKPI/filechoose.vue'
 import algorithmAndalgorithmList from '@/views/KPI/kpiAndalgorithm/algorithmAndalgorithmList.vue'
 import algorithmalgorithm from '@/views/KPI/algorithm/registry.vue'
 import algorithmPerceptionToPerform from '@/views/KPI/algorithmPerceptionToPerform/perform.vue'
 import algorithmPerceptionResult from '@/views/KPI/algorithmPerceptionResult/results.vue'
+import algorithmRelativePositionPage from '@/views/KPI/algorithmPerceptionResult/RelativePositionPage.vue'
+
 
 const KPInew = {
   path: '/kpiMeasurement',
@@ -41,21 +42,6 @@ const KPInew = {
       name: 'ObjListDetails',
       hidden: false,
       meta: { title: 'ObjListDetails', roles: ['研发','销售'], noCache: true }
-    },{
-      path: 'createNewKpi',
-      component: createNewKpi,
-      name: 'createNewKpi',
-      hidden:true,
-      redirect: '/kpiMeasurement/createNewKpi/filechoose',
-      meta: { title: 'createNewKpi', roles: ['研发','销售'], noCache: true },
-      children:[
-        {
-          path: 'filechoose',
-          component: filechoose,
-          name: 'filechoose',
-          meta: { title: 'filechoose', roles: ['研发','销售'], noCache: true },
-        }
-      ]
     },{
       path: 'algorithmAndalgorithmList',//执行算法和KPI
       component: algorithmAndalgorithmList,
@@ -82,6 +68,13 @@ const KPInew = {
       name: 'algorithmPerceptionResult',
       hidden: false,
       meta: { title: 'algorithmPerceptionResult', roles: ['研发','销售'], noCache: true }
+    },
+    {
+      path: 'algorithmRelativePositionPage/:id',//九宫格
+      component: algorithmRelativePositionPage,
+      name: 'algorithmRelativePositionPage',
+      hidden: false,
+      meta: { title: 'algorithmRelativePositionPage', roles: ['研发','销售'], noCache: true }
     },
   ]
 }
