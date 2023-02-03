@@ -13,7 +13,7 @@
           <el-input v-model="timeChartProps.row.obj_id" size="mini" disabled style="width:150px" placeholder="请输入内容"></el-input>
         </div>
         <div class="timeCharts">
-          <div v-for="(item,index) in timeChartProps.kpi_task_id" :key="index" :id="'timeLine'+item" style="width:100%;height:200px"></div>
+          <div v-for="(item,index) in algorithmList" :key="index" :id="'timeLine'+item.kpi_task_id" style="width:100%;height:200px"></div>
         </div>
       </div>
       <detailsVue :detailsProps="detailsProps" v-if="detailsProps.innerVisible"/>
@@ -48,13 +48,7 @@ export default {
         innerVisible:false
       },
       algorithmList:[
-        {
-          name:'Compass_app V1.1',
-          id:1
-        },{
-          name:'Compass_app V1.1',
-          id:2
-        }
+
       ]
     }
   },
@@ -65,7 +59,10 @@ export default {
         obj_id:this.timeChartProps.row.obj_id
       }).then(res=>{
         this.algorithmList = res.data
-        this.initChart()
+        this.$nextTick(()=>{
+          this.initChart()
+        })
+        
       }).catch(err=>{
         console.log(err)
       })
@@ -74,7 +71,8 @@ export default {
   methods:{
     initChart(){
       let self = this;
-      self.algorithmList.forEach((item,index) => {
+      self.algorithmList.forEach(async (item,index) => {
+        console.log(item,'item')
         item.chart = self.$echarts.init(document.getElementById('timeLine'+item.kpi_task_id))
         let data = [];
         let categories = [item.id == 1?`${this.lang == 'zh'?'':''}`:`${this.lang == 'zh'?'':''}`];
@@ -104,7 +102,7 @@ export default {
             });
           }
         });
-        item.chart.setOption({
+        await item.chart.setOption({
           tooltip: {
             formatter: function (params) {
               let str = '<div style="display:inline-block;margin-right:5px;border-radius:50%;width:10px;height:10px;left:5px;background-color:'+params.data.itemStyle.color+'"></div>'+

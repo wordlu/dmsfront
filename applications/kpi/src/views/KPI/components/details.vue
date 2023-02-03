@@ -47,7 +47,7 @@
 import canvasVue from './canvas.vue'
 import videoVue from './video.vue'
 import $ from 'jquery'
-import { obj_frames_details , getVideo } from '@/api/kpi'
+import { obj_frames_details , getVideo , get_kpi_pdf_path } from '@/api/kpi'
 export default {
   components: { canvasVue , videoVue },
   data(){
@@ -104,6 +104,7 @@ export default {
   },
   created(){
     this.detailsProps = JSON.parse(this.$route.params.id)
+    console.log(this.detailsProps)
   },
   mounted() {
     this.$nextTick(()=>{
@@ -196,70 +197,72 @@ export default {
       obj_frames_details({
         kpi_task_id:this.detailsProps.kpi_task_id,
         obj_frame_id:this.detailsProps.obj_frame_id
-      }).then(res=>{
-        res.data.forEach(async (item,index) => {
+      }).then(async res=>{
+        for(let i=0;i<res.data.length;i++){
           let video_params = []
           let camera,lidar;
           video_params.push({
-            had_marked_file_id:item.had_marked_file_id,
-            not_marked_file_id:item.not_marked_file_id
+            had_marked_file_id:res.data[i].had_marked_file_id,
+            not_marked_file_id:res.data[i].not_marked_file_id
           })
-          if(item.had_marked_file_id !== null){
+          if(res.data[i].had_marked_file_id !== null){
             await getVideo({bag_file_ids:video_params}).then(res=>{
               camera = res.results[0].camera
               this.camera = camera
-              lidar = res.results[0].lidar
+            })
+            await get_kpi_pdf_path(res.data[i].kpi_task_id).then(res=>{
+              lidar = res.dut_point_cloud_video_path
             })
           }
-          this.labelData.forEach((items,indexs) => {
+          this.labelData.forEach(async (items,indexs) => {
             if(items.header == ''){
               if(!arg){
                 if(items.type == 'button'){
                   items.list=['button']
                 }else{
                   items.list.push({
-                    name:`被测 ${index + 1}`
+                    name:`被测 ${i + 1}`
                   })
                 }
               }else{
                 if(items.type == 'button'){
                   items.list=['button']
                 } else{
-                  items.list[index]={
-                    name:`被测 ${index + 1}`
+                  items.list[i]={
+                    name:`被测 ${i + 1}`
                   }
                 }
               }
             }else if(items.type == 'id'){
               if(!arg){
                 items.list.push({
-                    name:item.kpi_task_id
+                    name:res.data[i].kpi_task_id
                   })
               }else{
-                items.list[index]={
-                  name:item.kpi_task_id
+                items.list[i]={
+                  name:res.data[i].kpi_task_id
                 }
               }
             }else if(items.type == 'Algorithm'){
               if(!arg){
                 items.list.push({
-                  name:item.algo_version
+                  name:res.data[i].algo_version
                 })
               }else{
-                items.list[index]={
-                  name:item.algo_version
+                items.list[i]={
+                  name:res.data[i].algo_version
                 }
               }
             }else if(items.type == 'frame'){
               if(!arg){
                 items.list.push({
-                  name:item.obj_frame_id
+                  name:res.data[i].obj_frame_id
                 })
               }else{
                 let list = []
                 for(let i=0;i<items.list.length;i++){
                   list.push({
-                      name:item.obj_frame_id
+                      name:res.data[i].obj_frame_id
                     })
                 }
                 this.$set(items,'list',list)
@@ -267,25 +270,25 @@ export default {
             }else if(items.type == 'time'){
               if(!arg){
                 items.list.push({
-                  name:item.obj_timestamp
+                  name:res.data[i].obj_timestamp
                 })
               }else{
-                items.list[index]={
-                  name:item.obj_timestamp
+                items.list[i]={
+                  name:res.data[i].obj_timestamp
                 }
               }
             }else if(items.type == 'img'){
               if(!arg){
                 items.list.push({
-                  name:item.data
+                  name:res.data[i].data
                 })
               }else{
-                items.list[index]={
-                  name:item.data
+                items.list[i]={
+                  name:res.data[i].data
                 }
               }
               this.canvasProps.data = items.list
-              this.canvasProps.index = index
+              this.canvasProps.index = i
             }else if(items.type == 'video'){
               if(!arg){
                 items.list.push({
@@ -294,16 +297,118 @@ export default {
               }
             }else if(items.type == 'camera'){
               items.list=['camera']
-              // if(!arg){
-              //   items.list.push({
-              //     name:camera
-              //   })
-              // }
             }
           });
-        });
-        this.obj_frame_id = this.detailsProps.obj_frame_id
+        }
 
+        // res.data.forEach(async (item,index) => {
+        //   let video_params = []
+        //   let camera,lidar;
+        //   video_params.push({
+        //     had_marked_file_id:item.had_marked_file_id,
+        //     not_marked_file_id:item.not_marked_file_id
+        //   })
+        //   if(item.had_marked_file_id !== null){
+        //     await getVideo({bag_file_ids:video_params}).then(res=>{
+        //       camera = res.results[0].camera
+        //       this.camera = camera
+        //     })
+        //     await get_kpi_pdf_path(item.kpi_task_id).then(res=>{
+        //       lidar = res.dut_point_cloud_video_path
+        //     })
+        //   }
+        //   this.labelData.forEach(async (items,indexs) => {
+        //     if(items.header == ''){
+        //       if(!arg){
+        //         if(items.type == 'button'){
+        //           items.list=['button']
+        //         }else{
+        //           items.list.push({
+        //             name:`被测 ${index + 1}`
+        //           })
+        //         }
+        //       }else{
+        //         if(items.type == 'button'){
+        //           items.list=['button']
+        //         } else{
+        //           items.list[index]={
+        //             name:`被测 ${index + 1}`
+        //           }
+        //         }
+        //       }
+        //     }else if(items.type == 'id'){
+        //       if(!arg){
+        //         items.list.push({
+        //             name:item.kpi_task_id
+        //           })
+        //       }else{
+        //         items.list[index]={
+        //           name:item.kpi_task_id
+        //         }
+        //       }
+        //     }else if(items.type == 'Algorithm'){
+        //       if(!arg){
+        //         items.list.push({
+        //           name:item.algo_version
+        //         })
+        //       }else{
+        //         items.list[index]={
+        //           name:item.algo_version
+        //         }
+        //       }
+        //     }else if(items.type == 'frame'){
+        //       if(!arg){
+        //         items.list.push({
+        //           name:item.obj_frame_id
+        //         })
+        //       }else{
+        //         let list = []
+        //         for(let i=0;i<items.list.length;i++){
+        //           list.push({
+        //               name:item.obj_frame_id
+        //             })
+        //         }
+        //         this.$set(items,'list',list)
+        //       }
+        //     }else if(items.type == 'time'){
+        //       if(!arg){
+        //         items.list.push({
+        //           name:item.obj_timestamp
+        //         })
+        //       }else{
+        //         items.list[index]={
+        //           name:item.obj_timestamp
+        //         }
+        //       }
+        //     }else if(items.type == 'img'){
+        //       if(!arg){
+        //         items.list.push({
+        //           name:item.data
+        //         })
+        //       }else{
+        //         items.list[index]={
+        //           name:item.data
+        //         }
+        //       }
+        //       this.canvasProps.data = items.list
+        //       this.canvasProps.index = index
+        //     }else if(items.type == 'video'){
+        //       if(!arg){
+        //         items.list.push({
+        //           name:lidar
+        //         })
+        //       }
+        //     }else if(items.type == 'camera'){
+        //       items.list=['camera']
+        //       // if(!arg){
+        //       //   items.list.push({
+        //       //     name:camera
+        //       //   })
+        //       // }
+        //     }
+        //   });
+        // });
+        this.obj_frame_id = this.detailsProps.obj_frame_id
         setTimeout(()=>{
           this.isRander = true
         },1000)

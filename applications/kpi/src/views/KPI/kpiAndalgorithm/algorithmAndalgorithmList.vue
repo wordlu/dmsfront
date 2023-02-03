@@ -281,7 +281,9 @@ export default {
             type: 'warning'
           })
         }else{
+          
           if(type == 'keyIndicators'){
+            console.log('到这了')
             this.keyIndicatorsProps.ids = ids
             this.keyIndicatorsProps.dialogVisible = true
           }else{
