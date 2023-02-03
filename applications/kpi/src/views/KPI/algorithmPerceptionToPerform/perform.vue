@@ -421,9 +421,14 @@ export default {
     openResultComparison(type){
       if(this.multipleSelection.length!==0){
         let ids = [],isNull=[]
-
+        this.keyIndicatorsProps.taskIDs = []
+        for(let i=0;i<this.multipleSelection.length;i++){
+          this.keyIndicatorsProps.taskIDs.push({
+            kpi_task_id:this.multipleSelection[i].kpi_info.kpi_task_id,
+            perception_set_task_id:this.multipleSelection[i].computing_task_id
+          })
+        }
         this.multipleSelection.forEach(item => {
-          console.log(item,'1111');
           if(item.kpi_info == null||item.kpi_info.kpi_task_id == null){
             isNull.push(item.computing_task_id)
             // isNull.push(item.kpi_info.kpi_task_idkpi_task_id)
