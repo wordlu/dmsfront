@@ -1,13 +1,8 @@
 <template>
   <div id="realtive_position" >
-    <el-dialog
-      :title="$store.getters.language === 'zh'?'结果对比-相对位置':'Result comparison - relative position'"
-      :visible.sync="relativeDataProps.dialogVisible"
-      width="45%"
-      top="50px"
-      v-dialogDrag
-      :before-close="handleClose">
-      <span class="spanBox" style="width:100%">
+    <!-- 全屏展示九宫格 -->
+    <div class="wrap">
+      <span class="spanBox" >
         <el-radio-group v-model="tabPosition" size="mini" style="margin-bottom: 30px;">
           <el-radio-button label="all">{{$t('KPI_management.All')}}</el-radio-button>
           <el-radio-button label="car">{{$t('KPI_management.car')}}</el-radio-button>
@@ -33,7 +28,7 @@
                 {{84-7*index}}
               </el-col>
               <el-col :span="22" class="table_content">
-                <el-col :span="8"  v-for='itemchildren in item' :key="'itemchildren'+index">
+                <el-col :span="4"  v-for='itemchildren in item' :key="'itemchildren'+index">
                   <div class="itembg  ego "  v-if="itemchildren.name=='EGO'" style="background:red">
                     EGO<br/>
                     <span v-if="checkList.includes('准确率')"  ><br/></span>
@@ -67,23 +62,27 @@
               <!--  -->
               </el-col>
               <el-col :span="22" class="table_content">
-                <el-col :span="8" >
-                  <div >-3.8</div>
+                <el-col :span="4" >
+                  <div >7.6</div>
                 </el-col>
-                <el-col :span="8" >
+                <el-col :span="4" >
+                  <div >3.8</div>
+                </el-col>
+                <el-col :span="4" >
                   <div >0</div>
                 </el-col>
-                <el-col :span="8" >
-                  <div >3.8</div>
+                <el-col :span="4" >
+                  <div >-3.8</div>
+                </el-col>
+                <el-col :span="4" >
+                  <div >-7.6</div>
                 </el-col>
               </el-col>
             </el-row>
         </div>
       </span>
-      <!-- <span slot="footer" class="dialog-footer">
-        <el-button size="mini" type="primary" @click="relativeDataProps.dialogVisible = false">{{$t('table.confirm')}}</el-button>
-      </span> -->
-    </el-dialog>
+    </div>
+
   </div>
 </template>
 
@@ -214,6 +213,13 @@ export default {
 </script>
 
 <style lang="scss">
+.wrap{
+  width: 980px;
+  // background: red;
+  .spanBox{
+    width: 50%;
+  }
+}
 #realtive_position{
   .el-dialog__body{
     padding: 15px 20px;
