@@ -355,8 +355,8 @@ module.exports = {
           const pkgPath = path.join(__dirname, './package.json');
           let pkg = fs.readFileSync(pkgPath);
           pkg = JSON.parse(pkg);
-          pkg.version = `${version}`;
-          fs.writeFileSync(pkgPath, JSON.stringify(pkg, null, 2));
+          // pkg.version = `${version}`;
+          // fs.writeFileSync(pkgPath, JSON.stringify(pkg, null, 2));
         });
       },
 

@@ -2,7 +2,7 @@
   <div id="SystemSelection">
     <!-- <img class="SystemSelection-background" src="@/assets/b_5d7f4e3651282.png" alt=""> -->
     <el-card shadow="hover">
-      <div class="SystemHeader">
+      <div cl、ass="SystemHeader">
         车端系统
       </div>
       <!-- backSystem. -->
@@ -25,10 +25,10 @@
 <script>
 export default {
   methods:{
-    openSystem(System_id){
-      console.log(System_id)
-      this.$router.push({path:'/home'})
-    }
+        openSystem(System_id){
+            console.log(System_id)
+            this.$router.push({path:'/home'})
+        }
   }
 }
 </script>
