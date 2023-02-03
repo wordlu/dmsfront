@@ -288,7 +288,7 @@ export default {
             type: 'warning'
           })
         }else{
-          
+
           if(type == 'keyIndicators'){
             this.keyIndicatorsProps.ids = ids
             this.keyIndicatorsProps.dialogVisible = true
@@ -424,7 +424,7 @@ export default {
       // console.log(row);
       // arr = row.algorithm_result_path.split('/');
       //
-      let report_add = process.env.VUE_APP_BASE_API+'/ld_kpi_algorithm_statics' +row.algorithm_result_path
+      let report_add = process.env.VUE_APP_BASE_API+'/' +row.algorithm_result_path
       // console.log(process.env.VUE_APP_BASE_API,'process.env.VUE_APP_BASE_API')
       console.log(report_add);
       // window.open(report_add)
