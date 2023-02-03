@@ -102,6 +102,10 @@
       <div slot="header" class="clearfix">
         <span>{{$t('KPI_management.result')}}</span>
       </div>
+      <!-- 筛选 -->
+      <el-checkbox v-model="precision_recall">{{$store.getters.language === 'zh'?'显示准召':'Show precision-recall'}}</el-checkbox>
+      <el-checkbox v-model="tps">{{$store.getters.language === 'zh'?'显示TP等':'Show TP etc.'}}</el-checkbox><br><br>
+
       <!-- 1、仅显示已经勾选的总任务 -->
       <el-button v-if="!isfilter"  type="primary" @click="filter" size="mini" style="margin-bottom:10px">
         {{$t('KPI_management.show_selected_tasks_only')}}
@@ -146,10 +150,16 @@
             <template slot-scope="scope">
               <div v-if="scope.row.results_sub_tasks">
                 {{$t('KPI_management.SceneType')}}：{{ $store.getters.language === 'zh'?scope.row.data_file_tags_cn:scope.row.data_file_tags}}<br/>
-                {{$t('KPI_management.file')}}：{{ scope.row.data_file_name }}
+                {{$t('KPI_management.file')}}：{{ scope.row.data_file_name }}<br/>
+                <el-button @click.stop="pdfdDownload(scope.row)" type="text" size="small">
+                <!-- 下载 -->
+                {{ $t('KPI_management.DownLoad')}}PDF
+              </el-button>
+                <a @click.stop="" v-clipboard:copy="scope.row.data_file_name" v-clipboard:success="onCopy" v-clipboard:error="onError" ><i id="copy" class="el-icon-document-copy"></i></a>
               </div>
               <div v-else>
-                {{ scope.row.perception_set_name }}
+                {{ scope.row.perception_set_name }}<br/>
+                <a  @click.stop="" v-clipboard:copy="scope.row.perception_set_name" v-clipboard:success="onCopy" v-clipboard:error="onError" ><i id="copy" class="el-icon-document-copy"></i></a>
               </div>
             </template>
           </el-table-column>
@@ -158,40 +168,40 @@
           <el-table-column prop="duration_s"  :label="$t('KPI_management.duration')+'/s'"  align="center">
           </el-table-column>
           <!-- 以下为index ['alls','car','van','truck','motorcycle','cyclist','pedestrian'] "-->
-          <el-table-column  v-for="(item,index) in ranserData_kpi_indexs" :key="index" :label="item" border align="center">
-            <el-table-column label="tp"  align="center">
+          <el-table-column  v-if="precision_recall||tps" v-for="(item,index) in ranserData_kpi_indexs" :key="index" :label="item" border align="center">
+            <el-table-column label="tp"  align="center" v-if="tps">
               <template v-if="scope.row.kpi_indexs&&scope.row.kpi_indexs[item]" slot-scope="scope">
                   {{scope.row.kpi_indexs[item].tp}}
               </template>
             </el-table-column>
-            <el-table-column label="fp"  align="center">
+            <el-table-column label="fp"  align="center" v-if="tps">
               <template v-if="scope.row.kpi_indexs&&scope.row.kpi_indexs[item]" slot-scope="scope">
                   {{scope.row.kpi_indexs[item].fp}}
               </template>
             </el-table-column>
-            <el-table-column label="fn"  align="center">
+            <el-table-column label="fn"  align="center" v-if="tps">
               <template v-if="scope.row.kpi_indexs&&scope.row.kpi_indexs[item]" slot-scope="scope">
                   {{scope.row.kpi_indexs[item].fn}}
               </template>
             </el-table-column>
-            <el-table-column label="precision"  align="center">
+            <el-table-column label="precision" v-if="precision_recall"  align="center">
               <template v-if="scope.row.kpi_indexs&&scope.row.kpi_indexs[item]" slot-scope="scope">
                 <span v-bind:class="{ green: scope.row.kpi_indexs[item].precision>=0.95, blue: (scope.row.kpi_indexs[item].precision>=0.7&&scope.row.kpi_indexs[item].precision<0.9), red: scope.row.kpi_indexs[item].precision<0.7}" >
                   {{ Math.round((scope.row.kpi_indexs[item].precision+Number.EPSILON)*1000)/10}}%</span>
               </template>
             </el-table-column>
-            <el-table-column label="recall"  align="center">
+            <el-table-column  label="recall" v-if="precision_recall"  align="center">
               <template v-if="scope.row.kpi_indexs&&scope.row.kpi_indexs[item]" slot-scope="scope">
                 <span v-bind:class="{ green: scope.row.kpi_indexs[item].recall>=0.95, blue: (scope.row.kpi_indexs[item].recall>=0.7&&scope.row.kpi_indexs[item].recall<0.9), red: scope.row.kpi_indexs[item].recall<0.7}" >
                   {{ Math.round((scope.row.kpi_indexs[item].recall+Number.EPSILON)*1000)/10}}%</span>
               </template>
             </el-table-column>
-            <el-table-column label="f1_score"  align="center">
+            <el-table-column label="f1_score"  align="center" v-if="tps">
               <template v-if="scope.row.kpi_indexs&&scope.row.kpi_indexs[item]" slot-scope="scope">
                   {{scope.row.kpi_indexs[item].f1_score}}
               </template>
             </el-table-column>
-            <el-table-column  label="idsw"  align="center">
+            <el-table-column  label="idsw"  align="center" v-if="tps">
               <template v-if="scope.row.kpi_indexs&&scope.row.kpi_indexs[item]" slot-scope="scope">
                   {{scope.row.kpi_indexs[item].idsw}}
               </template>
@@ -216,14 +226,13 @@
     <!-- 将文件导入感知集合  1、当前展开选中的父任务，2、弹窗显示隐藏 3、当前选择文件-->
     <import_file_perception_set  :expands_sub_tasks_file="computing_task_id_save_sub_tasks_maps.get(this.expands[0].computing_task_id)" @close_i="import_file_perception_set_data.dialogVisible = false" :import_file_perception_set_data="import_file_perception_set_data" :currentRow="currentRow"     v-if="import_file_perception_set_data.dialogVisible"/>
 
-    <!-- 结果对比-相对位置 -->
-    <RelativePosition :relativeDataProps="relativeDataProps"  v-if="relativeDataProps.dialogVisible"></RelativePosition>
+
 
   </div>
 </template>
 
 <script>
-import { obj_List,perception_set_kpi_results_list ,perception_set_kpi_results_sub_tasks,getTask_id } from '@/api/kpi.js'
+import { obj_List,perception_set_kpi_results_list ,perception_set_kpi_results_sub_tasks,getTask_id ,get_kpi_pdf_path} from '@/api/kpi.js'
 
 
 
@@ -238,8 +247,7 @@ export const time = function (value, formater = "YYYY-MM-DD HH:mm:ss") {
 import keyIndicatorsVue from '../components/keyIndicators.vue'
 import objListVue from '../components/objList.vue'
 
-// 结果对比相对位置2022.12.29
-import RelativePosition from '../components/Relative_position.vue'
+
 
 // import keyIndicatorsVue from '../components/keyIndicators.vue'
 // 将场景从 集合结果页面导回 感知集合
@@ -247,7 +255,7 @@ import import_file_perception_set from '../components/import_file_perception_set
 import CsvExportor from 'csv-exportor'
 
 export default {
-  components: { keyIndicatorsVue , objListVue , RelativePosition, import_file_perception_set},
+  components: { keyIndicatorsVue , objListVue , import_file_perception_set},
   data() {
     return {
       ranserData_kpi_indexs:['alls','car','van','truck','motorcycle','cyclist','pedestrian'],//渲染数据列名字
@@ -306,7 +314,9 @@ export default {
       // computing_task_id:’‘,//请求到的对比 computing_task_id
       import_file_perception_set_data:{//文件导入感知集合
         dialogVisible:false,
-      }
+      },
+      precision_recall:true,//显示准召
+      tps:false,//显示TP等
     }
   },
   created() {
@@ -314,11 +324,104 @@ export default {
     this.getList()
   },
   mounted(){
-    this.$nextTick(() => {
-      this.$refs.singleTable.doLayout();// 解决表格错位
-    });
+    this.layouttable()// 解决表格错位
+  },
+  watch: {
+    precision_recall: {
+      handler(newName, oldName) {
+        this.layouttable()
+        this.$refs.singleTable.doLayout();// 解决表格错
+
+      },
+      immediate: true
+    },
+    tps: {
+      handler(newName, oldName) {
+        this.layouttable()
+        this.$refs.singleTable.doLayout();// 解决表格错
+
+      },
+      immediate: true
+    }
   },
   methods: {
+    stop_a(){
+      console.log('复制');
+    },
+    // 九宫格
+    openDetail(row) {
+      // console.log(row);
+      let self = this
+      let routeUrl = self.$router.resolve({
+        name: 'algorithmRelativePositionPage',//修改场景搜索结果详情页路由地址
+        params: {
+          // id: self.$Base64.encode(JSON.stringify(params))
+          id: self.$Base64.encode(JSON.stringify(row))
+        }
+      })
+      window.open(routeUrl.href, '_blank');
+
+    },
+    // pdf下载
+    pdfdDownload(row) {
+      console.log(row,'pdf');
+      get_kpi_pdf_path(row.kpi_id).then(res=>{
+        console.log(res);
+
+
+      // pdf文件名
+      // let name = row.kpi_task_id+'.pdf'
+      let name =  row.computing_task_id+'.pdf'
+
+      let report_add = process.env.VUE_APP_BASE_API+'/'+res.report_add   //拼接地址pdf
+      const a = document.createElement('a')
+      // 这里是将url转成blob地址，
+      fetch(report_add).then(res => res.blob()).then(blob => { // 将链接地址字符内容转变成blob地址
+        a.href = URL.createObjectURL(blob)
+        a.download = name || '' // 下载文件的名字
+        document.body.appendChild(a)
+        a.click()
+      })
+      })
+
+
+
+    },
+    onCopy(e) {  // 复制成功
+      this.$message({
+        message: this.$t('KPI_management.Copysucceeded'),
+        type: 'success'
+      })
+    },
+    onError(e) { // 复制失败
+      this.$message({
+        message: this.$t('KPI_management.copyfailed'),
+        type: 'error'
+      })
+    },
+    // 剪切板
+    copyToClip(value) {
+      let _this = this
+      // 等待数据写入label
+      setTimeout(() => {
+        _this.$copyText(value).then(function (e) {
+          // alert('Copied')
+          _this.$message({
+            message: this.$t('KPI_management.Copysucceeded'),
+            type: 'success'
+          });
+          console.log(e)
+        }, function (e) {
+          // alert('Can not copy')
+          console.log(e)
+        })
+      }, 0);
+    },
+    layouttable(){
+      this.$nextTick(() => {
+        this.$refs.singleTable.doLayout();// 解决表格错
+      });
+    },
     openExportBox(id,row){
       this.$alert('数据导出为csv格式文件', '数据导出', {
         confirmButtonText: '导 出',
@@ -752,7 +855,7 @@ export default {
       this.$message(this.$t('KPI_management.Corresponding_file')+'：'+val.data_file_name);
 
     },
-  // 过滤 布尔值返回
+    // 过滤 布尔值返回
     filterHandler(value, row, column) {
       let istrue = false
       this.multipleSelection.forEach(item => {
@@ -924,7 +1027,10 @@ export default {
         // this.relativeDataProps.dialogVisible = true
         if (this.multipleSelection.length == 1) {
           this.relativeDataProps.computing_task_id = this.multipleSelection[0].computing_task_id
-          this.relativeDataProps.dialogVisible = true
+          // this.relativeDataProps.dialogVisible = true
+          // 新标签页打开
+          this.openDetail(this.relativeDataProps)
+
         }else{
           this.$message({
             message: '位置对比需要只勾选一个父任务',

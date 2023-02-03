@@ -16,6 +16,8 @@ import algorithmAndalgorithmList from '@/views/KPI/kpiAndalgorithm/algorithmAnda
 import algorithmalgorithm from '@/views/KPI/algorithm/registry.vue'
 import algorithmPerceptionToPerform from '@/views/KPI/algorithmPerceptionToPerform/perform.vue'
 import algorithmPerceptionResult from '@/views/KPI/algorithmPerceptionResult/results.vue'
+import algorithmRelativePositionPage from '@/views/KPI/algorithmPerceptionResult/RelativePositionPage.vue'
+
 
 const KPInew = {
   path: '/kpiMeasurement',
@@ -66,6 +68,13 @@ const KPInew = {
       name: 'algorithmPerceptionResult',
       hidden: false,
       meta: { title: 'algorithmPerceptionResult', roles: ['研发','销售'], noCache: true }
+    },
+    {
+      path: 'algorithmRelativePositionPage/:id',//九宫格
+      component: algorithmRelativePositionPage,
+      name: 'algorithmRelativePositionPage',
+      hidden: false,
+      meta: { title: 'algorithmRelativePositionPage', roles: ['研发','销售'], noCache: true }
     },
   ]
 }

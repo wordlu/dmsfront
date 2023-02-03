@@ -339,7 +339,7 @@ export function simple_perception_set(params) {
 // /api/ld_kpi_algorithms/perception_set_kpi_results/517/grid_position_index?obj_class=All&x_plus=12&x_minus=7&y_plus=1&y_minus=1
 export function getRelative_Position(params) {
   return request({
-    url: `/api/ld_kpi_algorithms/perception_set_kpi_results/${params.computing_task_id}/grid_position_index`,
+    url: `/api/ld_kpi_algorithms/perception_set_kpi_results/${params.computing_task_id}/grid_position_index?y_plus=2&y_minus=2`,
     method: "GET",
     params
   });
@@ -382,6 +382,15 @@ export function kpis_rtk_size() {
 export function get_kpi_log_path(id) {
   return request({
     url: `/api/ld_kpi_algorithms/algorithm_exec_tasks/${id}/log_path`,
+    method: "GET",
+  });
+}
+
+
+// kpi下载id换地址
+export function get_kpi_pdf_path(kpi_id) {
+  return request({
+    url: `/api/ld_kpi/kpis/${kpi_id}`,
     method: "GET",
   });
 }
