@@ -365,11 +365,11 @@ export default {
         console.log(res);
 
 
-              // pdf文件名
+      // pdf文件名
       // let name = row.kpi_task_id+'.pdf'
       let name =  row.computing_task_id+'.pdf'
 
-      let report_add = process.env.VUE_APP_BASE_API+'/'+res.report_add
+      let report_add = process.env.VUE_APP_BASE_API+'/'+res.report_add   //拼接地址pdf
       const a = document.createElement('a')
       // 这里是将url转成blob地址，
       fetch(report_add).then(res => res.blob()).then(blob => { // 将链接地址字符内容转变成blob地址

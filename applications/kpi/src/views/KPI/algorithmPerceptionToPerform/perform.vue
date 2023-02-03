@@ -600,7 +600,7 @@ export default {
       // console.log(row);
       // arr = row.algorithm_result_path.split('/');
       //
-      let report_add = process.env.VUE_APP_BASE_API+'/' +row.algorithm_result_path
+      let report_add = process.env.VUE_APP_BASE_API+'/' +row.algorithm_result_path  //bag包下载
       // console.log(process.env.VUE_APP_BASE_API,'process.env.VUE_APP_BASE_API')
       console.log(report_add);
       // window.open(report_add)
@@ -621,8 +621,8 @@ export default {
       let name = row.computing_task_id+'.log'
 
       get_kpi_log_path(row.computing_task_id).then(res=>{
-
-        let report_add = process.env.VUE_APP_BASE_API+'/' +res.log_path
+        // let report_add = process.env.VUE_APP_BASE_API+'/ld_kpi_algorithm_statics' +row.log_path
+        let report_add = process.env.VUE_APP_BASE_API+'/' +res.log_path //拼接bag包
 
         const a = document.createElement('a')
         // 这里是将url转成blob地址，
