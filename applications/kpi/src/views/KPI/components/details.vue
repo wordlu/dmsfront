@@ -211,7 +211,7 @@ export default {
               this.camera = camera
             })
             await get_kpi_pdf_path(res.data[i].kpi_task_id).then(res=>{
-              lidar = res.dut_point_cloud_video_path
+              lidar = process.env.VUE_APP_BASE_API+''+res.dut_point_cloud_video_path
             })
           }
           this.labelData.forEach(async (items,indexs) => {
