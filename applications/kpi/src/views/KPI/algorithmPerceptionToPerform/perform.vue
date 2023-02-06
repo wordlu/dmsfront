@@ -54,12 +54,12 @@
                       {{$t('KPI_management.AlgorithmExecution')}}:<span class="red">{{scope.row.algorithm_task_count.exception_count}}</span>/<span
                         class="green">{{scope.row.algorithm_task_count.finished_count}}</span>/<span
                         class="Processing">{{scope.row.algorithm_task_count.processing_count}}</span>/<span
-                        class="blue">{{scope.row.algorithm_task_count.created_count}}</span><br />
+                        class="blue">{{scope.row.algorithm_task_count.created_count+scope.row.algorithm_task_count.canceled_count}}</span><br />
                       <!-- kpi测评 -->
                       {{$t('KPI_management.KPIExecution')}}:<span class="red">{{scope.row.kpi_task_count.exception_count}}</span>/<span
                         class="green">{{scope.row.kpi_task_count.finished_count}}</span>/<span
                         class="Processing">{{scope.row.kpi_task_count.processing_count}}</span>/<span
-                        class="blue">{{scope.row.kpi_task_count.created_count}}</span>
+                        class="blue">{{scope.row.kpi_task_count.created_count+scope.row.kpi_task_count.canceled_count}}</span>
                     </span>
                   </el-col>
                   <!--3 开始时间耗时 -->
