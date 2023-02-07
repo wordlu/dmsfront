@@ -130,6 +130,10 @@
       </el-select>
       <!-- 5、将文件导入感知集合 -->
       <el-button   type="primary"  size="mini" @click="handleImport_file_perception_set()" >{{$t('KPI_management.Import_file_perception_set')}}</el-button>
+      <!-- 下载结果-本页集合列表-->
+      <el-button type="success" size="mini" @click="openExportBoxDownloadSet()" > {{$store.getters.language === 'zh'?'下载结果-本页集合列表':'Download results – – sets list on this page'}}</el-button>
+      <!--下载结果-文件结果列表 -->
+      <el-button type="success" size="mini" @click="openExportBoxDownloadFile()" > {{$store.getters.language === 'zh'?'下载结果-文件结果列表':'Download results - fifile results list'}}</el-button>
       <!-- 列表 -->
       <div>
         <el-table  indent="20" :data="tableData" :highlight-current-row="true" @current-change="handlecurrentRowChange" row-key="computing_task_id" border style="width: 100%" lazy :expand-row-keys="expands" @expand-change="expandSelect" height="650"
@@ -530,6 +534,230 @@ export default {
         }
       });
     },
+    openExportBoxDownloadSet(){
+      this.$alert('数据导出为csv格式文件', '数据导出', {
+        confirmButtonText: '导 出',
+        callback: action => {
+          console.log(action,'action')
+          if(action == 'cancel'){
+
+          }else if(action == 'confirm'){
+
+
+            this.search_params.offset = (this.currentPage - 1) * this.pageSize
+            this.search_params.limit = this.pageSize
+            perception_set_kpi_results_list(this.search_params).then(res=>{
+              // res.forEach(item => {
+              //   if (!item.data_file_name) {
+              //     item.data_file_name= this.$t('KPI_management.No_files')
+              //   }
+
+              // });
+              let heads = ['algorithm_name', 'perception_set_name','data_file_name',"duration_s",
+              'kpi/alls/f1_score','kpi/alls/fn','kpi/alls/fp','kpi/alls/idsw','kpi/alls/precision','kpi/alls/recall','kpi/alls/tp',
+              'kpi/car/f1_score','kpi/car/fn','kpi/car/fp','kpi/car/idsw','kpi/car/precision','kpi/car/recall','kpi/car/tp',
+              'kpi/cyclist/f1_score','kpi/cyclist/fn','kpi/cyclist/fp','kpi/cyclist/idsw','kpi/cyclist/precision','kpi/cyclist/recall','kpi/cyclist/tp',
+              'kpi/motorcycle/f1_score','kpi/motorcycle/fn','kpi/motorcycle/fp','kpi/motorcycle/idsw','kpi/motorcycle/precision','kpi/motorcycle/recall','kpi/motorcycle/tp',
+              'kpi/pedestrian/f1_score','kpi/pedestrian/fn','kpi/pedestrian/fp','kpi/pedestrian/idsw','kpi/pedestrian/precision','kpi/pedestrian/recall','kpi/pedestrian/tp',
+              'kpi/truck/f1_score','kpi/truck/fn','kpi/truck/fp','kpi/truck/idsw','kpi/truck/precision','kpi/truck/recall','kpi/truck/tp',
+              'kpi/van/f1_score','kpi/van/fn','kpi/van/fp','kpi/van/idsw','kpi/van/precision','kpi/van/recall','kpi/van/tp'
+              ]  // csv表格的头部
+              let csvData = []    // csv表格的内容
+              let arrNew = res.results
+              console.log(res,'数据');
+              for(let i=0; i<arrNew.length; i++) {
+
+                let obj = arrNew[i];    // 每行都是obj
+                csvData.push({
+                  [heads[0]]: obj.algorithm_name,
+                  [heads[1]]: obj.perception_set_name,
+                  [heads[2]]: obj.data_file_name,
+                  [heads[3]]: obj.duration_s,
+                  //alls
+                  [heads[4]]: obj.kpi_indexs.alls?obj.kpi_indexs.alls.f1_score:'',
+                  [heads[5]]: obj.kpi_indexs.alls?obj.kpi_indexs.alls.fn:'',
+                  [heads[6]]: obj.kpi_indexs.alls?obj.kpi_indexs.alls.fp:'',
+                  [heads[7]]: obj.kpi_indexs.alls?obj.kpi_indexs.alls.idsw:'',
+                  [heads[8]]: obj.kpi_indexs.alls?obj.kpi_indexs.alls.precision:'',
+                  [heads[9]]: obj.kpi_indexs.alls?obj.kpi_indexs.alls.recall:'',
+                  [heads[10]]: obj.kpi_indexs.alls?obj.kpi_indexs.alls.tp:'',
+                  //car
+                  [heads[11]]: obj.kpi_indexs.car?obj.kpi_indexs.car.f1_score:'',
+                  [heads[12]]: obj.kpi_indexs.car?obj.kpi_indexs.car.fn:'',
+                  [heads[13]]: obj.kpi_indexs.car?obj.kpi_indexs.car.fp:'',
+                  [heads[14]]: obj.kpi_indexs.car?obj.kpi_indexs.car.idsw:'',
+                  [heads[15]]: obj.kpi_indexs.car?obj.kpi_indexs.car.precision:'',
+                  [heads[16]]: obj.kpi_indexs.car?obj.kpi_indexs.car.recall:'',
+                  [heads[17]]: obj.kpi_indexs.car?obj.kpi_indexs.car.tp:'',
+                  //cyclist
+                  [heads[18]]: obj.kpi_indexs.cyclist?obj.kpi_indexs.cyclist.f1_score:'',
+                  [heads[19]]: obj.kpi_indexs.cyclist?obj.kpi_indexs.cyclist.fn:'',
+                  [heads[20]]: obj.kpi_indexs.cyclist?obj.kpi_indexs.cyclist.fp:'',
+                  [heads[21]]: obj.kpi_indexs.cyclist?obj.kpi_indexs.cyclist.idsw:'',
+                  [heads[22]]: obj.kpi_indexs.cyclist?obj.kpi_indexs.cyclist.precision:'',
+                  [heads[23]]: obj.kpi_indexs.cyclist?obj.kpi_indexs.cyclist.recall:'',
+                  [heads[24]]: obj.kpi_indexs.cyclist?obj.kpi_indexs.cyclist.tp:'',
+                  //motorcycle
+                  [heads[25]]: obj.kpi_indexs.motorcycle?obj.kpi_indexs.motorcycle.f1_score:'',
+                  [heads[26]]: obj.kpi_indexs.motorcycle?obj.kpi_indexs.motorcycle.fn:'',
+                  [heads[27]]: obj.kpi_indexs.motorcycle?obj.kpi_indexs.motorcycle.fp:'',
+                  [heads[28]]: obj.kpi_indexs.motorcycle?obj.kpi_indexs.motorcycle.idsw:'',
+                  [heads[29]]: obj.kpi_indexs.motorcycle?obj.kpi_indexs.motorcycle.precision:'',
+                  [heads[30]]: obj.kpi_indexs.motorcycle?obj.kpi_indexs.motorcycle.recall:'',
+                  [heads[31]]: obj.kpi_indexs.motorcycle?obj.kpi_indexs.motorcycle.tp:'',
+                  //pedestrian
+                  [heads[32]]: obj.kpi_indexs.pedestrian?obj.kpi_indexs.pedestrian.f1_score:'',
+                  [heads[33]]: obj.kpi_indexs.pedestrian?obj.kpi_indexs.pedestrian.fn:'',
+                  [heads[34]]: obj.kpi_indexs.pedestrian?obj.kpi_indexs.pedestrian.fp:'',
+                  [heads[35]]: obj.kpi_indexs.pedestrian?obj.kpi_indexs.pedestrian.idsw:'',
+                  [heads[36]]: obj.kpi_indexs.pedestrian?obj.kpi_indexs.pedestrian.precision:'',
+                  [heads[37]]: obj.kpi_indexs.pedestrian?obj.kpi_indexs.pedestrian.recall:'',
+                  [heads[38]]: obj.kpi_indexs.pedestrian?obj.kpi_indexs.pedestrian.tp:'',
+                  //truck
+                  [heads[39]]: obj.kpi_indexs.truck?obj.kpi_indexs.truck.f1_score:'',
+                  [heads[40]]: obj.kpi_indexs.truck?obj.kpi_indexs.truck.fn:'',
+                  [heads[41]]: obj.kpi_indexs.truck?obj.kpi_indexs.truck.fp:'',
+                  [heads[42]]: obj.kpi_indexs.truck?obj.kpi_indexs.truck.idsw:'',
+                  [heads[43]]: obj.kpi_indexs.truck?obj.kpi_indexs.truck.precision:'',
+                  [heads[44]]: obj.kpi_indexs.truck?obj.kpi_indexs.truck.recall:'',
+                  [heads[45]]: obj.kpi_indexs.truck?obj.kpi_indexs.truck.tp:'',
+                  //van
+                  [heads[46]]: obj.kpi_indexs.van?obj.kpi_indexs.van.f1_score:'',
+                  [heads[47]]: obj.kpi_indexs.van?obj.kpi_indexs.van.fn:'',
+                  [heads[48]]: obj.kpi_indexs.van?obj.kpi_indexs.van.fp:'',
+                  [heads[49]]: obj.kpi_indexs.van?obj.kpi_indexs.van.idsw:'',
+                  [heads[50]]: obj.kpi_indexs.van?obj.kpi_indexs.van.precision:'',
+                  [heads[51]]: obj.kpi_indexs.van?obj.kpi_indexs.van.recall:'',
+                  [heads[52]]: obj.kpi_indexs.van?obj.kpi_indexs.van.tp:'',
+                })
+                console.log(csvData,'csvData1111')
+              }
+              // 导出csv文件:
+              CsvExportor.downloadCsv(
+                csvData,
+                { header: heads },
+                'results_list'+(this.search_params.offset+1)+'-'+(this.search_params.offset+this.pageSize)+'.csv'
+              )
+            }).catch(err=>{
+              console.log(err)
+            })
+          }
+
+        }
+      });
+    },
+    openExportBoxDownloadFile(){
+      this.$alert('数据导出为csv格式文件', '数据导出', {
+        confirmButtonText: '导 出',
+        callback: action => {
+          console.log(action,'action')
+          if(action == 'cancel'){
+
+          }else if(action == 'confirm'){
+
+
+            this.search_params.offset = (this.currentPage - 1) * this.pageSize
+            this.search_params.limit = this.pageSize
+            perception_set_kpi_results_list(this.search_params).then(res=>{
+              // res.forEach(item => {
+              //   if (!item.data_file_name) {
+              //     item.data_file_name= this.$t('KPI_management.No_files')
+              //   }
+
+              // });
+              let heads = ['algorithm_name', 'perception_set_name','data_file_name',"duration_s",
+              'kpi/alls/f1_score','kpi/alls/fn','kpi/alls/fp','kpi/alls/idsw','kpi/alls/precision','kpi/alls/recall','kpi/alls/tp',
+              'kpi/car/f1_score','kpi/car/fn','kpi/car/fp','kpi/car/idsw','kpi/car/precision','kpi/car/recall','kpi/car/tp',
+              'kpi/cyclist/f1_score','kpi/cyclist/fn','kpi/cyclist/fp','kpi/cyclist/idsw','kpi/cyclist/precision','kpi/cyclist/recall','kpi/cyclist/tp',
+              'kpi/motorcycle/f1_score','kpi/motorcycle/fn','kpi/motorcycle/fp','kpi/motorcycle/idsw','kpi/motorcycle/precision','kpi/motorcycle/recall','kpi/motorcycle/tp',
+              'kpi/pedestrian/f1_score','kpi/pedestrian/fn','kpi/pedestrian/fp','kpi/pedestrian/idsw','kpi/pedestrian/precision','kpi/pedestrian/recall','kpi/pedestrian/tp',
+              'kpi/truck/f1_score','kpi/truck/fn','kpi/truck/fp','kpi/truck/idsw','kpi/truck/precision','kpi/truck/recall','kpi/truck/tp',
+              'kpi/van/f1_score','kpi/van/fn','kpi/van/fp','kpi/van/idsw','kpi/van/precision','kpi/van/recall','kpi/van/tp'
+              ]  // csv表格的头部
+              let csvData = []    // csv表格的内容
+              let arrNew = res.results
+              console.log(res,'数据');
+              for(let i=0; i<arrNew.length; i++) {
+
+                let obj = arrNew[i];    // 每行都是obj
+                csvData.push({
+                  [heads[0]]: obj.algorithm_name,
+                  [heads[1]]: obj.perception_set_name,
+                  [heads[2]]: obj.data_file_name,
+                  [heads[3]]: obj.duration_s,
+                  //alls
+                  [heads[4]]: obj.kpi_indexs.alls?obj.kpi_indexs.alls.f1_score:'',
+                  [heads[5]]: obj.kpi_indexs.alls?obj.kpi_indexs.alls.fn:'',
+                  [heads[6]]: obj.kpi_indexs.alls?obj.kpi_indexs.alls.fp:'',
+                  [heads[7]]: obj.kpi_indexs.alls?obj.kpi_indexs.alls.idsw:'',
+                  [heads[8]]: obj.kpi_indexs.alls?obj.kpi_indexs.alls.precision:'',
+                  [heads[9]]: obj.kpi_indexs.alls?obj.kpi_indexs.alls.recall:'',
+                  [heads[10]]: obj.kpi_indexs.alls?obj.kpi_indexs.alls.tp:'',
+                  //car
+                  [heads[11]]: obj.kpi_indexs.car?obj.kpi_indexs.car.f1_score:'',
+                  [heads[12]]: obj.kpi_indexs.car?obj.kpi_indexs.car.fn:'',
+                  [heads[13]]: obj.kpi_indexs.car?obj.kpi_indexs.car.fp:'',
+                  [heads[14]]: obj.kpi_indexs.car?obj.kpi_indexs.car.idsw:'',
+                  [heads[15]]: obj.kpi_indexs.car?obj.kpi_indexs.car.precision:'',
+                  [heads[16]]: obj.kpi_indexs.car?obj.kpi_indexs.car.recall:'',
+                  [heads[17]]: obj.kpi_indexs.car?obj.kpi_indexs.car.tp:'',
+                  //cyclist
+                  [heads[18]]: obj.kpi_indexs.cyclist?obj.kpi_indexs.cyclist.f1_score:'',
+                  [heads[19]]: obj.kpi_indexs.cyclist?obj.kpi_indexs.cyclist.fn:'',
+                  [heads[20]]: obj.kpi_indexs.cyclist?obj.kpi_indexs.cyclist.fp:'',
+                  [heads[21]]: obj.kpi_indexs.cyclist?obj.kpi_indexs.cyclist.idsw:'',
+                  [heads[22]]: obj.kpi_indexs.cyclist?obj.kpi_indexs.cyclist.precision:'',
+                  [heads[23]]: obj.kpi_indexs.cyclist?obj.kpi_indexs.cyclist.recall:'',
+                  [heads[24]]: obj.kpi_indexs.cyclist?obj.kpi_indexs.cyclist.tp:'',
+                  //motorcycle
+                  [heads[25]]: obj.kpi_indexs.motorcycle?obj.kpi_indexs.motorcycle.f1_score:'',
+                  [heads[26]]: obj.kpi_indexs.motorcycle?obj.kpi_indexs.motorcycle.fn:'',
+                  [heads[27]]: obj.kpi_indexs.motorcycle?obj.kpi_indexs.motorcycle.fp:'',
+                  [heads[28]]: obj.kpi_indexs.motorcycle?obj.kpi_indexs.motorcycle.idsw:'',
+                  [heads[29]]: obj.kpi_indexs.motorcycle?obj.kpi_indexs.motorcycle.precision:'',
+                  [heads[30]]: obj.kpi_indexs.motorcycle?obj.kpi_indexs.motorcycle.recall:'',
+                  [heads[31]]: obj.kpi_indexs.motorcycle?obj.kpi_indexs.motorcycle.tp:'',
+                  //pedestrian
+                  [heads[32]]: obj.kpi_indexs.pedestrian?obj.kpi_indexs.pedestrian.f1_score:'',
+                  [heads[33]]: obj.kpi_indexs.pedestrian?obj.kpi_indexs.pedestrian.fn:'',
+                  [heads[34]]: obj.kpi_indexs.pedestrian?obj.kpi_indexs.pedestrian.fp:'',
+                  [heads[35]]: obj.kpi_indexs.pedestrian?obj.kpi_indexs.pedestrian.idsw:'',
+                  [heads[36]]: obj.kpi_indexs.pedestrian?obj.kpi_indexs.pedestrian.precision:'',
+                  [heads[37]]: obj.kpi_indexs.pedestrian?obj.kpi_indexs.pedestrian.recall:'',
+                  [heads[38]]: obj.kpi_indexs.pedestrian?obj.kpi_indexs.pedestrian.tp:'',
+                  //truck
+                  [heads[39]]: obj.kpi_indexs.truck?obj.kpi_indexs.truck.f1_score:'',
+                  [heads[40]]: obj.kpi_indexs.truck?obj.kpi_indexs.truck.fn:'',
+                  [heads[41]]: obj.kpi_indexs.truck?obj.kpi_indexs.truck.fp:'',
+                  [heads[42]]: obj.kpi_indexs.truck?obj.kpi_indexs.truck.idsw:'',
+                  [heads[43]]: obj.kpi_indexs.truck?obj.kpi_indexs.truck.precision:'',
+                  [heads[44]]: obj.kpi_indexs.truck?obj.kpi_indexs.truck.recall:'',
+                  [heads[45]]: obj.kpi_indexs.truck?obj.kpi_indexs.truck.tp:'',
+                  //van
+                  [heads[46]]: obj.kpi_indexs.van?obj.kpi_indexs.van.f1_score:'',
+                  [heads[47]]: obj.kpi_indexs.van?obj.kpi_indexs.van.fn:'',
+                  [heads[48]]: obj.kpi_indexs.van?obj.kpi_indexs.van.fp:'',
+                  [heads[49]]: obj.kpi_indexs.van?obj.kpi_indexs.van.idsw:'',
+                  [heads[50]]: obj.kpi_indexs.van?obj.kpi_indexs.van.precision:'',
+                  [heads[51]]: obj.kpi_indexs.van?obj.kpi_indexs.van.recall:'',
+                  [heads[52]]: obj.kpi_indexs.van?obj.kpi_indexs.van.tp:'',
+                })
+                console.log(csvData,'csvData1111')
+              }
+              // 导出csv文件:
+              CsvExportor.downloadCsv(
+                csvData,
+                { header: heads },
+                'results_list'+(this.search_params.offset+1)+'-'+(this.search_params.offset+this.pageSize)+'.csv'
+              )
+            }).catch(err=>{
+              console.log(err)
+            })
+          }
+
+        }
+      });
+    },
     // 感知集合 KPI 结果查询
     searchLoadlist(){
       // 浮点数转换
@@ -831,7 +1059,6 @@ export default {
       }
 
       if (this.multipleSelection.length>0) {
-
         let checkedCurrentRowISParents = false
         this.multipleSelection.forEach((item,index)=>{
           if (item.computing_task_id == this.currentRow.pantent_computing_task_id) {
