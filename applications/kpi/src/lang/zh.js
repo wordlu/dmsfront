@@ -400,7 +400,7 @@ export default {
     CorrectlyIdentify:'正确识别',
     GTGreenBox:'真值GT为绿色框',
     DUTBlueBox:'被测DUT为蓝色框',
-    MissingTNRedBox:"漏识别TN为红色框",
+    MissingFNRedBox:"漏识别FN为红色框",
     IncorrectFRPurpleBox:'误识别FP为紫色框',
     legend:'图例',
     play:'重新开始',
