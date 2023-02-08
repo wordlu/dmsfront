@@ -534,6 +534,7 @@ export default {
         }
       });
     },
+    // 本页集合下载
     openExportBoxDownloadSet(){
       this.$alert('数据导出为csv格式文件', '数据导出', {
         confirmButtonText: '导 出',
@@ -571,7 +572,7 @@ export default {
                 csvData.push({
                   [heads[0]]: obj.algorithm_name,
                   [heads[1]]: obj.perception_set_name,
-                  [heads[2]]: obj.data_file_name,
+                  [heads[2]]: obj.data_file_name?obj.data_file_name:'',
                   [heads[3]]: obj.duration_s,
                   //alls
                   [heads[4]]: obj.kpi_indexs.alls?obj.kpi_indexs.alls.f1_score:'',
@@ -630,7 +631,7 @@ export default {
                   [heads[51]]: obj.kpi_indexs.van?obj.kpi_indexs.van.recall:'',
                   [heads[52]]: obj.kpi_indexs.van?obj.kpi_indexs.van.tp:'',
                 })
-                console.log(csvData,'csvData1111')
+
               }
               // 导出csv文件:
               CsvExportor.downloadCsv(
@@ -646,6 +647,7 @@ export default {
         }
       });
     },
+    //文件结果列表
     openExportBoxDownloadFile(){
       this.$alert('数据导出为csv格式文件', '数据导出', {
         confirmButtonText: '导 出',
@@ -654,11 +656,11 @@ export default {
           if(action == 'cancel'){
 
           }else if(action == 'confirm'){
-
-
             this.search_params.offset = (this.currentPage - 1) * this.pageSize
             this.search_params.limit = this.pageSize
-            perception_set_kpi_results_list(this.search_params).then(res=>{
+            let params = this.search_params
+            params.include_subtasks = true
+            perception_set_kpi_results_list(params).then(res=>{
               // res.forEach(item => {
               //   if (!item.data_file_name) {
               //     item.data_file_name= this.$t('KPI_management.No_files')
@@ -683,7 +685,7 @@ export default {
                 csvData.push({
                   [heads[0]]: obj.algorithm_name,
                   [heads[1]]: obj.perception_set_name,
-                  [heads[2]]: obj.data_file_name,
+                  [heads[2]]: obj.data_file_name?obj.data_file_name:'',
                   [heads[3]]: obj.duration_s,
                   //alls
                   [heads[4]]: obj.kpi_indexs.alls?obj.kpi_indexs.alls.f1_score:'',
@@ -742,13 +744,90 @@ export default {
                   [heads[51]]: obj.kpi_indexs.van?obj.kpi_indexs.van.recall:'',
                   [heads[52]]: obj.kpi_indexs.van?obj.kpi_indexs.van.tp:'',
                 })
-                console.log(csvData,'csvData1111')
+
+                console.log(arrNew[i].subtasks,'数据循环 subtasks');
+
+                // load subtasks 子任务写入
+                  for(let x=0; x<arrNew[i].subtasks.length; x++) {
+
+                    let subtasks_obj = arrNew[i].subtasks[x];
+                    // console.log(subtasks_obj.data_file_name);
+                    // console.log(subtasks_obj,'subtasks_obj');
+                        // subtasks 写入行
+                    csvData.push({
+                      [heads[0]]: subtasks_obj.algorithm_name,
+                      // [heads[1]]: subtasks_obj.perception_set_name,
+                      [heads[1]]: subtasks_obj.data_file_tags_cn,
+                      [heads[2]]: subtasks_obj.data_file_name?subtasks_obj.data_file_name:'',
+                      [heads[3]]: subtasks_obj.duration_s,
+                      //alls
+                      [heads[4]]: subtasks_obj.kpi_indexs.alls?subtasks_obj.kpi_indexs.alls.f1_score:'',
+                      [heads[5]]: subtasks_obj.kpi_indexs.alls?subtasks_obj.kpi_indexs.alls.fn:'',
+                      [heads[6]]: subtasks_obj.kpi_indexs.alls?subtasks_obj.kpi_indexs.alls.fp:'',
+                      [heads[7]]: subtasks_obj.kpi_indexs.alls?subtasks_obj.kpi_indexs.alls.idsw:'',
+                      [heads[8]]: subtasks_obj.kpi_indexs.alls?subtasks_obj.kpi_indexs.alls.precision:'',
+                      [heads[9]]: subtasks_obj.kpi_indexs.alls?subtasks_obj.kpi_indexs.alls.recall:'',
+                      [heads[10]]: subtasks_obj.kpi_indexs.alls?subtasks_obj.kpi_indexs.alls.tp:'',
+                      //car
+                      [heads[11]]: subtasks_obj.kpi_indexs.car?subtasks_obj.kpi_indexs.car.f1_score:'',
+                      [heads[12]]: subtasks_obj.kpi_indexs.car?subtasks_obj.kpi_indexs.car.fn:'',
+                      [heads[13]]: subtasks_obj.kpi_indexs.car?subtasks_obj.kpi_indexs.car.fp:'',
+                      [heads[14]]: subtasks_obj.kpi_indexs.car?subtasks_obj.kpi_indexs.car.idsw:'',
+                      [heads[15]]: subtasks_obj.kpi_indexs.car?subtasks_obj.kpi_indexs.car.precision:'',
+                      [heads[16]]: subtasks_obj.kpi_indexs.car?subtasks_obj.kpi_indexs.car.recall:'',
+                      [heads[17]]: subtasks_obj.kpi_indexs.car?subtasks_obj.kpi_indexs.car.tp:'',
+                      //cyclist
+                      [heads[18]]: subtasks_obj.kpi_indexs.cyclist?subtasks_obj.kpi_indexs.cyclist.f1_score:'',
+                      [heads[19]]: subtasks_obj.kpi_indexs.cyclist?subtasks_obj.kpi_indexs.cyclist.fn:'',
+                      [heads[20]]: subtasks_obj.kpi_indexs.cyclist?subtasks_obj.kpi_indexs.cyclist.fp:'',
+                      [heads[21]]: subtasks_obj.kpi_indexs.cyclist?subtasks_obj.kpi_indexs.cyclist.idsw:'',
+                      [heads[22]]: subtasks_obj.kpi_indexs.cyclist?subtasks_obj.kpi_indexs.cyclist.precision:'',
+                      [heads[23]]: subtasks_obj.kpi_indexs.cyclist?subtasks_obj.kpi_indexs.cyclist.recall:'',
+                      [heads[24]]: subtasks_obj.kpi_indexs.cyclist?subtasks_obj.kpi_indexs.cyclist.tp:'',
+                      //motorcycle
+                      [heads[25]]: subtasks_obj.kpi_indexs.motorcycle?subtasks_obj.kpi_indexs.motorcycle.f1_score:'',
+                      [heads[26]]: subtasks_obj.kpi_indexs.motorcycle?subtasks_obj.kpi_indexs.motorcycle.fn:'',
+                      [heads[27]]: subtasks_obj.kpi_indexs.motorcycle?subtasks_obj.kpi_indexs.motorcycle.fp:'',
+                      [heads[28]]: subtasks_obj.kpi_indexs.motorcycle?subtasks_obj.kpi_indexs.motorcycle.idsw:'',
+                      [heads[29]]: subtasks_obj.kpi_indexs.motorcycle?subtasks_obj.kpi_indexs.motorcycle.precision:'',
+                      [heads[30]]: subtasks_obj.kpi_indexs.motorcycle?subtasks_obj.kpi_indexs.motorcycle.recall:'',
+                      [heads[31]]: subtasks_obj.kpi_indexs.motorcycle?subtasks_obj.kpi_indexs.motorcycle.tp:'',
+                      //pedestrian
+                      [heads[32]]: subtasks_obj.kpi_indexs.pedestrian?subtasks_obj.kpi_indexs.pedestrian.f1_score:'',
+                      [heads[33]]: subtasks_obj.kpi_indexs.pedestrian?subtasks_obj.kpi_indexs.pedestrian.fn:'',
+                      [heads[34]]: subtasks_obj.kpi_indexs.pedestrian?subtasks_obj.kpi_indexs.pedestrian.fp:'',
+                      [heads[35]]: subtasks_obj.kpi_indexs.pedestrian?subtasks_obj.kpi_indexs.pedestrian.idsw:'',
+                      [heads[36]]: subtasks_obj.kpi_indexs.pedestrian?subtasks_obj.kpi_indexs.pedestrian.precision:'',
+                      [heads[37]]: subtasks_obj.kpi_indexs.pedestrian?subtasks_obj.kpi_indexs.pedestrian.recall:'',
+                      [heads[38]]: subtasks_obj.kpi_indexs.pedestrian?subtasks_obj.kpi_indexs.pedestrian.tp:'',
+                      //truck
+                      [heads[39]]: subtasks_obj.kpi_indexs.truck?subtasks_obj.kpi_indexs.truck.f1_score:'',
+                      [heads[40]]: subtasks_obj.kpi_indexs.truck?subtasks_obj.kpi_indexs.truck.fn:'',
+                      [heads[41]]: subtasks_obj.kpi_indexs.truck?subtasks_obj.kpi_indexs.truck.fp:'',
+                      [heads[42]]: subtasks_obj.kpi_indexs.truck?subtasks_obj.kpi_indexs.truck.idsw:'',
+                      [heads[43]]: subtasks_obj.kpi_indexs.truck?subtasks_obj.kpi_indexs.truck.precision:'',
+                      [heads[44]]: subtasks_obj.kpi_indexs.truck?subtasks_obj.kpi_indexs.truck.recall:'',
+                      [heads[45]]: subtasks_obj.kpi_indexs.truck?subtasks_obj.kpi_indexs.truck.tp:'',
+                      //van
+                      [heads[46]]: subtasks_obj.kpi_indexs.van?subtasks_obj.kpi_indexs.van.f1_score:'',
+                      [heads[47]]: subtasks_obj.kpi_indexs.van?subtasks_obj.kpi_indexs.van.fn:'',
+                      [heads[48]]: subtasks_obj.kpi_indexs.van?subtasks_obj.kpi_indexs.van.fp:'',
+                      [heads[49]]: subtasks_obj.kpi_indexs.van?subtasks_obj.kpi_indexs.van.idsw:'',
+                      [heads[50]]: subtasks_obj.kpi_indexs.van?subtasks_obj.kpi_indexs.van.precision:'',
+                      [heads[51]]: subtasks_obj.kpi_indexs.van?subtasks_obj.kpi_indexs.van.recall:'',
+                      [heads[52]]: subtasks_obj.kpi_indexs.van?subtasks_obj.kpi_indexs.van.tp:'',
+                    })
+                    // console.log(csvData);
+
+                  }
+
+
               }
               // 导出csv文件:
               CsvExportor.downloadCsv(
                 csvData,
                 { header: heads },
-                'results_list'+(this.search_params.offset+1)+'-'+(this.search_params.offset+this.pageSize)+'.csv'
+                'results_list'+(this.search_params.offset+1)+'-'+(this.search_params.offset+this.pageSize)+'_all_file.csv'
               )
             }).catch(err=>{
               console.log(err)
