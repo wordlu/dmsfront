@@ -10,7 +10,6 @@ import mainApp from '@/App.vue'
 import layout from '@/layout'
 
 import createNewKpi from '@/views/KPI/createKPI/index.vue'
-import filechoose from '@/views/KPI/createKPI/filechoose.vue'
 import tasks from '@/views/perceptionTraining/kpiAndalgorithm/index.vue'
 import algorithmalgorithm from '@/views/KPI/algorithm/index.vue'
 
@@ -27,22 +26,6 @@ const Perception_trainingMgt = {
     icon: 'perceptionTraining'
   },
   children: [
-    {
-      path: 'createNewKpi',
-      component: createNewKpi,
-      name: 'createNewKpi',
-      hidden:true,
-      redirect: '/PerceptionTraining/createNewKpi/filechoose',
-      meta: { title: 'createNewKpi', roles: ['研发','销售'], noCache: true },
-      children:[
-        {
-          path: 'filechoose',
-          component: filechoose,
-          name: 'filechoose',
-          meta: { title: 'filechoose', roles: ['研发','销售'], noCache: true },
-        }
-      ]
-    },
     {
       path: 'algorithmalgorithm',//算法注册表
       component: algorithmalgorithm,
