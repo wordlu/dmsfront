@@ -748,6 +748,8 @@ export default {
       }).catch(err=>{
         console.log(err)
       })
+      this.$refs.singleTable.doLayout();// 解决表格错
+
     },
     search(){
       this.currentPage = 1
