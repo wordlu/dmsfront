@@ -9,7 +9,6 @@
 import mainApp from '@/App.vue'
 import layout from '@/layout'
 
-import createNewKpi from '@/views/KPI/createKPI/index.vue'
 import tasks from '@/views/perceptionTraining/kpiAndalgorithm/index.vue'
 import algorithmalgorithm from '@/views/KPI/algorithm/index.vue'
 
