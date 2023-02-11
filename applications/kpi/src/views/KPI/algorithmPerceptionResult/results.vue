@@ -444,13 +444,13 @@ export default {
                 // item.node = 1
               });
               let heads = ['algorithm_name', 'perception_set_name','data_file_name',"duration_s",
-              'kpi/alls/f1_score','kpi/alls/fn','kpi/alls/fp','kpi/alls/idsw','kpi/alls/precision','kpi/alls/recall','kpi/alls/tp',
-              'kpi/car/f1_score','kpi/car/fn','kpi/car/fp','kpi/car/idsw','kpi/car/precision','kpi/car/recall','kpi/car/tp',
-              'kpi/cyclist/f1_score','kpi/cyclist/fn','kpi/cyclist/fp','kpi/cyclist/idsw','kpi/cyclist/precision','kpi/cyclist/recall','kpi/cyclist/tp',
-              'kpi/motorcycle/f1_score','kpi/motorcycle/fn','kpi/motorcycle/fp','kpi/motorcycle/idsw','kpi/motorcycle/precision','kpi/motorcycle/recall','kpi/motorcycle/tp',
-              'kpi/pedestrian/f1_score','kpi/pedestrian/fn','kpi/pedestrian/fp','kpi/pedestrian/idsw','kpi/pedestrian/precision','kpi/pedestrian/recall','kpi/pedestrian/tp',
-              'kpi/truck/f1_score','kpi/truck/fn','kpi/truck/fp','kpi/truck/idsw','kpi/truck/precision','kpi/truck/recall','kpi/truck/tp',
-              'kpi/van/f1_score','kpi/van/fn','kpi/van/fp','kpi/van/idsw','kpi/van/precision','kpi/van/recall','kpi/van/tp'
+              'alls/f1_score','alls/fn','alls/fp','alls/idsw','alls/precision','alls/recall','alls/tp',
+              'car/f1_score','car/fn','car/fp','car/idsw','car/precision','car/recall','car/tp',
+              'cyclist/f1_score','cyclist/fn','cyclist/fp','cyclist/idsw','cyclist/precision','cyclist/recall','cyclist/tp',
+              'motorcycle/f1_score','motorcycle/fn','motorcycle/fp','motorcycle/idsw','motorcycle/precision','motorcycle/recall','motorcycle/tp',
+              'pedestrian/f1_score','pedestrian/fn','pedestrian/fp','pedestrian/idsw','pedestrian/precision','pedestrian/recall','pedestrian/tp',
+              'truck/f1_score','truck/fn','truck/fp','truck/idsw','truck/precision','truck/recall','truck/tp',
+              'van/f1_score','van/fn','van/fp','van/idsw','van/precision','van/recall','van/tp'
               ]  // csv表格的头部
               let csvData = []    // csv表格的内容
               let arrNew = res
@@ -555,13 +555,13 @@ export default {
 
               // });
               let heads = ['algorithm_name', 'perception_set_name','data_file_name',"duration_s",
-              'kpi/alls/f1_score','kpi/alls/fn','kpi/alls/fp','kpi/alls/idsw','kpi/alls/precision','kpi/alls/recall','kpi/alls/tp',
-              'kpi/car/f1_score','kpi/car/fn','kpi/car/fp','kpi/car/idsw','kpi/car/precision','kpi/car/recall','kpi/car/tp',
-              'kpi/cyclist/f1_score','kpi/cyclist/fn','kpi/cyclist/fp','kpi/cyclist/idsw','kpi/cyclist/precision','kpi/cyclist/recall','kpi/cyclist/tp',
-              'kpi/motorcycle/f1_score','kpi/motorcycle/fn','kpi/motorcycle/fp','kpi/motorcycle/idsw','kpi/motorcycle/precision','kpi/motorcycle/recall','kpi/motorcycle/tp',
-              'kpi/pedestrian/f1_score','kpi/pedestrian/fn','kpi/pedestrian/fp','kpi/pedestrian/idsw','kpi/pedestrian/precision','kpi/pedestrian/recall','kpi/pedestrian/tp',
-              'kpi/truck/f1_score','kpi/truck/fn','kpi/truck/fp','kpi/truck/idsw','kpi/truck/precision','kpi/truck/recall','kpi/truck/tp',
-              'kpi/van/f1_score','kpi/van/fn','kpi/van/fp','kpi/van/idsw','kpi/van/precision','kpi/van/recall','kpi/van/tp'
+              'alls/f1_score','alls/fn','alls/fp','alls/idsw','alls/precision','alls/recall','alls/tp',
+              'car/f1_score','car/fn','car/fp','car/idsw','car/precision','car/recall','car/tp',
+              'cyclist/f1_score','cyclist/fn','cyclist/fp','cyclist/idsw','cyclist/precision','cyclist/recall','cyclist/tp',
+              'motorcycle/f1_score','motorcycle/fn','motorcycle/fp','motorcycle/idsw','motorcycle/precision','motorcycle/recall','motorcycle/tp',
+              'pedestrian/f1_score','pedestrian/fn','pedestrian/fp','pedestrian/idsw','pedestrian/precision','pedestrian/recall','pedestrian/tp',
+              'truck/f1_score','truck/fn','truck/fp','truck/idsw','truck/precision','truck/recall','truck/tp',
+              'van/f1_score','van/fn','van/fp','van/idsw','van/precision','van/recall','van/tp'
               ]  // csv表格的头部
               let csvData = []    // csv表格的内容
               let arrNew = res.results
@@ -668,13 +668,13 @@ export default {
 
               // });
               let heads = ['algorithm_name', 'perception_set_name','data_file_name',"duration_s",
-              'kpi/alls/f1_score','kpi/alls/fn','kpi/alls/fp','kpi/alls/idsw','kpi/alls/precision','kpi/alls/recall','kpi/alls/tp',
-              'kpi/car/f1_score','kpi/car/fn','kpi/car/fp','kpi/car/idsw','kpi/car/precision','kpi/car/recall','kpi/car/tp',
-              'kpi/cyclist/f1_score','kpi/cyclist/fn','kpi/cyclist/fp','kpi/cyclist/idsw','kpi/cyclist/precision','kpi/cyclist/recall','kpi/cyclist/tp',
-              'kpi/motorcycle/f1_score','kpi/motorcycle/fn','kpi/motorcycle/fp','kpi/motorcycle/idsw','kpi/motorcycle/precision','kpi/motorcycle/recall','kpi/motorcycle/tp',
-              'kpi/pedestrian/f1_score','kpi/pedestrian/fn','kpi/pedestrian/fp','kpi/pedestrian/idsw','kpi/pedestrian/precision','kpi/pedestrian/recall','kpi/pedestrian/tp',
-              'kpi/truck/f1_score','kpi/truck/fn','kpi/truck/fp','kpi/truck/idsw','kpi/truck/precision','kpi/truck/recall','kpi/truck/tp',
-              'kpi/van/f1_score','kpi/van/fn','kpi/van/fp','kpi/van/idsw','kpi/van/precision','kpi/van/recall','kpi/van/tp'
+              'alls/f1_score','alls/fn','alls/fp','alls/idsw','alls/precision','alls/recall','alls/tp',
+              'car/f1_score','car/fn','car/fp','car/idsw','car/precision','car/recall','car/tp',
+              'cyclist/f1_score','cyclist/fn','cyclist/fp','cyclist/idsw','cyclist/precision','cyclist/recall','cyclist/tp',
+              'motorcycle/f1_score','motorcycle/fn','motorcycle/fp','motorcycle/idsw','motorcycle/precision','motorcycle/recall','motorcycle/tp',
+              'pedestrian/f1_score','pedestrian/fn','pedestrian/fp','pedestrian/idsw','pedestrian/precision','pedestrian/recall','pedestrian/tp',
+              'truck/f1_score','truck/fn','truck/fp','truck/idsw','truck/precision','truck/recall','truck/tp',
+              'van/f1_score','van/fn','van/fp','van/idsw','van/precision','van/recall','van/tp'
               ]  // csv表格的头部
               let csvData = []    // csv表格的内容
               let arrNew = res.results
