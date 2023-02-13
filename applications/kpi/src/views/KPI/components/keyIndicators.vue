@@ -126,6 +126,7 @@ export default {
       this.labelHeader = []
       let ids = []
       let taskIds = []
+      
       console.log(this.keyIndicatorsProps,'this.keyIndicatorsProps')
       if(this.keyIndicatorsProps.taskIDs){
         for(let i=0;i<this.keyIndicatorsProps.taskIDs.length;i++){

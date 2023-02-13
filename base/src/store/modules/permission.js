@@ -66,7 +66,6 @@ export function filterAsyncRoutes(routes) {
       if(tmp.parent_id == 0){
         hasRouterName(tmp,tmp.url.substring(tmp.url.lastIndexOf('_')+1))
         if(tmp.url.substring(tmp.url.indexOf('_')+1,tmp.url.lastIndexOf('_')) !== 'user'){
-          
           res.push({
             path: system+'/'+tmp.url.substring(tmp.url.indexOf('_')+1,tmp.url.lastIndexOf('_'))+'/'+tmp.url.substring(tmp.url.lastIndexOf('_')+1),
             component: Layout,
