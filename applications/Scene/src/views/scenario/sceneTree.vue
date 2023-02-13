@@ -206,7 +206,6 @@ export default {
   },
   watch: {
     lang(val){
-      console.log(val,'val')
       if(val !== 'zh'){
         this.setting.data.key.name = 'code_name'
         let treeObj =$.fn.zTree.init($("#treeDemo"),this.setting,this.zNodes)
