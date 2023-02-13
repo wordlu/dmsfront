@@ -125,7 +125,7 @@ export function algorithm_exec_tasks_kill_task(computing_task_id) {
 
 //kpi 结果对比-主要指标
 export function key_indicators(data) {
-  let url = `/api/ld_kpi/algorithm_exec_tasks/key_indicators?kpi_task_id=${data.ids}&class_type=${data.class_type}`
+  let url = `/api/ld_kpi/algorithm_exec_tasks/key_indicators?kpi_task_id=${data.ids}&task_id=${data.task_id}&class_type=${data.class_type}`
   return request({
     url: url,
     method: 'GET'

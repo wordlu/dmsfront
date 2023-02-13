@@ -298,7 +298,7 @@ export default {
     watch:{
       formInline:{
         handler:function(val){
-
+          
         },
         deep:true
       }
@@ -334,6 +334,7 @@ export default {
       },
       openTripStorageStatusVue(){
         if(this.setTripStorageStatusProps.trip_ids.length > 0){
+
           let storage_status={
             storage_status_online:false,
             storage_status_half_online:false,
@@ -344,112 +345,82 @@ export default {
             path_prefix_half_online:null,
             path_prefix_offline:null
           }
-          //在线存储状态查看重复
-          let online = this.isRepeat(this.multipleSelection,'storage_status_online')
-          let half_online = this.isRepeat(this.multipleSelection,'storage_status_half_online')
-          let offline = this.isRepeat(this.multipleSelection,'storage_status_offline')
+          
+          let Statistics = []
+          this.multipleSelection.forEach((item,index)=>{
+            Statistics.push((item.storage_status_online == null?false:item.storage_status_online) +''+ (item.storage_status_offline == null?false:item.storage_status_offline) +''+(item.storage_status_half_online == null?false:item.storage_status_half_online))
+          })
 
-          if(online[0] >= 1 && half_online[0]>=1){
-            if(online[0]<half_online[0]){
-              storage_status.storage_status_online = null
-              this.setTripStorageStatusProps.online_Indeterminate = true;
-              
-              if(half_online[0] == this.multipleSelection.length){
-                this.setTripStorageStatusProps.half_online_Indeterminate = false;
-                storage_status.storage_status_half_online = true
-                if(this.isAllEqual(half_online[1],'path_prefix_half_online')){
-                  storage_path.path_prefix_half_online = half_online[1][0].row.path_prefix_half_online
-                }
-              }else{
-                this.setTripStorageStatusProps.half_online_Indeterminate = true;
-                storage_status.storage_status_half_online = null
-                if(this.isAllEqual(half_online[1],'path_prefix_half_online')){
-                  storage_path.path_prefix_half_online = half_online[1][0].row.path_prefix_half_online
-                }
-              }
+          if(Statistics.every( (val, i, arr) => val === arr[0] )){
+            //在线存储状态查看重复
+            let online = this.isRepeat(this.multipleSelection,'storage_status_online')
+            let half_online = this.isRepeat(this.multipleSelection,'storage_status_half_online')
+            let offline = this.isRepeat(this.multipleSelection,'storage_status_offline')
 
-              if(online[0] == 1){
-                if(this.isAllEqual(online[1],'path_prefix_online')){
-                  storage_path.path_prefix_online = online[1][0].row.path_prefix_online
-                }
-              }
-              
-            }else if(online[0]>half_online[0]){
-              storage_status.storage_status_half_online = null
-              this.setTripStorageStatusProps.half_online_Indeterminate = true;
-
-              if(online[0] == this.multipleSelection.length){
-                this.setTripStorageStatusProps.online_Indeterminate = false;
-                storage_status.storage_status_online = true
-                if(this.isAllEqual(online[1],'path_prefix_online')){
-                  storage_path.path_prefix_online = online[1][0].row.path_prefix_online
-                }
-              }else{
-                this.setTripStorageStatusProps.online_Indeterminate = true;
+            if(online[0] >= 1 && half_online[0]>=1){
+              if(online[0]<half_online[0]){
                 storage_status.storage_status_online = null
-                if(this.isAllEqual(online[1],'path_prefix_online')){
-                  storage_path.path_prefix_online = online[1][0].row.path_prefix_online
-                }
-              }
-
-              if(half_online[0] == 1){
-                if(this.isAllEqual(half_online[1],'path_prefix_half_online')){
-                  storage_path.path_prefix_half_online = online[1][0].row.path_prefix_half_online
-                }
-              }
-            }else{
-              if(online[0] == half_online[0]){
-                if(this.multipleSelection.length == 1){
-                  this.setTripStorageStatusProps.online_Indeterminate = false;
-                  storage_status.storage_status_online = true
-                  if(this.isAllEqual(online[1],'path_prefix_online')){
-                    storage_path.path_prefix_online = online[1][0].row.path_prefix_online
-                  }
-
+                this.setTripStorageStatusProps.online_Indeterminate = true;
+                
+                if(half_online[0] == this.multipleSelection.length){
                   this.setTripStorageStatusProps.half_online_Indeterminate = false;
                   storage_status.storage_status_half_online = true
                   if(this.isAllEqual(half_online[1],'path_prefix_half_online')){
                     storage_path.path_prefix_half_online = half_online[1][0].row.path_prefix_half_online
                   }
                 }else{
-                  if(online[0] < this.multipleSelection &&  half_online[0] < this.multipleSelection){
-                    this.setTripStorageStatusProps.online_Indeterminate = true;
-                    storage_status.storage_status_online = null
+                  this.setTripStorageStatusProps.half_online_Indeterminate = true;
+                  storage_status.storage_status_half_online = null
+                  if(this.isAllEqual(half_online[1],'path_prefix_half_online')){
+                    storage_path.path_prefix_half_online = half_online[1][0].row.path_prefix_half_online
+                  }
+                }
+
+                if(online[0] == 1){
+                  if(this.isAllEqual(online[1],'path_prefix_online')){
+                    storage_path.path_prefix_online = online[1][0].row.path_prefix_online
+                  }
+                }
+                
+              }else if(online[0]>half_online[0]){
+                storage_status.storage_status_half_online = null
+                this.setTripStorageStatusProps.half_online_Indeterminate = true;
+
+                if(online[0] == this.multipleSelection.length){
+                  this.setTripStorageStatusProps.online_Indeterminate = false;
+                  storage_status.storage_status_online = true
+                  if(this.isAllEqual(online[1],'path_prefix_online')){
+                    storage_path.path_prefix_online = online[1][0].row.path_prefix_online
+                  }
+                }else{
+                  this.setTripStorageStatusProps.online_Indeterminate = true;
+                  storage_status.storage_status_online = null
+                  if(this.isAllEqual(online[1],'path_prefix_online')){
+                    storage_path.path_prefix_online = online[1][0].row.path_prefix_online
+                  }
+                }
+
+                if(half_online[0] == 1){
+                  if(this.isAllEqual(half_online[1],'path_prefix_half_online')){
+                    storage_path.path_prefix_half_online = online[1][0].row.path_prefix_half_online
+                  }
+                }
+              }else{
+                if(online[0] == half_online[0]){
+                  if(this.multipleSelection.length == 1){
+                    this.setTripStorageStatusProps.online_Indeterminate = false;
+                    storage_status.storage_status_online = true
                     if(this.isAllEqual(online[1],'path_prefix_online')){
                       storage_path.path_prefix_online = online[1][0].row.path_prefix_online
                     }
 
-                    this.setTripStorageStatusProps.half_online_Indeterminate = true;
-                    storage_status.storage_status_half_online = null
+                    this.setTripStorageStatusProps.half_online_Indeterminate = false;
+                    storage_status.storage_status_half_online = true
                     if(this.isAllEqual(half_online[1],'path_prefix_half_online')){
                       storage_path.path_prefix_half_online = half_online[1][0].row.path_prefix_half_online
                     }
                   }else{
-                    if(online[0] < this.multipleSelection.length && half_online[0] == this.multipleSelection.length){
-                      this.setTripStorageStatusProps.online_Indeterminate = true;
-                      storage_status.storage_status_online = null
-                      if(this.isAllEqual(online[1],'path_prefix_online')){
-                        storage_path.path_prefix_online = online[1][0].row.path_prefix_online
-                      }
-
-                      this.setTripStorageStatusProps.half_online_Indeterminate = false;
-                      storage_status.storage_status_half_online = true
-                      if(this.isAllEqual(half_online[1],'path_prefix_half_online')){
-                        storage_path.path_prefix_half_online = half_online[1][0].row.path_prefix_half_online
-                      }
-                    }else if(online[0] == this.multipleSelection.length && half_online[0] < this.multipleSelection.length){
-                      this.setTripStorageStatusProps.online_Indeterminate = false;
-                      storage_status.storage_status_online = true
-                      if(this.isAllEqual(online[1],'path_prefix_online')){
-                        storage_path.path_prefix_online = online[1][0].row.path_prefix_online
-                      }
-
-                      this.setTripStorageStatusProps.half_online_Indeterminate = true;
-                      storage_status.storage_status_half_online = null
-                      if(this.isAllEqual(half_online[1],'path_prefix_half_online')){
-                        storage_path.path_prefix_half_online = half_online[1][0].row.path_prefix_half_online
-                      }
-                    }else if(online[0] < this.multipleSelection.length && half_online[0] < this.multipleSelection.length){
+                    if(online[0] < this.multipleSelection &&  half_online[0] < this.multipleSelection){
                       this.setTripStorageStatusProps.online_Indeterminate = true;
                       storage_status.storage_status_online = null
                       if(this.isAllEqual(online[1],'path_prefix_online')){
@@ -462,324 +433,365 @@ export default {
                         storage_path.path_prefix_half_online = half_online[1][0].row.path_prefix_half_online
                       }
                     }else{
+                      if(online[0] < this.multipleSelection.length && half_online[0] == this.multipleSelection.length){
+                        this.setTripStorageStatusProps.online_Indeterminate = true;
+                        storage_status.storage_status_online = null
+                        if(this.isAllEqual(online[1],'path_prefix_online')){
+                          storage_path.path_prefix_online = online[1][0].row.path_prefix_online
+                        }
+
+                        this.setTripStorageStatusProps.half_online_Indeterminate = false;
+                        storage_status.storage_status_half_online = true
+                        if(this.isAllEqual(half_online[1],'path_prefix_half_online')){
+                          storage_path.path_prefix_half_online = half_online[1][0].row.path_prefix_half_online
+                        }
+                      }else if(online[0] == this.multipleSelection.length && half_online[0] < this.multipleSelection.length){
+                        this.setTripStorageStatusProps.online_Indeterminate = false;
+                        storage_status.storage_status_online = true
+                        if(this.isAllEqual(online[1],'path_prefix_online')){
+                          storage_path.path_prefix_online = online[1][0].row.path_prefix_online
+                        }
+
+                        this.setTripStorageStatusProps.half_online_Indeterminate = true;
+                        storage_status.storage_status_half_online = null
+                        if(this.isAllEqual(half_online[1],'path_prefix_half_online')){
+                          storage_path.path_prefix_half_online = half_online[1][0].row.path_prefix_half_online
+                        }
+                      }else if(online[0] < this.multipleSelection.length && half_online[0] < this.multipleSelection.length){
+                        this.setTripStorageStatusProps.online_Indeterminate = true;
+                        storage_status.storage_status_online = null
+                        if(this.isAllEqual(online[1],'path_prefix_online')){
+                          storage_path.path_prefix_online = online[1][0].row.path_prefix_online
+                        }
+
+                        this.setTripStorageStatusProps.half_online_Indeterminate = true;
+                        storage_status.storage_status_half_online = null
+                        if(this.isAllEqual(half_online[1],'path_prefix_half_online')){
+                          storage_path.path_prefix_half_online = half_online[1][0].row.path_prefix_half_online
+                        }
+                      }else{
+                        this.setTripStorageStatusProps.online_Indeterminate = false;
+                        storage_status.storage_status_online = true
+                        if(this.isAllEqual(online[1],'path_prefix_online')){
+                          storage_path.path_prefix_online = online[1][0].row.path_prefix_online
+                        }
+
+                        this.setTripStorageStatusProps.half_online_Indeterminate = false;
+                        storage_status.storage_status_half_online = true
+                        if(this.isAllEqual(half_online[1],'path_prefix_half_online')){
+                          storage_path.path_prefix_half_online = half_online[1][0].row.path_prefix_half_online
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+            //离线 在线
+            if(online[0] >= 1 && offline[0]>=1){
+              if(online[0]<offline[0]){
+                storage_status.storage_status_online = null
+                this.setTripStorageStatusProps.online_Indeterminate = true;
+
+                if(offline[0] == this.multipleSelection){
+                  this.setTripStorageStatusProps.offline_Indeterminate = false;
+                  storage_status.storage_status_offline = true
+                  if(this.isAllEqual(offline[1],'path_prefix_offline')){
+                    storage_path.path_prefix_offline = offline[1][0].row.path_prefix_offline
+                  }
+                }else{
+                  this.setTripStorageStatusProps.offline_Indeterminate = true;
+                  storage_status.storage_status_offline = null
+                  if(this.isAllEqual(offline[1],'path_prefix_offline')){
+                    storage_path.path_prefix_offline = offline[1][0].row.path_prefix_offline
+                  }
+                }
+
+                if(online[0] == 1){
+                  if(this.isAllEqual(online[1],'path_prefix_online')){
+                    storage_path.path_prefix_online = online[1][0].row.path_prefix_online
+                  }
+                }
+                
+              }else if(online[0]>offline[0]){
+                storage_status.storage_status_offline = null
+                this.setTripStorageStatusProps.offline_Indeterminate = true;
+                if(online[0] == this.multipleSelection.length){
+                  this.setTripStorageStatusProps.online_Indeterminate = false;
+                  storage_status.storage_status_online = true
+                  if(this.isAllEqual(online[1],'path_prefix_online')){
+                    storage_path.path_prefix_online = online[1][0].row.path_prefix_online
+                  }
+                }else{
+                  this.setTripStorageStatusProps.online_Indeterminate = true;
+                  storage_status.storage_status_online = null
+                  if(this.isAllEqual(online[1],'path_prefix_online')){
+                    storage_path.path_prefix_online = online[1][0].row.path_prefix_online
+                  }
+                }
+
+                if(offline[0] == 1){
+                  if(this.isAllEqual(offline[1],'path_prefix_offline')){
+                    storage_path.path_prefix_offline = offline[1][0].row.path_prefix_offline
+                  }
+                }
+              }else{
+                if(online[0] == offline[0]){
+                  
+                  if(this.multipleSelection == 1){
+                    this.setTripStorageStatusProps.online_Indeterminate = false;
+                    storage_status.storage_status_online = true
+                    if(this.isAllEqual(online[1],'path_prefix_online')){
+                      storage_path.path_prefix_online = online[1][0].row.path_prefix_online
+                    }
+
+                    this.setTripStorageStatusProps.offline_Indeterminate = false;
+                    storage_status.storage_status_offline = true
+                    if(this.isAllEqual(offline[1],'path_prefix_offline')){
+                      storage_path.path_prefix_offline = offline[1][0].row.path_prefix_offline
+                    }
+                  }else{
+                    if(online[0] < this.multipleSelection.length && offline[0] == this.multipleSelection.length){
+                      this.setTripStorageStatusProps.online_Indeterminate = true;
+                      storage_status.storage_status_online = null
+                      if(this.isAllEqual(online[1],'path_prefix_online')){
+                        storage_path.path_prefix_online = online[1][0].row.path_prefix_online
+                      }
+
+                      this.setTripStorageStatusProps.offline_Indeterminate = false;
+                      storage_status.storage_status_offline = true
+                      if(this.isAllEqual(offline[1],'path_prefix_offline')){
+                        storage_path.path_prefix_offline = offline[1][0].row.path_prefix_offline
+                      }
+                    }else if(online[0] == this.multipleSelection.length && offline[0] < this.multipleSelection.length){
                       this.setTripStorageStatusProps.online_Indeterminate = false;
                       storage_status.storage_status_online = true
                       if(this.isAllEqual(online[1],'path_prefix_online')){
                         storage_path.path_prefix_online = online[1][0].row.path_prefix_online
                       }
 
-                      this.setTripStorageStatusProps.half_online_Indeterminate = false;
-                      storage_status.storage_status_half_online = true
-                      if(this.isAllEqual(half_online[1],'path_prefix_half_online')){
-                        storage_path.path_prefix_half_online = half_online[1][0].row.path_prefix_half_online
+                      this.setTripStorageStatusProps.offline_Indeterminate = true;
+                      storage_status.storage_status_offline = null
+                      if(this.isAllEqual(offline[1],'path_prefix_offline')){
+                        storage_path.path_prefix_offline = offline[1][0].row.path_prefix_offline
+                      }
+                    }else if(online[0] < this.multipleSelection.length && offline[0] < this.multipleSelection.length){
+                      this.setTripStorageStatusProps.online_Indeterminate = true;
+                      storage_status.storage_status_online = null
+                      if(this.isAllEqual(online[1],'path_prefix_online')){
+                        storage_path.path_prefix_online = online[1][0].row.path_prefix_online
+                      }
+
+                      this.setTripStorageStatusProps.offline_Indeterminate = true;
+                      storage_status.storage_status_offline = null
+                      if(this.isAllEqual(offline[1],'path_prefix_offline')){
+                        console.log(offline[1][0].row.path_prefix_offline,'23')
+                        storage_path.path_prefix_offline = offline[1][0].row.path_prefix_offline
+                      }
+                    }else{
+                      this.setTripStorageStatusProps.online_Indeterminate = false;
+                      storage_status.storage_status_online = true
+                      if(this.isAllEqual(online[1],'path_prefix_online')){
+                        storage_path.path_prefix_online = online[1][0].row.path_prefix_online
+                      }
+
+                      this.setTripStorageStatusProps.offline_Indeterminate = false;
+                      storage_status.storage_status_offline = true
+                      if(this.isAllEqual(offline[1],'path_prefix_offline')){
+                        storage_path.path_prefix_offline = offline[1][0].row.path_prefix_offline
                       }
                     }
                   }
                 }
               }
             }
-          }
-          //离线 在线
-          if(online[0] >= 1 && offline[0]>=1){
-            if(online[0]<offline[0]){
-              storage_status.storage_status_online = null
-              this.setTripStorageStatusProps.online_Indeterminate = true;
-
-              if(offline[0] == this.multipleSelection){
-                this.setTripStorageStatusProps.offline_Indeterminate = false;
-                storage_status.storage_status_offline = true
-                if(this.isAllEqual(offline[1],'path_prefix_offline')){
-                  storage_path.path_prefix_offline = offline[1][0].row.path_prefix_offline
-                }
-              }else{
-                this.setTripStorageStatusProps.offline_Indeterminate = true;
-                storage_status.storage_status_offline = null
-                if(this.isAllEqual(offline[1],'path_prefix_offline')){
-                  storage_path.path_prefix_offline = offline[1][0].row.path_prefix_offline
-                }
-              }
-
-              if(online[0] == 1){
-                if(this.isAllEqual(online[1],'path_prefix_online')){
-                  storage_path.path_prefix_online = online[1][0].row.path_prefix_online
-                }
-              }
-              
-            }else if(online[0]>offline[0]){
-              storage_status.storage_status_offline = null
-              this.setTripStorageStatusProps.offline_Indeterminate = true;
-              if(online[0] == this.multipleSelection.length){
-                this.setTripStorageStatusProps.online_Indeterminate = false;
-                storage_status.storage_status_online = true
-                if(this.isAllEqual(online[1],'path_prefix_online')){
-                  storage_path.path_prefix_online = online[1][0].row.path_prefix_online
-                }
-              }else{
-                this.setTripStorageStatusProps.online_Indeterminate = true;
-                storage_status.storage_status_online = null
-                if(this.isAllEqual(online[1],'path_prefix_online')){
-                  storage_path.path_prefix_online = online[1][0].row.path_prefix_online
-                }
-              }
-
-              if(offline[0] == 1){
-                if(this.isAllEqual(offline[1],'path_prefix_offline')){
-                  storage_path.path_prefix_offline = offline[1][0].row.path_prefix_offline
-                }
-              }
-            }else{
-              if(online[0] == offline[0]){
+            
+            if(half_online[0] >= 1 && offline[0]>=1){
+              if(half_online[0]<offline[0]){
+                storage_status.storage_status_half_online = null
+                this.setTripStorageStatusProps.half_online_Indeterminate = true;
                 
-                if(this.multipleSelection == 1){
-                  this.setTripStorageStatusProps.online_Indeterminate = false;
-                  storage_status.storage_status_online = true
-                  if(this.isAllEqual(online[1],'path_prefix_online')){
-                    storage_path.path_prefix_online = online[1][0].row.path_prefix_online
-                  }
-
+                
+                if(offline[0] == this.multipleSelection.length){
                   this.setTripStorageStatusProps.offline_Indeterminate = false;
                   storage_status.storage_status_offline = true
                   if(this.isAllEqual(offline[1],'path_prefix_offline')){
                     storage_path.path_prefix_offline = offline[1][0].row.path_prefix_offline
                   }
                 }else{
-                  if(online[0] < this.multipleSelection.length && offline[0] == this.multipleSelection.length){
-                    this.setTripStorageStatusProps.online_Indeterminate = true;
-                    storage_status.storage_status_online = null
-                    if(this.isAllEqual(online[1],'path_prefix_online')){
-                      storage_path.path_prefix_online = online[1][0].row.path_prefix_online
-                    }
-
-                    this.setTripStorageStatusProps.offline_Indeterminate = false;
-                    storage_status.storage_status_offline = true
-                    if(this.isAllEqual(offline[1],'path_prefix_offline')){
-                      storage_path.path_prefix_offline = offline[1][0].row.path_prefix_offline
-                    }
-                  }else if(online[0] == this.multipleSelection.length && offline[0] < this.multipleSelection.length){
-                    this.setTripStorageStatusProps.online_Indeterminate = false;
-                    storage_status.storage_status_online = true
-                    if(this.isAllEqual(online[1],'path_prefix_online')){
-                      storage_path.path_prefix_online = online[1][0].row.path_prefix_online
-                    }
-
-                    this.setTripStorageStatusProps.offline_Indeterminate = true;
-                    storage_status.storage_status_offline = null
-                    if(this.isAllEqual(offline[1],'path_prefix_offline')){
-                      storage_path.path_prefix_offline = offline[1][0].row.path_prefix_offline
-                    }
-                  }else if(online[0] < this.multipleSelection.length && offline[0] < this.multipleSelection.length){
-                    this.setTripStorageStatusProps.online_Indeterminate = true;
-                    storage_status.storage_status_online = null
-                    if(this.isAllEqual(online[1],'path_prefix_online')){
-                      storage_path.path_prefix_online = online[1][0].row.path_prefix_online
-                    }
-
-                    this.setTripStorageStatusProps.offline_Indeterminate = true;
-                    storage_status.storage_status_offline = null
-                    if(this.isAllEqual(offline[1],'path_prefix_offline')){
-                      console.log(offline[1][0].row.path_prefix_offline,'23')
-                      storage_path.path_prefix_offline = offline[1][0].row.path_prefix_offline
-                    }
-                  }else{
-                    this.setTripStorageStatusProps.online_Indeterminate = false;
-                    storage_status.storage_status_online = true
-                    if(this.isAllEqual(online[1],'path_prefix_online')){
-                      storage_path.path_prefix_online = online[1][0].row.path_prefix_online
-                    }
-
-                    this.setTripStorageStatusProps.offline_Indeterminate = false;
-                    storage_status.storage_status_offline = true
-                    if(this.isAllEqual(offline[1],'path_prefix_offline')){
-                      storage_path.path_prefix_offline = offline[1][0].row.path_prefix_offline
-                    }
-                  }
-                }
-              }
-            }
-          }
-          
-          if(half_online[0] >= 1 && offline[0]>=1){
-            if(half_online[0]<offline[0]){
-              storage_status.storage_status_half_online = null
-              this.setTripStorageStatusProps.half_online_Indeterminate = true;
-              
-              
-              if(offline[0] == this.multipleSelection.length){
-                this.setTripStorageStatusProps.offline_Indeterminate = false;
-                storage_status.storage_status_offline = true
-                if(this.isAllEqual(offline[1],'path_prefix_offline')){
-                  storage_path.path_prefix_offline = offline[1][0].row.path_prefix_offline
-                }
-              }else{
-                this.setTripStorageStatusProps.offline_Indeterminate = true;
-                storage_status.storage_status_offline = null
-                if(this.isAllEqual(offline[1],'path_prefix_offline')){
-                  storage_path.path_prefix_offline = offline[1][0].row.path_prefix_offline
-                }
-              }
-
-              if(half_online[0] == 1){
-                if(this.isAllEqual(half_online[1],'path_prefix_half_online')){
-                  storage_path.path_prefix_half_online = half_online[1][0].row.path_prefix_half_online
-                }
-              }
-            }else if(half_online[0]>offline[0]){
-              storage_status.storage_status_offline = null
-              this.setTripStorageStatusProps.offline_Indeterminate = true;
-
-              if(half_online[0] == this.multipleSelection.length){
-                this.setTripStorageStatusProps.half_online_Indeterminate = false;
-                storage_status.storage_status_half_online = true
-                if(this.isAllEqual(half_online[1],'path_prefix_half_online')){
-                  storage_path.path_prefix_half_online = half_online[1][0].row.path_prefix_half_online
-                }
-              }else{
-                this.setTripStorageStatusProps.half_online_Indeterminate = true;
-                storage_status.storage_status_half_online = null
-                if(this.isAllEqual(half_online[1],'path_prefix_half_online')){
-                  storage_path.path_prefix_half_online = half_online[1][0].row.path_prefix_half_online
-                }
-              }
-
-              if(offline[0] == 1){
-                if(this.isAllEqual(offline[1],'path_prefix_offline')){
-                  storage_path.path_prefix_offline = offline[1][0].row.path_prefix_offline
-                }
-              }
-            }else{
-              
-              if(half_online[0] == offline[0]){
-                if(this.multipleSelection == 1){
-                  this.setTripStorageStatusProps.offline_Indeterminate = false;
-                  storage_status.storage_status_offline = true
+                  this.setTripStorageStatusProps.offline_Indeterminate = true;
+                  storage_status.storage_status_offline = null
                   if(this.isAllEqual(offline[1],'path_prefix_offline')){
                     storage_path.path_prefix_offline = offline[1][0].row.path_prefix_offline
                   }
+                }
 
+                if(half_online[0] == 1){
+                  if(this.isAllEqual(half_online[1],'path_prefix_half_online')){
+                    storage_path.path_prefix_half_online = half_online[1][0].row.path_prefix_half_online
+                  }
+                }
+              }else if(half_online[0]>offline[0]){
+                storage_status.storage_status_offline = null
+                this.setTripStorageStatusProps.offline_Indeterminate = true;
+
+                if(half_online[0] == this.multipleSelection.length){
                   this.setTripStorageStatusProps.half_online_Indeterminate = false;
                   storage_status.storage_status_half_online = true
                   if(this.isAllEqual(half_online[1],'path_prefix_half_online')){
                     storage_path.path_prefix_half_online = half_online[1][0].row.path_prefix_half_online
                   }
                 }else{
-                  
-                  if(half_online[0] < this.multipleSelection.length && offline[0] == this.multipleSelection.length){
-                    this.setTripStorageStatusProps.storage_status_offline = true;
-                    storage_status.storage_status_offline = null
-                    if(this.isAllEqual(half_online[1],'path_prefix_half_online')){
-                      storage_path.path_prefix_half_online = half_online[1][0].row.path_prefix_half_online
+                  this.setTripStorageStatusProps.half_online_Indeterminate = true;
+                  storage_status.storage_status_half_online = null
+                  if(this.isAllEqual(half_online[1],'path_prefix_half_online')){
+                    storage_path.path_prefix_half_online = half_online[1][0].row.path_prefix_half_online
+                  }
+                }
+
+                if(offline[0] == 1){
+                  if(this.isAllEqual(offline[1],'path_prefix_offline')){
+                    storage_path.path_prefix_offline = offline[1][0].row.path_prefix_offline
+                  }
+                }
+              }else{
+                
+                if(half_online[0] == offline[0]){
+                  if(this.multipleSelection == 1){
+                    this.setTripStorageStatusProps.offline_Indeterminate = false;
+                    storage_status.storage_status_offline = true
+                    if(this.isAllEqual(offline[1],'path_prefix_offline')){
+                      storage_path.path_prefix_offline = offline[1][0].row.path_prefix_offline
                     }
 
                     this.setTripStorageStatusProps.half_online_Indeterminate = false;
                     storage_status.storage_status_half_online = true
-                    if(this.isAllEqual(offline[1],'path_prefix_offline')){
-                      storage_path.path_prefix_offline = offline[1][0].row.path_prefix_offline
-                    }
-                  }else if(half_online[0] < this.multipleSelection.length && offline[0] == this.multipleSelection.length){
-                    
-                    this.setTripStorageStatusProps.offline_Indeterminate = false;
-                    storage_status.storage_status_offline = true
                     if(this.isAllEqual(half_online[1],'path_prefix_half_online')){
                       storage_path.path_prefix_half_online = half_online[1][0].row.path_prefix_half_online
-                    }
-
-                    this.setTripStorageStatusProps.half_online_Indeterminate = true;
-                    storage_status.storage_status_half_online = null
-                    if(this.isAllEqual(offline[1],'path_prefix_offline')){
-                      storage_path.path_prefix_offline = offline[1][0].row.path_prefix_offline
-                    }
-                  }else if(half_online[0] < this.multipleSelection.length && offline[0] < this.multipleSelection.length){
-                    console.log('123')
-                    this.setTripStorageStatusProps.offline_Indeterminate = true;
-                    storage_status.storage_status_offline = null
-                    if(this.isAllEqual(half_online[1],'path_prefix_half_online')){
-                      storage_path.path_prefix_half_online = half_online[1][0].row.path_prefix_half_online
-                    }
-
-                    this.setTripStorageStatusProps.half_online_Indeterminate = true;
-                    storage_status.storage_status_half_online = null
-                    if(this.isAllEqual(offline[1],'path_prefix_offline')){
-                      storage_path.path_prefix_offline = offline[1][0].row.path_prefix_offline
                     }
                   }else{
-                    console.log(half_online[0],offline[0],this.multipleSelection,'到这了 2')
-                    this.setTripStorageStatusProps.offline_Indeterminate = false;
-                    storage_status.storage_status_offline = true
-                    if(this.isAllEqual(half_online[1],'path_prefix_half_online')){
-                      storage_path.path_prefix_half_online = half_online[1][0].row.path_prefix_half_online
-                    }
+                    
+                    if(half_online[0] < this.multipleSelection.length && offline[0] == this.multipleSelection.length){
+                      this.setTripStorageStatusProps.storage_status_offline = true;
+                      storage_status.storage_status_offline = null
+                      if(this.isAllEqual(half_online[1],'path_prefix_half_online')){
+                        storage_path.path_prefix_half_online = half_online[1][0].row.path_prefix_half_online
+                      }
 
-                    this.setTripStorageStatusProps.half_online_Indeterminate = false;
-                    storage_status.storage_status_half_online = true
-                    if(this.isAllEqual(offline[1],'path_prefix_offline')){
-                      storage_path.path_prefix_offline = offline[1][0].row.path_prefix_offline
+                      this.setTripStorageStatusProps.half_online_Indeterminate = false;
+                      storage_status.storage_status_half_online = true
+                      if(this.isAllEqual(offline[1],'path_prefix_offline')){
+                        storage_path.path_prefix_offline = offline[1][0].row.path_prefix_offline
+                      }
+                    }else if(half_online[0] < this.multipleSelection.length && offline[0] == this.multipleSelection.length){
+                      
+                      this.setTripStorageStatusProps.offline_Indeterminate = false;
+                      storage_status.storage_status_offline = true
+                      if(this.isAllEqual(half_online[1],'path_prefix_half_online')){
+                        storage_path.path_prefix_half_online = half_online[1][0].row.path_prefix_half_online
+                      }
+
+                      this.setTripStorageStatusProps.half_online_Indeterminate = true;
+                      storage_status.storage_status_half_online = null
+                      if(this.isAllEqual(offline[1],'path_prefix_offline')){
+                        storage_path.path_prefix_offline = offline[1][0].row.path_prefix_offline
+                      }
+                    }else if(half_online[0] < this.multipleSelection.length && offline[0] < this.multipleSelection.length){
+                      console.log('123')
+                      this.setTripStorageStatusProps.offline_Indeterminate = true;
+                      storage_status.storage_status_offline = null
+                      if(this.isAllEqual(half_online[1],'path_prefix_half_online')){
+                        storage_path.path_prefix_half_online = half_online[1][0].row.path_prefix_half_online
+                      }
+
+                      this.setTripStorageStatusProps.half_online_Indeterminate = true;
+                      storage_status.storage_status_half_online = null
+                      if(this.isAllEqual(offline[1],'path_prefix_offline')){
+                        storage_path.path_prefix_offline = offline[1][0].row.path_prefix_offline
+                      }
+                    }else{
+                      console.log(half_online[0],offline[0],this.multipleSelection,'到这了 2')
+                      this.setTripStorageStatusProps.offline_Indeterminate = false;
+                      storage_status.storage_status_offline = true
+                      if(this.isAllEqual(half_online[1],'path_prefix_half_online')){
+                        storage_path.path_prefix_half_online = half_online[1][0].row.path_prefix_half_online
+                      }
+
+                      this.setTripStorageStatusProps.half_online_Indeterminate = false;
+                      storage_status.storage_status_half_online = true
+                      if(this.isAllEqual(offline[1],'path_prefix_offline')){
+                        storage_path.path_prefix_offline = offline[1][0].row.path_prefix_offline
+                      }
                     }
                   }
                 }
               }
             }
+
+            //单个校验
+            if(online[0] >= 1 && half_online[0] == 0 && offline[0] == 0){
+              this.setTripStorageStatusProps.online_Indeterminate = false;
+              this.setTripStorageStatusProps.half_online_Indeterminate = false;
+              this.setTripStorageStatusProps.offline_Indeterminate = false;
+
+              storage_status.storage_status_online = true
+              if(this.isAllEqual(online[1],'path_prefix_online')){
+                storage_path.path_prefix_online = online[1][0].row.path_prefix_online
+              }
+            }else if(online[0] == 0 && half_online[0] >= 1 && offline[0] == 0){
+              this.setTripStorageStatusProps.half_online_Indeterminate = false;
+              storage_status.storage_status_half_online = true
+
+              this.setTripStorageStatusProps.online_Indeterminate = false;
+              this.setTripStorageStatusProps.offline_Indeterminate = false;
+
+              if(this.isAllEqual(half_online[1],'path_prefix_half_online')){
+                storage_path.path_prefix_half_online = half_online[1][0].row.path_prefix_half_online
+              }
+            }else if(online[0] == 0 && half_online[0] == 0 && offline[0] >= 1){
+              
+              this.setTripStorageStatusProps.offline_Indeterminate = false;
+              storage_status.storage_status_offline = true
+
+              this.setTripStorageStatusProps.half_online_Indeterminate = false;
+              this.setTripStorageStatusProps.online_Indeterminate = false;
+
+              if(this.isAllEqual(offline[1],'path_prefix_offline')){
+                storage_path.path_prefix_offline = offline[1][0].row.path_prefix_offline
+              }
+            }
+
+            if(online[0] == 0){
+              if(this.isAllEqual2(this.multipleSelection,'path_prefix_online')){
+                storage_path.path_prefix_online = this.multipleSelection[0].path_prefix_online
+              }else{
+                storage_path.path_prefix_online = null
+              }
+            }
+            if(half_online[0] == 0){
+              if(this.isAllEqual2(this.multipleSelection,'path_prefix_half_online')){
+                storage_path.path_prefix_half_online = this.multipleSelection[0].path_prefix_half_online
+              }else{
+                storage_path.path_prefix_half_online = null
+              }
+            }
+            if(offline[0] == 0){
+              if(this.isAllEqual2(this.multipleSelection,'path_prefix_offline')){
+                storage_path.path_prefix_offline = this.multipleSelection[0].path_prefix_offline
+              }else{
+                storage_path.path_prefix_offline = null
+              }
+            }
+
+
+            this.setTripStorageStatusProps.storage_status = storage_status
+            this.setTripStorageStatusProps.storage_path = storage_path
+            this.setTripStorageStatusProps.dialogVisible = true
+          }else{
+            this.$alert(this.$t('new.Trip_status_modification_rules'), this.$t('new.Tips'), {
+              confirmButtonText: this.$t('new.confirm')
+            });
           }
-
-          //单个校验
-          if(online[0] >= 1 && half_online[0] == 0 && offline[0] == 0){
-            this.setTripStorageStatusProps.online_Indeterminate = false;
-            this.setTripStorageStatusProps.half_online_Indeterminate = false;
-            this.setTripStorageStatusProps.offline_Indeterminate = false;
-
-            storage_status.storage_status_online = true
-            if(this.isAllEqual(online[1],'path_prefix_online')){
-              storage_path.path_prefix_online = online[1][0].row.path_prefix_online
-            }
-          }else if(online[0] == 0 && half_online[0] >= 1 && offline[0] == 0){
-            this.setTripStorageStatusProps.half_online_Indeterminate = false;
-            storage_status.storage_status_half_online = true
-
-            this.setTripStorageStatusProps.online_Indeterminate = false;
-            this.setTripStorageStatusProps.offline_Indeterminate = false;
-
-            if(this.isAllEqual(half_online[1],'path_prefix_half_online')){
-              storage_path.path_prefix_half_online = half_online[1][0].row.path_prefix_half_online
-            }
-          }else if(online[0] == 0 && half_online[0] == 0 && offline[0] >= 1){
-            
-            this.setTripStorageStatusProps.offline_Indeterminate = false;
-            storage_status.storage_status_offline = true
-
-            this.setTripStorageStatusProps.half_online_Indeterminate = false;
-            this.setTripStorageStatusProps.online_Indeterminate = false;
-
-            if(this.isAllEqual(offline[1],'path_prefix_offline')){
-              storage_path.path_prefix_offline = offline[1][0].row.path_prefix_offline
-            }
-          }
-
-          if(online[0] == 0){
-            if(this.isAllEqual2(this.multipleSelection,'path_prefix_online')){
-              storage_path.path_prefix_online = this.multipleSelection[0].path_prefix_online
-            }else{
-              storage_path.path_prefix_online = null
-            }
-          }
-          if(half_online[0] == 0){
-            if(this.isAllEqual2(this.multipleSelection,'path_prefix_half_online')){
-              storage_path.path_prefix_half_online = this.multipleSelection[0].path_prefix_half_online
-            }else{
-              storage_path.path_prefix_half_online = null
-            }
-          }
-          if(offline[0] == 0){
-            if(this.isAllEqual2(this.multipleSelection,'path_prefix_offline')){
-              storage_path.path_prefix_offline = this.multipleSelection[0].path_prefix_offline
-            }else{
-              storage_path.path_prefix_offline = null
-            }
-          }
-
-          console.log(storage_path.path_prefix_online,'storage_path.storage_status_offline')
-
-          this.setTripStorageStatusProps.storage_status = storage_status
-          this.setTripStorageStatusProps.storage_path = storage_path
-          this.setTripStorageStatusProps.dialogVisible = true
         }else{
           this.$confirm(this.$t('new.Tripnotselected'), this.$t('new.Tips'), {
             confirmButtonText: this.$t('new.confirm'),

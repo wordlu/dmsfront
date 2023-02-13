@@ -24,13 +24,12 @@
 
 <script>
 export default {
-
     methods:{
         openSystem(System_id){
             console.log(System_id)
             this.$router.push({path:'/home'})
         }
-    }
+  }
 }
 </script>
 

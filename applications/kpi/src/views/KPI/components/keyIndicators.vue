@@ -119,21 +119,33 @@ export default {
           type: 'warning'
         });
       })
-
     })
   },
   methods: {
     getKeyList(){
       this.labelHeader = []
-      key_indicators({ids:this.keyIndicatorsProps.ids,class_type:this.tabPosition}).then(res=>{
+      let ids = []
+      let taskIds = []
+      console.log(this.keyIndicatorsProps,'this.keyIndicatorsProps')
+      if(this.keyIndicatorsProps.taskIDs){
+        for(let i=0;i<this.keyIndicatorsProps.taskIDs.length;i++){
+          ids.push(this.keyIndicatorsProps.taskIDs[i].kpi_task_id)
+          taskIds.push(this.keyIndicatorsProps.taskIDs[i].perception_set_task_id?this.keyIndicatorsProps.taskIDs[i].perception_set_task_id:this.keyIndicatorsProps.taskIDs[i].kpi_task_id)
+        }
+      }else{
+        ids = this.keyIndicatorsProps.ids
+        taskIds = this.keyIndicatorsProps.ids
+      }
+      
+      key_indicators({ids:ids,task_id:taskIds,class_type:this.tabPosition}).then(res=>{
         this.$nextTick(()=>{
           this.ulWidth = $('.spanBox').width()
 
           this.labelHeader = res.data
-          this.labelHeader.unshift({
-            name:'task_id',
-            value:this.keyIndicatorsProps.ids
-          })
+          // this.labelHeader.unshift({
+          //   name:'task_id',
+          //   value:res.data[0].value
+          // })
 
           console.log(this.labelHeader,'this.labelHeader')
         })

@@ -228,7 +228,8 @@ export default {
     You_have_not_selected_the_trip_to_delete:'You have not selected the trip to delete',
     Please_fill_in_the_perceptual_collection_name:"Please fill in the perceptual collection name",
     non_field_errors_please_input:'non_field_errors please input',
-    One_storage_state_must_be_checked:"One storage state must be checked"
+    One_storage_state_must_be_checked:"One storage state must be checked",
+    Trip_status_modification_rules:"Error: For Editing.All Trips must have same storage status can be selected. Please check your selection and try again."
   },
   trip:{
     CutBagNotes:`Notes: You can specify the CSV or JSON file 

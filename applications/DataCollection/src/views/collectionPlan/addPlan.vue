@@ -21,7 +21,6 @@
 </template>
 
 <script>
-import { collection_plan_create } from '@/api/collection'
 export default {
   props:{
     addPlanProps:{
@@ -47,25 +46,16 @@ export default {
     },
     addNewPlan(formName){
       this.$refs[formName].validate((valid) => {
-          if (valid) {
-            collection_plan_create(this.formInline).then(res=>{
-              console.log(res)
-              if(res.message == 'Add succeeded'){
-                this.addPlanProps.dialogVisible = false
-                this.$emit('addsucceeded',true)
-              }
-            }).catch((err)=>{
-              this.$notify({
-                title: this.$t('cutIn.warning'),
-                message: this.$t('new.Please_check_if_the_plan_name_is_duplicate'),
-                type: 'warning'
-              });
-            })
-          } else {
-            console.log('error submit!!');
-            return false;
-          }
-        });
+        if (valid) {
+          this.$api['addItem']('collect_plan',this.formInline).then(res=>{
+            this.addPlanProps.dialogVisible = false
+            this.$emit('addsucceeded',true)
+          })
+        } else {
+          console.log('error submit!!');
+          return false;
+        }
+      });
     }
   }
 }

@@ -222,7 +222,8 @@ export default {
     Please_fill_in_the_perceptual_collection_name:"请填写感知集合名称",
     cutTripBagTips:"前处理完成+trip存储状态是在线状态才可进行切包",
     non_field_errors_please_input:'请输入参数',
-    One_storage_state_must_be_checked:"必须勾选一种存储状态"
+    One_storage_state_must_be_checked:"必须勾选一种存储状态",
+    Trip_status_modification_rules:"编辑 Trip 存储状态时，只能选择相同存储状态的 Trip。请您重新选择后再试。"
   },
   trip:{
     CutBagNotes:`注：您可以指定亮道 TaggingTool 输出的

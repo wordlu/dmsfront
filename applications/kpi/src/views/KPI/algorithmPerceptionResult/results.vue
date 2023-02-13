@@ -1211,6 +1211,7 @@ export default {
               return
             }else if(type == 'keyIndicators'){
               this.keyIndicatorsProps.ids = ids
+              this.keyIndicatorsProps.taskIDs = res.results
               this.keyIndicatorsProps.dialogVisible = true
             }else{
               obj_List({
