@@ -64,7 +64,7 @@
             @size-change="handleSizeChange"
             @current-change="handleCurrentChange"
             :current-page="currentPage"
-            :page-sizes="[10, 20, 30, 40]"
+            :page-sizes="[50]"
             :page-size="fromParams.limit"
             layout="total, sizes, prev, pager, next, jumper"
             style="margin-top:10px"

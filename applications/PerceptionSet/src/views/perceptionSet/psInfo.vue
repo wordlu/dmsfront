@@ -25,12 +25,12 @@
                 {{lang == 'zh'?item.name:item.code_name}} <span v-if="index < label_content_list.length-1">,</span>
               </span>
             </span>
-            
+
             <el-input size="mini" v-model.trim="ruleForm.label_content_names" disabled :placeholder="$t('aware.Please_select_label_content')" style="width:420px" v-else>
               <el-button slot="append" icon="el-icon-search" @click="selectLabel()"></el-button>
             </el-input>
           </el-descriptions-item>
-          
+
           <el-descriptions-item>
             <template slot="label">
               <i class="el-icon-location-outline"></i>
@@ -236,7 +236,7 @@
           <el-table-column
             :label="$t('aware.Scenario_type')">
             <template slot-scope="scope">
-              <span v-for="(item,index) in scope.row.scene_tree_ids" :key="index">{{lang == 'zh'?item.name:item.code_name}} <span v-if="index < scope.row.scene_tree_ids.length - 1">,</span></span> 
+              <span v-for="(item,index) in scope.row.scene_tree_ids" :key="index">{{lang == 'zh'?item.name:item.code_name}} <span v-if="index < scope.row.scene_tree_ids.length - 1">,</span></span>
             </template>
           </el-table-column>
           <el-table-column
@@ -266,14 +266,14 @@
           @size-change="handleSizeChange"
           @current-change="handleCurrentChange"
           :current-page="currentPage"
-          :page-sizes="[10, 20, 30, 40]"
+          :page-sizes="[50]"
           :page-size="formInline.limit"
           layout="total, sizes, prev, pager, next, jumper"
           :total="total">
         </el-pagination>
       </div>
     </el-card>
-    
+
     <Registration @register_file="register_file" :RegistrationProps="RegistrationProps" v-if="RegistrationProps.dialogVisible"/>
     <topicInfo :topicInfoProps="topicInfoProps" v-if="topicInfoProps.dialogVisible"/>
     <importLogsVue :importLogsProps="importLogsProps" v-if="importLogsProps.dialogVisible"/>
@@ -518,7 +518,7 @@ export default {
           this.$message({
             type: 'success',
             message: this.$t('aware.Import_succeeded')
-          });   
+          });
           let error_dom = '';
           if(res.messages.length > 0){
             res.messages.forEach((item,index)=>{
@@ -545,12 +545,12 @@ export default {
               <div> <strong>${this.$t('aware.Number_of_updated_files')}：</strong> <b style="color:#67c23a"> ${res.update_count}</b> </div>
               <div> <strong>${this.$t('aware.Number_of_deleted_files')}：</strong> <b style="color:#f56c6c"> ${res.delete_count}</b> </div>
               <div> <strong>${this.$t('aware.Error_number')}：</strong> <b style="color:#f56c6c"> ${res.messages.length}</b> </div>
-              <div> <strong>${this.$t('aware.Registration_path')}：</strong> 
-                <div style="word-wrap: break-word;width:250px;padding:7px;background:#bdbfc2;color:#fff;border-radius: 7px;font-size:14px;margin-bottom:5px">${res.file_path}</div> 
+              <div> <strong>${this.$t('aware.Registration_path')}：</strong>
+                <div style="word-wrap: break-word;width:250px;padding:7px;background:#bdbfc2;color:#fff;border-radius: 7px;font-size:14px;margin-bottom:5px">${res.file_path}</div>
               </div>
               ${
                 res.messages.length !==0?`
-                  <div class="logDom"> <strong>${this.$t('aware.Log_details')}：</strong> 
+                  <div class="logDom"> <strong>${this.$t('aware.Log_details')}：</strong>
                     <div style="max-height: 500px;overflow: auto;">
                       ${error_dom}
                     </div>
@@ -567,13 +567,13 @@ export default {
           this.$message({
             type: 'error',
             message: err.error_message.indexOf('does not exist') != -1?'文件路径不存在':err.error_message
-          });  
+          });
         })
       }).catch(() => {
         this.$message({
           type: 'info',
           message: this.$t('aware.Cancel_input')
-        });       
+        });
       });
     },
     topath(row){

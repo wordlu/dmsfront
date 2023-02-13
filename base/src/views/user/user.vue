@@ -103,7 +103,7 @@
           @size-change="handleSizeChange"
           @current-change="handleCurrentChange"
           :current-page="currentPage"
-          :page-sizes="[15, 30, 45]"
+          :page-sizes="[50]"
           :page-size="formInline.limit"
           layout="total, sizes, prev, pager, next, jumper"
           :total="total">

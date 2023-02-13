@@ -406,7 +406,7 @@
           </el-table-column>
         </el-table>
         <el-pagination @size-change="handleSizeChange" @current-change="handleCurrentChange" :current-page="currentPage"
-          :page-sizes="[10, 20, 40, 60]" :page-size="formInline.limit" layout="total, sizes, prev, pager, next, jumper"
+          :page-sizes="[50]" :page-size="formInline.limit" layout="total, sizes, prev, pager, next, jumper"
           :total="total">
         </el-pagination>
       </div>

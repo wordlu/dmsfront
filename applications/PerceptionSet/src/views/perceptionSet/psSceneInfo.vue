@@ -135,7 +135,7 @@
           <el-descriptions-item>
             <template slot="label">
               <i class="el-icon-location-outline"></i>
-              <!-- 描述 -->  
+              <!-- 描述 -->
               {{$t('aware.describe')}}
             </template>
             <span v-if="!isEidet">
@@ -256,7 +256,7 @@
           @size-change="handleSizeChange"
           @current-change="handleCurrentChange"
           :current-page="currentPage"
-          :page-sizes="[10, 20, 30, 40]"
+          :page-sizes="[50]"
           :page-size="formInline.limit"
           layout="total, sizes, prev, pager, next, jumper"
           :total="total">
@@ -495,7 +495,7 @@ export default {
     getalgorithm(){
     },
     selectScene(){
-      
+
       this.sceneTreeProps.ids = this.labelData.tags
       this.sceneTreeProps.dialogVisible = true
     },
@@ -535,7 +535,7 @@ export default {
           n == 'SCENARIO_EXPORT'?'scenario export':''
         return name
       }
-      
+
     },
     tableRowClassName({row, rowIndex}) {
       if(row.is_exists == 0){

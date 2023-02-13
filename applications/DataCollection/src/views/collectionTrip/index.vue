@@ -134,7 +134,7 @@
               width="150">
               <template slot-scope="scope">
                 <span v-for="(item,index) in scope.row.environment_scene_tree_ids" :key="index">
-                  {{ lang == 'zh'?item.name:item.code_name }} 
+                  {{ lang == 'zh'?item.name:item.code_name }}
                   <span v-if="index !== scope.row.environment_scene_tree_ids.length-1">,</span>
                 </span>
               </template>
@@ -228,7 +228,7 @@
             @size-change="handleSizeChange"
             @current-change="handleCurrentChange"
             :current-page="currentPage"
-            :page-sizes="[10, 20, 30, 40]"
+            :page-sizes="[50]"
             :page-size="pageSize"
             layout="total, sizes, prev, pager, next, jumper"
             :total="total">
@@ -238,9 +238,9 @@
     </el-card>
     <addTripVue :addTripProp="addTripProp" @Destroyframe="Destroyframe" v-if="addTripProp.dialogVisible"></addTripVue>
     <sceneTree :sceneTreeProps="sceneTreeProps" @setSceneIds="setSceneIds" v-if="sceneTreeProps.dialogVisible"/>
-    <setTripStorageStatusVue 
-      @editTripStorageStatus="editTripStorageStatus" 
-      :setTripStorageStatusProps="setTripStorageStatusProps" 
+    <setTripStorageStatusVue
+      @editTripStorageStatus="editTripStorageStatus"
+      :setTripStorageStatusProps="setTripStorageStatusProps"
       v-if="setTripStorageStatusProps.dialogVisible"
     />
   </div>
@@ -298,7 +298,7 @@ export default {
     watch:{
       formInline:{
         handler:function(val){
-          
+
         },
         deep:true
       }
@@ -345,7 +345,7 @@ export default {
             path_prefix_half_online:null,
             path_prefix_offline:null
           }
-          
+
           let Statistics = []
           this.multipleSelection.forEach((item,index)=>{
             Statistics.push((item.storage_status_online == null?false:item.storage_status_online) +''+ (item.storage_status_offline == null?false:item.storage_status_offline) +''+(item.storage_status_half_online == null?false:item.storage_status_half_online))
@@ -361,7 +361,7 @@ export default {
               if(online[0]<half_online[0]){
                 storage_status.storage_status_online = null
                 this.setTripStorageStatusProps.online_Indeterminate = true;
-                
+
                 if(half_online[0] == this.multipleSelection.length){
                   this.setTripStorageStatusProps.half_online_Indeterminate = false;
                   storage_status.storage_status_half_online = true
@@ -381,7 +381,7 @@ export default {
                     storage_path.path_prefix_online = online[1][0].row.path_prefix_online
                   }
                 }
-                
+
               }else if(online[0]>half_online[0]){
                 storage_status.storage_status_half_online = null
                 this.setTripStorageStatusProps.half_online_Indeterminate = true;
@@ -512,7 +512,7 @@ export default {
                     storage_path.path_prefix_online = online[1][0].row.path_prefix_online
                   }
                 }
-                
+
               }else if(online[0]>offline[0]){
                 storage_status.storage_status_offline = null
                 this.setTripStorageStatusProps.offline_Indeterminate = true;
@@ -537,7 +537,7 @@ export default {
                 }
               }else{
                 if(online[0] == offline[0]){
-                  
+
                   if(this.multipleSelection == 1){
                     this.setTripStorageStatusProps.online_Indeterminate = false;
                     storage_status.storage_status_online = true
@@ -605,13 +605,13 @@ export default {
                 }
               }
             }
-            
+
             if(half_online[0] >= 1 && offline[0]>=1){
               if(half_online[0]<offline[0]){
                 storage_status.storage_status_half_online = null
                 this.setTripStorageStatusProps.half_online_Indeterminate = true;
-                
-                
+
+
                 if(offline[0] == this.multipleSelection.length){
                   this.setTripStorageStatusProps.offline_Indeterminate = false;
                   storage_status.storage_status_offline = true
@@ -655,7 +655,7 @@ export default {
                   }
                 }
               }else{
-                
+
                 if(half_online[0] == offline[0]){
                   if(this.multipleSelection == 1){
                     this.setTripStorageStatusProps.offline_Indeterminate = false;
@@ -670,7 +670,7 @@ export default {
                       storage_path.path_prefix_half_online = half_online[1][0].row.path_prefix_half_online
                     }
                   }else{
-                    
+
                     if(half_online[0] < this.multipleSelection.length && offline[0] == this.multipleSelection.length){
                       this.setTripStorageStatusProps.storage_status_offline = true;
                       storage_status.storage_status_offline = null
@@ -684,7 +684,7 @@ export default {
                         storage_path.path_prefix_offline = offline[1][0].row.path_prefix_offline
                       }
                     }else if(half_online[0] < this.multipleSelection.length && offline[0] == this.multipleSelection.length){
-                      
+
                       this.setTripStorageStatusProps.offline_Indeterminate = false;
                       storage_status.storage_status_offline = true
                       if(this.isAllEqual(half_online[1],'path_prefix_half_online')){
@@ -749,7 +749,7 @@ export default {
                 storage_path.path_prefix_half_online = half_online[1][0].row.path_prefix_half_online
               }
             }else if(online[0] == 0 && half_online[0] == 0 && offline[0] >= 1){
-              
+
               this.setTripStorageStatusProps.offline_Indeterminate = false;
               storage_status.storage_status_offline = true
 
@@ -815,14 +815,14 @@ export default {
         newArr = this.trimSpace(newArr)
         return [newArr.length,newArr];
       },
-      trimSpace(array){  
-        for(var i = 0 ;i<array.length;i++){  
-          if(array[i] == " " || array[i] == null || typeof(array[i]) == "undefined"){  
-            array.splice(i,1);  
+      trimSpace(array){
+        for(var i = 0 ;i<array.length;i++){
+          if(array[i] == " " || array[i] == null || typeof(array[i]) == "undefined"){
+            array.splice(i,1);
             i= i-1;
-          }  
-        }  
-        return array;  
+          }
+        }
+        return array;
       },
       isAllEqual(array,attr) {
         if (array.length > 0) {

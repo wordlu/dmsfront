@@ -163,7 +163,7 @@
               <template slot-scope="scope">
                 <!-- {{ scope.row.scene_tree_ids }} -->
                 <span v-for="(item,index) in scope.row.object_scene_tree_ids" :key="index">
-                  {{lang=="zh"?item.name:item.code_name}} 
+                  {{lang=="zh"?item.name:item.code_name}}
                   <span v-if="index !== scope.row.object_scene_tree_ids.length-1">,</span>
                 </span>
               </template>
@@ -182,7 +182,7 @@
             @size-change="handleSizeChange"
             @current-change="handleCurrentChange"
             :current-page="currentPage"
-            :page-sizes="[10, 20, 30, 40]"
+            :page-sizes="[50]"
             :page-size="pageSize"
             layout="total, sizes, prev, pager, next, jumper"
             :total="total">

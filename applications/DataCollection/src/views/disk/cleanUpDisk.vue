@@ -91,7 +91,7 @@
                 @size-change="handleSizeChange"
                 @current-change="handleCurrentChange"
                 :current-page="currentPage"
-                :page-sizes="[10, 20]"
+                :page-sizes="[50]"
                 :page-size="formInline.limit"
                 layout="total, sizes, prev, pager, next, jumper"
                 :total="total">
@@ -221,9 +221,9 @@ export default {
                     this.$message({
                         type: 'info',
                         message: this.$t('new.undelete')
-                    });          
+                    });
                 });
-                
+
             }else{
                 this.$confirm(this.$t('new.You_have_not_selected_the_trip_to_delete'), this.$t('new.Tips'), {
                 confirmButtonText: this.$t('table.confirm'),

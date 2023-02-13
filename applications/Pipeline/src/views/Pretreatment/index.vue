@@ -180,7 +180,7 @@
         <!-- 移除非动态的表格 激光雷达数据解析 高精定位解析 CAN协议解析 时间戳同步 感知并发切包 感知识别 感知结果封装 -->
         </el-table>
         <el-pagination @size-change="handleSizeChange" @current-change="handleCurrentChange" :current-page="currentPage"
-          :page-sizes="[10, 20, 40, 60]" :page-size="formInline.limit" layout="total, sizes, prev, pager, next, jumper"
+          :page-sizes="[50]" :page-size="formInline.limit" layout="total, sizes, prev, pager, next, jumper"
           :total="total">
         </el-pagination>
       </div>

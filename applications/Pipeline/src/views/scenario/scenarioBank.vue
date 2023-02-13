@@ -79,7 +79,7 @@
         </el-table-column>
       </el-table>
       <el-pagination @size-change="handleSizeChange" @current-change="handleCurrentChange" :current-page="currentPage"
-        :page-sizes="[10, 20, 30, 40]" :page-size="pagesize" layout="total, sizes, prev, pager, next, jumper"
+        :page-sizes="[50]" :page-size="pagesize" layout="total, sizes, prev, pager, next, jumper"
         :total="total">
       </el-pagination>
     </el-card>
@@ -443,15 +443,15 @@ export default {
               message: '删除失败!'
             });
           })
-          
+
         }).catch(() => {
           this.$message({
             type: 'info',
             message: '已取消删除'
-          });          
+          });
         });
       }
-      
+
     },
     // 多选导出openx
     exportOpenX(data){
