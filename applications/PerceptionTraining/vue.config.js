@@ -59,7 +59,7 @@ module.exports = {
       '/api': {
         // https://547zm06401.zicp.fun
         // target: 'https://547zm06401.zicp.fun',
-        target: 'http://192.168.1.36:80',
+        target: 'http://192.168.1.36:7000',
         changeOrigin: true,
         ws: true,
         pathRewrite:{

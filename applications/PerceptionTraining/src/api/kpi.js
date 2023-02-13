@@ -83,7 +83,7 @@ export function Pdfdown(data) {
   });
 }
 
-//执行算法和KPI 获取算法注册表 3.7-3.8注册表改为1000条 需要和感知算法一起改 ?limit=1000
+//获取 算法注册表   执行算法和KPI 获取算法注册表 3.7-3.8注册表改为1000条 需要和感知算法一起改 ?limit=1000
 export function algorithms_list(params) {
   return request({
     url: "/api/ld_kpi_algorithms/algorithms",
@@ -91,6 +91,30 @@ export function algorithms_list(params) {
     params
   });
 }
+// 删除算法注册表 元素
+export function delete_algorithms_list(params) {
+  return request({
+    url: "/api/ld_kpi_algorithms/algorithms",
+    method: "DELETE",
+    params
+  });
+}
+//新建 算法注册表
+export function add_algorithms_list(data) {
+  return request({
+    url: "/api/ld_kpi_algorithms/algorithms",
+    method: "POST",
+    data
+  });
+}
+export function edit_algorithms_list(data) {
+  return request({
+    url: "/api/ld_kpi_algorithms/algorithms/"+data.id,
+    method: "PATCH",
+    data
+  });
+}
+
 //执行算法和KPI 查询所有算法执行任务
 export function algorithm_exec_tasks(params) {
   return request({
