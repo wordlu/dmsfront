@@ -36,7 +36,7 @@
           <el-table-column :label="$t('KPI_management.Algorithm_execution_status')" width="170" align="center">
             <template slot-scope="scope">
               <div :class="{Exception:(scope.row.algorithm_status=='Exception'),Finished:(scope.row.algorithm_status=='Finished'),Processing:(scope.row.algorithm_status=='Processing')}">
-                {{ ($store.getters.language == 'zh')?scope.row.algorithm_status_cn:scope.row.algorithm_status }} {{$t('KPI_management.Takes')}} {{scope.row.algorithm_computing_time_s }}s
+                {{ ($store.getters.language == 'zh')?scope.row.algorithm_status_cn:scope.row.algorithm_status }} {{$t('KPI_management.Takes')}} {{scope.row.algorithm_computing_time_s?(scope.row.algorithm_computing_time_s.toFixed(2)):'暂无数据' }}s
               </div>
               {{$t('sceanrioBank.startTime')}}：{{ time(new Date(scope.row.algorithm_start_time)) }}
 
@@ -89,6 +89,35 @@
                 </el-button>
               </div>
               <div></div>
+            </template>
+            <template v-else>
+              {{$t('KPI_management.NoData')}}
+            </template>
+          </el-table-column>
+          <el-table-column :label="$store.getters.language === 'zh'?'生成DUT视频':'Generate DUT video'" width="170" align="center">
+            <template slot-scope="scope" v-if="scope.row.generate_video_status">
+              <div v-if="scope.row.generate_video_status_cn">
+                <div
+                  :class="{Exception:(scope.row.generate_video_status=='Exception'),Finished:(scope.row.generate_video_status=='Finished'),Processing:(scope.row.generate_video_status=='Processing')}">
+                  {{ ($store.getters.language == 'zh')?scope.row.generate_video_status_cn:scope.row.generate_video_status }} {{$t('KPI_management.Takes')}}
+                  {{scope.row.generate_video_computing_time_s }}s
+                </div>
+                {{$t('sceanrioBank.startTime')}}：{{ time(new Date(scope.row.generate_video_start_time)) }}
+
+                <!-- 下载算法结果  已完成-->
+                <div v-if="scope.row.generate_video_status=='Finished'">
+                  <!-- 下载DUT视频文件 -->
+                  <el-button @click="DownloadFileMp4(scope.row)" type="text" size="small">
+                    {{$store.getters.language === 'zh'?'查看DUT视频':'Check out the DUT video'}} (.mp4)
+                  </el-button>
+                </div>
+                <!-- dut 下载log 异常  -->
+                <div v-if="(scope.row.generate_video_status=='Exception')||!(scope.row.data_file_path)">
+                  <el-button @click="DownloadLogDut(scope.row)" type="text" size="small">
+                    {{$t('KPI_management.download')}} log
+                  </el-button>
+                </div>
+              </div>
             </template>
             <template v-else>
               {{$t('KPI_management.NoData')}}
@@ -167,7 +196,7 @@ import keyIndicatorsVue from '../components/keyIndicators.vue'
 import objListVue from '../components/objList.vue'
 
 export default {
-  components: { keyIndicatorsVue , objListVue },
+  components: { keyIndicatorsVue , objListVue ,get_kpi_log_path},
   data() {
     return {
       // tableHeight: window.innerHeight - 195, //表格高度
@@ -230,6 +259,42 @@ export default {
     this.getList()
   },
   methods: {
+    DownloadLogDut(row) {
+      // log文件名
+      let name = row.computing_task_id+'dut.log'
+
+      get_kpi_log_path(row.generate_video_task_id).then(res=>{
+        let report_add = process.env.VUE_APP_BASE_API+'/' +res.log_path
+
+        const a = document.createElement('a')
+        // 这里是将url转成blob地址，
+        fetch(report_add).then(res => res.blob()).then(blob => { // 将链接地址字符内容转变成blob地址
+          a.href = URL.createObjectURL(blob)
+
+          a.download = name || '' // 下载文件的名字
+          document.body.appendChild(a)
+          a.click()
+        })
+
+      })
+    },
+    DownloadFileMp4(row) {
+      console.log(row,'mp4');
+      let name = row.computing_task_id+'dut.mp4'
+      let report_add = process.env.VUE_APP_BASE_API+'/' +row.generate_video_path
+      // console.log(process.env.VUE_APP_BASE_API,'process.env.VUE_APP_BASE_API')
+      console.log(report_add);
+      // window.open(report_add)
+      // return
+      const a = document.createElement('a')
+      // 这里是将url转成blob地址，
+      fetch(report_add).then(res => res.blob()).then(blob => { // 将链接地址字符内容转变成blob地址
+        a.href = URL.createObjectURL(blob)
+        a.download = name || '' // 下载文件的名字
+        document.body.appendChild(a)
+        a.click()
+      })
+    },
     onCopy(e) {  // 复制成功
       this.$message({
         message: this.$t('KPI_management.Copysucceeded'),
@@ -288,7 +353,7 @@ export default {
             type: 'warning'
           })
         }else{
-          
+
           if(type == 'keyIndicators'){
             this.keyIndicatorsProps.ids = ids
             this.keyIndicatorsProps.dialogVisible = true
@@ -424,7 +489,7 @@ export default {
       // console.log(row);
       // arr = row.algorithm_result_path.split('/');
       //
-      let report_add = process.env.VUE_APP_BASE_API+'/ld_kpi_algorithm_statics' +row.algorithm_result_path
+      let report_add = process.env.VUE_APP_BASE_API+'/' +row.algorithm_result_path
       // console.log(process.env.VUE_APP_BASE_API,'process.env.VUE_APP_BASE_API')
       console.log(report_add);
       // window.open(report_add)

@@ -112,10 +112,10 @@ module.exports = {
         jQuery:"jquery",
         "windows.jQuery":"jquery"
       }),
-      new webpack.DefinePlugin({
-        'process.env.MY_VERSION': JSON.stringify(require('./package.json').version)
-        // 项目中使用 process.env.MY_VERSION 输出
-      })
+      // new webpack.DefinePlugin({
+      //   'process.env.MY_VERSION': JSON.stringify(require('./package.json').version)
+      //   // 项目中使用 process.env.MY_VERSION 输出
+      // })
     ],
     resolve: {
       alias: {

@@ -54,12 +54,12 @@
                       {{$t('KPI_management.AlgorithmExecution')}}:<span class="red">{{scope.row.algorithm_task_count.exception_count}}</span>/<span
                         class="green">{{scope.row.algorithm_task_count.finished_count}}</span>/<span
                         class="Processing">{{scope.row.algorithm_task_count.processing_count}}</span>/<span
-                        class="blue">{{scope.row.algorithm_task_count.created_count}}</span><br />
+                        class="blue">{{scope.row.algorithm_task_count.created_count+scope.row.algorithm_task_count.canceled_count}}</span><br />
                       <!-- kpi测评 -->
                       {{$t('KPI_management.KPIExecution')}}:<span class="red">{{scope.row.kpi_task_count.exception_count}}</span>/<span
                         class="green">{{scope.row.kpi_task_count.finished_count}}</span>/<span
                         class="Processing">{{scope.row.kpi_task_count.processing_count}}</span>/<span
-                        class="blue">{{scope.row.kpi_task_count.created_count}}</span>
+                        class="blue">{{scope.row.kpi_task_count.created_count+scope.row.kpi_task_count.canceled_count}}</span>
                     </span>
                   </el-col>
                   <!--3 开始时间耗时 -->
@@ -114,7 +114,7 @@
                 <div
                   :class="{Exception:(scope.row.algorithm_status=='Exception'),Finished:(scope.row.algorithm_status=='Finished'),Processing:(scope.row.algorithm_status=='Processing')}">
                   {{ ($store.getters.language == 'zh')?scope.row.algorithm_status_cn:scope.row.algorithm_status }} {{$t('KPI_management.Takes')}}
-                  {{scope.row.algorithm_computing_time_s }}s
+                  {{scope.row.algorithm_computing_time_s?(scope.row.algorithm_computing_time_s.toFixed(2)):'暂无数据' }}s
                 </div>
                 {{$t('sceanrioBank.startTime')}}：{{ time(new Date(scope.row.algorithm_start_time)) }}
 
@@ -168,6 +168,32 @@
                   <!-- {{ $t('KPI_management.ReadOnline')}} -->
                   {{$t('KPI_management.download')}} log
                 </el-button>
+              </div>
+            </template>
+          </el-table-column>
+          <el-table-column :label="$store.getters.language === 'zh'?'生成DUT视频':'Generate DUT video'" width="170" align="center">
+            <template slot-scope="scope" v-if="scope.row.generate_video_status">
+              <div v-if="scope.row.generate_video_status_cn">
+                <div
+                  :class="{Exception:(scope.row.generate_video_status=='Exception'),Finished:(scope.row.generate_video_status=='Finished'),Processing:(scope.row.generate_video_status=='Processing')}">
+                  {{ ($store.getters.language == 'zh')?scope.row.generate_video_status_cn:scope.row.generate_video_status }} {{$t('KPI_management.Takes')}}
+                  {{scope.row.generate_video_computing_time_s }}s
+                </div>
+                {{$t('sceanrioBank.startTime')}}：{{ time(new Date(scope.row.generate_video_start_time)) }}
+
+                <!-- 下载算法结果  已完成-->
+                <div v-if="scope.row.generate_video_status=='Finished'">
+                  <!-- 下载DUT视频文件 -->
+                  <el-button @click="DownloadFileMp4(scope.row)" type="text" size="small">
+                    {{$store.getters.language === 'zh'?'查看DUT视频':'Check out the DUT video'}} (.mp4)
+                  </el-button>
+                </div>
+                <!-- dut 下载log 异常  -->
+                <div v-if="(scope.row.generate_video_status=='Exception')||!(scope.row.data_file_path)">
+                  <el-button @click="DownloadLogDut(scope.row)" type="text" size="small">
+                    {{$t('KPI_management.download')}} log
+                  </el-button>
+                </div>
               </div>
             </template>
           </el-table-column>
@@ -401,9 +427,9 @@ export default {
       // console.log('合并单元格');
       if (columnIndex === 3) {
         if(row.hasChildren){
-          return [1,5];
+          return [1,6];
         }
-      }else if(columnIndex === 4 || columnIndex === 5|| columnIndex === 6|| columnIndex === 7){
+      }else if(columnIndex === 4 || columnIndex === 5|| columnIndex === 6|| columnIndex === 7|| columnIndex === 8){
         if(row.hasChildren){
           return [0,0];
         }
@@ -605,7 +631,24 @@ export default {
       // console.log(row);
       // arr = row.algorithm_result_path.split('/');
       //
-      let report_add = process.env.VUE_APP_BASE_API+'/ld_kpi_algorithm_statics' +row.algorithm_result_path
+      let report_add = process.env.VUE_APP_BASE_API+'/' +row.algorithm_result_path  //bag包下载
+      // console.log(process.env.VUE_APP_BASE_API,'process.env.VUE_APP_BASE_API')
+      console.log(report_add);
+      // window.open(report_add)
+      // return
+      const a = document.createElement('a')
+      // 这里是将url转成blob地址，
+      fetch(report_add).then(res => res.blob()).then(blob => { // 将链接地址字符内容转变成blob地址
+        a.href = URL.createObjectURL(blob)
+        a.download = name || '' // 下载文件的名字
+        document.body.appendChild(a)
+        a.click()
+      })
+    },
+    DownloadFileMp4(row) {
+      console.log(row,'mp4');
+      let name = row.computing_task_id+'dut.mp4'
+      let report_add = process.env.VUE_APP_BASE_API+'/' +row.generate_video_path
       // console.log(process.env.VUE_APP_BASE_API,'process.env.VUE_APP_BASE_API')
       console.log(report_add);
       // window.open(report_add)
@@ -623,11 +666,11 @@ export default {
     DownloadLog(row) {
       // algorithm_result_path
       // 文件名
-      let name = row.computing_task_id+'.log'
+      let name = row.computing_task_id+'algorithm.log'
 
-      get_kpi_log_path(row.computing_task_id).then(res=>{
+      get_kpi_log_path(row.algorithm_task_id).then(res=>{
         // let report_add = process.env.VUE_APP_BASE_API+'/ld_kpi_algorithm_statics' +row.log_path
-        let report_add = process.env.VUE_APP_BASE_API+'/' +res.log_path
+        let report_add = process.env.VUE_APP_BASE_API+'/' +res.log_path //拼接bag包
 
         const a = document.createElement('a')
         // 这里是将url转成blob地址，
@@ -645,8 +688,27 @@ export default {
     DownloadLog2(row) {
       // log文件名
       let name = row.computing_task_id+'kpi_info_error.log'
+      //kpi_task_id kpi测评
+      get_kpi_log_path(row.kpi_task_id).then(res=>{
+        let report_add = process.env.VUE_APP_BASE_API+'/' +res.log_path
 
-      get_kpi_log_path(row.computing_task_id).then(res=>{
+        const a = document.createElement('a')
+        // 这里是将url转成blob地址，
+        fetch(report_add).then(res => res.blob()).then(blob => { // 将链接地址字符内容转变成blob地址
+          a.href = URL.createObjectURL(blob)
+
+          a.download = name || '' // 下载文件的名字
+          document.body.appendChild(a)
+          a.click()
+        })
+
+      })
+    },
+    DownloadLogDut(row) {
+      // log文件名
+      let name = row.computing_task_id+'dut.log'
+
+      get_kpi_log_path(row.generate_video_task_id).then(res=>{
         let report_add = process.env.VUE_APP_BASE_API+'/' +res.log_path
 
         const a = document.createElement('a')

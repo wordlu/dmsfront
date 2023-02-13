@@ -16,11 +16,11 @@
         </span>
         <span v-else-if="item.type == 'button'">
           <div style="margin-bottom:5px">
-            <b>{{$t('KPI_management.legend')}}:</b> 
+            <b>{{$t('KPI_management.legend')}}:</b>
             {{$t('KPI_management.CorrectlyIdentify')}}TP
-            <span style="color:#1ab066">（{{$t('KPI_management.GTGreenBox')}}，</span> 
-            <span style="color:#369aff"> {{$t('KPI_management.DUTBlueBox')}}），</span> 
-            <span style="color:red">{{$t('KPI_management.MissingTNRedBox')}}，</span> 
+            <span style="color:#1ab066">（{{$t('KPI_management.GTGreenBox')}}，</span>
+            <span style="color:#369aff"> {{$t('KPI_management.DUTBlueBox')}}），</span>
+            <span style="color:red">{{$t('KPI_management.MissingFNRedBox')}}，</span>
             <span style="color:#661ab0">{{$t('KPI_management.IncorrectFRPurpleBox')}}</span>
           </div>
           <el-button type="danger" @click="ToggleFrame('Reset')" size="mini" plain>{{$t('KPI_management.play')}}</el-button>
