@@ -315,7 +315,7 @@ export default {
     CorrectlyIdentify:'Correctly identify',
     GTGreenBox:'GT green box',
     DUTBlueBox:'DUT blue box',
-    MissingTNRedBox:"Missing TN red box",
+    MissingFNRedBox:"Missing FN red box",
     IncorrectFRPurpleBox:'Incorrect FP purple box',
     legend:'legend',
     play:'Play',

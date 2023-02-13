@@ -6,9 +6,6 @@
         <span>{{$t('new.CollectionPlan')}}</span>
       </div>
       <div>
-        <!-- <button @click="historyPath('/user/home')">
-      跳转到shouye
-    </button> -->
         <!-- 计划ID -->
         <el-form :inline="true" :model="formInline" size="mini" class="demo-form-inline">
           <el-form-item :label="$t('new.planId')">
@@ -66,7 +63,7 @@
           <!-- 创建人 -->
           <el-table-column
             prop="creator"
-            :label="$t('new.planId')"
+            :label="$t('new.caretePerson')"
             show-overflow-tooltip>
           </el-table-column>
           <!-- 操作 -->
@@ -96,7 +93,7 @@
 </template>
 
 <script>
-import { collection_plan , collection_plan_delete } from '@/api/collection.js'
+import { collection_plan_delete } from '@/api/collection.js'
 import addPlan from './addPlan.vue'
 export default {
   components:{ addPlan },
@@ -124,21 +121,10 @@ export default {
       window.history.pushState(null,'',url)
     },
     getPlanList(){
-      collection_plan(this.formInline).then(res=>{
-        this.tableData = res.results
-        this.total = res.total
-      }).catch(err=>{
-        if(err.error_message.indexOf('Enter a number.') == -1){
-          this.$message({
-            message: this.$t('new.Search_Error'),
-            type: 'warning'
-          });
-        }else{
-          this.$message({
-            message: this.$t('new.Plan_ID_input_format_error'),
-            type: 'warning'
-          });
-        }
+      let self = this
+      this.$api['findAll']('collect_plan',this.formInline).then(res=>{
+        self.tableData = res.data
+        self.total = res.count
       })
     },
     addsucceeded(){
@@ -154,7 +140,7 @@ export default {
           cancelButtonText: this.$t('new.Cancel'),
           type: 'warning'
         }).then(() => {
-          collection_plan_delete({ids:this.multipleSelection}).then(res=>{
+          this.$api['removeitems']('collect_plan',{ids:this.multipleSelection}).then(res=>{
             this.$notify({
               title: this.$t('sceanrioBank.success'),
               message: this.$t('new.Deletionsucceeded'),
@@ -178,7 +164,6 @@ export default {
     },
     onSubmit() {
       this.formInline.offset = 0
-      console.log('submit!');
       this.getPlanList()
     },
     handleSelectionChange(val) {

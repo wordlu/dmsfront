@@ -35,7 +35,7 @@ export default {
       self.ctx.translate(0,-250/4);
       self.ctx.clearRect(0, 0, $('#canvas'+this.id).width() * 2, $('#canvas'+this.id).height() * 2);      
       if(self.canvasProps.data.length>0){
-        self.drawArg(self.canvasProps.index)
+        self.drawArg(self.indexs)
       }
     },
     // 'canvasProps.obj_frame_id':{

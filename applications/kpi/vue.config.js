@@ -67,9 +67,7 @@ module.exports = {
           '^/api/ld_kpi/kpis_rtk_size':'site1/api/ld_kpi/kpis_rtk_size'
         }
       },
-
       '/api': {
-
         // https://547zm06401.zicp.fun
         // target: 'http://118.194.240.189:38393',
         target: 'http://192.168.1.36:7000 ',
@@ -114,10 +112,10 @@ module.exports = {
         jQuery:"jquery",
         "windows.jQuery":"jquery"
       }),
-      new webpack.DefinePlugin({
-        'process.env.MY_VERSION': JSON.stringify(require('./package.json').version)
-        // 项目中使用 process.env.MY_VERSION 输出
-      })
+      // new webpack.DefinePlugin({
+      //   'process.env.MY_VERSION': JSON.stringify(require('./package.json').version)
+      //   // 项目中使用 process.env.MY_VERSION 输出
+      // })
     ],
     resolve: {
       alias: {

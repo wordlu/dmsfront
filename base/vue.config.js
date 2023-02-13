@@ -64,7 +64,6 @@ module.exports = {
       },
       '/front_end_configure/': {
         target: 'http://10.86.14.34:80',
-
         // target: "https://547zm06401.zicp.fun",
         changeOrigin: true,
         ws: true,
@@ -348,8 +347,8 @@ module.exports = {
           const pkgPath = path.join(__dirname, './package.json');
           let pkg = fs.readFileSync(pkgPath);
           pkg = JSON.parse(pkg);
-          pkg.version = `${version}`;
-          fs.writeFileSync(pkgPath, JSON.stringify(pkg, null, 2));
+          // pkg.version = `${version}`;
+          // fs.writeFileSync(pkgPath, JSON.stringify(pkg, null, 2));
         });
       },
 

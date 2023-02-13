@@ -159,9 +159,7 @@ export default {
       if(this.sceneTreeProps.ids){
         for(let i=0;i<this.sceneTreeProps.ids.length;i++){
           const treeId = this.sceneTreeProps.ids[i];
-          console.log(treeId,this.sceneTreeProps.ids.length,'treeId')
           let node = treeObj.getNodesByParam("scene_node_id", treeId, null)[0];//根据id获取节点
-          console.log(node,'node')
           treeObj.checkNode(node, true, true);//选中节点  第四个参数触发oncheck
           // treeObj.expandNode(node, true, true, true);//展开选中节点
         }
@@ -179,7 +177,9 @@ export default {
       arg.forEach((item, index) => {
         if (item.isParent) {
           item.nocheck = true
-          this.setNocheck(item.children)
+          if(item.children){
+            this.setNocheck(item.children)
+          }
         }
       })
     },
