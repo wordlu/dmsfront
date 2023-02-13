@@ -114,7 +114,7 @@
                 <div
                   :class="{Exception:(scope.row.algorithm_status=='Exception'),Finished:(scope.row.algorithm_status=='Finished'),Processing:(scope.row.algorithm_status=='Processing')}">
                   {{ ($store.getters.language == 'zh')?scope.row.algorithm_status_cn:scope.row.algorithm_status }} {{$t('KPI_management.Takes')}}
-                  {{scope.row.algorithm_computing_time_s }}s
+                  {{scope.row.algorithm_computing_time_s?(scope.row.algorithm_computing_time_s.toFixed(2)):'暂无数据' }}s
                 </div>
                 {{$t('sceanrioBank.startTime')}}：{{ time(new Date(scope.row.algorithm_start_time)) }}
 
