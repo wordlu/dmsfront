@@ -132,8 +132,8 @@
       <el-button   type="primary"  size="mini" @click="handleImport_file_perception_set()" >{{$t('KPI_management.Import_file_perception_set')}}</el-button>
       <!-- 下载结果-本页集合列表-->
       <el-button type="success" size="mini" @click="openExportBoxDownloadSet()" > {{$store.getters.language === 'zh'?'下载结果-本页集合列表':'Download results – – sets list on this page'}}</el-button>
-      <!--下载结果-文件结果列表 -->
-      <el-button type="success" size="mini" @click="openExportBoxDownloadFile()" > {{$store.getters.language === 'zh'?'下载结果-文件结果列表':'Download results - fifile results list'}}</el-button>
+      <!--下载结果-文件结果列表  2023.2.15 shaochenye要求移除 不要下载全部文件-->
+      <el-button v-if="0" type="success"  size="mini" @click="openExportBoxDownloadFile()" > {{$store.getters.language === 'zh'?'下载结果-文件结果列表':'Download results - fifile results list'}}</el-button>
       <!-- 列表 -->
       <div>
         <el-table  indent="20" :data="tableData" :highlight-current-row="true" @current-change="handlecurrentRowChange" row-key="computing_task_id" border style="width: 100%" lazy :expand-row-keys="expands" @expand-change="expandSelect" height="650"
@@ -345,6 +345,25 @@ export default {
     }
   },
   methods: {
+    getDate(){
+      // 获取当前时间
+      let now = new Date();
+
+      // 获取年、月、日
+      let year = now.getFullYear();
+      let month = (now.getMonth() + 1).toString().padStart(2, '0');
+      let day = now.getDate().toString().padStart(2, '0');
+
+      // 获取时、分、秒
+      let hours = now.getHours().toString().padStart(2, '0');
+      let minutes = now.getMinutes().toString().padStart(2, '0');
+      let seconds = now.getSeconds().toString().padStart(2, '0');
+
+      // 输出结果
+      console.log(`当前时间：${year}-${month}-${day} ${hours}:${minutes}:${seconds}`);
+      return `[${year}-${month}-${day} ${hours}:${minutes}:${seconds}]`
+
+    },
     stop_a(){
       console.log('复制');
     },
@@ -518,13 +537,15 @@ export default {
                   [heads[51]]: obj.kpi_indexs.van?obj.kpi_indexs.van.recall:'',
                   [heads[52]]: obj.kpi_indexs.van?obj.kpi_indexs.van.tp:'',
                 })
+
+                // csvData.unshift(7)
                 console.log(csvData,'csvData')
               }
               // 导出csv文件:
               CsvExportor.downloadCsv(
                 csvData,
                 { header: heads },
-                'algorithm_name_'+row.algorithm_name+'.csv'
+                'algorithm_name_'+row.algorithm_name+this.getDate()+'.csv'
               )
             }).catch(err=>{
               console.log(err)
@@ -637,7 +658,7 @@ export default {
               CsvExportor.downloadCsv(
                 csvData,
                 { header: heads },
-                'results_list'+(this.search_params.offset+1)+'-'+(this.search_params.offset+this.pageSize)+'.csv'
+                'results_list'+(this.search_params.offset+1)+'-'+(this.search_params.offset+this.pageSize)+this.getDate()+'.csv'
               )
             }).catch(err=>{
               console.log(err)
@@ -827,7 +848,7 @@ export default {
               CsvExportor.downloadCsv(
                 csvData,
                 { header: heads },
-                'results_list'+(this.search_params.offset+1)+'-'+(this.search_params.offset+this.pageSize)+'_all_file.csv'
+                'results_list'+(this.search_params.offset+1)+'-'+(this.search_params.offset+this.pageSize)+this.getDate()+'_all_file.csv'
               )
             }).catch(err=>{
               console.log(err)
