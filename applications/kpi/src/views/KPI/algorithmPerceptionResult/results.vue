@@ -441,6 +441,7 @@ export default {
         this.$refs.singleTable.doLayout();// 解决表格错
       });
     },
+    // 本行子文件下载
     openExportBox(id,row){
       this.$alert('数据导出为csv格式文件', '数据导出', {
         confirmButtonText: '导 出',
@@ -476,71 +477,80 @@ export default {
               for(let i=0; i<arrNew.length; i++) {
                 let obj = arrNew[i];    // 每行都是obj
                 csvData.push({
+                  'computing_task_id': obj.computing_task_id?obj.computing_task_id:'',
                   [heads[0]]: obj.algorithm_name,
                   [heads[1]]: obj.perception_set_name,
                   [heads[2]]: obj.data_file_name,
+                  'frames_count': obj.frames_count?obj.frames_count:'',
                   [heads[3]]: obj.duration_s,
                   //alls
-                  [heads[4]]: obj.kpi_indexs.alls?obj.kpi_indexs.alls.f1_score:'',
-                  [heads[5]]: obj.kpi_indexs.alls?obj.kpi_indexs.alls.fn:'',
-                  [heads[6]]: obj.kpi_indexs.alls?obj.kpi_indexs.alls.fp:'',
-                  [heads[7]]: obj.kpi_indexs.alls?obj.kpi_indexs.alls.idsw:'',
-                  [heads[8]]: obj.kpi_indexs.alls?obj.kpi_indexs.alls.precision:'',
-                  [heads[9]]: obj.kpi_indexs.alls?obj.kpi_indexs.alls.recall:'',
-                  [heads[10]]: obj.kpi_indexs.alls?obj.kpi_indexs.alls.tp:'',
+                  [heads[4]]: obj.kpi_indexs.alls&&obj.kpi_indexs.alls.f1_score!==null?obj.kpi_indexs.alls.f1_score:'',
+                  [heads[5]]: obj.kpi_indexs.alls&&obj.kpi_indexs.alls.fn!==null?obj.kpi_indexs.alls.fn:'',
+                  [heads[6]]: obj.kpi_indexs.alls&&obj.kpi_indexs.alls.fp!==null?obj.kpi_indexs.alls.fp:'',
+                  [heads[7]]: obj.kpi_indexs.alls&&obj.kpi_indexs.alls.idsw!==null?obj.kpi_indexs.alls.idsw:'',
+                  [heads[8]]: obj.kpi_indexs.alls&&obj.kpi_indexs.alls.precision!==null?obj.kpi_indexs.alls.precision:'',
+                  [heads[9]]: obj.kpi_indexs.alls&&obj.kpi_indexs.alls.recall!==null?obj.kpi_indexs.alls.recall:'',
+                  [heads[10]]: obj.kpi_indexs.alls&&obj.kpi_indexs.alls.tp!==null?obj.kpi_indexs.alls.tp:'',
                   //car
-                  [heads[11]]: obj.kpi_indexs.car?obj.kpi_indexs.car.f1_score:'',
-                  [heads[12]]: obj.kpi_indexs.car?obj.kpi_indexs.car.fn:'',
-                  [heads[13]]: obj.kpi_indexs.car?obj.kpi_indexs.car.fp:'',
-                  [heads[14]]: obj.kpi_indexs.car?obj.kpi_indexs.car.idsw:'',
-                  [heads[15]]: obj.kpi_indexs.car?obj.kpi_indexs.car.precision:'',
-                  [heads[16]]: obj.kpi_indexs.car?obj.kpi_indexs.car.recall:'',
-                  [heads[17]]: obj.kpi_indexs.car?obj.kpi_indexs.car.tp:'',
+                  [heads[11]]: obj.kpi_indexs.car && obj.kpi_indexs.car.f1_score !== null ? obj.kpi_indexs.car.f1_score : '',
+                  [heads[12]]: obj.kpi_indexs.car && obj.kpi_indexs.car.fn !== null ? obj.kpi_indexs.car.fn : '',
+                  [heads[13]]: obj.kpi_indexs.car && obj.kpi_indexs.car.fp !== null ? obj.kpi_indexs.car.fp : '',
+                  [heads[14]]: obj.kpi_indexs.car && obj.kpi_indexs.car.idsw !== null ? obj.kpi_indexs.car.idsw : '',
+                  [heads[15]]: obj.kpi_indexs.car && obj.kpi_indexs.car.precision !== null ? obj.kpi_indexs.car.precision : '',
+                  [heads[16]]: obj.kpi_indexs.car && obj.kpi_indexs.car.recall !== null ? obj.kpi_indexs.car.recall : '',
+                  [heads[17]]: obj.kpi_indexs.car && obj.kpi_indexs.car.tp !== null ? obj.kpi_indexs.car.tp : '',
                   //cyclist
-                  [heads[18]]: obj.kpi_indexs.cyclist?obj.kpi_indexs.cyclist.f1_score:'',
-                  [heads[19]]: obj.kpi_indexs.cyclist?obj.kpi_indexs.cyclist.fn:'',
-                  [heads[20]]: obj.kpi_indexs.cyclist?obj.kpi_indexs.cyclist.fp:'',
-                  [heads[21]]: obj.kpi_indexs.cyclist?obj.kpi_indexs.cyclist.idsw:'',
-                  [heads[22]]: obj.kpi_indexs.cyclist?obj.kpi_indexs.cyclist.precision:'',
-                  [heads[23]]: obj.kpi_indexs.cyclist?obj.kpi_indexs.cyclist.recall:'',
-                  [heads[24]]: obj.kpi_indexs.cyclist?obj.kpi_indexs.cyclist.tp:'',
+                  [heads[18]]: obj.kpi_indexs.cyclist && obj.kpi_indexs.cyclist.f1_score !== null ? obj.kpi_indexs.cyclist.f1_score : '',
+                  [heads[19]]: obj.kpi_indexs.cyclist && obj.kpi_indexs.cyclist.fn !== null ? obj.kpi_indexs.cyclist.fn : '',
+                  [heads[20]]: obj.kpi_indexs.cyclist && obj.kpi_indexs.cyclist.fp !== null ? obj.kpi_indexs.cyclist.fp : '',
+                  [heads[21]]: obj.kpi_indexs.cyclist && obj.kpi_indexs.cyclist.idsw !== null ? obj.kpi_indexs.cyclist.idsw : '',
+                  [heads[22]]: obj.kpi_indexs.cyclist && obj.kpi_indexs.cyclist.precision !== null ? obj.kpi_indexs.cyclist.precision : '',
+                  [heads[23]]: obj.kpi_indexs.cyclist && obj.kpi_indexs.cyclist.recall !== null ? obj.kpi_indexs.cyclist.recall : '',
+                  [heads[24]]: obj.kpi_indexs.cyclist && obj.kpi_indexs.cyclist.tp !== null ? obj.kpi_indexs.cyclist.tp : '',
                   //motorcycle
-                  [heads[25]]: obj.kpi_indexs.motorcycle?obj.kpi_indexs.motorcycle.f1_score:'',
-                  [heads[26]]: obj.kpi_indexs.motorcycle?obj.kpi_indexs.motorcycle.fn:'',
-                  [heads[27]]: obj.kpi_indexs.motorcycle?obj.kpi_indexs.motorcycle.fp:'',
-                  [heads[28]]: obj.kpi_indexs.motorcycle?obj.kpi_indexs.motorcycle.idsw:'',
-                  [heads[29]]: obj.kpi_indexs.motorcycle?obj.kpi_indexs.motorcycle.precision:'',
-                  [heads[30]]: obj.kpi_indexs.motorcycle?obj.kpi_indexs.motorcycle.recall:'',
-                  [heads[31]]: obj.kpi_indexs.motorcycle?obj.kpi_indexs.motorcycle.tp:'',
+
+                  [heads[25]]: obj.kpi_indexs.motorcycle && obj.kpi_indexs.motorcycle.f1_score !== null ? obj.kpi_indexs.motorcycle.f1_score : '',
+                  [heads[26]]: obj.kpi_indexs.motorcycle && obj.kpi_indexs.motorcycle.fn !== null ? obj.kpi_indexs.motorcycle.fn : '',
+                  [heads[27]]: obj.kpi_indexs.motorcycle && obj.kpi_indexs.motorcycle.fp !== null ? obj.kpi_indexs.motorcycle.fp : '',
+                  [heads[28]]: obj.kpi_indexs.motorcycle && obj.kpi_indexs.motorcycle.idsw !== null ? obj.kpi_indexs.motorcycle.idsw : '',
+                  [heads[29]]: obj.kpi_indexs.motorcycle && obj.kpi_indexs.motorcycle.precision !== null ? obj.kpi_indexs.motorcycle.precision : '',
+                  [heads[30]]: obj.kpi_indexs.motorcycle && obj.kpi_indexs.motorcycle.recall !== null ? obj.kpi_indexs.motorcycle.recall : '',
+                  [heads[31]]: obj.kpi_indexs.motorcycle && obj.kpi_indexs.motorcycle.tp !== null ? obj.kpi_indexs.motorcycle.tp : '',
                   //pedestrian
-                  [heads[32]]: obj.kpi_indexs.pedestrian?obj.kpi_indexs.pedestrian.f1_score:'',
-                  [heads[33]]: obj.kpi_indexs.pedestrian?obj.kpi_indexs.pedestrian.fn:'',
-                  [heads[34]]: obj.kpi_indexs.pedestrian?obj.kpi_indexs.pedestrian.fp:'',
-                  [heads[35]]: obj.kpi_indexs.pedestrian?obj.kpi_indexs.pedestrian.idsw:'',
-                  [heads[36]]: obj.kpi_indexs.pedestrian?obj.kpi_indexs.pedestrian.precision:'',
-                  [heads[37]]: obj.kpi_indexs.pedestrian?obj.kpi_indexs.pedestrian.recall:'',
-                  [heads[38]]: obj.kpi_indexs.pedestrian?obj.kpi_indexs.pedestrian.tp:'',
+                  [heads[32]]: obj.kpi_indexs.pedestrian&& obj.kpi_indexs.pedestrian.f1_score !== null ?obj.kpi_indexs.pedestrian.f1_score:'',
+                  [heads[33]]: obj.kpi_indexs.pedestrian&& obj.kpi_indexs.pedestrian.fn !== null ?obj.kpi_indexs.pedestrian.fn:'',
+                  [heads[34]]: obj.kpi_indexs.pedestrian&& obj.kpi_indexs.pedestrian.fp !== null ?obj.kpi_indexs.pedestrian.fp:'',
+                  [heads[35]]: obj.kpi_indexs.pedestrian&& obj.kpi_indexs.pedestrian.idsw !== null ?obj.kpi_indexs.pedestrian.idsw:'',
+                  [heads[36]]: obj.kpi_indexs.pedestrian&& obj.kpi_indexs.pedestrian.precision !== null ?obj.kpi_indexs.pedestrian.precision:'',
+                  [heads[37]]: obj.kpi_indexs.pedestrian&& obj.kpi_indexs.pedestrian.recall !== null ?obj.kpi_indexs.pedestrian.recall:'',
+                  [heads[38]]: obj.kpi_indexs.pedestrian&& obj.kpi_indexs.pedestrian.tp !== null ?obj.kpi_indexs.pedestrian.tp:'',
                   //truck
-                  [heads[39]]: obj.kpi_indexs.truck?obj.kpi_indexs.truck.f1_score:'',
-                  [heads[40]]: obj.kpi_indexs.truck?obj.kpi_indexs.truck.fn:'',
-                  [heads[41]]: obj.kpi_indexs.truck?obj.kpi_indexs.truck.fp:'',
-                  [heads[42]]: obj.kpi_indexs.truck?obj.kpi_indexs.truck.idsw:'',
-                  [heads[43]]: obj.kpi_indexs.truck?obj.kpi_indexs.truck.precision:'',
-                  [heads[44]]: obj.kpi_indexs.truck?obj.kpi_indexs.truck.recall:'',
-                  [heads[45]]: obj.kpi_indexs.truck?obj.kpi_indexs.truck.tp:'',
+
+                  [heads[39]]: obj.kpi_indexs.truck&& obj.kpi_indexs.truck.f1_score !== null ?obj.kpi_indexs.truck.f1_score:'',
+                  [heads[40]]: obj.kpi_indexs.truck&& obj.kpi_indexs.truck.fn !== null ?obj.kpi_indexs.truck.fn:'',
+                  [heads[41]]: obj.kpi_indexs.truck&& obj.kpi_indexs.truck.fp !== null ?obj.kpi_indexs.truck.fp:'',
+                  [heads[42]]: obj.kpi_indexs.truck&& obj.kpi_indexs.truck.idsw !== null ?obj.kpi_indexs.truck.idsw:'',
+                  [heads[43]]: obj.kpi_indexs.truck&& obj.kpi_indexs.truck.precision !== null ?obj.kpi_indexs.truck.precision:'',
+                  [heads[44]]: obj.kpi_indexs.truck&& obj.kpi_indexs.truck.recall !== null ?obj.kpi_indexs.truck.recall:'',
+                  [heads[45]]: obj.kpi_indexs.truck&& obj.kpi_indexs.truck.tp !== null ?obj.kpi_indexs.truck.tp:'',
+
                   //van
-                  [heads[46]]: obj.kpi_indexs.van?obj.kpi_indexs.van.f1_score:'',
-                  [heads[47]]: obj.kpi_indexs.van?obj.kpi_indexs.van.fn:'',
-                  [heads[48]]: obj.kpi_indexs.van?obj.kpi_indexs.van.fp:'',
-                  [heads[49]]: obj.kpi_indexs.van?obj.kpi_indexs.van.idsw:'',
-                  [heads[50]]: obj.kpi_indexs.van?obj.kpi_indexs.van.precision:'',
-                  [heads[51]]: obj.kpi_indexs.van?obj.kpi_indexs.van.recall:'',
-                  [heads[52]]: obj.kpi_indexs.van?obj.kpi_indexs.van.tp:'',
+
+                  [heads[46]]: obj.kpi_indexs.van&& obj.kpi_indexs.van.f1_score !== null ?obj.kpi_indexs.van.f1_score:'',
+                  [heads[47]]: obj.kpi_indexs.van&& obj.kpi_indexs.van.fn !== null ?obj.kpi_indexs.van.fn:'',
+                  [heads[48]]: obj.kpi_indexs.van&& obj.kpi_indexs.van.fp !== null ?obj.kpi_indexs.van.fp:'',
+                  [heads[49]]: obj.kpi_indexs.van&& obj.kpi_indexs.van.idsw !== null ?obj.kpi_indexs.van.idsw:'',
+                  [heads[50]]: obj.kpi_indexs.van&& obj.kpi_indexs.van.precision !== null ?obj.kpi_indexs.van.precision:'',
+                  [heads[51]]: obj.kpi_indexs.van&& obj.kpi_indexs.van.recall !== null ?obj.kpi_indexs.van.recall:'',
+                  [heads[52]]: obj.kpi_indexs.van&& obj.kpi_indexs.van.tp !== null ?obj.kpi_indexs.van.tp:'',
+
                 })
 
                 // csvData.unshift(7)
                 console.log(csvData,'csvData')
               }
+              heads.splice(3, 0, 'frames_count');
+              heads.unshift("computing_task_id")
               // 导出csv文件:
               CsvExportor.downloadCsv(
                 csvData,
@@ -589,8 +599,9 @@ export default {
               console.log(res,'数据');
               for(let i=0; i<arrNew.length; i++) {
 
-                let obj = arrNew[i];    // 每行都是obj
+                let obj = arrNew[i];    // 每行都是obj 不存在的属性用空字符替代
                 csvData.push({
+                  'computing_task_id': obj.computing_task_id?obj.computing_task_id:'',
                   [heads[0]]: obj.algorithm_name,
                   [heads[1]]: obj.perception_set_name,
                   [heads[2]]: obj.frames_count?obj.frames_count:'',
@@ -654,6 +665,7 @@ export default {
                 })
 
               }
+              heads.unshift("computing_task_id")
               // 导出csv文件:
               CsvExportor.downloadCsv(
                 csvData,
