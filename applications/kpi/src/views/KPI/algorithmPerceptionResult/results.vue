@@ -136,7 +136,7 @@
       <el-button v-if="0" type="success"  size="mini" @click="openExportBoxDownloadFile()" > {{$store.getters.language === 'zh'?'下载结果-文件结果列表':'Download results - fifile results list'}}</el-button>
       <!-- 列表 -->
       <div>
-        <el-table  indent="20" :data="tableData" :highlight-current-row="true" @current-change="handlecurrentRowChange" row-key="computing_task_id" border style="width: 100%" lazy :expand-row-keys="expands" @expand-change="expandSelect" height="650"
+        <el-table  :indent='20' :data="tableData" :highlight-current-row="true" @current-change="handlecurrentRowChange" row-key="computing_task_id" border style="width: 100%" lazy :expand-row-keys="expands" @expand-change="expandSelect" height="650"
           :header-row-style="{height:'38px'}" ref="singleTable" :load="load" :row-class-name="tableRowClassName"
           :tree-props="{children: 'children', hasChildren: 'hasChildren'}" @selection-change="handleSelectionChange">
           <el-table-column type="selection" :reserve-selection="true" :selectable="performSelect"  width="55">
@@ -575,7 +575,7 @@ export default {
               //   }
 
               // });
-              let heads = ['algorithm_name', 'perception_set_name','data_file_name',"duration_s",
+              let heads = ['algorithm_name', 'perception_set_name','frames_count',"duration_s",
               'alls/f1_score','alls/fn','alls/fp','alls/idsw','alls/precision','alls/recall','alls/tp',
               'car/f1_score','car/fn','car/fp','car/idsw','car/precision','car/recall','car/tp',
               'cyclist/f1_score','cyclist/fn','cyclist/fp','cyclist/idsw','cyclist/precision','cyclist/recall','cyclist/tp',
@@ -593,7 +593,7 @@ export default {
                 csvData.push({
                   [heads[0]]: obj.algorithm_name,
                   [heads[1]]: obj.perception_set_name,
-                  [heads[2]]: obj.data_file_name?obj.data_file_name:'',
+                  [heads[2]]: obj.frames_count?obj.frames_count:'',
                   [heads[3]]: obj.duration_s,
                   //alls
                   [heads[4]]: obj.kpi_indexs.alls?obj.kpi_indexs.alls.f1_score:'',
