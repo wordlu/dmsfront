@@ -56,7 +56,7 @@
         <el-form-item :label="$store.getters.language === 'zh'?'算法类型':'Algorithm type'" prop="class_name">
           <el-select v-model="ruleForm.class_name" style="width:480px">
             <el-option :label="$store.getters.language === 'zh'?'车端':'vehicle'" value="vehicle"></el-option>
-            <el-option :label="$store.getters.language === 'zh'?'路端':'load'" value="load"></el-option>
+            <el-option :label="$store.getters.language === 'zh'?'路端':'road'" value="road"></el-option>
           </el-select>
         </el-form-item>
         <el-form-item :label="$store.getters.language === 'zh'? '算法版本':'Algorithm version'" prop="name_version">
