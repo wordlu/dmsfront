@@ -98,7 +98,7 @@
       </el-form>
       <!-- 表单结束 -->
       <span slot="footer" class="dialog-footer">
-        <el-button @click="closeDialog()">{{$t('table.cancel')}}</el-button>
+        <el-button @click="edit.dialogVisible = false">{{$t('table.cancel')}}</el-button>
         <el-button type="primary" @click="editSubmitForm('editRuleForm')">{{$t('table.confirm')}}</el-button>
       </span>
     </el-dialog>
@@ -193,6 +193,12 @@ export default {
             // 获取算法注册表
 
 
+          }).catch(err=>{
+            console.log(err.error_message);
+            this.$message({
+              type: 'error',
+              message:this.$store.getters.language === 'en'?err.error_message:err.error_message_cn||err.error_message
+            });
           })
         } else {
           return false;
@@ -209,7 +215,8 @@ export default {
               type: 'success'
             });
             this.getalgorithms()
-            this.closeDialog()
+            // this.closeDialog()
+            this.edit.dialogVisible = false
             // 获取算法注册表
 
 
@@ -223,11 +230,12 @@ export default {
       this.$refs[formName].resetFields();
     },
     closeDialog() {
+
       this.add.dialogVisible = false
       this.resetForm('ruleForm')
 
-      this.edit.dialogVisible = false
-      this.resetForm('editSubmitForm')
+      // this.edit.dialogVisible = false
+      // this.resetForm('editSubmitForm')
     },
 
     handleClose(done) {
@@ -241,6 +249,13 @@ export default {
     },
     handleDelete() {
       let data = JSON.parse(JSON.stringify(this.multipleSelection))
+      if (data.length!=1) {
+        this.$message({
+              message: this.$store.getters.language === 'zh' ? '请选择删除的选项' : 'Please select the delete option',
+              type: 'info'
+            });
+        return
+      }
       let arrnew = data.map((obj, index) => {
         return obj.id;
       }).join(",")
