@@ -15,7 +15,7 @@ export default new Router({
       component: home
     },
     {
-      path: '/detail',
+      path: '/detail/:id',
       name: 'detail',
       component: detail
     }
