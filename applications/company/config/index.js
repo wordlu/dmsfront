@@ -6,21 +6,45 @@ const path = require('path')
 
 module.exports = {
   dev: {
-
     // Paths
     assetsSubDirectory: 'static',
     assetsPublicPath: '/',
-    proxyTable: {},
+    proxyTable: {
+      // '/api': {
+      //   target: 'http://10.86.24.38:2020',/* 目标代理服务器地址 */
+      //   changeOrigin:true,/* 允许跨域 */
+      //   pathRewrite: {
+      //       "^/get_info_list": "/get_info_list"
+      //   }
+      // },
+      '/api': {
+        target: 'http://10.86.24.38:2020',/* 目标代理服务器地址 */
+        changeOrigin:true,/* 允许跨域 */
+        pathRewrite: {
+            "^/api": "" /*重新改写地址，原请求地址不含/api,所以替换为""*/
+        }
+      },
+      // '/api': {
+      //   // https://547zm06401.zicp.fun
+      //   // target: 'http://118.194.240.189:38393',
+      //   target: 'http://192.168.1.36:7000 ',
+      //   changeOrigin: true,
+      //   ws: true,
+      //   pathRewrite:{
+      //     '^/api':'site1/api'
+      //   }
+      // },
+    },
 
     // Various Dev Server settings
     host: 'localhost', // can be overwritten by process.env.HOST
     port: 8080, // can be overwritten by process.env.PORT, if port is in use, a free one will be determined
-    autoOpenBrowser: false,
+    autoOpenBrowser: true,
     errorOverlay: true,
     notifyOnErrors: true,
     poll: false, // https://webpack.js.org/configuration/dev-server/#devserver-watchoptions-
 
-    
+
     /**
      * Source Maps
      */
