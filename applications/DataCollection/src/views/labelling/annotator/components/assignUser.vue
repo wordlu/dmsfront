@@ -352,7 +352,7 @@ export default {
         efficiency:66
       }],
       changeUserValue:'',
-      pagesize:10,
+      pagesize:50,
       total:0,
       tableHeight: window.innerHeight * 0.62,
       currentPage:1,

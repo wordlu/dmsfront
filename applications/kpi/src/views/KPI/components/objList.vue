@@ -107,7 +107,7 @@ export default {
       tabPosition:'all',
       tabPositionObj:'all',
       currentPage: 1,
-      pageSize:10,
+      pagesize:50,
       objlist:[],
       tableHeader:[],
       timeChartProps:{

@@ -9,7 +9,7 @@
 					<div class="text item">
 						标签总数：{{Tag_number}}
 					</div>
-				</el-card>            
+				</el-card>
 
 				<el-card class="box-card" style="margin-bottom:5px">
 					<div class="text item">
@@ -42,9 +42,9 @@
 				</el-card>
 			</div>
 		</el-card>
-		
+
 		<!-- <el-card class="box-card" style="margin-top:10px">
-			<video id="videoElement" controls autoplay muted width="300px" height="200px">    
+			<video id="videoElement" controls autoplay muted width="300px" height="200px">
 			</video>
 			<button @click="play">播放</button>
 		</el-card> -->
@@ -1379,7 +1379,7 @@ export default {
 			car:'',
 			route:'',
 			area:'',
-			pagesize:10,
+			pagesize:50,
 			total:0,
 			tableHeight: window.innerHeight * 0.54,
 			currentPage:1,

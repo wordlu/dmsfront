@@ -308,7 +308,7 @@ export default {
 			},{
 				type:'CutOut'
 			}],
-			pagesize:10,//每页显示
+			pagesize:50,//每页显示
       total:0, //总数
       tableHeight: window.innerHeight-34-50-20-224-10-32-42,
       currentPage: 1, //当前页

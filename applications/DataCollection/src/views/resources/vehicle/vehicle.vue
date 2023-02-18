@@ -93,7 +93,7 @@ export default {
   data(){
     return{
       tableData: [],
-      pagesize:10,
+      pagesize:50,
       total:0,
       tableHeight: window.innerHeight * 0.75,
       currentPage:1,
@@ -113,7 +113,7 @@ export default {
     self.getList()
   },
   mounted(){
-    
+
   },
   methods:{
     delectVehicleList(row) {

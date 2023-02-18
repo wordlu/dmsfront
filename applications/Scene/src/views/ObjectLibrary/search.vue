@@ -227,7 +227,7 @@ export default {
       isIndeterminate: true,
       currentPage:1,
       total:0,
-      pageSize:10,
+      pagesize:50,
       ImportObjLibProps:{
         dialogVisible: false,
         obj_ids:[]

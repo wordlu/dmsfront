@@ -270,7 +270,7 @@ export default {
         addTripProp:{
           dialogVisible:false
         },
-        pageSize:10,
+        pagesize:50,
         total:null,
         formInline: {
           limit: 0,

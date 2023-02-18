@@ -86,7 +86,7 @@ export default {
 	data(){
 		return{
 			tableData:[],
-			pagesize:10,
+			pagesize:50,
       total:0,
       currentPage:1,
 			input:'',

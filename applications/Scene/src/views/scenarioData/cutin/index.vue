@@ -139,7 +139,7 @@ export default {
         order:''
       },
       dateValue:'',
-      pagesize:10,
+      pagesize:50,
       total:0,
       tableHeight: window.innerHeight * 0.75,
       currentPage:1,

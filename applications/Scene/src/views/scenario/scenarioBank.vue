@@ -243,7 +243,7 @@ export default {
       allexportOpenX:false,//全部导出
       isCheck:true,
       exportContent:'点击下载按钮即可生成当前场景集所有仿真文件',
-			pagesize:10,
+			pagesize:50,
       total:0,
       currentPage:1,
 			value:'', //scene_group_id

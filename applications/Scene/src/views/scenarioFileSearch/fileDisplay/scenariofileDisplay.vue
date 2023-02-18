@@ -107,7 +107,7 @@ export default {
       dataList:'',
       getList:[],//接口请求到的list
       showList:[],//处理后渲染页面的数据
-      pagesize:10,
+      pagesize:50,
       total:0,
       tableHeight: window.innerHeight * 0.70,
       currentPage:1,
@@ -273,7 +273,7 @@ export default {
       font-size 12px
     }
   };
-  
+
 </style>
 <style>
 body .el-table th.gutter{
