@@ -147,8 +147,8 @@
                 : (scope.row.kpi_info.status=='Processing'? "进行中"
                 : (scope.row.kpi_info.status=='Finished' ? "完成"
                 : scope.row.kpi_info.status))) }} {{$t('KPI_management.Takes')}}
-                {{(scope.row.kpi_info.computing_time_s)?(scope.row.kpi_info.computing_time_s):$t('KPI_management.NoData')}}<span
-                  v-if="scope.row.kpi_info.computing_time_s">s</span>
+                {{(scope.row.kpi_info.computing_time_s)?(scope.row.kpi_info.computing_time_s.toFixed(2)):$t('KPI_management.NoData')}}
+                <span v-if="scope.row.kpi_info.computing_time_s">s</span>
               </div>
               {{$t('sceanrioBank.startTime')}}：{{ time(new Date(scope.row.kpi_info.start_time)) }}
               <!-- 下载算法结果  已完成 v-if="scope.row.kpi_info.report_add=='Finished'"-->
@@ -177,7 +177,8 @@
                 <div
                   :class="{Exception:(scope.row.generate_video_status=='Exception'),Finished:(scope.row.generate_video_status=='Finished'),Processing:(scope.row.generate_video_status=='Processing')}">
                   {{ ($store.getters.language == 'zh')?scope.row.generate_video_status_cn:scope.row.generate_video_status }} {{$t('KPI_management.Takes')}}
-                  {{scope.row.generate_video_computing_time_s }}s
+                  <!-- {{scope.row.generate_video_computing_time_s }}s -->
+                  {{(scope.row.generate_video_computing_time_s)?(scope.row.generate_video_computing_time_s.toFixed(2)):$t('KPI_management.NoData')}}s
                 </div>
                 {{$t('sceanrioBank.startTime')}}：{{ time(new Date(scope.row.generate_video_start_time)) }}
 
