@@ -18,12 +18,12 @@
 
       <div class="countrychange">
 
-        <span class="country_btn2">
-          <el-link class="links" href="/en">德国</el-link>
+        <span class="country_btn2" :style="{backgroundColor: country== 'Germany'? '#EE771C' : 'transparent'}" @click="countryset('Germany')">
+          <el-link class="links" href="/Germany">德国</el-link>
           <!-- <span v-bind:class="{ 'hover-class': isHovering }" v-on:mouseover="isHovering = true" v-on:mouseout="isHovering = false">主页</span> -->
         </span>
-        <span class="country_btn">
-          <el-link class="links" href="/cn">中国</el-link>
+        <span class="country_btn"  :style="{backgroundColor: country== 'China' ? '#EE771C' : 'transparent'}" @click="countryset('China')">
+          <el-link class="links" href="/China" >中国</el-link>
         </span>
       </div>
 
@@ -106,7 +106,7 @@
           </el-table-column>
 
           <!-- 预览图片  :preview-src-list="scope.row.trigger_img"-->
-          <el-table-column label="图片" width="380">
+          <el-table-column label="图片" width="300">
             <template slot-scope="scope">
               <!-- http://192.168.1.36:7000/site1/ld_sm_statics/img/60/TriggerTime/Trigger_EgoObj_727.jpg -->
               <el-image :lazy='true' style="width: 100%; height: auto"
@@ -154,9 +154,19 @@ export default {
     this.getData()
   },
   mounted() {
+    // var hostname = window.location.hostname;
+    var path = window.location.pathname;
+    console.log(path,'path');
+    var regex = /\//g;
+    this.country = path.replace(regex, "");
+    console.log(this.country);
+
 
   },
   computed: {
+    countryset(c){
+      this.country = c
+    },
     mailLink() {
       // if (!this.selectData.length) {
       //   this.$message('请选择场景进行申请');
@@ -164,7 +174,7 @@ export default {
       // }
       let params = {
         record: 3,
-        country: 'China'
+        country: this.country
       }
 
       apply_data(params).then(res => {
@@ -391,6 +401,7 @@ export default {
 
   text-align: center;
   font-family: PingFang SC;
+  text-decoration: none;
 }
 
 #home {
@@ -477,7 +488,7 @@ html #tableStyle .el-button--primary.is-active,
   height: 32px;
   border-radius: 4px;
   color: rgba(255, 255, 255, 1);
-  border: 1px solid rgba(219, 219, 219, 1);
+  /* border: 1px solid rgba(219, 219, 219, 1); */
 
   /* transform:scaleY (0.5);
   transform:scaleX (0.5); */
@@ -487,12 +498,15 @@ html #tableStyle .el-button--primary.is-active,
   width: 49%;
   display: inline-block;
   overflow: hidden;
-  /* border: 1px solid rgba(219, 219, 219, 1); */
+  border: 1px solid rgba(219, 219, 219, 1);
+  box-sizing: border-box;
 }
 
 .countrychange .links {
   height: 32px;
   color: rgba(255, 255, 255, 1);
+
+
 
 }
 
@@ -500,11 +514,17 @@ html #tableStyle .el-button--primary.is-active,
 
 .country_btn {
   text-align: center;
-  background: #EE771C 100%
+  /* background: #EE771C 100%; */
+  position: relative;
+  left: -7px;;
+  border-radius: 0 4px 4px 0px ;
+
+
 }
 
 .country_btn2 {
   text-align: center;
+  border-radius:  4px 0 0 4px ;
 }
 
 .el-table .touming{
