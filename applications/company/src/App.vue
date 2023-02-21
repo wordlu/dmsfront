@@ -92,8 +92,6 @@ export default {
 color: #EE771C;
 
 }
-.hover-class {
 
-}
 
 </style>

@@ -59,6 +59,7 @@
         <el-table id="my-element" ref="multipleTable" :data="tableData" tooltip-effect="dark" style="width: 90%;background-color: transparent" :row-key="getRowKeys"
           :header-cell-style="{ background: '#0d192d', color: 'white' }" :row-style="{ background: '#0d192d', color: 'white'  }" :row-hover-class="{ background: '#0d192d', color: 'black'  }"
           :row-class-name="''"
+          border
           @selection-change="handleSelectionChange">
           <el-table-column type="selection" :reserve-selection="true" width="55">
           </el-table-column>
@@ -72,7 +73,7 @@
               <el-link @click="openDetail(scope.row)" type="primary">{{ scope.row.scene_id }}</el-link>
             </template>
           </el-table-column>
-          <el-table-column width="100" label="信息" show-overflow-tooltip>
+          <el-table-column width="100" label="信息" >
             <template slot-scope="scope">
 
               <!-- <el-link @click="openvideo(scope.row)" type="primary">{{ scope.row.scene_id }}</el-link> -->
@@ -89,7 +90,7 @@
 
             </template>
           </el-table-column>
-          <el-table-column prop="start_time" width="180" label="场景类型">
+          <el-table-column prop="start_time"  label="场景类型">
             <template slot-scope="scope">
               <!-- {{ scope.row.city }}
                       <br>
@@ -105,7 +106,7 @@
           </el-table-column>
 
           <!-- 预览图片  :preview-src-list="scope.row.trigger_img"-->
-          <el-table-column label="图片" show-overflow-tooltip>
+          <el-table-column label="图片" width="380">
             <template slot-scope="scope">
               <!-- http://192.168.1.36:7000/site1/ld_sm_statics/img/60/TriggerTime/Trigger_EgoObj_727.jpg -->
               <el-image :lazy='true' style="width: 100%; height: auto"
@@ -144,7 +145,7 @@ export default {
       selectData: [],
       // radio4: '德国',
       country: 'Germany',
-      recipient: 'yuechao.zhao@liangdao.ai', //发送的地址
+      recipient: 'lddm@liangdao.ai', //发送的地址
       // subject: '场景数据申请-【当前日期格式：yyyy-MM-dd】。',
       body: '亲爱的亮道：\n姓名:\n公司:\n职位：\n我希望获得以下场景：\n场景ID， 场景类型\n',
     }
@@ -167,7 +168,8 @@ export default {
       }
 
       apply_data(params).then(res => {
-
+        console.log(res.data.email_addr,'地址');
+        this.recipient = res.data.email_addr||this.recipient
       })
 
       // 获取当前日期
