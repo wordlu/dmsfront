@@ -1,7 +1,7 @@
 <template>
   <div id="home">
     <div class="title">
-      <span>高价值场景列表</span>
+      <span>{{$ls.get('language')=='en'?'List of high-value scenarios':'高价值场景列表'}}</span>
       <el-row>
         <el-col :span="6">
         </el-col>
@@ -19,11 +19,11 @@
       <div class="countrychange">
 
         <span class="country_btn2" :style="{backgroundColor: country== 'Germany'? '#EE771C' : 'transparent'}" @click="countryset('Germany')">
-          <el-link class="links" href="/Germany">德国</el-link>
+          <el-link class="links" href="/Germany">{{$ls.get('language')=='en'?'Germany':'德国'}}</el-link>
           <!-- <span v-bind:class="{ 'hover-class': isHovering }" v-on:mouseover="isHovering = true" v-on:mouseout="isHovering = false">主页</span> -->
         </span>
         <span class="country_btn"  :style="{backgroundColor: country== 'China' ? '#EE771C' : 'transparent'}" @click="countryset('China')">
-          <el-link class="links" href="/China" >中国</el-link>
+          <el-link class="links" href="/China" >{{$ls.get('language')=='en'?'China':'中国'}}</el-link>
         </span>
       </div>
 
@@ -47,7 +47,7 @@
       <!-- <button></button> -->
       <!-- HTML代码 -->
       <div class="shenqing">
-        <a :href="mailLink">申请数据</a>
+        <a :href="mailLink">{{$ls.get('language')=='en'?'Application data':'申请数据'}}</a>
       </div>
 
       <!-- <a href="mailto:recipient@example.com?subject=场景数据申请&body=亲爱的亮道：姓名_______公司:_______职位：______.我希望获得以下场景：【客户勾选的场景列表】">发送邮件</a> -->
@@ -68,12 +68,12 @@
                         <el-link @click="seeInfo(scope.row)" type="primary">{{ scope.row.trip_id }}</el-link>
                       </template>
                     </el-table-column> -->
-          <el-table-column width="100" label="场景ID" show-overflow-tooltip >
+          <el-table-column width="100" :label="$ls.get('language')=='en'?'Scene ID':'场景ID'" show-overflow-tooltip >
             <template slot-scope="scope">
               <el-link @click="openDetail(scope.row)" type="primary">{{ scope.row.scene_id }}</el-link>
             </template>
           </el-table-column>
-          <el-table-column width="100" label="信息" >
+          <el-table-column width="100" :label="$ls.get('language')=='en'?'information':'信息'" >
             <template slot-scope="scope">
 
               <!-- <el-link @click="openvideo(scope.row)" type="primary">{{ scope.row.scene_id }}</el-link> -->
@@ -82,31 +82,34 @@
               {{ scope.row.duration_time }}s
             </template>
           </el-table-column>
-          <el-table-column prop="ego_drive_distance_m" width="100" label="城市" show-overflow-tooltip>
+          <el-table-column prop="ego_drive_distance_m" width="100" :label="$ls.get('language')=='en'?'city':'城市'" show-overflow-tooltip>
             <template slot-scope="scope">
-              {{ scope.row.city }}
+              {{$ls.get('language')=='en'?scope.row.city_en: scope.row.city}}
+              {{ }}
               <br>
               <!-- {{ scope.row.city_en }} -->
 
             </template>
           </el-table-column>
-          <el-table-column prop="start_time"  label="场景类型">
+          <el-table-column prop="start_time"  :label="$ls.get('language')=='en'?'Scene type':'场景类型'">
             <template slot-scope="scope">
               <!-- {{ scope.row.city }}
                       <br>
                       {{ scope.row.city_en }} -->
               <div v-for="item in  scope.row.scene_info">
-                {{ item.name }}:
+                {{$ls.get('language')=='en'?item.name_en:item.name}}:
+
+
                 <!-- <br>
                         {{item.name_en }} -->
-                <span v-for="(subitem, index) in item.data" :style="{ color: subitem.color }">{{ subitem.display_name
+                <span v-for="(subitem, index) in item.data" :style="{ color: subitem.color }">{{ $ls.get('language')=='en'?subitem.code_name:subitem.display_name
                 }}<span v-if="index < item.data.length">、</span></span>
               </div>
             </template>
           </el-table-column>
 
           <!-- 预览图片  :preview-src-list="scope.row.trigger_img"-->
-          <el-table-column label="图片" width="300">
+          <el-table-column :label="$ls.get('language')=='en'?'picture':'图片'" width="300">
             <template slot-scope="scope">
               <!-- http://192.168.1.36:7000/site1/ld_sm_statics/img/60/TriggerTime/Trigger_EgoObj_727.jpg -->
               <el-image :lazy='true' style="width: 100%; height: auto"
@@ -140,7 +143,7 @@ export default {
   name: 'home',
   data() {
     return {
-
+      language:'',
       tableData: [],
       selectData: [],
       // radio4: '德国',
@@ -152,6 +155,11 @@ export default {
   },
   created() {
     this.getData()
+
+
+
+
+
   },
   mounted() {
     // var hostname = window.location.hostname;
@@ -160,6 +168,15 @@ export default {
     var regex = /\//g;
     this.country = path.replace(regex, "");
     console.log(this.country);
+
+    // duoyuyan
+    // 获取之前的语言选择
+    this.language = this.$ls.get('language')||'zh'
+    // if (language === 'zh') {
+    //   // 设置Vue应用程序的语言为中文
+    // } else {
+    //   // 设置Vue应用程序的语言为其他语言
+    // }
 
 
   },

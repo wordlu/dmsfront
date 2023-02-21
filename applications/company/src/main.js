@@ -8,6 +8,10 @@ import App from './App.vue';
 
 Vue.use(ElementUI);
 
+import VueLocalStorage from 'vue-ls'
+
+Vue.use(VueLocalStorage)
+
 import router from './router'
 
 Vue.config.productionTip = false

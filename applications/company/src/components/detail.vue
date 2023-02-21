@@ -1,7 +1,7 @@
 <template>
   <div id="detail">
     <div class="title">
-      <span>场景详情页</span>
+      <span>{{$ls.get('language')=='en'?'Scene detail page':'场景详情页'}}</span>
       <el-row>
         <el-col :span="6">
         </el-col>
@@ -23,8 +23,8 @@
     <table class="bordered">
       <thead>
         <tr>
-          <th class="orange">场景展示页</th>
-          <th class="orange">数值</th>
+          <th class="orange">{{$ls.get('language')=='en'?'Scene display page':'场景展示页'}}</th>
+          <th class="orange">{{$ls.get('language')=='en'?'Numerical value':'数值'}}</th>
         </tr>
       </thead>
       <tbody>
@@ -33,29 +33,29 @@
             <td>{{ item.duration_time }} hours</td>
           </tr> -->
         <tr>
-          <td>场景ID</td>
+          <td>{{$ls.get('language')=='en'?'Scene ID':'场景ID'}}</td>
           <td>{{ tableData.scene_id }}</td>
         </tr>
         <tr>
-          <td>时长（秒）</td>
+          <td>{{$ls.get('language')=='en'?'Duration (seconds)':'时长（秒）'}}</td>
           <td>{{ tableData.duration_time }}</td>
         </tr>
         <tr>
-          <td>里程（米）</td>
+          <td>{{$ls.get('language')=='en'?'Mileage (m)':'里程（米）'}}</td>
           <td>{{ tableData.duration_distance }}</td>
         </tr>
         <tr>
-          <td>城市</td>
-          <td>{{ tableData.city }}</td>
+          <td>{{$ls.get('language')=='en'?'city':'城市'}}</td>
+          <td>{{$ls.get('language')=='en'?tableData.city_en :tableData.city }}</td>
         </tr>
         <tr>
-          <td>场景类型</td>
+          <td>{{$ls.get('language')=='en'?'Scene type':'场景类型'}}</td>
           <td>
             <div v-for="item in  tableData.scene_info">
-              {{ item.name }}:
+              {{$ls.get('language')=='en'?item.name_en:item.name}}:
               <!-- <br>
                       {{item.name_en }} -->
-              <span v-for="(subitem, index) in item.data" :style="{ color: subitem.color }">{{ subitem.display_name }}<span
+              <span v-for="(subitem, index) in item.data" :style="{ color: subitem.color }">{{ $ls.get('language')=='en'?subitem.code_name:subitem.display_name }}<span
                   v-if="index < item.data.length">、</span></span>
             </div>
           </td>
