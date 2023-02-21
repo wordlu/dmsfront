@@ -1,5 +1,5 @@
 <template>
-  <div id="app">
+  <div class="app">
     <el-row>
       <el-col :span="6">
         <div id="logo">
@@ -8,20 +8,22 @@
       </el-col>
       <el-col class="gohome" :span="12">
         <el-row>
-        <el-col :span="12">
-          <span>首页</span>
-        </el-col>
-        <el-col :span="12">
-          <span id="dataset">公开数据集</span>
-        </el-col>
-      </el-row>
+          <el-col :span="12" class="gohome_btn">
+
+            <el-link class="links" href="https://www.liangdao.ai/" target="_blank">主页</el-link>
+            <!-- <span v-bind:class="{ 'hover-class': isHovering }" v-on:mouseover="isHovering = true" v-on:mouseout="isHovering = false">主页</span> -->
+          </el-col>
+          <el-col :span="12" class="gohome_btn">
+            <span id="dataset">公开数据集</span>
+          </el-col>
+        </el-row>
       </el-col>
-      <el-col :span="6"></el-col>
+      <!-- <el-col :span="6">翻译</el-col> -->
 
     </el-row>
-
+    <!-- 路由页面 -->
     <router-view />
-</div>
+  </div>
 </template>
 
 <script>
@@ -31,7 +33,7 @@ export default {
 </script>
 
 <style>
-#app {
+.app {
   background: rgb(13, 25, 45);
   font-family: 'Avenir', Helvetica, Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -39,7 +41,7 @@ export default {
   text-align: center;
   color: #2c3e50;
   /* margin-top: 60px; */
-  height: 100vh;
+  min-height: 100vh;
 }
 
 #logo {
@@ -58,16 +60,23 @@ export default {
 .gohome{
   margin-top:15px ;
   /* background: red; */
-}
-.gohome{
 
 }
-.gohome span {
+.gohome_btn{
+  background-color: rgba(19, 42, 69, 1);
+  /* background-color: red; */
+  /* border: 1px solid black; */
+  /* transform: scale(0.5); */
+  /* background-color: yellow; */
+  cursor: pointer;
+}
+
+.gohome span,.links {
 
   width: 50%;
   height: 48px;
   line-height: 48px;
-  background-color: rgba(19, 42, 69, 1);
+  /* background-color: rgba(19, 42, 69, 1); */
   color: rgba(255, 255, 255, 1);
   font-size: 16px;
   text-align: center;
@@ -83,4 +92,8 @@ export default {
 color: #EE771C;
 
 }
+.hover-class {
+
+}
+
 </style>
