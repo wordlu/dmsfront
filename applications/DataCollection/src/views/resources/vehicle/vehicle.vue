@@ -103,7 +103,7 @@ export default {
         data:[]
       },
       formInline:{
-        limit:10,
+        limit:50,
         offset:0
       },
     }

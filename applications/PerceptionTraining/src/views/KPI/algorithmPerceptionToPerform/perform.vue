@@ -394,7 +394,7 @@ export default {
             this.keyIndicatorsProps.dialogVisible = true
           }else{
             obj_List({
-              size:10,
+              size:50,
               page:1,
               kpi_task_id:ids
             }).then(res=>{

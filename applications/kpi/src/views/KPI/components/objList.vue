@@ -117,7 +117,7 @@ export default {
       total:0,
       isShow:false,
       submitList:{
-        size:10,
+        size:50,
         page:1
       }
     }

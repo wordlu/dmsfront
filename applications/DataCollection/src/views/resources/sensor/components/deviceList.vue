@@ -69,7 +69,7 @@ export default {
       tableHeight: window.innerHeight * 0.65,
       currentPage:1,
       formInline:{
-        limit:10,
+        limit:50,
         offset:0
       },
     }

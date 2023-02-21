@@ -7,7 +7,7 @@
       :before-close="handleClose">
       <div>
         <el-table
-          :data="tableData" 
+          :data="tableData"
           border
           :header-cell-class-name="tableRowClassName"
           style="width: 100%">
@@ -30,7 +30,7 @@
             </template>
           </el-table-column>
           <el-table-column
-            align="center"  
+            align="center"
             label="丢帧次数"
             width="130">
             <template slot-scope="scope">
@@ -38,7 +38,7 @@
             </template>
           </el-table-column>
           <el-table-column
-            align="center" 
+            align="center"
             label="丢帧频率"
             width="130">
             <template slot-scope="scope">
@@ -46,7 +46,7 @@
             </template>
           </el-table-column>
           <el-table-column
-            align="center" 
+            align="center"
             label="最大丢帧"
             width="130">
             <template slot-scope="scope">
@@ -54,7 +54,7 @@
             </template>
           </el-table-column>
           <el-table-column
-            align="center" 
+            align="center"
             label="值异常"
             width="130">
             <template slot-scope="scope">
@@ -62,7 +62,7 @@
             </template>
           </el-table-column>
           <el-table-column
-            align="center" 
+            align="center"
             label="值异常频次"
             width="130">
             <template slot-scope="scope">
@@ -70,7 +70,7 @@
             </template>
           </el-table-column>
           <el-table-column
-            align="center" 
+            align="center"
             label="最大异常"
             width="130">
             <template slot-scope="scope">
@@ -78,7 +78,7 @@
             </template>
           </el-table-column>
           <el-table-column
-            align="center" 
+            align="center"
             label="变化率异常"
             width="130">
             <template slot-scope="scope">
@@ -86,7 +86,7 @@
             </template>
           </el-table-column>
           <el-table-column
-            align="center" 
+            align="center"
             label="变化率异常频次"
             width="130">
             <template slot-scope="scope">
@@ -94,7 +94,7 @@
             </template>
           </el-table-column>
           <el-table-column
-            align="center" 
+            align="center"
             label="变化率-最大异常"
             width="130">
             <template slot-scope="scope">
@@ -132,7 +132,7 @@ export default {
       tableData:[],
       total:0,
       paginationFrom:{
-        limit:10,
+        limit:50,
         offset:0,
         data_id:null
       },

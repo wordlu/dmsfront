@@ -188,7 +188,7 @@ export default {
       data_source_list:[],
       sensor_type_list:[],
       formInline:{
-        limit:10,
+        limit:50,
         offset:0
       },
       total:0,

@@ -218,7 +218,7 @@ export default {
       options:[],
       pickerOptions:[],
       searchFrom:{
-        limit:10,
+        limit:50,
         offset:0
       },
       checkAll: false,

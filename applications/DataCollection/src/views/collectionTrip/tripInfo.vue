@@ -1015,7 +1015,7 @@ export default {
       fileList:[],
       multipleSelection:[],
       formInline:{
-        limit:10,
+        limit:50,
         offset:0
       },
       RegistrationProps:{

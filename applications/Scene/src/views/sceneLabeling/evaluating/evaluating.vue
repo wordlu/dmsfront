@@ -171,7 +171,7 @@ export default {
     }
   },
   created(){
-    scene_group_list({limit:10,offset:0}).then(res=>{
+    scene_group_list({limit:50,offset:0}).then(res=>{
       this.scene_group_id = res.results[0].scene_group_id
       this.listTotal = res.total
       scene_group_list({limit:this.listTotal,offset:0}).then(res=>{

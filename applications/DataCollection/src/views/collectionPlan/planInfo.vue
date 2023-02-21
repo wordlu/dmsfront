@@ -139,7 +139,7 @@
               },
               formInline:{
                   plan_id:JSON.parse(this.$Base64.decode(this.$route.params.id)).plan_id,
-                  limit: 15,
+                  limit: 50,
                   offset: 0
               },
               updateStatus:false,

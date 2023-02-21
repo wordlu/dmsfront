@@ -212,7 +212,7 @@ export default {
 			currentPage:1,
 			size:10,
       formInline:{
-        limit:10,
+        limit:50,
         offset:0,
       },
       multipleSelection: [],

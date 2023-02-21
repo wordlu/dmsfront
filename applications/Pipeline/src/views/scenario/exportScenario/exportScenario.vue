@@ -92,7 +92,7 @@ export default {
 			input:'',
 			total:0,
       pagination:{
-        limit:10,
+        limit:50,
         offset:0
       },
 			createdTransmit:{

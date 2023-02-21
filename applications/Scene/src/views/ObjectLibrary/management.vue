@@ -190,7 +190,7 @@ export default {
             offset:0
           },
           objsearchFrom:{
-            limit:10,
+            limit:50,
             offset:0
           },
           total:0,

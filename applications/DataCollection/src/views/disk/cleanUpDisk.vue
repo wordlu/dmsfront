@@ -109,7 +109,7 @@ export default {
             tabPosition: 'month',
             num:1,
             formInline:{
-                limit:10,
+                limit:50,
                 offset:0,
                 data_source_system:this.$route.params.id,
                 access_count:10
