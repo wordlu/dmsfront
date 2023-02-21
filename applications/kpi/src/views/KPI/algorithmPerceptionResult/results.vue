@@ -104,7 +104,7 @@
       </div>
       <!-- 筛选 -->
       <el-checkbox v-model="precision_recall">{{$store.getters.language === 'zh'?'显示准召':'Show precision-recall'}}</el-checkbox>
-      <el-checkbox v-model="tps">{{$store.getters.language === 'zh'?'显示TP等':'Show TP etc.'}}</el-checkbox><br><br>
+      <el-checkbox v-model="tps">{{$store.getters.language === 'zh'?'显示':'Show'}} TP、FP、FN、IDSW</el-checkbox><br><br>
 
       <!-- 1、仅显示已经勾选的总任务 -->
       <el-button v-if="!isfilter"  type="primary" @click="filter" size="mini" style="margin-bottom:10px">
@@ -196,7 +196,7 @@
                   {{ Math.round((scope.row.kpi_indexs[item].recall+Number.EPSILON)*1000)/10}}%</span>
               </template>
             </el-table-column>
-            <el-table-column label="f1_score"  align="center" v-if="tps">
+            <el-table-column label="f1_score"  align="center" v-if="precision_recall">
               <template v-if="scope.row.kpi_indexs&&scope.row.kpi_indexs[item]" slot-scope="scope">
                   {{scope.row.kpi_indexs[item].f1_score}}
               </template>
