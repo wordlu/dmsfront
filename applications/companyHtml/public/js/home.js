@@ -16,7 +16,7 @@ let home = {
   mounted() {
     let path = window.location.pathname;
     let regex = /\//g;
-    this.country = path.replace(regex, "");
+    // this.country = path.replace(regex, "");
     // 获取之前的语言选择
     this.language = localStorage.getItem('language')||'zh'
   },
