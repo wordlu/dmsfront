@@ -1,0 +1,123 @@
+let home = {
+  template:'#home',
+  data(){
+    return{
+      laguage:'',
+      tableData: [],
+      selectData: [],
+      country: 'Germany',
+      recipient: 'lddm@liangdao.ai', //发送的地址
+      body: '亲爱的亮道：\n姓名:\n公司:\n职位：\n我希望获得以下场景：\n场景ID， 场景类型\n',
+    }
+  },
+  created() {
+    this.getData()
+  },
+  mounted() {
+    let path = window.location.pathname;
+    let regex = /\//g;
+    this.country = path.replace(regex, "");
+    // 获取之前的语言选择
+    this.language = localStorage.getItem('language')||'zh'
+  },
+  computed: {
+    countryset(c){
+      this.country = c
+    },
+    mailLink() {
+      let params = {
+        record: 3,
+        country: this.country
+      }
+      axios({
+        method: 'get',
+        url: 'http://10.86.24.38:2020/apply_data',
+        params
+      }).then((res) => {
+        this.recipient = res.data.email_addr||this.recipient
+      })
+      // 获取当前日期
+      const today = new Date();
+      const dateString = `${today.getFullYear()}-${today.getMonth() + 1}-${today.getDate()}`;
+      let newbody = this.body
+      this.selectData.forEach(element => {//有几个行
+        console.log(element);
+        newbody += element.scene_id + ',' + element.mailData
+      });
+      // 将属性拼接成mailto链接
+      const href = `mailto:${this.recipient}?subject=${encodeURIComponent(`场景数据申请-【${dateString}】`)}&body=${encodeURIComponent(newbody)}`;
+      return href;
+    },
+  },
+  methods: {
+    tableRowClassName({row, rowIndex}) {
+        return 'touming';
+      },
+    openDetail(row) {
+      console.log('dakai', row);
+      // console.log(row);
+      let self = this
+      let routeUrl = self.$router.resolve({
+        name: 'detail',//场景详情页
+        params: {
+          id: row.scene_id
+        }
+      })
+      console.log(routeUrl, 'routeUrl');
+      // window.open(routeUrl.href, '_blank');
+      window.open(routeUrl.href, '_self');
+    },
+    // 生成颜色算法
+    generateColor(value) {
+      // 将数据值转为字符串
+      const strValue = String(value);
+      // 计算字符串的哈希值
+      let hash = 0;
+      for (let i = 0; i < strValue.length; i++) {
+        hash = strValue.charCodeAt(i) + ((hash << 5) - hash);
+      }
+      // 计算颜色值
+      const color = Math.floor(Math.abs(Math.sin(hash) * 16777215) % 16777215).toString(16);
+      return "#" + "0".repeat(6 - color.length) + color;
+    },
+    getData() {
+      axios({
+        method: 'get',
+        url: 'http://10.86.24.38:2020/get_info_list?record=1&country=China',
+        params: {
+          
+        }
+      }).then((res) => {
+        this.tableData = res.data
+        this.addcolor()
+      }).catch(err => {
+         this.$message.error(err);
+      })
+    },
+
+    getRowKeys(row) {
+      return row.scene_id
+    },
+    handleSelectionChange(val) {
+      console.log(val);
+      this.selectData = val
+
+    },
+    //增加颜色
+    addcolor() {
+      this.tableData.forEach((element, index) => {//有几个行
+        element.index = index
+        element.mailData = ''
+        element.scene_info.forEach(subelement => {//行内有几个环境大类
+          element.mailData += (subelement.name + ':')
+          subelement.data.forEach(data => {//大类有多少小场景
+            element.mailData += (data.display_name + '、')
+            data.color = this.generateColor(data.id);//赋予颜色
+            console.log('%c ' + data.display_name + data.color, 'color:' + data.color)
+          })
+        })
+        element.mailData += `\n`
+      });
+    }
+  }
+}

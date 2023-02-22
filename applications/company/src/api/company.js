@@ -4,7 +4,7 @@ import request from "@/utils/request";
 //1、高价值场景列表页
 export function get_info_list(params) {
   return request({
-    url: "/api/get_info_list?record=1&country=China ",
+    url: "/api/get_info_list?record=1&country=China",
     method: "GET",
     params
   });

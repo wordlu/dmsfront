@@ -1,0 +1,61 @@
+let detail = {
+  template:'#detail',
+  data(){
+    return{
+      videoUrl: '',
+      progress: 0,
+      Props: {
+        id: ''
+      },
+      tableData: {}
+    }
+  },
+  created() {
+    this.Props = this.$route.params
+    let params = {
+      id: this.Props.id,
+      record: 2,
+      // country:
+    }
+
+    axios({
+      method: 'get',
+      url: `http://10.86.24.38:2020/scene_detail/${params.id}?record=1&country=China`,
+      params
+    }).then((res) => {
+      res.data.scene_info.forEach(subelement => {//行内有几个环境大类
+        subelement.data.forEach(data => {//大类有多少小场景
+          data.color = this.generateColor(data.id);//赋予颜色
+          console.log('%c ' + data.display_name + data.color, 'color:' + data.color)
+        })
+      })
+
+      this.tableData = res.data
+      this.videoSrc = this.tableData.video_path
+    })
+  },
+  mounted() {
+    
+  },
+  methods: {
+    // 生成颜色算法
+    generateColor(value) {
+      // 将数据值转为字符串
+      const strValue = String(value);
+      // 计算字符串的哈希值
+      let hash = 0;
+      for (let i = 0; i < strValue.length; i++) {
+        hash = strValue.charCodeAt(i) + ((hash << 5) - hash);
+      }
+      // 计算颜色值
+      const color = Math.floor(Math.abs(Math.sin(hash) * 16777215) % 16777215).toString(16);
+      return "#" + "0".repeat(6 - color.length) + color;
+    },
+    updateProgress() {
+      const videoPlayer = this.$refs.videoPlayer;
+      const currentTime = videoPlayer.currentTime;
+      const duration = videoPlayer.duration;
+      this.progress = (currentTime / duration) * 100;
+    }
+  }
+}

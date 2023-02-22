@@ -8,18 +8,6 @@
       </el-row>
     </div>
     <el-divider></el-divider>
-    <!-- <span class="sc">
-          场景详情页
-        </span> -->
-
-
-
-    <!-- <el-table :data="tableData" border style="width: 100%" :header-cell-style="{ background: '#7fa077', color: '#606266' }">
-            <el-table-column prop="label" :label="$t('sceanrioBank.scenarioDisplay')" width="140">
-            </el-table-column>
-            <el-table-column prop="value" :label="$t('sceanrioBank.value')">
-            </el-table-column>
-          </el-table> -->
     <table class="bordered">
       <thead>
         <tr>
@@ -28,10 +16,6 @@
         </tr>
       </thead>
       <tbody>
-        <!-- <tr v-for="(item, index) in data" :key="index">
-            <td>{{ item.city }}</td>
-            <td>{{ item.duration_time }} hours</td>
-          </tr> -->
         <tr>
           <td>{{$ls.get('language')=='en'?'Scene ID':'场景ID'}}</td>
           <td>{{ tableData.scene_id }}</td>
@@ -51,42 +35,21 @@
         <tr>
           <td>{{$ls.get('language')=='en'?'Scene type':'场景类型'}}</td>
           <td>
-            <div v-for="item in  tableData.scene_info">
+            <div v-for="(item,index) in  tableData.scene_info" :key="index">
               {{$ls.get('language')=='en'?item.name_en:item.name}}:
-              <!-- <br>
-                      {{item.name_en }} -->
-              <span v-for="(subitem, index) in item.data" :style="{ color: subitem.color }">{{ $ls.get('language')=='en'?subitem.code_name:subitem.display_name }}<span
+              <span v-for="(subitem, index) in item.data" :style="{ color: subitem.color }" :key="index">{{ $ls.get('language')=='en'?subitem.code_name:subitem.display_name }}<span
                   v-if="index < item.data.length">、</span></span>
             </div>
           </td>
         </tr>
       </tbody>
     </table>
-    <!-- <video autoplay muted>
-        <source src="your_video_url_without_audio.mp4" type="video/mp4">
-      </video> -->
-    <!-- 视频 -->
-    <!-- <div>
-        <video ref="videoPlayer" width="640" height="360" autoplay>
-          <source :src="videoSrc" type="video/mp4">
-        </video>
-      </div> -->
 
     <div  id="videoPlayer">
       <video ref="videoPlayer" class="video-player" @timeupdate="updateProgress" loop controls>
-        <!-- <source :src="tableData.video_path" type="video/mp4"> -->
         <source src="http://192.168.1.36:7000/site1/ld_sm_statics/video/test_info.mp4" type="video/mp4">
-
-
       </video>
-
-      <!-- <div class="progress-bar">
-        <div class="progress" :style="{ width: progress + '%' }"></div>
-      </div> -->
     </div>
-
-
-
   </div>
 </template>
 
@@ -107,8 +70,6 @@ export default {
   },
   created() {
     this.Props = this.$route.params
-    // console.log(this.Props);
-    console.log(this.Props, 'shuju ');
     let params = {
       id: this.Props.id,
       record: 2,
@@ -119,24 +80,19 @@ export default {
       res.data.scene_info.forEach(subelement => {//行内有几个环境大类
           subelement.data.forEach(data => {//大类有多少小场景
             data.color = this.generateColor(data.id);//赋予颜色
-            // console.log(data.display_name+data.code_name+ `颜色是` +data.color);
             console.log('%c ' + data.display_name + data.color, 'color:' + data.color)
           })
-          // data.color = this.generateColor(data.code_name);
         })
       console.log(res.data, 'res');
 
       this.tableData = res.data
       this.videoSrc = this.tableData.video_path
-
-
-
     }).catch(err => {
 
     })
   },
   mounted() {
-    // this.$refs.videoPlayer.play();
+    
   },
   methods: {
      // 生成颜色算法
@@ -160,20 +116,13 @@ export default {
       this.progress = (currentTime / duration) * 100;
     }
   }
-
 }
 </script>
 
-<!-- Add "scoped" attribute to limit CSS to this component only -->
 <style scoped>
 .orange {}
 
 .title {
-  /* background: red; */
-  /* left: 20px;
-  top: 93px;
-  width: 112px;
-  height: 23px; */
   color: rgba(238, 119, 28, 1);
   font-size: 16px;
   text-align: left;
@@ -198,7 +147,6 @@ export default {
 }
 
 .bordered th {
-  /* background-color: #f2f2f2; */
   color: orange;
 }
 

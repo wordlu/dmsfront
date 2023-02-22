@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>liangdao</title>
+	<script src="https://cdn.jsdelivr.net/npm/vue@2.7.14"></script>
+	<script src="https://unpkg.com/http-vue-loader"></script>
+	<script src="https://unpkg.com/vue-ls"></script>
+	<script src="https://unpkg.com/vue-router@3"></script>
+	<!-- 引入样式 -->
+	<link rel="stylesheet" href="https://unpkg.com/element-ui/lib/theme-chalk/index.css">
+	<!-- 引入组件库 -->
+	<script src="https://unpkg.com/element-ui/lib/index.js"></script>
+	<script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+	<link rel="stylesheet" type="text/css" href="./public/css/index.css">
+</head>
+<body>
+	<div id="app">
+		<div class="top-bar">
+			<el-row>
+	      <el-col :span="6">
+	        <div id="logo">
+	          <img src="./public/img/logo.png">
+	        </div>
+	      </el-col>
+	      <el-col class="gohome" :span="12">
+	        <el-row>
+	          <el-col :span="12" class="gohome_btn">
+	            <el-link class="links" href="https://www.liangdao.ai/" target="_blank">
+	            {{localStorage.getItem('language')=='en'?'HOME':'主页'}}
+	          </el-link>
+	          </el-col>
+	          <el-col :span="12" class="gohome_btn">
+	            <span id="dataset">{{localStorage.getItem('language')=='en'?'Public data set':'公开数据集'}}</span>
+	          </el-col>
+	        </el-row>
+	      </el-col>
+	      <el-col :span="6"><div class="lang" @click="refreshPage">
+	        <span @click="localStorage.setItem('language', 'zh')"><img src="./public/img/zh.png" alt="" srcset=""></span>
+	        <span @click="localStorage.setItem('language', 'en')"><img src="./public/img/en.png" alt="" srcset=""></span>
+	      </div></el-col>
+	    </el-row>
+		</div>
+		
+    <div id="main">
+    	<router-view></router-view>
+    </div>
+	</div>
+
+	<template id="home">
+		<div>
+			<div class="title">
+				<span>{{localStorage.getItem('language')=='en'?'List of high-value scenarios':'高价值场景列表'}}</span>
+				<el-row>
+					<el-col :span="6">
+					</el-col>
+				</el-row>
+			</div>
+			<el-divider></el-divider>
+			<div id="content">
+				<!-- 国别切换 -->
+				<div class="countrychange">
+					<span class="country_btn2" :style="{backgroundColor: country== 'Germany'? '#EE771C' : 'transparent'}" @click="countryset('Germany')">
+						<el-link class="links" href="/Germany">{{localStorage.getItem('language')=='en'?'Germany':'德国'}}</el-link>
+						<!-- <span v-bind:class="{ 'hover-class': isHovering }" v-on:mouseover="isHovering = true" v-on:mouseout="isHovering = false">主页</span> -->
+					</span>
+					<span class="country_btn"  :style="{backgroundColor: country== 'China' ? '#EE771C' : 'transparent'}" @click="countryset('China')">
+						<el-link class="links" href="/China" >{{localStorage.getItem('language')=='en'?'China':'中国'}}</el-link>
+					</span>
+				</div>
+				<br>
+				<br>
+				<!-- 申请数据 -->
+				<!-- HTML代码 -->
+				<div class="shenqing">
+					<a :href="mailLink">{{localStorage.getItem('language')=='en'?'Application data':'申请数据'}}</a>
+				</div>
+				<br>
+				<br>
+				<div id="tableStyle">
+					<!-- 场景集列表 -->
+					<el-table id="my-element" ref="multipleTable" :data="tableData" tooltip-effect="dark" style="width: 90%;background-color: transparent" :row-key="getRowKeys"
+						:header-cell-style="{ background: '#0d192d', color: 'white' }" :row-style="{ background: '#0d192d', color: 'white'  }" :row-hover-class="{ background: '#0d192d', color: 'black'  }"
+						:row-class-name="''"
+						border
+						@selection-change="handleSelectionChange">
+						<el-table-column type="selection" :reserve-selection="true" width="55">
+						</el-table-column>
+						<el-table-column width="100" :label="localStorage.getItem('language')=='en'?'Scene ID':'场景ID'" show-overflow-tooltip >
+							<template slot-scope="scope">
+								<el-link @click="openDetail(scope.row)" type="primary">{{ scope.row.scene_id }}</el-link>
+							</template>
+						</el-table-column>
+						<el-table-column width="100" :label="localStorage.getItem('language')=='en'?'information':'信息'" >
+							<template slot-scope="scope">
+								{{ scope.row.duration_distance }}m
+								<br>
+								{{ scope.row.duration_time }}s
+							</template>
+						</el-table-column>
+						<el-table-column prop="ego_drive_distance_m" width="100" :label="localStorage.getItem('language')=='en'?'city':'城市'" show-overflow-tooltip>
+							<template slot-scope="scope">
+								{{localStorage.getItem('language')=='en'?scope.row.city_en: scope.row.city}}
+								{{ }}
+								<br>
+							</template>
+						</el-table-column>
+						<el-table-column prop="start_time"  :label="localStorage.getItem('language')=='en'?'Scene type':'场景类型'">
+							<template slot-scope="scope">
+								<div v-for="(item,index) in  scope.row.scene_info" :key="index">
+									{{localStorage.getItem('language')=='en'?item.name_en:item.name}}:
+									<span v-for="(subitem, index) in item.data" :style="{ color: subitem.color }" :key="index">{{ localStorage.getItem('language')=='en'?subitem.code_name:subitem.display_name
+									}}<span v-if="index < item.data.length">、</span></span>
+								</div>
+							</template>
+						</el-table-column>
+	
+						<!-- 预览图片  :preview-src-list="scope.row.trigger_img"-->
+						<el-table-column :label="localStorage.getItem('language')=='en'?'picture':'图片'" width="300">
+							<template>
+								<!-- http://192.168.1.36:7000/site1/ld_sm_statics/img/60/TriggerTime/Trigger_EgoObj_727.jpg -->
+								<el-image :lazy='true' style="width: 100%; height: auto"
+									src="http://192.168.1.36:7000/site1/ld_sm_statics/img/60/TriggerTime/Trigger_EgoObj_727.jpg">
+									<div class="error_img" slot="error">
+										此场景不包含Trigger time信息
+									</div>
+								</el-image>
+							</template>
+						</el-table-column>
+						<!-- 查看详情 跳转场景详情页 -->
+					</el-table>
+				</div>
+			</div>
+		</div>
+	</template>
+
+	<template id="detail">
+		<div>
+			<div class="title">
+				<span>{{localStorage.getItem('language')=='en'?'Scene detail page':'场景详情页'}}</span>
+				<el-row>
+					<el-col :span="6">
+					</el-col>
+				</el-row>
+			</div>
+			<el-divider></el-divider>
+			<table class="bordered">
+				<thead>
+					<tr>
+						<th class="orange">{{localStorage.getItem('language')=='en'?'Scene display page':'场景展示页'}}</th>
+						<th class="orange">{{localStorage.getItem('language')=='en'?'Numerical value':'数值'}}</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td>{{localStorage.getItem('language')=='en'?'Scene ID':'场景ID'}}</td>
+						<td>{{ tableData.scene_id }}</td>
+					</tr>
+					<tr>
+						<td>{{localStorage.getItem('language')=='en'?'Duration (seconds)':'时长（秒）'}}</td>
+						<td>{{ tableData.duration_time }}</td>
+					</tr>
+					<tr>
+						<td>{{localStorage.getItem('language')=='en'?'Mileage (m)':'里程（米）'}}</td>
+						<td>{{ tableData.duration_distance }}</td>
+					</tr>
+					<tr>
+						<td>{{localStorage.getItem('language')=='en'?'city':'城市'}}</td>
+						<td>{{localStorage.getItem('language')=='en'?tableData.city_en :tableData.city }}</td>
+					</tr>
+					<tr>
+						<td>{{localStorage.getItem('language')=='en'?'Scene type':'场景类型'}}</td>
+						<td>
+							<div v-for="(item,index) in  tableData.scene_info" :key="index">
+								{{localStorage.getItem('language')=='en'?item.name_en:item.name}}:
+								<span v-for="(subitem, index) in item.data" :style="{ color: subitem.color }" :key="index">{{ localStorage.getItem('language')=='en'?subitem.code_name:subitem.display_name }}<span
+										v-if="index < item.data.length">、</span></span>
+							</div>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+	
+			<div  id="videoPlayer">
+				<video ref="videoPlayer" class="video-player" @timeupdate="updateProgress" loop controls>
+					<source src="http://192.168.1.36:7000/site1/ld_sm_statics/video/test_info.mp4" type="video/mp4">
+				</video>
+			</div>
+		</div>
+	</template>
+	
+	<script type="text/javascript" src="./public/js/home.js"></script>
+	<script type="text/javascript" src="./public/js/detail.js"></script>
+	<script>
+		//定义路由
+		var routes = [
+			{
+	      path: '/',
+	      name: 'home',
+	      component: home
+	    },
+	    {
+	      path: '/detail/:id',
+	      name: 'detail',
+	      component: detail
+	    }
+		]
+		var router = new VueRouter({
+				routes:routes
+		})
+		new Vue({
+				el:"#app",
+				router:router
+		});
+
+	  function refreshPage() {
+      location.reload();
+    }
+	</script>
+</body>
+</html>
