@@ -412,6 +412,12 @@ export default {
         setTimeout(()=>{
           this.isRander = true
         },1000)
+      }).catch(err=>{
+        this.$message({
+          showClose: true,
+          message: err.error_message,
+          type: 'error'
+        });
       })
     }
   },
