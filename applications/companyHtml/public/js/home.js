@@ -9,7 +9,7 @@ let home = {
       recipient: 'lddm@liangdao.ai', //发送的地址lddm@liangdao.ai
       recipient_Germany: 'lddm@liangdao.de', //发送的地址lddm@liangdao.ai
       body: '亲爱的亮道：\n姓名:\n公司:\n职位：\n我希望获得以下场景：\n场景ID， 场景类型\n',
-      body_en:`Dear LiangDao:\nName:\nCompany:\nPosition：\nI'm intrested in the following scenario and hope to get data:\nID， Scene Type\n`,
+      body_en:`Dear LiangDao:\nName:\nCompany:\nPosition：\nI'm intrested in the following Scenario and hope to get data:\nID， Scene Type\n`,
     }
   },
   created() {
@@ -25,9 +25,7 @@ let home = {
 
   },
   computed: {
-    countryset(c){
-      this.country = c
-    },
+    
     mailLink() {
       
       // 获取当前日期
@@ -50,6 +48,9 @@ let home = {
     },
   },
   methods: {
+    countryset(c){
+      this.country = c
+    },
     updatato(){
       let params = {
         record: 3,
@@ -130,17 +131,17 @@ let home = {
           }else{
             element.mailData += (subelement.name + ':')
           }
-          subelement.data.forEach(data => {//大类有多少小场景
+          subelement.data.forEach((data,index) => {
             if (localStorage.getItem('language')=='en') {
-              element.mailData += (data.code_name + '、')
-            }else{
-              element.mailData += (data.display_name + '、')
+              element.mailData += (data.code_name + (index === subelement.data.length - 1 ? '' : '、'));
+            } else {
+              element.mailData += (data.display_name + (index === subelement.data.length - 1 ? '' : '、'));
             }
             
-
-            data.color = this.generateColor(data.id);//赋予颜色
+            data.color = this.generateColor(data.id);
             console.log('%c ' + data.display_name + data.color, 'color:' + data.color)
           })
+          
         })
         element.mailData += `\n`
       });
