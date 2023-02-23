@@ -7,6 +7,7 @@ let home = {
       selectData: [],
       country: 'Germany',
       recipient: 'lddm@liangdao.ai', //发送的地址lddm@liangdao.ai
+      recipient_Germany: 'lddm@liangdao.de', //发送的地址lddm@liangdao.ai
       body: '亲爱的亮道：\n姓名:\n公司:\n职位：\n我希望获得以下场景：\n场景ID， 场景类型\n',
       body_en:`Dear LiangDao:\nName:\nCompany:\nPosition：\nI'm intrested in the following scenario and hope to get data:\nID， Scene Type\n`,
     }
@@ -21,24 +22,13 @@ let home = {
     // 获取之前的语言选择
     this.language = localStorage.getItem('language')||'zh'
 
-    let params = {
-      record: 3,
-      country: this.country
-    }
-    axios({
-      method: 'get',
-      url: 'http://10.86.24.38:2020/apply_data',
-      params
-    }).then((res) => {
-      this.recipient = res.data.email_addr||this.recipient
-    })
+
   },
   computed: {
     countryset(c){
       this.country = c
     },
     mailLink() {
-      console.log('执行mailLink');
       
       // 获取当前日期
       const today = new Date();
@@ -51,7 +41,7 @@ let home = {
       // 将属性拼接成mailto链接
       let href
       if (localStorage.getItem('language')=='en') {
-        href = `mailto:${this.recipient}?subject=${encodeURIComponent(`cenario Application-【${dateString}】`)}&body=${encodeURIComponent(newbody)}`;
+        href = `mailto:${this.recipient_Germany}?subject=${encodeURIComponent(`cenario Application-【${dateString}】`)}&body=${encodeURIComponent(newbody)}`;
       }else{
         href = `mailto:${this.recipient}?subject=${encodeURIComponent(`场景数据申请-【${dateString}】`)}&body=${encodeURIComponent(newbody)}`;
       } 
@@ -60,6 +50,19 @@ let home = {
     },
   },
   methods: {
+    updatato(){
+      let params = {
+        record: 3,
+        country: this.country
+      }
+      axios({
+        method: 'get',
+        url: 'http://10.86.24.38:2020/apply_data',
+        params
+      }).then((res) => {
+        // this.recipient = res.data.email_addr||this.recipient
+      })
+    },
     
     tableRowClassName({row, rowIndex}) {
         return 'touming';
