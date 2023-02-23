@@ -1,5 +1,5 @@
 <!-- 感知集合KPI 数据集-kpi报告 -->
-<template>
+data_file_tags<template>
   <div id="algorithmPerceptionResult">
     <div class="seacch">
       <el-card class="box-card">
@@ -161,7 +161,7 @@
                   '\n场景类型:'+scope.row.data_file_tags_cn+
                   '\n点云文件:'+scope.row.data_file_name+
                   '\n标注文件:'+scope.row.true_value_file_name+
-                  '\n感知文件:'+scope.row.data_file_id+
+                  '\n感知文件:'+scope.row.algo_task_out_path+
                   '\nkpi统计目录:'+scope.row.kpi_task_out_path+
                   '\ndut结果视频:'+scope.row.dut_point_cloud_video_path
                   )" v-clipboard:success="onCopy" v-clipboard:error="onError" ><i id="copy" class="el-icon-document-copy"></i></a>
@@ -240,7 +240,7 @@
   </div>
 </template>
 
-<script>
+algo_task_out_path<script>
 import { obj_List,perception_set_kpi_results_list ,perception_set_kpi_results_sub_tasks,getTask_id ,get_kpi_pdf_path} from '@/api/kpi.js'
 
 
