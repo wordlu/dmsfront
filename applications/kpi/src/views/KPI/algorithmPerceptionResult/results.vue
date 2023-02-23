@@ -155,7 +155,16 @@
                 <!-- 下载 -->
                 {{ $t('KPI_management.DownLoad')}}PDF
               </el-button>
-                <a @click.stop="" v-clipboard:copy="scope.row.data_file_name" v-clipboard:success="onCopy" v-clipboard:error="onError" ><i id="copy" class="el-icon-document-copy"></i></a>
+                <a @click.stop="" v-clipboard:copy="(
+                  '集合任务id:'+scope.row.pantent_computing_task_id+
+                  '\n文件任务ID:'+scope.row.data_file_id+
+                  '\n场景类型:'+scope.row.data_file_tags_cn+
+                  '\n点云文件:'+scope.row.data_file_name+
+                  '\n标注文件:'+scope.row.true_value_file_name+
+                  '\n感知文件:'+scope.row.data_file_id+
+                  '\nkpi统计目录:'+scope.row.kpi_task_out_path+
+                  '\ndut结果视频:'+scope.row.dut_point_cloud_video_path
+                  )" v-clipboard:success="onCopy" v-clipboard:error="onError" ><i id="copy" class="el-icon-document-copy"></i></a>
               </div>
               <div v-else>
                 {{ scope.row.perception_set_name }}<br/>
