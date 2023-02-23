@@ -245,7 +245,7 @@ export default {
       tableHeight: (window.innerHeight - 30 - 180 - 49 - 20 - 32 - 86) < 400 ? 400 : window.innerHeight - 30 - 180 - 49 - 20 - 32 - 86,
       // tableHeight: window.innerHeight - 195, //表格高度
       currentPage: 1,
-      pageSize: 10,
+      pageSize: 50,
       total: 0,
       createTask: {
         dialogVisible: false

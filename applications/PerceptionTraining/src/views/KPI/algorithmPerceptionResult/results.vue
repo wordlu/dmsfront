@@ -262,7 +262,7 @@ export default {
       // new
       // tableHeight: window.innerHeight - 195, //表格高度
       currentPage: 1,
-      pageSize: 10,
+      pageSize: 50,
       total: 0,
       keyIndicatorsProps:{
         dialogVisible: false
