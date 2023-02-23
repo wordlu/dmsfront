@@ -5,7 +5,7 @@ let home = {
       laguage:'',
       tableData: [],
       selectData: [],
-      country: 'Germany',
+      country: 'China',  //    China/Germany
       recipient: 'lddm@liangdao.ai', //发送的地址lddm@liangdao.ai
       recipient_Germany: 'lddm@liangdao.de', //发送的地址lddm@liangdao.ai
       body: '亲爱的亮道：\n姓名:\n公司:\n职位：\n我希望获得以下场景：\n场景ID， 场景类型\n',
