@@ -1,6 +1,6 @@
-<!DOCTYPE html>
-<html>
+<!DOCTYPE html><html>
 <head>
+	<link rel=" Liangdao Icon" href="./public/img/liangdao.ico" type="image/x-icon" />
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>liangdao</title>
@@ -113,7 +113,7 @@
 								<div v-for="(item,index) in  scope.row.scene_info" :key="index">
 									{{localStorage.getItem('language')=='en'?item.name_en:item.name}}:
 									<span v-for="(subitem, index) in item.data" :style="{ color: subitem.color }" :key="index">{{ localStorage.getItem('language')=='en'?subitem.code_name:subitem.display_name
-									}}<span v-if="index < item.data.length">、</span></span>
+									}}<span v-if="index !== (item.data.length-1)">、</span></span>
 								</div>
 							</template>
 						</el-table-column>
@@ -177,7 +177,7 @@
 							<div v-for="(item,index) in  tableData.scene_info" :key="index">
 								{{localStorage.getItem('language')=='en'?item.name_en:item.name}}:
 								<span v-for="(subitem, index) in item.data" :style="{ color: subitem.color }" :key="index">{{ localStorage.getItem('language')=='en'?subitem.code_name:subitem.display_name }}<span
-										v-if="index < item.data.length">、</span></span>
+										v-if="index !== (item.data.length-1)">、</span></span>
 							</div>
 						</td>
 					</tr>
@@ -209,6 +209,7 @@
 	    }
 		]
 		var router = new VueRouter({
+				// mode: 'history',
 				routes:routes
 		})
 		new Vue({

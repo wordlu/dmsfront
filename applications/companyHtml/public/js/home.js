@@ -69,16 +69,17 @@ let home = {
     },
     // 生成颜色算法
     generateColor(value) {
-      // 将数据值转为字符串
       const strValue = String(value);
-      // 计算字符串的哈希值
       let hash = 0;
       for (let i = 0; i < strValue.length; i++) {
         hash = strValue.charCodeAt(i) + ((hash << 5) - hash);
       }
-      // 计算颜色值
-      const color = Math.floor(Math.abs(Math.sin(hash) * 16777215) % 16777215).toString(16);
-      return "#" + "0".repeat(6 - color.length) + color;
+      const color = Math.floor(Math.abs(Math.sin(hash) * 16777215) % 16777215);
+      // 在蓝色和黑色背景上显示的颜色需要更亮，将颜色的红绿蓝值都设置为大于128
+      const r = Math.max(128, (color >> 16) & 0xff).toString(16);
+      const g = Math.max(128, (color >> 8) & 0xff).toString(16);
+      const b = Math.max(128, color & 0xff).toString(16);
+      return "#" + r.padStart(2, "0") + g.padStart(2, "0") + b.padStart(2, "0");
     },
     getData() {
       axios({
