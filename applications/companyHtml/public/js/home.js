@@ -6,8 +6,9 @@ let home = {
       tableData: [],
       selectData: [],
       country: 'Germany',
-      recipient: 'lddm@liangdao.ai', //发送的地址
+      recipient: 'lddm@liangdao.ai', //发送的地址lddm@liangdao.ai
       body: '亲爱的亮道：\n姓名:\n公司:\n职位：\n我希望获得以下场景：\n场景ID， 场景类型\n',
+      body_en:`Dear LiangDao:\nName:\nCompany:\nPosition：\nI'm intrested in the following scenario and hope to get data:\nID， Scene Type\n`,
     }
   },
   created() {
@@ -19,37 +20,47 @@ let home = {
     // this.country = path.replace(regex, "");
     // 获取之前的语言选择
     this.language = localStorage.getItem('language')||'zh'
+
+    let params = {
+      record: 3,
+      country: this.country
+    }
+    axios({
+      method: 'get',
+      url: 'http://10.86.24.38:2020/apply_data',
+      params
+    }).then((res) => {
+      this.recipient = res.data.email_addr||this.recipient
+    })
   },
   computed: {
     countryset(c){
       this.country = c
     },
     mailLink() {
-      let params = {
-        record: 3,
-        country: this.country
-      }
-      axios({
-        method: 'get',
-        url: 'http://10.86.24.38:2020/apply_data',
-        params
-      }).then((res) => {
-        this.recipient = res.data.email_addr||this.recipient
-      })
+      console.log('执行mailLink');
+      
       // 获取当前日期
       const today = new Date();
       const dateString = `${today.getFullYear()}-${today.getMonth() + 1}-${today.getDate()}`;
-      let newbody = this.body
+      let newbody = localStorage.getItem('language')=='en'?this.body_en:this.body
       this.selectData.forEach(element => {//有几个行
         console.log(element);
         newbody += element.scene_id + ',' + element.mailData
       });
       // 将属性拼接成mailto链接
-      const href = `mailto:${this.recipient}?subject=${encodeURIComponent(`场景数据申请-【${dateString}】`)}&body=${encodeURIComponent(newbody)}`;
+      let href
+      if (localStorage.getItem('language')=='en') {
+        href = `mailto:${this.recipient}?subject=${encodeURIComponent(`cenario Application-【${dateString}】`)}&body=${encodeURIComponent(newbody)}`;
+      }else{
+        href = `mailto:${this.recipient}?subject=${encodeURIComponent(`场景数据申请-【${dateString}】`)}&body=${encodeURIComponent(newbody)}`;
+      } 
+      
       return href;
     },
   },
   methods: {
+    
     tableRowClassName({row, rowIndex}) {
         return 'touming';
       },
@@ -110,9 +121,20 @@ let home = {
         element.index = index
         element.mailData = ''
         element.scene_info.forEach(subelement => {//行内有几个环境大类
-          element.mailData += (subelement.name + ':')
+          
+          if (localStorage.getItem('language')=='en') {
+            element.mailData += (subelement.name_en + ':')
+          }else{
+            element.mailData += (subelement.name + ':')
+          }
           subelement.data.forEach(data => {//大类有多少小场景
-            element.mailData += (data.display_name + '、')
+            if (localStorage.getItem('language')=='en') {
+              element.mailData += (data.code_name + '、')
+            }else{
+              element.mailData += (data.display_name + '、')
+            }
+            
+
             data.color = this.generateColor(data.id);//赋予颜色
             console.log('%c ' + data.display_name + data.color, 'color:' + data.color)
           })
