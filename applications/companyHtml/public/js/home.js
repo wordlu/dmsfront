@@ -14,6 +14,8 @@ let home = {
   },
   created() {
     this.getData()
+    localStorage.setItem('country', this.country)
+    
   },
   mounted() {
     let path = window.location.pathname;
@@ -75,7 +77,8 @@ let home = {
       let routeUrl = self.$router.resolve({
         name: 'detail',//场景详情页
         params: {
-          id: row.scene_id
+          id: row.scene_id,
+          // country:this.country
         }
       })
       console.log(routeUrl, 'routeUrl');
@@ -99,9 +102,10 @@ let home = {
     getData() {
       axios({
         method: 'get',
-        url: 'http://10.86.24.38:2020/get_info_list?record=1&country=China',
+        url: 'http://10.86.24.38:2020/get_info_list',
         params: {
-          
+          record:1,
+          country:this.country
         }
       }).then((res) => {
         this.tableData = res.data

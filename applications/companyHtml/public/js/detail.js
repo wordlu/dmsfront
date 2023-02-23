@@ -12,16 +12,21 @@ let detail = {
   },
   created() {
     this.Props = this.$route.params
-    let params = {
-      id: this.Props.id,
-      record: 2,
-      // country:
-    }
+    console.log(this.Props);
+    // let params = {
+    //   id: this.Props.id,
+    //   record: 2,
+    //   // country:
+    // }
 
     axios({
       method: 'get',
-      url: `http://10.86.24.38:2020/scene_detail/${params.id}?record=1&country=China`,
-      params
+      url: `http://10.86.24.38:2020/scene_detail/${this.Props.id}`,
+      params:{
+        // id: this.Props.id,
+        record: 2,
+        country:  this.language = localStorage.getItem('country')
+      }
     }).then((res) => {
       res.data.scene_info.forEach(subelement => {//行内有几个环境大类
         subelement.data.forEach(data => {//大类有多少小场景
