@@ -23,6 +23,7 @@
                 <div class="clear_selectItem">
                     <el-button size="mini" @click="queryList">{{$t('new.query')}}</el-button>
                     <el-button size="mini" type="danger" @click="deleteRows">{{$t('new.Delete_online_storage_file')}}</el-button>
+                    <el-button size="mini" type="danger" @click="deletePreprocessingResults" v-if="$route.params.id == 'PRE_PROCESS'">{{$t('new.Delete_preprocessing_results')}}</el-button>
                 </div>
                 <el-table
                     :data="tableData"
@@ -102,7 +103,7 @@
 </template>
 
 <script>
-import { disk_file_info , disk_space_info , delete_rows } from '@/api/disk'
+import { disk_file_info , disk_space_info , delete_rows , delete_preprocessing_results } from '@/api/disk'
 export default {
     data(){
         return{
@@ -129,10 +130,10 @@ export default {
             this.$notify({
             title: this.$t('sceanrioBank.success'),
             message: `${this.$t('new.filter')} ${
-                newVal == 'month'?'1月内':
-                newVal == 'quarter'?'1季内':
-                newVal == 'halfAyear'?'半年内':
-                newVal == 'all'?'全部':''
+							newVal == 'month'?'1月内':
+							newVal == 'quarter'?'1季内':
+							newVal == 'halfAyear'?'半年内':
+							newVal == 'all'?'全部':''
             } ${this.$t('sceanrioBank.success')}`,
             type: 'success'
             });
@@ -142,22 +143,58 @@ export default {
         }
     },
     methods:{
+        deletePreprocessingResults(){
+					if(this.multipleSelection.length !== 0){
+						this.$confirm(this.$t('new.Are_you_sure_to_delete'), this.$t('new.Warning'), {
+							confirmButtonText: this.$t('new.confirm'),
+							cancelButtonText: this.$t('new.Cancel'),
+							type: 'warning'
+						}).then(() => {
+							let tripIds = []
+							this.multipleSelection.forEach((item,index)=>{
+								tripIds.push(item.trip_id)
+							})
+							delete_preprocessing_results(tripIds).then(res=>{
+								this.$message({
+									type: 'success',
+									message: this.$t('new.Deletionsucceeded')
+								});
+							}).catch(err=>{
+								this.$message({
+									type: 'warning',
+									message:  err.error_message == 'no delete permission'?this.$t('new.no_delete_permission_2'):err.error_message
+								});
+							})
+						}).catch(() => {
+							this.$message({
+								type: 'info',
+								message: this.$t('new.undelete')
+							});          
+						});
+					}else{
+						this.$confirm(this.$t('new.You_have_not_selected_the_trip_to_delete'), this.$t('new.Tips'), {
+							confirmButtonText: this.$t('table.confirm'),
+							type: 'warning',
+							showCancelButton:false
+						})
+					}
+        },
         queryList(){
-            this.formInline.limit = 10
-            this.formInline.offset = 0
-            this.getDay()
+					this.formInline.limit = 10
+					this.formInline.offset = 0
+					this.getDay()
         },
         handleChange(){
-            this.formInline.limit = 10
-            this.formInline.offset = 0
-            this.getDay()
+					this.formInline.limit = 10
+					this.formInline.offset = 0
+					this.getDay()
         },
         styleBack({ row, column, rowIndex, columnIndex }) {
-            if (!row.file_id) {
-                return { backgroundColor: "#f0f9eb" };
-            }else{
-                return { backgroundColor: "#f4f4f5" };
-            }
+					if (!row.file_id) {
+						return { backgroundColor: "#f0f9eb" };
+					}else{
+						return { backgroundColor: "#f4f4f5" };
+					}
         },
         tableRowClassName({row, rowIndex}){
             if (row.file_id) {

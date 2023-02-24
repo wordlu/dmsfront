@@ -193,6 +193,7 @@ export default {
     Storage_status:'存储状态',
     All_source_systems:'全部源系统',
     no_delete_permission:'无法保存，因为您没有删除在线数据的权限。',
+    no_delete_permission_2:'您没有删除在线数据的权限。',
     Export_succeeded:'导出成功',
     Files_to_be_exported_or_all_are_not_checked:'未勾选需要导出的文件或全部导出选项',
     true:'是',
@@ -223,7 +224,12 @@ export default {
     cutTripBagTips:"前处理完成+trip存储状态是在线状态才可进行切包",
     non_field_errors_please_input:'请输入参数',
     One_storage_state_must_be_checked:"必须勾选一种存储状态",
-    Trip_status_modification_rules:"编辑 Trip 存储状态时，只能选择相同存储状态的 Trip。请您重新选择后再试。"
+    Trip_status_modification_rules:"编辑 Trip 存储状态时，只能选择相同存储状态的 Trip。请您重新选择后再试。",
+
+    Delete_preprocessing_results:"删除前处理结果",
+    Warning:"提示",
+    Are_you_sure_to_delete:"请您确认是否执行删除?",
+
   },
   trip:{
     CutBagNotes:`注：您可以指定亮道 TaggingTool 输出的

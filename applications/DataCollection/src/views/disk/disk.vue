@@ -77,9 +77,7 @@ export default {
             }, 1000)
         },
         topath(item){
-            // console.log(item,'item')
             this.$router.push({name:item.jump_link,params:{id:item.data_source_system}})
-            // this.$router.push({path:'clearSpaceList',params:{id:arg.data_source_system}})
         },
         getDiskInfo(){
             disk_info(this.promise).then(res=>{
