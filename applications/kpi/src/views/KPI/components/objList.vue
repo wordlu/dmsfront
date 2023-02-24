@@ -205,10 +205,12 @@ export default {
       if(row.obj_src == 'gt' || row.obj_src == 'GT'){
         this.timeChartProps.row = row
         this.timeChartProps.kpi_task_id = this.objListProps.ids
+        this.timeChartProps.taskIDs = this.objListProps.taskIDs
         this.timeChartProps.innerVisible = true
       }else{
         this.timeChartProps.row = row
         this.timeChartProps.kpi_task_id = this.objListProps.ids
+        this.timeChartProps.taskIDs = this.objListProps.taskIDs
         this.timeChartProps.innerVisible = true
       }
     },

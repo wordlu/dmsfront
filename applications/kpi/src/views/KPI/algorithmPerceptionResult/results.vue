@@ -1106,7 +1106,6 @@ export default {
     },
     getList(){
       this.get_perception_set_kpi_results_list()
-      console.log('getlist');
       this.$nextTick(() => {
         this.$refs.multipleTable.doLayout(); //表格错位
       });
@@ -1186,9 +1185,7 @@ export default {
         this.multipleSelection.forEach((item,index)=>{
           if (item.computing_task_id == this.currentRow.pantent_computing_task_id) {
             checkedCurrentRowISParents =true
-
           }
-
         })
         if (!checkedCurrentRowISParents) {
           this.$message({
@@ -1196,7 +1193,6 @@ export default {
             type: 'warning'
           });
           return
-
         }
       }
 
@@ -1206,14 +1202,6 @@ export default {
         if (item.computing_task_id) {
           computing_task_idList.push(item.computing_task_id)
         }
-        // if(item.kpi_id == null){
-        //   // isNull.push(item.computing_task_id)
-
-        //   // 需要请求接口的两个taskidid值 赋值
-        // }
-
-        console.log(computing_task_idList,this.multipleSelection,'数组');
-
       });
 
       getTask_id({sub_task_id:this.currentRow.computing_task_id,perception_set_task_ids:computing_task_idList.join(',') }).then(res=>{
@@ -1250,7 +1238,6 @@ export default {
               type: 'warning'
             })
           }else{
-
             if(type == 'RelativePosition'){//新增 相对位置
               return
             }else if(type == 'keyIndicators'){
@@ -1258,6 +1245,7 @@ export default {
               this.keyIndicatorsProps.taskIDs = res.results
               this.keyIndicatorsProps.dialogVisible = true
             }else{
+              this.objListProps.taskIDs = res.results
               obj_List({
                 size:50,
                 page:1,

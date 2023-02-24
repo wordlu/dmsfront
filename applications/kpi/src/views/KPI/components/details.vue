@@ -104,7 +104,6 @@ export default {
   },
   created(){
     this.detailsProps = JSON.parse(this.$route.params.id)
-    console.log(this.detailsProps)
   },
   mounted() {
     this.$nextTick(()=>{
@@ -194,9 +193,17 @@ export default {
       }
     },
     getInfo(arg){
+      let task_ids = []
+      if(this.detailsProps.taskIDs){
+        for(let i=0;i<this.detailsProps.taskIDs.length;i++){
+          task_ids.push(this.detailsProps.taskIDs[i].perception_set_task_id)
+        }
+      }
+      
       obj_frames_details({
         kpi_task_id:this.detailsProps.kpi_task_id,
-        obj_frame_id:this.detailsProps.obj_frame_id
+        obj_frame_id:this.detailsProps.obj_frame_id,
+        task_id:task_ids
       }).then(async res=>{
         for(let i=0;i<res.data.length;i++){
           let video_params = []
@@ -236,11 +243,11 @@ export default {
             }else if(items.type == 'id'){
               if(!arg){
                 items.list.push({
-                    name:res.data[i].kpi_task_id
+                    name:res.data[i].task_id
                   })
               }else{
                 items.list[i]={
-                  name:res.data[i].kpi_task_id
+                  name:res.data[i].task_id
                 }
               }
             }else if(items.type == 'Algorithm'){

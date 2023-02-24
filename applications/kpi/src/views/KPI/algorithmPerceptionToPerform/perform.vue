@@ -231,14 +231,6 @@
               <div v-else>
                 <span  v-if="!scope.row.ischildren"> {{$store.getters.language === 'zh'?'未开始':'created'}}</span>
               </div>
-
-
-
-
-
-
-
-
             </template>
           </el-table-column>
           <el-table-column :label="$store.getters.language === 'zh'?'操作':'Operation'" width="170" align="center">
@@ -449,8 +441,14 @@ export default {
       if(this.multipleSelection.length!==0){
         let ids = [],isNull=[]
         this.keyIndicatorsProps.taskIDs = []
+        this.objListProps.taskIDs = []
         for(let i=0;i<this.multipleSelection.length;i++){
           this.keyIndicatorsProps.taskIDs.push({
+            kpi_task_id:this.multipleSelection[i].kpi_info.kpi_task_id,
+            perception_set_task_id:this.multipleSelection[i].computing_task_id
+          })
+
+          this.objListProps.taskIDs.push({
             kpi_task_id:this.multipleSelection[i].kpi_info.kpi_task_id,
             perception_set_task_id:this.multipleSelection[i].computing_task_id
           })

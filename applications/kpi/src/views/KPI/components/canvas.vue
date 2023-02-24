@@ -106,16 +106,15 @@ export default {
       this.drawDut(this.ctx,this.drawData)
     },
     drawRef(ctx,drawData){
+      console.log(drawData,'drawData')
       drawData.forEach((item,index)=>{
         if(item.obj_id_ref !== null){
           ctx.save()
           ctx.beginPath()
-          if(item.match == 'tp'){
-            ctx.strokeStyle = '#661ab0';
+          if(item.match_type == 'tp'){
+            ctx.strokeStyle = '#1AB066';
           }else if(item.match_type == 'fn'){
-            ctx.strokeStyle = '#661ab0';
-          }else{
-            ctx.strokeStyle = '#1ab066';
+            ctx.strokeStyle = '#DC4156';
           }
           ctx.lineWidth = 3;
           ctx.rect(
@@ -127,12 +126,10 @@ export default {
           ctx.stroke();
           ctx.save()
           ctx.beginPath()
-          if(item.match == 'tp'){
-            ctx.fillStyle = '#661ab0';
+          if(item.match_type == 'tp'){
+            ctx.fillStyle = '#1AB066';
           }else if(item.match_type == 'fn'){
-            ctx.fillStyle = '#661ab0';
-          } else{
-            ctx.fillStyle = '#1ab066';
+            ctx.fillStyle = '#DC4156';
           }
           ctx.font = '12px "微软雅黑"';
           ctx.lineWidth = 1;
@@ -144,25 +141,23 @@ export default {
     },
     drawDut(ctx,drawData){
       drawData.forEach((item,index)=>{
-        // if(item.obj_id_dut !== null){
           ctx.save()
           ctx.beginPath()
           ctx.lineWidth = 3;
-          if(item.obj_id_ref == null){
-            ctx.strokeStyle = 'red';
+
+          if(item.match_type == 'tp'){
+            ctx.strokeStyle = '#369aff';
             ctx.rect(
-              item.obj_x_dut*this.coefficientX + 10,
-              -item.obj_y_dut*this.coefficientX + 10,
+              item.obj_x_dut*this.coefficientX+3,
+              -item.obj_y_dut*this.coefficientX+3,
               40,
               40
             );
-          }else if(item.obj_id_dut == null){
-
-          }else{
-            ctx.strokeStyle = '#369aff';
+          }else if(item.match_type == 'fp'){
+            ctx.strokeStyle = '#7D61EB';
             ctx.rect(
-              item.obj_x_dut*this.coefficientX + 10,
-              -item.obj_y_dut*this.coefficientX + 10,
+              item.obj_x_dut*this.coefficientX+3,
+              -item.obj_y_dut*this.coefficientX+3,
               40,
               40
             );
@@ -171,27 +166,22 @@ export default {
           ctx.stroke();
           ctx.save()
           ctx.beginPath()
-          //漏识 或 真值为null
-          if(item.obj_id_ref == null){
-            ctx.fillStyle = 'red';
-            ctx.font = '12px "微软雅黑"';
-            ctx.lineWidth = 1;
-            ctx.textAlign = "center";                 //设置字体对齐的方式
-            ctx.fillText(item.obj_id_dut,item.obj_x_dut*this.coefficientX + 30,-item.obj_y_dut*this.coefficientX + 35);
-          }else if(item.obj_id_dut == null){
 
-          }else{
+          if(item.match_type == 'tp'){
             ctx.fillStyle = '#369aff';
             ctx.font = '12px "微软雅黑"';
             ctx.lineWidth = 1;
             ctx.textAlign = "center";                 //设置字体对齐的方式
-            ctx.fillText(item.obj_id_dut,item.obj_x_dut*this.coefficientX + 30,-item.obj_y_dut*this.coefficientX + 35);
+            ctx.fillText(item.obj_id_dut,item.obj_x_dut*this.coefficientX + 22,-item.obj_y_dut*this.coefficientX + 27);
+          }else if(item.match_type == 'fp'){
+            ctx.fillStyle = '#7D61EB';
+            ctx.font = '12px "微软雅黑"';
+            ctx.lineWidth = 1;
+            ctx.textAlign = "center";                 //设置字体对齐的方式
+            ctx.fillText(item.obj_id_dut,item.obj_x_dut*this.coefficientX + 22,-item.obj_y_dut*this.coefficientX + 27);
           }
-          // ctx.fillStyle = "#ff4a35";               //设置填充颜色为紫色
-          
           
           ctx.stroke();
-        // }
       })
     },
     transformationwidthAndHeight(){

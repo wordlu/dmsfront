@@ -166,7 +166,7 @@ export default {
           self.detailsProps.min = data[0].value[1]+1
           self.detailsProps.max = data[data.length-1].value[1]+1
           self.detailsProps.kpi_task_id = self.timeChartProps.kpi_task_id
-          // self.detailsProps.innerVisible = true
+          self.detailsProps.taskIDs = self.timeChartProps.taskIDs
           self.$router.push({name:'ObjListDetails',params:{id:JSON.stringify(self.detailsProps)}})
         })
       });
