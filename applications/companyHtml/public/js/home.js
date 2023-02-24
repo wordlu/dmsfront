@@ -7,7 +7,7 @@ let home = {
       selectData: [],
       country: 'China',  //    China/Germany
       recipient: 'lddm@liangdao.ai', //发送的地址lddm@liangdao.ai
-      recipient_Germany: 'lddm@liangdao.de', //发送的地址lddm@liangdao.ai
+      recipient_Germany: 'lddm@liangdao.ai', //发送的地址lddm@liangdao.ai
       body: '亲爱的亮道：\n姓名:\n公司:\n职位：\n我希望获得以下场景：\n场景ID， 场景类型\n',
       body_en:`Dear LiangDao:\nName:\nCompany:\nPosition：\nI'm intrested in the following Scenario and hope to get data:\nID， Scene Type\n`,
     }
@@ -50,8 +50,9 @@ let home = {
     },
   },
   methods: {
-    countryset(c){
+    countryset(c,url){
       this.country = c
+      window.location.href=url
     },
     updatato(){
       let params = {
