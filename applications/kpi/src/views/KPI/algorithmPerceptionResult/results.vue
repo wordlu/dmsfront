@@ -1,5 +1,5 @@
 <!-- 感知集合KPI 数据集-kpi报告 -->
-data_file_tags<template>
+<template>
   <div id="algorithmPerceptionResult">
     <div class="seacch">
       <el-card class="box-card">
@@ -28,6 +28,31 @@ data_file_tags<template>
                 <el-input size="mini" v-model="search_params.perception_set_name"></el-input>
               </el-form-item>
             </el-col>
+            <!-- 任务训练ID -->
+            <el-col :span="8">
+              <el-form-item :label="'任务训练ID'">
+                <el-input size="mini" v-model="search_params.training_task_id"></el-input>
+              </el-form-item>
+            </el-col>
+            <!-- 日期 -->
+            <el-col :span="8">
+                <el-form-item :label="'时间'">
+                  <!-- clearable -->
+                  <el-date-picker
+                    v-model="search_params.twodate"
+                    type="daterange"
+                    clearable
+                    align="right"
+                    unlink-panels
+                    range-separator="至"
+                    start-placeholder="开始日期"
+                    end-placeholder="结束日期"
+                    format="yyyy-MM-dd"
+                    value-format="yyyy-MM-dd"
+                    :picker-options="pickerOptions">
+                  </el-date-picker>
+                </el-form-item>
+              </el-col>
           </el-row>
           <!-- 查询集合按钮 -->
           <el-form-item id="searchPosition">
@@ -280,7 +305,33 @@ import CsvExportor from 'csv-exportor'
 export default {
   components: { keyIndicatorsVue , objListVue , import_file_perception_set},
   data() {
-    return {
+    return {      pickerOptions: {
+          shortcuts: [{
+            text: '最近一周',
+            onClick(picker) {
+              const end = new Date();
+              const start = new Date();
+              start.setTime(start.getTime() - 3600 * 1000 * 24 * 7);
+              picker.$emit('pick', [start, end]);
+            }
+          }, {
+            text: '最近一个月',
+            onClick(picker) {
+              const end = new Date();
+              const start = new Date();
+              start.setTime(start.getTime() - 3600 * 1000 * 24 * 30);
+              picker.$emit('pick', [start, end]);
+            }
+          }, {
+            text: '最近三个月',
+            onClick(picker) {
+              const end = new Date();
+              const start = new Date();
+              start.setTime(start.getTime() - 3600 * 1000 * 24 * 90);
+              picker.$emit('pick', [start, end]);
+            }
+          }]
+        },
       ranserData_kpi_indexs:['alls','car','van','truck','motorcycle','cyclist','pedestrian'],//渲染数据列名字
       selectData_kpi_indexs:[
         {value:'alls',label:'全部'},
