@@ -54,7 +54,7 @@ module.exports = {
     },
     proxy: {
       '/api': {
-        target: 'http://10.86.14.34:80',
+        target: 'http://192.168.1.36:7000',
         // target: "https://547zm06401.zicp.fun",
         changeOrigin: true,
         ws: true,
@@ -63,7 +63,7 @@ module.exports = {
         }
       },
       '/front_end_configure/': {
-        target: 'http://10.86.14.34:80',
+        target: 'http://192.168.1.36:7000',
         // target: "https://547zm06401.zicp.fun",
         changeOrigin: true,
         ws: true,
@@ -78,39 +78,6 @@ module.exports = {
         ws: true,
         pathRewrite:{
           '^/ld_pre_process_statics/':'/ld_pre_process_statics/'
-        }
-      },
-      // '/ld_dm/dashboard': {
-      //   target: 'http://10.86.24.22:8000',
-      //   changeOrigin: true,
-      //   ws: true,
-      //   pathRewrite:{
-      //     '^/ld_dm/dashboard':'/api/ld_dm/dashboard'
-      //   }
-      // },
-      // '/ld_dm/data_center':{
-      //   target: 'http://10.86.24.22:8000',
-      //   changeOrigin: true,
-      //   ws: true,
-      //   pathRewrite:{
-      //     '^/ld_dm/data_center':'/api/ld_dm/data_center'
-      //   }
-      // },
-      '/lidar_cali': {
-        target: 'http://192.168.1.31:12081',
-        changeOrigin: true,
-        ws: true,
-        pathRewrite:{
-          '^/lidar_cali':'/lidar_cali'
-        }
-      },
-      '/downloadOpenx': {
-        target: 'http://192.168.1.31:10999',
-        // target: 'http://192.168.1.31:10081',
-        changeOrigin: true,
-        ws: true,
-        pathRewrite: {
-          '^/downloadOpenx': '/downloadOpenx'
         }
       },
       '/smp_pub_raw': {
