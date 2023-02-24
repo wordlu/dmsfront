@@ -114,10 +114,15 @@ html,body{
   margin-left: 5%;
 }
 
-html #tableStyle .el-button--primary.is-active,
-.el-button--primary:active {
-  background-color: red;
-  border-color: red;
+
+
+html #tableStyle .el-table__header th {
+  color: rgba(238, 119, 28, 1);; /* 将颜色替换为您想要的颜色 */
+}
+.el-table th.el-table__cell>.cell {
+ 
+  color: orange;
+  /* text-align: center; */
 }
 
 #tableStyle {
