@@ -155,16 +155,30 @@ data_file_tags<template>
                 <!-- 下载 -->
                 {{ $t('KPI_management.DownLoad')}}PDF
               </el-button>
-                <a @click.stop="" v-clipboard:copy="(
+                <!-- 中文复制 -->
+                <a  v-if="$store.getters.language === 'zh'"  @click.stop="" v-clipboard:copy="(
                   '集合任务id:'+(scope.row.pantent_computing_task_id==null?'':scope.row.pantent_computing_task_id)+
-                  '\n文件任务ID:'+(scope.row.data_file_id==null?'':scope.row.data_file_id)+
+                  '\n文件任务ID:'+(scope.row.computing_task_id==null?'':scope.row.computing_task_id)+
                   '\n场景类型:'+(scope.row.data_file_tags_cn==null?'':scope.row.data_file_tags_cn)+
                   '\n点云文件:'+(scope.row.data_file_name==null?'':scope.row.data_file_name)+
                   '\n标注文件:'+(scope.row.true_value_file_name==null?'':scope.row.true_value_file_name)+
                   '\n感知文件:'+(scope.row.algo_task_out_path==null?'':scope.row.algo_task_out_path)+
-                  '\nkpi统计目录:'+(scope.row.kpi_task_out_path==null?'':scope.row.kpi_task_out_path)+
-                  '\ndut结果视频:'+(scope.row.dut_point_cloud_video_path==null?'':scope.row.dut_point_cloud_video_path)
-                  )" v-clipboard:success="onCopy" v-clipboard:error="onError" ><i id="copy" class="el-icon-document-copy"></i></a>
+                  '\nKPI统计目录:'+(scope.row.kpi_task_out_path==null?'':scope.row.kpi_task_out_path)+
+                  '\nDUT结果视频:'+(scope.row.dut_point_cloud_video_path==null?'':scope.row.dut_point_cloud_video_path)
+                  )" v-clipboard:success="onCopy" v-clipboard:error="onError" ><i id="copy" class="el-icon-document-copy"></i>
+                </a>
+                <!-- 英文 -->
+                <a v-else @click.stop="" v-clipboard:copy="(
+                  'Set task ID:'+(scope.row.pantent_computing_task_id==null?'':scope.row.pantent_computing_task_id)+
+                  '\nFile task ID:'+(scope.row.computing_task_id==null?'':scope.row.computing_task_id)+
+                  '\nScenario type:'+(scope.row.data_file_tags==null?'':scope.row.data_file_tags)+
+                  '\nPoint cloud file:'+(scope.row.data_file_name==null?'':scope.row.data_file_name)+
+                  '\nPerception file:'+(scope.row.true_value_file_name==null?'':scope.row.true_value_file_name)+
+                  '\nPerception file:'+(scope.row.algo_task_out_path==null?'':scope.row.algo_task_out_path)+
+                  '\nKPI statistics directory:'+(scope.row.kpi_task_out_path==null?'':scope.row.kpi_task_out_path)+
+                  '\nDUT result video:'+(scope.row.dut_point_cloud_video_path==null?'':scope.row.dut_point_cloud_video_path)
+                  )" v-clipboard:success="onCopy" v-clipboard:error="onError" ><i id="copy" class="el-icon-document-copy"></i>
+                </a>
               </div>
               <div v-else>
                 {{ scope.row.perception_set_name }}<br/>
