@@ -174,7 +174,7 @@ data_file_tags<template>
                   '\nScenario type:'+(scope.row.data_file_tags==null?'':scope.row.data_file_tags)+
                   '\nPoint cloud file:'+(scope.row.data_file_name==null?'':scope.row.data_file_name)+
                   '\nPerception file:'+(scope.row.true_value_file_name==null?'':scope.row.true_value_file_name)+
-                  '\nPerception file:'+(scope.row.algo_task_out_path==null?'':scope.row.algo_task_out_path)+
+                  '\nLabel file:'+(scope.row.algo_task_out_path==null?'':scope.row.algo_task_out_path)+
                   '\nKPI statistics directory:'+(scope.row.kpi_task_out_path==null?'':scope.row.kpi_task_out_path)+
                   '\nDUT result video:'+(scope.row.dut_point_cloud_video_path==null?'':scope.row.dut_point_cloud_video_path)
                   )" v-clipboard:success="onCopy" v-clipboard:error="onError" ><i id="copy" class="el-icon-document-copy"></i>
