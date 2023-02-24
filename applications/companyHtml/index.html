@@ -120,12 +120,14 @@
 	
 						<!-- 预览图片  :preview-src-list="scope.row.trigger_img"-->
 						<el-table-column :label="localStorage.getItem('language')=='en'?'picture':'图片'" width="300">
-							<template>
+							<template slot-scope="scope">
 								<!-- http://192.168.1.36:7000/site1/ld_sm_statics/img/60/TriggerTime/Trigger_EgoObj_727.jpg -->
 								<el-image :lazy='true' style="width: 100%; height: auto"
-									src="http://192.168.1.36:7000/site1/ld_sm_statics/img/60/TriggerTime/Trigger_EgoObj_727.jpg">
+									:src="scope.row.trigger_img">
 									<div class="error_img" slot="error">
-										此场景不包含Trigger time信息
+										
+										{{localStorage.getItem('language')=='en'?'This scenario does not contain Trigger time information':'此场景不包含Trigger time信息'}}
+										
 									</div>
 								</el-image>
 							</template>
@@ -185,8 +187,9 @@
 			</table>
 	
 			<div  id="videoPlayer">
-				<video ref="videoPlayer" class="video-player" @timeupdate="updateProgress" loop controls>
-					<source src="http://192.168.1.36:7000/site1/ld_sm_statics/video/test_info.mp4" type="video/mp4">
+				<video ref="videoPlayer" class="video-player" @timeupdate="updateProgress" loop controls muted  autoplay>
+					<!-- <source src="http://192.168.1.36:7000/site1/ld_sm_statics/video/test_info.mp4" type="video/mp4"> -->
+					<source :src="videoSrc" type="video/mp4">
 				</video>
 			</div>
 		</div>

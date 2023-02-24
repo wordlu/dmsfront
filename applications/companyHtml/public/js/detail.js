@@ -37,6 +37,9 @@ let detail = {
 
       this.tableData = res.data
       this.videoSrc = this.tableData.video_path
+      // this.videoSrc =  'http://192.168.1.36:7000/site1/ld_sm_statics/video/test_info.mp4'
+     
+      
     })
   },
   mounted() {
