@@ -147,11 +147,17 @@
       <el-button type="success" size="mini" @click="openResultComparison('RelativePosition')" > {{$store.getters.language === 'zh'?'结果对比-相对位置':'Result comparison - Relative position'}}</el-button>
 
       <!-- 4排序 -->
+      总任务排序：
       <el-select size="mini" v-model="search_params.sort" placeholder="排序"  @change="getList()">
         <!-- 正序 -->
         <el-option :label="$t('KPI_management.order_of_sets')" value="ct_time"></el-option>
         <!-- 倒序 -->
         <el-option :label="$t('KPI_management.reverse_order_of_sets')" value="-ct_time"></el-option>
+        <el-option v-for="item in allOption"  :label="item.title" :key='item.value+`search_params`' :value="item.value"></el-option>
+      </el-select>
+      文件排序：
+      <el-select size="mini" v-model="expand_load_parms.sort" placeholder="排序"  @change="searchLoadlist()">
+        <el-option v-for="item in allOption"  :label="item.title" :key='item.value+`expand_load_parms`' :value="item.value"></el-option>
       </el-select>
       <!-- 5、将文件导入感知集合 -->
       <el-button   type="primary"  size="mini" @click="handleImport_file_perception_set()" >{{$t('KPI_management.Import_file_perception_set')}}</el-button>
@@ -279,7 +285,7 @@
   </div>
 </template>
 
-algo_task_out_path<script>
+<script>
 import { obj_List,perception_set_kpi_results_list ,perception_set_kpi_results_sub_tasks,getTask_id ,get_kpi_pdf_path} from '@/api/kpi.js'
 
 
@@ -302,56 +308,68 @@ import objListVue from '../components/objList.vue'
 import import_file_perception_set from '../components/import_file_perception_set.vue'
 import CsvExportor from 'csv-exportor'
 
+
 export default {
   components: { keyIndicatorsVue , objListVue , import_file_perception_set},
   data() {
-    return {      pickerOptions: {
-          shortcuts: [{
-            text: '最近一周',
-            onClick(picker) {
-              const end = new Date();
-              const start = new Date();
-              start.setTime(start.getTime() - 3600 * 1000 * 24 * 7);
-              picker.$emit('pick', [start, end]);
-            }
-          }, {
-            text: '最近一个月',
-            onClick(picker) {
-              const end = new Date();
-              const start = new Date();
-              start.setTime(start.getTime() - 3600 * 1000 * 24 * 30);
-              picker.$emit('pick', [start, end]);
-            }
-          }, {
-            text: '最近三个月',
-            onClick(picker) {
-              const end = new Date();
-              const start = new Date();
-              start.setTime(start.getTime() - 3600 * 1000 * 24 * 90);
-              picker.$emit('pick', [start, end]);
-            }
-          }]
-        },
-      ranserData_kpi_indexs:['alls','car','van','truck','motorcycle','cyclist','pedestrian'],//渲染数据列名字
-      selectData_kpi_indexs:[
-        {value:'alls',label:'全部'},
-        {value:'car',label:'轿车'},
-        {value:'van',label:'箱货'},
-        {value:'truck',label:'卡车'},
-        {value:'motorcycle',label:'摩托车'},
-        {value:'cyclist',label:'自行车'},
-        {value:'pedestrian',label:'行人'}],
-      expands:[],//当前展开子任务的父任务
-      expandedRowsLastState:{
-        state:true,
-        data:{}
+    return {
+      pickerOptions: {
+        shortcuts: [{
+          text: '最近一周',
+          onClick(picker) {
+            const end = new Date();
+            const start = new Date();
+            start.setTime(start.getTime() - 3600 * 1000 * 24 * 7);
+            picker.$emit('pick', [start, end]);
+          }
+        }, {
+          text: '最近一个月',
+          onClick(picker) {
+            const end = new Date();
+            const start = new Date();
+            start.setTime(start.getTime() - 3600 * 1000 * 24 * 30);
+            picker.$emit('pick', [start, end]);
+          }
+        }, {
+          text: '最近三个月',
+          onClick(picker) {
+            const end = new Date();
+            const start = new Date();
+            start.setTime(start.getTime() - 3600 * 1000 * 24 * 90);
+            picker.$emit('pick', [start, end]);
+          }
+        }]
       },
-      expand_load_parms:{//查询文件参数
-        obj_class:'alls',
-        precision_gt:'',//准确率大于
-        precision_lt:'',////准确率小于
-        recall_gt:'',//召回率大于
-        recall_lt:''//召回率小于
+      ranserData_kpi_indexs: ['alls', 'car', 'van', 'truck', 'motorcycle', 'cyclist', 'pedestrian'],//渲染数据列名字
+      ranserData_kpi_indexs_species:['tp','fp','fn','precision','recall','f1_score','idsw'],//渲染页面的
+      //显示总任务筛选的数据
+      allOption:[
+        // {
+        //   title:'title',
+        //   value:'value'
+        // }
+      ],
+      selectData_kpi_indexs: [
+        { value: 'alls', label: '全部' },
+        { value: 'car', label: '轿车' },
+        { value: 'van', label: '箱货' },
+        { value: 'truck', label: '卡车' },
+        { value: 'motorcycle', label: '摩托车' },
+        { value: 'cyclist', label: '自行车' },
+        { value: 'pedestrian', label: '行人' }
+      ],
+      expands: [],//当前展开子任务的父任务
+      expandedRowsLastState: {
+        state: true,
+        data: {}
+      },
+      expand_load_parms: {//查询文件参数
+        obj_class: 'alls',
+        precision_gt: '',//准确率大于
+        precision_lt: '',////准确率小于
+        recall_gt: '',//召回率大于
+        recall_lt: '',//召回率小于
+        sort: '-alls_precision',
       },
       maps: new Map(),  // 用来记录每个层级懒加载函数的参数
       computing_task_id_save_sub_tasks_maps: new Map(),  // 用来记录每个层级懒加载函数的参数
@@ -360,37 +378,39 @@ export default {
         // computing_task_id: '',  //集合任务ID
         // algorithm_name: '', //算法名称
         // perception_set_name: '',//集合名称
-        sort:'-ct_time',
+        // sort: '-ct_time',
+        sort: '-alls_precision',
+
       },
       // new
       // tableHeight: window.innerHeight - 195, //表格高度
       currentPage: 1,
       pageSize: 50,
       total: 0,
-      keyIndicatorsProps:{
+      keyIndicatorsProps: {
         dialogVisible: false
       },
-      objListProps:{
+      objListProps: {
         dialogVisible: false
       },
-      relativeDataProps:{//相对位置22.12.29
+      relativeDataProps: {//相对位置22.12.29
         dialogVisible: false
       },
-      multipleSelection:[],
-      isfilter:0,
+      multipleSelection: [],
+      isfilter: 0,
       tableData: [],
       tableData2: [],
-      Algorithms_list_Data:[],//算法列表
+      Algorithms_list_Data: [],//算法列表
       filtersData: [
-        { text: this.$t('KPI_management.show_selected_tasks_only'), value:'显示选中的' }
+        { text: this.$t('KPI_management.show_selected_tasks_only'), value: '显示选中的' }
       ],
-      currentRow:'',//当前子任务
+      currentRow: '',//当前子任务
       // computing_task_id:’‘,//请求到的对比 computing_task_id
-      import_file_perception_set_data:{//文件导入感知集合
-        dialogVisible:false,
+      import_file_perception_set_data: {//文件导入感知集合
+        dialogVisible: false,
       },
-      precision_recall:true,//显示准召
-      tps:false,//显示TP等
+      precision_recall: true,//显示准召
+      tps: false,//显示TP等
     }
   },
   created() {
@@ -399,6 +419,7 @@ export default {
   },
   mounted(){
     this.layouttable()// 解决表格错位
+    this.makeOption()//渲染排序
   },
   watch: {
     precision_recall: {
@@ -1408,6 +1429,25 @@ export default {
       })
       return obj
     },
+    // 渲染80个以上的下拉框
+    makeOption() {
+      let Data = []
+      this.ranserData_kpi_indexs.forEach(item => {//all````
+        this.ranserData_kpi_indexs_species.forEach(item2 => {//tp````
+          // 升序
+          Data.push({
+            title: item + '/' + item2 + '\u2191',
+            value: item + '_' + item2,
+          })
+          // 降序
+          Data.push({
+            title: item + '/' + item2 + '\u2193',
+            value: '-'+item + '_' + item2,
+          })
+        })
+      })
+      this.allOption = Data
+    }
 
 
 

@@ -41,9 +41,6 @@
                     :picker-options="pickerOptions">
                   </el-date-picker>
                 </el-form-item>
-
-
-
               </el-col>
 
           </el-row>
