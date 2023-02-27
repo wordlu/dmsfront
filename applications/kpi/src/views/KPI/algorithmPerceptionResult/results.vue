@@ -424,16 +424,28 @@ export default {
   watch: {
     precision_recall: {
       handler(newName, oldName) {
-        this.layouttable()
-        this.$refs.singleTable.doLayout();// 解决表格错
+        //this.layouttable()
+        //this.$refs.singleTable.doLayout();// 解决表格错
+        // this.singleTableDoLayout()
+
+        // 等待dom更新将表格进行重新编排
+        this.$nextTick(() => {
+          this.$refs.table.doLayout()
+
+        })
 
       },
       immediate: true
     },
     tps: {
       handler(newName, oldName) {
-        this.layouttable()
-        this.$refs.singleTable.doLayout();// 解决表格错
+        // this.layouttable()
+        // this.$refs.singleTable.doLayout();// 解决表格错
+        // this.singleTableDoLayout()
+        this.$nextTick(() => {
+          this.$refs.table.doLayout()
+
+        })
 
       },
       immediate: true
@@ -1184,7 +1196,10 @@ export default {
         console.log(err)
       })
       this.$refs.singleTable.doLayout();// 解决表格错
-
+    },
+    singleTableDoLayout(){
+      this.$refs.singleTable.doLayout();// 解决表格错
+      alert('doLayout')
     },
     search(){
       this.currentPage = 1
@@ -1204,7 +1219,15 @@ export default {
     get_perception_set_kpi_results_list(){
       this.search_params.offset = (this.currentPage - 1) * this.pageSize
       this.search_params.limit = this.pageSize
-      perception_set_kpi_results_list(this.search_params).then(res=>{
+      let data= {}
+      if (this.search_params.twodate&&this.search_params.twodate[0]) {
+        data.ct_time_after=this.search_params.twodate[0]||undefined//开始
+        data.ct_time_before=this.search_params.twodate[1]||undefined//结束时间
+      }
+
+      const mergedObj = Object.assign(data, this.search_params);
+      mergedObj.twodate = undefined
+      perception_set_kpi_results_list(mergedObj).then(res=>{
 
         res.results.forEach(item => {
           item.hasChildren = true
