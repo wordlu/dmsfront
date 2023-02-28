@@ -108,10 +108,13 @@ html,body{
   margin-top: 14px;
   margin-bottom: -13px;
 }
-
+/* home整体显示宽度 */
 #content {
+  /* background: red; */
   text-align: left;
-  margin-left: 5%;
+  /* margin-left: 5%; */
+  width: 1080px; 
+  margin: auto;
 }
 
 
@@ -122,12 +125,23 @@ html #tableStyle .el-table__header th {
 .el-table th.el-table__cell>.cell {
  
   color: orange;
-  /* text-align: center; */
+  text-align: center;
+}
+/*  */
+.el-table--enable-row-transition .el-table__body td.el-table__cell{
+  text-align: center;
+}
+#cjlx,#cjlx2 {
+  text-align: left;
+}
+.bordered th {
+  color: orange;
+  text-align: center;
 }
 
 #tableStyle {
   background: rgb(13, 25, 45);
-  padding: 0% 0 10% 0;
+  /* padding: 0% 0 10% 0; */
 }
 
 .el-table__header {
@@ -202,6 +216,45 @@ div::-webkit-scrollbar-track {
   background: fade(@primary-color, 30%);
 } */
 
+/* detail */
+/* 详情整体显示宽度 */
+div#detail_body {
+  width: 1080px;
+  /* background: red; */
+  margin: auto;
+}
+/* 详情表格 */
+div#detail_body .bordered {
+  width: 700px;
+  /* background: green; */
+  /* margin: 2% 10% 2% 10%; */
+  border-collapse: collapse;
+  /* margin: auto; */
+  table-layout: fixed;
+}
+
+div#detail_body .bordered td{
+  /* font-size:50px; */
+  /* border:1px solid #1f8cfa; */
+  word-wrap:break-word; 
+  /* width: auto !important; */
+}
+
+
+/* 播放器 */
+.video-player {
+  /* width: 70%; */
+  width: 700px;
+  height: auto;
+  margin: auto;
+}
+#videoPlayer{
+  text-align: left;
+  /* margin: 0% 10%; */
+  padding: 2% 0;
+  /* margin: auto; */
+
+}
 
 
 
@@ -215,10 +268,7 @@ div::-webkit-scrollbar-track {
   margin-bottom: -13px;
 }
 
-.bordered {
-  margin: 2% 10% 2% 10%;
-  border-collapse: collapse;
-}
+
 
 .bordered th,
 .bordered td {
@@ -226,12 +276,14 @@ div::-webkit-scrollbar-track {
   padding: 8px;
   text-align: left;
   color: white;
+  text-align: center;
 
 }
 
 .bordered th {
   color: orange;
 }
+
 
 .progress-bar {
   width: 100%;
@@ -246,17 +298,9 @@ div::-webkit-scrollbar-track {
   transition: width 0.1s linear;
 }
 
-.video-player {
-  width: 70%;
 
-  height: auto;
-}
-#videoPlayer{
-  text-align: left;
-  margin: 0% 10%;
-  padding: 2% 0;
 
-}
+
 
 .countrychange{
   cursor:pointer 

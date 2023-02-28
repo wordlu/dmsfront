@@ -7,7 +7,7 @@ let home = {
       selectData: [],
       country: 'China',  //    China/Germany
       recipient: 'lddm@liangdao.ai', //发送的地址lddm@liangdao.ai
-      recipient_Germany: 'lddm@liangdao.de', //发送的地址lddm@liangdao.ai
+      recipient_Germany: 'lddm@liangdao.ai', //发送的地址lddm@liangdao.ai
       body: '亲爱的亮道：\n姓名:\n公司:\n职位：\n我希望获得以下场景：\n场景ID， 场景类型\n',
       body_en:`Dear LiangDao:\nName:\nCompany:\nPosition：\nI'm intrested in the following Scenario and hope to get data:\nID， Scene Type\n`,
     }
@@ -50,8 +50,9 @@ let home = {
     },
   },
   methods: {
-    countryset(c){
+    countryset(c,url){
       this.country = c
+      window.location.href=url
     },
     updatato(){
       let params = {
@@ -60,7 +61,8 @@ let home = {
       }
       axios({
         method: 'get',
-        url: 'http://10.86.24.38:2020/apply_data',
+        // url: 'http://192.168.1.36:2020/apply_data',
+        url: 'http://118.194.240.189:38393/ld_net_api/apply_data',
         params
       }).then((res) => {
         // this.recipient = res.data.email_addr||this.recipient
@@ -95,14 +97,15 @@ let home = {
       const color = Math.floor(Math.abs(Math.sin(hash) * 16777215) % 16777215);
       // 在蓝色和黑色背景上显示的颜色需要更亮，将颜色的红绿蓝值都设置为大于128
       const r = Math.max(128, (color >> 16) & 0xff).toString(16);
-      const g = Math.max(128, (color >> 8) & 0xff).toString(16);
-      const b = Math.max(128, color & 0xff).toString(16);
+      const g = Math.max(96, (color >> 8) & 0xff).toString(16);
+      const b = Math.max(32, color & 0xff).toString(16);
       return "#" + r.padStart(2, "0") + g.padStart(2, "0") + b.padStart(2, "0");
     },
     getData() {
       axios({
         method: 'get',
-        url: 'http://10.86.24.38:2020/get_info_list',
+        // url: 'http://192.168.1.36:2020/get_info_list',
+        url: 'http://118.194.240.189:38393/ld_net_api/get_info_list',
         params: {
           record:1,
           country:this.country
@@ -137,9 +140,9 @@ let home = {
           }
           subelement.data.forEach((data,index) => {
             if (localStorage.getItem('language')=='en') {
-              element.mailData += (data.code_name + (index === subelement.data.length - 1 ? '' : '、'));
+              element.mailData += (data.code_name + (index === subelement.data.length - 1 ? '' : ';'));
             } else {
-              element.mailData += (data.display_name + (index === subelement.data.length - 1 ? '' : '、'));
+              element.mailData += (data.display_name + (index === subelement.data.length - 1 ? '' : ';'));
             }
             
             data.color = this.generateColor(data.id);
