@@ -147,7 +147,7 @@
       <el-button type="success" size="mini" @click="openResultComparison('RelativePosition')" > {{$store.getters.language === 'zh'?'结果对比-相对位置':'Result comparison - Relative position'}}</el-button>
 
       <!-- 4排序 -->
-      总任务排序：
+      {{$store.getters.language === 'zh'?' 总任务排序:':'Total task sorting:'}}
       <el-select size="mini" v-model="search_params.sort" placeholder="排序"  @change="getList()">
         <!-- 正序 -->
         <el-option :label="$t('KPI_management.order_of_sets')" value="ct_time"></el-option>
@@ -155,14 +155,14 @@
         <el-option :label="$t('KPI_management.reverse_order_of_sets')" value="-ct_time"></el-option>
         <el-option v-for="item in allOption"  :label="item.title" :key='item.value+`search_params`' :value="item.value"></el-option>
       </el-select>
-      文件排序：
+      {{$store.getters.language === 'zh'?'文件排序:':'File sorting:'}}
       <el-select size="mini" v-model="expand_load_parms.sort" placeholder="排序"  @change="searchLoadlist()">
         <el-option v-for="item in allOption"  :label="item.title" :key='item.value+`expand_load_parms`' :value="item.value"></el-option>
       </el-select>
       <!-- 5、将文件导入感知集合 -->
       <el-button   type="primary"  size="mini" @click="handleImport_file_perception_set()" >{{$t('KPI_management.Import_file_perception_set')}}</el-button>
       <!-- 下载结果-本页集合列表-->
-      <el-button type="success" size="mini" @click="openExportBoxDownloadSet()" > {{$store.getters.language === 'zh'?'下载结果-本页集合列表':'Download results – – sets list on this page'}}</el-button>
+      <el-button type="success" size="mini" @click="openExportBoxDownloadSet()" > {{$store.getters.language === 'zh'?'下载结果-本页集合列表':'Download results – sets list on this page'}}</el-button>
       <!--下载结果-文件结果列表  2023.2.15 shaochenye要求移除 不要下载全部文件-->
       <el-button v-if="0" type="success"  size="mini" @click="openExportBoxDownloadFile()" > {{$store.getters.language === 'zh'?'下载结果-文件结果列表':'Download results - fifile results list'}}</el-button>
       <!-- 列表 -->
