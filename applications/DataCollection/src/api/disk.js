@@ -67,7 +67,7 @@ export function delete_preprocessing_results(data) {
   let matrix = data
   matrix.forEach((item,index)=>{
     if(index == 0){
-      url+=`?trip_id?=${item}`
+      url+=`?trip_id=${item}`
     }else{
       url+=`&trip_id=${item}`
     }

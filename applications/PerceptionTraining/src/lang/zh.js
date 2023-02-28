@@ -83,7 +83,9 @@ export default {
     algorithmAndalgorithmList:'文件-感知KPI执行',
     algorithmalgorithm:'算法注册表',
     algorithmPerceptionToPerform:'数据集-感知KPI执行',
-    algorithmPerceptionResult:'数据集-KPI报告'
+    algorithmPerceptionResult:'数据集-KPI报告',
+    trainingTaskList:"训练任务列表",
+    trainingParameterRegistry:"训练参数注册表"
   },
   Labelling:{
     LabellingTask:'标注任务',

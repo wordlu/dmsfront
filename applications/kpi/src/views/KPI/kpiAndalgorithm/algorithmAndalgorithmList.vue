@@ -7,11 +7,10 @@
       </div>
       <!-- 新增任务 -->
       <el-button type="primary" @click="openCreateBox" size="mini" style="margin-bottom:10px">
-          {{ $t('KPI_management.CreateTask')}}
+        {{ $t('KPI_management.CreateTask')}}
       </el-button>
       <el-button type="primary" size="mini" @click="openResultComparison('keyIndicators')" plain>{{ $t('KPI_management.IndexComparison')}}</el-button>
       <el-button type="primary" size="mini" @click="openResultComparison('objList')" plain>{{ $t('KPI_management.objectsComparison')}}</el-button>
-
       <!-- 列表 -->
       <div>
         <el-table :data="tableData" border style="width: 100%" @selection-change="handleSelectionChange">
@@ -309,7 +308,6 @@ export default {
         type: 'error'
       })
     },
-    // 剪切板
     copyToClip(value) {
       let _this = this
       // 等待数据写入label
@@ -341,7 +339,6 @@ export default {
             kpi_task_id:this.multipleSelection[i].kpi_info.kpi_task_id,
             perception_set_task_id:this.multipleSelection[i].computing_task_id
           })
-
           this.objListProps.taskIDs.push({
             kpi_task_id:this.multipleSelection[i].kpi_info.kpi_task_id,
             perception_set_task_id:this.multipleSelection[i].computing_task_id

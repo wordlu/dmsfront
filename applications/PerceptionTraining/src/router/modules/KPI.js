@@ -9,10 +9,9 @@
 import mainApp from '@/App.vue'
 import layout from '@/layout'
 
-import tasks from '@/views/perceptionTraining/kpiAndalgorithm/index.vue'
-import algorithmalgorithm from '@/views/KPI/algorithm/index.vue'
-
-
+import trainingTaskList from '@/views/perceptionTraining/taskList/index.vue'
+import algorithmalgorithm from '@/views/perceptionTraining/algorithm/index.vue'
+import trainingParameterRegistry from '@/views/perceptionTraining/trainingParameterRegistry/index.vue'
 
 const Perception_trainingMgt = {
   path: '/PerceptionTraining',
@@ -34,10 +33,17 @@ const Perception_trainingMgt = {
     },
     {
       path: 'tasks',//执行算法和KPI
-      component: tasks,
-      name: 'tasks',
+      component: trainingTaskList,
+      name: 'trainingTaskList',
       hidden: false,
-      meta: { title: 'tasks', roles: ['研发','销售'], noCache: true }
+      meta: { title: 'trainingTaskList', roles: ['研发','销售'], noCache: true }
+    },
+    {
+      path: 'trainingParameterRegistry',//执行算法和KPI
+      component: trainingParameterRegistry,
+      name: 'trainingParameterRegistry',
+      hidden: false,
+      meta: { title: 'trainingParameterRegistry', roles: ['研发','销售'], noCache: true }
     },
   ]
 }

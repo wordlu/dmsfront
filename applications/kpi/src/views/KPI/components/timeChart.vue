@@ -56,13 +56,13 @@ export default {
     this.$nextTick(()=>{
       obj_frames({
         kpi_task_id:this.timeChartProps.kpi_task_id,
-        obj_id:this.timeChartProps.row.obj_id
+        obj_id:this.timeChartProps.row.obj_id,
+        obj_src:this.timeChartProps.row.obj_src
       }).then(res=>{
         this.algorithmList = res.data
         this.$nextTick(()=>{
           this.initChart()
         })
-        
       }).catch(err=>{
         console.log(err)
       })
@@ -78,12 +78,13 @@ export default {
         let categories = [item.id == 1?`${this.lang == 'zh'?'':''}`:`${this.lang == 'zh'?'':''}`];
         let types = [
           { name: this.lang == 'zh'?'正常':'right', color: 'green' },
-          { name: this.lang == 'zh'?'丢失':'lose', color: 'red' }
+          { name: this.lang == 'zh'?'丢失':'lose', color: 'red' },
+          { name: this.lang == 'zh'?'误识别':'False Positive', color: '#7D61EB' }
         ];
         // Generate mock data
         categories.forEach(function (category, index) {
           for (let i = 0; i < item.frames.length; i++) {
-            let typeItem = item.frames[i].match_type == 'tp'?types[0]:types[1];
+            let typeItem = item.frames[i].match_type == 'tp'?types[0]:item.frames[i].match_type == 'fn'?types[1]:item.frames[i].match_type == 'fp'?types[2]:types[2];
             data.push({
               name: typeItem.name,
               value: [

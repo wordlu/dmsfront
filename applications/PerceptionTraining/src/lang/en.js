@@ -125,7 +125,12 @@ export default {
     evaluating:'Evaluating',
     ObjectLibrary:'ObjectLibrary',
     ObjectLibrary_search:'ObjectLibrary search',
-    ObjectLibrary_management:'ObjectLibrary management'
+    ObjectLibrary_management:'ObjectLibrary management',
+    trainingTaskList:"Training task List",
+    trainingParameterRegistry:"Training parameter registry"
+  },
+  perceptionTraining:{
+    taskList:"训练任务列表"
   },
   TableListName:{
     type:'Type',

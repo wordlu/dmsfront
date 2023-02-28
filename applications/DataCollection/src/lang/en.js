@@ -226,6 +226,7 @@ export default {
     Files:'files',// 文件复数
     filter:'filter',
     Delete_failed:"Delete failed",
+    please_input_Offline_address_prefix:"please input Offline address prefix",
     You_have_not_selected_the_trip_to_delete:'You have not selected the trip to delete',
     Please_fill_in_the_perceptual_collection_name:"Please fill in the perceptual collection name",
     non_field_errors_please_input:'non_field_errors please input',

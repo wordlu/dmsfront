@@ -159,7 +159,6 @@ export default {
       })
     }).catch(err=>{
       this.objListProps.dialogVisible = false
-
       let trips
       if (this.$store.getters.language === 'zh') {
         trips =  err.error_message_cn
