@@ -108,7 +108,7 @@ html,body{
   margin-top: 14px;
   margin-bottom: -13px;
 }
-/* home整体显示宽度 */
+/*------------------------------------------------------------------------- home整体显示宽度-------------------------------------- */
 #content {
   /* background: red; */
   text-align: left;
@@ -175,8 +175,6 @@ html #tableStyle .el-table__header th {
   border: 0 0 0 0  solid transparent;
 }
 
-
-
 .country_btn {
   text-align: center;
   position: relative;
@@ -198,9 +196,6 @@ html #tableStyle .el-table__header th {
   cursor: default;
 }
 
-
-
-
 div::-webkit-scrollbar {
   width: 4px;
 }
@@ -217,11 +212,12 @@ div::-webkit-scrollbar-track {
 } */
 
 /* detail */
-/* 详情整体显示宽度 */
+/* ----------------------------------------------------------详情整体显示宽度------------------------------------------------ */
 div#detail_body {
-  width: 1080px;
+  min-width: 1050px;
   /* background: red; */
   margin: auto;
+  /* background: green; */
 }
 /* 详情表格 */
 div#detail_body .bordered {
@@ -231,31 +227,26 @@ div#detail_body .bordered {
   border-collapse: collapse;
   /* margin: auto; */
   table-layout: fixed;
+  margin: auto;
 }
 
 div#detail_body .bordered td{
-  /* font-size:50px; */
-  /* border:1px solid #1f8cfa; */
   word-wrap:break-word; 
-  /* width: auto !important; */
 }
 
+#videoPlayer{
+  padding: 2% 0;
+  width: 1050px;
+  text-align: center;
+  margin: auto;
+}
 
 /* 播放器 */
 .video-player {
-  /* width: 70%; */
-  width: 700px;
+  width: 100%;
   height: auto;
   margin: auto;
 }
-#videoPlayer{
-  text-align: left;
-  /* margin: 0% 10%; */
-  padding: 2% 0;
-  /* margin: auto; */
-
-}
-
 
 
 .title {
@@ -267,7 +258,6 @@ div#detail_body .bordered td{
   margin-top: 14px;
   margin-bottom: -13px;
 }
-
 
 
 .bordered th,
@@ -284,7 +274,6 @@ div#detail_body .bordered td{
   color: orange;
 }
 
-
 .progress-bar {
   width: 100%;
   height: 5px;
@@ -297,10 +286,6 @@ div#detail_body .bordered td{
   background-color: #007aff;
   transition: width 0.1s linear;
 }
-
-
-
-
 
 .countrychange{
   cursor:pointer 

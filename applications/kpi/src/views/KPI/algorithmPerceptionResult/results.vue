@@ -263,7 +263,7 @@
               </el-table-column>
             </el-table-column>
           </span>
-          
+
           <el-table-column fixed="right" :label="$t('table.export')"  align="center">
             <template slot-scope="scope">
               <el-button type="primary" icon="el-icon-download" size="mini" @click.stop="openExportBox(scope.row.computing_task_id,scope.row)" circle v-if="!scope.row.results_sub_tasks"></el-button>
@@ -423,28 +423,14 @@ export default {
   watch: {
     precision_recall: {
       handler(newName, oldName) {
-        //this.layouttable()
-        //this.$refs.singleTable.doLayout();// 解决表格错
-        // this.singleTableDoLayout()
-
-        // 等待dom更新将表格进行重新编排
-        this.$nextTick(() => {
-          this.$refs.table.doLayout()
-
-        })
+        this.layouttable()
 
       },
       immediate: true
     },
     tps: {
       handler(newName, oldName) {
-        // this.layouttable()
-        // this.$refs.singleTable.doLayout();// 解决表格错
-        // this.singleTableDoLayout()
-        this.$nextTick(() => {
-          this.$refs.table.doLayout()
-
-        })
+        this.layouttable() // 解决表格错位置
 
       },
       immediate: true
@@ -1196,37 +1182,26 @@ export default {
       })
       this.$refs.singleTable.doLayout();// 解决表格错
     },
-    singleTableDoLayout(){
-      this.$refs.singleTable.doLayout();// 解决表格错
-      alert('doLayout')
-    },
     search(){
       this.currentPage = 1
       this.getList()
     },
     getList(){
       this.get_perception_set_kpi_results_list()
-      // this.$nextTick(() => {
-      //   this.$refs.multipleTable.doLayout(); //表格错位
-      // });
-      // setTimeout(() => {
-      //   this.$refs.tableComponent.doLayout()
-      // }, 0)
     },
 
     // 查询所有感知集合KPI结果总任务
-    get_perception_set_kpi_results_list(){
+    get_perception_set_kpi_results_list() {
       this.search_params.offset = (this.currentPage - 1) * this.pageSize
       this.search_params.limit = this.pageSize
-      let data= {}
-      if (this.search_params.twodate&&this.search_params.twodate[0]) {
-        data.ct_time_after=this.search_params.twodate[0]||undefined//开始
-        data.ct_time_before=this.search_params.twodate[1]||undefined//结束时间
+      let data = {}
+      if (this.search_params.twodate && this.search_params.twodate[0]) {
+        data.ct_time_after = this.search_params.twodate[0] || undefined//开始
+        data.ct_time_before = this.search_params.twodate[1] || undefined//结束时间
       }
-
       const mergedObj = Object.assign(data, this.search_params);
       mergedObj.twodate = undefined
-      perception_set_kpi_results_list(mergedObj).then(res=>{
+      perception_set_kpi_results_list(mergedObj).then(res => {
 
         res.results.forEach(item => {
           item.hasChildren = true
@@ -1236,16 +1211,17 @@ export default {
 
           this.$set(item, "expanded", false);
         });
+
         this.total = res.count
         this.tableData = res.results
         this.tableData2 = [...res.results]
         this.$message({
-          message: this.$store.getters.language === 'zh'?'查询到'+res.count+'条数据':res.count+'result was found',
+          message: this.$store.getters.language === 'zh' ? '查询到' + res.count + '条数据' : res.count + 'result was found',
           type: 'success'
         });
-
-
       })
+      this.layouttable() // 解决表格错位
+
     },
 
     handleSelectionChange(val) {
