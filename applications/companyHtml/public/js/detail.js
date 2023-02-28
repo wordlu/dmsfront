@@ -19,9 +19,11 @@ let detail = {
     //   // country:
     // }
 
+    // url: `http://192.168.1.36:2020/scene_detail/${this.Props.id}`,
     axios({
       method: 'get',
-      url: `http://10.86.24.38:2020/scene_detail/${this.Props.id}`,
+      // url: `http://192.168.1.36:2020/scene_detail/${this.Props.id}`,
+      url: `http://118.194.240.189:38393/ld_net_api/scene_detail/${this.Props.id}`,
       params:{
         // id: this.Props.id,
         record: 2,

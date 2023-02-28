@@ -61,7 +61,8 @@ let home = {
       }
       axios({
         method: 'get',
-        url: 'http://10.86.24.38:2020/apply_data',
+        // url: 'http://192.168.1.36:2020/apply_data',
+        url: 'http://118.194.240.189:38393/ld_net_api/apply_data',
         params
       }).then((res) => {
         // this.recipient = res.data.email_addr||this.recipient
@@ -103,7 +104,8 @@ let home = {
     getData() {
       axios({
         method: 'get',
-        url: 'http://10.86.24.38:2020/get_info_list',
+        // url: 'http://192.168.1.36:2020/get_info_list',
+        url: 'http://118.194.240.189:38393/ld_net_api/get_info_list',
         params: {
           record:1,
           country:this.country

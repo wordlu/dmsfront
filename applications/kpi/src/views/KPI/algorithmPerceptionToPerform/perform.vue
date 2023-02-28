@@ -41,9 +41,6 @@
                     :picker-options="pickerOptions">
                   </el-date-picker>
                 </el-form-item>
-
-
-
               </el-col>
 
           </el-row>
@@ -476,8 +473,8 @@ export default {
         limit:this.pageSize,
       }
       if (this.search_params.twodate&&this.search_params.twodate[0]) {
-        data.ct_time__gte=this.search_params.twodate[0]||undefined//开始
-        data.ct_time__lte=this.search_params.twodate[1]||undefined//结束时间
+        data.ct_time_after=this.search_params.twodate[0]||undefined//开始
+        data.ct_time_before=this.search_params.twodate[1]||undefined//结束时间
       }
 
       const mergedObj = Object.assign(data, this.search_params);
