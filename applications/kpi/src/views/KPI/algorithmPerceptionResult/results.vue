@@ -1207,12 +1207,12 @@ export default {
     },
     getList(){
       this.get_perception_set_kpi_results_list()
-      this.$nextTick(() => {
-        this.$refs.multipleTable.doLayout(); //表格错位
-      });
-      setTimeout(() => {
-        this.$refs.tableComponent.doLayout()
-      }, 0)
+      // this.$nextTick(() => {
+      //   this.$refs.multipleTable.doLayout(); //表格错位
+      // });
+      // setTimeout(() => {
+      //   this.$refs.tableComponent.doLayout()
+      // }, 0)
     },
 
     // 查询所有感知集合KPI结果总任务
@@ -1240,6 +1240,11 @@ export default {
         this.total = res.count
         this.tableData = res.results
         this.tableData2 = [...res.results]
+        this.$message({
+          message: this.$store.getters.language === 'zh'?'查询到'+res.count+'条数据':res.count+'result was found',
+          type: 'success'
+        });
+
 
       })
     },
