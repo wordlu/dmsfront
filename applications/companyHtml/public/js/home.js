@@ -97,8 +97,8 @@ let home = {
       const color = Math.floor(Math.abs(Math.sin(hash) * 16777215) % 16777215);
       // 在蓝色和黑色背景上显示的颜色需要更亮，将颜色的红绿蓝值都设置为大于128
       const r = Math.max(128, (color >> 16) & 0xff).toString(16);
-      const g = Math.max(128, (color >> 8) & 0xff).toString(16);
-      const b = Math.max(128, color & 0xff).toString(16);
+      const g = Math.max(96, (color >> 8) & 0xff).toString(16);
+      const b = Math.max(32, color & 0xff).toString(16);
       return "#" + r.padStart(2, "0") + g.padStart(2, "0") + b.padStart(2, "0");
     },
     getData() {
@@ -140,9 +140,9 @@ let home = {
           }
           subelement.data.forEach((data,index) => {
             if (localStorage.getItem('language')=='en') {
-              element.mailData += (data.code_name + (index === subelement.data.length - 1 ? '' : '、'));
+              element.mailData += (data.code_name + (index === subelement.data.length - 1 ? '' : ';'));
             } else {
-              element.mailData += (data.display_name + (index === subelement.data.length - 1 ? '' : '、'));
+              element.mailData += (data.display_name + (index === subelement.data.length - 1 ? '' : ';'));
             }
             
             data.color = this.generateColor(data.id);

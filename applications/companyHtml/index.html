@@ -15,7 +15,7 @@
 	<link rel="stylesheet" type="text/css" href="./public/css/index.css">
 </head>
 <body>
-	<!-- 需要配置跳转地址请搜索  配置跳转地址  在60行左右 修改接收邮件地址 请前往home.  修改 recipient 和recipient_Germany-->
+	<!-- 需要配置跳转地址请搜索  配置跳转地址  在65行左右 修改接收邮件地址 请前往home.  修改 recipient 和recipient_Germany-->
 	<!-- 上半截页面 菜单 -->
 	<div id="app">
 		<div class="top-bar">
@@ -97,9 +97,9 @@
 						</el-table-column>
 						<el-table-column width="100" :label="localStorage.getItem('language')=='en'?'Information':'信息'" >
 							<template slot-scope="scope">
-								{{ scope.row.duration_distance }}m
+								{{ scope.row.duration_distance }} m
 								<br>
-								{{ scope.row.duration_time }}s
+								{{ scope.row.duration_time }} s
 							</template>
 						</el-table-column>
 						<el-table-column prop="ego_drive_distance_m" width="100" :label="localStorage.getItem('language')=='en'?'City':'城市'" show-overflow-tooltip>
@@ -111,23 +111,26 @@
 						</el-table-column>
 						<el-table-column prop="start_time"  :label="localStorage.getItem('language')=='en'?'Scene type':'场景类型'">
 							<template slot-scope="scope">
-								<div v-for="(item,index) in  scope.row.scene_info" :key="index">
-									{{localStorage.getItem('language')=='en'?item.name_en:item.name}}:
-									<span v-for="(subitem, index) in item.data" :style="{ color: subitem.color }" :key="index">{{ localStorage.getItem('language')=='en'?subitem.code_name:subitem.display_name
-									}}<span v-if="index !== (item.data.length-1)">、</span></span>
+								<div id="cjlx">
+									<div v-for="(item,index) in  scope.row.scene_info" :key="index">
+										{{localStorage.getItem('language')=='en'?item.name_en:item.name}}:
+										<span v-for="(subitem, index) in item.data" :style="{ color: subitem.color }" :key="index">{{ localStorage.getItem('language')=='en'?subitem.code_name:subitem.display_name
+										}}<span v-if="index !== (item.data.length-1)">;</span></span>
+									</div>
 								</div>
+								
 							</template>
 						</el-table-column>
 	
 						<!-- 预览图片  :preview-src-list="scope.row.trigger_img"-->
-						<el-table-column :label="localStorage.getItem('language')=='en'?'picture':'图片'" width="300">
+						<el-table-column :label="localStorage.getItem('language')=='en'?'Picture':'图片'" width="300">
 							<template slot-scope="scope">
 								<!-- http://192.168.1.36:7000/site1/ld_sm_statics/img/60/TriggerTime/Trigger_EgoObj_727.jpg -->
 								<el-image :lazy='true' style="width: 100%; height: auto"
 									:src="scope.row.trigger_img">
 									<div class="error_img" slot="error">
 										
-										{{localStorage.getItem('language')=='en'?'This scenario does not contain Trigger time information':'此场景不包含Trigger time信息'}}
+										{{localStorage.getItem('language')=='en'?'no image':'无图片'}}
 										
 									</div>
 								</el-image>
@@ -142,57 +145,63 @@
 	<!-- 详情页 -->
 	<template id="detail">
 		<div>
+			<!-- 详情标题 -->
 			<div class="title">
 				<span>{{localStorage.getItem('language')=='en'?'Scene detail page':'场景详情页'}}</span>
-				<el-row>
-					<el-col :span="6">
-					</el-col>
-				</el-row>
 			</div>
 			<el-divider></el-divider>
-			<table class="bordered">
-				<thead>
-					<tr>
-						<th class="orange">{{localStorage.getItem('language')=='en'?'Attribute':'属性'}}</th>
-						<th class="orange">{{localStorage.getItem('language')=='en'?'Numerical value':'数值'}}</th>
-					</tr>
-				</thead>
-				<tbody>
-					<tr>
-						<td>{{localStorage.getItem('language')=='en'?'Scene ID':'场景ID'}}</td>
-						<td>{{ tableData.scene_id }}</td>
-					</tr>
-					<tr>
-						<td>{{localStorage.getItem('language')=='en'?'Duration (seconds)':'时长（秒）'}}</td>
-						<td>{{ tableData.duration_time }}</td>
-					</tr>
-					<tr>
-						<td>{{localStorage.getItem('language')=='en'?'Mileage (m)':'里程（米）'}}</td>
-						<td>{{ tableData.duration_distance }}</td>
-					</tr>
-					<tr>
-						<td>{{localStorage.getItem('language')=='en'?'city':'城市'}}</td>
-						<td>{{localStorage.getItem('language')=='en'?tableData.city_en :tableData.city }}</td>
-					</tr>
-					<tr>
-						<td>{{localStorage.getItem('language')=='en'?'Scene type':'场景类型'}}</td>
-						<td>
-							<div v-for="(item,index) in  tableData.scene_info" :key="index">
-								{{localStorage.getItem('language')=='en'?item.name_en:item.name}}:
-								<span v-for="(subitem, index) in item.data" :style="{ color: subitem.color }" :key="index">{{ localStorage.getItem('language')=='en'?subitem.code_name:subitem.display_name }}<span
-										v-if="index !== (item.data.length-1)">、</span></span>
-							</div>
-						</td>
-					</tr>
-				</tbody>
-			</table>
-	
-			<div  id="videoPlayer">
-				<video ref="videoPlayer" class="video-player" @timeupdate="updateProgress" loop controls muted  autoplay>
-					<!-- <source src="http://192.168.1.36:7000/site1/ld_sm_statics/video/test_info.mp4" type="video/mp4"> -->
-					<source :src="videoSrc" type="video/mp4">
-				</video>
+			<!-- 详情容器 -->
+			<div id="detail_body">
+				<!-- 详情页表格 -->
+				<table class="bordered">
+					<thead>
+						<tr>
+							<th class="orange t_c">{{localStorage.getItem('language')=='en'?'Attribute':'属性'}}</th>
+							<th class="orange t_c">{{localStorage.getItem('language')=='en'?'Value':'值'}}</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>{{localStorage.getItem('language')=='en'?'Scene ID':'场景ID'}}</td>
+							<td>{{ tableData.scene_id }}</td>
+						</tr>
+						<tr>
+							<td>{{localStorage.getItem('language')=='en'?'Duration (s)':'时长（秒）'}}</td>
+							<td>{{ tableData.duration_time }}</td>
+						</tr>
+						<tr>
+							<td>{{localStorage.getItem('language')=='en'?'Mileage (m)':'里程（米）'}}</td>
+							<td>{{ tableData.duration_distance }}</td>
+						</tr>
+						<tr>
+							<td>{{localStorage.getItem('language')=='en'?'City':'城市'}}</td>
+							<td>{{localStorage.getItem('language')=='en'?tableData.city_en :tableData.city }}</td>
+						</tr>
+						<tr>
+							<td>{{localStorage.getItem('language')=='en'?'Scene type':'场景类型'}}</td>
+							<td>
+								<div id="cjlx2">
+									<div v-for="(item,index) in  tableData.scene_info" :key="index">
+										{{localStorage.getItem('language')=='en'?item.name_en:item.name}}:
+										<span v-for="(subitem, index) in item.data" :style="{ color: subitem.color }" :key="index">{{ localStorage.getItem('language')=='en'?subitem.code_name:subitem.display_name }}<span
+												v-if="index !== (item.data.length-1)">;</span></span>
+									</div>
+								</div>
+								
+							</td>
+						</tr>
+					</tbody>
+				</table>
+				<!-- 播放器 -->
+				<div  id="videoPlayer">
+					<video ref="videoPlayer" class="video-player" @timeupdate="updateProgress" loop controls muted  autoplay>
+						<!-- <source src="http://192.168.1.36:7000/site1/ld_sm_statics/video/test_info.mp4" type="video/mp4"> -->
+						<source :src="videoSrc" type="video/mp4">
+					</video>
+				</div>
+
 			</div>
+
 		</div>
 	</template>
 	
