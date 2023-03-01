@@ -144,7 +144,7 @@ export default {
       currentPage: 1,
       deviceId:'',
       total:0,
-      page_size:20,
+      page_size:50,
       tableHeight: window.innerHeight-50-34-20-45-20-40,
       tableData:[
         {

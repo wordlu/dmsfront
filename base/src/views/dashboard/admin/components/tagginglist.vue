@@ -58,7 +58,7 @@
     <el-pagination
     background
     layout="prev, pager, next"
-    :page-size="page_size" 
+    :page-size="page_size"
     current-page:currentPage
     @current-change="handleCurrentChange"
     :current-page="currentPage"
@@ -73,12 +73,12 @@ export default {
   data(){
     return{
       tableData:[],
-      page_size:10,
+      page_size:50,
       total:0,
       tableHeight:44.1 * 16,
       currentPage:1,
       formInline:{
-        limit: 10,
+        limit: 50,
         offset: 0
       },
     }

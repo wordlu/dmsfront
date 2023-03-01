@@ -302,7 +302,7 @@ export default {
             },
             formInline:{
                 web_task_id:this.$route.params.id,
-                limit: 15,
+                limit: 50,
                 offset: 0
             },
             updateStatus:false,

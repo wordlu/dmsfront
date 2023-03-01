@@ -82,7 +82,7 @@ export default {
       tableHeight:44.1 * 16,
       currentPage:1,
       formInline:{
-        limit: 15,
+        limit: 50,
         offset: 0
       },
       total:0,

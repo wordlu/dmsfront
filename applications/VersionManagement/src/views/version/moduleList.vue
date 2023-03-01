@@ -206,7 +206,7 @@ export default {
   data() {
     return {
       tableData:[],
-			pagesize:[10, 20, 30, 40],
+			pagesize:[50],
       total:0,
 			tableHeight: window.innerHeight * 0.85,
 			currentPage:1,

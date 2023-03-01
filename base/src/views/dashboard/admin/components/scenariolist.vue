@@ -199,7 +199,7 @@ export default {
       value2: '',
       statusVal:'',
       tableData: [],
-      page_size:10,
+      page_size:50,
       total:0,
       currentPage:1
     }

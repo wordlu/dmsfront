@@ -209,7 +209,7 @@ export default {
 
       },
       formInline: {
-        limit: 10,
+        limit: 50,
         offset: 0,
        // pipeline_name: this.config.pipeline_name,//获取流水线名称
       },

@@ -101,7 +101,7 @@ export default {
     return {
       activeName: 'first',
       tableData:[],
-      page_size:10,
+      page_size:50,
       total:0,
       tableHeight: window.innerHeight * 0.75,
       currentPage:1,
@@ -199,7 +199,7 @@ export default {
         self.TimeChart.data = []
         self.Average_speedChart.data = []
         self.TimeChart.available_time = []
-        
+
 
         self.TotalObj = res.total_info[0]
         self.TotalObj.TotalAverage_speed = res.total_info[0].total_average_speed

@@ -100,7 +100,7 @@ export default {
   data(){
     return{
       formInline: {
-        limit: 15,
+        limit: 50,
         offset: 0
       },
       total:0,

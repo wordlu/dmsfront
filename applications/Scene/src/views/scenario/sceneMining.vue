@@ -368,7 +368,7 @@ export default {
     return{
       //请求参数
       formInline:{
-        // limit: 10,
+        // limit: 50,
         // offset: 0,
         // computing_task_id:'',
         // start_time:'',

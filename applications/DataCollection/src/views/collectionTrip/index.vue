@@ -273,7 +273,7 @@ export default {
         pagesize:50,
         total:null,
         formInline: {
-          limit: 0,
+          limit: 50,
           offset: 0
         },
         tableData: [],

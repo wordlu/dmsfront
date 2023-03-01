@@ -35,7 +35,7 @@
 		};
 
 		var zNodes =[
-			{name:"page test", t:"Please click the paging buttons.", id:"1", count:2000, page:0, pageSize:100, isParent:true}
+			{name:"page test", t:"Please click the paging buttons.", id:"1", count:2000, page:0, pageSize:50, isParent:true}
 		];
 		var curPage = 0;
 		function getUrl(treeId, treeNode) {
@@ -58,7 +58,7 @@
 			return !treeNode.isAjaxing;
 		}
 		function onAsyncSuccess(event, treeId, treeNode, msg) {
-			
+
 		}
 		function onAsyncError(event, treeId, treeNode, XMLHttpRequest, textStatus, errorThrown) {
 			var zTree = $.fn.zTree.getZTreeObj("treeDemo");
@@ -102,7 +102,7 @@
 				}
 			});
 		};
-		
+
 		$(document).ready(function(){
 			$.fn.zTree.init($("#treeDemo"), setting, zNodes);
 		});

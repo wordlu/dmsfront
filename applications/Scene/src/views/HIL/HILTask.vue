@@ -116,7 +116,7 @@ export default {
         dialogVisible:false
       },
       total:0,
-      page_size:20,
+      page_size:50,
       tableHeight:window.innerHeight - 50 - 36 - 49 - 40 - 32,
       tableData:[
         {

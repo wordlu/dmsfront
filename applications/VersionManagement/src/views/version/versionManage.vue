@@ -131,7 +131,7 @@ export default {
       table_show:true,
       tableData:[],
       maps: new Map(),  // 用来记录每个层级懒加载函数的参数
-			pagesize:[10, 20, 30, 40],
+			pagesize:[50],
       total:0,
 			tableHeight: window.innerHeight * 0.85,
 			currentPage:1,
