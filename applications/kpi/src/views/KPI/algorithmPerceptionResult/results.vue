@@ -266,7 +266,10 @@
 
           <el-table-column fixed="right" :label="$t('table.export')"  align="center">
             <template slot-scope="scope">
+              <!-- 下载csv -->
               <el-button type="primary" icon="el-icon-download" size="mini" @click.stop="openExportBox(scope.row.computing_task_id,scope.row)" circle v-if="!scope.row.results_sub_tasks"></el-button>
+              <!-- 下载 kpi_matching_path-->
+              <el-button type="info" icon="el-icon-download" size="mini" @click.stop="DownLoadkpi_matching_path(scope.row.computing_task_id,scope.row)" circle v-if="scope.row.results_sub_tasks"></el-button>
             </template>
           </el-table-column>
         </el-table>
@@ -476,24 +479,24 @@ export default {
     },
     // pdf下载
     pdfdDownload(row) {
-      console.log(row,'pdf');
-      get_kpi_pdf_path(row.kpi_id).then(res=>{
+      console.log(row, 'pdf');
+      get_kpi_pdf_path(row.kpi_id).then(res => {
         console.log(res);
 
 
-      // pdf文件名
-      // let name = row.kpi_task_id+'.pdf'
-      let name =  row.computing_task_id+'.pdf'
+        // pdf文件名
+        // let name = row.kpi_task_id+'.pdf'
+        let name = row.computing_task_id + '.pdf'
 
-      let report_add = process.env.VUE_APP_BASE_API+'/'+res.report_add   //拼接地址pdf
-      const a = document.createElement('a')
-      // 这里是将url转成blob地址，
-      fetch(report_add).then(res => res.blob()).then(blob => { // 将链接地址字符内容转变成blob地址
-        a.href = URL.createObjectURL(blob)
-        a.download = name || '' // 下载文件的名字
-        document.body.appendChild(a)
-        a.click()
-      })
+        let report_add = process.env.VUE_APP_BASE_API + '/' + res.report_add   //拼接地址pdf
+        const a = document.createElement('a')
+        // 这里是将url转成blob地址，
+        fetch(report_add).then(res => res.blob()).then(blob => { // 将链接地址字符内容转变成blob地址
+          a.href = URL.createObjectURL(blob)
+          a.download = name || '' // 下载文件的名字
+          document.body.appendChild(a)
+          a.click()
+        })
       })
 
 
@@ -657,6 +660,26 @@ export default {
 
         }
       });
+    },
+    // 文件kpi_matching_path
+    DownLoadkpi_matching_path(id,row){
+      console.log(id,row);
+
+
+        // let name = row.kpi_task_id+'.pdf'
+        let name = id + '.csv'
+
+        let report_add = process.env.VUE_APP_BASE_API + '/' + row.kpi_matching_path  //拼接地址pdf
+        const a = document.createElement('a')
+        // 这里是将url转成blob地址，
+        fetch(report_add).then(res => res.blob()).then(blob => { // 将链接地址字符内容转变成blob地址
+          a.href = URL.createObjectURL(blob)
+          a.download = name || '' // 下载文件的名字
+          document.body.appendChild(a)
+          a.click()
+        })
+
+
     },
     // 本页集合下载
     openExportBoxDownloadSet(){
