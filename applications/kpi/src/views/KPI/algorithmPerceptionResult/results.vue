@@ -413,6 +413,7 @@ export default {
       },
       precision_recall: true,//显示准召
       tps: false,//显示TP等
+      multipleSelectioncsv:[],//筛选csv
     }
   },
   created() {
@@ -695,13 +696,10 @@ export default {
             this.search_params.offset = (this.currentPage - 1) * this.pageSize
             this.search_params.limit = this.pageSize
             perception_set_kpi_results_list(this.search_params).then(res=>{
-              // res.forEach(item => {
-              //   if (!item.data_file_name) {
-              //     item.data_file_name= this.$t('KPI_management.No_files')
-              //   }
+              let heads
 
-              // });
-              let heads = ['algorithm_name', 'perception_set_name','frames_count',"duration_s",
+              // csv表格的头部-全部
+              let heads_all = ['computing_task_id','algorithm_name', 'perception_set_name','frames_count',"duration_s",
               'alls/f1_score','alls/fn','alls/fp','alls/idsw','alls/precision','alls/recall','alls/tp',
               'car/f1_score','car/fn','car/fp','car/idsw','car/precision','car/recall','car/tp',
               'cyclist/f1_score','cyclist/fn','cyclist/fp','cyclist/idsw','cyclist/precision','cyclist/recall','cyclist/tp',
@@ -709,80 +707,159 @@ export default {
               'pedestrian/f1_score','pedestrian/fn','pedestrian/fp','pedestrian/idsw','pedestrian/precision','pedestrian/recall','pedestrian/tp',
               'truck/f1_score','truck/fn','truck/fp','truck/idsw','truck/precision','truck/recall','truck/tp',
               'van/f1_score','van/fn','van/fp','van/idsw','van/precision','van/recall','van/tp'
-              ]  // csv表格的头部
+              ]
+
+              // csv表格的头部-无准召和tp等
+              let heads_min = ['computing_task_id','algorithm_name', 'perception_set_name','frames_count',"duration_s",
+              ]
+
+
+               // csv表格的头部-准召
+              let heads_zhunzhao = ['computing_task_id','algorithm_name', 'perception_set_name','frames_count',"duration_s",
+              'alls/f1_score','alls/precision','alls/recall',
+              'car/f1_score','car/precision','car/recall',
+              'cyclist/f1_score','cyclist/precision','cyclist/recall',
+              'motorcycle/f1_score','motorcycle/precision','motorcycle/recall',
+              'pedestrian/f1_score','pedestrian/precision','pedestrian/recall',
+              'truck/f1_score','truck/precision','truck/recall',
+              'van/f1_score','van/precision','van/recall',
+              ]
+
+              //  // csv表格的头部-tp等
+              let heads_tp = ['computing_task_id','algorithm_name', 'perception_set_name','frames_count',"duration_s",
+              'alls/fn','alls/fp','alls/idsw','alls/tp',
+              'car/fn','car/fp','car/idsw','car/tp',
+              'cyclist/fn','cyclist/fp','cyclist/idsw','cyclist/tp',
+              'motorcycle/fn','motorcycle/fp','motorcycle/idsw','motorcycle/tp',
+              'pedestrian/fn','pedestrian/fp','pedestrian/idsw','pedestrian/tp',
+              'truck/fn','truck/fp','truck/idsw','truck/tp',
+              'van/fn','van/fp','van/idsw','van/tp'
+
+              ]
+            if (this.precision_recall&&this.tps) {
+              heads = heads_all
+            }else if (this.precision_recall&&!this.tps) {
+              heads = heads_zhunzhao
+            } else if (!this.precision_recall&&this.tps) {
+              heads = heads_tp
+            }else if (!this.precision_recall&&!this.tps) {
+              heads = heads_min
+            }
+
+
+
               let csvData = []    // csv表格的内容
-              let arrNew = res.results
+              // let arrNew = res.results
+              let arrNew = this.isfilter==1 ?this.multipleSelectioncsv:this.tableData
+
+
+              console.log(this.tableData,'this.tableData');
+
               console.log(res,'数据');
               for(let i=0; i<arrNew.length; i++) {
 
                 let obj = arrNew[i];    // 每行都是obj 不存在的属性用空字符替代
-                csvData.push({
-                  'computing_task_id': obj.computing_task_id?obj.computing_task_id:'',
-                  [heads[0]]: obj.algorithm_name,
-                  [heads[1]]: obj.perception_set_name,
-                  [heads[2]]: obj.frames_count?obj.frames_count:'',
-                  [heads[3]]: obj.duration_s,
-                  //alls
-                  [heads[4]]: obj.kpi_indexs.alls?obj.kpi_indexs.alls.f1_score:'',
-                  [heads[5]]: obj.kpi_indexs.alls?obj.kpi_indexs.alls.fn:'',
-                  [heads[6]]: obj.kpi_indexs.alls?obj.kpi_indexs.alls.fp:'',
-                  [heads[7]]: obj.kpi_indexs.alls?obj.kpi_indexs.alls.idsw:'',
-                  [heads[8]]: obj.kpi_indexs.alls?obj.kpi_indexs.alls.precision:'',
-                  [heads[9]]: obj.kpi_indexs.alls?obj.kpi_indexs.alls.recall:'',
-                  [heads[10]]: obj.kpi_indexs.alls?obj.kpi_indexs.alls.tp:'',
-                  //car
-                  [heads[11]]: obj.kpi_indexs.car?obj.kpi_indexs.car.f1_score:'',
-                  [heads[12]]: obj.kpi_indexs.car?obj.kpi_indexs.car.fn:'',
-                  [heads[13]]: obj.kpi_indexs.car?obj.kpi_indexs.car.fp:'',
-                  [heads[14]]: obj.kpi_indexs.car?obj.kpi_indexs.car.idsw:'',
-                  [heads[15]]: obj.kpi_indexs.car?obj.kpi_indexs.car.precision:'',
-                  [heads[16]]: obj.kpi_indexs.car?obj.kpi_indexs.car.recall:'',
-                  [heads[17]]: obj.kpi_indexs.car?obj.kpi_indexs.car.tp:'',
-                  //cyclist
-                  [heads[18]]: obj.kpi_indexs.cyclist?obj.kpi_indexs.cyclist.f1_score:'',
-                  [heads[19]]: obj.kpi_indexs.cyclist?obj.kpi_indexs.cyclist.fn:'',
-                  [heads[20]]: obj.kpi_indexs.cyclist?obj.kpi_indexs.cyclist.fp:'',
-                  [heads[21]]: obj.kpi_indexs.cyclist?obj.kpi_indexs.cyclist.idsw:'',
-                  [heads[22]]: obj.kpi_indexs.cyclist?obj.kpi_indexs.cyclist.precision:'',
-                  [heads[23]]: obj.kpi_indexs.cyclist?obj.kpi_indexs.cyclist.recall:'',
-                  [heads[24]]: obj.kpi_indexs.cyclist?obj.kpi_indexs.cyclist.tp:'',
-                  //motorcycle
-                  [heads[25]]: obj.kpi_indexs.motorcycle?obj.kpi_indexs.motorcycle.f1_score:'',
-                  [heads[26]]: obj.kpi_indexs.motorcycle?obj.kpi_indexs.motorcycle.fn:'',
-                  [heads[27]]: obj.kpi_indexs.motorcycle?obj.kpi_indexs.motorcycle.fp:'',
-                  [heads[28]]: obj.kpi_indexs.motorcycle?obj.kpi_indexs.motorcycle.idsw:'',
-                  [heads[29]]: obj.kpi_indexs.motorcycle?obj.kpi_indexs.motorcycle.precision:'',
-                  [heads[30]]: obj.kpi_indexs.motorcycle?obj.kpi_indexs.motorcycle.recall:'',
-                  [heads[31]]: obj.kpi_indexs.motorcycle?obj.kpi_indexs.motorcycle.tp:'',
-                  //pedestrian
-                  [heads[32]]: obj.kpi_indexs.pedestrian?obj.kpi_indexs.pedestrian.f1_score:'',
-                  [heads[33]]: obj.kpi_indexs.pedestrian?obj.kpi_indexs.pedestrian.fn:'',
-                  [heads[34]]: obj.kpi_indexs.pedestrian?obj.kpi_indexs.pedestrian.fp:'',
-                  [heads[35]]: obj.kpi_indexs.pedestrian?obj.kpi_indexs.pedestrian.idsw:'',
-                  [heads[36]]: obj.kpi_indexs.pedestrian?obj.kpi_indexs.pedestrian.precision:'',
-                  [heads[37]]: obj.kpi_indexs.pedestrian?obj.kpi_indexs.pedestrian.recall:'',
-                  [heads[38]]: obj.kpi_indexs.pedestrian?obj.kpi_indexs.pedestrian.tp:'',
-                  //truck
-                  [heads[39]]: obj.kpi_indexs.truck?obj.kpi_indexs.truck.f1_score:'',
-                  [heads[40]]: obj.kpi_indexs.truck?obj.kpi_indexs.truck.fn:'',
-                  [heads[41]]: obj.kpi_indexs.truck?obj.kpi_indexs.truck.fp:'',
-                  [heads[42]]: obj.kpi_indexs.truck?obj.kpi_indexs.truck.idsw:'',
-                  [heads[43]]: obj.kpi_indexs.truck?obj.kpi_indexs.truck.precision:'',
-                  [heads[44]]: obj.kpi_indexs.truck?obj.kpi_indexs.truck.recall:'',
-                  [heads[45]]: obj.kpi_indexs.truck?obj.kpi_indexs.truck.tp:'',
-                  //van
-                  [heads[46]]: obj.kpi_indexs.van?obj.kpi_indexs.van.f1_score:'',
-                  [heads[47]]: obj.kpi_indexs.van?obj.kpi_indexs.van.fn:'',
-                  [heads[48]]: obj.kpi_indexs.van?obj.kpi_indexs.van.fp:'',
-                  [heads[49]]: obj.kpi_indexs.van?obj.kpi_indexs.van.idsw:'',
-                  [heads[50]]: obj.kpi_indexs.van?obj.kpi_indexs.van.precision:'',
-                  [heads[51]]: obj.kpi_indexs.van?obj.kpi_indexs.van.recall:'',
-                  [heads[52]]: obj.kpi_indexs.van?obj.kpi_indexs.van.tp:'',
-                })
+
+                let pushData={}
+
+                // for(let j=0; j<heads.length; j++){
+                //   // 存在 / (algorithm_name 或者 alls/f1_score两类)
+
+                //   pushData[heads[j]] = heads[j].includes("/") ?
+
+                //     ((obj[heads[j].split("/")[0]]?obj[heads[j].split("/")[0]][heads[j].split("/")[1]]:'')) :
+
+                //     obj[heads[j]]
+
+                // }
+
+
+                for(let j = 0; j < heads.length; j++) {
+                  // 判断当前元素是否包含 /
+                  if (heads[j].includes("/")) {
+                    // 如果包含，说明是形如 alls/f1_score 的元素，需要进行二次解析
+                    const [key1, key2] = heads[j].split("/"); // 分别获取 alls 和 f1_score
+                    console.log(key1,key2);
+                    // 判断 obj 对象中是否包含 key1，如果存在则再判断 key1 对应的对象中是否包含 key2
+                    // 如果包含，则取出该元素的值，否则取空字符串
+                    pushData[heads[j]] = obj.kpi_indexs&&obj.kpi_indexs[key1]&&obj.kpi_indexs[key1][key2]!==null ? obj.kpi_indexs[key1][key2] : "";
+                    console.log(pushData[heads[j]]);
+                  } else {
+                    // 如果不包含 /，说明是形如 algorithm_name 的元素，直接从 obj 中获取该元素的值
+                    pushData[heads[j]] = obj[heads[j]];
+                  }
+
+                }
+
+                csvData.push(pushData)
+                // csvData.push({
+                //   'computing_task_id': obj.computing_task_id?obj.computing_task_id:'',
+                //   'algorithm_name': obj.algorithm_name,
+                //   'perception_set_name': obj.perception_set_name,
+                //   'frames_count': obj.frames_count?obj.frames_count:'',
+                //   'duration_s': obj.duration_s,
+                //   //alls
+                //   'palls/f1_score': obj.kpi_indexs.alls?obj.kpi_indexs.alls.f1_score+'测试':'',
+                //   'alls/fn': obj.kpi_indexs.alls?obj.kpi_indexs.alls.fn:'',
+                //   'alls/fp': obj.kpi_indexs.alls?obj.kpi_indexs.alls.fp:'',
+                //   'alls/idsw': obj.kpi_indexs.alls?obj.kpi_indexs.alls.idsw:'',
+                //   'alls/precision': obj.kpi_indexs.alls?obj.kpi_indexs.alls.precision:'',
+                //   'alls/recall': obj.kpi_indexs.alls?obj.kpi_indexs.alls.recall:'',
+                //   'alls/tp': obj.kpi_indexs.alls?obj.kpi_indexs.alls.tp:'',
+                //   //car
+                //   'car/f1_score': obj.kpi_indexs.car?obj.kpi_indexs.car.f1_score:'',
+                //   'car/fn': obj.kpi_indexs.car?obj.kpi_indexs.car.fn:'',
+                //   'car/fp': obj.kpi_indexs.car?obj.kpi_indexs.car.fp:'',
+                //   'car/idsw': obj.kpi_indexs.car?obj.kpi_indexs.car.idsw:'',
+                //   'car/precision': obj.kpi_indexs.car?obj.kpi_indexs.car.precision:'',
+                //   'car/recall': obj.kpi_indexs.car?obj.kpi_indexs.car.recall:'',
+                //   'car/tp': obj.kpi_indexs.car?obj.kpi_indexs.car.tp:'',
+                //   //cyclist
+                //   'cyclist/f1_score': obj.kpi_indexs.cyclist?obj.kpi_indexs.cyclist.f1_score:'',
+                //   'cyclist/fn': obj.kpi_indexs.cyclist?obj.kpi_indexs.cyclist.fn:'',
+                //   'cyclist/fp': obj.kpi_indexs.cyclist?obj.kpi_indexs.cyclist.fp:'',
+                //   'cyclist/idsw': obj.kpi_indexs.cyclist?obj.kpi_indexs.cyclist.idsw:'',
+                //   'cyclist/precision': obj.kpi_indexs.cyclist?obj.kpi_indexs.cyclist.precision:'',
+                //   'cyclist/recall': obj.kpi_indexs.cyclist?obj.kpi_indexs.cyclist.recall:'',
+                //   'cyclist/tp': obj.kpi_indexs.cyclist?obj.kpi_indexs.cyclist.tp:'',
+                //   //motorcycle
+                //   'motorcycle/f1_score': obj.kpi_indexs.motorcycle?obj.kpi_indexs.motorcycle.f1_score:'',
+                //   'motorcycle/fn': obj.kpi_indexs.motorcycle?obj.kpi_indexs.motorcycle.fn:'',
+                //   'motorcycle/fp': obj.kpi_indexs.motorcycle?obj.kpi_indexs.motorcycle.fp:'',
+                //   'motorcycle/idsw': obj.kpi_indexs.motorcycle?obj.kpi_indexs.motorcycle.idsw:'',
+                //   [heads[29]]: obj.kpi_indexs.motorcycle?obj.kpi_indexs.motorcycle.precision:'',
+                //   [heads[30]]: obj.kpi_indexs.motorcycle?obj.kpi_indexs.motorcycle.recall:'',
+                //   [heads[31]]: obj.kpi_indexs.motorcycle?obj.kpi_indexs.motorcycle.tp:'',
+                //   //pedestrian
+                //   [heads[32]]: obj.kpi_indexs.pedestrian?obj.kpi_indexs.pedestrian.f1_score:'',
+                //   [heads[33]]: obj.kpi_indexs.pedestrian?obj.kpi_indexs.pedestrian.fn:'',
+                //   [heads[34]]: obj.kpi_indexs.pedestrian?obj.kpi_indexs.pedestrian.fp:'',
+                //   [heads[35]]: obj.kpi_indexs.pedestrian?obj.kpi_indexs.pedestrian.idsw:'',
+                //   [heads[36]]: obj.kpi_indexs.pedestrian?obj.kpi_indexs.pedestrian.precision:'',
+                //   [heads[37]]: obj.kpi_indexs.pedestrian?obj.kpi_indexs.pedestrian.recall:'',
+                //   [heads[38]]: obj.kpi_indexs.pedestrian?obj.kpi_indexs.pedestrian.tp:'',
+                //   //truck
+                //   [heads[39]]: obj.kpi_indexs.truck?obj.kpi_indexs.truck.f1_score:'',
+                //   [heads[40]]: obj.kpi_indexs.truck?obj.kpi_indexs.truck.fn:'',
+                //   [heads[41]]: obj.kpi_indexs.truck?obj.kpi_indexs.truck.fp:'',
+                //   [heads[42]]: obj.kpi_indexs.truck?obj.kpi_indexs.truck.idsw:'',
+                //   [heads[43]]: obj.kpi_indexs.truck?obj.kpi_indexs.truck.precision:'',
+                //   [heads[44]]: obj.kpi_indexs.truck?obj.kpi_indexs.truck.recall:'',
+                //   [heads[45]]: obj.kpi_indexs.truck?obj.kpi_indexs.truck.tp:'',
+                //   //van
+                //   [heads[46]]: obj.kpi_indexs.van?obj.kpi_indexs.van.f1_score:'',
+                //   [heads[47]]: obj.kpi_indexs.van?obj.kpi_indexs.van.fn:'',
+                //   [heads[48]]: obj.kpi_indexs.van?obj.kpi_indexs.van.fp:'',
+                //   [heads[49]]: obj.kpi_indexs.van?obj.kpi_indexs.van.idsw:'',
+                //   [heads[50]]: obj.kpi_indexs.van?obj.kpi_indexs.van.precision:'',
+                //   [heads[51]]: obj.kpi_indexs.van?obj.kpi_indexs.van.recall:'',
+                //   [heads[52]]: obj.kpi_indexs.van?obj.kpi_indexs.van.tp:'',
+                // })
 
               }
-              heads.unshift("computing_task_id")
+              // heads.unshift("computing_task_id")
               // 导出csv文件:
+              console.log(csvData);
               CsvExportor.downloadCsv(
                 csvData,
                 { header: heads },
@@ -1085,6 +1162,7 @@ export default {
     },
     // 过滤 布尔值返回
     filterHandler(value, row, column) {
+      this.multipleSelectioncsv =Array.from(this.multipleSelection)  //csv导出用
       let istrue = false
       this.multipleSelection.forEach(item => {
           if (row.computing_task_id == item.computing_task_id) {
@@ -1094,12 +1172,14 @@ export default {
           }
         });
       // return row[property] === value;
+
       return istrue
     },
     // 筛选 仅显示选中的
     filter(){
       // 清除数组
       let multipleSelection =Array.from(this.multipleSelection)
+      this.multipleSelectioncsv =Array.from(this.multipleSelection)  //csv导出用
       this.tableData = []
       this.tableData = Array.from(this.multipleSelection)
       // this.multipleSelection =[...this.tableData]
