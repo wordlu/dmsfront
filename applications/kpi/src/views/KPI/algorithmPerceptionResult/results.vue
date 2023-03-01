@@ -30,13 +30,13 @@
             </el-col>
             <!-- 任务训练ID -->
             <el-col :span="8">
-              <el-form-item :label="'任务训练ID'">
+              <el-form-item :label="$store.getters.language === 'zh'?'任务训练ID':'Training task ID'">
                 <el-input size="mini" v-model="search_params.training_task_id"></el-input>
               </el-form-item>
             </el-col>
             <!-- 日期 -->
             <el-col :span="8">
-                <el-form-item :label="'时间'">
+                <el-form-item :label="$store.getters.language === 'zh'?'集合任务创建时间':'Set task creation time'">
                   <!-- clearable -->
                   <el-date-picker
                     v-model="search_params.twodate"
@@ -44,9 +44,9 @@
                     clearable
                     align="right"
                     unlink-panels
-                    range-separator="至"
-                    start-placeholder="开始日期"
-                    end-placeholder="结束日期"
+                    range-separator="-"
+                    :start-placeholder="$store.getters.language === 'zh'?'最早时间':'Earliest time'"
+                    :end-placeholder="$store.getters.language === 'zh'?'最晚时间':'Latest time'"
                     format="yyyy-MM-dd"
                     value-format="yyyy-MM-dd"
                     :picker-options="pickerOptions">
@@ -417,8 +417,9 @@ export default {
     this.getList()
   },
   mounted(){
-    this.layouttable()// 解决表格错位
+
     this.makeOption()//渲染排序
+    this.layouttable()// 解决表格错位
   },
   watch: {
     precision_recall: {
@@ -430,7 +431,7 @@ export default {
     },
     tps: {
       handler(newName, oldName) {
-        this.layouttable() // 解决表格错位置
+        this.layouttable() // 解决表格错位
 
       },
       immediate: true
@@ -1188,6 +1189,7 @@ export default {
     },
     getList(){
       this.get_perception_set_kpi_results_list()
+      this.layouttable() // 解决表格错位
     },
 
     // 查询所有感知集合KPI结果总任务
@@ -1219,6 +1221,7 @@ export default {
           message: this.$store.getters.language === 'zh' ? '查询到' + res.count + '条数据' : res.count + 'result was found',
           type: 'success'
         });
+         this.layouttable() // 解决表格错位
       })
       this.layouttable() // 解决表格错位
 
