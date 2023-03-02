@@ -129,25 +129,9 @@
       </div>
       <!-- 筛选 -->
       <el-checkbox v-model="precision_recall">{{$store.getters.language === 'zh'?'显示准召':'Show precision-recall'}}</el-checkbox>
-      <el-checkbox v-model="tps">{{$store.getters.language === 'zh'?'显示':'Show'}} TP、FP、FN、IDSW</el-checkbox><br><br>
-
-      <!-- 1、仅显示已经勾选的总任务 -->
-      <el-button v-if="!isfilter"  type="primary" @click="filter" size="mini" style="margin-bottom:10px">
-        {{$t('KPI_management.show_selected_tasks_only')}}
-      </el-button>
-      <el-button v-else  type="primary" @click="refilter" size="mini" style="margin-bottom:10px">
-        {{$t('KPI_management.Show_all_unfiltered_total_tasks')}}
-      </el-button>
-      <!-- <el-button @click="refilter()">清除所有过滤</el-button> -->
-      <!-- 2对比-主要指标 -->
-      <el-button type="success" size="mini" @click="openResultComparison('keyIndicators')" >{{$t('KPI_management.IndexComparison')}}</el-button>
-      <!-- 3对比-物体列表 -->
-      <el-button type="success" size="mini" @click="openResultComparison('objList')" >{{$t('KPI_management.objectsComparison')}}</el-button>
-      <!--  新增结果对比-相对位置2022.12.29 -->
-      <el-button type="success" size="mini" @click="openResultComparison('RelativePosition')" > {{$store.getters.language === 'zh'?'结果对比-相对位置':'Result comparison - Relative position'}}</el-button>
-
+      <el-checkbox v-model="tps">{{$store.getters.language === 'zh'?'显示':'Show'}} TP、FP、FN、IDSW</el-checkbox>
       <!-- 4排序 -->
-      {{$store.getters.language === 'zh'?' 总任务排序:':'Total task sorting:'}}
+      {{$store.getters.language === 'zh'?'&nbsp  总任务排序:':' &nbsp Total task sorting:'}}
       <el-select size="mini" v-model="search_params.sort" placeholder=""  @change="getList()" style="width: 170px;">
         <!-- 正序 -->
         <el-option :label="$t('KPI_management.order_of_sets')" value="ct_time"></el-option>
@@ -171,6 +155,24 @@
         <!-- 倒序 -->
         <el-option :label="'\u2193'" value="-"></el-option>
       </el-select>
+      <br><br>
+
+      <!-- 1、仅显示已经勾选的总任务 -->
+      <el-button v-if="!isfilter"  type="primary" @click="filter" size="mini" style="margin-bottom:10px">
+        {{$t('KPI_management.show_selected_tasks_only')}}
+      </el-button>
+      <el-button v-else  type="primary" @click="refilter" size="mini" style="margin-bottom:10px">
+        {{$t('KPI_management.Show_all_unfiltered_total_tasks')}}
+      </el-button>
+      <!-- <el-button @click="refilter()">清除所有过滤</el-button> -->
+      <!-- 2对比-主要指标 -->
+      <el-button type="success" size="mini" @click="openResultComparison('keyIndicators')" >{{$t('KPI_management.IndexComparison')}}</el-button>
+      <!-- 3对比-物体列表 -->
+      <el-button type="success" size="mini" @click="openResultComparison('objList')" >{{$t('KPI_management.objectsComparison')}}</el-button>
+      <!--  新增结果对比-相对位置2022.12.29 -->
+      <el-button type="success" size="mini" @click="openResultComparison('RelativePosition')" > {{$store.getters.language === 'zh'?'结果对比-相对位置':'Result comparison - Relative position'}}</el-button>
+
+
       <!-- 5、将文件导入感知集合 -->
       <el-button   type="primary"  size="mini" @click="handleImport_file_perception_set()" >{{$t('KPI_management.Import_file_perception_set')}}</el-button>
       <!-- 下载结果-本页集合列表-->
@@ -384,7 +386,7 @@ export default {
         recall_gt: '',//召回率大于
         recall_lt: '',//召回率小于
         sort: 'alls_precision',
-        orderbysort:''
+        orderbysort:'-'
       },
       maps: new Map(),  // 用来记录每个层级懒加载函数的参数
       computing_task_id_save_sub_tasks_maps: new Map(),  // 用来记录每个层级懒加载函数的参数
@@ -395,7 +397,7 @@ export default {
         // perception_set_name: '',//集合名称
         // sort: '-ct_time',
         sort: 'alls_precision',
-        orderbysort:''
+        orderbysort:'-'
 
       },
       // new
