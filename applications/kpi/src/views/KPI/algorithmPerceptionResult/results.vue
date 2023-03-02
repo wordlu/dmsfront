@@ -1356,7 +1356,17 @@ export default {
           type: 'success'
         });
          this.layouttable() // 解决表格错位
+      }).catch(err=>{
+        console.log(err);
+
+        this.$message({
+          showClose: true,
+          message: this.$store.getters.language === 'zh'?err.error_message_cn:err.error_message,
+          type: 'error'
+        });
+
       })
+      // 1111111111111111
       this.layouttable() // 解决表格错位
 
     },
