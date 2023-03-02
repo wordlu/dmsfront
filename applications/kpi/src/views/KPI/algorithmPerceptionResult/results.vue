@@ -64,7 +64,7 @@
 
       <el-card class="box-card">
         <!-- 查询文件 -->
-        <el-form ref="search_params" :model="expand_load_parms" label-width="90px">
+        <el-form ref="search_params" :model="expand_load_parms" label-width="140px">
           <el-row :gutter="0">
             <!-- 物体类型 -->
             <el-col :span="8">
@@ -515,6 +515,15 @@ export default {
           document.body.appendChild(a)
           a.click()
         })
+      }).catch(err=>{
+        console.log(err);
+
+        this.$message({
+          showClose: true,
+          message: this.$store.getters.language === 'zh'?err.error_message_cn:err.error_message,
+          type: 'error'
+        });
+
       })
 
 
