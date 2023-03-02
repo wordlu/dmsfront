@@ -132,7 +132,10 @@
       <el-checkbox v-model="precision_recall">{{$store.getters.language === 'zh'?'显示准召':'Show precision-recall'}}</el-checkbox>
       <el-checkbox v-model="tps">{{$store.getters.language === 'zh'?'显示':'Show'}} TP、FP、FN、IDSW</el-checkbox>
       <!-- 4排序 -->
+      <span class="ordertitle">
       {{$store.getters.language === 'zh'?'&nbsp  总任务排序:':' &nbsp Total task sorting:'}}
+      </span>
+
       <el-select size="mini" v-model="search_params.sort" placeholder=""  @change="getList()" style="width: 170px;">
         <!-- 正序 -->
         <el-option :label="$t('KPI_management.order_of_sets')" value="ct_time"></el-option>
@@ -146,7 +149,10 @@
         <!-- 倒序 -->
         <el-option :label="'\u2193'" value="-"></el-option>
       </el-select>
-      {{$store.getters.language === 'zh'?'文件排序:':'File sorting:'}}
+      <span class="ordertitle">
+            {{$store.getters.language === 'zh'?'文件排序:':'File sorting:'}}
+      </span>
+
       <el-select size="mini" v-model="expand_load_parms.sort" placeholder=""  @change="searchLoadlist()" style="width: 170px;">
         <el-option v-for="item in allOption"  :label="item.title" :key='item.value+`expand_load_parms`' :value="item.value"></el-option>
       </el-select>
@@ -1702,5 +1708,16 @@ export default {
   }
   #algorithmPerceptionResult #precision{
     display: inline;
+  }
+  .ordertitle{
+    /* text-align: right; */
+    vertical-align: middle;
+    /* float: left; */
+    font-size: 14px;
+    color: #606266;
+    line-height: 40px;
+    padding: 0 12px 0 0;
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
   }
 </style>
