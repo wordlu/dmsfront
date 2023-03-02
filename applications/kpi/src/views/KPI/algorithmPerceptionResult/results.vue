@@ -13,7 +13,7 @@
             <!-- 集合任务ID -->
             <el-col :span="8">
               <el-form-item :label="$t('KPI_management.setTaskId')">
-                <el-input size="mini" v-model="search_params.computing_task_id"></el-input>
+                <el-input size="mini" v-model="search_params.computing_task_id" :placeholder="$store.getters.language === 'zh'?'支持多个id查询，多个请用 ，分割':'Support multiple id query, multiple please use, points'"></el-input>
               </el-form-item>
             </el-col>
             <!-- 算法名称 -->
@@ -30,8 +30,8 @@
             </el-col>
             <!-- 训练任务ID -->
             <el-col :span="8">
-              <el-form-item :label="$store.getters.language === 'zh'?'训练任务ID':'Training task ID'">
-                <el-input size="mini" v-model="search_params.training_task_id"></el-input>
+              <el-form-item  :label="$store.getters.language === 'zh'?'训练任务ID':'Training task ID'" >
+                <el-input size="mini" v-model="search_params.training_task_id"  :placeholder="$store.getters.language === 'zh'?'支持多个id查询，多个请用 ，分割':'Support multiple id query, multiple please use, points'"></el-input>
               </el-form-item>
             </el-col>
 
