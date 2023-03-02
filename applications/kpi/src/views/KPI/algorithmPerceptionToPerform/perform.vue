@@ -17,9 +17,9 @@
                 <el-input size="mini" v-model="search_params.computing_task_id"></el-input>
               </el-form-item>
             </el-col>
-            <!-- 任务训练ID -->
+            <!-- 训练任务ID -->
             <el-col :span="8">
-              <el-form-item :label="'任务训练ID'">
+              <el-form-item :label="'训练任务ID'">
                 <el-input size="mini" v-model="search_params.training_task_id"></el-input>
               </el-form-item>
             </el-col>

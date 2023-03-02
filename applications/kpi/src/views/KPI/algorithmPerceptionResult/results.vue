@@ -28,9 +28,9 @@
                 <el-input size="mini" v-model="search_params.perception_set_name"></el-input>
               </el-form-item>
             </el-col>
-            <!-- 任务训练ID -->
+            <!-- 训练任务ID -->
             <el-col :span="8">
-              <el-form-item :label="$store.getters.language === 'zh'?'任务训练ID':'Training task ID'">
+              <el-form-item :label="$store.getters.language === 'zh'?'训练任务ID':'Training task ID'">
                 <el-input size="mini" v-model="search_params.training_task_id"></el-input>
               </el-form-item>
             </el-col>
