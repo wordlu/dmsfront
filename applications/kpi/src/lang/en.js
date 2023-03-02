@@ -183,7 +183,7 @@ export default {
     timeRange2:'range',
     cancel:'cancel',
     create:'create',
-    reverse_order_of_sets:'reverse order of sets',
+    // reverse_order_of_sets:'reverse order of sets',
     order_of_sets:'order of sets',
 
 

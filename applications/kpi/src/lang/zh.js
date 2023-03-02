@@ -263,8 +263,8 @@ export default {
     CreateNewComparison:'添加算法比较',
     cancel:'取 消',
     create:'创 建',
-    reverse_order_of_sets:'按照集合倒序',
-    order_of_sets:'按照集合正序',
+    // reverse_order_of_sets:'按照集合倒序',
+    order_of_sets:'按照集合',
 
 
 

@@ -148,16 +148,28 @@
 
       <!-- 4排序 -->
       {{$store.getters.language === 'zh'?' 总任务排序:':'Total task sorting:'}}
-      <el-select size="mini" v-model="search_params.sort" placeholder="排序"  @change="getList()">
+      <el-select size="mini" v-model="search_params.sort" placeholder=""  @change="getList()" style="width: 170px;">
         <!-- 正序 -->
         <el-option :label="$t('KPI_management.order_of_sets')" value="ct_time"></el-option>
         <!-- 倒序 -->
-        <el-option :label="$t('KPI_management.reverse_order_of_sets')" value="-ct_time"></el-option>
+        <!-- <el-option :label="$t('KPI_management.reverse_order_of_sets')" value="-ct_time"></el-option> -->
         <el-option v-for="item in allOption"  :label="item.title" :key='item.value+`search_params`' :value="item.value"></el-option>
       </el-select>
+      <el-select size="mini" v-model="search_params.orderbysort" placeholder=""  @change="getList()" style="width: 60px;">
+        <!-- 正序 -->
+        <el-option :label="'\u2191'" value=""></el-option>
+        <!-- 倒序 -->
+        <el-option :label="'\u2193'" value="-"></el-option>
+      </el-select>
       {{$store.getters.language === 'zh'?'文件排序:':'File sorting:'}}
-      <el-select size="mini" v-model="expand_load_parms.sort" placeholder="排序"  @change="searchLoadlist()">
+      <el-select size="mini" v-model="expand_load_parms.sort" placeholder=""  @change="searchLoadlist()" style="width: 170px;">
         <el-option v-for="item in allOption"  :label="item.title" :key='item.value+`expand_load_parms`' :value="item.value"></el-option>
+      </el-select>
+      <el-select size="mini" v-model="expand_load_parms.orderbysort" placeholder=""  @change="searchLoadlist()" style="width: 60px;">
+        <!-- 正序 -->
+        <el-option :label="'\u2191'" value=""></el-option>
+        <!-- 倒序 -->
+        <el-option :label="'\u2193'" value="-"></el-option>
       </el-select>
       <!-- 5、将文件导入感知集合 -->
       <el-button   type="primary"  size="mini" @click="handleImport_file_perception_set()" >{{$t('KPI_management.Import_file_perception_set')}}</el-button>
@@ -371,7 +383,8 @@ export default {
         precision_lt: '',////准确率小于
         recall_gt: '',//召回率大于
         recall_lt: '',//召回率小于
-        sort: '-alls_precision',
+        sort: 'alls_precision',
+        orderbysort:''
       },
       maps: new Map(),  // 用来记录每个层级懒加载函数的参数
       computing_task_id_save_sub_tasks_maps: new Map(),  // 用来记录每个层级懒加载函数的参数
@@ -381,7 +394,8 @@ export default {
         // algorithm_name: '', //算法名称
         // perception_set_name: '',//集合名称
         // sort: '-ct_time',
-        sort: '-alls_precision',
+        sort: 'alls_precision',
+        orderbysort:''
 
       },
       // new
@@ -1262,10 +1276,13 @@ export default {
     load(tree, treeNode, resolve) {
       this.maps.set(tree.computing_task_id, { tree, treeNode, resolve }) //存储
       // 获取过滤文件参数
-      let params = this.expand_load_parms
-      params.computing_task_id =  tree.computing_task_id
+      // let params = this.expand_load_parms
+      const mergedObj = Object.assign({}, this.expand_load_parms);
+      mergedObj.sort = mergedObj.orderbysort+mergedObj.sort
+      mergedObj.orderbysort = undefined
+      mergedObj.computing_task_id =  tree.computing_task_id
 
-      perception_set_kpi_results_sub_tasks(this.removeProperty(params)).then(res=>{
+      perception_set_kpi_results_sub_tasks(this.removeProperty(mergedObj)).then(res=>{
         res.forEach(item => {
           if (!item.data_file_name) {
             item.data_file_name= this.$t('KPI_management.No_files')
@@ -1306,8 +1323,10 @@ export default {
       }
       const mergedObj = Object.assign(data, this.search_params);
       mergedObj.twodate = undefined
-      perception_set_kpi_results_list(mergedObj).then(res => {
+      mergedObj.sort = mergedObj.orderbysort+mergedObj.sort
+      mergedObj.orderbysort = undefined
 
+      perception_set_kpi_results_list(mergedObj).then(res => {
         res.results.forEach(item => {
           item.hasChildren = true
           item.children = []
@@ -1542,14 +1561,14 @@ export default {
         this.ranserData_kpi_indexs_species.forEach(item2 => {//tp````
           // 升序
           Data.push({
-            title: item + '/' + item2 + '\u2191',
+            title: item + '/' + item2,
             value: item + '_' + item2,
           })
-          // 降序
-          Data.push({
-            title: item + '/' + item2 + '\u2193',
-            value: '-'+item + '_' + item2,
-          })
+          // // 降序
+          // Data.push({
+          //   title: item + '/' + item2 + '\u2193',
+          //   value: '-'+item + '_' + item2,
+          // })
         })
       })
       this.allOption = Data
