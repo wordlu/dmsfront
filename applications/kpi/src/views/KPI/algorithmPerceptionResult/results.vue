@@ -8,7 +8,7 @@
           <span>{{$t('KPI_management.search')}}</span>
         </div>
         <!-- 查询集合 -->
-        <el-form ref="search_params" :model="search_params" label-width="90px">
+        <el-form ref="search_params" :model="search_params" label-width="140px">
           <el-row :gutter="0">
             <!-- 集合任务ID -->
             <el-col :span="8">
@@ -34,6 +34,7 @@
                 <el-input size="mini" v-model="search_params.training_task_id"></el-input>
               </el-form-item>
             </el-col>
+
             <!-- 日期 -->
             <el-col :span="8">
                 <el-form-item :label="$store.getters.language === 'zh'?'集合任务创建时间':'Set task creation time'">
