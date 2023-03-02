@@ -221,49 +221,49 @@
           </el-table-column>
           <el-table-column prop="duration_s"  :label="$t('KPI_management.duration')+'/s'"  align="center">
           </el-table-column>
+
           <!-- 以下为index ['alls','car','van','truck','motorcycle','cyclist','pedestrian'] "-->
-          <span v-if="precision_recall||tps">
-            <el-table-column  v-for="(item,index) in ranserData_kpi_indexs" :key="index" :label="item" border align="center">
+          <template v-if="precision_recall || tps">
+            <el-table-column  v-for="(item, index) in ranserData_kpi_indexs" :key="index" :label="item" border align="center">
               <el-table-column label="tp"  align="center" v-if="tps">
-                <template v-if="scope.row.kpi_indexs&&scope.row.kpi_indexs[item]" slot-scope="scope">
-                    {{scope.row.kpi_indexs[item].tp}}
+                <template v-if="scope.row.kpi_indexs && scope.row.kpi_indexs[item]" slot-scope="scope">
+                    {{ scope.row.kpi_indexs[item].tp }}
                 </template>
               </el-table-column>
               <el-table-column label="fp"  align="center" v-if="tps">
-                <template v-if="scope.row.kpi_indexs&&scope.row.kpi_indexs[item]" slot-scope="scope">
-                    {{scope.row.kpi_indexs[item].fp}}
+                <template v-if="scope.row.kpi_indexs && scope.row.kpi_indexs[item]" slot-scope="scope">
+                    {{ scope.row.kpi_indexs[item].fp }}
                 </template>
               </el-table-column>
               <el-table-column label="fn"  align="center" v-if="tps">
-                <template v-if="scope.row.kpi_indexs&&scope.row.kpi_indexs[item]" slot-scope="scope">
-                    {{scope.row.kpi_indexs[item].fn}}
+                <template v-if="scope.row.kpi_indexs && scope.row.kpi_indexs[item]" slot-scope="scope">
+                    {{ scope.row.kpi_indexs[item].fn }}
                 </template>
               </el-table-column>
               <el-table-column label="precision" v-if="precision_recall"  align="center">
-                <template v-if="scope.row.kpi_indexs&&scope.row.kpi_indexs[item]" slot-scope="scope">
-                  <span v-bind:class="{ green: scope.row.kpi_indexs[item].precision>=0.95, blue: (scope.row.kpi_indexs[item].precision>=0.7&&scope.row.kpi_indexs[item].precision<0.9), red: scope.row.kpi_indexs[item].precision<0.7}" >
-                    {{ Math.round((scope.row.kpi_indexs[item].precision+Number.EPSILON)*1000)/10}}%</span>
+                <template v-if="scope.row.kpi_indexs && scope.row.kpi_indexs[item]" slot-scope="scope">
+                  <span v-bind:class="{ green: scope.row.kpi_indexs[item].precision >= 0.95, blue: (scope.row.kpi_indexs[item].precision >= 0.7 && scope.row.kpi_indexs[item].precision < 0.9), red: scope.row.kpi_indexs[item].precision < 0.7 }" >
+                    {{ Math.round((scope.row.kpi_indexs[item].precision + Number.EPSILON) * 1000) / 10 }}%</span>
                 </template>
               </el-table-column>
               <el-table-column  label="recall" v-if="precision_recall"  align="center">
-                <template v-if="scope.row.kpi_indexs&&scope.row.kpi_indexs[item]" slot-scope="scope">
-                  <span v-bind:class="{ green: scope.row.kpi_indexs[item].recall>=0.95, blue: (scope.row.kpi_indexs[item].recall>=0.7&&scope.row.kpi_indexs[item].recall<0.9), red: scope.row.kpi_indexs[item].recall<0.7}" >
-                    {{ Math.round((scope.row.kpi_indexs[item].recall+Number.EPSILON)*1000)/10}}%</span>
+                <template v-if="scope.row.kpi_indexs && scope.row.kpi_indexs[item]" slot-scope="scope">
+                  <span v-bind:class="{ green: scope.row.kpi_indexs[item].recall >= 0.95, blue: (scope.row.kpi_indexs[item].recall >= 0.7 && scope.row.kpi_indexs[item].recall < 0.9), red: scope.row.kpi_indexs[item].recall < 0.7 }" >
+                    {{ Math.round((scope.row.kpi_indexs[item].recall + Number.EPSILON) * 1000) / 10 }}%</span>
                 </template>
               </el-table-column>
               <el-table-column label="f1_score"  align="center" v-if="precision_recall">
-                <template v-if="scope.row.kpi_indexs&&scope.row.kpi_indexs[item]" slot-scope="scope">
-                    {{scope.row.kpi_indexs[item].f1_score}}
+                <template v-if="scope.row.kpi_indexs && scope.row.kpi_indexs[item]" slot-scope="scope">
+                    {{ scope.row.kpi_indexs[item].f1_score }}
                 </template>
               </el-table-column>
               <el-table-column  label="idsw"  align="center" v-if="tps">
-                <template v-if="scope.row.kpi_indexs&&scope.row.kpi_indexs[item]" slot-scope="scope">
-                    {{scope.row.kpi_indexs[item].idsw}}
+                <template v-if="scope.row.kpi_indexs && scope.row.kpi_indexs[item]" slot-scope="scope">
+                    {{ scope.row.kpi_indexs[item].idsw }}
                 </template>
               </el-table-column>
             </el-table-column>
-          </span>
-
+          </template>
           <el-table-column fixed="right" :label="$t('table.export')"  align="center">
             <template slot-scope="scope">
               <!-- 下载csv -->
