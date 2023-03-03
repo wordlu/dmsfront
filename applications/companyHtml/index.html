@@ -33,7 +33,10 @@
 	          </el-link>
 	          </el-col>
 	          <el-col :span="12" class="gohome_btn">
-	            <span id="dataset">{{localStorage.getItem('language')=='en'?'Public data set':'公开数据集'}}</span>
+				<el-link class="links" href="http://118.194.240.189:38393/company/#/" >
+					<span id="dataset">{{localStorage.getItem('language')=='en'?'Public Dataset':'公开数据集'}}</span>
+				</el-link>
+	            
 	          </el-col>
 	        </el-row>
 	      </el-col>
@@ -178,7 +181,7 @@
 							<td>{{localStorage.getItem('language')=='en'?tableData.city_en :tableData.city }}</td>
 						</tr>
 						<tr>
-							<td>{{localStorage.getItem('language')=='en'?'Scene type':'场景类型'}}</td>
+							<td>{{localStorage.getItem('language')=='en'?'Scene Type':'场景类型'}}</td>
 							<td>
 								<div id="cjlx2">
 									<div v-for="(item,index) in  tableData.scene_info" :key="index">
