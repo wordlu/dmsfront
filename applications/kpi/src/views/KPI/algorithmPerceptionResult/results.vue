@@ -1326,6 +1326,7 @@ export default {
       this.getList()
     },
     getList(){
+      this.tableData = []
       this.get_perception_set_kpi_results_list()
       this.layouttable() // 解决表格错位
     },
@@ -1365,11 +1366,11 @@ export default {
       }).catch(err=>{
         console.log(err);
 
-        this.$message({
-          showClose: true,
-          message: this.$store.getters.language === 'zh'?err.error_message_cn:err.error_message,
-          type: 'error'
-        });
+        // this.$message({
+        //   showClose: true,
+        //   message: this.$store.getters.language === 'zh'?err.error_message_cn:err.error_message,
+        //   type: 'error'
+        // });
 
       })
       // 1111111111111111
