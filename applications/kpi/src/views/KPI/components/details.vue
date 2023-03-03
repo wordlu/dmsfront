@@ -220,7 +220,16 @@ export default {
             await getVideo({bag_file_ids:video_params}).then(res=>{
               camera = res.results[0].camera
               this.camera = camera
-            })
+            }).catch(err=>{
+                console.log(err);
+
+                this.$message({
+                  showClose: true,
+                  message: this.$store.getters.language === 'zh'?err.error_message_cn:err.error_message,
+                  type: 'error'
+                });
+
+              })
             await get_kpi_pdf_path(res.data[i].kpi_task_id).then(res=>{
               lidar = process.env.VUE_APP_BASE_API+'/'+res.dut_point_cloud_video_path
             })
