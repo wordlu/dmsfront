@@ -1227,6 +1227,7 @@ export default {
       //       this.$refs.singleTable.toggleRowSelection(item);
       // });
 
+
       this.$nextTick(() => {
           this.$refs.singleTable.toggleRowSelection(multipleSelection)
 
@@ -1238,6 +1239,7 @@ export default {
       // 不显示筛选
       this.isfilter = 1
       // console.log('this.multipleSelection',multipleSelection);
+      console.log(this.isfilter,'筛选');
     },
     refilter(){
       let multipleSelection =Array.from(this.multipleSelection)
@@ -1256,6 +1258,7 @@ export default {
       //       this.$refs.singleTable.toggleRowSelection(item);
       // });
     // 移除筛选
+    console.log(this.isfilter,'筛选');
 
 
     },
@@ -1373,7 +1376,7 @@ export default {
         // });
 
       })
-      // 1111111111111111
+
       this.layouttable() // 解决表格错位
 
     },
@@ -1386,11 +1389,13 @@ export default {
 
     //打开结果对比界面
     openResultComparison(type){
-      // 相对位置 对比
+      // 相对位置 对比------
       if (type == 'RelativePosition') {//新增 相对位置
         // console.log(ids,'id');
         // this.relativeDataProps.dialogVisible = true
-        if (this.multipleSelection.length == 1) {
+        let multipleSelection =Array.from(this.multipleSelection)
+        console.log(multipleSelection);
+        if (multipleSelection.length == (1+this.isfilter)) {
           this.relativeDataProps.computing_task_id = this.multipleSelection[0].computing_task_id
           // this.relativeDataProps.dialogVisible = true
           // 新标签页打开
