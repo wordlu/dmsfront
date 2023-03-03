@@ -225,7 +225,7 @@ export default {
         .logo-title-rows-span{
           flex: 1;
           margin-left: 15px;
-          color: rgb(235, 94, 36);
+          color: #f47a20;
         }
       }
       .logo-image{
@@ -242,5 +242,4 @@ export default {
     }
   }
 }
-
 </style>

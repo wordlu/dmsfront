@@ -16,7 +16,7 @@
 
       <el-dropdown class="avatar-container right-menu-item hover-effect" trigger="click">
         <div class="avatar-wrapper">
-          <img style="width:80%;height:auto;margin-top:7px" :src="require('@/assets/images/title.png')" class="user-avatar">
+          <img style="width:25px;height:auto;margin-top:7px" :src="require('@/assets/images/title.png')" class="user-avatar">
           <i class="el-icon-caret-bottom" />
         </div>
         <el-dropdown-menu slot="dropdown">

@@ -385,11 +385,31 @@ export default {
     Precision:'Precision',
     Recall:'Recall',
     Import_file_perception_set:'Import file(s) to perception set',
-
+    Add_release_of_parameter_adjustment_task:"Add the release of parameter adjustment task"
   },
   Perception_training:{ //感知训练
     One_key_training:"One_key_training",
-
+    Algorithm_source:"Algorithm source",
+    Publish_type:"Publish type",
+    Description:"Description",
+    Test_set:"Test set",
+    Parameter_file:"Parameter file",
+    Parameter_range:"Parameter range",
+    Parameter_range_cannot_be_empty:"Parameter range cannot be empty",
+    file:"File",
+    Parameter_name:"Parameter name",
+    Step:"Step",
+    Step_cannot_be_empty:"Step cannot be empty",
+    Only_input_is_supported:"Only input is supported",
+    Reenter_a_value_that_is_less_than_or_equal_to_the_maximum_value:"Reenter a value that is less than or equal to the maximum value",
+    Alias:"Alias",
+    Array_index:"Array index",
+    Data_type:"Data type",
+    Sample:'Sample',
+    Parameter_adjustable:"Parameter adjustable",
+    Parameter_adjustment_setting:"Parameter adjustment setting",
+    Only_display_the_contents_of_adjustable_parameters:"Only display the contents of adjustable parameters",
+    You_have_not_filled_in_any_parameters:"You have not filled in any parameters, do you want to exit?"
   },
   DocumentRetrieval:{
     File_directory_management:'File directory management',

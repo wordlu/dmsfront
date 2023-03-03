@@ -7,7 +7,7 @@
       </div>
       <!-- 新增任务 -->
       <el-button type="primary" @click="openCreateBox" size="mini" style="margin-bottom:10px">
-        {{$store.getters.language === 'zh'?'新建任务':'Add task'}}
+        {{$store.getters.language === 'zh'?'新增调参任务':'Add the release of parameter adjustment task'}}
       </el-button>
       <!-- 列表 -->
       <div>
@@ -16,28 +16,32 @@
             type="selection"
             width="55">
           </el-table-column>
-          <el-table-column prop="task_id" :label="$store.getters.language === 'zh'?'任务ID':'Task ID'" width="80" align="center">
+          <el-table-column prop="computing_task_id" :label="$store.getters.language === 'zh'?'任务ID':'Task ID'" width="80" align="center">
           </el-table-column>
           <el-table-column  :label="$store.getters.language === 'zh'?'任务描述':'Task details'" width="350" align="center">
             <template slot-scope="scope">
-              <span> {{$store.getters.language === 'zh'?'算法名称：':'Algorithm name:'}}{{scope.row.raw_algorithm_name}}</span><br>
-              <span> {{$store.getters.language === 'zh'?'训练集':'Training set'}}：{{scope.row.training_set_name}}</span><br>
-              <span> {{$store.getters.language === 'zh'?'参数':'parameter'}}：{{scope.row.args_file_path}}</span><br>
-              <span> {{$store.getters.language === 'zh'?'提交人：':'Submit by:'}}{{scope.row.creator_name}}</span><br>
-              <span> {{$store.getters.language === 'zh'?'优先级：':'Priority:'}}{{scope.row.priority_cn}}</span><br>
+              <span> {{$store.getters.language === 'zh'?'算法名称：':'Algorithm name:'}}{{scope.row.base_algorithm_name}}</span><br>
+              <span> {{$store.getters.language === 'zh'?'训练集':'Training set'}}：{{scope.row.training_dataset_name}}</span><br>
+              <span> {{$store.getters.language === 'zh'?'参数':'parameter'}}：{{scope.row.parameter_file_path}}</span><br>
+              <span> {{$store.getters.language === 'zh'?'提交人：':'Submit by:'}}{{scope.row.submitter_name}}</span><br>
+              <span> {{$store.getters.language === 'zh'?'优先级：':'Priority:'}}{{$store.getters.language === 'zh'?scope.row.priority_cn:scope.row.priority}}</span><br>
             </template>
           </el-table-column>
           <el-table-column  :label="$store.getters.language === 'zh'?'算法训练':'Algorithm training'"  align="center">
             <template slot-scope="scope" >
-              <div class="data" v-if="scope.row.algorithm_training_task.task_id">
+              <div class="data" v-if="scope.row.algorithm_training_task.task_status !== 'Created'">
                 <div
-                  :class="{Exception:(scope.row.algorithm_training_task.task_status=='Exception'),Finished:(scope.row.algorithm_training_task.task_status=='Finished'),Processing:(scope.row.algorithm_training_task.task_status=='Processing')}">
-                  {{ ($store.getters.language ==
-                  'zh')?scope.row.algorithm_training_task.task_status_cn:scope.row.algorithm_training_task.task_status }}
+                  :class="{
+                  Exception:(scope.row.algorithm_training_task.task_status=='Exception'),
+                  Finished:(scope.row.algorithm_training_task.task_status=='Finished'),
+                  Processing:(scope.row.algorithm_training_task.task_status=='Processing')
+                  }">
+                  {{ ($store.getters.language =='zh')?
+                    scope.row.algorithm_training_task.task_status_cn:scope.row.algorithm_training_task.task_status }}
                   {{$t('KPI_management.Takes')}}
                   {{(scope.row.algorithm_training_task)?scope.row.algorithm_training_task.computing_time_s:'' }}s
                 </div>
-                {{$t('sceanrioBank.startTime')}}：{{ time(new Date(scope.row.algorithm_training_task.create_time)) }}
+                {{$t('sceanrioBank.startTime')}}：{{ scope.row.algorithm_training_task.start_time }}
                 <!-- 算法执行 下载log 异常  -->
                 <div v-if="(scope.row.algorithm_training_task.task_status=='Exception')||!(scope.row.data_file_path)">
                   <el-button @click="DownloadLog2(scope.row.algorithm_training_task)" type="text" size="small">
@@ -46,7 +50,7 @@
                   </el-button>
                 </div>
               </div>
-              <div class="nodata"  v-if="scope.row.algorithm_training_task.unstart">
+              <div class="nodata" v-else-if="scope.row.algorithm_training_task.task_status == 'Created'">
                 {{$store.getters.language === 'zh'?'未开始':'Not started'}}
               </div>
             </template>
@@ -54,7 +58,7 @@
           <!-- 算法执行 -->
           <el-table-column :label="$t('KPI_management.Algorithm_execution_status')" align="center">
             <template slot-scope="scope">
-              <div class="data"  v-if="scope.row.algorithm_execute_task.task_id">
+              <div class="data" v-if="scope.row.algorithm_execute_task.task_status !== 'Created'">
                 <div
                   :class="{Exception:(scope.row.algorithm_execute_task.task_status=='Exception'),Finished:(scope.row.algorithm_execute_task.task_status=='Finished'),Processing:(scope.row.algorithm_execute_task.task_status=='Processing')}">
                   {{ ($store.getters.language ==
@@ -70,7 +74,7 @@
                   </el-button>
                 </div>
               </div>
-              <div class="nodata" v-if="scope.row.algorithm_execute_task.unstart">
+              <div class="nodata" v-else-if="scope.row.algorithm_execute_task.task_status == 'Created'">
                 {{$store.getters.language === 'zh'?'未开始':'Not started'}}
               </div>
             </template>
@@ -78,7 +82,7 @@
           <!-- kpi -->
           <el-table-column :label="$store.getters.language === 'zh'?'KPI测评状态':'KPI evaluation status'"  align="center">
             <template slot-scope="scope" >
-              <div class="data" v-if="scope.row.kpi_task.task_id">
+              <div class="data" v-if="scope.row.kpi_task.task_status !== 'Created'">
                 <div
                   :class="{Exception:(scope.row.kpi_task.task_status=='Exception'),Finished:(scope.row.kpi_task.task_status=='Finished'),Processing:(scope.row.kpi_task.task_status=='Processing')}">
                   {{ ($store.getters.language == 'en')? scope.row.kpi_task.task_status:scope.row.kpi_task.task_status_cn}} {{ $t('KPI_management.Takes')}}
@@ -87,13 +91,36 @@
                 </div>
                 {{$t('sceanrioBank.startTime')}}：{{ time(new Date(scope.row.kpi_task.start_time)) }}
                 <!-- kpi测评 下载log 异常  -->
-                <div v-if="(scope.row.kpi_task.log_file_address)">
+                <div v-if="(scope.row.kpi_task.log_path)">
                   <el-button @click="DownloadLog2(scope.row.kpi_task)" type="text" size="small">
                     {{$t('KPI_management.download')}} Log
                   </el-button>
                 </div>
               </div>
-              <div class="nodata" v-else>
+              <div class="nodata" v-else-if="scope.row.kpi_task.task_status == 'Created'">
+                {{$store.getters.language === 'zh'?'未开始':'Not started'}}
+              </div>
+            </template>
+          </el-table-column>
+          <!-- merge_task -->
+          <el-table-column :label="$store.getters.language === 'zh'?'结果汇总':'Results summary'"  align="center">
+            <template slot-scope="scope" >
+              <div class="data" v-if="scope.row.merge_task.task_status !== 'Created'">
+                <div
+                  :class="{Exception:(scope.row.merge_task.task_status=='Exception'),Finished:(scope.row.merge_task.task_status=='Finished'),Processing:(scope.row.merge_task.task_status=='Processing')}">
+                  {{ ($store.getters.language == 'en')? scope.row.merge_task.task_status:scope.row.merge_task.task_status_cn}} {{ $t('KPI_management.Takes')}}
+                  {{((scope.row.merge_task)&&(scope.row.merge_task.computing_time_s))?(scope.row.merge_task.computing_time_s):$t('KPI_management.NoData')
+                  }}<span v-if="(scope.row.merge_task)&&scope.row.merge_task.computing_time_s">s</span>
+                </div>
+                {{$t('sceanrioBank.startTime')}}：{{ time(new Date(scope.row.merge_task.start_time)) }}
+                <!-- kpi测评 下载log 异常  -->
+                <div v-if="(scope.row.merge_task.log_path)">
+                  <el-button @click="DownloadLog2(scope.row.merge_task)" type="text" size="small">
+                    {{$t('KPI_management.download')}} Log
+                  </el-button>
+                </div>
+              </div>
+              <div class="nodata" v-else-if="scope.row.merge_task.task_status == 'Created'">
                 {{$store.getters.language === 'zh'?'未开始':'Not started'}}
               </div>
             </template>
@@ -111,61 +138,25 @@
           :page-sizes="[50]" :page-size="pageSize" layout="total, sizes, prev, pager, next, jumper"
           :total="total">
         </el-pagination>
-        <el-dialog
-          :title="$t('KPI_management.CreateTask')"
-          :visible.sync="createTask.dialogVisible"
-          width="650px"
-          :before-close="handleClose"
-          >
-          <!-- 表单 -->
-          <el-form :model="ruleForm" :rules="rules" ref="ruleForm" label-width="120px" class="demo-ruleForm" style="width: 600px">
-            <el-form-item :label="$store.getters.language === 'zh'?'初始算法名称':'Initial algorithm name'" prop="raw_algorithm_id" >
-              <el-select v-model="ruleForm.raw_algorithm_id" style="width:480px">
-                <el-option v-for="item in Algorithms_list_Data" :key="item.id" :label="item.name_version" :value="item.id">  </el-option>
-              </el-select>
-            </el-form-item>
-            <el-form-item :label="$store.getters.language === 'zh'?'训练集':'Training Set'" prop="training_set_name">
-              <el-select v-model="ruleForm.training_set_name" style="width:480px">
-                <el-option v-for="item in perception_simple_list_Data" :key="item.id" :label="item.set_name" :value="item.id+'-'+item.set_name">  </el-option>
-              </el-select>
-            </el-form-item>
-            <el-form-item :label="$store.getters.language === 'zh'? '参数地址':'Parameter address'" prop="args_file_path">
-              <el-input  v-model="ruleForm.args_file_path"></el-input>
-            </el-form-item>
-            <el-form-item :label="$store.getters.language === 'zh'?'显卡数量':'Number of graphics cards'" prop="gpu_nums">
-              <el-select v-model="ruleForm.gpu_nums" style="width:480px">
-                <el-option v-for="item in 20" :key="item" :label="item" :value="item">  </el-option>
-              </el-select>
-            </el-form-item>
-            <el-form-item :label="$store.getters.language === 'zh'?'优先级':'Priority'" prop="priority">
-              <el-select v-model="ruleForm.priority" style="width:480px">
-                <el-option  :label="$store.getters.language === 'zh'?'低':'Low'" value="Low"></el-option>
-                <el-option  :label="$store.getters.language === 'zh'?'中':'Medium'" value="Medium"></el-option>
-                <el-option  :label="$store.getters.language === 'zh'?'高':'High'" value="High">  </el-option>
-              </el-select>
-            </el-form-item>
-          </el-form>
-          <!-- 表单结束 -->
-          <span slot="footer" class="dialog-footer">
-            <el-button @click="closeDialog()">{{$t('table.cancel')}}</el-button>
-            <el-button type="primary"  @click="submitForm('ruleForm')">{{$t('table.confirm')}}</el-button>
-          </span>
-        </el-dialog>
       </div>
     </el-card>
+    <createArameterAdjustmentTaskVue :createTask="createTask" @getList="getList" v-if="createTask.dialogVisible" />
   </div>
 </template>
 
 <script>
-import { algorithms_list , obj_List } from '@/api/kpi.js'
-import { perception_training_tasks ,kill_task ,addperception_training_tasks} from '@/api/perception_training.js'
-import { perception_simple_list} from '@/api/kpi_perception.js' //kpi感知
+import { obj_List } from '@/api/kpi.js'
+import { perception_training_tasks ,kill_task} from '@/api/perception_training.js'
 import moment from "moment"; //引入moment时间处理方法
+import createArameterAdjustmentTaskVue from '@/components/perceptionTraining/createArameterAdjustmentTask.vue';
 // 长时间
 export const time = function (value, formater = "YYYY-MM-DD HH:mm:ss") {
   return moment(value).format(formater);
 };
 export default {
+  components:{
+    createArameterAdjustmentTaskVue
+  },
   data() {
     return {
       currentPage: 1,
@@ -182,30 +173,7 @@ export default {
       },
       multipleSelection:[],
       tableData: [
-      ],
-      Algorithms_list_Data:[],//算法列表
-      perception_simple_list_Data:[],//算法名称列表
-      // 新建任务表单
-      ruleForm: {
-      },
-      //新建任务 规则
-      rules: {
-          raw_algorithm_id: [
-            { required: true, message: this.$t('KPI_management.Please_select_an_algorithm'), trigger: 'change' }
-          ],
-          training_set_name: [
-            { required: true, message: this.$t('KPI_management.Please_select_an_algorithm'), trigger: 'change' }
-          ],
-          args_file_path: [
-            { required: true, message: this.$t('KPI_management.Please_select_an_algorithm'), trigger: 'blur' }
-          ],
-          gpu_nums: [
-            { required: true, message: this.$t('KPI_management.Please_select_an_algorithm'), trigger: 'change' }
-          ],
-          priority: [
-            { required: true, message: this.$t('KPI_management.Please_select_an_algorithm'), trigger: 'change' }
-          ],
-        }
+      ]
     }
   },
   created() {
@@ -296,8 +264,6 @@ export default {
     // 创建任务 dialog
     openCreateBox() {
       this.createTask.dialogVisible = true
-      this.getAlgorithms_list()//获取算法列表
-      this.getPerception_simple_list() //训练集名称
     },
     // getlist
     getList() {
@@ -332,43 +298,6 @@ export default {
         console.log(err)
       })
     },
-    // 获取算法列表
-    getAlgorithms_list() {
-      algorithms_list({limit:0}).then(res => {
-        this.Algorithms_list_Data = res.results
-      }).catch(err => {
-        console.log(err)
-      })
-    },
-    getPerception_simple_list(){
-      perception_simple_list().then(res => {
-        this.perception_simple_list_Data = res.results
-      }).catch(err => {
-        console.log(err)
-      })
-    },
-    addAlgorithm_exec_tasks(){
-      addperception_training_tasks(this.ruleForm).then(res => {
-        this.$message({
-          message: this.$t('KPI_management.createdSuccessfully'),
-          type: 'success'
-        });
-        this.closeDialog()
-        this.getList()
-      }).catch(err => {
-        let tips =''
-        console.log(err,'err');
-          if (this.$store.getters.language =='en') {
-            tips = err.error_message
-          }else{
-            tips = err.error_message_cn
-          }
-        this.$message({
-          message: tips,
-          type: 'error'
-        });
-      })
-    },
     handleSizeChange(val) {
       this.pageSize = val
       this.getList()
@@ -377,31 +306,11 @@ export default {
       this.currentPage = val
       this.getList()
     },
-    handleClose(done) {
-      this.$confirm(this.$t('Labelling.Confirmclosing'))
-        .then(_ => {
-          done();
-          this.closeDialog()
-        })
-        .catch(_ => {});
-    },
-    // 提交表单
-    submitForm(formName) {
-      this.$refs[formName].validate((valid) => {
-        if (valid) {
-          this.addAlgorithm_exec_tasks()
-        } else {
-          return false;
-        }
-      });
-    },
+    
     resetForm(formName) {
       this.$refs[formName].resetFields();
     },
-    closeDialog(){
-      this.createTask.dialogVisible = false
-      this.resetForm('ruleForm')
-    },
+    
     //打开pdf
     openPdf(row) {
       let report_add = process.env.VUE_APP_BASE_API+'/'+row.report_add
@@ -426,8 +335,8 @@ export default {
     // 下载log
     DownloadLog2(row) {
       // log文件名
-      let name = row.task_id+'.log'
-      let log_url = process.env.VUE_APP_BASE_API+'/'+row.log_file_address
+      let name = row.computing_task_id+'.log'
+      let log_url = process.env.VUE_APP_BASE_API+'/'+row.log_path
       const a = document.createElement('a')
       // 这里是将url转成blob地址，
       fetch(log_url).then(res => res.blob()).then(blob => { // 将链接地址字符内容转变成blob地址
@@ -439,7 +348,7 @@ export default {
     },
     // 强制终止
     Forced(row){
-      kill_task(row.task_id).then(res => {
+      kill_task(row.computing_task_id).then(res => {
         this.$message({
           message: this.$t('KPI_management.Task_exit_successfully'),
           type: 'success'

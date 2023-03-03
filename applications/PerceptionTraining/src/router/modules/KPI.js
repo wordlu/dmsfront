@@ -39,11 +39,11 @@ const Perception_trainingMgt = {
       meta: { title: 'trainingTaskList', roles: ['研发','销售'], noCache: true }
     },
     {
-      path: 'trainingParameterRegistry',//执行算法和KPI
+      path: 'registry',//执行算法和KPI
       component: trainingParameterRegistry,
-      name: 'trainingParameterRegistry',
+      name: 'registry',
       hidden: false,
-      meta: { title: 'trainingParameterRegistry', roles: ['研发','销售'], noCache: true }
+      meta: { title: 'registry', roles: ['研发','销售'], noCache: true }
     },
   ]
 }

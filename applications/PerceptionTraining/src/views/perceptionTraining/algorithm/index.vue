@@ -5,13 +5,12 @@
         <span> {{$store.getters.language === 'zh'?'查询算法':'Query algorithm'}}</span>
       </div>
       <div>
-
         <el-form :model="ruleForm" ref="ruleFormsearch" label-width="75 px" class="demo-ruleForm" style="width: 300px">
           <el-form-item :label="$store.getters.language === 'zh'? '算法版本:':'Algorithm version:'" prop="name_version" width="120">
             <el-input v-model="search.name_version"></el-input>
           </el-form-item>
         </el-form>
-        <el-button @click="getalgorithms()" type="primary" size="mini"> 查询 </el-button>
+        <el-button @click="getalgorithms()" type="primary" size="mini"> {{$t('table.search')}} </el-button>
       </div>
     </el-card>
     <!-- 算法列表显示 -->
@@ -20,9 +19,9 @@
         <span>{{ $t('KPI_management.Algorithm_registration_information') }}</span>
       </div>
       <div>
-        <el-button @click="handleDelete()" type="danger" plain size="mini">删除</el-button>
-        <el-button @click="handleEdit()" type="primary" size="mini">编辑</el-button>
-        <el-button @click="handleAdd()" type="success" size="mini">新增</el-button>
+        <el-button @click="handleDelete()" type="danger" plain size="mini">{{$t('table.delete')}}</el-button>
+        <el-button @click="handleEdit()" type="primary" size="mini">{{$t('table.edit')}}</el-button>
+        <el-button @click="handleAdd()" type="success" size="mini">{{$t('table.add')}}</el-button>
         <br>
         <br>
         <el-table :data="tableData" border style="width: 100%" @selection-change="handleSelectionChange">
@@ -34,10 +33,15 @@
           </el-table-column>
           <el-table-column prop="name_version" :label="$t('KPI_management.algoVersion')" width="200">
           </el-table-column>
+          <el-table-column :prop="$store.getters.language === 'zh'?'source_cn':'source'" :label="$t('Perception_training.Algorithm_source')" width="150">
+          </el-table-column>
+          <el-table-column :prop="$store.getters.language === 'zh'?'pub_type_cn':'pub_type'" :label="$t('Perception_training.Publish_type')" width="150">
+          </el-table-column>
           <el-table-column prop="executable_file" :label="$t('KPI_management.Executablefile')">
           </el-table-column>
           <el-table-column prop="args_template" :label="$t('KPI_management.DefaultParameters')" width="180">
           </el-table-column>
+          <el-table-column prop="desc_str" :label="$t('Perception_training.Description')" width="180"></el-table-column>
           <el-table-column prop="create_time" :label="$t('TableListName.CreateDate')" width="180">
           </el-table-column>
         </el-table>
@@ -61,6 +65,13 @@
         </el-form-item>
         <el-form-item :label="$store.getters.language === 'zh'? '算法版本':'Algorithm version'" prop="name_version">
           <el-input v-model="ruleForm.name_version"></el-input>
+        </el-form-item>
+        <el-form-item :label="$store.getters.language === 'zh'? '发布类型':'Publish type'" prop="pub_type">
+          <el-select v-model="ruleForm.pub_type" style="width:480px">
+            <el-option v-for="(item,index) in algorithms_enums.pub_type.choices" 
+              :key="index" :label="$store.getters.language === 'zh'?item.label:item.value" 
+              :value="item.value"></el-option>
+          </el-select>
         </el-form-item>
         <el-form-item :label="$store.getters.language === 'zh'? '可执行文件':'Executable file'" prop="executable_file">
           <el-input v-model="ruleForm.executable_file"></el-input>
@@ -89,6 +100,13 @@
         <el-form-item :label="$store.getters.language === 'zh'? '算法版本':'Algorithm version'" prop="name_version">
           <el-input v-model="editRuleForm.name_version"></el-input>
         </el-form-item>
+        <el-form-item :label="$store.getters.language === 'zh'? '发布类型':'Publish type'" prop="pub_type">
+          <el-select v-model="ruleForm.pub_type" style="width:480px">
+            <el-option v-for="(item,index) in algorithms_enums.pub_type.choices" 
+              :key="index" :label="$store.getters.language === 'zh'?item.label:item.value" 
+              :value="item.value"></el-option>
+          </el-select>
+        </el-form-item>
         <el-form-item :label="$store.getters.language === 'zh'? '可执行文件':'Executable file'" prop="executable_file">
           <el-input v-model="editRuleForm.executable_file"></el-input>
         </el-form-item>
@@ -102,32 +120,18 @@
         <el-button type="primary" @click="editSubmitForm('editRuleForm')">{{$t('table.confirm')}}</el-button>
       </span>
     </el-dialog>
-
   </div>
 </template>
 
 <script>
 import { algorithms_list ,delete_algorithms_list,add_algorithms_list,edit_algorithms_list} from '@/api/kpi.js'
+import { training_algorithms_enums } from '@/api/perception_training'
+
 export default {
   data() {
     return {
       tableData: [
-        // {
-        //   "id": 1,
-        //   "class_name": "vehicle",
-        //   "name_version": "ALT Car v1.01",
-        //   "executable_file": "C:\\app\\alt_101.exe",
-        //   "args_template": "-in {in_path} -out {out_path}",
-        //   "create_time": "2022-09-14 11:13:25"
-        // },
-        // {
-        //   "id": 2,
-        //   "class_name": "vehicle",
-        //   "name_version": "ALT Car v1.02",
-        //   "executable_file": "C:\\app\\alt_102.exe",
-        //   "args_template": "-in {in_path} -out {out_path}",
-        //   "create_time": "2022-09-14 15:22:21"
-        // }
+        
       ],
       currentPage: 1,
       pageSize: 50,
@@ -159,6 +163,9 @@ export default {
         class_name: [
           { required: true, message: this.$t('KPI_management.Please_select_an_algorithm'), trigger: 'change' }
         ],
+        pub_type:[
+          { required: true, message: this.$t('KPI_management.Please_select_an_algorithm'), trigger: 'change' }
+        ],
         name_version: [
           { required: true, message: this.$t('KPI_management.Please_select_an_algorithm'), trigger: 'blur' }
         ],
@@ -167,15 +174,17 @@ export default {
         ],
         args_template: [
           { required: true, message: this.$t('KPI_management.Please_select_an_algorithm'), trigger: 'blur' }
-        ],
-
-
-      }
+        ]
+      },
+      algorithms_enums:{}
     }
   },
   created() {
     // 获取算法注册表
     this.getalgorithms()
+    training_algorithms_enums().then(res=>{
+      this.algorithms_enums = res
+    })
   },
   methods: {
     // 提交表单

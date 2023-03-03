@@ -91,7 +91,7 @@ export default {
     LabellingTask:'标注任务',
     TaskStatistics:'任务统计',
     generate:'生成',
-    Confirmclosing:'确认关闭？  ',
+    Confirmclosing:'确认关闭？',
     Annotator:'标注员',
     Status:'任务状态',
     timeLine:'时间线',
@@ -268,14 +268,6 @@ export default {
     create:'创 建',
     reverse_order_of_sets:'按照集合倒序',
     order_of_sets:'按照集合正序',
-
-
-
-
-
-
-
-
     KPI_management:'KPI管理',
     KPI_of_DUT:'传感器测试验证 KPI',
     View_details:'测评信息填写',
@@ -469,12 +461,33 @@ export default {
     ObjectType:'物体类型',
     Precision:'准确率',
     Recall:'召回率',
-    Import_file_perception_set:'将文件导入感知集合'
+    Import_file_perception_set:'将文件导入感知集合',
+    Add_release_of_parameter_adjustment_task:"新增调参任务"
 
   },
   Perception_training:{ //感知训练
     One_key_training:"一键训练",
-
+    Algorithm_source:"算法来源",
+    Publish_type:"发布类型",
+    Description:"描述",
+    Test_set:"测试集",
+    Parameter_file:"参数文件",
+    Parameter_range:"参数范围",
+    Parameter_range_cannot_be_empty:"参数范围不能为空",
+    file:"文件",
+    Parameter_name:"参数名",
+    Step:"步长",
+    Step_cannot_be_empty:"步长不能为空",
+    Only_input_is_supported:"仅支持输入",
+    Reenter_a_value_that_is_less_than_or_equal_to_the_maximum_value:"所输入的最小值大于最大值",
+    Alias:"别名",
+    Array_index:"数组下标",
+    Data_type:"数据类型",
+    Sample:'样例',
+    Parameter_adjustable:"是否可调参",
+    Parameter_adjustment_setting:"调参设置",
+    You_have_not_filled_in_any_parameters:"您未填写任何参数, 是否退出?",
+    Only_display_the_contents_of_adjustable_parameters:"仅显示可调参的内容"
   },
   DocumentRetrieval:{
     File_directory_management:'数据层级信息展示',
