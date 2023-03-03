@@ -1,6 +1,6 @@
 <!-- 感知集合KPI 数据集-kpi报告 -->
 <template>
-  <div id="RelativePositionPage">
+  <div id="RelativePosition">
     <!-- 结果对比-相对位置 -->
     <RelativePosition :relativeDataProps="relativeDataProps" ></RelativePosition>
 

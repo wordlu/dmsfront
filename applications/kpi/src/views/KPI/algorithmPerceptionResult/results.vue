@@ -492,7 +492,7 @@ export default {
       // console.log(row);
       let self = this
       let routeUrl = self.$router.resolve({
-        name: 'algorithmRelativePositionPage',//修改场景搜索结果详情页路由地址
+        name: 'algorithmRelativePosition',//修改场景搜索结果详情页路由地址
         params: {
           // id: self.$Base64.encode(JSON.stringify(params))
           id: self.$Base64.encode(JSON.stringify(row))

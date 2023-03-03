@@ -88,9 +88,9 @@ export default {
             data.push({
               name: typeItem.name,
               value: [
-                index, 
-                item.frames[i].obj_frame_id-1, 
-                item.frames[i].obj_frame_id, 
+                index,
+                item.frames[i].obj_frame_id-1,
+                item.frames[i].obj_frame_id,
                 item.frames[i].obj_frame_id,
                 item.frames[i].obj_timestamp,
                 item.frames[i].match_type
@@ -168,7 +168,17 @@ export default {
           self.detailsProps.max = data[data.length-1].value[1]+1
           self.detailsProps.kpi_task_id = self.timeChartProps.kpi_task_id
           self.detailsProps.taskIDs = self.timeChartProps.taskIDs
-          self.$router.push({name:'ObjListDetails',params:{id:JSON.stringify(self.detailsProps)}})
+
+          // self.$router.push({
+          //   name:'ObjListDetails',
+          //   params:{id:JSON.stringify(self.detailsProps)},
+          //   target: '_blank'
+          // })
+          const url = self.$router.resolve({
+            name: 'ObjListDetails',
+            params: { id: JSON.stringify(self.detailsProps) }
+          }).href;
+          window.open(url, '_blank');
         })
       });
 

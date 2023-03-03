@@ -102,7 +102,11 @@ export default {
       detailsProps:null
     }
   },
+  beforeCreate () {
+    // alert('beforeCreate')
+  },
   created(){
+    // alert(2)
     this.detailsProps = JSON.parse(this.$route.params.id)
   },
   mounted() {
@@ -199,7 +203,7 @@ export default {
           task_ids.push(this.detailsProps.taskIDs[i].perception_set_task_id)
         }
       }
-      
+
       obj_frames_details({
         kpi_task_id:this.detailsProps.kpi_task_id,
         obj_frame_id:this.detailsProps.obj_frame_id,
