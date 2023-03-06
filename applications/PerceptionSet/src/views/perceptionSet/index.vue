@@ -183,7 +183,7 @@
             @current-change="handleCurrentChange"
             :current-page="currentPage"
             :page-sizes="[50]"
-            :page-size="pageSize"
+            :page-size="limit"
             layout="total, sizes, prev, pager, next, jumper"
             :total="total">
           </el-pagination>
@@ -215,7 +215,7 @@ export default {
       sceneTreeProps:{
           dialogVisible:false
       },
-      pagesize:50,
+      limit:50,
       total:null,
       formInline: {
         limit: 50,
@@ -341,11 +341,11 @@ export default {
     },
     getPsList(arg){
       if(arg == 'search'){
-        this.formInline.limit = this.pageSize;
+        this.formInline.limit = this.limit;
         this.formInline.offset = 0;
       }else{
-        this.formInline.limit = this.pageSize;
-        this.formInline.offset = (this.currentPage - 1) * this.pageSize;
+        this.formInline.limit = this.limit;
+        this.formInline.offset = (this.currentPage - 1) * this.limit;
       }
       ps_list(this.formInline).then(res=>{
         this.tableData = res.results
@@ -430,7 +430,7 @@ export default {
     },
     handleSizeChange(val) {
       this.tableHeight = 44 * (val+3)
-      this.pageSize = val
+      this.limit = val
       this.getPsList()
     },
     handleCurrentChange(val) {

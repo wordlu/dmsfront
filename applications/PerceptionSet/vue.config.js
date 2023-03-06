@@ -55,8 +55,7 @@ module.exports = {
     },
     proxy: {
       '/api': {
-        target: 'http://10.86.14.34:80',
-        // target: "https://547zm06401.zicp.fun",
+        target: 'http://192.168.1.36:7000',
         changeOrigin: true,
         ws: true,
         pathRewrite:{
@@ -64,30 +63,13 @@ module.exports = {
         }
       },
       '/front_end_configure/': {
-        target: 'http://192.168.1.26:80',
-        // target: "https://547zm06401.zicp.fun",
+        target: 'http://192.168.1.36:7000',
         changeOrigin: true,
         ws: true,
         pathRewrite:{
           '^/front_end_configure/':'/front_end_configure/'
         }
       },
-      // '/ld_dm/dashboard': {
-      //   target: 'http://10.86.24.22:8000',
-      //   changeOrigin: true,
-      //   ws: true,
-      //   pathRewrite:{
-      //     '^/ld_dm/dashboard':'/api/ld_dm/dashboard'
-      //   }
-      // },
-      // '/ld_dm/data_center':{
-      //   target: 'http://10.86.24.22:8000',
-      //   changeOrigin: true,
-      //   ws: true,
-      //   pathRewrite:{
-      //     '^/ld_dm/data_center':'/api/ld_dm/data_center'
-      //   }
-      // },
       '/lidar_cali': {
         target: 'http://192.168.1.31:12081',
         changeOrigin: true,

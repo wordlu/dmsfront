@@ -6,17 +6,6 @@
       width="30%"
       :before-close="handleClose">
       <span>
-        
-        <!-- 3.06.1 -->
-        <!-- <el-descriptions class="margin-top" :column="1" :size="size" border>
-          <el-descriptions-item v-for="(item,index) in topicInfoProps.row.topic_info" :key="index">
-            <template slot="label">
-              {{index+1}}
-            </template>
-            {{item.topic}}
-          </el-descriptions-item>
-        </el-descriptions> -->
-        
         <el-table
           :data="topicInfoProps.row.topic_info"
           border

@@ -84,7 +84,7 @@
               <span v-if="!isEidet">
                 {{labelData.trip_ids}}
               </span>
-              <el-input-number v-model="ruleForm.trip_ids"  :step="1" size="mini" v-else></el-input-number>
+              <el-input v-model="ruleForm.trip_ids" size="mini" placeholder="请输入内容" v-else></el-input>
             </span>
           </el-descriptions-item>
 

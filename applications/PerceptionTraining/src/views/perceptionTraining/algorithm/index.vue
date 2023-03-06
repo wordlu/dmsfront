@@ -233,7 +233,6 @@ export default {
     closeDialog() {
       this.add.dialogVisible = false
     },
-
     handleClose(done) {
       this.$confirm(this.$t('Labelling.Confirmclosing'))
         .then(_ => {
@@ -290,8 +289,11 @@ export default {
       this.editRuleForm = JSON.parse(JSON.stringify(this.multipleSelection))[0]
     },
     handleAdd() {
+      this.ruleForm = {
+        class_name:'vehicle',
+        pub_type:'Base',
+      }
       this.add.dialogVisible = true
-
     },
     toggleSelection(rows) {
       if (rows) {

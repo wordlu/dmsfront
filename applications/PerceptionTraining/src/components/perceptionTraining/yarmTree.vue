@@ -1,7 +1,5 @@
 <template>
   <div id="yarmTree">
-    <!-- <div id="treeDemo" class="ztree"></div>
-    <div id="Table"></div> -->
     <el-table
       :data="zNodes"
       style="width: 100%;margin-bottom: 20px;"
@@ -145,9 +143,6 @@ export default {
       position: absolute;
       right: 60px;
       top: 2px;
-      .arg_Table_item{
-        // overflow: hidden;
-      }
     }
   }
 }

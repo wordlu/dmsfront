@@ -9,25 +9,22 @@
       <!-- 表单 -->
       <el-form :model="ruleForm" :rules="rules" ref="ruleForm" label-width="120px" class="demo-ruleForm">
         <el-form-item :label="$store.getters.language === 'zh'?'初始算法名称':'Initial algorithm name'" prop="base_algorithm_id" >
-          <el-select v-model="ruleForm.base_algorithm_id" style="width:480px">
+          <el-select v-model="ruleForm.base_algorithm_id" style="width:100%">
             <el-option v-for="item in Algorithms_list_Data" :key="item.id" :label="item.name_version" :value="item.id">  </el-option>
           </el-select>
         </el-form-item>
         <el-form-item :label="$store.getters.language === 'zh'?'测试集':'Test set'" prop="test_dataset_name">
-          <el-select v-model="ruleForm.test_dataset_name" style="width:480px">
+          <el-select v-model="ruleForm.test_dataset_name" style="width:100%">
             <el-option v-for="item in perception_simple_list_Data" :key="item.id" :label="item.set_name" :value="item.id+'-'+item.set_name"></el-option>
           </el-select>
         </el-form-item>
-        <!-- <el-form-item :label="$store.getters.language === 'zh'? '参数地址':'Parameter address'" prop="args_file_path">
-          <el-input v-model="ruleForm.args_file_path"></el-input>
-        </el-form-item> -->
         <el-form-item :label="$store.getters.language === 'zh'?'显卡数量':'Number of graphics cards'" prop="max_gpu_qty">
-          <el-select v-model="ruleForm.max_gpu_qty" style="width:480px">
+          <el-select v-model="ruleForm.max_gpu_qty" style="width:100%">
             <el-option v-for="item in 20" :key="item" :label="item" :value="item">  </el-option>
           </el-select>
         </el-form-item>
         <el-form-item :label="$store.getters.language === 'zh'?'优先级':'Priority'" prop="priority">
-          <el-select v-model="ruleForm.priority" style="width:480px">
+          <el-select v-model="ruleForm.priority" style="width:100%">
             <el-option  :label="$store.getters.language === 'zh'?'低':'Low'" value="Low"></el-option>
             <el-option  :label="$store.getters.language === 'zh'?'中':'Medium'" value="Medium"></el-option>
             <el-option  :label="$store.getters.language === 'zh'?'高':'High'" value="High">  </el-option>

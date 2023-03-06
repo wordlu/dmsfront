@@ -40,7 +40,7 @@
               <span v-if="!isEidet">
                 {{labelData.trip_id}}
               </span>
-              <el-input-number v-model.trim="ruleForm.trip_id" :step="1" :min="0" size="mini" v-else></el-input-number>
+              <el-input-number v-model.trim="ruleForm.trip_id" :min="0" :step="1" size="mini" v-else></el-input-number>
             </span>
           </el-descriptions-item>
 
@@ -433,6 +433,7 @@ export default {
   },
   methods:{
     getSceneInfo(){
+      console.log(parseInt(this.$route.params.id))
       get_perception_scene_info(parseInt(this.$route.params.id)).then(res=>{
         this.labelData = res
         let names = [],tags=[]
@@ -473,6 +474,12 @@ export default {
           tags:tags,
           label_content_ids:label_content_ids,
           label_content_names:label_content_names.toString()
+        }
+        if(this.labelData.trip_id == null){
+          delete this.ruleForm.trip_id
+        }
+        if(this.ruleForm.scene_id == null){
+          delete this.ruleForm.scene_id
         }
       })
     },
@@ -593,6 +600,12 @@ export default {
             names:names,
             tags:tags
           }
+          if(this.labelData.trip_id == null){
+            delete this.ruleForm.trip_id
+          }
+          if(this.ruleForm.scene_id == null){
+            delete this.ruleForm.scene_id
+          }
         })
       }
       this.importLogsProps.dialogVisible = true
@@ -624,6 +637,12 @@ export default {
           scene_id:this.labelData.scene_id == ''?null:this.labelData.scene_id,
           names:names,
           tags:tags
+        }
+        if(this.labelData.trip_id == null){
+          delete this.ruleForm.trip_id
+        }
+        if(this.ruleForm.scene_id == null){
+          delete this.ruleForm.scene_id
         }
       })
     },
@@ -783,6 +802,12 @@ export default {
         label_content_ids:this.labelData.label_content_ids,
         label_content_names:this.labelData.label_content_names
       }
+      if(this.labelData.trip_id == null){
+        delete this.ruleForm.trip_id
+      }
+      if(this.ruleForm.scene_id == null){
+        delete this.ruleForm.scene_id
+      }
       this.$forceUpdate()
     },
     selectChanged(){
@@ -858,8 +883,13 @@ export default {
             label_content_ids:label_content_ids,
             label_content_names:label_content_names.toString()
           }
+          if(this.labelData.trip_id == null){
+            delete this.ruleForm.trip_id
+          }
+          if(this.ruleForm.scene_id == null){
+            delete this.ruleForm.scene_id
+          }
         })
-
       }).catch((err)=>{
         this.$notify({
           title: this.$t('cutIn.warning'),
