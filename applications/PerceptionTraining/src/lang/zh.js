@@ -486,8 +486,10 @@ export default {
     Sample:'样例',
     Parameter_adjustable:"是否可调参",
     Parameter_adjustment_setting:"调参设置",
+    You_have_not_filled_in_any_parameters2:"您未填写任何参数",
     You_have_not_filled_in_any_parameters:"您未填写任何参数, 是否退出?",
-    Only_display_the_contents_of_adjustable_parameters:"仅显示可调参的内容"
+    Only_display_the_contents_of_adjustable_parameters:"仅显示可调参的内容",
+    addNewAlgorithmInfo:"新建"
   },
   DocumentRetrieval:{
     File_directory_management:'数据层级信息展示',

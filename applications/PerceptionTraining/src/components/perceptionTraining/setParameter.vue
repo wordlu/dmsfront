@@ -27,19 +27,16 @@
           :cell-style	="tableRowStyle"
           :tree-props="{children: 'children', hasChildren: 'hasChildren'}">
           <el-table-column
-            prop="name"
-            sortable>
+            prop="name">
           </el-table-column>
           <el-table-column
             prop="alias"
             :label="$t('Perception_training.Alias')"
-            sortable
             width="180">
           </el-table-column>
           <el-table-column
             prop="array_index"
             :label="$t('Perception_training.Parameter_range')"
-            sortable
             width="300">
             <template slot-scope="scope">
               <span v-if="!scope.row.children">
@@ -56,7 +53,6 @@
           <el-table-column
             prop="data_type"
             :label="$t('Perception_training.Step')"
-            sortable
             width="180">
             <template slot-scope="scope">
               <span v-if="!scope.row.children && (scope.row.data_type == 'int' || scope.row.data_type == 'float')">

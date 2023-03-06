@@ -2,7 +2,7 @@
   <div id="trainingParameterRegistry">
     <el-card class="box-card">
       <div slot="header" class="clearfix">
-        <span>训练参数注册表</span>
+        <span>{{this.$t("route.trainingParameterRegistry")}}</span>
       </div>
       <div class="content">
         <!-- yarm 文件选择 -->

@@ -207,11 +207,19 @@ export default {
       }else{
         params = this.ruleForm
         params.config_file_list = []
-        console.log(this.argList,'this.argList')
-        for(let key in this.argList){
-          params.config_file_list.push(
-            this.argList[key]
-          )
+        if(this.argList.length == 0){
+          this.$confirm(this.$t('Perception_training.You_have_not_filled_in_any_parameters2'), this.$t('KPI_management.Tips'), {
+            confirmButtonText: this.$t('KPI_management.confirm'),
+            showCancelButton:true,
+            type: 'warning'
+          })
+          return;
+        }else{
+          for(let key in this.argList){
+            params.config_file_list.push(
+              this.argList[key]
+            )
+          }
         }
       }
       addperception_training_tasks(params).then(res => {

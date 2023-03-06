@@ -13,19 +13,16 @@
       <el-table-column
         prop="name"
         label=""
-        sortable
         width="300">
       </el-table-column>
       <el-table-column
         prop="alias"
         :label="$t('Perception_training.Alias')"
-        sortable
         width="180">
       </el-table-column>
       <el-table-column
         prop="array_index"
         :label="$t('Perception_training.Array_index')"
-        sortable
         width="180">
         <template slot-scope="scope">
           {{ scope.row.array_index == null?'-':scope.row.array_index }}
@@ -34,19 +31,16 @@
       <el-table-column
         prop="data_type"
         :label="$t('Perception_training.Data_type')"
-        sortable
         width="180">
       </el-table-column>
       <el-table-column
         prop="simple_example"
         :label="$t('Perception_training.Sample')"
-        sortable
         width="180">
       </el-table-column>
       <el-table-column
         prop="adjustable"
         :label="$t('Perception_training.Parameter_adjustable')"
-        sortable
         width="180">
         <template slot-scope="scope">
           {{ scope.row.adjustable == false?'false':'true' }}

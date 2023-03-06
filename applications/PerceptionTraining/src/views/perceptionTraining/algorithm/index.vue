@@ -53,14 +53,13 @@
       </div>
     </el-card>
     <!-- dialog 新建 -->
-    <el-dialog title="新建" :visible.sync="add.dialogVisible" width="650px" :before-close="handleClose">
+    <el-dialog title="新建" :visible.sync="add.dialogVisible" width="650px" :before-close="handleClose" v-if="add.dialogVisible">
       <!-- 表单 -->
       <el-form :model="ruleForm" :rules="rules" ref="ruleForm" label-width="120px" class="demo-ruleForm"
         style="width: 600px">
         <el-form-item :label="$store.getters.language === 'zh'?'算法类型':'Algorithm type'" prop="class_name">
           <el-select v-model="ruleForm.class_name" style="width:480px">
-            <el-option :label="$store.getters.language === 'zh'?'车端':'vehicle'" value="vehicle"></el-option>
-            <el-option :label="$store.getters.language === 'zh'?'路端':'road'" value="road"></el-option>
+            <el-option v-for="(item,index) in algorithms_enums.class_name.choices" :key="index" :label="$store.getters.language === 'zh'?item.label:item.value" :value="item.value"></el-option>
           </el-select>
         </el-form-item>
         <el-form-item :label="$store.getters.language === 'zh'? '算法版本':'Algorithm version'" prop="name_version">
@@ -82,26 +81,25 @@
       </el-form>
       <!-- 表单结束 -->
       <span slot="footer" class="dialog-footer">
-        <el-button @click="closeDialog()">{{$t('table.cancel')}}</el-button>
-        <el-button type="primary" @click="submitForm('ruleForm')">{{$t('table.confirm')}}</el-button>
+        <el-button size="mini" @click="closeDialog()">{{$t('table.cancel')}}</el-button>
+        <el-button size="mini" type="primary" @click="submitForm('ruleForm')">{{$t('table.confirm')}}</el-button>
       </span>
     </el-dialog>
     <!-- 编辑 -->
-    <el-dialog title="编辑" :visible.sync="edit.dialogVisible" width="650px" :before-close="handleClose">
+    <el-dialog title="编辑" :visible.sync="edit.dialogVisible" width="650px" :before-close="handleClose" v-if="edit.dialogVisible">
       <!-- 表单 -->
       <el-form :model="editRuleForm" :rules="rules" ref="editRuleForm" label-width="120px" class="demo-ruleForm"
         style="width: 600px">
         <el-form-item :label="$store.getters.language === 'zh'?'算法类型':'Algorithm type'" prop="class_name">
           <el-select v-model="editRuleForm.class_name" style="width:480px">
-            <el-option :label="$store.getters.language === 'zh'?'车端':'vehicle'" value="vehicle"></el-option>
-            <el-option :label="$store.getters.language === 'zh'?'路端':'load'" value="load"></el-option>
+            <el-option v-for="(item,index) in algorithms_enums.class_name.choices" :key="index" :label="$store.getters.language === 'zh'?item.label:item.value" :value="item.value"></el-option>
           </el-select>
         </el-form-item>
         <el-form-item :label="$store.getters.language === 'zh'? '算法版本':'Algorithm version'" prop="name_version">
           <el-input v-model="editRuleForm.name_version"></el-input>
         </el-form-item>
         <el-form-item :label="$store.getters.language === 'zh'? '发布类型':'Publish type'" prop="pub_type">
-          <el-select v-model="ruleForm.pub_type" style="width:480px">
+          <el-select v-model="editRuleForm.pub_type" style="width:480px">
             <el-option v-for="(item,index) in algorithms_enums.pub_type.choices" 
               :key="index" :label="$store.getters.language === 'zh'?item.label:item.value" 
               :value="item.value"></el-option>
@@ -116,8 +114,8 @@
       </el-form>
       <!-- 表单结束 -->
       <span slot="footer" class="dialog-footer">
-        <el-button @click="edit.dialogVisible = false">{{$t('table.cancel')}}</el-button>
-        <el-button type="primary" @click="editSubmitForm('editRuleForm')">{{$t('table.confirm')}}</el-button>
+        <el-button size="mini" @click="edit.dialogVisible = false">{{$t('table.cancel')}}</el-button>
+        <el-button size="mini" type="primary" @click="editSubmitForm('editRuleForm')">{{$t('table.confirm')}}</el-button>
       </span>
     </el-dialog>
   </div>
@@ -144,7 +142,8 @@ export default {
         dialogVisible:false,
       },
       ruleForm: {
-        class_name:'vehicle'
+        class_name:'vehicle',
+        pub_type:'Base',
       },
       editRuleForm: {
         args_template:"-d {in_path} {out_path}",
@@ -153,12 +152,12 @@ export default {
         create_time:"2022-09-14 11:13:25",
         executable_file:"/home/lz/compass_app/App/compass_app",
         id:1,
+        pub_type:'',
         name_version:"compass_app_RTX20_v1.2.1"
       },
       search: {
         name_version:''
       },
-       //新建任务 规则
       rules: {
         class_name: [
           { required: true, message: this.$t('KPI_management.Please_select_an_algorithm'), trigger: 'change' }
@@ -199,9 +198,6 @@ export default {
             });
             this.getalgorithms()
             this.closeDialog()
-            // 获取算法注册表
-
-
           }).catch(err=>{
             console.log(err.error_message);
             this.$message({
@@ -224,11 +220,7 @@ export default {
               type: 'success'
             });
             this.getalgorithms()
-            // this.closeDialog()
             this.edit.dialogVisible = false
-            // 获取算法注册表
-
-
           })
         } else {
           return false;
@@ -239,12 +231,7 @@ export default {
       this.$refs[formName].resetFields();
     },
     closeDialog() {
-
       this.add.dialogVisible = false
-      this.resetForm('ruleForm')
-
-      // this.edit.dialogVisible = false
-      // this.resetForm('editSubmitForm')
     },
 
     handleClose(done) {
@@ -252,7 +239,6 @@ export default {
         .then(_ => {
           done();
           this.closeDialog()
-
         })
         .catch(_ => { });
     },
@@ -260,16 +246,15 @@ export default {
       let data = JSON.parse(JSON.stringify(this.multipleSelection))
       if (data.length!=1) {
         this.$message({
-              message: this.$store.getters.language === 'zh' ? '请选择删除的选项' : 'Please select the delete option',
-              type: 'info'
-            });
+          message: this.$store.getters.language === 'zh' ? '请选择删除的选项' : 'Please select the delete option',
+          type: 'info'
+        });
         return
       }
       let arrnew = data.map((obj, index) => {
         return obj.id;
       }).join(",")
 
-      console.log(arrnew);
       this.$confirm('此操作将永久删除该文件, 是否继续?', '提示', {
           confirmButtonText: '确定',
           cancelButtonText: '取消',
@@ -290,29 +275,19 @@ export default {
             message: '已取消删除'
           });
         });
-
-
-
-
     },
 
     handleEdit() {
       let data = JSON.parse(JSON.stringify(this.multipleSelection))
       if (data.length!=1) {
         this.$message({
-              message: this.$store.getters.language === 'zh' ? '编辑时只能选择一个选项' : 'Only one option can be selected when editing',
-              type: 'info'
-            });
+          message: this.$store.getters.language === 'zh' ? '编辑时只能选择一个选项' : 'Only one option can be selected when editing',
+          type: 'info'
+        });
         return
       }
       this.edit.dialogVisible = true
-      console.log(data);
       this.editRuleForm = JSON.parse(JSON.stringify(this.multipleSelection))[0]
-      console.log(data);
-
-
-      // // 获取算法注册表
-      // this.getalgorithms()
     },
     handleAdd() {
       this.add.dialogVisible = true
