@@ -410,7 +410,9 @@ export default {
     Parameter_adjustment_setting:"Parameter adjustment setting",
     You_have_not_filled_in_any_parameters2:"You have not filled in any parameters",
     Only_display_the_contents_of_adjustable_parameters:"Only display the contents of adjustable parameters",
-    You_have_not_filled_in_any_parameters:"You have not filled in any parameters, do you want to exit?"
+    You_have_not_filled_in_any_parameters:"You have not filled in any parameters, do you want to exit?",
+    addAlgorithm:"Add algorithm",
+    editAlgorithm:"Edit algorithm"
   },
   DocumentRetrieval:{
     File_directory_management:'File directory management',

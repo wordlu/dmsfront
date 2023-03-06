@@ -25,11 +25,11 @@ const Perception_trainingMgt = {
   },
   children: [
     {
-      path: 'algorithmalgorithm',//算法注册表
+      path: 'algorithm',//算法注册表
       component: algorithmalgorithm,
-      name: 'algorithmalgorithm',
+      name: 'algorithm',
       hidden: false,
-      meta: { title: 'algorithmalgorithm', roles: ['研发','销售'], noCache: true }
+      meta: { title: 'algorithm', roles: ['研发','销售'], noCache: true }
     },
     {
       path: 'tasks',//执行算法和KPI

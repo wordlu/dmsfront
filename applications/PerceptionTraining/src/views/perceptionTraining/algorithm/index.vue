@@ -53,7 +53,7 @@
       </div>
     </el-card>
     <!-- dialog 新建 -->
-    <el-dialog title="新建" :visible.sync="add.dialogVisible" width="650px" :before-close="handleClose" v-if="add.dialogVisible">
+    <el-dialog :title="$t('Perception_training.addAlgorithm')" :visible.sync="add.dialogVisible" width="650px" :before-close="handleClose" v-if="add.dialogVisible">
       <!-- 表单 -->
       <el-form :model="ruleForm" :rules="rules" ref="ruleForm" label-width="120px" class="demo-ruleForm"
         style="width: 600px">
@@ -86,7 +86,7 @@
       </span>
     </el-dialog>
     <!-- 编辑 -->
-    <el-dialog title="编辑" :visible.sync="edit.dialogVisible" width="650px" :before-close="handleClose" v-if="edit.dialogVisible">
+    <el-dialog :title="$t('Perception_training.editAlgorithm')" :visible.sync="edit.dialogVisible" width="650px" :before-close="handleClose" v-if="edit.dialogVisible">
       <!-- 表单 -->
       <el-form :model="editRuleForm" :rules="rules" ref="editRuleForm" label-width="120px" class="demo-ruleForm"
         style="width: 600px">
