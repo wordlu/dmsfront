@@ -233,7 +233,7 @@ export default {
 				cancelButtonText: this.$t('table.cancel'),
 				inputValue:typeof path !== 'string'?null:path,
 				message: h('p', null, [
-					h('div', { style: 'fontWeight: bold' }, '请输入离线地址前缀：')
+					h('div', { style: 'fontWeight: bold' }, this.$t('new.please_input_Offline_address_prefix')+':')
 				]),
 				inputValidator: (value) => { // 点击按钮时，对文本框里面的值进行验证
 					if(!value) {
@@ -242,7 +242,7 @@ export default {
 						return self.$t('new.charactersLength2');
 					}
 				},
-				inputErrorMessage: '请输入离线地址前缀',
+				inputErrorMessage: this.$t('new.please_input_Offline_address_prefix'),
 				showInput:true,
 				type: 'warning',
 				}).then(({value}) => {
