@@ -187,7 +187,7 @@
       <!--下载结果-文件结果列表  2023.2.15 shaochenye要求移除 不要下载全部文件-->
       <el-button v-if="0" type="success"  size="mini" @click="openExportBoxDownloadFile()" > {{$store.getters.language === 'zh'?'下载结果-文件结果列表':'Download results - fifile results list'}}</el-button>
       <!-- 列表 -->
-      <div>
+      <div class="tableWrap">
         <el-table  :indent='20' :data="tableData" :highlight-current-row="true" @current-change="handlecurrentRowChange" row-key="computing_task_id" border style="width: 100%" lazy :expand-row-keys="expands" @expand-change="expandSelect" height="650"
           :header-row-style="{height:'38px'}" ref="singleTable" :load="load" :row-class-name="tableRowClassName"
           :tree-props="{children: 'children', hasChildren: 'hasChildren'}" @selection-change="handleSelectionChange">
@@ -238,54 +238,54 @@
               </div>
             </template>
           </el-table-column>
-          <el-table-column prop="frames_count"  :label="$t('KPI_management.Frames')" align="center">
+          <el-table-column prop="frames_count"  :label="$t('KPI_management.Frames')"  width="180" align="center">
           </el-table-column>
-          <el-table-column prop="duration_s"  :label="$t('KPI_management.duration')+'/s'"  align="center">
+          <el-table-column prop="duration_s"  :label="$t('KPI_management.duration')+'/s'"  width="180" align="center">
           </el-table-column>
 
           <!-- 以下为index ['alls','car','van','truck','motorcycle','cyclist','pedestrian'] "-->
           <template v-if="precision_recall || tps">
             <el-table-column  v-for="(item, index) in ranserData_kpi_indexs" :key="index" :label="item" border align="center">
-              <el-table-column label="tp"  align="center" v-if="tps">
+              <el-table-column label="tp"  align="center"  width="180" v-if="tps">
                 <template v-if="scope.row.kpi_indexs && scope.row.kpi_indexs[item]" slot-scope="scope">
                     {{ scope.row.kpi_indexs[item].tp }}
                 </template>
               </el-table-column>
-              <el-table-column label="fp"  align="center" v-if="tps">
+              <el-table-column label="fp"  align="center"  width="180" v-if="tps">
                 <template v-if="scope.row.kpi_indexs && scope.row.kpi_indexs[item]" slot-scope="scope">
                     {{ scope.row.kpi_indexs[item].fp }}
                 </template>
               </el-table-column>
-              <el-table-column label="fn"  align="center" v-if="tps">
+              <el-table-column label="fn"  align="center"  width="180" v-if="tps">
                 <template v-if="scope.row.kpi_indexs && scope.row.kpi_indexs[item]" slot-scope="scope">
                     {{ scope.row.kpi_indexs[item].fn }}
                 </template>
               </el-table-column>
-              <el-table-column label="precision" v-if="precision_recall"  align="center">
+              <el-table-column label="precision" v-if="precision_recall"   width="180" align="center">
                 <template v-if="scope.row.kpi_indexs && scope.row.kpi_indexs[item]" slot-scope="scope">
                   <span v-bind:class="{ green: scope.row.kpi_indexs[item].precision >= 0.95, blue: (scope.row.kpi_indexs[item].precision >= 0.7 && scope.row.kpi_indexs[item].precision < 0.9), red: scope.row.kpi_indexs[item].precision < 0.7 }" >
                     {{ Math.round((scope.row.kpi_indexs[item].precision + Number.EPSILON) * 1000) / 10 }}%</span>
                 </template>
               </el-table-column>
-              <el-table-column  label="recall" v-if="precision_recall"  align="center">
+              <el-table-column  label="recall" v-if="precision_recall"  width="180" align="center">
                 <template v-if="scope.row.kpi_indexs && scope.row.kpi_indexs[item]" slot-scope="scope">
                   <span v-bind:class="{ green: scope.row.kpi_indexs[item].recall >= 0.95, blue: (scope.row.kpi_indexs[item].recall >= 0.7 && scope.row.kpi_indexs[item].recall < 0.9), red: scope.row.kpi_indexs[item].recall < 0.7 }" >
                     {{ Math.round((scope.row.kpi_indexs[item].recall + Number.EPSILON) * 1000) / 10 }}%</span>
                 </template>
               </el-table-column>
-              <el-table-column label="f1_score"  align="center" v-if="precision_recall">
+              <el-table-column label="f1_score"  width="180"  align="center" v-if="precision_recall">
                 <template v-if="scope.row.kpi_indexs && scope.row.kpi_indexs[item]" slot-scope="scope">
                     {{ scope.row.kpi_indexs[item].f1_score }}
                 </template>
               </el-table-column>
-              <el-table-column  label="idsw"  align="center" v-if="tps">
+              <el-table-column  label="idsw"  width="180"  align="center" v-if="tps">
                 <template v-if="scope.row.kpi_indexs && scope.row.kpi_indexs[item]" slot-scope="scope">
                     {{ scope.row.kpi_indexs[item].idsw }}
                 </template>
               </el-table-column>
             </el-table-column>
           </template>
-          <el-table-column fixed="right" :label="$t('table.export')"  align="center">
+          <el-table-column fixed="right" :label="$t('table.export')"   align="center">
             <template slot-scope="scope">
               <!-- 下载csv -->
               <el-button type="primary" icon="el-icon-download" size="mini" @click.stop="openExportBox(scope.row.computing_task_id,scope.row)" circle v-if="!scope.row.results_sub_tasks"></el-button>
@@ -1227,6 +1227,7 @@ export default {
       //       this.$refs.singleTable.toggleRowSelection(item);
       // });
 
+
       this.$nextTick(() => {
           this.$refs.singleTable.toggleRowSelection(multipleSelection)
 
@@ -1238,6 +1239,7 @@ export default {
       // 不显示筛选
       this.isfilter = 1
       // console.log('this.multipleSelection',multipleSelection);
+      console.log(this.isfilter,'筛选');
     },
     refilter(){
       let multipleSelection =Array.from(this.multipleSelection)
@@ -1256,6 +1258,7 @@ export default {
       //       this.$refs.singleTable.toggleRowSelection(item);
       // });
     // 移除筛选
+    console.log(this.isfilter,'筛选');
 
 
     },
@@ -1373,7 +1376,7 @@ export default {
         // });
 
       })
-      // 1111111111111111
+
       this.layouttable() // 解决表格错位
 
     },
@@ -1386,11 +1389,13 @@ export default {
 
     //打开结果对比界面
     openResultComparison(type){
-      // 相对位置 对比
+      // 相对位置 对比------
       if (type == 'RelativePosition') {//新增 相对位置
         // console.log(ids,'id');
         // this.relativeDataProps.dialogVisible = true
-        if (this.multipleSelection.length == 1) {
+        let multipleSelection =Array.from(this.multipleSelection)
+        console.log(multipleSelection);
+        if (multipleSelection.length == (1+this.isfilter)) {
           this.relativeDataProps.computing_task_id = this.multipleSelection[0].computing_task_id
           // this.relativeDataProps.dialogVisible = true
           // 新标签页打开
@@ -1720,5 +1725,10 @@ export default {
     padding: 0 12px 0 0;
     -webkit-box-sizing: border-box;
     box-sizing: border-box;
+  }
+  .tableWrap{
+    /* min-width: 980px; */
+    /* background: red; */
+    /* height: 100px; */
   }
 </style>
