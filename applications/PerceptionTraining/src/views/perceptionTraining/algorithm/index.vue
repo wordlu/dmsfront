@@ -29,8 +29,12 @@
           </el-table-column>
           <el-table-column prop="id" :label="$t('KPI_management.AlgorithmID')" width="120">
           </el-table-column>
-          <el-table-column prop="class_name" :label="$t('KPI_management.AlgorithmType')" width="180">
+          <template>
+            <el-table-column prop="class_name_cn" v-if="$store.getters.language === 'zh'" :label="$t('KPI_management.AlgorithmType')" width="180">
           </el-table-column>
+          <el-table-column prop="class_name" v-else  :label="$t('KPI_management.AlgorithmType')" width="180">
+          </el-table-column>
+          </template>
           <el-table-column prop="name_version" :label="$t('KPI_management.algoVersion')" width="200">
           </el-table-column>
           <el-table-column :prop="$store.getters.language === 'zh'?'source_cn':'source'" :label="$t('Perception_training.Algorithm_source')" width="150">
