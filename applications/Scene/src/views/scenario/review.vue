@@ -70,7 +70,7 @@
 				@size-change="handleSizeChange"
 				@current-change="handleCurrentChange"
 				:current-page="currentPage"
-				:page-size="10"
+				:page-size="50"
 				layout="total, sizes, prev, pager, next, jumper"
 				:total="total">
 			</el-pagination>
@@ -91,7 +91,7 @@ export default {
       total:0,
 			tableHeight: window.innerHeight * 0.85,
 			currentPage:1,
-			size:10,
+			size:50,
       pagination:{
         limit:1000,
         offset:0
@@ -112,7 +112,7 @@ export default {
 			this.currentPage = 1
 			let params = {
 				data:this.value,
-				offset:(this.currentPage -1) * 10,
+				offset:(this.currentPage -1) * this.size,
 				limit:this.size
 			}
 			this.get_imageList(params)
@@ -127,7 +127,7 @@ export default {
 			if(self.value != ''){
 				let params = {
 					data:self.value,
-					offset:(this.currentPage -1) * 10,
+					offset:(this.currentPage -1) * self.size,
 					limit:val
 				}
 				self.get_imageList(params)
@@ -148,7 +148,7 @@ export default {
 			if(self.value != ''){
 				let params = {
 					data:self.value,
-					offset:(this.currentPage -1) * 10,
+					offset:(this.currentPage -1) * self.size,
 					limit:self.size
 				}
 				self.get_imageList(params)
@@ -163,7 +163,7 @@ export default {
       		self.currentPage = 1
 			let params = {
 				data:el,
-				offset:(this.currentPage -1) * 10,
+				offset:(this.currentPage -1) * self.size,
 				limit:self.size
 			}
 			self.get_imageList(params)
