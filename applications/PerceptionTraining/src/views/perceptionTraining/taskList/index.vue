@@ -21,7 +21,8 @@
           <el-table-column  :label="$store.getters.language === 'zh'?'任务描述':'Task details'" width="350" align="center">
             <template slot-scope="scope">
               <span> {{$store.getters.language === 'zh'?'算法名称：':'Algorithm name:'}}{{scope.row.base_algorithm_name}}</span><br>
-              <span> {{$store.getters.language === 'zh'?'训练集':'Training set'}}：{{scope.row.training_dataset_name}}</span><br>
+              <!-- <span> {{$store.getters.language === 'zh'?'训练集':'Training set'}}：{{scope.row.training_dataset_name}}</span><br> -->
+              <span> {{$store.getters.language === 'zh'?'测试集':'Test set'}}：{{scope.row.test_dataset_name}}</span><br>
               <span> {{$store.getters.language === 'zh'?'参数':'parameter'}}：{{scope.row.parameter_file_path}}</span><br>
               <span> {{$store.getters.language === 'zh'?'提交人：':'Submit by:'}}{{scope.row.submitter_name}}</span><br>
               <span> {{$store.getters.language === 'zh'?'优先级：':'Priority:'}}{{$store.getters.language === 'zh'?scope.row.priority_cn:scope.row.priority}}</span><br>
@@ -306,11 +307,11 @@ export default {
       this.currentPage = val
       this.getList()
     },
-    
+
     resetForm(formName) {
       this.$refs[formName].resetFields();
     },
-    
+
     //打开pdf
     openPdf(row) {
       let report_add = process.env.VUE_APP_BASE_API+'/'+row.report_add
