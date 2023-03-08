@@ -23,35 +23,11 @@ router.beforeEach(async(to, from, next) => {
     } else {
       //判断是否获取到权限
       const hasRoles = store.getters.roles && store.getters.roles.length > 0
-
       if (hasRoles && isToken) {
-        // if(to.matched.length === 0){
-        //   next('/404')
-        // }
+        if(to.matched.length === 0){
+          next('/404')
+        }
         next()
-        // store.getters.microApp.forEach(item => {
-        //   if(to.path.indexOf(item.activeRule) !== -1){
-        //     if(isMountApp == item.activeRule){
-        //       console.log('==')
-        //       next()
-        //     }else if(isMountApp !== null){
-        //       console.log('!null')
-        //       MicroApp.unmount();
-        //       setTimeout(()=>{
-        //         MicroApp = loadMicroApp(item)
-        //         next()
-        //         isMountApp = item.activeRule
-        //       })
-        //     }else if(isMountApp == null){
-        //       console.log('null')
-        //       MicroApp = loadMicroApp(item)
-        //       next()
-        //       isMountApp = item.activeRule
-        //     }
-        //   }else{
-        //     next()
-        //   }
-        // });
       } else {
         try {
           await store.dispatch('operation/getConfigure')
@@ -91,5 +67,4 @@ router.beforeEach(async(to, from, next) => {
 router.afterEach(() => {
   // finish progress bar
   NProgress.done()
-
 })

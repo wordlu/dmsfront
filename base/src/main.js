@@ -55,8 +55,6 @@ require('video.js/dist/video-js.css')
 require('vue-video-player/src/custom-theme.css')
 Vue.use(VideoPlayer)
 
-
-
 axios.defaults.withCredentials = true;
 Vue.prototype.$axios = axios;
 
@@ -111,4 +109,3 @@ export async function mount(props) {
 export async function unmount(props) {
   instance.$destroy();
 }
-

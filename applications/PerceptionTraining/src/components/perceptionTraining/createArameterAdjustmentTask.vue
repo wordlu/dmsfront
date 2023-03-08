@@ -56,9 +56,11 @@
               :data="item.parameter_list"
               style="width: 100%">
               <el-table-column
-                prop="name"
                 :label="$t('Perception_training.Parameter_name')"
                 width="180">
+                <template slot-scope="scope">
+                  {{ scope.row.alias ? scope.row.alias : scope.row.name }}
+                </template>
               </el-table-column>
               <el-table-column
               :label="$t('Perception_training.Parameter_range')">

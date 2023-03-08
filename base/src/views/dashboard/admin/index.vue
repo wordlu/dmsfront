@@ -20,19 +20,6 @@
         </div>
       </el-col>
     </el-row>
-
-    <!-- <div class="dashboard-task-list">
-      <el-card class="box-card">
-        <div slot="header" class="clearfix">
-          <span><b>{{$t('Labelling.TaskStatistics')}}</b></span>
-          <el-tabs v-model="activeName" @tab-click="handleClick">
-            <el-tab-pane label="采集任务" name="first"><tagginglist /></el-tab-pane> -->
-            <!-- <el-tab-pane label="采集计划" name="second"><scenariolist /></el-tab-pane> -->
-            <!-- <el-tab-pane :label="$t('Labelling.LabellingTask')" name="third"><labellinglist /></el-tab-pane> -->
-          <!-- </el-tabs>
-        </div>
-      </el-card>
-    </div> -->
   </div>
 </template>
 

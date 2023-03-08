@@ -6,6 +6,7 @@
       row-key="id"
       border
       :cell-style	="tableRowStyle"
+      :header-cell-style="{background:'#EBEEF5',color:'#303133'}"
       default-expand-all
       :tree-props="{children: 'children', hasChildren: 'hasChildren'}">
       <el-table-column

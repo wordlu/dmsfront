@@ -36,7 +36,7 @@ export default {
     describe:'描述',
     cancel:'取消',
     PerceptualSetDetail:'感知集合详情',
-    PerceptualSceneDetail:'感知集合详情',
+    PerceptualSceneDetail:'感知场景详情',
     tips:'* 用时长输入格式：(1) 00:00:00 (时:分:秒)  (2) 1000 (直接输入秒数)',
     reduction:'还原',
     edit:'编辑',

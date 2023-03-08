@@ -140,8 +140,7 @@ export default {
             });
         },
         addUser(){
-            // console.log(this.ruleForm,'this.ruleForm')
-
+            
         }
     }
 }

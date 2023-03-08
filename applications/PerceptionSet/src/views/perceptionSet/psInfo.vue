@@ -64,7 +64,7 @@
               <!-- {{labelData.purpose == 'test'?'测试':'训练'}} -->
               {{labelData.purpose == 'test'? $t('aware.test') : $t('aware.train') }}
             </span>
-            <el-select v-model="labelData.purpose" size="mini" :clearable="true" @clear="labelData.purpose = null"  v-else>
+            <el-select v-model="ruleForm.purpose" size="mini" :clearable="true" @clear="ruleForm.purpose = null"  v-else>
               <el-option
                 v-for="(item,index) in set_purposeList"
                 :key="index"
@@ -794,7 +794,6 @@ export default {
       if(options.duration_s.indexOf(':')!==-1 || Number(options.duration_s) !== NaN){
         options.duration_s = this.time_to_sec(options.duration_s)
       }
-      options.purpose = this.labelData.purpose
       // time_to_sec
       ps_put(options,parseInt(this.$route.params.id)).then(res=>{
         this.$notify({

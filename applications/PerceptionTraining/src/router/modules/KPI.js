@@ -17,7 +17,7 @@ const Perception_trainingMgt = {
   path: '/PerceptionTraining',
   component: window.__POWERED_BY_QIANKUN__ ? mainApp : layout,
   name: 'perceptionTraining',
-  redirect: '/PerceptionTraining/algorithmalgorithm', //默认算法注册表
+  redirect: '/PerceptionTraining/algorithm', //默认算法注册表
   meta: {
     title: 'perceptionTraining',
     roles: ['研发','销售'],

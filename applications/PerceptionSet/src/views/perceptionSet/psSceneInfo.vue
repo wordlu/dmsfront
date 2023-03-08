@@ -105,9 +105,15 @@
                 {{item}} <span v-if="index < labelData.names.length-1">,</span>
               </span>
             </span>
-            <el-input size="mini" v-model.trim="ruleForm.names" disabled :placeholder="$t('aware.Please_select_scenario')" style="width:420px" v-else>
-              <el-button slot="append" icon="el-icon-search" @click="selectScene()"></el-button>
-            </el-input>
+            <span style="display:flex" v-else>
+              <b style="color:red;margin-right:5px">
+                *
+              </b>
+              <el-input size="mini" v-model.trim="ruleForm.names" disabled :placeholder="$t('aware.Please_select_scenario')" style="width:420px">
+                <el-button slot="append" icon="el-icon-search" @click="selectScene()"></el-button>
+              </el-input>
+            </span>
+            
           </el-descriptions-item>
 
           <el-descriptions-item>
@@ -819,6 +825,14 @@ export default {
       this.isEidet = true
     },
     editPsInfoOk(){
+      if(this.ruleForm.tags.length == 0){
+        this.$confirm(this.$t('aware.Please_select_scenario'), this.$t('aware.Tips'), {
+          confirmButtonText: this.$t('aware.confirm'),
+          showCancelButton:true,
+          type: 'warning'
+        })
+        return;
+      }
       this.editName=this.$t('aware.edit')+' Trip'
       this.editType='primary'
       let options = JSON.parse(JSON.stringify(this.ruleForm))
@@ -836,7 +850,7 @@ export default {
       ps_scene_put(options,parseInt(this.$route.params.id)).then(res=>{
         this.$notify({
           title: this.$t('sceanrioBank.success'),
-          message:this.$t('sceanrioBank.editSuccess'),
+          message:this.$t('aware.editSuccess'),
           type: 'success'
         });
         this.isEidet = false

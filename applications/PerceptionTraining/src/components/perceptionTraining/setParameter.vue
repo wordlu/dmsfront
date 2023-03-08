@@ -22,6 +22,7 @@
           style="width:100%;margin-bottom:20px;"
           row-key="id"
           height="500px"
+          :header-cell-style="{background:'#EBEEF5',color:'#303133'}"
           default-expand-all
           border
           :cell-style	="tableRowStyle"
@@ -40,13 +41,17 @@
             width="300">
             <template slot-scope="scope">
               <span v-if="!scope.row.children">
-                <span v-if="scope.row.data_type == 'int' || scope.row.data_type == 'float'">
-                  <el-input-number v-model="scope.row.min" size="mini" @change="getValue(scope.row.min,'min',scope.row)" @clear="delete scope.row.min" label=""></el-input-number>
+                <span style="display:flex" v-if="scope.row.data_type == 'int' || scope.row.data_type == 'float'">
+                  <el-input v-model="scope.row.min" 
+                  size="mini" @change="getValue(scope.row.min,'min',scope.row)" @clear="delete scope.row.min" label=""></el-input>
                   -
-                  <el-input-number v-model="scope.row.max" size="mini" @change="getValue(scope.row.max,'max',scope.row)" @clear="delete scope.row.max" label=""></el-input-number>
+                  <el-input v-model="scope.row.max" 
+                  size="mini" @change="getValue(scope.row.max,'max',scope.row)" @clear="delete scope.row.max" label=""></el-input>
                 </span>
-                <el-input size="mini" v-else-if="scope.row.data_type == 'bool'" v-model="scope.row.value" @change="getValue(scope.row.value,'value',scope.row)" @clear="delete scope.row.value" placeholder="false or true"></el-input>
-                <el-input size="mini" v-else-if="scope.row.data_type == 'str'" v-model="scope.row.value" @change="getValue(scope.row.value,'value',scope.row)" @clear="delete scope.row.value" placeholder=""></el-input>
+                <el-input size="mini" v-else-if="scope.row.data_type == 'bool'" 
+                v-model="scope.row.value" @change="getValue(scope.row.value,'value',scope.row)" @clear="delete scope.row.value" placeholder="false or true"></el-input>
+                <el-input size="mini" v-else-if="scope.row.data_type == 'str'" 
+                v-model="scope.row.value" @change="getValue(scope.row.value,'value',scope.row)" @clear="delete scope.row.value" placeholder=""></el-input>
               </span>
             </template>
           </el-table-column>
@@ -56,7 +61,8 @@
             width="180">
             <template slot-scope="scope">
               <span v-if="!scope.row.children && (scope.row.data_type == 'int' || scope.row.data_type == 'float')">
-                <el-input-number size="mini" v-model="scope.row.step" @change="getValue(scope.row.step,'step',scope.row)" @clear="delete scope.row.step" :step="0.01" :precision="2" label=""></el-input-number>
+                <el-input size="mini" v-model="scope.row.step"
+                 @change="getValue(scope.row.step,'step',scope.row)" @clear="delete scope.row.step" :step="0.01" :precision="2" label=""></el-input>
               </span>
             </template>
           </el-table-column>
