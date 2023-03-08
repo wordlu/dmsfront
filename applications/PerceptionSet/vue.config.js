@@ -59,7 +59,7 @@ module.exports = {
         changeOrigin: true,
         ws: true,
         pathRewrite:{
-          '^/api':'/api'
+          '^/api':'/site1/api'
         }
       },
       '/front_end_configure/': {
