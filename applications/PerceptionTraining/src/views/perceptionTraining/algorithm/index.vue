@@ -29,8 +29,12 @@
           </el-table-column>
           <el-table-column prop="id" :label="$t('KPI_management.AlgorithmID')" width="120">
           </el-table-column>
-          <el-table-column prop="class_name" :label="$t('KPI_management.AlgorithmType')" width="180">
+          <template>
+            <el-table-column prop="class_name_cn" v-if="$store.getters.language === 'zh'" :label="$t('KPI_management.AlgorithmType')" width="180">
           </el-table-column>
+          <el-table-column prop="class_name" v-else  :label="$t('KPI_management.AlgorithmType')" width="180">
+          </el-table-column>
+          </template>
           <el-table-column prop="name_version" :label="$t('KPI_management.algoVersion')" width="200">
           </el-table-column>
           <el-table-column :prop="$store.getters.language === 'zh'?'source_cn':'source'" :label="$t('Perception_training.Algorithm_source')" width="150">
@@ -67,8 +71,8 @@
         </el-form-item>
         <el-form-item :label="$store.getters.language === 'zh'? '发布类型':'Publish type'" prop="pub_type">
           <el-select v-model="ruleForm.pub_type" style="width:480px">
-            <el-option v-for="(item,index) in algorithms_enums.pub_type.choices" 
-              :key="index" :label="$store.getters.language === 'zh'?item.label:item.value" 
+            <el-option v-for="(item,index) in algorithms_enums.pub_type.choices"
+              :key="index" :label="$store.getters.language === 'zh'?item.label:item.value"
               :value="item.value"></el-option>
           </el-select>
         </el-form-item>
@@ -100,8 +104,8 @@
         </el-form-item>
         <el-form-item :label="$store.getters.language === 'zh'? '发布类型':'Publish type'" prop="pub_type">
           <el-select v-model="editRuleForm.pub_type" style="width:480px">
-            <el-option v-for="(item,index) in algorithms_enums.pub_type.choices" 
-              :key="index" :label="$store.getters.language === 'zh'?item.label:item.value" 
+            <el-option v-for="(item,index) in algorithms_enums.pub_type.choices"
+              :key="index" :label="$store.getters.language === 'zh'?item.label:item.value"
               :value="item.value"></el-option>
           </el-select>
         </el-form-item>
@@ -129,7 +133,7 @@ export default {
   data() {
     return {
       tableData: [
-        
+
       ],
       currentPage: 1,
       pageSize: 50,
@@ -243,7 +247,8 @@ export default {
     },
     handleDelete() {
       let data = JSON.parse(JSON.stringify(this.multipleSelection))
-      if (data.length!=1) {
+
+      if (!data.length) {
         this.$message({
           message: this.$store.getters.language === 'zh' ? '请选择删除的选项' : 'Please select the delete option',
           type: 'info'

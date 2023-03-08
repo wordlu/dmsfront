@@ -270,7 +270,7 @@ export default {
         addTripProp:{
           dialogVisible:false
         },
-        pagesize:50,
+        pageSize:50,
         total:null,
         formInline: {
           limit: 50,
@@ -858,13 +858,13 @@ export default {
       },
       getTripList(arg){
         if(arg == 'search'){
-          this.formInline.limit = this.pageSize;
+
           this.formInline.offset = 0;
         }else{
-          this.formInline.limit = this.pageSize;
           this.formInline.offset = (this.currentPage - 1) * this.pageSize;
         }
-
+         this.formInline.limit = this.pageSize;
+         console.log(this.pageSize);
         trip_list(this.formInline).then(res=>{
           this.tableData = res.results
           this.total = res.total
@@ -956,6 +956,7 @@ export default {
       handleSizeChange(val) {
         this.tableHeight = 49 * (val+3)
         this.pageSize = val
+        console.log(val,'handleSizeChange');
         this.getTripList()
       },
       handleCurrentChange(val) {

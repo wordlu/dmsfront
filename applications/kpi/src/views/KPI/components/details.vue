@@ -10,9 +10,12 @@
         </span>
         <span v-else-if="item.type == 'video'">
           <videoVue :videoProps="{src:item.list[indexs].name,type:'video'}"/>
+          <!-- {{item.list[indexs].name}}下载--------- -->
+          <el-button type="text" icon="el-icon-download"  @click.stop="DownLoadVideo(item.list[indexs].name)">视频下载</el-button>
         </span>
         <span v-else-if="item.type == 'camera'">
           <videoVue :videoProps="{src:camera,type:'camera'}"/>
+          <el-button type="text" icon="el-icon-download"  @click.stop="DownLoadVideo(camera)">视频下载</el-button>
         </span>
         <span v-else-if="item.type == 'button'">
           <div style="margin-bottom:5px">
@@ -439,7 +442,25 @@ export default {
           type: 'error'
         });
       })
-    }
+    },
+    DownLoadVideo(report_add){
+
+        // let name = row.kpi_task_id+'.pdf'
+        // let name = report_add + '.mp4'
+        let name = report_add
+        //let report_add = process.env.VUE_APP_BASE_API + '' + path  //拼接地址
+        console.log(report_add,'下载地址',process.env.VUE_APP_BASE_API);
+        const a = document.createElement('a')
+        // 这里是将url转成blob地址，
+        fetch(report_add).then(res => res.blob()).then(blob => { // 将链接地址字符内容转变成blob地址
+          a.href = URL.createObjectURL(blob)
+          a.download = name || '' // 下载文件的名字
+          document.body.appendChild(a)
+          a.click()
+        })
+
+
+    },
   },
   beforeDestroy() {
     clearInterval(this.Interval)

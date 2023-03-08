@@ -290,7 +290,7 @@
               <!-- 下载csv -->
               <el-button type="primary" icon="el-icon-download" size="mini" @click.stop="openExportBox(scope.row.computing_task_id,scope.row)" circle v-if="!scope.row.results_sub_tasks"></el-button>
               <!-- 下载 kpi_matching_path-->
-              <el-button type="info" icon="el-icon-download" size="mini" @click.stop="DownLoadkpi_matching_path(scope.row.computing_task_id,scope.row)" circle v-if="scope.row.results_sub_tasks"></el-button>
+              <el-button type="info" icon="el-icon-download" size="mini" @click.stop="DownLoadkpi_matching_path(scope.row.computing_task_id,scope.row)" circle v-if="scope.row.results_sub_tasks&&scope.row.kpi_matching_path"></el-button>
             </template>
           </el-table-column>
         </el-table>
@@ -697,7 +697,9 @@ export default {
     // 文件kpi_matching_path
     DownLoadkpi_matching_path(id,row){
       console.log(id,row);
+        if(row.kpi_matching_path){
 
+        }
 
         // let name = row.kpi_task_id+'.pdf'
         let name = id + '.csv'
