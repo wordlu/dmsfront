@@ -59,7 +59,7 @@ module.exports = {
         changeOrigin: true,
         ws: true,
         pathRewrite:{
-          '^/api':'/api'
+          '^/api':'/site1/api'
         }
       },
       '/front_end_configure/': {
@@ -375,7 +375,7 @@ module.exports = {
         symbolId: 'icon-[name]'
       })
       .end()
-      
+
     config.module.rule('images').use('url-loader').loader('url-loader').options({}).end();
 
     // set preserveWhitespace
