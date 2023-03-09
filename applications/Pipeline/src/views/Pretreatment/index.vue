@@ -90,18 +90,14 @@
                   <span v-for="(item,index) in JSON.parse(props.row.desc_str).f" :key="index">
                     {{item}} <a v-clipboard:copy="item" v-clipboard:success="onCopy" v-clipboard:error="onError" ><i id="copy" class="el-icon-document-copy"></i></a> <br />
                   </span>
-                  <!-- <button @click="copyToClip(JSON.parse(props.row.desc_str).f)">复制全部</button> -->
-
-                  <!-- {{ JSON.parse(props.row.desc_str).f.join('、') }} <br/> -->
-                  <!-- {{ JSON.parse(props.row.desc_str).ego }}<br/>
-                  {{ JSON.parse(props.row.desc_str).obj }} -->
                 </div>
                 <div v-if="props.row.node == 1">
                   <span>
-                    {{$t('sceanrioBank.file')}}(error/done/processing)：<span
+                    {{$t('sceanrioBank.file')}}(error/finshed/processing/created)：<span
                       style="color:red">{{props.row.error_items}}</span>/<span
                       style="color:green">{{props.row.done_items}}</span>/<span
-                      style="color:blue">{{props.row.processing_items}}</span>
+                      style="color:orange">{{props.row.processing_items}}</span>/<span
+                      style="color:blue">{{props.row.total_items-props.row.done_items-props.row.error_items-props.row.processing_items}}</span>
                   </span>
                   <span style="margin-left:15px">
                     {{$t('sceanrioBank.totalFiles')}}：<span style="">{{props.row.total_items}}</span>
