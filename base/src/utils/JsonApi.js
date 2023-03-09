@@ -10,7 +10,7 @@ const JsonApiService = axios.create({
   headers: {
     'Content-Type':'application/vnd.api+json'
   },
-  baseURL: process.env.NODE_ENV === 'development'?'http://10.86.14.34:9006/api/ld_dms_server/ld_dm':`${SET_SYSTEM_PREFIX}/api/ld_dms_server/ld_dm`,
+  baseURL: process.env.NODE_ENV === 'development'?'http://192.168.1.36:7000/api/ld_dms_server/ld_dm':`${SET_SYSTEM_PREFIX}/api/ld_dms_server/ld_dm`,
   withCredentials: true, // send cookies when cross-domain requests
   timeout: 5000 // request timeout
 })

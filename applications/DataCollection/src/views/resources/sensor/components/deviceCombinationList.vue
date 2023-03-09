@@ -96,7 +96,7 @@ export default {
         'page[offset]':self.formInline.offset
       }).then(res=>{
         self.tableData = res.data
-        self.total = res.count
+        self.total = res.meta.pagination.count
       })
     },
     handleSizeChange: function (size) {

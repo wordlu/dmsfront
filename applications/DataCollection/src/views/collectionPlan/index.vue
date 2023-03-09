@@ -124,7 +124,7 @@ export default {
       let self = this
       this.$api['findAll']('collect_plan',this.formInline).then(res=>{
         self.tableData = res.data
-        self.total = res.count
+        self.total =  res.meta.pagination.count
       })
     },
     addsucceeded(){
