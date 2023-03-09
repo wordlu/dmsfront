@@ -339,7 +339,7 @@ export function simple_perception_set(params) {
 // /api/ld_kpi_algorithms/perception_set_kpi_results/517/grid_position_index?obj_class=All&x_plus=12&x_minus=7&y_plus=1&y_minus=1
 export function getRelative_Position(params) {
   return request({
-    url: `/api/ld_kpi_algorithms/perception_set_kpi_results/${params.computing_task_id}/grid_position_index?y_plus=2&y_minus=2`,
+    url: `/api/ld_kpi_algorithms/perception_set_kpi_results/${params.computing_task_id}/grid_position_index?y_plus=2&y_minus=2&x_plus=22&x_minus=7`,
     method: "GET",
     params
   });

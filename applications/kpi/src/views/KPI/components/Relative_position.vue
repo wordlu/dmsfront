@@ -26,7 +26,7 @@
           <div v-for='(item,index) in tableData.data' :key="index">
             <el-row>
               <el-col :span="2" class="numcenter">
-                {{84-7*index}}
+                {{154-7*index}}
               </el-col>
               <el-col :span="22" class="table_content">
                 <el-col :span="4"  v-for='itemchildren in item' :key="'itemchildren'+index">
