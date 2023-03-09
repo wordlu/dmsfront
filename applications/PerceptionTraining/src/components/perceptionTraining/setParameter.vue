@@ -283,7 +283,25 @@ export default {
               return false;
             }
 
-            if(setArgObj[key].parameter_list[i].min > setArgObj[key].parameter_list[i].max){
+            if(isNaN(Number(setArgObj[key].parameter_list[i].min)) || isNaN(Number(setArgObj[key].parameter_list[i].max))){
+              this.$confirm(`${setArgObj[key].parameter_list[i].name} ${this.$t('Perception_training.Parameter_range_type_error')}`, this.$t("KPI_management.Tips"), {
+                confirmButtonText: this.$t('table.confirm'),
+                showCancelButton:true,
+                type: 'warning'
+              })
+              return false;
+            }
+
+            if(isNaN(Number(setArgObj[key].parameter_list[i].step))){
+              this.$confirm(`${setArgObj[key].parameter_list[i].name} ${this.$t('Perception_training.Step_type_error')}`, this.$t("KPI_management.Tips"), {
+                confirmButtonText: this.$t('table.confirm'),
+                showCancelButton:true,
+                type: 'warning'
+              })
+              return false;
+            }
+
+            if(Number(setArgObj[key].parameter_list[i].min) > Number(setArgObj[key].parameter_list[i].max)){
               this.$confirm(`${setArgObj[key].parameter_list[i].name} ${this.$t('Perception_training.Reenter_a_value_that_is_less_than_or_equal_to_the_maximum_value')}`, this.$t("KPI_management.Tips"), {
                 confirmButtonText: this.$t('table.confirm'),
                 showCancelButton:true,
@@ -292,7 +310,6 @@ export default {
               return false;
             }
           }else if(setArgObj[key].parameter_list[i].data_type == 'bool'){
-            console.log(setArgObj[key].parameter_list[i].value)
             if(setArgObj[key].parameter_list[i].value != "true" && setArgObj[key].parameter_list[i].value != "false"){
               this.$confirm(`${setArgObj[key].parameter_list[i].name} ${this.$t('Perception_training.Only_input_is_supported')}true or false`, this.$t("KPI_management.Tips"), {
                 confirmButtonText: this.$t('table.confirm'),
