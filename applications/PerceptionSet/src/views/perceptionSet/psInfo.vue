@@ -7,18 +7,46 @@
       </div>
       <div>
         <el-descriptions class="margin-top" :column="2" size="mini" border>
+          <!-- 集合 ID -->
           <el-descriptions-item>
             <template slot="label">
               <i class="el-icon-user"></i>
-              <!-- 集合 ID -->
               {{$t('aware.groupID')}}
             </template>
             {{$route.params.id}}
           </el-descriptions-item>
+          <!-- 场景类型 -->
+          <el-descriptions-item>
+            <template slot="label">
+              <i class="el-icon-location-outline"></i>
+              {{$t('aware.Scenario_type')}}
+            </template>
+            <span v-if="!isEidet">
+              <span v-for="(item,index) in labelData.names" :key="index">
+                {{item}} <span v-if="index < labelData.names.length-1">,</span>
+              </span>
+            </span>
+            <el-input size="mini" v-model.trim="ruleForm.names" disabled :placeholder="$t('aware.Please_select_scenario')" style="width:420px" v-else>
+              <el-button slot="append" icon="el-icon-search" @click="selectScene('scenario')"></el-button>
+            </el-input>
+          </el-descriptions-item>
+          <!-- 集合名称 -->
+          <el-descriptions-item>
+            <template slot="label">
+              <i class="el-icon-location-outline"></i>
+              {{$t('aware.groupName')}}
+            </template>
+            <span v-if="!isEidet">
+              {{labelData.set_name}}
+            </span>
+            <el-input v-model.trim="ruleForm.set_name" size="mini" v-else></el-input>
+          </el-descriptions-item>
+          <!-- 标注内容 -->
           <el-descriptions-item>
             <template slot="label">
               <i class="el-icon-location-outline"></i>
               {{$t('aware.label_content')}}
+              <!-- 标注内容 -->
             </template>
             <span v-if="!isEidet">
               <span v-for="(item,index) in label_content_list" :key="index">
@@ -30,34 +58,10 @@
               <el-button slot="append" icon="el-icon-search" @click="selectLabel()"></el-button>
             </el-input>
           </el-descriptions-item>
-
+          <!-- 用途 -->
           <el-descriptions-item>
             <template slot="label">
               <i class="el-icon-location-outline"></i>
-              <!-- 集合名称 -->
-              {{$t('aware.groupName')}}
-            </template>
-            <span v-if="!isEidet">
-              {{labelData.set_name}}
-            </span>
-            <el-input v-model.trim="ruleForm.set_name" size="mini" v-else></el-input>
-          </el-descriptions-item>
-
-          <el-descriptions-item>
-            <template slot="label">
-              <i class="el-icon-location-outline"></i>
-              <!-- 最后更新日期 -->
-              {{$t('aware.LastUpdatedDate')}}
-            </template>
-            <span>
-              {{labelData.update_time}}
-            </span>
-          </el-descriptions-item>
-
-          <el-descriptions-item>
-            <template slot="label">
-              <i class="el-icon-location-outline"></i>
-              <!-- 用途 -->
               {{$t('aware.use')}}
             </template>
             <span v-if="!isEidet">
@@ -73,11 +77,10 @@
               </el-option>
             </el-select>
           </el-descriptions-item>
-
+          <!-- 源Trip ID -->
           <el-descriptions-item>
             <template slot="label">
               <i class="el-icon-location-outline"></i>
-              <!-- 源Trip ID -->
               {{$t('aware.SourceTripID')}}
             </template>
             <span>
@@ -87,11 +90,10 @@
               <el-input v-model="ruleForm.trip_ids" size="mini" placeholder="请输入内容" v-else></el-input>
             </span>
           </el-descriptions-item>
-
+          <!-- 算法类型 -->
           <el-descriptions-item>
             <template slot="label">
               <i class="el-icon-location-outline"></i>
-              <!-- 算法类型 -->
               {{$t('aware.AlgorithmType')}}
             </template>
             <span v-if="!isEidet">
@@ -107,11 +109,21 @@
               </el-option>
             </el-select>
           </el-descriptions-item>
-
+          <!-- 描述 -->
           <el-descriptions-item>
             <template slot="label">
               <i class="el-icon-location-outline"></i>
-              <!-- 帧数 -->
+              {{$t('aware.describe')}}
+            </template>
+            <span v-if="!isEidet">
+              {{labelData.desc_str}}
+            </span>
+            <el-input v-model.trim="ruleForm.desc_str" size="mini" v-else></el-input>
+          </el-descriptions-item>
+          <!-- 帧数 -->
+          <el-descriptions-item>
+            <template slot="label">
+              <i class="el-icon-location-outline"></i>
               {{$t('aware.frames')}}
             </template>
             <span v-if="!isEidet">
@@ -119,26 +131,20 @@
             </span>
             <el-input-number v-model.number="ruleForm.frames" size="mini" :min="0" :step="1" step-strictly :label="$t('aware. frames')" v-else></el-input-number>
           </el-descriptions-item>
-
-          <el-descriptions-item>
+            <!-- 最后更新日期 -->
+            <el-descriptions-item>
             <template slot="label">
               <i class="el-icon-location-outline"></i>
-              {{$t('aware.Scenario_type')}}
+              {{$t('aware.LastUpdatedDate')}}
             </template>
-            <span v-if="!isEidet">
-              <span v-for="(item,index) in labelData.names" :key="index">
-                {{item}} <span v-if="index < labelData.names.length-1">,</span>
-              </span>
+            <span>
+              {{labelData.update_time}}
             </span>
-            <el-input size="mini" v-model.trim="ruleForm.names" disabled :placeholder="$t('aware.Please_select_scenario')" style="width:420px" v-else>
-              <el-button slot="append" icon="el-icon-search" @click="selectScene('scenario')"></el-button>
-            </el-input>
           </el-descriptions-item>
-
+          <!-- 时长 -->
           <el-descriptions-item>
             <template slot="label">
               <i class="el-icon-location-outline"></i>
-              <!-- 时长 -->
               {{$t('aware.duration')}}
             </template>
             <span v-if="!isEidet">
@@ -146,11 +152,10 @@
             </span>
             <el-input v-model.trim="ruleForm.duration_s" size="mini" v-else></el-input>
           </el-descriptions-item>
-
+          <!-- 物体类型 -->
           <el-descriptions-item>
             <template slot="label">
               <i class="el-icon-location-outline"></i>
-              <!-- 物体欸行 -->
               {{$t('sceanrioBank.ObjectType')}}
             </template>
             <span v-if="!isEidet">
@@ -163,16 +168,6 @@
             </el-input>
           </el-descriptions-item>
 
-          <el-descriptions-item>
-            <template slot="label">
-              <i class="el-icon-location-outline"></i>
-              <!-- 描述 -->  {{$t('aware.describe')}}
-            </template>
-            <span v-if="!isEidet">
-              {{labelData.desc_str}}
-            </span>
-            <el-input v-model.trim="ruleForm.desc_str" size="mini" v-else></el-input>
-          </el-descriptions-item>
         </el-descriptions>
         <span style="font-size:10px;color:red">
           <!-- <b>* 时长输入格式：(1) 00:00:00 (时:分:秒)  (2) 1000 (直接输入秒数)</b> -->
