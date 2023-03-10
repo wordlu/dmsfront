@@ -373,7 +373,22 @@ export default {
     Reportcreationtime:'Report creation time',
     Begintimeoftest:'Begin time of test',
     Durationoftest:'Duration of test',
-    export:'Export KPI'
+    export:'Export KPI',
+    All:'All',
+    car:'car',
+    van:'van',
+    truck:"truck",
+    motorcycle:"motorcycle",
+    cyclist:"cyclist",
+    pedestrian:"pedestrian",
+
+    Car:'Car',
+    Van:'Van',
+    Truck:"Truck",
+    Motorcycle:"Motorcycle",
+    Cyclist:"Cyclist",
+    Tricycle:'Tricycle',
+    Pedestrian:"Pedestrian",
   },
   DocumentRetrieval:{
     File_directory_management:'File directory management',

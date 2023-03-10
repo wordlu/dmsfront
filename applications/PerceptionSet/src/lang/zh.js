@@ -476,7 +476,23 @@ export default {
     Begintimeoftest: "测试执行时间",
     Durationoftest: "测试执行时长",
 
-    export: "导出KPI"
+    export: "导出KPI",
+    All:'全部',
+    car:'汽车',
+    van:'面包车',
+    truck:"卡车",
+    motorcycle:"摩托车",
+    cyclist:"自行车",
+    pedestrian:"行人",
+
+    Car:'汽车',
+    Van:'面包车',
+    Truck:"卡车",
+    Motorcycle:"摩托车",
+    Cyclist:"自行车",
+    Tricycle:'自行车',
+    Pedestrian:"行人",
+
   },
   DocumentRetrieval: {
     File_directory_management: "数据层级信息展示",

@@ -23,7 +23,7 @@ export function ps_list(data){
       }else{
         url+=`&${item[0]}=${item[1]}`
       }
-      
+
     }
   })
   return request({
@@ -231,3 +231,17 @@ export function perception_scene_file_copy(data){
     data
   })
 }
+
+
+
+// 获取 结果对比-相对位置 数据
+// /api/ld_kpi_algorithms/perception_set_kpi_results/517/grid_position_index?obj_class=All&x_plus=12&x_minus=7&y_plus=1&y_minus=1
+// http://192.168.1.36:7000/site1/api/ld_ps/perception/object_position?y_plus=2&y_minus=2&x_plus=22&x_minus=7
+export function perceptionRelative_Position(params) {
+  return request({
+    url: `/api/ld_ps/perception/object_position`,
+    method: "GET",
+    params
+  });
+}
+

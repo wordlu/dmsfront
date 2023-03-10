@@ -191,6 +191,8 @@
           <el-button @click="importScenes" size="mini" type="primary" plain>{{$t('aware.Batch_import_labeled_files')}}</el-button>
           <el-button @click="deleteFileList" size="mini" type="danger" plain>{{$t('aware.delete')}}</el-button>
           <el-button size="mini" @click="openPerceptionScens" type="success">{{$t('aware.Export_perception_scenario')}}</el-button>
+          <!-- 位置对比-九宫格 -->
+          <el-button size="mini" @click="openDetail()" type="primary">{{$store.getters.language === 'zh'?'查看物体分布位置':'View object distribution'}}</el-button>
         </div>
         <el-table
           ref="multipleTable"
@@ -425,6 +427,21 @@ export default {
     })
   },
   methods:{
+    // 九宫格
+    openDetail() {
+      let row = this.$route.params.id
+      // console.log(row);
+      let self = this
+      let routeUrl = self.$router.resolve({
+        name: 'perceptionRelativePosition',//修改场景搜索结果详情页路由地址
+        params: {
+          // id: self.$Base64.encode(JSON.stringify(params))
+          id: self.$Base64.encode(JSON.stringify(row))
+        }
+      })
+      window.open(routeUrl.href, '_blank');
+
+    },
     openPerceptionScens(){
       if(this.exportPerceptionSetProps.ids.length > 0){
         this.exportPerceptionSetProps.dialogVisible = true
