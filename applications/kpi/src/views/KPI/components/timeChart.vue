@@ -15,6 +15,14 @@
         <div class="timeCharts">
           <div v-for="(item,index) in algorithmList" :key="index" :id="'timeLine'+item.kpi_task_id" style="width:100%;height:200px"></div>
         </div>
+        <div style="margin-bottom:5px">
+          <b>{{$t('KPI_management.legend')}}:</b>
+          {{$t('KPI_management.CorrectlyIdentify')}}TP
+          <span style="color:#1ab066">{{$t('KPI_management.GTGreenBox')}}，</span>
+          <span style="color:red">{{$t('KPI_management.MissingFNRedBox')}}，</span>
+          <span style="color:#661ab0">{{$t('KPI_management.IncorrectFRPurpleBox')}}</span>
+        </div>
+
       </div>
       <detailsVue :detailsProps="detailsProps" v-if="detailsProps.innerVisible"/>
     </el-dialog>
