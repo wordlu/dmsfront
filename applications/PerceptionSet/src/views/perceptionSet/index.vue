@@ -57,6 +57,7 @@
             :data="tableData"
             tooltip-effect="dark"
             style="width: 100%"
+            :header-cell-style="{ background: '#eef1f6', color: '#606266' }"
             :height="tableHeight"
             @selection-change="handleSelectionChange">
             <el-table-column

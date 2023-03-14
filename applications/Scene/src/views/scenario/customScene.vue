@@ -10,7 +10,7 @@
           <el-table
             :data="tableData"
             border
-            :header-cell-style="{'text-align':'center'}"
+            :header-cell-style="{ background: '#eef1f6', color: '#606266','text-align':'center' }"
             :cell-style="setCellStyle"
             @selection-change="handleSelectionChange"
             style="width: 100%">

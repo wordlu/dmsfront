@@ -66,6 +66,7 @@
       <!-- 列表 -->
       <div>
         <el-table :data="tableData" row-key="computing_task_id" :span-method="arraySpanMethod" border style="width: 100%" lazy
+          :header-cell-style="{ background: '#eef1f6', color: '#606266' }"
           :header-row-style="{height:'38px'}" ref="singleTable" :load="load"  :row-class-name="tableRowClassName"
           :tree-props="{children: 'children', hasChildren: 'hasChildren'}" @selection-change="handleSelectionChange">
           <el-table-column type="selection" :selectable="performSelect" idth="55">

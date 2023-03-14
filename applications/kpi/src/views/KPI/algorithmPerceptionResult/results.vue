@@ -190,6 +190,7 @@
       <div class="tableWrap">
         <el-table  :indent='20' :data="tableData" :highlight-current-row="true" @current-change="handlecurrentRowChange" row-key="computing_task_id" border style="width: 100%" lazy :expand-row-keys="expands" @expand-change="expandSelect" height="650"
           :header-row-style="{height:'38px'}" ref="singleTable" :load="load" :row-class-name="tableRowClassName"
+          :header-cell-style="{ background: '#eef1f6', color: '#606266' }"
           :tree-props="{children: 'children', hasChildren: 'hasChildren'}" @selection-change="handleSelectionChange">
           <el-table-column type="selection" :reserve-selection="true" :selectable="performSelect"  width="55">
           </el-table-column>

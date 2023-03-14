@@ -180,6 +180,7 @@
       </div>
       <!-- 搜索结果展示列表 new-->
       <el-table :data="tableData" tooltip-effect="dark" style="width: 100%" :height="tableHeight" :row-key="getRowKeys"
+        :header-cell-style="{ background: '#eef1f6', color: '#606266' }"
         ref="multipleTable" @selection-change="handleSelectionChange">
         <el-table-column type="selection" :reserve-selection="true" width="45">
         </el-table-column>

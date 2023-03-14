@@ -3,6 +3,7 @@
     <el-table
       :data="markListArr.slice((currentPage - 1) * pagesize, currentPage * pagesize)"
       border
+      :header-cell-style="{ background: '#eef1f6', color: '#606266' }"
       :height="tableHeight"
       style="width: 100%">
       <el-table-column

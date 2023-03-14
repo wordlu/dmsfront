@@ -24,7 +24,7 @@
         <el-button @click="handleAdd()" type="success" size="mini">{{$t('table.add')}}</el-button>
         <br>
         <br>
-        <el-table :data="tableData" border style="width: 100%" @selection-change="handleSelectionChange">
+        <el-table :data="tableData" border style="width: 100%" @selection-change="handleSelectionChange" :header-cell-style="{ background: '#eef1f6', color: '#606266' }">
           <el-table-column type="selection" width="55">
           </el-table-column>
           <el-table-column prop="id" :label="$t('KPI_management.AlgorithmID')" width="120">

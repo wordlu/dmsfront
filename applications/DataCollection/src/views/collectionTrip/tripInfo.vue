@@ -6,7 +6,6 @@
         <span>{{$t('new.tripTIPS')}}</span>
       </div>
       <div>
-
         <el-descriptions class="margin-top" :column="3" size="mini" border v-if="isShow">
           <el-descriptions-item>
             <template slot="label">
@@ -755,6 +754,7 @@
           :height="tableHeight"
           style="width: 100%"
           :row-class-name="tableRowClassName"
+          :header-cell-style="{ background: '#eef1f6', color: '#606266' }"
           @selection-change="handleSelectionChange">
           <el-table-column
             type="selection"

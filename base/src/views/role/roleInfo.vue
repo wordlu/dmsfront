@@ -71,6 +71,7 @@
             ref="multipleTable"
             :data="users"
             tooltip-effect="dark"
+            :header-cell-style="{ background: '#eef1f6', color: '#606266' }"
             style="width: 100%;padding:0 0 20px 0"
             @selection-change="handleSelectionChange">
             <el-table-column

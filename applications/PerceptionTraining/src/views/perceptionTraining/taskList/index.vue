@@ -11,7 +11,7 @@
       </el-button>
       <!-- 列表 -->
       <div>
-        <el-table :data="tableData" border style="width: 100%" @selection-change="handleSelectionChange">
+        <el-table :data="tableData" border style="width: 100%" @selection-change="handleSelectionChange" :header-cell-style="{ background: '#eef1f6', color: '#606266' }">
           <el-table-column
             type="selection"
             width="55">

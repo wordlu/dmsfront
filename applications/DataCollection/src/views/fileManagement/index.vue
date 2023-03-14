@@ -71,6 +71,7 @@
           style="width: 100%"
           :height="tableHeight"
           :row-class-name="tableRowClassName"
+          :header-cell-style="{ background: '#eef1f6', color: '#606266' }"
           @selection-change="handleSelectionChange">
           <el-table-column
             type="selection"

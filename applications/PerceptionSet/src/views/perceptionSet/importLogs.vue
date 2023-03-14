@@ -8,6 +8,7 @@
       <span>
         <el-table
         :data="importLogsProps.row.message.slice((currentPage-1)*pageSize,currentPage*pageSize)"
+        :header-cell-style="{ background: '#eef1f6', color: '#606266' }"
         style="width: 100%">
         <el-table-column
             label="类型"

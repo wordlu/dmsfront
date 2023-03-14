@@ -14,7 +14,7 @@
       <el-button  v-if='comparisonShow'  type="primary" size="mini" @click="openResultComparison('objList')" plain>{{$t('KPI_management.objectsComparison')}}</el-button>
 
       <div class="listTable">
-        <el-table :data="tableData" border :height="tableHeight" style="width: 100%" @selection-change="handleSelectionChange">
+        <el-table :data="tableData" border :height="tableHeight" style="width: 100%" @selection-change="handleSelectionChange" :header-cell-style="{ background: '#eef1f6', color: '#606266' }">
           <el-table-column
             type="selection"
             width="55">

@@ -35,6 +35,7 @@
           <el-table
             ref="multipleTable"
             :data="tableData.slice((currentPage-1)*10,currentPage*10)"
+            :header-cell-style="{ background: '#eef1f6', color: '#606266' }"
             tooltip-effect="dark"
             style="width: 100%"
             border

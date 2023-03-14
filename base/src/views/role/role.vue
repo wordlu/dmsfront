@@ -13,6 +13,7 @@
           :data="tableData"
           :height="tableHeight"
           border
+          :header-cell-style="{ background: '#eef1f6', color: '#606266' }"
           @selection-change="handleSelectionChange"
           style="width: 100%;padding-bottom:10px">
           <el-table-column

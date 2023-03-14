@@ -69,6 +69,7 @@
     <el-card class="box-card" style="margin-top:10px;overflow: auto;">
       <!-- 场景集列表 -->
       <el-table ref="multipleTable" :data="tableData" tooltip-effect="dark" style="width: 100%" :row-key="getRowKeys"
+        :header-cell-style="{ background: '#eef1f6', color: '#606266' }"
         @selection-change="handleSelectionChange">
         <el-table-column type="selection" :reserve-selection="true" width="55">
         </el-table-column>
