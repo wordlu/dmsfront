@@ -8,8 +8,8 @@
  */
 import { constantRoutes } from '@/router'
 import Layout from '@/layout'
-import { template } from 'babel-core'
 import i18n from '@/lang'
+
 let localeData_route_zh = {
   route:{}
 };
@@ -159,10 +159,10 @@ const actions = {
   generateRoutes({ commit }, asyncRoutes) {
     return new Promise(resolve => {
       asyncRoutes = JSON.parse(asyncRoutes)
-      
       let accessedRoutes;
       i18n.mergeLocaleMessage('zh', localeData_route_zh)
       i18n.mergeLocaleMessage('en', localeData_route_en)
+      console.log(i18n)
       if(asyncRoutes.roles.length !== 0){
         accessedRoutes = filterAsyncRoutes(asyncRoutes)
       }else{

@@ -52,7 +52,7 @@
               </el-option>
             </el-select>
           </div>
-          
+
         </div> -->
       </div>
     </el-card>
@@ -95,7 +95,7 @@
             <template slot-scope="props">
               <el-form label-position="left" inline class="demo-table-expand">
                 <div v-if="props.row.node !== 1">
-                  <span v-for="(item,index) in JSON.parse(props.row.desc_str).f" :key="index">  
+                  <span v-for="(item,index) in JSON.parse(props.row.desc_str).f" :key="index">
                     {{item}}<br/>
                   </span>
                   <!-- {{ JSON.parse(props.row.desc_str).f.join('、') }} <br/> -->
@@ -328,7 +328,7 @@
           @size-change="handleSizeChange"
           @current-change="handleCurrentChange"
           :current-page="currentPage"
-          :page-sizes="[10, 20, 30, 40]"
+          :page-sizes="[50]"
           :page-size="pagesize"
           layout="total, sizes, prev, pager, next, jumper"
           :total="total">
@@ -394,7 +394,7 @@ export default {
       value2: '',
       statusVal:'',
       tableData: [],
-      pagesize:10,
+      pagesize:50,
       total:0,
       currentPage:1
     }
@@ -586,7 +586,7 @@ export default {
         }
         return fmt
       }
-      
+
     },
     difference(beginTime, endTime){
         var dateBegin = new Date(beginTime);

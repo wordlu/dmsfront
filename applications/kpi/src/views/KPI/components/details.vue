@@ -10,9 +10,12 @@
         </span>
         <span v-else-if="item.type == 'video'">
           <videoVue :videoProps="{src:item.list[indexs].name,type:'video'}"/>
+          <!-- {{item.list[indexs].name}}下载--------- -->
+          <el-button type="text" icon="el-icon-download"  @click.stop="DownLoadVideo(item.list[indexs].name)">视频下载</el-button>
         </span>
         <span v-else-if="item.type == 'camera'">
           <videoVue :videoProps="{src:camera,type:'camera'}"/>
+          <el-button type="text" icon="el-icon-download"  @click.stop="DownLoadVideo(camera)">视频下载</el-button>
         </span>
         <span v-else-if="item.type == 'button'">
           <div style="margin-bottom:5px">
@@ -102,9 +105,12 @@ export default {
       detailsProps:null
     }
   },
+  beforeCreate () {
+    // alert('beforeCreate')
+  },
   created(){
+    // alert(2)
     this.detailsProps = JSON.parse(this.$route.params.id)
-    console.log(this.detailsProps)
   },
   mounted() {
     this.$nextTick(()=>{
@@ -194,9 +200,17 @@ export default {
       }
     },
     getInfo(arg){
+      let task_ids = []
+      if(this.detailsProps.taskIDs){
+        for(let i=0;i<this.detailsProps.taskIDs.length;i++){
+          task_ids.push(this.detailsProps.taskIDs[i].perception_set_task_id)
+        }
+      }
+
       obj_frames_details({
         kpi_task_id:this.detailsProps.kpi_task_id,
-        obj_frame_id:this.detailsProps.obj_frame_id
+        obj_frame_id:this.detailsProps.obj_frame_id,
+        task_id:task_ids
       }).then(async res=>{
         for(let i=0;i<res.data.length;i++){
           let video_params = []
@@ -209,7 +223,16 @@ export default {
             await getVideo({bag_file_ids:video_params}).then(res=>{
               camera = res.results[0].camera
               this.camera = camera
-            })
+            }).catch(err=>{
+                console.log(err);
+
+                this.$message({
+                  showClose: true,
+                  message: this.$store.getters.language === 'zh'?err.error_message_cn:err.error_message,
+                  type: 'error'
+                });
+
+              })
             await get_kpi_pdf_path(res.data[i].kpi_task_id).then(res=>{
               lidar = process.env.VUE_APP_BASE_API+'/'+res.dut_point_cloud_video_path
             })
@@ -236,11 +259,11 @@ export default {
             }else if(items.type == 'id'){
               if(!arg){
                 items.list.push({
-                    name:res.data[i].kpi_task_id
+                    name:res.data[i].task_id
                   })
               }else{
                 items.list[i]={
-                  name:res.data[i].kpi_task_id
+                  name:res.data[i].task_id
                 }
               }
             }else if(items.type == 'Algorithm'){
@@ -412,8 +435,32 @@ export default {
         setTimeout(()=>{
           this.isRander = true
         },1000)
+      }).catch(err=>{
+        this.$message({
+          showClose: true,
+          message: err.error_message,
+          type: 'error'
+        });
       })
-    }
+    },
+    DownLoadVideo(report_add){
+
+        // let name = row.kpi_task_id+'.pdf'
+        // let name = report_add + '.mp4'
+        let name = report_add
+        //let report_add = process.env.VUE_APP_BASE_API + '' + path  //拼接地址
+        console.log(report_add,'下载地址',process.env.VUE_APP_BASE_API);
+        const a = document.createElement('a')
+        // 这里是将url转成blob地址，
+        fetch(report_add).then(res => res.blob()).then(blob => { // 将链接地址字符内容转变成blob地址
+          a.href = URL.createObjectURL(blob)
+          a.download = name || '' // 下载文件的名字
+          document.body.appendChild(a)
+          a.click()
+        })
+
+
+    },
   },
   beforeDestroy() {
     clearInterval(this.Interval)

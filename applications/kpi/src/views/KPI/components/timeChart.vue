@@ -56,13 +56,13 @@ export default {
     this.$nextTick(()=>{
       obj_frames({
         kpi_task_id:this.timeChartProps.kpi_task_id,
-        obj_id:this.timeChartProps.row.obj_id
+        obj_id:this.timeChartProps.row.obj_id,
+        obj_src:this.timeChartProps.row.obj_src
       }).then(res=>{
         this.algorithmList = res.data
         this.$nextTick(()=>{
           this.initChart()
         })
-        
       }).catch(err=>{
         console.log(err)
       })
@@ -78,18 +78,19 @@ export default {
         let categories = [item.id == 1?`${this.lang == 'zh'?'':''}`:`${this.lang == 'zh'?'':''}`];
         let types = [
           { name: this.lang == 'zh'?'正常':'right', color: 'green' },
-          { name: this.lang == 'zh'?'丢失':'lose', color: 'red' }
+          { name: this.lang == 'zh'?'丢失':'lose', color: 'red' },
+          { name: this.lang == 'zh'?'误识别':'False Positive', color: '#7D61EB' }
         ];
         // Generate mock data
         categories.forEach(function (category, index) {
           for (let i = 0; i < item.frames.length; i++) {
-            let typeItem = item.frames[i].match_type == 'tp'?types[0]:types[1];
+            let typeItem = item.frames[i].match_type == 'tp'?types[0]:item.frames[i].match_type == 'fn'?types[1]:item.frames[i].match_type == 'fp'?types[2]:types[2];
             data.push({
               name: typeItem.name,
               value: [
-                index, 
-                item.frames[i].obj_frame_id-1, 
-                item.frames[i].obj_frame_id, 
+                index,
+                item.frames[i].obj_frame_id-1,
+                item.frames[i].obj_frame_id,
                 item.frames[i].obj_frame_id,
                 item.frames[i].obj_timestamp,
                 item.frames[i].match_type
@@ -166,8 +167,18 @@ export default {
           self.detailsProps.min = data[0].value[1]+1
           self.detailsProps.max = data[data.length-1].value[1]+1
           self.detailsProps.kpi_task_id = self.timeChartProps.kpi_task_id
-          // self.detailsProps.innerVisible = true
-          self.$router.push({name:'ObjListDetails',params:{id:JSON.stringify(self.detailsProps)}})
+          self.detailsProps.taskIDs = self.timeChartProps.taskIDs
+
+          // self.$router.push({
+          //   name:'ObjListDetails',
+          //   params:{id:JSON.stringify(self.detailsProps)},
+          //   target: '_blank'
+          // })
+          const url = self.$router.resolve({
+            name: 'ObjListDetails',
+            params: { id: JSON.stringify(self.detailsProps) }
+          }).href;
+          window.open(url, '_blank');
         })
       });
 

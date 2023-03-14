@@ -58,7 +58,7 @@
           @size-change="handleSizeChange"
           @current-change="handleCurrentChange"
           :current-page="currentPage"
-          :page-sizes="[15, 30, 45]"
+          :page-sizes="[50]"
           :page-size="formInline.limit"
           layout="total, sizes, prev, pager, next, jumper"
           :total="total">
@@ -82,7 +82,7 @@ export default {
       tableHeight:44.1 * 16,
       currentPage:1,
       formInline:{
-        limit: 15,
+        limit: 50,
         offset: 0
       },
       total:0,
@@ -155,7 +155,7 @@ export default {
               }).join(' 、 ')
             }</b>
           </span>
-          ` , 
+          ` ,
           '确认信息', {
           dangerouslyUseHTMLString:true,
           distinguishCancelAndClose: true,

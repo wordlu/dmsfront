@@ -11,6 +11,7 @@
   service.interceptors.request.use( config => {
     let token =  sessionStorage.getItem('Token');
     config.baseURL = process.env.VUE_APP_BASE_API
+    // config.baseURL = '/site1'
     if(token){
       config.headers.Authorization = token
     }
@@ -44,15 +45,10 @@
     }else{
       return res
     }
-    // if the custom code is not 1000, it is judged as an error.
   },
   error => {
     const res = (error.response || {}).data || {};
     const message = res.code ? res.message : error.message;
-    // console.log(res,'resresresresresres')
-    // if(res.indexOf('timeout') == -1){
-
-    // }
     if(error == `Error: Request failed with status code 401`){
       if(sessionStorage.getItem('refresh_token')){
         store.dispatch('user/resetToken',sessionStorage.getItem('refresh_token')).then(() => {

@@ -406,7 +406,7 @@
           </el-table-column>
         </el-table>
         <el-pagination @size-change="handleSizeChange" @current-change="handleCurrentChange" :current-page="currentPage"
-          :page-sizes="[10, 20, 40, 60]" :page-size="formInline.limit" layout="total, sizes, prev, pager, next, jumper"
+          :page-sizes="[50]" :page-size="formInline.limit" layout="total, sizes, prev, pager, next, jumper"
           :total="total">
         </el-pagination>
       </div>
@@ -428,7 +428,7 @@ export default {
     return{
        // 请求参数
       formInline: {
-        limit: 10,
+        limit: 50,
         offset: 0
       },
       searchParams:{
@@ -469,7 +469,7 @@ export default {
       value2: '',
       statusVal:'',
       tableData: [],
-      pagesize:10,
+      pagesize:50,
       total:0,
       currentPage:1,
       formInlinedate:null,//用于储存日期，并切分开始结束

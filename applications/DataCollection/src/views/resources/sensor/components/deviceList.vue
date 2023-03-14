@@ -64,12 +64,12 @@ export default {
   data(){
     return{
       tableData: [],
-      pagesize:10,
+      pagesize:50,
       total:0,
       tableHeight: window.innerHeight * 0.65,
       currentPage:1,
       formInline:{
-        limit:10,
+        limit:50,
         offset:0
       },
     }
@@ -104,7 +104,7 @@ export default {
         'page[offset]':self.formInline.offset
       }).then(res=>{
         self.tableData = res.data
-        self.total = res.count
+        self.total = res.meta.pagination.count
       })
     },
     // 初始页currentPage、初始每页数据数pagesize和数据data

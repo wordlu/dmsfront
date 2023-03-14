@@ -16,6 +16,8 @@ import perceptionSet from '@/views/perceptionSet/index'
 import perceptionSetInfo from '@/views/perceptionSet/psInfo'
 import perceptionSceneDetail from '@/views/perceptionSet/psSceneInfo'
 
+import perceptionRelativePosition from '@/views/perceptionSet/PerceptionResult/RelativePosition.vue'
+
 export const constantRoutes = [
   {
     path: '/redirect',
@@ -87,7 +89,14 @@ export const constantRoutes = [
         name: 'perceptionDetail',
         // hidden: true,
         meta: { title: 'perceptionDetail', roles: ['市场','销售','研发','数据平台'], icon: 'map', noCache: true }
-      }
+      },
+      {
+        path: 'perceptionRelativePosition/:id',//九宫格
+        component: perceptionRelativePosition,
+        name: 'perceptionRelativePosition',
+        hidden: false,
+        meta: { title: 'perceptionRelativePosition', roles: ['研发','销售'], noCache: true }
+      },
     ]
   },
 ]

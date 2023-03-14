@@ -148,7 +148,7 @@
           @size-change="handleSizeChange"
           @current-change="handleCurrentChange"
           :current-page="currentPage"
-          :page-sizes="[10, 20, 30, 40]"
+          :page-sizes="[50]"
           :page-size="formInline.limit"
           layout="total, sizes, prev, pager, next, jumper"
           :total="total">
@@ -188,7 +188,7 @@ export default {
       data_source_list:[],
       sensor_type_list:[],
       formInline:{
-        limit:10,
+        limit:50,
         offset:0
       },
       total:0,

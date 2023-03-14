@@ -37,7 +37,7 @@
                   {{ rowInfo.creator }}
                   </el-descriptions-item>
               </el-descriptions>
-  
+
               <el-button type="primary" v-if="!updateStatus" size="mini" @click="Toupdate">
               <!-- 修改 -->
               {{$t('taskmanagementList.revise')}}
@@ -114,7 +114,7 @@
               @size-change="handleSizeChange"
               @current-change="handleCurrentChange"
               :current-page="currentPage"
-              :page-sizes="[15, 30, 45, 60]"
+              :page-sizes="[50]"
               :page-size="formInline.limit"
               layout="total, sizes, prev, pager, next, jumper"
               :total="total">
@@ -124,7 +124,7 @@
       <addTaskDom :addTaskProps="addTaskProps" @addsuccessed="addsuccessed" v-if="addTaskProps.dialogVisible"/>
     </div>
   </template>
-  
+
   <script>
   import { collection_plan_update , collection_plan , collection_task , collection_task_delete,collection_plan_delete } from '@/api/collection.js'
   import addTaskDom from '../collectionTask/addTask.vue'
@@ -139,7 +139,7 @@
               },
               formInline:{
                   plan_id:JSON.parse(this.$Base64.decode(this.$route.params.id)).plan_id,
-                  limit: 15,
+                  limit: 50,
                   offset: 0
               },
               updateStatus:false,
@@ -152,7 +152,7 @@
                   dialogVisible:false
               },
               addTaskParams:{
-  
+
               },
               addTaskProps:{
                   dialogVisible: false
@@ -292,8 +292,7 @@
       }
   }
   </script>
-  
+
   <style lang="">
-  
+
   </style>
-  

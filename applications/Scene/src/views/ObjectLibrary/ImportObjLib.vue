@@ -81,7 +81,7 @@ export default {
   data(){
     return{
       formInline:{
-        limit:10,
+        limit:50,
         offset:0
       },
       multipleSelection: [],

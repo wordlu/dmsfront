@@ -57,7 +57,7 @@
             @size-change="handleSizeChange"
             @current-change="handleCurrentChange"
             :current-page="currentPage"
-            :page-sizes="[10]"
+            :page-sizes="[50]"
             layout="total, sizes, prev, pager, next, jumper"
             :total="total">
           </el-pagination>
@@ -121,7 +121,7 @@ export default {
       this.getRoleItemList()
       this.getRoleGroupeList()
     })
-    
+
   },
   methods:{
     getRoleGroupeList(){

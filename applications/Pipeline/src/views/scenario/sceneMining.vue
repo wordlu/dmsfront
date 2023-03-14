@@ -346,7 +346,7 @@
           </el-table-column>
         </el-table>
         <el-pagination @size-change="handleSizeChange" @current-change="handleCurrentChange" :current-page="currentPage"
-          :page-sizes="[10, 20, 30, 40]" :page-size="pagesize" layout="total, sizes, prev, pager, next, jumper"
+          :page-sizes="[50]" :page-size="pagesize" layout="total, sizes, prev, pager, next, jumper"
           :total="total">
         </el-pagination>
       </div>
@@ -410,7 +410,7 @@ export default {
       value2: '',
       statusVal:'',
       tableData: [],
-      pagesize:10,
+      pagesize:50,
       total:0,
       currentPage:1
     }

@@ -63,7 +63,7 @@
           </el-table-column>
           <!-- 操作 -->
           <el-table-column fixed="right" :label="$t('KPI_management.Operation')" width="115">
-            <template slot-scope="scope" class="load2">
+            <template slot-scope="scope">
               <!-- 在线查看 -->
               <el-button @click="openPdf(scope.row)" type="text" size="small" v-if="scope.row.status == 'Finished'">
                 <!-- 在线查看 -->
@@ -87,7 +87,7 @@
           </el-table-column>
         </el-table>
         <el-pagination @size-change="handleSizeChange" @current-change="handleCurrentChange" :current-page="currentPage"
-          :page-sizes="[10, 20, 30, 40 , 100 ]" :page-size="pageSize" layout="total, sizes, prev, pager, next, jumper"
+          :page-sizes="[50]" :page-size="pageSize" layout="total, sizes, prev, pager, next, jumper"
           :total="total">
         </el-pagination>
       </div>
@@ -117,7 +117,7 @@ export default {
       // loading: true,//load
       tableHeight: window.innerHeight - 195, //表格高度
       currentPage: 1,
-      pageSize: 10,
+      pageSize: 50,
       total: 0,
       tableData: [
       ],
@@ -136,7 +136,8 @@ export default {
       },
       objListProps:{
         dialogVisible: false,
-        ids:null
+        ids:null,
+        taskIDs:[]
       },
       multipleSelection:[],
       rtk_SHOW:false,//RTK显示隐藏  从配置文件读取
@@ -191,7 +192,6 @@ export default {
             message: this.$t('KPI_management.Copysucceeded'),
             type: 'success'
           });
-          console.log(e)
         }, function (e) {
           // alert('Can not copy')
           console.log(e)
@@ -205,7 +205,12 @@ export default {
     openResultComparison(type){
       if(this.multipleSelection.length!==0){
         let ids = []
+        let taskIDs = []
         this.multipleSelection.forEach(item => {
+          taskIDs.push({
+            kpi_task_id:item.kpi_task_id,
+            perception_set_task_id:item.task_id?item.task_id:item.kpi_task_id
+          })
           ids.push(item.kpi_task_id)
         });
         if(type == 'keyIndicators'){
@@ -213,6 +218,7 @@ export default {
           this.keyIndicatorsProps.dialogVisible = true
         }else{
           this.objListProps.ids = ids
+          this.objListProps.taskIDs = taskIDs
           this.objListProps.dialogVisible = true
         }
       }else{

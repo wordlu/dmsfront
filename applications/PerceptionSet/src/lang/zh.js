@@ -36,7 +36,7 @@ export default {
     describe:'描述',
     cancel:'取消',
     PerceptualSetDetail:'感知集合详情',
-    PerceptualSceneDetail:'感知集合详情',
+    PerceptualSceneDetail:'感知场景详情',
     tips:'* 用时长输入格式：(1) 00:00:00 (时:分:秒)  (2) 1000 (直接输入秒数)',
     reduction:'还原',
     edit:'编辑',
@@ -476,7 +476,23 @@ export default {
     Begintimeoftest: "测试执行时间",
     Durationoftest: "测试执行时长",
 
-    export: "导出KPI"
+    export: "导出KPI",
+    All:'全部',
+    car:'汽车',
+    van:'面包车',
+    truck:"卡车",
+    motorcycle:"摩托车",
+    cyclist:"自行车",
+    pedestrian:"行人",
+
+    Car:'汽车',
+    Van:'面包车',
+    Truck:"卡车",
+    Motorcycle:"摩托车",
+    Cyclist:"自行车",
+    Tricycle:'自行车',
+    Pedestrian:"行人",
+
   },
   DocumentRetrieval: {
     File_directory_management: "数据层级信息展示",

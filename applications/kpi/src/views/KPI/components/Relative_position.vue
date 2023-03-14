@@ -3,7 +3,8 @@
     <!-- 全屏展示九宫格 -->
     <div class="wrap">
       <span class="spanBox" >
-        <el-radio-group v-model="tabPosition" size="mini" style="margin-bottom: 30px;">
+        <el-radio-group id="jggsx" v-model="tabPosition" size="mini" style="margin-bottom: 10px;">
+
           <el-radio-button label="all">{{$t('KPI_management.All')}}</el-radio-button>
           <el-radio-button label="car">{{$t('KPI_management.car')}}</el-radio-button>
           <el-radio-button label="van">{{$t('KPI_management.van')}}</el-radio-button>
@@ -13,19 +14,19 @@
           <el-radio-button label="pedestrian">{{$t('KPI_management.pedestrian')}}</el-radio-button>
         </el-radio-group>
         <!-- 筛选 -->
-        <el-checkbox-group v-model="checkList">
+        <el-checkbox-group id="jggcheck" v-model="checkList">
           <el-checkbox label="准确率">{{$store.getters.language === 'zh'?'准确率':'Precision'}}</el-checkbox>
           <el-checkbox label="召回率">{{$store.getters.language === 'zh'?'召回率':'Recall'}}</el-checkbox>
-          <el-checkbox label="TP"></el-checkbox>
-          <el-checkbox label="FP"></el-checkbox>
-          <el-checkbox label="FN"></el-checkbox>
+          <el-checkbox label="TP">TP、FP、FN</el-checkbox>
+          <!-- <el-checkbox label="FP"></el-checkbox>
+          <el-checkbox label="FN"></el-checkbox> -->
         </el-checkbox-group>
         <div id="realtive_position-label">
 
           <div v-for='(item,index) in tableData.data' :key="index">
             <el-row>
               <el-col :span="2" class="numcenter">
-                {{84-7*index}}
+                {{154-7*index}}
               </el-col>
               <el-col :span="22" class="table_content">
                 <el-col :span="4"  v-for='itemchildren in item' :key="'itemchildren'+index">
@@ -34,8 +35,10 @@
                     <span v-if="checkList.includes('准确率')"  ><br/></span>
                     <span v-if="checkList.includes('召回率')"  ><br/></span>
                     <span v-if="checkList.includes('TP')"><br/></span>
-                    <span v-if="checkList.includes('FP')"><br/></span>
-                    <span v-if="checkList.includes('FN')"><br/></span>
+                    <!-- <span v-if="checkList.includes('FP')"><br/></span>
+                    <span v-if="checkList.includes('FN')"><br/></span> -->
+                    <span v-if="checkList.includes('TP')"><br/></span>
+                    <span v-if="checkList.includes('TP')"><br/></span>
                   </div>
                   <div class="itembg" v-else  v-bind:class="{bgpink: itemchildren.frames_count&&(((itemchildren.precisions>0.95)?4:((itemchildren.precisions>0.9&&itemchildren.precisions<=0.95)?3:(((itemchildren.precisions>0.7&&itemchildren.precisions<=0.9)?2:(((itemchildren.precisions>0.5&&itemchildren.precisions<=0.7)?1:((itemchildren.precisions<=0.5)?1:(0))))))))+( (itemchildren.recall>0.95)?4:((itemchildren.recall>0.9&&itemchildren.recall<=0.95)?3:(((itemchildren.recall>0.7&&itemchildren.recall<=0.9)?2:(((itemchildren.recall>0.5&&itemchildren.recall<=0.7)?1:((itemchildren.recall<=0.5)?1:(0)))))))) )<3,
                   bgyellow:((((itemchildren.precisions>0.95)?4:((itemchildren.precisions>0.9&&itemchildren.precisions<=0.95)?3:(((itemchildren.precisions>0.7&&itemchildren.precisions<=0.9)?2:(((itemchildren.precisions>0.5&&itemchildren.precisions<=0.7)?1:((itemchildren.precisions<=0.5)?1:(0))))))))+( (itemchildren.recall>0.95)?4:((itemchildren.recall>0.9&&itemchildren.recall<=0.95)?3:(((itemchildren.recall>0.7&&itemchildren.recall<=0.9)?2:(((itemchildren.recall>0.5&&itemchildren.recall<=0.7)?1:((itemchildren.recall<=0.5)?1:(0)))))))) )>=3)&&(((itemchildren.precisions>0.95)?4:((itemchildren.precisions>0.9&&itemchildren.precisions<=0.95)?3:(((itemchildren.precisions>0.7&&itemchildren.precisions<=0.9)?2:(((itemchildren.precisions>0.5&&itemchildren.precisions<=0.7)?1:((itemchildren.precisions<=0.5)?1:(0))))))))+( (itemchildren.recall>0.95)?4:((itemchildren.recall>0.9&&itemchildren.recall<=0.95)?3:(((itemchildren.recall>0.7&&itemchildren.recall<=0.9)?2:(((itemchildren.recall>0.5&&itemchildren.recall<=0.7)?1:((itemchildren.recall<=0.5)?1:(0)))))))) )<5,
@@ -47,8 +50,8 @@
                     <span v-if="checkList.includes('准确率')"  >{{$store.getters.language === 'zh'?'准确':'Precision'}}:<span v-bind:class="{ green: (itemchildren.precisions>=0.95), blue: (itemchildren.precisions>=0.7&&itemchildren.precisions<0.9), red: itemchildren.precisions<0.7}"><span v-if="itemchildren.precisions||itemchildren.precisions ==0">{{ Math.round((itemchildren.precisions+Number.EPSILON)*1000)/10}}%</span></span><br/></span>
                     <span v-if="checkList.includes('召回率')"  >{{$store.getters.language === 'zh'?'召回':'Recall'}}:<span v-bind:class="{ green: itemchildren.recall>=0.95, blue: (itemchildren.recall>=0.7&&itemchildren.recall<0.9), red: itemchildren.recall<0.7}"><span v-if="itemchildren.recall||itemchildren.recall ==0">{{ Math.round((itemchildren.recall+Number.EPSILON)*1000)/10}}%</span></span><br/></span>
                     <span v-if="checkList.includes('TP')">TP:{{itemchildren.tp}}<br/></span>
-                    <span v-if="checkList.includes('FP')">FP:{{itemchildren.fp}}<br/></span>
-                    <span v-if="checkList.includes('FN')">FN:{{itemchildren.fn}}</span>
+                    <span v-if="checkList.includes('TP')">FP:{{itemchildren.fp}}<br/></span>
+                    <span v-if="checkList.includes('TP')">FN:{{itemchildren.fn}}</span>
                   </div>
 
                 </el-col>
@@ -217,7 +220,23 @@ export default {
   width: 980px;
   // background: red;
   .spanBox{
-    width: 50%;
+    #jggsx{
+      width: 100%;
+      // text-align: center;
+      margin-left: 40px;
+      margin-bottom: -20px;
+    }
+    #jggcheck{
+      // text-align: center;
+      margin-left: 80px;
+      margin-bottom: 10px;
+    }
+    width: 100%;
+    // background-color: green;
+    // margin: auto;
+    // text-align: center;
+    margin-left: 40px;
+
   }
 }
 #realtive_position{
@@ -273,6 +292,7 @@ export default {
     // margin-bottom: 2px;
     // background: yellowgreen;
     border: solid gray 1px;
+    min-height: 60px;
 
 
   }

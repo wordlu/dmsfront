@@ -135,7 +135,7 @@ export default {
       tableData:[],
       total:0,
       paginationFrom:{
-        limit:10,
+        limit:50,
         offset:0,
         data_id:null
       },
@@ -193,7 +193,7 @@ export default {
   }
   .lost_frame{
     background: pink;
-    
+
   }
   .value_error{
     background: skyblue;

@@ -1,6 +1,57 @@
 <template>
   <div id="algorithmPerceptionToPerform">
     <!-- kpi及算法 -->
+    <!-- 查询 -->
+    <div class="seacch">
+      <el-card class="box-card">
+        <div slot="header" class="clearfix">
+          <!-- 查询 -->
+          <span>{{$t('KPI_management.search')}}</span>
+        </div>
+        <!-- 查询集合 -->
+        <el-form ref="search_params" :model="search_params" label-width="90px">
+          <el-row :gutter="0">
+            <!-- 集合任务ID -->
+            <el-col :span="8">
+              <el-form-item :label="$t('KPI_management.setTaskId')">
+                <el-input size="mini" v-model="search_params.computing_task_id"></el-input>
+              </el-form-item>
+            </el-col>
+            <!-- 训练任务ID -->
+            <el-col :span="8">
+              <el-form-item :label="'训练任务ID'">
+                <el-input size="mini" v-model="search_params.training_task_id"></el-input>
+              </el-form-item>
+            </el-col>
+            <!-- 日期 -->
+            <el-col :span="8">
+                <el-form-item :label="'时间'">
+                  <!-- clearable -->
+                  <el-date-picker
+                    v-model="search_params.twodate"
+                    type="daterange"
+                    clearable
+                    align="right"
+                    unlink-panels
+                    range-separator="至"
+                    start-placeholder="开始日期"
+                    end-placeholder="结束日期"
+                    format="yyyy-MM-dd"
+                    value-format="yyyy-MM-dd"
+                    :picker-options="pickerOptions">
+                  </el-date-picker>
+                </el-form-item>
+              </el-col>
+
+          </el-row>
+          <!-- 查询集合按钮 -->
+          <el-form-item id="searchPosition">
+            <el-button type="primary" size="mini" @click="get_perception_set_tasks_list()">{{$t('KPI_management.Query_scenario')}}</el-button>
+          </el-form-item>
+        </el-form>
+      </el-card>
+    </div>
+
     <el-card class="box-card">
       <div slot="header" class="clearfix">
         <span>{{$t('KPI_management.AlgorithmExecutionOfPreceptionDataset')}}</span>
@@ -147,8 +198,8 @@
                 : (scope.row.kpi_info.status=='Processing'? "进行中"
                 : (scope.row.kpi_info.status=='Finished' ? "完成"
                 : scope.row.kpi_info.status))) }} {{$t('KPI_management.Takes')}}
-                {{(scope.row.kpi_info.computing_time_s)?(scope.row.kpi_info.computing_time_s):$t('KPI_management.NoData')}}<span
-                  v-if="scope.row.kpi_info.computing_time_s">s</span>
+                {{(scope.row.kpi_info.computing_time_s)?(scope.row.kpi_info.computing_time_s.toFixed(2)):$t('KPI_management.NoData')}}
+                <span v-if="scope.row.kpi_info.computing_time_s">s</span>
               </div>
               {{$t('sceanrioBank.startTime')}}：{{ time(new Date(scope.row.kpi_info.start_time)) }}
               <!-- 下载算法结果  已完成 v-if="scope.row.kpi_info.report_add=='Finished'"-->
@@ -177,7 +228,8 @@
                 <div
                   :class="{Exception:(scope.row.generate_video_status=='Exception'),Finished:(scope.row.generate_video_status=='Finished'),Processing:(scope.row.generate_video_status=='Processing')}">
                   {{ ($store.getters.language == 'zh')?scope.row.generate_video_status_cn:scope.row.generate_video_status }} {{$t('KPI_management.Takes')}}
-                  {{scope.row.generate_video_computing_time_s }}s
+                  <!-- {{scope.row.generate_video_computing_time_s }}s -->
+                  {{(scope.row.generate_video_computing_time_s)?(scope.row.generate_video_computing_time_s.toFixed(2)):$t('KPI_management.NoData')}}s
                 </div>
                 {{$t('sceanrioBank.startTime')}}：{{ time(new Date(scope.row.generate_video_start_time)) }}
 
@@ -230,14 +282,6 @@
               <div v-else>
                 <span  v-if="!scope.row.ischildren"> {{$store.getters.language === 'zh'?'未开始':'created'}}</span>
               </div>
-
-
-
-
-
-
-
-
             </template>
           </el-table-column>
           <el-table-column :label="$store.getters.language === 'zh'?'操作':'Operation'" width="170" align="center">
@@ -253,7 +297,7 @@
         </el-table>
         <!-- 页码 -->
         <el-pagination @size-change="handleSizeChange" @current-change="handleCurrentChange" :current-page="currentPage"
-          :page-sizes="[10, 20, 30, 40]" :page-size="pageSize" layout="total, sizes, prev, pager, next, jumper"
+          :page-sizes="[50]" :page-size="pageSize" layout="total, sizes, prev, pager, next, jumper"
           :total="total">
         </el-pagination>
       </div>
@@ -313,11 +357,38 @@ export default {
   components: { keyIndicatorsVue , objListVue },
   data() {
     return {
+      pickerOptions: {
+          shortcuts: [{
+            text: '最近一周',
+            onClick(picker) {
+              const end = new Date();
+              const start = new Date();
+              start.setTime(start.getTime() - 3600 * 1000 * 24 * 7);
+              picker.$emit('pick', [start, end]);
+            }
+          }, {
+            text: '最近一个月',
+            onClick(picker) {
+              const end = new Date();
+              const start = new Date();
+              start.setTime(start.getTime() - 3600 * 1000 * 24 * 30);
+              picker.$emit('pick', [start, end]);
+            }
+          }, {
+            text: '最近三个月',
+            onClick(picker) {
+              const end = new Date();
+              const start = new Date();
+              start.setTime(start.getTime() - 3600 * 1000 * 24 * 90);
+              picker.$emit('pick', [start, end]);
+            }
+          }]
+        },
       PerceptionCollection_list_Data:[],//选中的感知集合
       tableHeight: (window.innerHeight - 30 - 180 - 49 - 20 - 32 - 86) < 400 ? 400 : window.innerHeight - 30 - 180 - 49 - 20 - 32 - 86,
       // tableHeight: window.innerHeight - 195, //表格高度
       currentPage: 1,
-      pageSize: 10,
+      pageSize: 50,
       total: 0,
       createTask: {
         dialogVisible: false
@@ -349,7 +420,10 @@ export default {
           { required: true, message: this.$t('KPI_management.Please_enter_the_set_name'), trigger: 'blur' },
           // { min: 3, max: 5, message: '长度在 3 到 5 个字符', trigger: 'blur' }
         ],
-      }
+      },
+      search_params:{
+        twodate:[]
+      }//搜索
     }
   },
   created() {
@@ -396,10 +470,17 @@ export default {
       // 计算页码
       let data={
         offset:(this.currentPage-1)*(this.pageSize),
-        limit:this.pageSize
+        limit:this.pageSize,
       }
+      if (this.search_params.twodate&&this.search_params.twodate[0]) {
+        data.ct_time_after=this.search_params.twodate[0]||undefined//开始
+        data.ct_time_before=this.search_params.twodate[1]||undefined//结束时间
+      }
+
+      const mergedObj = Object.assign(data, this.search_params);
+      mergedObj.twodate = undefined
       // 请求list
-      perception_set_tasks_list(data).then(res=>{
+      perception_set_tasks_list(mergedObj).then(res=>{
         // 查询所有感知集合KPI算法执行任务
         res.results.forEach(item => {
           item.hasChildren = true
@@ -448,8 +529,14 @@ export default {
       if(this.multipleSelection.length!==0){
         let ids = [],isNull=[]
         this.keyIndicatorsProps.taskIDs = []
+        this.objListProps.taskIDs = []
         for(let i=0;i<this.multipleSelection.length;i++){
           this.keyIndicatorsProps.taskIDs.push({
+            kpi_task_id:this.multipleSelection[i].kpi_info.kpi_task_id,
+            perception_set_task_id:this.multipleSelection[i].computing_task_id
+          })
+
+          this.objListProps.taskIDs.push({
             kpi_task_id:this.multipleSelection[i].kpi_info.kpi_task_id,
             perception_set_task_id:this.multipleSelection[i].computing_task_id
           })
@@ -476,7 +563,7 @@ export default {
             this.keyIndicatorsProps.dialogVisible = true
           }else{
             obj_List({
-              size:10,
+              size:50,
               page:1,
               kpi_task_id:ids
             }).then(res=>{

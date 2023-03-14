@@ -87,16 +87,16 @@ export default {
 			sceneGroupList:[],
 			value:'',
 			tableData:[],
-			pagesize:[10, 20, 30, 40],
+			pagesize:[50],
       total:0,
 			tableHeight: window.innerHeight * 0.85,
 			currentPage:1,
-			size:10,
+			size:50,
       pagination:{
         limit:1000,
         offset:0
       },
-	 
+
 		}
 	},
   computed:{

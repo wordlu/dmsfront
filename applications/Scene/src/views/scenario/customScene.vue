@@ -64,7 +64,7 @@
             @size-change="handleSizeChange"
             @current-change="handleCurrentChange"
             :current-page="currentPage"
-            :page-sizes="[10, 20, 30, 40]"
+            :page-sizes="[50]"
             :page-size="fromParams.limit"
             layout="total, sizes, prev, pager, next, jumper"
             style="margin-top:10px"
@@ -99,7 +99,7 @@ export default {
       },
       currentPage:1,
       fromParams:{
-        limit:10,
+        limit:50,
         offset:0
       },
       tableData:[],

@@ -20,8 +20,10 @@
         <span>{{$t('Resourcemanagement.RouteList')}}</span>
       </div>
       <div>
+        <!-- :data="tableData.slice((currentPage - 1) * pagesize, currentPage * pagesize)" -->
         <el-table
-          :data="tableData.slice((currentPage - 1) * pagesize, currentPage * pagesize)"
+
+          :data="tableData"
           :header-cell-style="{ background: '#eef1f6', color: '#606266' }"
           border
           :height="tableHeight"
@@ -57,15 +59,17 @@
         </el-table>
       </div>
       <!-- 分页 -->
-      <el-pagination
-        background
-        layout="prev, pager, next"
-        page-size:pagesize
-        current-page:currentPage
-        @current-change="handleCurrentChange"
-        :current-page="currentPage"
-        :total="total">
-        </el-pagination>
+      <!-- <el-pagination
+          background
+          layout="prev, pager, next"
+          page-size:pagesize
+          current-page:currentPage
+          @current-change="handleCurrentChange"
+          :current-page="currentPage"
+          :total="total">
+      </el-pagination> -->
+
+
       </el-card>
       <setRouter :setRouterTransmit='setTransmit' @getNewRouter="getNewRouter" v-if="setTransmit.dialogVisible" />
       <displayRoute :setDisplayTransmit='displayTransmit' v-if="displayTransmit.dialogVisible" />
@@ -81,7 +85,7 @@ export default {
   data(){
     return{
       tableData: [],
-      pagesize:10,
+      pagesize:9999,
       total:0,
       tableHeight: window.innerHeight * 0.82,
       currentPage:1,
@@ -98,6 +102,7 @@ export default {
     getRouterList().then(res=>{
       this.tableData = res.message
       this.total = res.message.length
+
     }).catch((err)=>{
       console.log(err)
     })

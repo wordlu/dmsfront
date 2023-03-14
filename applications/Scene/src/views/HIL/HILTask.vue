@@ -91,7 +91,7 @@
           @size-change="handleSizeChange"
           @current-change="handleCurrentChange"
           :current-page="currentPage"
-          :page-sizes="[20, 30, 40]"
+          :page-sizes="[50]"
           :page-size="page_size"
           layout="total, sizes, prev, pager, next, jumper"
           :total="total">
@@ -116,7 +116,7 @@ export default {
         dialogVisible:false
       },
       total:0,
-      page_size:20,
+      page_size:50,
       tableHeight:window.innerHeight - 50 - 36 - 49 - 40 - 32,
       tableData:[
         {

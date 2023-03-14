@@ -81,7 +81,7 @@
           @size-change="handleSizeChange"
           @current-change="handleCurrentChange"
           :current-page="currentPage"
-          :page-sizes="[15, 30, 45, 60]"
+          :page-sizes="[50]"
           :page-size="formInline.limit"
           layout="total, sizes, prev, pager, next, jumper"
           :total="total">
@@ -100,7 +100,7 @@ export default {
   data(){
     return{
       formInline: {
-        limit: 15,
+        limit: 50,
         offset: 0
       },
       total:0,
@@ -124,7 +124,7 @@ export default {
       let self = this
       this.$api['findAll']('collect_plan',this.formInline).then(res=>{
         self.tableData = res.data
-        self.total = res.count
+        self.total =  res.meta.pagination.count
       })
     },
     addsucceeded(){

@@ -90,18 +90,14 @@
                   <span v-for="(item,index) in JSON.parse(props.row.desc_str).f" :key="index">
                     {{item}} <a v-clipboard:copy="item" v-clipboard:success="onCopy" v-clipboard:error="onError" ><i id="copy" class="el-icon-document-copy"></i></a> <br />
                   </span>
-                  <!-- <button @click="copyToClip(JSON.parse(props.row.desc_str).f)">复制全部</button> -->
-
-                  <!-- {{ JSON.parse(props.row.desc_str).f.join('、') }} <br/> -->
-                  <!-- {{ JSON.parse(props.row.desc_str).ego }}<br/>
-                  {{ JSON.parse(props.row.desc_str).obj }} -->
                 </div>
                 <div v-if="props.row.node == 1">
                   <span>
-                    {{$t('sceanrioBank.file')}}(error/done/processing)：<span
+                    {{$t('sceanrioBank.file')}}(error/finshed/processing/created)：<span
                       style="color:red">{{props.row.error_items}}</span>/<span
                       style="color:green">{{props.row.done_items}}</span>/<span
-                      style="color:blue">{{props.row.processing_items}}</span>
+                      style="color:orange">{{props.row.processing_items}}</span>/<span
+                      style="color:blue">{{props.row.total_items-props.row.done_items-props.row.error_items-props.row.processing_items}}</span>
                   </span>
                   <span style="margin-left:15px">
                     {{$t('sceanrioBank.totalFiles')}}：<span style="">{{props.row.total_items}}</span>
@@ -180,7 +176,7 @@
         <!-- 移除非动态的表格 激光雷达数据解析 高精定位解析 CAN协议解析 时间戳同步 感知并发切包 感知识别 感知结果封装 -->
         </el-table>
         <el-pagination @size-change="handleSizeChange" @current-change="handleCurrentChange" :current-page="currentPage"
-          :page-sizes="[10, 20, 40, 60]" :page-size="formInline.limit" layout="total, sizes, prev, pager, next, jumper"
+          :page-sizes="[50]" :page-size="formInline.limit" layout="total, sizes, prev, pager, next, jumper"
           :total="total">
         </el-pagination>
       </div>
@@ -209,7 +205,7 @@ export default {
 
       },
       formInline: {
-        limit: 10,
+        limit: 50,
         offset: 0,
        // pipeline_name: this.config.pipeline_name,//获取流水线名称
       },
@@ -252,7 +248,7 @@ export default {
       value2: '',
       statusVal:'',
       tableData: [],
-      pagesize:10,
+      pagesize:50,
       total:0,
       currentPage:1,
       formInlinedate:null,

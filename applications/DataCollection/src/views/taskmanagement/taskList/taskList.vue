@@ -84,7 +84,7 @@
         currentRole: 'Tagginglist',
         value:'采集任务',
         tableData:[],
-        pagesize:10,
+        pagesize:50,
         total:0,
         // tableHeight: window.innerHeight * 0.88,
         currentPage:1,

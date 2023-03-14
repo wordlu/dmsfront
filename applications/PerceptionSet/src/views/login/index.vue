@@ -29,7 +29,6 @@
 </template>
 
 <script>
-import { Loading } from 'element-ui'
 import LangSelect from '@/components/LangSelect'
 import SocialSign from './components/SocialSignin'
 import md5 from 'js-md5';

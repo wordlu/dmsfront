@@ -9,16 +9,15 @@
 import mainApp from '@/App.vue'
 import layout from '@/layout'
 
-import tasks from '@/views/perceptionTraining/kpiAndalgorithm/index.vue'
-import algorithmalgorithm from '@/views/KPI/algorithm/index.vue'
-
-
+import trainingTaskList from '@/views/perceptionTraining/taskList/index.vue'
+import algorithmalgorithm from '@/views/perceptionTraining/algorithm/index.vue'
+import trainingParameterRegistry from '@/views/perceptionTraining/trainingParameterRegistry/index.vue'
 
 const Perception_trainingMgt = {
   path: '/PerceptionTraining',
   component: window.__POWERED_BY_QIANKUN__ ? mainApp : layout,
   name: 'perceptionTraining',
-  redirect: '/PerceptionTraining/algorithmalgorithm', //默认算法注册表
+  redirect: '/PerceptionTraining/algorithm', //默认算法注册表
   meta: {
     title: 'perceptionTraining',
     roles: ['研发','销售'],
@@ -26,18 +25,25 @@ const Perception_trainingMgt = {
   },
   children: [
     {
-      path: 'algorithmalgorithm',//算法注册表
+      path: 'algorithm',//算法注册表
       component: algorithmalgorithm,
-      name: 'algorithmalgorithm',
+      name: 'algorithm',
       hidden: false,
-      meta: { title: 'algorithmalgorithm', roles: ['研发','销售'], noCache: true }
+      meta: { title: 'algorithm', roles: ['研发','销售'], noCache: true }
     },
     {
       path: 'tasks',//执行算法和KPI
-      component: tasks,
-      name: 'tasks',
+      component: trainingTaskList,
+      name: 'trainingTaskList',
       hidden: false,
-      meta: { title: 'tasks', roles: ['研发','销售'], noCache: true }
+      meta: { title: 'trainingTaskList', roles: ['研发','销售'], noCache: true }
+    },
+    {
+      path: 'registry',//执行算法和KPI
+      component: trainingParameterRegistry,
+      name: 'registry',
+      hidden: false,
+      meta: { title: 'registry', roles: ['研发','销售'], noCache: true }
     },
   ]
 }

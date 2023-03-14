@@ -60,3 +60,22 @@ export function delete_rows(data) {
       data
   })
 }
+
+//删除前处理结果
+export function delete_preprocessing_results(data) {
+  let url = `/api/ld_dm/data_center/access_count/file/processing_results`
+  let matrix = data
+  matrix.forEach((item,index)=>{
+    if(index == 0){
+      url+=`?trip_id=${item}`
+    }else{
+      url+=`&trip_id=${item}`
+    }
+  })
+  console.log(url,'url')
+  return request({
+      url: url,
+      method: 'DELETE',
+      data
+  })
+}

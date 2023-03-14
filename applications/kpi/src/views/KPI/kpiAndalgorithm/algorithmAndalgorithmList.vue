@@ -7,11 +7,10 @@
       </div>
       <!-- 新增任务 -->
       <el-button type="primary" @click="openCreateBox" size="mini" style="margin-bottom:10px">
-          {{ $t('KPI_management.CreateTask')}}
+        {{ $t('KPI_management.CreateTask')}}
       </el-button>
       <el-button type="primary" size="mini" @click="openResultComparison('keyIndicators')" plain>{{ $t('KPI_management.IndexComparison')}}</el-button>
       <el-button type="primary" size="mini" @click="openResultComparison('objList')" plain>{{ $t('KPI_management.objectsComparison')}}</el-button>
-
       <!-- 列表 -->
       <div>
         <el-table :data="tableData" border style="width: 100%" @selection-change="handleSelectionChange">
@@ -68,7 +67,7 @@
                 : (scope.row.kpi_info.status=='Exception' ? $t('KPI_management.Exception')
                 : (scope.row.kpi_info.status=='Processing'? $t('KPI_management.Processing')
                 : (scope.row.kpi_info.status=='Finished' ? $t('KPI_management.Finished')
-                : scope.row.kpi_info.status))) }} {{ $t('KPI_management.Takes')}} {{(scope.row.kpi_info.computing_time_s)?(scope.row.kpi_info.computing_time_s):$t('KPI_management.NoData') }}<span v-if="scope.row.kpi_info.computing_time_s">s</span>
+                : scope.row.kpi_info.status))) }} {{ $t('KPI_management.Takes')}} {{(scope.row.kpi_info.computing_time_s)?(scope.row.kpi_info.computing_time_s.toFixed(2)):$t('KPI_management.NoData') }}<span v-if="scope.row.kpi_info.computing_time_s">s</span>
               </div>
               {{$t('sceanrioBank.startTime')}}：{{ time(new Date(scope.row.kpi_info.start_time))   }}
               <!-- 下载算法结果  已完成 v-if="scope.row.kpi_info.report_add=='Finished'"-->
@@ -100,7 +99,7 @@
                 <div
                   :class="{Exception:(scope.row.generate_video_status=='Exception'),Finished:(scope.row.generate_video_status=='Finished'),Processing:(scope.row.generate_video_status=='Processing')}">
                   {{ ($store.getters.language == 'zh')?scope.row.generate_video_status_cn:scope.row.generate_video_status }} {{$t('KPI_management.Takes')}}
-                  {{scope.row.generate_video_computing_time_s }}s
+                  {{(scope.row.generate_video_computing_time_s)?(scope.row.generate_video_computing_time_s.toFixed(2)):$t('KPI_management.NoData')}}s
                 </div>
                 {{$t('sceanrioBank.startTime')}}：{{ time(new Date(scope.row.generate_video_start_time)) }}
 
@@ -132,7 +131,7 @@
         </el-table>
         <!-- 页码 -->
         <el-pagination @size-change="handleSizeChange" @current-change="handleCurrentChange" :current-page="currentPage"
-          :page-sizes="[10, 20, 30, 40]" :page-size="pageSize" layout="total, sizes, prev, pager, next, jumper"
+          :page-sizes="[50]" :page-size="pageSize" layout="total, sizes, prev, pager, next, jumper"
           :total="total">
         </el-pagination>
         <!-- @getListRefresh='getList' -->
@@ -201,7 +200,7 @@ export default {
     return {
       // tableHeight: window.innerHeight - 195, //表格高度
       currentPage: 1,
-      pageSize: 10,
+      pageSize: 50,
       total: 0,
       createTask: {
         dialogVisible: false
@@ -211,7 +210,9 @@ export default {
         dialogVisible: false
       },
       objListProps:{
-        dialogVisible: false
+        dialogVisible: false,
+        ids:null,
+        taskIDs:[]
       },
       multipleSelection:[],
       tableData: [
@@ -307,7 +308,6 @@ export default {
         type: 'error'
       })
     },
-    // 剪切板
     copyToClip(value) {
       let _this = this
       // 等待数据写入label
@@ -333,8 +333,13 @@ export default {
       if(this.multipleSelection.length!==0){
         let ids = [],isNull=[]
         this.keyIndicatorsProps.taskIDs = []
+        this.objListProps.taskIDs = []
         for(let i=0;i<this.multipleSelection.length;i++){
           this.keyIndicatorsProps.taskIDs.push({
+            kpi_task_id:this.multipleSelection[i].kpi_info.kpi_task_id,
+            perception_set_task_id:this.multipleSelection[i].computing_task_id
+          })
+          this.objListProps.taskIDs.push({
             kpi_task_id:this.multipleSelection[i].kpi_info.kpi_task_id,
             perception_set_task_id:this.multipleSelection[i].computing_task_id
           })
@@ -359,7 +364,7 @@ export default {
             this.keyIndicatorsProps.dialogVisible = true
           }else{
             obj_List({
-              size:10,
+              size:50,
               page:1,
               kpi_task_id:ids
             }).then(res=>{

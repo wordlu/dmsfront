@@ -20,19 +20,6 @@
         </div>
       </el-col>
     </el-row>
-
-    <!-- <div class="dashboard-task-list">
-      <el-card class="box-card">
-        <div slot="header" class="clearfix">
-          <span><b>{{$t('Labelling.TaskStatistics')}}</b></span>
-          <el-tabs v-model="activeName" @tab-click="handleClick">
-            <el-tab-pane label="采集任务" name="first"><tagginglist /></el-tab-pane> -->
-            <!-- <el-tab-pane label="采集计划" name="second"><scenariolist /></el-tab-pane> -->
-            <!-- <el-tab-pane :label="$t('Labelling.LabellingTask')" name="third"><labellinglist /></el-tab-pane> -->
-          <!-- </el-tabs>
-        </div>
-      </el-card>
-    </div> -->
   </div>
 </template>
 
@@ -101,7 +88,7 @@ export default {
     return {
       activeName: 'first',
       tableData:[],
-      page_size:10,
+      page_size:50,
       total:0,
       tableHeight: window.innerHeight * 0.75,
       currentPage:1,
@@ -199,7 +186,7 @@ export default {
         self.TimeChart.data = []
         self.Average_speedChart.data = []
         self.TimeChart.available_time = []
-        
+
 
         self.TotalObj = res.total_info[0]
         self.TotalObj.TotalAverage_speed = res.total_info[0].total_average_speed

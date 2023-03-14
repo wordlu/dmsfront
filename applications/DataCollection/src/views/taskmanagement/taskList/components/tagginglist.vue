@@ -6,7 +6,7 @@
       border
       :header-cell-style="{ background: '#eef1f6', color: '#606266' }"
       style="width:100%">
-      
+
       <!-- <el-table-column
         fixed
         label="State"
@@ -70,7 +70,7 @@ export default {
   data(){
     return{
       tableData:[],
-      pagesize:10,
+      pagesize:50,
       total:0,
       tableHeight: window.innerHeight * 0.57,
       currentPage:1,

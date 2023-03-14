@@ -6,7 +6,7 @@
         <span>{{$t('new.tripTIPS')}}</span>
       </div>
       <div>
-        
+
         <el-descriptions class="margin-top" :column="3" size="mini" border v-if="isShow">
           <el-descriptions-item>
             <template slot="label">
@@ -25,7 +25,7 @@
             <span v-if="!isEidet">
               <!-- {{labelData.environment_scene_tree_ids}} -->
               <span v-for="(item,index) in labelData.environment_scene_tree_ids" :key="index">
-                {{ lang == 'zh'?item.name:item.code_name }} 
+                {{ lang == 'zh'?item.name:item.code_name }}
                 <span v-if="index !== labelData.environment_scene_tree_ids.length-1">,</span>
               </span>
             </span>
@@ -335,7 +335,7 @@
             </template>
             {{storage_path.path_prefix_offline}}
           </el-descriptions-item>
-        
+
           <el-descriptions-item>
             <template slot="label">
               <i class="el-icon-mobile-phone"></i>
@@ -380,7 +380,7 @@
             <span v-if="!isEidet">
               <!-- {{labelData.environment_scene_tree_ids}} -->
               <span v-for="(item,index) in labelData.environment_scene_tree_ids" :key="index">
-                {{ lang == 'zh'?item.name:item.code_name }} 
+                {{ lang == 'zh'?item.name:item.code_name }}
                 <span v-if="index !== labelData.environment_scene_tree_ids.length-1">,</span>
               </span>
             </span>
@@ -618,7 +618,7 @@
             <span v-if="!isEidet">
               <!-- {{labelData.environment_scene_tree_ids}} -->
               <span v-for="(item,index) in labelData.environment_scene_tree_ids" :key="index">
-                {{ lang == 'zh'?item.name:item.code_name }} 
+                {{ lang == 'zh'?item.name:item.code_name }}
                 <span v-if="index !== labelData.environment_scene_tree_ids.length-1">,</span>
               </span>
             </span>
@@ -861,7 +861,7 @@
           @size-change="handleSizeChange"
           @current-change="handleCurrentChange"
           :current-page="currentPage"
-          :page-sizes="[10, 20, 30, 40]"
+          :page-sizes="[50]"
           :page-size="formInline.limit"
           layout="total, sizes, prev, pager, next, jumper"
           :total="total">
@@ -895,9 +895,9 @@
     <dataQualit :dataQualityProps="dataQualityProps" v-if="dataQualityProps.dialogVisible"/>
     <exportFileVue :exportFileProps="exportFileProps" v-if="exportFileProps.dialogVisible"/>
     <cutBagVue :cutBagProps="cutBagProps" v-if="cutBagProps.dialogVisible"/>
-    <setTripStorageStatusVue 
-      @editTripStorageStatus="editTripStorageStatus" 
-      :setTripStorageStatusProps="setTripStorageStatusProps" 
+    <setTripStorageStatusVue
+      @editTripStorageStatus="editTripStorageStatus"
+      :setTripStorageStatusProps="setTripStorageStatusProps"
       v-if="setTripStorageStatusProps.dialogVisible"
     />
     <setFileStorageStatusVue @getFIleList="getFIleList" :setFileStorageStatusProps="setFileStorageStatusProps" v-if="setFileStorageStatusProps.dialogVisible"/>
@@ -1015,7 +1015,7 @@ export default {
       fileList:[],
       multipleSelection:[],
       formInline:{
-        limit:10,
+        limit:50,
         offset:0
       },
       RegistrationProps:{
@@ -1129,7 +1129,7 @@ export default {
     selectScene(){
       this.sceneTreeProps.ids = this.labelData.ids
       this.sceneTreeProps.dialogVisible = true
-    },  
+    },
     openFileStorageStatusVue(){
       if(this.setFileStorageStatusProps.file_ids.length > 0){
         this.setFileStorageStatusProps.dialogVisible = true
@@ -1153,7 +1153,7 @@ export default {
     hasURL(res){
       if(res["map_url"] !== null){
         this.activeNames.push('1')
-      } 
+      }
       if(res["camera_video_url"]){
         this.activeNames.push('2')
       }
@@ -1750,7 +1750,7 @@ export default {
     font-weight: 500;
   }
  }
- 
+
   // .el-table:hover{
   //   background: #F56C6C!important;
   // }

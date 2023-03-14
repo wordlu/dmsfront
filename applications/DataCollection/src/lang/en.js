@@ -200,6 +200,7 @@ export default {
     Storage_status:'Storage status',
     All_source_systems:'All source systems',
     no_delete_permission:'Cannot save because you do not have permission to delete online data.',
+    no_delete_permission_2:'you do not have permission to delete online data.',
     Export_succeeded:'Export succeeded',
     Files_to_be_exported_or_all_are_not_checked:'Files to be exported or all are not checked',
     true:'true',
@@ -225,11 +226,15 @@ export default {
     Files:'files',// 文件复数
     filter:'filter',
     Delete_failed:"Delete failed",
+    please_input_Offline_address_prefix:"please input Offline address prefix",
     You_have_not_selected_the_trip_to_delete:'You have not selected the trip to delete',
     Please_fill_in_the_perceptual_collection_name:"Please fill in the perceptual collection name",
     non_field_errors_please_input:'non_field_errors please input',
     One_storage_state_must_be_checked:"One storage state must be checked",
-    Trip_status_modification_rules:"Error: For Editing.All Trips must have same storage status can be selected. Please check your selection and try again."
+    Trip_status_modification_rules:"Error: For Editing.All Trips must have same storage status can be selected. Please check your selection and try again.",
+    Delete_preprocessing_results:"Delete preprocessing results",
+    Warning:"Warning",
+    Are_you_sure_to_delete:"Are you sure to delete?",
   },
   trip:{
     CutBagNotes:`Notes: You can specify the CSV or JSON file 

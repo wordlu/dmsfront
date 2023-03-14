@@ -117,10 +117,12 @@ export default {
               }else{
                 this.$emit('register_file',false)
               }
+
+              // 移除 message: `<strong>${this.$t('aware.Registration_Information')} <br> ${this.$t('aware.Number_of_updated_files')}： ${res.add_count} <br> ${this.$t('aware.Number_of_deleted_files')}：${res.delete_count} </strong>`,
               this.$notify({
               title: this.$t('sceanrioBank.success'),
               dangerouslyUseHTMLString:true,
-              message: `<strong>${this.$t('aware.Registration_Information')} <br> ${this.$t('aware.Number_of_updated_files')}： ${res.add_count} <br> ${this.$t('aware.Number_of_deleted_files')}：${res.delete_count} </strong>`,
+              message: `<strong>${this.$t('aware.Registration_Information')} <br>  </strong>`,
               type: 'success'
               });
               this.RegistrationProps.dialogVisible = false

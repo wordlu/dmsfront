@@ -141,7 +141,7 @@
       @size-change="handleSizeChange"
       @current-change="handleCurrentChange"
       :current-page="currentPage"
-      :page-sizes="[10, 20, 30, 40]"
+      :page-sizes="[50]"
       :page-size="page_size"
       layout="total, sizes, prev, pager, next, jumper"
       :total="total">
@@ -199,7 +199,7 @@ export default {
       value2: '',
       statusVal:'',
       tableData: [],
-      page_size:10,
+      page_size:50,
       total:0,
       currentPage:1
     }

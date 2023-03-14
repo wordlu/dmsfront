@@ -441,7 +441,7 @@ export default {
       comprehensive_data:[],
       cut_in_objectsData:[],
       tabActive:'',
-      pagesize:10,
+      pagesize:50,
       total:0,
       tableHeight: window.innerHeight * 0.75,
       currentPage:1,

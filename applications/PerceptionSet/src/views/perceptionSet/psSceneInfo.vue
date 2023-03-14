@@ -40,7 +40,7 @@
               <span v-if="!isEidet">
                 {{labelData.trip_id}}
               </span>
-              <el-input-number v-model.trim="ruleForm.trip_id" :step="1" :min="0" size="mini" v-else></el-input-number>
+              <el-input-number v-model.trim="ruleForm.trip_id" :min="0" :step="1" size="mini" v-else></el-input-number>
             </span>
           </el-descriptions-item>
 
@@ -105,9 +105,15 @@
                 {{item}} <span v-if="index < labelData.names.length-1">,</span>
               </span>
             </span>
-            <el-input size="mini" v-model.trim="ruleForm.names" disabled :placeholder="$t('aware.Please_select_scenario')" style="width:420px" v-else>
-              <el-button slot="append" icon="el-icon-search" @click="selectScene()"></el-button>
-            </el-input>
+            <span style="display:flex" v-else>
+              <b style="color:red;margin-right:5px">
+                *
+              </b>
+              <el-input size="mini" v-model.trim="ruleForm.names" disabled :placeholder="$t('aware.Please_select_scenario')" style="width:420px">
+                <el-button slot="append" icon="el-icon-search" @click="selectScene()"></el-button>
+              </el-input>
+            </span>
+            
           </el-descriptions-item>
 
           <el-descriptions-item>
@@ -135,7 +141,7 @@
           <el-descriptions-item>
             <template slot="label">
               <i class="el-icon-location-outline"></i>
-              <!-- 描述 -->  
+              <!-- 描述 -->
               {{$t('aware.describe')}}
             </template>
             <span v-if="!isEidet">
@@ -256,7 +262,7 @@
           @size-change="handleSizeChange"
           @current-change="handleCurrentChange"
           :current-page="currentPage"
-          :page-sizes="[10, 20, 30, 40]"
+          :page-sizes="[50]"
           :page-size="formInline.limit"
           layout="total, sizes, prev, pager, next, jumper"
           :total="total">
@@ -375,7 +381,7 @@ export default {
       fileList:[],
       multipleSelection:[],
       formInline:{
-        limit:10,
+        limit:50,
         offset:0
       },
       RegistrationProps:{
@@ -433,6 +439,7 @@ export default {
   },
   methods:{
     getSceneInfo(){
+      console.log(parseInt(this.$route.params.id))
       get_perception_scene_info(parseInt(this.$route.params.id)).then(res=>{
         this.labelData = res
         let names = [],tags=[]
@@ -474,6 +481,12 @@ export default {
           label_content_ids:label_content_ids,
           label_content_names:label_content_names.toString()
         }
+        if(this.labelData.trip_id == null){
+          delete this.ruleForm.trip_id
+        }
+        if(this.ruleForm.scene_id == null){
+          delete this.ruleForm.scene_id
+        }
       })
     },
     selectLabel(){
@@ -495,7 +508,7 @@ export default {
     getalgorithm(){
     },
     selectScene(){
-      
+
       this.sceneTreeProps.ids = this.labelData.tags
       this.sceneTreeProps.dialogVisible = true
     },
@@ -535,7 +548,7 @@ export default {
           n == 'SCENARIO_EXPORT'?'scenario export':''
         return name
       }
-      
+
     },
     tableRowClassName({row, rowIndex}) {
       if(row.is_exists == 0){
@@ -593,6 +606,12 @@ export default {
             names:names,
             tags:tags
           }
+          if(this.labelData.trip_id == null){
+            delete this.ruleForm.trip_id
+          }
+          if(this.ruleForm.scene_id == null){
+            delete this.ruleForm.scene_id
+          }
         })
       }
       this.importLogsProps.dialogVisible = true
@@ -624,6 +643,12 @@ export default {
           scene_id:this.labelData.scene_id == ''?null:this.labelData.scene_id,
           names:names,
           tags:tags
+        }
+        if(this.labelData.trip_id == null){
+          delete this.ruleForm.trip_id
+        }
+        if(this.ruleForm.scene_id == null){
+          delete this.ruleForm.scene_id
         }
       })
     },
@@ -783,6 +808,12 @@ export default {
         label_content_ids:this.labelData.label_content_ids,
         label_content_names:this.labelData.label_content_names
       }
+      if(this.labelData.trip_id == null){
+        delete this.ruleForm.trip_id
+      }
+      if(this.ruleForm.scene_id == null){
+        delete this.ruleForm.scene_id
+      }
       this.$forceUpdate()
     },
     selectChanged(){
@@ -794,6 +825,14 @@ export default {
       this.isEidet = true
     },
     editPsInfoOk(){
+      if(this.ruleForm.tags.length == 0){
+        this.$confirm(this.$t('aware.Please_select_scenario'), this.$t('aware.Tips'), {
+          confirmButtonText: this.$t('aware.confirm'),
+          showCancelButton:true,
+          type: 'warning'
+        })
+        return;
+      }
       this.editName=this.$t('aware.edit')+' Trip'
       this.editType='primary'
       let options = JSON.parse(JSON.stringify(this.ruleForm))
@@ -811,7 +850,7 @@ export default {
       ps_scene_put(options,parseInt(this.$route.params.id)).then(res=>{
         this.$notify({
           title: this.$t('sceanrioBank.success'),
-          message:this.$t('sceanrioBank.editSuccess'),
+          message:this.$t('aware.editSuccess'),
           type: 'success'
         });
         this.isEidet = false
@@ -858,8 +897,13 @@ export default {
             label_content_ids:label_content_ids,
             label_content_names:label_content_names.toString()
           }
+          if(this.labelData.trip_id == null){
+            delete this.ruleForm.trip_id
+          }
+          if(this.ruleForm.scene_id == null){
+            delete this.ruleForm.scene_id
+          }
         })
-
       }).catch((err)=>{
         this.$notify({
           title: this.$t('cutIn.warning'),

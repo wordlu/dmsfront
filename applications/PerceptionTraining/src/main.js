@@ -49,6 +49,9 @@ import actions from './actions/actions'  // 多语言切换
 import VueClipboard from 'vue-clipboard2'
 Vue.use(VueClipboard)
 
+import TreeTable from 'vue-table-with-tree-grid'
+Vue.component('tree-table', TreeTable)
+
 // import singleSpaVue from "single-spa-vue";
 
 // 视频播放组件

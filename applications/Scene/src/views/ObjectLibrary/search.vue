@@ -167,7 +167,7 @@
           </el-checkbox-group>
 
           <el-pagination style="margin-top:10px" @size-change="handleSizeChange" @current-change="handleCurrentChange"
-            :current-page="currentPage" :page-sizes="[10, 20, 30, 40]" :page-size="10"
+            :current-page="currentPage" :page-sizes="[50]" :page-size="10"
             layout="total, sizes, prev, pager, next, jumper" :total="total">
           </el-pagination>
         </template>
@@ -218,7 +218,7 @@ export default {
       options:[],
       pickerOptions:[],
       searchFrom:{
-        limit:10,
+        limit:50,
         offset:0
       },
       checkAll: false,
@@ -227,7 +227,7 @@ export default {
       isIndeterminate: true,
       currentPage:1,
       total:0,
-      pageSize:10,
+      pagesize:50,
       ImportObjLibProps:{
         dialogVisible: false,
         obj_ids:[]

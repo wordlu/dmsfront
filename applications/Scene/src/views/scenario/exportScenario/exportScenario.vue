@@ -86,13 +86,13 @@ export default {
 	data(){
 		return{
 			tableData:[],
-			pagesize:10,
+			pagesize:50,
       total:0,
       currentPage:1,
 			input:'',
 			total:0,
       pagination:{
-        limit:10,
+        limit:50,
         offset:0
       },
 			createdTransmit:{

@@ -55,7 +55,7 @@ export default {
   },
   data(){
     return{
-        pageSize:10,
+        pagesize:50,
         currentPage:1
 
     }

@@ -158,7 +158,7 @@ export default {
     return {
       annotationTaskModularShow:false,
       tableData: [],
-      pagesize:10,
+      pagesize:50,
       total:0,
       tableHeight: window.innerHeight * 0.625,
       currentPage:1,
