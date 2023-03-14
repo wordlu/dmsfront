@@ -3,6 +3,12 @@
     <el-card class="box-card">
         <div slot="header" class="clearfix">
             <!-- <span>查询感知集合</span> -->
+
+
+
+
+
+            
             <span>{{$t('aware.QueryAwareSet')}}</span>
         </div>
         <div>
