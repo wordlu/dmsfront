@@ -1,6 +1,7 @@
 import { login, logout, getInfo,ResetToken, counters } from '@/api/user'
 import { getToken, setToken, removeToken } from '@/utils/auth'
 import router, { resetRouter } from '@/router'
+import Cookies from 'js-cookie'
 import axios from 'axios';
 
 const state = {
@@ -62,25 +63,23 @@ const actions = {
         ,department:department
       }).then(response => {
         const data = response
-        sessionStorage.setItem('SET_SYSTEM_PREFIX',ststemPrefix)
+        Cookies.set('SET_SYSTEM_PREFIX', ststemPrefix)
         //获取权限信息存入本地
-        sessionStorage.setItem('roles',JSON.stringify({roles:data.functions}))
-        const roles= sessionStorage.getItem('roles')
-        sessionStorage.setItem('name',data.name)
-        sessionStorage.setItem('creater_id',data.creater_id)
+        localStorage.setItem('roles', JSON.stringify({roles:data.functions}))
+        const roles= localStorage.getItem('roles')
+        Cookies.set('name', data.name)
+        Cookies.set('creater_id', data.creater_id)
         //获取token
-        sessionStorage.setItem('Token', data.token)
-        sessionStorage.setItem('update_time',data.update_time)
-        sessionStorage.setItem('refresh_token', data.refresh_token)
-        
-        sessionStorage.setItem('USER_ID',data.id)
+        Cookies.set('Token', data.token)
+        Cookies.set('update_time', data.update_time)
+        Cookies.set('refresh_token', data.refresh_token)
+        Cookies.set('USER_ID', data.id)
         //同步到全局变量
         commit('SET_ROLES', JSON.parse(roles))
         commit('SET_TOKEN', data.token)
         resolve(JSON.parse(roles))
       }).catch(error => {
         reject(error)
-
       })
     })
   },
@@ -99,8 +98,8 @@ const actions = {
   // 获取用户信息
   getInfo({ commit, state }) {
     return new Promise((resolve, reject) => {
-      commit('SET_ROLES', sessionStorage.getItem('roles'))
-      resolve(sessionStorage.getItem('roles'))
+      commit('SET_ROLES', localStorage.getItem('roles'))
+      resolve(localStorage.getItem('roles'))
       // getInfo({token:state.token}).then(response => {
       //   const data = response
       //   const roles = data.route
@@ -119,12 +118,10 @@ const actions = {
       // logout(state.token).then(() => {
         commit('SET_TOKEN', '')
         commit('SET_ROLES', [])
-        sessionStorage.removeItem('Token')
-        sessionStorage.removeItem('refresh_token')
-        sessionStorage.clear();
+        Cookies.remove('Token')
+        Cookies.remove('refresh_token')
         resetRouter()
         dispatch('tagsView/delAllViews', null, { root: true })
-
         resolve('logout')
       // }).catch(error => {
       //   reject(error)
@@ -138,20 +135,18 @@ const actions = {
       login({ refresh_token: refresh_token }).then(async response => {
         const data = response
         //获取权限信息存入本地
-        sessionStorage.setItem('roles',JSON.stringify({roles:data.functions}))
-        const roles= sessionStorage.getItem('roles')
-        sessionStorage.setItem('name',data.name)
-        sessionStorage.setItem('creater_id',data.creater_id)
+        localStorage.setItem('roles',JSON.stringify({roles:data.functions}))
+        const roles= localStorage.getItem('roles')
+        Cookies.set('name',data.name)
+        Cookies.set('creater_id',data.creater_id)
         //获取token
-        sessionStorage.setItem('Token', data.token)
-        sessionStorage.setItem('update_time',data.update_time)
-        sessionStorage.setItem('refresh_token', data.refresh_token)
-        // sessionStorage.setItem('SET_SYSTEM_ID',system)
+        Cookies.set('Token', data.token)
+        Cookies.set('update_time',data.update_time)
+        Cookies.set('refresh_token', data.refresh_token)
         //同步到全局变量
         commit('SET_ROLES', JSON.parse(roles))
         commit('SET_TOKEN', data.token)
         resolve(JSON.parse(roles))
-        // location.reload()
       }).catch(error => {
         reject(error)
       })
@@ -160,9 +155,9 @@ const actions = {
   // dynamically modify permissions
   changeRoles({ commit, dispatch }) {
     return new Promise(async resolve => {
-      await dispatch('resetToken',sessionStorage.getItem('refresh_token'))
+      await dispatch('resetToken',Cookies.get('refresh_token'))
 
-      const roles = sessionStorage.getItem('roles')
+      const roles = localStorage.getItem('roles')
 
       resetRouter()
 
@@ -183,7 +178,7 @@ const actions = {
     return new Promise(async (resolve,reject) => {
       axios('/front_end_configure/').then(res=>{
         commit('SET_WEB_CONFIGURE', res.data)
-        sessionStorage.setItem('WEB_CONFIGURE',JSON.stringify(res.data))
+        Cookies.set('WEB_CONFIGURE',JSON.stringify(res.data))
         resolve(res.data)
       }).catch(error => {
         reject(error)

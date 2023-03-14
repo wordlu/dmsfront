@@ -1,9 +1,10 @@
 import axios from 'axios'
 import store from '@/store'
+import Cookies from 'js-cookie'
 
 let SET_SYSTEM_PREFIX = ''
-if(sessionStorage.getItem('SET_SYSTEM_PREFIX')){
-  SET_SYSTEM_PREFIX = sessionStorage.getItem('SET_SYSTEM_PREFIX')
+if(Cookies.get('SET_SYSTEM_PREFIX')){
+  SET_SYSTEM_PREFIX = Cookies.get('SET_SYSTEM_PREFIX')
 }
 
 const JsonApiService = axios.create({
@@ -16,7 +17,7 @@ const JsonApiService = axios.create({
 })
 
 JsonApiService.interceptors.request.use( config => {
-  let token = sessionStorage.getItem('Token');
+  let token = Cookies.get('Token');
   //set token and language
   if(token){
     // token
@@ -41,8 +42,8 @@ JsonApiService.interceptors.response.use(
     const res = (error.response || {}).data || {};
     const message = res.code ? res.message : res.errors ? res.errors:error.message;
     if(error == 'Error: Request failed with status code 401'){
-      if(sessionStorage.getItem('refresh_token')){
-        await store.dispatch('operation/resetToken',sessionStorage.getItem('refresh_token')).then(() => {
+      if(Cookies.get('refresh_token')){
+        await store.dispatch('operation/resetToken',Cookies.get('refresh_token')).then(() => {
           console.log('重新登录了')
         })
       }else{

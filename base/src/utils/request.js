@@ -1,6 +1,7 @@
 import axios from 'axios'
 import { Message , MessageBox } from 'element-ui'
 import store from '@/store'
+import Cookies from 'js-cookie'
 let resetTokenExpire = 0
 // create an axios instance
 const service = axios.create({
@@ -9,7 +10,7 @@ const service = axios.create({
 })
 
 service.interceptors.request.use( config => {
-  let token =  sessionStorage.getItem('Token');
+  let token =  Cookies.get('Token');
   if(token){
     config.headers.Authorization = token
   }
@@ -45,8 +46,8 @@ service.interceptors.response.use(
     const message = res.code ? res.message : error.message;
      console.log('err:' + error) // for debug
     if(error == 'Error: Request failed with status code 401'){
-      if(sessionStorage.getItem('refresh_token')){
-        await store.dispatch('operation/resetToken',sessionStorage.getItem('refresh_token')).then(() => {
+      if(Cookies.get('refresh_token')){
+        await store.dispatch('operation/resetToken',Cookies.get('refresh_token')).then(() => {
           console.log('重新登录了')
         })
       }else{

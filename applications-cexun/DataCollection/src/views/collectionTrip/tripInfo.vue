@@ -736,6 +736,7 @@ import Registration from './Registration.vue'
 import topicInfo from './topicInfo.vue'
 import importLogsVue from './importLogs.vue'
 import dataQualit from './dataQuality.vue'
+import Cookies from 'js-cookie'
 export default {
   components:{ Registration , topicInfo , importLogsVue , dataQualit},
   data(){
@@ -835,7 +836,7 @@ export default {
     }
   },
   created(){
-    let WEB_CONFIGURE = JSON.parse(sessionStorage.getItem('WEB_CONFIGURE'))
+    let WEB_CONFIGURE = JSON.parse(Cookies.get('WEB_CONFIGURE'))
     this.isShow = WEB_CONFIGURE.configurePermissions.functions[0].visible?WEB_CONFIGURE.configurePermissions.functions[0].visible:false
     trip_info(parseInt(this.$route.params.id)).then(res=>{
       this.labelData = res

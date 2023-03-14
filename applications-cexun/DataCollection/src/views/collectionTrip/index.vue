@@ -200,6 +200,7 @@ import { getParticipant , getVehicle , getArea } from '@/api/tagging'
 import { getDeviceCombinationList } from '@/api/resources'
 import { trip_list , trip_delete } from '@/api/trip'
 import addTripVue from './addTrip.vue'
+import Cookies from 'js-cookie'
 export default {
     components:{ addTripVue },
     data(){
@@ -238,7 +239,7 @@ export default {
       }
     },
     created(){
-      let WEB_CONFIGURE = JSON.parse(sessionStorage.getItem('WEB_CONFIGURE'))
+      let WEB_CONFIGURE = JSON.parse(Cookies.get('WEB_CONFIGURE'))
       this.isShow = WEB_CONFIGURE.configurePermissions.functions[0].visible?WEB_CONFIGURE.configurePermissions.functions[0].visible:false
       this.getTripList()
       getParticipant().then(res=>{

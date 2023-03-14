@@ -9,6 +9,7 @@
 import { constantRoutes } from '@/router'
 import Layout from '@/layout'
 import i18n from '@/lang'
+import Cookies from 'js-cookie'
 
 let localeData_route_zh = {
   route:{}
@@ -57,7 +58,7 @@ function hasRouterName(tmp,label){
  */
 //筛选异步路由
 export function filterAsyncRoutes(routes) {
-  let system = sessionStorage.getItem('SET_SYSTEM_PREFIX') == 'null'?'':sessionStorage.getItem('SET_SYSTEM_PREFIX')
+  let system = Cookies.get('SET_SYSTEM_PREFIX') == 'null'?'':Cookies.get('SET_SYSTEM_PREFIX')
   let res = []
   routes.roles.forEach(route => {
     const tmp = { ...route }

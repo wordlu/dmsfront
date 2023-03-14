@@ -22,6 +22,7 @@
 
 <script>
 import { addRoleGroupe } from '@/api/user'
+import Cookies from 'js-cookie'
 export default {
   props:{
     addRoleProps:{
@@ -32,7 +33,7 @@ export default {
     return{
       ruleForm: {
         name: '',
-        creater_id:sessionStorage.getItem('creater_id')
+        creater_id:Cookies.get('creater_id')
       },
       rules: {
         name: [

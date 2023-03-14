@@ -15,7 +15,7 @@ const service = axios.create({
 
 service.interceptors.request.use(
   config => {
-    let token = sessionStorage.getItem("Token");
+    let token = Cookies.get("Token");
     config.baseURL = process.env.VUE_APP_BASE_API
     if (token) {
       config.headers.Authorization = token;
@@ -69,8 +69,8 @@ service.interceptors.response.use(
     const message = res.code ? res.message : error.message;
     console.log(res.code,'res.code')
     if(error == `Error: Request failed with status code 401`){
-      if(sessionStorage.getItem('refresh_token')){
-        store.dispatch('user/resetToken',sessionStorage.getItem('refresh_token')).then(() => {
+      if(Cookies.get('refresh_token')){
+        store.dispatch('user/resetToken',Cookies.get('refresh_token')).then(() => {
           console.log('kpi 刷新')
           location.reload()
         })

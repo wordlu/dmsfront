@@ -182,6 +182,7 @@
 <script>
 import { data_source_system } from '@/api/trip'
 import { collection_file , sensor_type , scan_check_file , delete_files } from '@/api/file'
+import Cookies from 'js-cookie'
 export default {
   data(){
     return{
@@ -207,7 +208,7 @@ export default {
     },
   },
   created(){
-    let WEB_CONFIGURE = JSON.parse(sessionStorage.getItem('WEB_CONFIGURE'))
+    let WEB_CONFIGURE = JSON.parse(Cookies.get('WEB_CONFIGURE'))
     this.isShow = WEB_CONFIGURE.configurePermissions.functions[0].visible?WEB_CONFIGURE.configurePermissions.functions[0].visible:false
     this.getFIleList()
     data_source_system().then(res=>{

@@ -1,5 +1,6 @@
 import request from '@/utils/request'
-let system = sessionStorage.getItem('SET_SYSTEM_PREFIX') == 'null'?'':sessionStorage.getItem('SET_SYSTEM_PREFIX')
+import Cookies from 'js-cookie'
+let system = Cookies.get('SET_SYSTEM_PREFIX') == 'null'?'':Cookies.get('SET_SYSTEM_PREFIX')
 //采集里程及时长统计
 export function aqu_statis() {
   return request({

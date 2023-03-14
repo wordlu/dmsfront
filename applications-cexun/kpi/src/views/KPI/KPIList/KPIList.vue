@@ -116,6 +116,7 @@ import createKpi from '../createKPI/createKpi.vue'
 //结果对比-主要指标
 import keyIndicatorsVue from '../components/keyIndicators.vue'
 import objListVue from '../components/objList.vue'
+import Cookies from 'js-cookie'
 
 export default {
   components: { createKpi , keyIndicatorsVue , objListVue },
@@ -147,7 +148,7 @@ export default {
     }
   },
   created() {
-    let WEB_CONFIGURE = JSON.parse(sessionStorage.getItem('WEB_CONFIGURE'))
+    let WEB_CONFIGURE = JSON.parse(Cookies.get('WEB_CONFIGURE'))
     this.Comparison_type_SHOW = WEB_CONFIGURE.configurePermissions.functions[4].visible;
   },
   mounted() {

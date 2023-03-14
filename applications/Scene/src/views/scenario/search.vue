@@ -256,6 +256,7 @@ import exportScenario from './exportScenario/exportScenario'
 import {  search_sce, searchList , simple_info , custom_search_scene_info  } from '@/api/scenario'
 import Dialog from './scenarioSearch/dialog'
 import createCustomSceneVue from './createCustomScene/createCustomScene.vue'
+import Cookies from 'js-cookie'
 export default {
   components: { SearchDatas, exportScenario, Dialog , createCustomSceneVue },
 	data(){
@@ -422,7 +423,7 @@ export default {
     // }).catch(err => {
     //   console.log(err);
     // })
-    let WEB_CONFIGURE = JSON.parse(sessionStorage.getItem('WEB_CONFIGURE'))
+    let WEB_CONFIGURE = JSON.parse(Cookies.get('WEB_CONFIGURE'))
     this.envisShow = WEB_CONFIGURE.configurePermissions.functions[2].visible;
     this.objisShow = WEB_CONFIGURE.configurePermissions.functions[2].visible;
     this.transmit.type=this.value

@@ -106,7 +106,7 @@ import increaseNewUser from './increaseNewUser.vue'
 import { getRoleItem , deleteRoleGroupes , putRoleGroupes , getAllfunctions , putRolebondfunction , putRoleunbondfunction , putunbond_user } from '@/api/user'
 import store from '@/store'
 import { watch } from 'fs'
-
+import Cookies from 'js-cookie'
 export default {
   components:{
     increaseNewUser
@@ -296,12 +296,11 @@ export default {
         })
         if(data.children){
           data.children.forEach(async(item,index)=>{
-            await store.dispatch('operation/resetToken',sessionStorage.getItem('refresh_token')).then(async() => {
+            await store.dispatch('operation/resetToken',Cookies.get('refresh_token')).then(async() => {
               await putRoleunbondfunction({
                 role_id:this.$route.params.id,
                 function_id:item.id
               }).catch((err)=>{
-                console.log(err,'执行到这了')
                 putRoleunbondfunction({
                   role_id:this.$route.params.id,
                   function_id:c_item.id
