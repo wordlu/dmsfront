@@ -129,7 +129,7 @@
               show-overflow-tooltip
               width="150">
               <template slot-scope="scope">
-                {{ getSFM(scope.row.duration_s,'H小时i分s秒') }}
+                {{ getSFM(scope.row.duration_s,'H:i:s') }}
               </template>
             </el-table-column>
             <el-table-column
