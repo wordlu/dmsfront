@@ -92,10 +92,11 @@
                 </div>
                 <div v-if="props.row.node == 1">
                   <span>
-                    {{$t('sceanrioBank.file')}}(error/done/processing)：<span
+                    {{$t('sceanrioBank.file')}}(error/done/processing/created)：<span
                       style="color:red">{{props.row.error_items}}</span>/<span
                       style="color:green">{{props.row.done_items}}</span>/<span
-                      style="color:blue">{{props.row.processing_items}}</span>
+                      style="color:orange">{{props.row.processing_items}}</span>/<span
+                      style="color:blue">{{props.row.created_items}}</span>
                   </span>
                   <span style="margin-left:15px">
                     {{$t('sceanrioBank.totalFiles')}}：<span style="">{{props.row.total_items}}</span>
