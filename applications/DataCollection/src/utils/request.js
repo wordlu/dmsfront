@@ -54,7 +54,6 @@
     if(error == `Error: Request failed with status code 401`){
       if(Cookies.get('refresh_token')){
         store.dispatch('user/resetToken',Cookies.get('refresh_token')).then(() => {
-          console.log('kpi 刷新')
           location.reload()
         })
       }else{

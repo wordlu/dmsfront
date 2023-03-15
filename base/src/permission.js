@@ -17,7 +17,6 @@ router.beforeEach(async(to, from, next) => {
   document.title = getPageTitle(to.meta.title)
   const hasToken = 'Admin-Token'
   const isToken = Cookies.get('Token')
-  
   if (hasToken && isToken) {
     if (to.path === '/login') {
       next({ path: '/' })
@@ -59,6 +58,7 @@ router.beforeEach(async(to, from, next) => {
         NProgress.done()
       }else{
         // 其他没有访问权限的页面将被重定向到登录页面
+        sessionStorage.setItem('toPath',JSON.stringify(to))
         next(`/login`)
         NProgress.done()
       }
