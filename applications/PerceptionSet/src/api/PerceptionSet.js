@@ -245,3 +245,24 @@ export function perceptionRelative_Position(params) {
   });
 }
 
+
+export function perception_object_position_task(params) {
+  return request({
+    url: `/api/ld_ps/perception/object_position_task`,
+    method: "GET",
+    params
+  });
+}
+
+
+export function perception_object_task_log_download(params) {
+  return request({
+    url: `/api/ld_ps/perception/object_position_task/task_log`,
+    method: "GET",
+    params
+  });
+}
+
+
+
+
