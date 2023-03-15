@@ -38,7 +38,7 @@ export default {
     fireDirTreeList:'文件目录树',
     RECORDER:'记录仪源系统',
     PRE_PROCESS:'前处理源系统',
-    EDITER:'记录仪标记后源系统源系统',
+    EDITER:'记录仪标记后源系统',
     SCENARIO:'场景挖掘源系统',
     SCENARIO_EXPORT:'场景导出源系统',
     all:'全部',
