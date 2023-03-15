@@ -359,33 +359,24 @@ export default {
   methods: {
     // 刷新列表 获取列表
     refresh() {
-      console.log('刷新');
       scene_group_list(this.pagination).then(res => {
         this.sceneGroupList = res.results
         this.value = res.results[0].scene_group_id
-
         this.currentPage = 1
-
-        //
         this.getList()
       }).catch(err => {
         console.log(err)
       })
-
-
     },
     // 获取scene_type_list
     getScene_type_list(){
-
       review_scene_type_list({scene_group_id:this.value , is_review:false}).then(res=>{
         this.Scene_type_list = res.message
         console.log(res,'getScene_type_list');
       })
-
     },
     // 新需求openx 导出
     exOpenX() {
-      console.log(this.params);
       // 空目录检测
       if (this.setRadio=='1'&&!this.setsaveUrl) {
         let trips

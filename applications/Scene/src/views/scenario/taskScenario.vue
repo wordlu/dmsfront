@@ -351,8 +351,6 @@ export default {
                     if(self.sceneData[i].enum_list !== undefined){
                       self.sceneData[i].enum_list.forEach((enumItem,enumIndex)=>{
                         if(category.scene_info[j].tree_info.code_name == enumItem.code_name){
-                          let typeItem = types[Math.round(Math.random() * (types.length - 1))];
-
                           data.push({
                             name: "Obj" + ((!category.obj_id || category.obj_id == null || category.obj_id == 'null') ? '' : category.obj_id),//tagtool不要显示null 尝试
                             Obj_id:category.obj_id,
@@ -467,10 +465,11 @@ export default {
                   }
 
                 })
+                let colorIdx = 0
                 // Generate mock data
                 this.sceneData[i].data.forEach(function (category, index) {
                   for (let j = 0; j < category.scene_info.length; j++) {
-                    let typeItem = types[Math.round(Math.random() * (types.length - 1))];
+                    let typeItem = types[colorIdx];
                     data.push({
                       name: "Obj" + ((!category.obj_id || category.obj_id == null || category.obj_id == 'null') ? '' : category.obj_id),//tagtool不要显示null 尝试
                       Obj_id:category.obj_id,
@@ -488,6 +487,11 @@ export default {
                         }
                       }
                     });
+                    if(colorIdx == types.length-1){
+                      colorIdx = 0
+                    }else{
+                      colorIdx++
+                    }
                   }
                 });
                 this.sceneData[i].GanttChart.setOption({
@@ -573,11 +577,11 @@ export default {
               ];
               let objList = []
               objList.push(this.sceneData[i].code_name)
-
+              let colorIdx = 0
               // Generate mock data
               this.sceneData[i].data.forEach(function (category, index) {
                 for (let i = 0; i < category.scene_info.length; i++) {
-                  let typeItem = types[Math.round(Math.random() * (types.length - 1))];
+                  let typeItem = types[colorIdx];
                   data.push({
                       name: "Obj" + ((!category.obj_id || category.obj_id == null || category.obj_id == 'null') ? '' : category.obj_id),//tagtool不要显示null 尝试
                       value: [
@@ -594,53 +598,58 @@ export default {
                         }
                       }
                   });
+                  if(colorIdx == types.length-1){
+                    colorIdx = 0
+                  }else{
+                    colorIdx++
+                  }
                 }
               });
               if(this.sceneData[i].scene_node_id == 10){
                 this.sceneData[i].GanttChart.setOption({
                   tooltip: {
-                      formatter: function (params) {
-                        let str = '<div style="display:inline-block;margin-right:5px;border-radius:50%;width:10px;height:10px;left:5px;background-color:'+params.data.itemStyle.color+'"></div>' + 'ego' + "<br />"+
-                        'scene id : '+ params.data.value[4] +' <br />'+
-                        'start time : '+ params.data.value[1] +' s <br />'+
-                        'end time : '+ params.data.value[2] +' s <br />'+
-                        'duration : '+ params.data.value[3] +' s <br />'
-                        return str
-                      }
+                    formatter: function (params) {
+                      let str = '<div style="display:inline-block;margin-right:5px;border-radius:50%;width:10px;height:10px;left:5px;background-color:'+params.data.itemStyle.color+'"></div>' + 'ego' + "<br />"+
+                      'scene id : '+ params.data.value[4] +' <br />'+
+                      'start time : '+ params.data.value[1] +' s <br />'+
+                      'end time : '+ params.data.value[2] +' s <br />'+
+                      'duration : '+ params.data.value[3] +' s <br />'
+                      return str
+                    }
                   },
                   title: {
-                      text: this.lang == 'zh'?this.sceneData[i].display_name:this.sceneData[i].code_name,
-                      left: 'center'
+                    text: this.lang == 'zh'?this.sceneData[i].display_name:this.sceneData[i].code_name,
+                    left: 'center'
                   },
                   dataZoom: [{
-                      type: 'slider'
+                    type: 'slider'
                   }, {
-                      type: 'slider'
+                    type: 'slider'
                   }],
                   xAxis: {
-                      min: 0,
-                      minInterval: 1,
-                      scale: true,
-                      axisLabel: {
-                          formatter: function (val) {
-                            return self.formatSecondsNew(Math.max(0, val - 0));
-                          }
+                    min: 0,
+                    minInterval: 1,
+                    scale: true,
+                    axisLabel: {
+                      formatter: function (val) {
+                        return self.formatSecondsNew(Math.max(0, val - 0));
                       }
+                    }
                   },
                   yAxis: {
-                      data: objList
+                    data: objList
                   },
                   series: [{
-                      type: 'custom',
-                      renderItem: this.type2renderItem,
-                      itemStyle: {
-                          opacity: 0.8
-                      },
-                      encode: {
-                          x: [1, 2],
-                          y: 0
-                      },
-                      data: data
+                    type: 'custom',
+                    renderItem: this.type2renderItem,
+                    itemStyle: {
+                      opacity: 0.8
+                    },
+                    encode: {
+                      x: [1, 2],
+                      y: 0
+                    },
+                    data: data
                   }]
                 })
               }else{
@@ -656,13 +665,13 @@ export default {
                     }
                   },
                   title: {
-                      text: this.lang == 'zh'?this.sceneData[i].display_name:this.sceneData[i].code_name,
-                      left: 'center'
+                    text: this.lang == 'zh'?this.sceneData[i].display_name:this.sceneData[i].code_name,
+                    left: 'center'
                   },
                   dataZoom: [{
-                      type: 'slider'
+                    type: 'slider'
                   }, {
-                      type: 'slider'
+                    type: 'slider'
                   }],
                   xAxis: {
                     min: 0,

@@ -238,9 +238,16 @@ export default {
       for(var i in obj ) {
         if(obj['node_type'] == "valueE"){
           obj['icon'] = require('./ztree/css/zTreeStyle/img/diy/3.png')
+          delete obj['children']
         }
-        for(let j=0;j<obj['children'].length;j++){
-          this.processCharacter(obj['children'][j])
+        if(obj['node_type'] == "leaveE"){
+          obj.isParent = false
+          delete obj['children']
+        }
+        if(obj['children']){
+          for(let j=0;j<obj['children'].length;j++){
+            this.processCharacter(obj['children'][j])
+          }
         }
       }
     },
@@ -266,44 +273,44 @@ export default {
       })
     },
     zTreeBeforeExpand(treeId,treeNode){
-      if(treeNode.path !='/mnt/nas_data' && treeNode.children == undefined){
-        let path = treeNode.path
-        datadir(path).then(res=>{
-          let newZNodes = []
-          if(res.dir.length !=0){
-            res.dir.forEach((item,index)=>{
-              newZNodes.push({
-                name:item,
-                path:treeNode.path+'/'+item,
-                isParent:true,
-                type:'folder',
-                index:index
-              })
-            })
-          }
-          if(res.file.length !=0){
-            res.file.forEach((item,index)=>{
-              newZNodes.push({
-                name:item.name,
-                path:treeNode.path+'/'+item.name,
-                isParent:false,
-                size:item.size,
-                type:'file',
-                modified_time:item.modified_time,
-                index:index
-              })
-            })
-          }
-          if(res.dir.length ==0 && res.file.length ==0){
-            this.$message({
-              message: '没有下级文件',
-              type: 'warning'
-            });
-          }
-          var zTree = $.fn.zTree.getZTreeObj("treeDemo");
-          zTree.addNodes(treeNode, newZNodes);
-        })
-      }
+      // if(treeNode.path !='/mnt/nas_data' && treeNode.children == undefined){
+      //   let path = treeNode.path
+      //   datadir(path).then(res=>{
+      //     let newZNodes = []
+      //     if(res.dir.length !=0){
+      //       res.dir.forEach((item,index)=>{
+      //         newZNodes.push({
+      //           name:item,
+      //           path:treeNode.path+'/'+item,
+      //           isParent:true,
+      //           type:'folder',
+      //           index:index
+      //         })
+      //       })
+      //     }
+      //     if(res.file.length !=0){
+      //       res.file.forEach((item,index)=>{
+      //         newZNodes.push({
+      //           name:item.name,
+      //           path:treeNode.path+'/'+item.name,
+      //           isParent:false,
+      //           size:item.size,
+      //           type:'file',
+      //           modified_time:item.modified_time,
+      //           index:index
+      //         })
+      //       })
+      //     }
+      //     if(res.dir.length ==0 && res.file.length ==0){
+      //       this.$message({
+      //         message: '没有下级文件',
+      //         type: 'warning'
+      //       });
+      //     }
+      //     var zTree = $.fn.zTree.getZTreeObj("treeDemo");
+      //     zTree.addNodes(treeNode, newZNodes);
+      //   })
+      // }
     },
     onRightClick:function(event,treeId,treeNode){
       $("#rMenu").show()
@@ -467,20 +474,18 @@ export default {
 #sceneTree{
   padding:10px;
   font-size:14px;
-  height: calc(100vh - 50px - 85px);
+  height: calc(100vh - 85px);
   background-color:rgb(240, 242, 245);
-  overflow: auto;
+  overflow: hidden;
   .el-card{
-    height: 100%;
-    // overflow: auto;
+    height: calc(100% - 10px);
     .el-card__body{
-      height: 100%;
+      height: calc(100% - 30px);
       .tree_container{
         height: 100%;
         overflow: auto;
         #treeDemo{
           margin-bottom: 25px !important;
-
         }
       }
     }

@@ -130,7 +130,6 @@ const actions = {
         Cookies.set('Token', data.token)
         Cookies.set('update_time',data.update_time)
         Cookies.set('refresh_token', data.refresh_token)
-        // sessionStorage.setItem('SET_SYSTEM_ID',system)
         //同步到全局变量
         commit('SET_ROLES', JSON.parse(roles))
         commit('SET_TOKEN', data.token)
