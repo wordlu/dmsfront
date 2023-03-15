@@ -72,7 +72,7 @@ export default {
     Export_perception_scenario:'导出感知场景',
     Tips:"提示",
     Export_perception_set_tips:'请选择需要导出的感知集合',
-    delete_perception_set_tips:'请选择需要导出的感知集合',
+    delete_perception_set_tips:'请选择需要删除的感知集合',
     Export_perception_scene_tips:'请选择需要导出的感知场景',
     label_content:"标注内容",
     Scenario_type:'场景类型',
