@@ -122,8 +122,7 @@
                 <!-- 取消 -->
                 <div v-if="scope.row.sub_tasks[0].task_status == 'Canceled'">
                   {{$t('sceanrioBank.Canceled')}}
-                  {{$store.getters.language === 'zh'?'耗时:':'cost:'}}
-                  {{ getSFM((scope.row.sub_tasks[0].end_time?(new Date(scope.row.sub_tasks[0].end_time).getTime()-new Date(scope.row.sub_tasks[0].start_time).getTime()):(new Date().getTime()-new Date(scope.row.sub_tasks[0].start_time).getTime()))/1000,'H:i:s') }}
+
                 </div>
                 <!-- 异常 -->
                 <div style="color:red;" v-if="scope.row.sub_tasks[0].task_status == 'Exception'">
@@ -131,7 +130,7 @@
                   {{$store.getters.language === 'zh'?'耗时:':'cost:'}}
                   {{ getSFM((scope.row.sub_tasks[0].end_time?(new Date(scope.row.sub_tasks[0].end_time).getTime()-new Date(scope.row.sub_tasks[0].start_time).getTime()):(new Date().getTime()-new Date(scope.row.sub_tasks[0].start_time).getTime()))/1000,'H:i:s') }}
                 </div>
-                <div v-if="scope.row.sub_tasks[0].task_status !== 'Created'">{{$store.getters.language === 'zh'?'开始:':'start:'}}{{scope.row.sub_tasks[0].start_time}}</div>
+                <div v-if="scope.row.sub_tasks[0].task_status !== 'Created'&&scope.row.sub_tasks[0].task_status !== 'Canceled'">{{$store.getters.language === 'zh'?'开始:':'start:'}}{{scope.row.sub_tasks[0].start_time}}</div>
                 <div style="color:red;" v-if="scope.row.sub_tasks[0].task_status == 'Exception'">
                   <!-- <el-button type="text" @click="toPsInfo(scope.row.perception_set_id)">{{ scope.row.perception_set_id }}log</el-button> -->
                   <el-button type="text" @click="DownloadLog(scope.row.sub_tasks[0].computing_task_id)">{{$store.getters.language === 'zh'?'下载':'Download' }}log</el-button>
@@ -166,8 +165,6 @@
                 <!-- 取消 -->
                 <div v-if="scope.row.sub_tasks[1].task_status == 'Canceled'">
                   {{$t('sceanrioBank.Canceled')}}
-                  {{$store.getters.language === 'zh'?'耗时:':'cost:'}}
-                  {{ getSFM((scope.row.sub_tasks[1].end_time?(new Date(scope.row.sub_tasks[1].end_time).getTime()-new Date(scope.row.sub_tasks[1].start_time).getTime()):(new Date().getTime()-new Date(scope.row.sub_tasks[1].start_time).getTime()))/1000,'H:i:s') }}
                 </div>
                 <!-- 异常 -->
                 <div style="color:red;" v-if="scope.row.sub_tasks[1].task_status == 'Exception'">
@@ -175,7 +172,8 @@
                   {{$store.getters.language === 'zh'?'耗时:':'cost:'}}
                   {{ getSFM((scope.row.sub_tasks[1].end_time?(new Date(scope.row.sub_tasks[1].end_time).getTime()-new Date(scope.row.sub_tasks[1].start_time).getTime()):(new Date().getTime()-new Date(scope.row.sub_tasks[1].start_time).getTime()))/1000,'H:i:s') }}
                 </div>
-                <div v-if="scope.row.sub_tasks[1].task_status !== 'Created'">{{$store.getters.language === 'zh'?'开始:':'start:'}}{{scope.row.sub_tasks[1].start_time}}</div>
+                <div v-if="scope.row.sub_tasks[1].task_status !== 'Created'&&scope.row.sub_tasks[1].task_status !== 'Canceled'">{{$store.getters.language === 'zh'?'开始:':'start:'}}{{scope.row.sub_tasks[1].start_time}}</div>
+
                 <div style="color:red;" v-if="scope.row.sub_tasks[1].task_status == 'Exception'">
                   <!-- <el-button type="text" @click="toPsInfo(scope.row.perception_set_id)">{{ scope.row.perception_set_id }}log</el-button> -->
                   <el-button type="text" @click="DownloadLog(scope.row.sub_tasks[1].computing_task_id)">{{$store.getters.language === 'zh'?'下载':'Download' }}log</el-button>
@@ -213,8 +211,7 @@
                 <!-- 取消 -->
                 <div v-if="scope.row.sub_tasks[2].task_status == 'Canceled'">
                   {{$t('sceanrioBank.Canceled')}}
-                  {{$store.getters.language === 'zh'?'耗时:':'cost:'}}
-                  {{ getSFM((scope.row.sub_tasks[2].end_time?(new Date(scope.row.sub_tasks[2].end_time).getTime()-new Date(scope.row.sub_tasks[2].start_time).getTime()):(new Date().getTime()-new Date(scope.row.sub_tasks[2].start_time).getTime()))/1000,'H:i:s') }}
+
                 </div>
                 <!-- 异常 -->
                 <div style="color:red;" v-if="scope.row.sub_tasks[2].task_status == 'Exception'">
@@ -222,7 +219,8 @@
                   {{$store.getters.language === 'zh'?'耗时:':'cost:'}}
                   {{ getSFM((scope.row.sub_tasks[2].end_time?(new Date(scope.row.sub_tasks[2].end_time).getTime()-new Date(scope.row.sub_tasks[2].start_time).getTime()):(new Date().getTime()-new Date(scope.row.sub_tasks[2].start_time).getTime()))/1000,'H:i:s') }}
                   </div>
-                <div v-if="scope.row.sub_tasks[2].task_status !== 'Created'">{{$store.getters.language === 'zh'?'开始:':'start:'}}{{scope.row.sub_tasks[2].start_time}}</div>
+                  <div v-if="scope.row.sub_tasks[2].task_status !== 'Created'&&scope.row.sub_tasks[2].task_status !== 'Canceled'">{{$store.getters.language === 'zh'?'开始:':'start:'}}{{scope.row.sub_tasks[2].start_time}}</div>
+                <!-- <div v-if="scope.row.sub_tasks[2].task_status !== 'Created'">{{$store.getters.language === 'zh'?'开始:':'start:'}}{{scope.row.sub_tasks[2].start_time}}</div> -->
                 <div style="color:red;" v-if="scope.row.sub_tasks[2].task_status == 'Exception'">
                   <!-- <el-button type="text" @click="toPsInfo(scope.row.perception_set_id)">{{ scope.row.perception_set_id }}log</el-button> -->
                   <el-button type="text" @click="DownloadLog(scope.row.sub_tasks[2].computing_task_id)">{{$store.getters.language === 'zh'?'下载':'Download' }}log</el-button>
