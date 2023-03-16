@@ -188,7 +188,7 @@
       <el-button v-if="0" type="success"  size="mini" @click="openExportBoxDownloadFile()" > {{$store.getters.language === 'zh'?'下载结果-文件结果列表':'Download results - fifile results list'}}</el-button>
       <!-- 列表 -->
       <div class="tableWrap">
-        <el-table  :indent='20' :data="tableData" :highlight-current-row="true" @current-change="handlecurrentRowChange" row-key="computing_task_id" border style="width: 100%" lazy :expand-row-keys="expands" @expand-change="expandSelect" height="650"
+        <el-table  :indent='20' :data="tableData" :highlight-current-row="true" @current-change="handlecurrentRowChange" row-key="computing_task_id" border style="width: 100%" lazy :expand-row-keys="expands" @expand-change="expandSelect" :height="screenHeight"
           :header-row-style="{height:'38px'}" ref="singleTable" :load="load" :row-class-name="tableRowClassName"
           :header-cell-style="{ background: '#eef1f6', color: '#606266' }"
           :tree-props="{children: 'children', hasChildren: 'hasChildren'}" @selection-change="handleSelectionChange">
@@ -438,6 +438,7 @@ export default {
       precision_recall: true,//显示准召
       tps: false,//显示TP等
       multipleSelectioncsv:[],//筛选csv
+      screenHeight:888,
     }
   },
   created() {
@@ -447,11 +448,18 @@ export default {
     }
     // 查询所有感知集合KPI结果总任务
     this.getList()
+    this.updateScreenHeight();
   },
   mounted(){
 
     this.makeOption()//渲染排序
     this.layouttable()// 解决表格错位
+
+    this.updateScreenHeight();
+    window.addEventListener("resize", this.updateScreenHeight);
+  },
+  destroyed() {
+    window.removeEventListener("resize", this.updateScreenHeight);
   },
   watch: {
     precision_recall: {
@@ -470,6 +478,10 @@ export default {
     }
   },
   methods: {
+    updateScreenHeight() {
+      console.log(this.screenHeight);
+      this.screenHeight = window.innerHeight-40;
+    },
     getDate(){
       // 获取当前时间
       let now = new Date();
