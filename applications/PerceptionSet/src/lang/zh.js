@@ -793,8 +793,8 @@ export default {
     SceneInfo: "场景详情页",
     scenario_display_list: "基本信息列表",
     Created: "待处理",
-    Processing: "处理中",
-    Finished: "完成",
+    Processing: "进行中",
+    Finished: "已完成",
     Canceled: "取消",
     Exception: "异常",
   }

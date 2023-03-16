@@ -6,28 +6,29 @@
             <span>{{$store.getters.language === 'zh'?'感知集合流水线':'Perception set flow line'}}</span>
         </div>
         <div>
+          <!-- :height="tableHeight" -->
           <el-table
             ref="multipleTable"
             :data="tableData"
             tooltip-effect="dark"
             style="width: 100%"
             :header-cell-style="{ background: '#eef1f6', color: '#606266' }"
-            :height="tableHeight"
+
             @selection-change="handleSelectionChange">
-            <el-table-column
+            <!-- <el-table-column
               type="selection"
               fixed="left"
               header-align="center"
               align="center"
               width="55">
-            </el-table-column>
+            </el-table-column> -->
             <el-table-column
               :label="$store.getters.language === 'zh'?'任务ID':'Task ID'"
               fixed="left"
               header-align="center"
               align="center"
               show-overflow-tooltip
-              width="120">
+              width="80">
               <template slot-scope="scope">
                 {{ scope.row.computing_task_id }}
               </template>
@@ -48,6 +49,7 @@
               fixed="left"
               header-align="center"
               align="center"
+              width="200"
               show-overflow-tooltip
               >
               <template slot-scope="scope">
@@ -68,12 +70,12 @@
 
                 </div>
                 <!-- 处理中 -->
-                <div style="color:orange;" v-if=" scope.row.task_status == 'Processing'">
+                <div v-if=" scope.row.task_status == 'Processing'">
                   {{$t('sceanrioBank.Processing')}}
 
                 </div>
                 <!-- 完成 -->
-                <div  style="color:green;" v-if=" scope.row.task_status == 'Finished'">
+                <div  v-if=" scope.row.task_status == 'Finished'">
                   {{$t('sceanrioBank.Finished')}}
 
                 </div>
@@ -83,9 +85,13 @@
 
                 </div>
                 <!-- 异常 -->
-                <div style="color:red;" v-if=" scope.row.task_status == 'Exception'">
+                <div  v-if=" scope.row.task_status == 'Exception'">
                   {{$t('sceanrioBank.Exception')}}
 
+                </div>
+                <div> {{$store.getters.language === 'zh'?'耗时:':'cost:'}}
+                  <!-- {{ getSFM(scope.row.computing_time_s,'H:i:s') }} -->
+                  {{ getSFM((scope.row.end_time?(new Date(scope.row.end_time).getTime()-new Date(scope.row.start_time).getTime()):(new Date().getTime()-new Date(scope.row.start_time).getTime()))/1000,'H:i:s') }}
                 </div>
               </template>
             </el-table-column>
@@ -95,39 +101,37 @@
               fixed="left"
               header-align="center"
               align="center"
-              width="140">
+              width="180">
               <template slot-scope="scope" v-if="scope.row.sub_tasks[0]">
                 <!-- 待处理 -->
                 <div  v-if="scope.row.sub_tasks[0].task_status == 'Created'">
                   {{$t('sceanrioBank.Created')}}
-                  {{$store.getters.language === 'zh'?'耗时:':'cost:'}}
-                  {{ getSFM(scope.row.sub_tasks[0].computing_time_s,'H:i:s') }}
                 </div>
                 <!-- 处理中 -->
                 <div style="color:orange;" v-if="scope.row.sub_tasks[0].task_status == 'Processing'">
                   {{$t('sceanrioBank.Processing')}}
                   {{$store.getters.language === 'zh'?'耗时:':'cost:'}}
-                  {{ getSFM(scope.row.sub_tasks[0].computing_time_s,'H:i:s') }}
+                  {{ getSFM((scope.row.sub_tasks[0].end_time?(new Date(scope.row.sub_tasks[0].end_time).getTime()-new Date(scope.row.sub_tasks[0].start_time).getTime()):(new Date().getTime()-new Date(scope.row.sub_tasks[0].start_time).getTime()))/1000,'H:i:s') }}
                 </div>
                 <!-- 完成 -->
                 <div  style="color:green;" v-if="scope.row.sub_tasks[0].task_status == 'Finished'">
                   {{$t('sceanrioBank.Finished')}}
                   {{$store.getters.language === 'zh'?'耗时:':'cost:'}}
-                  {{ getSFM(scope.row.sub_tasks[0].computing_time_s,'H:i:s') }}
+                  {{ getSFM((scope.row.sub_tasks[0].end_time?(new Date(scope.row.sub_tasks[0].end_time).getTime()-new Date(scope.row.sub_tasks[0].start_time).getTime()):(new Date().getTime()-new Date(scope.row.sub_tasks[0].start_time).getTime()))/1000,'H:i:s') }}
                 </div>
                 <!-- 取消 -->
                 <div v-if="scope.row.sub_tasks[0].task_status == 'Canceled'">
                   {{$t('sceanrioBank.Canceled')}}
                   {{$store.getters.language === 'zh'?'耗时:':'cost:'}}
-                  {{ getSFM(scope.row.sub_tasks[0].computing_time_s,'H:i:s') }}
+                  {{ getSFM((scope.row.sub_tasks[0].end_time?(new Date(scope.row.sub_tasks[0].end_time).getTime()-new Date(scope.row.sub_tasks[0].start_time).getTime()):(new Date().getTime()-new Date(scope.row.sub_tasks[0].start_time).getTime()))/1000,'H:i:s') }}
                 </div>
                 <!-- 异常 -->
                 <div style="color:red;" v-if="scope.row.sub_tasks[0].task_status == 'Exception'">
                   {{$t('sceanrioBank.Exception')}}
                   {{$store.getters.language === 'zh'?'耗时:':'cost:'}}
-                  {{ getSFM(scope.row.sub_tasks[0].computing_time_s,'H:i:s') }}
+                  {{ getSFM((scope.row.sub_tasks[0].end_time?(new Date(scope.row.sub_tasks[0].end_time).getTime()-new Date(scope.row.sub_tasks[0].start_time).getTime()):(new Date().getTime()-new Date(scope.row.sub_tasks[0].start_time).getTime()))/1000,'H:i:s') }}
                 </div>
-                <div>{{$store.getters.language === 'zh'?'开始:':'start:'}}{{scope.row.sub_tasks[0].start_time}}</div>
+                <div v-if="scope.row.sub_tasks[0].task_status !== 'Created'">{{$store.getters.language === 'zh'?'开始:':'start:'}}{{scope.row.sub_tasks[0].start_time}}</div>
                 <div style="color:red;" v-if="scope.row.sub_tasks[0].task_status == 'Exception'">
                   <!-- <el-button type="text" @click="toPsInfo(scope.row.perception_set_id)">{{ scope.row.perception_set_id }}log</el-button> -->
                   <el-button type="text" @click="DownloadLog(scope.row.sub_tasks[0].computing_task_id)">{{$store.getters.language === 'zh'?'下载':'Download' }}log</el-button>
@@ -141,40 +145,37 @@
               header-align="center"
               align="center"
               show-overflow-tooltip
-              width="140">
+              width="180">
               <template slot-scope="scope" v-if="scope.row.sub_tasks[1]">
                 <!-- 待处理 -->
                 <div  v-if="scope.row.sub_tasks[1].task_status == 'Created'">
                   {{$t('sceanrioBank.Created')}}
-                  {{$store.getters.language === 'zh'?'耗时:':'cost:'}}
-
-                  {{ getSFM(scope.row.sub_tasks[1].computing_time_s,'H:i:s') }}
                 </div>
                 <!-- 处理中 -->
                 <div style="color:orange;" v-if="scope.row.sub_tasks[1].task_status == 'Processing'">
                   {{$t('sceanrioBank.Processing')}}
                   {{$store.getters.language === 'zh'?'耗时:':'cost:'}}
-                  {{ getSFM(scope.row.sub_tasks[1].computing_time_s,'H:i:s') }}
+                  {{ getSFM((scope.row.sub_tasks[1].end_time?(new Date(scope.row.sub_tasks[1].end_time).getTime()-new Date(scope.row.sub_tasks[1].start_time).getTime()):(new Date().getTime()-new Date(scope.row.sub_tasks[1].start_time).getTime()))/1000,'H:i:s') }}
                 </div>
                 <!-- 完成 -->
                 <div  style="color:green;" v-if="scope.row.sub_tasks[1].task_status == 'Finished'">
                   {{$t('sceanrioBank.Finished')}}
                   {{$store.getters.language === 'zh'?'耗时:':'cost:'}}
-                  {{ getSFM(scope.row.sub_tasks[1].computing_time_s,'H:i:s') }}
+                  {{ getSFM((scope.row.sub_tasks[1].end_time?(new Date(scope.row.sub_tasks[1].end_time).getTime()-new Date(scope.row.sub_tasks[1].start_time).getTime()):(new Date().getTime()-new Date(scope.row.sub_tasks[1].start_time).getTime()))/1000,'H:i:s') }}
                 </div>
                 <!-- 取消 -->
                 <div v-if="scope.row.sub_tasks[1].task_status == 'Canceled'">
                   {{$t('sceanrioBank.Canceled')}}
                   {{$store.getters.language === 'zh'?'耗时:':'cost:'}}
-                  {{ getSFM(scope.row.sub_tasks[1].computing_time_s,'H:i:s') }}
+                  {{ getSFM((scope.row.sub_tasks[1].end_time?(new Date(scope.row.sub_tasks[1].end_time).getTime()-new Date(scope.row.sub_tasks[1].start_time).getTime()):(new Date().getTime()-new Date(scope.row.sub_tasks[1].start_time).getTime()))/1000,'H:i:s') }}
                 </div>
                 <!-- 异常 -->
                 <div style="color:red;" v-if="scope.row.sub_tasks[1].task_status == 'Exception'">
                   {{$t('sceanrioBank.Exception')}}
                   {{$store.getters.language === 'zh'?'耗时:':'cost:'}}
-                  {{ getSFM(scope.row.sub_tasks[1].computing_time_s,'H:i:s') }}
+                  {{ getSFM((scope.row.sub_tasks[1].end_time?(new Date(scope.row.sub_tasks[1].end_time).getTime()-new Date(scope.row.sub_tasks[1].start_time).getTime()):(new Date().getTime()-new Date(scope.row.sub_tasks[1].start_time).getTime()))/1000,'H:i:s') }}
                 </div>
-                <div>{{$store.getters.language === 'zh'?'开始:':'start:'}}{{scope.row.sub_tasks[1].start_time}}</div>
+                <div v-if="scope.row.sub_tasks[1].task_status !== 'Created'">{{$store.getters.language === 'zh'?'开始:':'start:'}}{{scope.row.sub_tasks[1].start_time}}</div>
                 <div style="color:red;" v-if="scope.row.sub_tasks[1].task_status == 'Exception'">
                   <!-- <el-button type="text" @click="toPsInfo(scope.row.perception_set_id)">{{ scope.row.perception_set_id }}log</el-button> -->
                   <el-button type="text" @click="DownloadLog(scope.row.sub_tasks[1].computing_task_id)">{{$store.getters.language === 'zh'?'下载':'Download' }}log</el-button>
@@ -187,41 +188,41 @@
               fixed="left"
               header-align="center"
               align="center"
-              show-overflow-tooltip
-              width="140">
+
+              width="180">
               <template slot-scope="scope" v-if="scope.row.sub_tasks[2]">
                 <!-- 待处理 -->
                 <div  v-if="scope.row.sub_tasks[2].task_status == 'Created'">
                   {{$t('sceanrioBank.Created')}}
-                  {{$store.getters.language === 'zh'?'耗时:':'cost:'}}
-
-                  {{ getSFM(scope.row.sub_tasks[2].computing_time_s,'H:i:s') }}
                 </div>
                 <!-- 处理中 -->
                 <div style="color:orange;" v-if="scope.row.sub_tasks[2].task_status == 'Processing'">
                   {{$t('sceanrioBank.Processing')}}
                   {{$store.getters.language === 'zh'?'耗时:':'cost:'}}
-                  {{ getSFM(scope.row.sub_tasks[2].computing_time_s,'H:i:s') }}
+
+                  {{ getSFM((scope.row.sub_tasks[2].end_time?(new Date(scope.row.sub_tasks[2].end_time).getTime()-new Date(scope.row.sub_tasks[2].start_time).getTime()):(new Date().getTime()-new Date(scope.row.sub_tasks[2].start_time).getTime()))/1000,'H:i:s') }}
                 </div>
                 <!-- 完成 -->
                 <div  style="color:green;" v-if="scope.row.sub_tasks[2].task_status == 'Finished'">
                   {{$t('sceanrioBank.Finished')}}
                   {{$store.getters.language === 'zh'?'耗时:':'cost:'}}
-                  {{ getSFM(scope.row.sub_tasks[2].computing_time_s,'H:i:s') }}
+
+                  {{ getSFM((scope.row.sub_tasks[2].end_time?(new Date(scope.row.sub_tasks[2].end_time).getTime()-new Date(scope.row.sub_tasks[2].start_time).getTime()):(new Date().getTime()-new Date(scope.row.sub_tasks[2].start_time).getTime()))/1000,'H:i:s') }}
+
                 </div>
                 <!-- 取消 -->
                 <div v-if="scope.row.sub_tasks[2].task_status == 'Canceled'">
                   {{$t('sceanrioBank.Canceled')}}
                   {{$store.getters.language === 'zh'?'耗时:':'cost:'}}
-                  {{ getSFM(scope.row.sub_tasks[2].computing_time_s,'H:i:s') }}
+                  {{ getSFM((scope.row.sub_tasks[2].end_time?(new Date(scope.row.sub_tasks[2].end_time).getTime()-new Date(scope.row.sub_tasks[2].start_time).getTime()):(new Date().getTime()-new Date(scope.row.sub_tasks[2].start_time).getTime()))/1000,'H:i:s') }}
                 </div>
                 <!-- 异常 -->
                 <div style="color:red;" v-if="scope.row.sub_tasks[2].task_status == 'Exception'">
                   {{$t('sceanrioBank.Exception')}}
                   {{$store.getters.language === 'zh'?'耗时:':'cost:'}}
-                  {{ getSFM(scope.row.sub_tasks[2].computing_time_s,'H:i:s') }}
-                </div>
-                <div>{{$store.getters.language === 'zh'?'开始:':'start:'}}{{scope.row.sub_tasks[2].start_time}}</div>
+                  {{ getSFM((scope.row.sub_tasks[2].end_time?(new Date(scope.row.sub_tasks[2].end_time).getTime()-new Date(scope.row.sub_tasks[2].start_time).getTime()):(new Date().getTime()-new Date(scope.row.sub_tasks[2].start_time).getTime()))/1000,'H:i:s') }}
+                  </div>
+                <div v-if="scope.row.sub_tasks[2].task_status !== 'Created'">{{$store.getters.language === 'zh'?'开始:':'start:'}}{{scope.row.sub_tasks[2].start_time}}</div>
                 <div style="color:red;" v-if="scope.row.sub_tasks[2].task_status == 'Exception'">
                   <!-- <el-button type="text" @click="toPsInfo(scope.row.perception_set_id)">{{ scope.row.perception_set_id }}log</el-button> -->
                   <el-button type="text" @click="DownloadLog(scope.row.sub_tasks[2].computing_task_id)">{{$store.getters.language === 'zh'?'下载':'Download' }}log</el-button>
@@ -245,7 +246,7 @@
 </template>
 
 <script>
-import { perception_object_position_task , set_purpose , set_algorithm , batch_ps,perception_object_task_log_download} from '@/api/PerceptionSet'
+import { perception_object_position_task ,perception_object_task_log_download} from '@/api/PerceptionSet'
 export default {
   data(){
     return{
@@ -254,12 +255,7 @@ export default {
         type:'set',
         ids:[]
       },
-      addPsProp:{
-        dialogVisible:false
-      },
-      sceneTreeProps:{
-          dialogVisible:false
-      },
+
       limit:50,
       total:null,
       formInline: {
@@ -269,11 +265,8 @@ export default {
       tableData: [],
       multipleSelection: [],
       currentPage: 1,
-      tableHeight:44 * 13,
-      set_purposeList:[],
-      set_algorithmList:[],
-      DeviceCombinationList:[],
-      isShow:true
+      tableHeight:67 * 13,
+
     }
   },
   computed: {
@@ -294,44 +287,13 @@ export default {
   },
   created(){
     this.getPsList()
-    set_purpose().then(res=>{
-      res.results.forEach((item,index)=>{
-        if(item.name == 'train'){
-          item.cn_name = '训练'
-        }else if(item.name == 'test'){
-          item.cn_name = '测试'
-        }
-      })
-      this.set_purposeList = res.results
-    })
-    set_algorithm().then(res=>{
-      this.set_algorithmList = res.results
-    })
+
 
   },
   mounted(){
 
   },
   methods: {
-    getSFM(seconds, dateFormat = 'H:i:s') {
-      var obj = {};
-      obj.H = Number.parseInt(seconds / 3600);
-      obj.i = Number.parseInt((seconds - obj.H * 3600) / 60);
-      obj.s = Number.parseInt(seconds - obj.H * 3600 - obj.i * 60);
-      if (obj.H < 10) {
-        obj.H = '0' + obj.H;
-      }
-      if (obj.i < 10) {
-        obj.i = '0' + obj.i;
-      }
-      if (obj.s < 10) {
-        obj.s = '0' + obj.s;
-      }
-
-      // 3.解析
-      var rs = dateFormat.replace('H', obj.H).replace('i', obj.i).replace('s', obj.s);
-      return rs;
-    },
     DownloadLog(id) {
       let name = id+'.log'
       let report_add
@@ -364,41 +326,7 @@ export default {
 
 
     },
-    openExportPerceptionSet(){
-      if(this.exportPerceptionSetProps.ids.length > 0){
-        this.exportPerceptionSetProps.dialogVisible = true
-        this.exportPerceptionSetProps.type = 'set'
-      }else{
-        this.$confirm(this.$t('aware.Export_perception_set_tips'), this.$t('aware.Tips'), {
-          confirmButtonText: this.$t('aware.confirm'),
-          showCancelButton:false,
-          type: 'warning'
-        })
-      }
-    },
-    selectScene(type){
-      this.sceneTreeProps.type = type
-      if(type == 'scenario'){
-        this.sceneTreeProps.ids = this.formInline.tags
-      }else{
-        this.sceneTreeProps.ids = this.formInline.object_scene_tree_ids
-      }
-      this.sceneTreeProps.dialogVisible = true
-    },
-    setSceneIds(ids,names,type){
-      if(type == 'scenario'){
-        this.formInline.tags = ids
-        this.formInline.names = names
-      }else{
-        this.formInline.object_scene_tree_ids = ids
-        this.formInline.objectNames = names
-      }
-    },
-    watchformInline(v){
-      if(this.formInline[v].length == 0){
-        delete this.formInline[v]
-      }
-    },
+
     getSFM(seconds, dateFormat = 'H:i:s') {
       var obj = {};
       obj.H = Number.parseInt(seconds / 3600);
@@ -418,97 +346,31 @@ export default {
       var rs = dateFormat.replace('H', obj.H).replace('i', obj.i).replace('s', obj.s);
       return rs;
     },
-    Destroyframe(Boolean){
-      this.addPsProp.dialogVisible = false
-      if(Boolean){
-        this.getPsList()
-      }
-    },
-    getPsList(arg){
-      if(arg == 'search'){
-        this.formInline.limit = this.limit;
-        this.formInline.offset = 0;
-      }else{
+    getPsList(){
+
         this.formInline.limit = this.limit;
         this.formInline.offset = (this.currentPage - 1) * this.limit;
-      }
-      // perception_object_position_task(this.formInline).then(res=>{
-      //   this.tableData = res.results
-      //   this.total = res.total
-      // }).catch(err=>{
-      //   if(err.error_message.indexOf('Enter a number.') == -1){
-      //     this.$message({
-      //       message: this.$t('aware.query_error'),
-      //       type: 'warning'
-      //     });
-      //   }else{
-      //     this.$message({
-      //       message: this.$t('aware.perception_ID_input_format_error'),
-      //       type: 'warning'
-      //     });
-      //   }
-      // })
+
 
       // 新接口
-      perception_object_position_task().then(res=>{
+      perception_object_position_task(this.formInline).then(res=>{
         console.log(res,'perception_object_position_task');
         this.tableData = res.results
         this.total = res.total
+        // this.tableHeight = 67 * (res.total+3)
       }).catch(err=>{
         this.$message({
-            message: this.$t(err),
+            message: `error`,
             type: 'warning'
           });
       })
 
     },
-    removePs(){
-      if(this.multipleSelection.length !==0){
-        let params={
-          ids:[]
-        }
-        this.multipleSelection.forEach((item,index)=>{
-          params.ids.push(item.id)
-        })
-        this.$confirm(`${ this.$t('aware.deleteSetInfo') }${ this.$t('aware.Do_you_want_to_continue') }`, this.$t('aware.Tips'), {
-          confirmButtonText: this.$t('aware.confirm'),
-          cancelButtonText: this.$t('aware.Cancel'),
-          type: 'warning'
-        }).then(() => {
-          batch_ps(params).then(res=>{
-            this.$message({
-              type: 'success',
-              message: this.$t('aware.Deletion_succeeded')
-            });
-            this.getPsList()
-          })
-        }).catch(() => {
-          this.$message({
-            type: 'info',
-            message: this.$t('aware.Cancel_deletion')
-          });
-        });
-      }else{
-        this.$confirm(this.$t('aware.delete_perception_set_tips'), this.$t('aware.Tips'), {
-          confirmButtonText: this.$t('aware.confirm'),
-          showCancelButton:false,
-          type: 'info'
-        })
-      }
 
-    },
-    addTrip(){
-      this.addPsProp.dialogVisible = true
-    },
     toPsInfo(id){
       this.$router.push({name:'perceptionDetail',params:{id:id}})
     },
-    // seeInfo(row){
-    //   this.$router.push({name:'collectionTrip_info',params:{id:row.trip_id}})
-    // },
-    onSubmit() {
-      this.getPsList('search')
-    },
+
     toggleSelection(rows) {
       if (rows) {
         rows.forEach(row => {
@@ -527,7 +389,8 @@ export default {
       this.exportPerceptionSetProps.ids = ids
     },
     handleSizeChange(val) {
-      this.tableHeight = 44 * (val+3)
+      console.log(this.tableHeight);
+      // this.tableHeight = 67 * (val)
       this.limit = val
       this.getPsList()
     },
