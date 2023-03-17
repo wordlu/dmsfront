@@ -354,7 +354,7 @@ export default {
             self.setRouterTransmit.dialogVisible = false
             this.$emit('getNewRouter','ok')
             this.$notify({
-              title: '成功',
+              title:  this.$store.getters.language === 'zh'?'成功':'successfully',
               message: '路线创建成功',
               type: 'success'
             });

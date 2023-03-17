@@ -282,7 +282,7 @@ export default {
           if (!this.deleteObjId.obj_ids||!this.deleteObjId.obj_ids.length||this.deleteObjId.obj_ids ==[]) {
             this.$notify({
               title: this.$store.getters.language === 'zh'?'警告':'Warning',
-              message: '请选择需要删除的物体',
+              message: this.$store.getters.language === 'zh'?'请选择需要删除的物体':'Select the object you want to delete',
               type: 'warning'
             });
             return
@@ -295,8 +295,8 @@ export default {
             this.deleteObjId.group_id = this.objsearchFrom.group_id
             object_group_item_delete(this.deleteObjId).then(res=>{
               this.$notify({
-                title: '成功',
-                message: '删除成功',
+                title:  this.$store.getters.language === 'zh'?'成功':'successfully',
+                message: this.$store.getters.language === 'zh'?'删除成功':'Delete successfully',
                 type: 'success'
               });
               this.classify = {

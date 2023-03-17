@@ -118,7 +118,7 @@ export default {
 						put_user_info(options).then(res=>{
               this.updateUserInfoProps.dialogVisible = false
               this.$notify({
-                title: '成功',
+                title:  this.$store.getters.language === 'zh'?'成功':'successfully',
                 message: '信息修改成功',
                 type: 'success'
               });

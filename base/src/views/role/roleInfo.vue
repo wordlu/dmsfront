@@ -231,7 +231,7 @@ export default {
           })
         })
         this.$notify({
-          title: '成功',
+          title:  this.$store.getters.language === 'zh'?'成功':'successfully',
           message: '用户移除成功',
           type: 'success'
         });
@@ -364,7 +364,7 @@ export default {
             this.isEditor = false
             this.getRoleItemInfo()
             this.$notify({
-              title: '成功',
+              title:  this.$store.getters.language === 'zh'?'成功':'successfully',
               message: `用户组 ${this.ruleForm.name} 保存成功`,
               type: 'success'
             });

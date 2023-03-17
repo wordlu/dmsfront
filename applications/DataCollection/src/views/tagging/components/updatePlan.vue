@@ -175,7 +175,7 @@ export default {
           this.ruleForm.end_date = this.ruleForm.date[1]
           updateCollection_plan(this.ruleForm).then(res=>{
             this.$notify({
-              title: '成功',
+              title:  this.$store.getters.language === 'zh'?'成功':'successfully',
               message: '计划修改成功',
               type: 'success'
             });

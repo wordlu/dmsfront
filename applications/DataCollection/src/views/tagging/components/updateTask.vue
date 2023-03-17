@@ -310,7 +310,7 @@ export default {
           partial_update(params).then(res=>{
             if(res.message == 'Update succeeded'){
               this.$notify({
-                title: '成功',
+                title:  this.$store.getters.language === 'zh'?'成功':'successfully',
                 message: '修改成功',
                 type: 'success'
               });

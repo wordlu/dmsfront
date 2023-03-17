@@ -161,7 +161,7 @@ export default {
             smpprocess_create_task(option).then(res=>{
               this.$emit('getCreatedComputingTaskData')
               this.$notify({
-                title: '成功',
+                title:  this.$store.getters.language === 'zh'?'成功':'successfully',
                 message: res.message,
                 type: 'success'
               });

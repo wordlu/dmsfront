@@ -135,8 +135,8 @@ export default {
             console.log(err)
           })
           this.$notify({
-            title: '成功',
-            message: '删除成功',
+            title:  this.$store.getters.language === 'zh'?'成功':'successfully',
+            message: this.$store.getters.language === 'zh'?'删除成功':'Delete successfully',
             type: 'success'
           });
         }).catch(err=>{

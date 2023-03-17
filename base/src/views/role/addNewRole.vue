@@ -53,7 +53,7 @@ export default {
           addRoleGroupe(this.ruleForm).then(res=>{
             this.addRoleProps.dialogVisible = false
             this.$notify({
-              title: '成功',
+              title:  this.$store.getters.language === 'zh'?'成功':'successfully',
               message: `用户组 ${this.ruleForm.name} 创建成功！`,
               type: 'success'
             });

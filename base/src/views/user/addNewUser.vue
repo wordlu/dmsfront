@@ -105,7 +105,7 @@ export default {
                 addUsers(this.ruleForm).then(res=>{
                     this.addNewUserProps.dialogVisible = false
                     this.$notify({
-                        title: '成功',
+                        title:  this.$store.getters.language === 'zh'?'成功':'successfully',
                         message: '用户创建成功',
                         type: 'success'
                     });

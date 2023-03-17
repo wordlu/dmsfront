@@ -88,7 +88,7 @@ export default {
             v = false
             self.$emit('getmodifyDialogVisible', v);
             self.$notify({
-              title: '成功',
+              title:  this.$store.getters.language === 'zh'?'成功':'successfully',
               message: '设备修改成功',
               type: 'success'
             });

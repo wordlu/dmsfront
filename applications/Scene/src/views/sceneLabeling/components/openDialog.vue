@@ -79,7 +79,7 @@ export default {
           }else{
             this.ObjArr = res.message
             this.$message({
-              message: '当前触发时间点，未找到相应物体ID',
+              message: this.$store.getters.language === 'zh'?'当前触发时间点，未找到相应物体ID':'The current trigger time point, the corresponding object ID is not found',
               type: 'warning'
             });
             this.isShowObjArr = true

@@ -252,7 +252,7 @@ export default {
         // 刷新列表页
         this.$message({
           // 接口未返回message
-          message: '删除成功',
+          message: this.$store.getters.language === 'zh'?'删除成功':'Delete successfully',
           type: 'success'
         });
         // this.createTask.dialogVisible = false;
