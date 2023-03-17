@@ -9,23 +9,23 @@
           <span>{{$t('KPI_management.search')}}</span>
         </div>
         <!-- 查询集合 -->
-        <el-form ref="search_params" :model="search_params" label-width="90px">
+        <el-form ref="search_params" :model="search_params" label-width="140px">
           <el-row :gutter="0">
             <!-- 集合任务ID -->
-            <el-col :span="8">
+            <el-col :span="6">
               <el-form-item :label="$t('KPI_management.setTaskId')">
                 <el-input size="mini" v-model="search_params.computing_task_id"></el-input>
               </el-form-item>
             </el-col>
             <!-- 训练任务ID -->
-            <el-col :span="8">
-              <el-form-item :label="'训练任务ID'">
+            <el-col :span="6">
+              <el-form-item  :label="$store.getters.language === 'zh'?'训练任务ID':'Training task ID'">
                 <el-input size="mini" v-model="search_params.training_task_id"></el-input>
               </el-form-item>
             </el-col>
             <!-- 日期 -->
-            <el-col :span="8">
-                <el-form-item :label="'时间'">
+            <el-col :span="5">
+                <el-form-item :label="$store.getters.language === 'zh'?'集合任务创建时间':'Set task creation time'">
                   <!-- clearable -->
                   <el-date-picker
                     v-model="search_params.twodate"
@@ -33,9 +33,9 @@
                     clearable
                     align="right"
                     unlink-panels
-                    range-separator="至"
-                    start-placeholder="开始日期"
-                    end-placeholder="结束日期"
+                    range-separator="-"
+                    :start-placeholder="$store.getters.language === 'zh'?'最早时间':'Earliest time'"
+                    :end-placeholder="$store.getters.language === 'zh'?'最晚时间':'Latest time'"
                     format="yyyy-MM-dd"
                     value-format="yyyy-MM-dd"
                     :picker-options="pickerOptions">
@@ -166,7 +166,7 @@
                 <div
                   :class="{Exception:(scope.row.algorithm_status=='Exception'),Finished:(scope.row.algorithm_status=='Finished'),Processing:(scope.row.algorithm_status=='Processing')}">
                   {{ ($store.getters.language == 'zh')?scope.row.algorithm_status_cn:scope.row.algorithm_status }} {{$t('KPI_management.Takes')}}
-                  {{scope.row.algorithm_computing_time_s?(scope.row.algorithm_computing_time_s.toFixed(2)):'暂无数据' }}s
+                  {{scope.row.algorithm_computing_time_s?(scope.row.algorithm_computing_time_s.toFixed(2)):($store.getters.language === 'zh'?'暂无数据':'no data') }}s
                 </div>
                 {{$t('sceanrioBank.startTime')}}：{{ time(new Date(scope.row.algorithm_start_time)) }}
 
@@ -933,4 +933,8 @@ html body #algorithmPerceptionToPerform .el-table__header-wrapper  .el-table-col
   visibility: hidden ;
 }
 
+html body #algorithmPerceptionToPerform{
+  min-width: 1024px;
+
+}
 </style>
