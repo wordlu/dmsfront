@@ -12,7 +12,7 @@
             <el-input size="mini" style="width:200px" v-model.trim="ruleForm.plan_desc"></el-input>
           </el-form-item>
           <el-form-item :label="$t('route.area')">
-            <el-select size="mini" v-model="ruleForm.area"> 
+            <el-select size="mini" v-model="ruleForm.area">
               <el-option v-for="(item,index) in areaData" :key="index" :label="item.area_name" :value="item.area_id"></el-option>
             </el-select>
           </el-form-item>
@@ -125,7 +125,7 @@ export default {
         ],
         plan_desc: [
           { required: true, message: '请填写计划说明', trigger: 'blur' },
-          { min: 1, max: 50, message: '长度在 1 到 50 个字符', trigger: 'blur' }
+          { min: 1, max: 50, message: this.$store.getters.language === 'zh'?'长度在 1 到 50 个字符':'The value contains 1 to 50 characters', trigger: 'blur' }
         ]
       }
     }

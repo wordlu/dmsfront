@@ -75,10 +75,10 @@ export default {
       },
       rules: {
         trip_id: [
-          { required: true, message: '请选择tripID', trigger: 'change' }
+          { required: true, message: this.$store.getters.language === 'zh'?'请选择tripID':'Please select tripID', trigger: 'change' }
         ],
         source_dir: [
-          { required: true, message: '请输入源数据目录', trigger: 'blur' }
+          { required: true, message: this.$store.getters.language === 'zh'?'请输入源数据目录':'Please enter the source data directory', trigger: 'blur' }
         ]
       },
       tripFIleInfo:{
@@ -167,7 +167,7 @@ export default {
               });
             }).catch(err=>{
               this.$notify({
-                title: '警告',
+                title: this.$store.getters.language === 'zh'?'警告':'Warning',
                 message: err.error_message,
                 type: 'warning'
               });
@@ -183,7 +183,7 @@ export default {
               this.$emit('getCreatedComputingTaskData')
             }).catch(err=>{
               this.$notify({
-                title: '警告',
+                title: this.$store.getters.language === 'zh'?'警告':'Warning',
                 message: err.error_message,
                 type: 'warning'
               });

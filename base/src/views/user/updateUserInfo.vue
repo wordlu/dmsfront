@@ -126,13 +126,13 @@ export default {
 						}).catch(err=>{
               if(err.error_message.indexOf(`for key 'account'`) !== -1){
                 this.$notify({
-                title: '警告',
+                title: this.$store.getters.language === 'zh'?'警告':'Warning',
                 message: '登录ID重复',
                 type: 'warning'
                 });
               }else{
                 this.$notify({
-                title: '警告',
+                title: this.$store.getters.language === 'zh'?'警告':'Warning',
                 message: '信息修改失败',
                 type: 'warning'
                 });

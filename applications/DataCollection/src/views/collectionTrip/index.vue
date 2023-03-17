@@ -919,12 +919,12 @@ export default {
           }).then(() => {
             // this.$message({
             //   type: 'info',
-            //   message: '删除成功!'
+            //   message: this.$store.getters.language === 'zh'?'删除成功!':'Delete successfully'
             // });
           }).catch(() => {
             // this.$message({
             //   type: 'info',
-            //   message: '已取消删除'
+            //    message: this.$store.getters.language === 'zh'?'已取消删除!':'Delete Cancelled'
             // });
           });
         }

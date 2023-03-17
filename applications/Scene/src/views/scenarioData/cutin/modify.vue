@@ -205,7 +205,7 @@ export default {
     })
   },
   mounted(){
-    
+
   },
   methods:{
     postconfig(){
@@ -236,7 +236,7 @@ export default {
         }
       }).catch(err=>{
         this.$notify({
-          title: '警告',
+          title: this.$store.getters.language === 'zh'?'警告':'Warning',
           message: err,
           type: 'warning'
         });

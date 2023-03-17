@@ -26,7 +26,7 @@
                 unlink-panels
                 range-separator="-"
                 :start-placeholder="$t('taskmanagementList.StartDate')"
-                :end-placeholder="$t('taskmanagementList.EndDate')" 
+                :end-placeholder="$t('taskmanagementList.EndDate')"
                 value-format="yyyy-MM-dd"
                 :picker-options="pickerOptions">
               </el-date-picker>
@@ -83,7 +83,7 @@ export default {
         ],
         plan_desc: [
           { required: true, trigger: 'blur' },
-          { min: 1, max: 50, message: '长度在 1 到 50 个字符', trigger: 'blur' }
+          { min: 1, max: 50, message: this.$store.getters.language === 'zh'?'长度在 1 到 50 个字符':'The value contains 1 to 50 characters', trigger: 'blur' }
         ]
       },
       pickerOptions: {

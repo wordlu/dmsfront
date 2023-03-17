@@ -870,7 +870,7 @@ export default {
         })
       }).catch((err)=>{
         this.$notify({
-          title: '警告',
+          title: this.$store.getters.language === 'zh'?'警告':'Warning',
           message: err.error_message == 'duration_s A valid integer is required.'?
             '时长格式输入错误,例：两小时三十分五十秒 = 2:30:50':err.error_message=='set_name This field may not be blank.'?
             '名称不能为空':err.error_message == 'non_field_errors The fields set_name must make a unique set.'?

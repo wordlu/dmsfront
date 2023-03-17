@@ -145,7 +145,7 @@ export default {
       }).catch(() => {
         this.$message({
           type: 'info',
-          message: '已取消删除'
+           message: this.$store.getters.language === 'zh'?'已取消删除!':'Delete Cancelled'
         });
       });
     },

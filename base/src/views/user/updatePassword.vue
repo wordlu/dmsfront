@@ -75,7 +75,7 @@ export default {
                         this.updatePasswordProps.dialogVisible = false
                     }).catch(err=>{
                         this.$notify({
-                        title: '警告',
+                        title: this.$store.getters.language === 'zh'?'警告':'Warning',
                         message: '修改失败',
                         type: 'warning'
                         });

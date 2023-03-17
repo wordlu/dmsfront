@@ -171,7 +171,7 @@ export default {
           // { min: 3, max: 5, message: '长度在 3 到 5 个字符', trigger: 'blur' }
         ],
         module_name: [
-          { required: true, message: '请输入文件地址', trigger: 'blur' },
+          { required: true, message: this.$store.getters.language === 'zh'?'请输入文件地址':'Please enter the file address', trigger: 'blur' },
           // { min: 3, max: 5, message: '长度在 3 到 5 个字符', trigger: 'blur' }
         ],
         module_version: [
@@ -241,7 +241,7 @@ export default {
       }).catch(() => {
         this.$message({
           type: 'info',
-          message: '已取消删除'
+           message: this.$store.getters.language === 'zh'?'已取消删除!':'Delete Cancelled'
         });
       });
     },

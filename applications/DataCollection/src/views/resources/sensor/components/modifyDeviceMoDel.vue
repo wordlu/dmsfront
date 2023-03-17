@@ -45,13 +45,13 @@ export default {
       },
       rules: {
         name: [
-          { required: true, message: '请输入车辆名称', trigger: 'blur' }
+          { required: true, message: this.$store.getters.language === 'zh'?'请输入车辆名称':'Please enter vehicle name', trigger: 'blur' }
         ],
         Brand: [
-          { required: true, message: '请输入车牌号', trigger: 'blur' }
+          { required: true, message:this.$store.getters.language === 'zh'?'请输入车牌号':'Please enter the license plate number' , trigger: 'blur' }
         ],
         deviceInfo: [
-          { required: true, message: '请填写设备信息', trigger: 'blur' }
+          { required: true, message: this.$store.getters.language === 'zh'?'请填写设备信息':'Please fill in the device information', trigger: 'blur' }
         ]
       }
     }
@@ -100,8 +100,8 @@ export default {
           })
         } else {
           self.$notify({
-            title: '警告',
-            message: '请填完所有信息',
+            title: this.$store.getters.language === 'zh'?'警告':'Warning',
+             message: this.$store.getters.language === 'zh'?'请填完所有信息!':'Please fill in all the information' ,
             type: 'warning'
           });
           return false;

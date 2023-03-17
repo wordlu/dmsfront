@@ -264,14 +264,14 @@ export default {
 
               // this.$message({
               //   type: 'success',
-              //   message: '删除成功!'
+              //   message: this.$store.getters.language === 'zh'?'删除成功!':'Delete successfully'
               // });
               this.deleteobjList2()
 
             }).catch(() => {
               this.$message({
                 type: 'info',
-                message: '已取消删除'
+                 message: this.$store.getters.language === 'zh'?'已取消删除!':'Delete Cancelled'
               });
               console.log('取消了删除');
             });
@@ -281,7 +281,7 @@ export default {
 
           if (!this.deleteObjId.obj_ids||!this.deleteObjId.obj_ids.length||this.deleteObjId.obj_ids ==[]) {
             this.$notify({
-              title: '警告',
+              title: this.$store.getters.language === 'zh'?'警告':'Warning',
               message: '请选择需要删除的物体',
               type: 'warning'
             });
