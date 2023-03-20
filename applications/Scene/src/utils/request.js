@@ -8,8 +8,8 @@ let resetTokenExpire = 0
 
 // create an axios instance
 const service = axios.create({
-  // baseURL: process.env.VUE_APP_BASE_API, // url = base url + request url
-  baseURL:'/site1',
+  baseURL: process.env.VUE_APP_BASE_API, // url = base url + request url
+  // baseURL:'/site1',
   withCredentials: true, // send cookies when cross-domain requests
   timeout: 50000 // request timeout
 });

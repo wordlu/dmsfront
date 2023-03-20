@@ -148,7 +148,7 @@
               {{$t('aware.duration')}}
             </template>
             <span v-if="!isEidet">
-              {{ getSFM(labelData.duration_s,'H:i:s') }}
+              {{ labelData.duration_s?getSFM(labelData.duration_s,'H:i:s'):""}}
             </span>
             <el-input v-model.trim="ruleForm.duration_s" size="mini" v-else></el-input>
           </el-descriptions-item>
