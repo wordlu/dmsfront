@@ -11,7 +11,7 @@
       </el-button>
       <!-- 列表 -->
       <div>
-        <el-table :data="tableData" border style="width: 100%" @selection-change="handleSelectionChange">
+        <el-table :data="tableData" border style="width: 100%" @selection-change="handleSelectionChange" :header-cell-style="{ background: '#eef1f6', color: '#606266' }">
           <el-table-column
             type="selection"
             width="55">
@@ -26,6 +26,7 @@
               <span> {{$store.getters.language === 'zh'?'参数':'parameter'}}：{{scope.row.parameter_file_path}}</span><br>
               <span> {{$store.getters.language === 'zh'?'提交人：':'Submit by:'}}{{scope.row.submitter_name}}</span><br>
               <span> {{$store.getters.language === 'zh'?'优先级：':'Priority:'}}{{$store.getters.language === 'zh'?scope.row.priority_cn:scope.row.priority}}</span><br>
+              <el-link type="primary" @click="downloadJson(scope.row.config_file_path,scope.row.computing_task_id)">{{$store.getters.language === 'zh'?'下载':'download'}}</el-link>
             </template>
           </el-table-column>
           <el-table-column  :label="$store.getters.language === 'zh'?'算法训练':'Algorithm training'"  align="center">
@@ -182,6 +183,16 @@ export default {
     this.getList()
   },
   methods: {
+    downloadJson(path,id){
+      let jsonPath = process.env.VUE_APP_BASE_API+'/'+path
+      const a = document.createElement('a')
+      fetch(jsonPath).then(res => res.blob()).then(blob => {
+        a.href = URL.createObjectURL(blob)
+        a.download = `computing_task_id_${id}_config.json`
+        document.body.appendChild(a)
+        a.click()
+      })
+    },
     onCopy(e) {  // 复制成功
       this.$message({
         message: this.$t('KPI_management.Copysucceeded'),

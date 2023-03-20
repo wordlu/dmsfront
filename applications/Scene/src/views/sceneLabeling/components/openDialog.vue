@@ -9,13 +9,13 @@
 <template>
   <div class="labeling_dialog">
     <el-dialog
-      title="场景信息选定"
+      :title="$store.getters.language === 'zh'?'场景信息选定':'Scene information selection'"
       v-dialogDrag
       :visible.sync="dialogInfo.dialogVisible"
       :before-close="handleClose"
       width="20%">
       <span>
-        <label style="font-size:13px;margin-right:10px">物体 ID:</label>
+        <label style="font-size:13px;margin-right:10px">{{$store.getters.language === 'zh'?'物体ID':'object ID'}}:</label>
         <el-autocomplete
           class="inline-input"
           v-model="input"
@@ -25,7 +25,7 @@
           @select="handleSelect"
         ></el-autocomplete>
         <div v-if="isShowObjArr" style="font-size:12px;color:#5e6d82;margin-top:10px;line-height:20px">
-          <span style="color:red">* </span>相关物体ID：<span>{{ObjArr}}</span>
+          <span style="color:red">* </span>{{$store.getters.language === 'zh'?'相关物体ID':'Correlative object ID'}}：<span>{{ObjArr}}</span>
         </div>
       </span>
       <span slot="footer" class="dialog-footer">
@@ -79,7 +79,7 @@ export default {
           }else{
             this.ObjArr = res.message
             this.$message({
-              message: '当前触发时间点，未找到相应物体ID',
+              message: this.$store.getters.language === 'zh'?'当前触发时间点，未找到相应物体ID':'The current trigger time point, the corresponding object ID is not found',
               type: 'warning'
             });
             this.isShowObjArr = true

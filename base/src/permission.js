@@ -4,6 +4,7 @@ import NProgress from 'nprogress' // progress bar
 import 'nprogress/nprogress.css' // progress bar style
 import getPageTitle from '@/utils/get-page-title'
 import actions from '@/micros/actions'
+import Cookies from 'js-cookie'
 
 NProgress.configure({ showSpinner: false }) // NProgress Configuration
 
@@ -15,7 +16,7 @@ router.beforeEach(async(to, from, next) => {
   NProgress.start()
   document.title = getPageTitle(to.meta.title)
   const hasToken = 'Admin-Token'
-  const isToken = sessionStorage.getItem('Token')
+  const isToken = Cookies.get('Token')
   if (hasToken && isToken) {
     if (to.path === '/login') {
       next({ path: '/' })
@@ -57,6 +58,7 @@ router.beforeEach(async(to, from, next) => {
         NProgress.done()
       }else{
         // 其他没有访问权限的页面将被重定向到登录页面
+        sessionStorage.setItem('toPath',JSON.stringify(to))
         next(`/login`)
         NProgress.done()
       }

@@ -61,6 +61,7 @@
         <el-table :data="tableData" style="width: 100%"
           row-key="computing_task_id" border :height="tableHeight" :span-method="arraySpanMethod" lazy
           :header-row-style="{height:'38px'}" ref="singleTable" :load="load"
+          :header-cell-style="{ background: '#eef1f6', color: '#606266' }"
           :tree-props="{children: 'children', hasChildren: 'hasChildren'}">
           <el-table-column prop="computing_task_id" fixed :label="$t('sceanrioBank.Task_id')" width="100">
           </el-table-column>
@@ -91,10 +92,11 @@
                 </div>
                 <div v-if="props.row.node == 1">
                   <span>
-                    {{$t('sceanrioBank.file')}}(error/done/processing)：<span
+                    {{$t('sceanrioBank.file')}}(error/done/processing/created)：<span
                       style="color:red">{{props.row.error_items}}</span>/<span
                       style="color:green">{{props.row.done_items}}</span>/<span
-                      style="color:blue">{{props.row.processing_items}}</span>
+                      style="color:orange">{{props.row.processing_items}}</span>/<span
+                      style="color:blue">{{props.row.created_items}}</span>
                   </span>
                   <span style="margin-left:15px">
                     {{$t('sceanrioBank.totalFiles')}}：<span style="">{{props.row.total_items}}</span>

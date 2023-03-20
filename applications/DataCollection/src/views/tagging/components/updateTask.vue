@@ -204,10 +204,10 @@ export default {
         ],
         task_desc: [
           { required: true, trigger: 'blur' },
-          { min: 1, max: 50, message: '长度在 1 到 50 个字符', trigger: 'blur' }
+          { min: 1, max: 50, message: this.$store.getters.language === 'zh'?'长度在 1 到 50 个字符':'The value contains 1 to 50 characters', trigger: 'blur' }
         ],
         task_comment: [
-          { min: 0, max: 250, message: '长度在 0 到 250 个字符', trigger: 'blur' }
+          { min: 0, max: 250, message: this.$store.getters.language === 'zh'?'长度在 0 到 250 个字符':'The value contains 0 to 250 characters', trigger: 'blur' }
         ]
       }
     }
@@ -265,7 +265,7 @@ export default {
     }).catch(err=>{
       console.log(err)
     })
-    
+
   },
   mounted(){
 
@@ -310,7 +310,7 @@ export default {
           partial_update(params).then(res=>{
             if(res.message == 'Update succeeded'){
               this.$notify({
-                title: '成功',
+                title:  this.$store.getters.language === 'zh'?'成功':'successfully',
                 message: '修改成功',
                 type: 'success'
               });
@@ -319,7 +319,7 @@ export default {
         } else {
           console.log('error submit!!');
           this.$notify({
-            title: '警告',
+            title: this.$store.getters.language === 'zh'?'警告':'Warning',
             message: '请填写必填项',
             type: 'warning'
           });

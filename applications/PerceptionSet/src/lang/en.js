@@ -859,6 +859,11 @@ export default {
     route:'Route',
     triggerTime:'Trigger Time',
     SceneInfo:'Scene Info Page',
-    scenario_display_list:'Scenario display list'
+    scenario_display_list:'Scenario display list',
+    Created: "Created",
+    Processing: "Processing",
+    Finished: "Finished",
+    Canceled: "Canceled",
+    Exception: "Exception",
   }
 }

@@ -10,6 +10,7 @@
         <b class="printB" style="width:100%;text-align: center;font-size: 24px;margin-bottom:25px;display: block;">{{ $t('aware.Batch_file_import') }} - {{ $t('aware.Registration_Information') }}</b>
         <el-table
           :data="tableData"
+          :header-cell-style="{ background: '#eef1f6', color: '#606266' }"
           style="width: 700px">
           <el-table-column
             prop="perception_set_id"

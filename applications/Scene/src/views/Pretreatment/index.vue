@@ -62,6 +62,7 @@
       <div class="sceneList">
         <el-table :data="tableData" style="width: 100%" row-key="computing_task_id" border :height="tableHeight"
           :span-method="arraySpanMethod" lazy :header-row-style="{height:'38px'}" ref="singleTable" :load="load"
+          :header-cell-style="{ background: '#eef1f6', color: '#606266' }"
           :tree-props="{children: 'children', hasChildren: 'hasChildren'}">
           <el-table-column prop="computing_task_id" :label="$t('sceanrioBank.Task_id')" width="70">
           </el-table-column>

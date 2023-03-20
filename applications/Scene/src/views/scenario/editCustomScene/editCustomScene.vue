@@ -169,6 +169,7 @@
 
 <script>
 import Dialog from '../scenarioSearch/dialog.vue'
+import Cookies from 'js-cookie'
 export default {
   components:{
     Dialog
@@ -193,7 +194,7 @@ export default {
       rules: {
         sceneName: [
           { required: true, message: '请输入场景名称', trigger: 'blur' },
-          { min: 1, max: 50, message: '长度在 1 到 50 个字符', trigger: 'blur' }
+          { min: 1, max: 50, message: this.$store.getters.language === 'zh'?'长度在 1 到 50 个字符':'The value contains 1 to 50 characters', trigger: 'blur' }
         ]
       },
       // 针对展示单独一套数据----搜索参数展示
@@ -277,7 +278,7 @@ export default {
     }
   },
   created(){
-    let WEB_CONFIGURE = JSON.parse(sessionStorage.getItem('WEB_CONFIGURE'))
+    let WEB_CONFIGURE = JSON.parse(Cookies.get('WEB_CONFIGURE'))
     this.envisShow = WEB_CONFIGURE.configurePermissions.functions[2].visible;
     this.objisShow = WEB_CONFIGURE.configurePermissions.functions[2].visible;
   },

@@ -54,15 +54,15 @@ export default {
       },
       rules: {
         device_type: [
-          { required: true, trigger: 'blur',message:'请输入设备名称' },
-          { min: 1, max: 50, message: '长度在 1 到 50 个字符', trigger: 'blur' }
+          { required: true, trigger: 'blur',message: this.$store.getters.language === 'zh'?'请输入设备名称':'Please enter the device name' },
+          { min: 1, max: 50, message: this.$store.getters.language === 'zh'?'长度在 1 到 50 个字符':'The value contains 1 to 50 characters', trigger: 'blur' }
         ],
         device_model: [
-          { required: true, trigger: 'blur',message:'请输入设备型号' },
-          { min: 1, max: 50, message: '长度在 1 到 50 个字符', trigger: 'blur' }
+          { required: true, trigger: 'blur',message: this.$store.getters.language === 'zh'?'请输入设备型号':'Please enter the device model' },
+          { min: 1, max: 50, message: this.$store.getters.language === 'zh'?'长度在 1 到 50 个字符':'The value contains 1 to 50 characters', trigger: 'blur' }
         ],
         device_sn:[
-          { min: 0, max: 50, message: '长度在 1 到 50 个字符', trigger: 'blur' }
+          { min: 0, max: 50, message: this.$store.getters.language === 'zh'?'长度在 1 到 50 个字符':'The value contains 1 to 50 characters', trigger: 'blur' }
         ],
         device_provider: [
           { min: 0, max: 250, message: '长度在 1 到 250 个字符', trigger: 'blur' }
@@ -103,8 +103,8 @@ export default {
 
         } else {
           self.$notify({
-            title: '警告',
-            message: '请填完所有信息',
+            title: this.$store.getters.language === 'zh'?'警告':'Warning',
+             message: this.$store.getters.language === 'zh'?'请填完所有信息!':'Please fill in all the information' ,
             type: 'warning'
           });
           return false;

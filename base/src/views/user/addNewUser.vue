@@ -105,7 +105,7 @@ export default {
                 addUsers(this.ruleForm).then(res=>{
                     this.addNewUserProps.dialogVisible = false
                     this.$notify({
-                        title: '成功',
+                        title:  this.$store.getters.language === 'zh'?'成功':'successfully',
                         message: '用户创建成功',
                         type: 'success'
                     });
@@ -114,19 +114,19 @@ export default {
                     console.log(err)
                     if(err.error_message.indexOf(`for key 'account'`) !== -1){
                         this.$notify({
-                        title: '警告',
+                        title: this.$store.getters.language === 'zh'?'警告':'Warning',
                         message: '登录ID重复',
                         type: 'warning'
                         });
                     }else if(err.error_message.indexOf(`Duplicate entry`) !== -1){
                         this.$notify({
-                        title: '警告',
+                        title: this.$store.getters.language === 'zh'?'警告':'Warning',
                         message: '该邮箱账户已被注册，可前往列表页查看',
                         type: 'warning'
                         });
                     }else{
                         this.$notify({
-                        title: '警告',
+                        title: this.$store.getters.language === 'zh'?'警告':'Warning',
                         message: '创建失败',
                         type: 'warning'
                         });
@@ -140,7 +140,7 @@ export default {
             });
         },
         addUser(){
-            
+
         }
     }
 }

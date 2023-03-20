@@ -3,6 +3,7 @@
     <el-table
       :data="markListArr.slice((currentPage - 1) * pagesize, currentPage * pagesize)"
       border
+      :header-cell-style="{ background: '#eef1f6', color: '#606266' }"
       :height="tableHeight"
       style="width: 100%">
       <el-table-column
@@ -201,7 +202,7 @@ export default {
             }
             mark_scene_update(this.delUndefined(options)).then(res=>{
               this.$notify({
-                title: '成功',
+                title:  this.$store.getters.language === 'zh'?'成功':'successfully',
                 message: res.message,
                 type: 'success'
               });
@@ -298,8 +299,8 @@ export default {
       mark_scen_delete(options).then(res=>{
         this.$emit('deleteList',true)
         this.$notify({
-          title: '成功',
-          message: '删除成功',
+          title:  this.$store.getters.language === 'zh'?'成功':'successfully',
+          message: this.$store.getters.language === 'zh'?'删除成功':'Delete successfully',
           type: 'success'
         });
         this.visible = false

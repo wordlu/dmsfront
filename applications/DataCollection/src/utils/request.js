@@ -1,6 +1,7 @@
   import axios from 'axios'
   import { MessageBox, Message } from 'element-ui'
   import store from '@/store'
+  import Cookies from 'js-cookie'
   let resetTokenExpire = 0
   // create an axios instance
   const service = axios.create({
@@ -9,7 +10,7 @@
     timeout: 5000000 // request timeout
   })
   service.interceptors.request.use( config => {
-    let token =  sessionStorage.getItem('Token');
+    let token =  Cookies.get('Token');
     config.baseURL = '/site1' //process.env.VUE_APP_BASE_API
     if(token){
       config.headers.Authorization = token
@@ -32,7 +33,7 @@
         }
         if(res.status_code === 401){
           if(res.error_message == 'Token expired'){
-            sessionStorage.setItem('Token', sessionStorage.getItem('refresh_token'))
+            Cookies.set('Token', Cookies.get('refresh_token'))
           }else if(res.error_message == '未检索到数据'){
             
           }
@@ -51,9 +52,8 @@
     const message = res.code ? res.message : error.message;
     console.log(res.code,'res.code')
     if(error == `Error: Request failed with status code 401`){
-      if(sessionStorage.getItem('refresh_token')){
-        store.dispatch('user/resetToken',sessionStorage.getItem('refresh_token')).then(() => {
-          console.log('kpi 刷新')
+      if(Cookies.get('refresh_token')){
+        store.dispatch('user/resetToken',Cookies.get('refresh_token')).then(() => {
           location.reload()
         })
       }else{

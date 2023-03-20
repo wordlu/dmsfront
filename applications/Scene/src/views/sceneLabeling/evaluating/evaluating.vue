@@ -42,6 +42,7 @@
       <el-table
         :data="tableData.slice((currentPage - 1) * pagesize, currentPage * pagesize)"
         :height="tableHeight"
+        :header-cell-style="{ background: '#eef1f6', color: '#606266' }"
         style="width: 100%">
         <el-table-column
           prop="trip_id"

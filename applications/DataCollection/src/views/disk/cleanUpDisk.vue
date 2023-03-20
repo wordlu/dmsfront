@@ -29,6 +29,7 @@
 					:data="tableData"
 					style="width: 100%"
 					row-key="id"
+					:header-cell-style="{ background: '#eef1f6', color: '#606266' }"
 					:span-method="arraySpanMethod"
 					:row-class-name="tableRowClassName"
 					border

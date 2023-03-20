@@ -292,7 +292,7 @@ export default {
             if(this.loading){
               let error = !err.error_message?err:err.error_message
               this.$notify({
-                title: '警告',
+                title: this.$store.getters.language === 'zh'?'警告':'Warning',
                 message: error == 'non_field_errors The fields set_name must make a unique set.'?
                 '集合名称重复':error.indexOf('timeout') !==-1?
                 '处理时间过长，自动转换为后台处理':error,

@@ -188,8 +188,9 @@
       <el-button v-if="0" type="success"  size="mini" @click="openExportBoxDownloadFile()" > {{$store.getters.language === 'zh'?'下载结果-文件结果列表':'Download results - fifile results list'}}</el-button>
       <!-- 列表 -->
       <div class="tableWrap">
-        <el-table  :indent='20' :data="tableData" :highlight-current-row="true" @current-change="handlecurrentRowChange" row-key="computing_task_id" border style="width: 100%" lazy :expand-row-keys="expands" @expand-change="expandSelect" height="650"
+        <el-table  :indent='20' :data="tableData" :highlight-current-row="true" @current-change="handlecurrentRowChange" row-key="computing_task_id" border style="width: 100%" lazy :expand-row-keys="expands" @expand-change="expandSelect" :height="screenHeight"
           :header-row-style="{height:'38px'}" ref="singleTable" :load="load" :row-class-name="tableRowClassName"
+          :header-cell-style="{ background: '#eef1f6', color: '#606266' }"
           :tree-props="{children: 'children', hasChildren: 'hasChildren'}" @selection-change="handleSelectionChange">
           <el-table-column type="selection" :reserve-selection="true" :selectable="performSelect"  width="55">
           </el-table-column>
@@ -404,8 +405,8 @@ export default {
         // perception_set_name: '',//集合名称
         // sort: '-ct_time',
         sort: 'alls_precision',
-        orderbysort:'-'
-
+        orderbysort:'-',
+        computing_task_id:null
       },
       // new
       // tableHeight: window.innerHeight - 195, //表格高度
@@ -437,16 +438,28 @@ export default {
       precision_recall: true,//显示准召
       tps: false,//显示TP等
       multipleSelectioncsv:[],//筛选csv
+      screenHeight:888,
     }
   },
   created() {
+    if(this.$route.query.task_id){
+      console.log('深拷贝')
+      this.search_params.computing_task_id = JSON.parse(JSON.stringify(this.$route.query)).task_id
+    }
     // 查询所有感知集合KPI结果总任务
     this.getList()
+    this.updateScreenHeight();
   },
   mounted(){
 
     this.makeOption()//渲染排序
     this.layouttable()// 解决表格错位
+
+    this.updateScreenHeight();
+    window.addEventListener("resize", this.updateScreenHeight);
+  },
+  destroyed() {
+    window.removeEventListener("resize", this.updateScreenHeight);
   },
   watch: {
     precision_recall: {
@@ -465,6 +478,10 @@ export default {
     }
   },
   methods: {
+    updateScreenHeight() {
+      console.log(this.screenHeight);
+      this.screenHeight = window.innerHeight-40;
+    },
     getDate(){
       // 获取当前时间
       let now = new Date();
@@ -480,7 +497,6 @@ export default {
       let seconds = now.getSeconds().toString().padStart(2, '0');
 
       // 输出结果
-      console.log(`当前时间：${year}-${month}-${day} ${hours}:${minutes}:${seconds}`);
       return `[${year}-${month}-${day} ${hours}:${minutes}:${seconds}]`
 
     },
@@ -531,9 +547,6 @@ export default {
         });
 
       })
-
-
-
     },
     onCopy(e) {  // 复制成功
       this.$message({
@@ -824,72 +837,6 @@ export default {
                   }
 
                 }
-
-                csvData.push(pushData)
-                // csvData.push({
-                //   'computing_task_id': obj.computing_task_id?obj.computing_task_id:'',
-                //   'algorithm_name': obj.algorithm_name,
-                //   'perception_set_name': obj.perception_set_name,
-                //   'frames_count': obj.frames_count?obj.frames_count:'',
-                //   'duration_s': obj.duration_s,
-                //   //alls
-                //   'palls/f1_score': obj.kpi_indexs.alls?obj.kpi_indexs.alls.f1_score+'测试':'',
-                //   'alls/fn': obj.kpi_indexs.alls?obj.kpi_indexs.alls.fn:'',
-                //   'alls/fp': obj.kpi_indexs.alls?obj.kpi_indexs.alls.fp:'',
-                //   'alls/idsw': obj.kpi_indexs.alls?obj.kpi_indexs.alls.idsw:'',
-                //   'alls/precision': obj.kpi_indexs.alls?obj.kpi_indexs.alls.precision:'',
-                //   'alls/recall': obj.kpi_indexs.alls?obj.kpi_indexs.alls.recall:'',
-                //   'alls/tp': obj.kpi_indexs.alls?obj.kpi_indexs.alls.tp:'',
-                //   //car
-                //   'car/f1_score': obj.kpi_indexs.car?obj.kpi_indexs.car.f1_score:'',
-                //   'car/fn': obj.kpi_indexs.car?obj.kpi_indexs.car.fn:'',
-                //   'car/fp': obj.kpi_indexs.car?obj.kpi_indexs.car.fp:'',
-                //   'car/idsw': obj.kpi_indexs.car?obj.kpi_indexs.car.idsw:'',
-                //   'car/precision': obj.kpi_indexs.car?obj.kpi_indexs.car.precision:'',
-                //   'car/recall': obj.kpi_indexs.car?obj.kpi_indexs.car.recall:'',
-                //   'car/tp': obj.kpi_indexs.car?obj.kpi_indexs.car.tp:'',
-                //   //cyclist
-                //   'cyclist/f1_score': obj.kpi_indexs.cyclist?obj.kpi_indexs.cyclist.f1_score:'',
-                //   'cyclist/fn': obj.kpi_indexs.cyclist?obj.kpi_indexs.cyclist.fn:'',
-                //   'cyclist/fp': obj.kpi_indexs.cyclist?obj.kpi_indexs.cyclist.fp:'',
-                //   'cyclist/idsw': obj.kpi_indexs.cyclist?obj.kpi_indexs.cyclist.idsw:'',
-                //   'cyclist/precision': obj.kpi_indexs.cyclist?obj.kpi_indexs.cyclist.precision:'',
-                //   'cyclist/recall': obj.kpi_indexs.cyclist?obj.kpi_indexs.cyclist.recall:'',
-                //   'cyclist/tp': obj.kpi_indexs.cyclist?obj.kpi_indexs.cyclist.tp:'',
-                //   //motorcycle
-                //   'motorcycle/f1_score': obj.kpi_indexs.motorcycle?obj.kpi_indexs.motorcycle.f1_score:'',
-                //   'motorcycle/fn': obj.kpi_indexs.motorcycle?obj.kpi_indexs.motorcycle.fn:'',
-                //   'motorcycle/fp': obj.kpi_indexs.motorcycle?obj.kpi_indexs.motorcycle.fp:'',
-                //   'motorcycle/idsw': obj.kpi_indexs.motorcycle?obj.kpi_indexs.motorcycle.idsw:'',
-                //   [heads[29]]: obj.kpi_indexs.motorcycle?obj.kpi_indexs.motorcycle.precision:'',
-                //   [heads[30]]: obj.kpi_indexs.motorcycle?obj.kpi_indexs.motorcycle.recall:'',
-                //   [heads[31]]: obj.kpi_indexs.motorcycle?obj.kpi_indexs.motorcycle.tp:'',
-                //   //pedestrian
-                //   [heads[32]]: obj.kpi_indexs.pedestrian?obj.kpi_indexs.pedestrian.f1_score:'',
-                //   [heads[33]]: obj.kpi_indexs.pedestrian?obj.kpi_indexs.pedestrian.fn:'',
-                //   [heads[34]]: obj.kpi_indexs.pedestrian?obj.kpi_indexs.pedestrian.fp:'',
-                //   [heads[35]]: obj.kpi_indexs.pedestrian?obj.kpi_indexs.pedestrian.idsw:'',
-                //   [heads[36]]: obj.kpi_indexs.pedestrian?obj.kpi_indexs.pedestrian.precision:'',
-                //   [heads[37]]: obj.kpi_indexs.pedestrian?obj.kpi_indexs.pedestrian.recall:'',
-                //   [heads[38]]: obj.kpi_indexs.pedestrian?obj.kpi_indexs.pedestrian.tp:'',
-                //   //truck
-                //   [heads[39]]: obj.kpi_indexs.truck?obj.kpi_indexs.truck.f1_score:'',
-                //   [heads[40]]: obj.kpi_indexs.truck?obj.kpi_indexs.truck.fn:'',
-                //   [heads[41]]: obj.kpi_indexs.truck?obj.kpi_indexs.truck.fp:'',
-                //   [heads[42]]: obj.kpi_indexs.truck?obj.kpi_indexs.truck.idsw:'',
-                //   [heads[43]]: obj.kpi_indexs.truck?obj.kpi_indexs.truck.precision:'',
-                //   [heads[44]]: obj.kpi_indexs.truck?obj.kpi_indexs.truck.recall:'',
-                //   [heads[45]]: obj.kpi_indexs.truck?obj.kpi_indexs.truck.tp:'',
-                //   //van
-                //   [heads[46]]: obj.kpi_indexs.van?obj.kpi_indexs.van.f1_score:'',
-                //   [heads[47]]: obj.kpi_indexs.van?obj.kpi_indexs.van.fn:'',
-                //   [heads[48]]: obj.kpi_indexs.van?obj.kpi_indexs.van.fp:'',
-                //   [heads[49]]: obj.kpi_indexs.van?obj.kpi_indexs.van.idsw:'',
-                //   [heads[50]]: obj.kpi_indexs.van?obj.kpi_indexs.van.precision:'',
-                //   [heads[51]]: obj.kpi_indexs.van?obj.kpi_indexs.van.recall:'',
-                //   [heads[52]]: obj.kpi_indexs.van?obj.kpi_indexs.van.tp:'',
-                // })
-
               }
               // heads.unshift("computing_task_id")
               // 导出csv文件:

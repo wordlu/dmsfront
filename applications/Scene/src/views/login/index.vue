@@ -88,7 +88,7 @@ export default {
               this.loading = false
               if (this.$store.getters.language === 'zh') {
                 this.$notify({
-                title: '成功',
+                title:  this.$store.getters.language === 'zh'?'成功':'successfully',
                 message: '登录成功',
                 type: 'success'
               });

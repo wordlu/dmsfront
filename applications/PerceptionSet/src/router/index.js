@@ -13,6 +13,8 @@ import authredirect from '@/views/login/auth-redirect'
 import pagenull from '@/views/error-page/404'
 import pageerror from '@/views/error-page/401'
 import perceptionSet from '@/views/perceptionSet/index'
+import perceptionSetPipline from '@/views/perceptionSet/perceptionSetPipline'
+
 import perceptionSetInfo from '@/views/perceptionSet/psInfo'
 import perceptionSceneDetail from '@/views/perceptionSet/psSceneInfo'
 
@@ -96,6 +98,13 @@ export const constantRoutes = [
         name: 'perceptionRelativePosition',
         hidden: false,
         meta: { title: 'perceptionRelativePosition', roles: ['研发','销售'], noCache: true }
+      },
+      {
+        path: 'perceptionFlow',
+        component:perceptionSetPipline,
+        name: 'perceptionFlow',
+        // hidden: true,
+        meta: { title: 'perceptionFlow', roles: ['市场','销售','研发','数据平台'], icon: 'map', noCache: true }
       },
     ]
   },

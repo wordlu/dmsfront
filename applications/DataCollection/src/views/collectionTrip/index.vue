@@ -72,6 +72,7 @@
             :data="tableData"
             tooltip-effect="dark"
             style="width: 100%"
+            :header-cell-style="{ background: '#eef1f6', color: '#606266' }"
             :height="tableHeight"
             @selection-change="handleSelectionChange">
             <el-table-column
@@ -254,6 +255,7 @@ import sceneTree from './senceTree.vue'
 import addTripVue from './addTrip.vue'
 import setTripStorageStatusVue from './setTripStorageStatus.vue'
 import statusInfoVue from './statusInfo.vue'
+import Cookies from 'js-cookie'
 export default {
     components:{ addTripVue , setTripStorageStatusVue , statusInfoVue , sceneTree },
     data(){
@@ -304,7 +306,7 @@ export default {
       }
     },
     created(){
-      let WEB_CONFIGURE = JSON.parse(sessionStorage.getItem('WEB_CONFIGURE'))
+      let WEB_CONFIGURE = JSON.parse(Cookies.get('WEB_CONFIGURE'))
       this.isShow = WEB_CONFIGURE.configurePermissions.functions[0].visible?WEB_CONFIGURE.configurePermissions.functions[0].visible:false
       this.getTripList()
       getParticipant().then(res=>{
@@ -917,12 +919,12 @@ export default {
           }).then(() => {
             // this.$message({
             //   type: 'info',
-            //   message: '删除成功!'
+            //   message: this.$store.getters.language === 'zh'?'删除成功!':'Delete successfully'
             // });
           }).catch(() => {
             // this.$message({
             //   type: 'info',
-            //   message: '已取消删除'
+            //    message: this.$store.getters.language === 'zh'?'已取消删除!':'Delete Cancelled'
             // });
           });
         }

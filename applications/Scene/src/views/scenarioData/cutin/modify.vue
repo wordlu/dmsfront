@@ -205,7 +205,7 @@ export default {
     })
   },
   mounted(){
-    
+
   },
   methods:{
     postconfig(){
@@ -224,7 +224,7 @@ export default {
         console.log(res)
         if(res.status_code == 200){
           this.$notify({
-            title: '成功',
+            title:  this.$store.getters.language === 'zh'?'成功':'successfully',
             message: res.message,
             type: 'success'
           });
@@ -236,7 +236,7 @@ export default {
         }
       }).catch(err=>{
         this.$notify({
-          title: '警告',
+          title: this.$store.getters.language === 'zh'?'警告':'Warning',
           message: err,
           type: 'warning'
         });

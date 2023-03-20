@@ -120,11 +120,11 @@ export default {
           { required: true, trigger: 'change' }
         ],
         route_name:[
-          { required: true, trigger: 'blur',message:'请输入路线名称' },
-          { min: 1, max: 50, message: '长度在 1 到 50 个字符', trigger: 'blur' }
+          { required: true, trigger: 'blur',message: this.$store.getters.language === 'zh'?'请输入路线名称':'Please enter the route name' },
+          { min: 1, max: 50, message: this.$store.getters.language === 'zh'?'长度在 1 到 50 个字符':'The value contains 1 to 50 characters', trigger: 'blur' }
         ],
         route_desc_cn:[
-          { min: 0, max: 250, message: '长度在 0 到 250 个字符', trigger: 'blur' }
+          { min: 0, max: 250, message: this.$store.getters.language === 'zh'?'长度在 0 到 250 个字符':'The value contains 0 to 250 characters', trigger: 'blur' }
         ]
       }
     }
@@ -289,7 +289,7 @@ export default {
       map.on('click', function(e) {
         if(self.index >= 10){
           self.$notify({
-            title: '警告',
+            title: this.$store.getters.language === 'zh'?'警告':'Warning',
             message: '最多可设置十个路径点',
             type: 'warning'
           });
@@ -354,20 +354,20 @@ export default {
             self.setRouterTransmit.dialogVisible = false
             this.$emit('getNewRouter','ok')
             this.$notify({
-              title: '成功',
+              title:  this.$store.getters.language === 'zh'?'成功':'successfully',
               message: '路线创建成功',
               type: 'success'
             });
           }).catch(err=>{
             if(err.error_message == 'route_name route with this route name already exists.'){
               this.$notify({
-                title: '警告',
+                title: this.$store.getters.language === 'zh'?'警告':'Warning',
                 message: '路线名称重复',
                 type: 'warning'
               });
             }else{
               this.$notify({
-                title: '警告',
+                title: this.$store.getters.language === 'zh'?'警告':'Warning',
                 message: '路线生成失败',
                 type: 'warning'
               });

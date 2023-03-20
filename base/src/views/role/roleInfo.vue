@@ -71,6 +71,7 @@
             ref="multipleTable"
             :data="users"
             tooltip-effect="dark"
+            :header-cell-style="{ background: '#eef1f6', color: '#606266' }"
             style="width: 100%;padding:0 0 20px 0"
             @selection-change="handleSelectionChange">
             <el-table-column
@@ -105,7 +106,7 @@ import increaseNewUser from './increaseNewUser.vue'
 import { getRoleItem , deleteRoleGroupes , putRoleGroupes , getAllfunctions , putRolebondfunction , putRoleunbondfunction , putunbond_user } from '@/api/user'
 import store from '@/store'
 import { watch } from 'fs'
-
+import Cookies from 'js-cookie'
 export default {
   components:{
     increaseNewUser
@@ -230,7 +231,7 @@ export default {
           })
         })
         this.$notify({
-          title: '成功',
+          title:  this.$store.getters.language === 'zh'?'成功':'successfully',
           message: '用户移除成功',
           type: 'success'
         });
@@ -295,12 +296,11 @@ export default {
         })
         if(data.children){
           data.children.forEach(async(item,index)=>{
-            await store.dispatch('operation/resetToken',sessionStorage.getItem('refresh_token')).then(async() => {
+            await store.dispatch('operation/resetToken',Cookies.get('refresh_token')).then(async() => {
               await putRoleunbondfunction({
                 role_id:this.$route.params.id,
                 function_id:item.id
               }).catch((err)=>{
-                console.log(err,'执行到这了')
                 putRoleunbondfunction({
                   role_id:this.$route.params.id,
                   function_id:c_item.id
@@ -364,7 +364,7 @@ export default {
             this.isEditor = false
             this.getRoleItemInfo()
             this.$notify({
-              title: '成功',
+              title:  this.$store.getters.language === 'zh'?'成功':'successfully',
               message: `用户组 ${this.ruleForm.name} 保存成功`,
               type: 'success'
             });

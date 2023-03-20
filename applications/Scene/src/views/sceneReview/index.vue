@@ -38,7 +38,7 @@
             </template>
           </el-table-column>
           <el-table-column
-            :label="$store.getters.language === 'zh'?'正确场景':'Correct scenariosd'">
+            :label="$store.getters.language === 'zh'?'正确场景':'Correct scenarios'">
             <template slot-scope="scope">
             <b style="color:#67c23a">{{ scope.row.right_count }}</b>
             <br>

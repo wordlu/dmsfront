@@ -46,7 +46,7 @@
                   v-model="ruleForm.desc">
                 </el-input>
               </el-form-item>
-  
+
               <el-form-item>
                 <el-button type="primary" @click="submitForm('ruleForm')">{{$t('KPI_management.Created')}}</el-button>
                 <!-- <el-button @click="resetForm('ruleForm')">{{$t('KPI_management.Reset')}}</el-button> -->
@@ -58,7 +58,7 @@
       </div>
     </div>
   </template>
-  
+
   <script>
   // import bus from './bus'
   import { createdDevicecombination , lookDeviceList , device_combination } from '@/api/resources'
@@ -83,13 +83,13 @@
         rules: {
           name: [
             { required: true, trigger: 'blur' ,message:"请输入组合名称"},
-            { min: 1, max: 50, message: '长度在 1 到 50 个字符', trigger: 'blur' }
+            { min: 1, max: 50, message: this.$store.getters.language === 'zh'?'长度在 1 到 50 个字符':'The value contains 1 to 50 characters', trigger: 'blur' }
           ],
           device: [
             { type:'array',required: true, trigger: 'change',message:"请选择设备"}
           ],
           desc:[
-            { min: 0, max: 250, message: '长度在 0 到 250 个字符', trigger: 'blur' }
+            { min: 0, max: 250, message: this.$store.getters.language === 'zh'?'长度在 0 到 250 个字符':'The value contains 0 to 250 characters', trigger: 'blur' }
           ]
         },
         date:new Date()
@@ -106,7 +106,7 @@
       })
     },
     mounted(){
-  
+
     },
     methods:{
       handleClose(done) {
@@ -127,13 +127,13 @@
               type:'Ref',
               device_combination_desc:this.ruleForm.desc
             }
-  
+
             this.$api['addItem']('device_combination',params).then(res=>{
               this.$refs[formName].resetFields();
               this.addDeviceTransmit.dialogVisible = false
               this.$emit('getDialogAddDevice', false);
             })
-  
+
             // device_combination(params).then(res=>{
             //   this.$message({
             //     message: `组合 ${this.ruleForm.name} 新增成功`,
@@ -145,19 +145,19 @@
             // }).catch(err=>{
             //   if(err.error_message == 'name_user_def 该字段必须唯一'){
             //     this.$notify({
-            //       title: '警告',
+            //       title: this.$store.getters.language === 'zh'?'警告':'Warning',
             //       message: '请检查组合名称是否重复',
             //       type: 'warning'
             //     });
             //   }else if(err.error_message == 'name_user_def This field must be unique.'){
             //     this.$notify({
-            //       title: '警告',
+            //       title: this.$store.getters.language === 'zh'?'警告':'Warning',
             //       message: '组合名称已存在  ',
             //       type: 'warning'
             //     });
             //   }else{
             //     this.$notify({
-            //       title: '警告',
+            //       title: this.$store.getters.language === 'zh'?'警告':'Warning',
             //       message: '创建失败',
             //       type: 'warning'
             //     });
@@ -199,7 +199,7 @@
     }
   }
   </script>
-  
+
   <style lang="scss">
   #deviceCombination{
     .el-form-item__label{
@@ -213,4 +213,3 @@
     }
   }
   </style>
-  

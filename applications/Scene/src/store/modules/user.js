@@ -68,12 +68,12 @@ const actions = {
       login({ account: account, password: password })
         .then(response => {
           const data = response;
-          sessionStorage.setItem("roles", "研发");
+          Cookies.set("roles", "研发");
           const roles = sessionStorage.getItem("roles");
-          sessionStorage.setItem("name", data.name);
-          sessionStorage.setItem("Token", data.token);
-          sessionStorage.setItem("update_time", data.update_time);
-          sessionStorage.setItem("refresh_token", data.refresh_token);
+          Cookies.set("name", data.name);
+          Cookies.set("Token", data.token);
+          Cookies.set("update_time", data.update_time);
+          Cookies.set("refresh_token", data.refresh_token);
           // commit('SET_ROLES', ['研发'])
           commit("SET_TOKEN", data.token);
           resolve(["研发"]);
@@ -104,9 +104,8 @@ const actions = {
       // logout(state.token).then(() => {
         commit('SET_TOKEN', '')
         commit('SET_ROLES', [])
-        sessionStorage.removeItem('Token')
-        sessionStorage.removeItem('refresh_token')
-        sessionStorage.clear();
+        Cookies.remove('Token')
+        Cookies.remove('refresh_token')
         resetRouter()
         dispatch('tagsView/delAllViews', null, { root: true })
 
@@ -123,15 +122,14 @@ const actions = {
       login({ refresh_token: refresh_token }).then(response => {
         const data = response
         //获取权限信息存入本地
-        sessionStorage.setItem('roles',JSON.stringify({roles:data.functions}))
+        Cookies.set('roles',JSON.stringify({roles:data.functions}))
         const roles= sessionStorage.getItem('roles')
-        sessionStorage.setItem('name',data.name)
-        sessionStorage.setItem('creater_id',data.creater_id)
+        Cookies.set('name',data.name)
+        Cookies.set('creater_id',data.creater_id)
         //获取token
-        sessionStorage.setItem('Token', data.token)
-        sessionStorage.setItem('update_time',data.update_time)
-        sessionStorage.setItem('refresh_token', data.refresh_token)
-        // sessionStorage.setItem('SET_SYSTEM_ID',system)
+        Cookies.set('Token', data.token)
+        Cookies.set('update_time',data.update_time)
+        Cookies.set('refresh_token', data.refresh_token)
         //同步到全局变量
         commit('SET_ROLES', JSON.parse(roles))
         commit('SET_TOKEN', data.token)
@@ -148,7 +146,7 @@ const actions = {
     return new Promise(async resolve => {
       axios('/front_end_configure/').then(res=>{
         commit('SET_WEB_CONFIGURE', res.data)
-        sessionStorage.setItem('WEB_CONFIGURE',JSON.stringify(res.data))
+        Cookies.set('WEB_CONFIGURE',JSON.stringify(res.data))
         resolve()
       }).catch(error => {
         reject(error)

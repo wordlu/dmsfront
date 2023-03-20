@@ -56,7 +56,7 @@ export default {
         this.$router.push({path:'/dataManagement'+el.path})
       }else{
         this.$notify({
-          title: '警告',
+          title: this.$store.getters.language === 'zh'?'警告':'Warning',
           message: `暂无 ${ el.name } 场景的处理数据`,
           type: 'warning'
         })

@@ -116,6 +116,7 @@ import { getParticipant , getVehicle , getArea , inPlanSelectRoute } from '@/api
 import { getDeviceCombinationList } from '@/api/resources'
 import { data_source_type , trip_add } from '@/api/trip'
 import sceneTree from './senceTree.vue'
+import Cookies from 'js-cookie'
 export default {
   components:{ sceneTree },
   props:{
@@ -203,8 +204,7 @@ export default {
     },
   },
   created(){
-    let WEB_CONFIGURE = JSON.parse(sessionStorage.getItem('WEB_CONFIGURE'))
-    console.log(WEB_CONFIGURE,'WEB_CONFIGURE')
+    let WEB_CONFIGURE = JSON.parse(Cookies.get('WEB_CONFIGURE'))
     this.isShow = WEB_CONFIGURE.configurePermissions.functions[0].visible?WEB_CONFIGURE.configurePermissions.functions[0].visible:false
   },
   mounted(){

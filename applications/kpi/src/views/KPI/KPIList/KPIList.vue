@@ -14,7 +14,7 @@
       <el-button  v-if='comparisonShow'  type="primary" size="mini" @click="openResultComparison('objList')" plain>{{$t('KPI_management.objectsComparison')}}</el-button>
 
       <div class="listTable">
-        <el-table :data="tableData" border :height="tableHeight" style="width: 100%" @selection-change="handleSelectionChange">
+        <el-table :data="tableData" border :height="tableHeight" style="width: 100%" @selection-change="handleSelectionChange" :header-cell-style="{ background: '#eef1f6', color: '#606266' }">
           <el-table-column
             type="selection"
             width="55">
@@ -109,6 +109,7 @@ import keyIndicatorsVue from '../components/keyIndicators.vue'
 import objListVue from '../components/objList.vue'
 //RTK
 import createRTKVue from '../createRTK/createRTK.vue'
+import Cookies from 'js-cookie'
 
 export default {
   components: { createKpi , keyIndicatorsVue , objListVue , createRTKVue },
@@ -153,7 +154,7 @@ export default {
   },
   created() {
     // return
-    let WEB_CONFIGURE = JSON.parse(sessionStorage.getItem('WEB_CONFIGURE'))
+    let WEB_CONFIGURE = JSON.parse(Cookies.get('WEB_CONFIGURE'))
     // this.Comparison_type_SHOW = WEB_CONFIGURE.configurePermissions.functions[4].visible;
     WEB_CONFIGURE.configurePermissions.functions.forEach(item=>{
       if (item.function_name =='RTK'&& item.system.includes(process.env.VUE_APP_BASE_API) ) {

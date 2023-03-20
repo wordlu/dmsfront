@@ -69,6 +69,7 @@
     <el-card class="box-card" style="margin-top:10px;overflow: auto;">
       <!-- 场景集列表 -->
       <el-table ref="multipleTable" :data="tableData" tooltip-effect="dark" style="width: 100%" :row-key="getRowKeys"
+        :header-cell-style="{ background: '#eef1f6', color: '#606266' }"
         @selection-change="handleSelectionChange">
         <el-table-column type="selection" :reserve-selection="true" width="55">
         </el-table-column>
@@ -358,33 +359,24 @@ export default {
   methods: {
     // 刷新列表 获取列表
     refresh() {
-      console.log('刷新');
       scene_group_list(this.pagination).then(res => {
         this.sceneGroupList = res.results
         this.value = res.results[0].scene_group_id
-
         this.currentPage = 1
-
-        //
         this.getList()
       }).catch(err => {
         console.log(err)
       })
-
-
     },
     // 获取scene_type_list
     getScene_type_list(){
-
       review_scene_type_list({scene_group_id:this.value , is_review:false}).then(res=>{
         this.Scene_type_list = res.message
         console.log(res,'getScene_type_list');
       })
-
     },
     // 新需求openx 导出
     exOpenX() {
-      console.log(this.params);
       // 空目录检测
       if (this.setRadio=='1'&&!this.setsaveUrl) {
         let trips
@@ -480,7 +472,7 @@ export default {
           scenesbatch({ids:ids}).then(res=>{
             this.$message({
               type: 'success',
-              message: '删除成功!'
+              message: this.$store.getters.language === 'zh'?'删除成功!':'Delete successfully'
             });
             this.getList()
 
@@ -494,7 +486,7 @@ export default {
         }).catch(() => {
           this.$message({
             type: 'info',
-            message: '已取消删除'
+             message: this.$store.getters.language === 'zh'?'已取消删除!':'Delete Cancelled'
           });
         });
       }

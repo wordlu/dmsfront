@@ -256,7 +256,7 @@
           </el-card>
         </div>
       </el-card>
-      
+
       <!-- 切入相关配置 -->
       <el-card class="box-card" id="parameters" style="margin-top:5px">
         <div slot="header" class="clearfix">
@@ -570,7 +570,7 @@
       }
     },
     created() {
-      // 调取cut-in config 
+      // 调取cut-in config
       scenarioConfig().then(res=>{
         let data = JSON.parse(res.message[0].configuration_json_data)
         this.EgoVelocityClass.list = data.EgoVelocityClass
@@ -666,7 +666,7 @@
         postCutin_data_analysis(params).then(res=>{
           if(res.status_code == 200){
             this.$notify({
-              title: '成功',
+              title:  this.$store.getters.language === 'zh'?'成功':'successfully',
               message: res.message,
               type: 'success'
             });
@@ -679,7 +679,7 @@
           }
         }).catch(err=>{
           this.$notify({
-            title: '警告',
+            title: this.$store.getters.language === 'zh'?'警告':'Warning',
             message: err,
             type: 'warning'
           });
@@ -1030,7 +1030,7 @@
     display: flex;
     .left-container{
       width: 50%;
-    } 
+    }
     .rigth-container{
       width: 50%;
     }

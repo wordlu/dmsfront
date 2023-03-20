@@ -25,7 +25,7 @@
                 :value="item.device_combination_id">
               </el-option>
             </el-select>
-          </el-form-item> 
+          </el-form-item>
           <el-form-item :label="$t('Resourcemanagement.vehicle_desc')" prop="vehicle_desc_cn">
             <el-input type="textarea" v-model="ruleForm.vehicle_desc_cn"></el-input>
           </el-form-item>
@@ -59,18 +59,18 @@ export default {
       options: [],
       rules: {
         vehicle_model: [
-          { required: true, trigger: 'blur', message: '请输入车辆型号' },
-          { min: 1, max: 50, message: '长度在 1 到 50 个字符', trigger: 'blur' }
+          { required: true, trigger: 'blur', message: this.$store.getters.language === 'zh'?'请输入车辆型号':'Please enter vehicle model number' },
+          { min: 1, max: 50, message: this.$store.getters.language === 'zh'?'长度在 1 到 50 个字符':'The value contains 1 to 50 characters', trigger: 'blur' }
         ],
         vehicle_identity: [
-          { required: true, trigger: 'blur', message: '请输入车牌号' },
-          { min: 1, max: 50, message: '长度在 1 到 50 个字符', trigger: 'blur' }
+          { required: true, trigger: 'blur', message: this.$store.getters.language === 'zh'?'请输入车牌号':'Please enter the license plate number' },
+          { min: 1, max: 50, message: this.$store.getters.language === 'zh'?'长度在 1 到 50 个字符':'The value contains 1 to 50 characters', trigger: 'blur' }
         ],
         device_combination_id:[
           { required: true, trigger: 'blur' }
         ],
         vehicle_desc_cn:[
-          { min: 0, max: 250, message: '长度在 0 到 250 个字符', trigger: 'blur' }
+          { min: 0, max: 250, message: this.$store.getters.language === 'zh'?'长度在 0 到 250 个字符':'The value contains 0 to 250 characters', trigger: 'blur' }
         ]
       }
     }

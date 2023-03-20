@@ -24,7 +24,7 @@
         <el-button @click="handleAdd()" type="success" size="mini">{{$t('table.add')}}</el-button>
         <br>
         <br>
-        <el-table :data="tableData" border style="width: 100%" @selection-change="handleSelectionChange">
+        <el-table :data="tableData" border style="width: 100%" @selection-change="handleSelectionChange" :header-cell-style="{ background: '#eef1f6', color: '#606266' }">
           <el-table-column type="selection" width="55">
           </el-table-column>
           <el-table-column prop="id" :label="$t('KPI_management.AlgorithmID')" width="120">
@@ -267,7 +267,7 @@ export default {
           delete_algorithms_list({ ids: arrnew }).then(res => {
         this.$message({
             type: 'success',
-            message: '删除成功!'
+            message: this.$store.getters.language === 'zh'?'删除成功!':'Delete successfully'
           });
         // 获取算法注册表
         this.getalgorithms()
@@ -276,7 +276,7 @@ export default {
         }).catch(() => {
           this.$message({
             type: 'info',
-            message: '已取消删除'
+             message: this.$store.getters.language === 'zh'?'已取消删除!':'Delete Cancelled'
           });
         });
     },

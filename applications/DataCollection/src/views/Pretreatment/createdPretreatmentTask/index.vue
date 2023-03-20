@@ -47,10 +47,10 @@ export default {
         },
         rules: {
             mateData: [
-                { required: true, message: '请输入源数据目录', trigger: 'blur' }
+                { required: true, message: this.$store.getters.language === 'zh'?'请输入源数据目录':'Please enter the source data directory', trigger: 'blur' }
             ],
             targetData: [
-                { required: true, message: '请输入目标目录', trigger: 'blur' }
+                { required: true, message: this.$store.getters.language === 'zh'?'请输入目标目录':'Please enter the target directory', trigger: 'blur' }
             ],
         }
     }
@@ -123,7 +123,7 @@ export default {
           return false;
         }
       });
-      
+
       // if(this.trip !== ''){
       //   let params = {
       //     trip_id:this.trip,

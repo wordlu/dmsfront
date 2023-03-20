@@ -59,7 +59,8 @@ module.exports = {
     proxy: {
       '/api': {
         // target: 'http://10.86.14.34:80',
-        target: 'http://118.194.240.189:38393',
+        // target: 'http://118.194.240.189:38393',
+        target: 'http://192.168.1.36:7000',
         changeOrigin: true,
         ws: true,
         pathRewrite:{
@@ -67,7 +68,8 @@ module.exports = {
         }
       },
       '/front_end_configure/': {
-        target: 'http://10.86.14.34:80',
+        target: 'http://192.168.1.36:7000',
+        // target: 'http://10.86.14.34:80',
         // target: "https://547zm06401.zicp.fun",
         changeOrigin: true,
         ws: true,

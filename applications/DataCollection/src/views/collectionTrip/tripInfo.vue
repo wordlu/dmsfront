@@ -6,7 +6,6 @@
         <span>{{$t('new.tripTIPS')}}</span>
       </div>
       <div>
-
         <el-descriptions class="margin-top" :column="3" size="mini" border v-if="isShow">
           <el-descriptions-item>
             <template slot="label">
@@ -755,6 +754,7 @@
           :height="tableHeight"
           style="width: 100%"
           :row-class-name="tableRowClassName"
+          :header-cell-style="{ background: '#eef1f6', color: '#606266' }"
           @selection-change="handleSelectionChange">
           <el-table-column
             type="selection"
@@ -921,7 +921,7 @@ import setTripStorageStatusVue from './setTripStorageStatusInfo.vue'
 import setFileStorageStatusVue from './setFileStorageStatus.vue'
 import statusInfoVue from './statusInfo.vue'
 import sceneTree from './senceTree.vue'
-
+import Cookies from 'js-cookie'
 export default {
   components:{ Registration , topicInfo , importLogsVue , dataQualit , exportFileVue , cutBagVue , videoVue , setTripStorageStatusVue , setFileStorageStatusVue , statusInfoVue , sceneTree },
   data(){
@@ -1050,7 +1050,7 @@ export default {
     }
   },
   created(){
-    let WEB_CONFIGURE = JSON.parse(sessionStorage.getItem('WEB_CONFIGURE'))
+    let WEB_CONFIGURE = JSON.parse(Cookies.get('WEB_CONFIGURE'))
     this.isShow = WEB_CONFIGURE.configurePermissions.functions[0].visible?WEB_CONFIGURE.configurePermissions.functions[0].visible:false
     trip_info(parseInt(this.$route.params.id)).then(res=>{
       this.labelData = res

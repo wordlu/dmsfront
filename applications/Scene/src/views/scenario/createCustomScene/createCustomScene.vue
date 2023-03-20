@@ -57,7 +57,7 @@ export default {
       rules: {
         display_name: [
           { required: true, message: this.$store.getters.language === 'zh'?'请输入场景名称':'Please enter a scene name', trigger: 'blur' },
-          { min: 1, max: 50, message: '长度在 1 到 50 个字符', trigger: 'blur' },
+          { min: 1, max: 50, message: this.$store.getters.language === 'zh'?'长度在 1 到 50 个字符':'The value contains 1 to 50 characters', trigger: 'blur' },
           {
             validator: this.handleConfirmMoney,    //正则校验不用字符串
             message: `禁止输入${arr}`, trigger: "blur"

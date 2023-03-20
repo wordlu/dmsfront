@@ -253,21 +253,21 @@ export default {
       $("#rMenu").hide()
     },
     removeHoverDomrMenu:function(treeNode,treeNodeId) {
-      this.$confirm('此操作将永久删除该文件, 是否继续?', '提示', {
-        confirmButtonText: '确定',
-        cancelButtonText: '取消',
+      his.$confirm(this.$store.getters.language === 'zh'?'此操作将永久删除该文件, 是否继续?':'This operation will delete the file permanently. Do you want to continue? ', this.$store.getters.language === 'zh'?'提示':'tips', {
+        confirmButtonText: this.$store.getters.language === 'zh'?'确定':'confirm',
+        cancelButtonText: this.$store.getters.language === 'zh'?'取消':'cancel',
         type: 'warning'
       }).then(() => {
         $("#" + treeNodeId).unbind().remove();
         this.$message({
           type: 'success',
-          message: '删除成功!'
+          message: this.$store.getters.language === 'zh'?'删除成功!':'Delete successfully'
         });
         return true
       }).catch(() => {
         this.$message({
           type: 'info',
-          message: '已取消删除'
+           message: this.$store.getters.language === 'zh'?'已取消删除!':'Delete Cancelled'
         });
         return false
       });
@@ -303,20 +303,20 @@ export default {
     },
     deleteNodeBefore:function(treeId, treeNode) {
       var zTree = $.fn.zTree.getZTreeObj(treeId);
-      this.$confirm('此操作将永久删除该文件, 是否继续?', '提示', {
-        confirmButtonText: '确定',
-        cancelButtonText: '取消',
+      his.$confirm(this.$store.getters.language === 'zh'?'此操作将永久删除该文件, 是否继续?':'This operation will delete the file permanently. Do you want to continue? ', this.$store.getters.language === 'zh'?'提示':'tips', {
+        confirmButtonText: this.$store.getters.language === 'zh'?'确定':'confirm',
+        cancelButtonText: this.$store.getters.language === 'zh'?'取消':'cancel',
         type: 'warning'
       }).then(() => {
         this.$message({
           type: 'success',
-          message: '删除成功!'
+          message: this.$store.getters.language === 'zh'?'删除成功!':'Delete successfully'
         });
         zTree.removeNode(treeNode)
       }).catch(() => {
         this.$message({
           type: 'info',
-          message: '已取消删除'
+           message: this.$store.getters.language === 'zh'?'已取消删除!':'Delete Cancelled'
         });
         return false
       });
@@ -335,7 +335,7 @@ export default {
         this.scenarioFileMatchingData.data = this.chengeArr
       }else{
         this.$notify({
-          title: '警告',
+          title: this.$store.getters.language === 'zh'?'警告':'Warning',
           message: '您还未选中文件',
           type: 'warning'
         });

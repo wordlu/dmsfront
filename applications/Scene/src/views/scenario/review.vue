@@ -23,6 +23,7 @@
 			<el-table
 				:data="tableData"
 				stripe
+				:header-cell-style="{ background: '#eef1f6', color: '#606266' }"
 				style="width: 100%">
 				<el-table-column
 					prop="id"

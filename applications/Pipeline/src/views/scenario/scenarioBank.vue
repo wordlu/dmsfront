@@ -429,7 +429,7 @@ export default {
           scenesbatch({ids:ids}).then(res=>{
             this.$message({
               type: 'success',
-              message: '删除成功!'
+              message: this.$store.getters.language === 'zh'?'删除成功!':'Delete successfully'
             });
             //重获取列表信息
             let params = {
@@ -447,7 +447,7 @@ export default {
         }).catch(() => {
           this.$message({
             type: 'info',
-            message: '已取消删除'
+             message: this.$store.getters.language === 'zh'?'已取消删除!':'Delete Cancelled'
           });
         });
       }

@@ -1,0 +1,230 @@
+<template>
+  <div id="increaseNewUser" v-if="createdDom">
+    <el-dialog
+      title="新增用户"
+      :visible.sync="increaseNewUserProps.dialogVisible"
+      width="50%"
+      :before-close="handleClose">
+      <span>
+        <div class="search_from">
+          <span class="search_item">
+            <label>姓名：</label>
+            <el-input
+              placeholder="请输入"
+              v-model="searchFrom.name"
+              size="mini"
+              @input="searchList"
+               @clear="total = tableData.length"
+              clearable>
+            </el-input>
+          </span>
+          <span>
+            <label>用户组：</label>
+            <el-select v-model="searchFrom.group" size="mini" @change="getRoleItemList" clearable @clear="delete searchFrom.group;getusersList()" placeholder="全部">
+              <el-option
+                v-for="item in options"
+                :key="item.id"
+                :label="item.name"
+                :value="item.id">
+              </el-option>
+            </el-select>
+          </span>
+        </div>
+
+        <div>
+          <el-table
+            ref="multipleTable"
+            :data="tableData.slice((currentPage-1)*10,currentPage*10)"
+            tooltip-effect="dark"
+            style="width: 100%"
+            border
+            @selection-change="handleSelectionChange">
+            <el-table-column
+              type="selection"
+              width="55">
+            </el-table-column>
+            <el-table-column
+              label="名称"
+              width="250">
+              <template slot-scope="scope">{{ scope.row.account }}</template>
+            </el-table-column>
+            <el-table-column
+              prop="email"
+              label="邮箱">
+            </el-table-column>
+          </el-table>
+          <el-pagination
+            @size-change="handleSizeChange"
+            @current-change="handleCurrentChange"
+            :current-page="currentPage"
+            :page-sizes="[10]"
+            layout="total, sizes, prev, pager, next, jumper"
+            :total="total">
+          </el-pagination>
+        </div>
+      </span>
+      <span slot="footer" class="dialog-footer">
+        <el-button size="mini" @click="increaseNewUserProps.dialogVisible = false">取 消</el-button>
+        <el-button size="mini" type="primary" @click="submitForm">提 交</el-button>
+      </span>
+    </el-dialog>
+  </div>
+</template>
+
+<script>
+import { getusers , getRoleGroupe , getRoleItem , putBond_user } from '@/api/user'
+export default {
+  props:{
+    increaseNewUserProps:{
+      type:Object
+    }
+  },
+  data(){
+    return{
+      input:'',
+      users:'',
+      selectFrom:{
+        limit:0,
+        offset:0,
+      },
+      searchFrom:{
+        group:null
+      },
+      total:0,
+      tableData:[],
+      tableDataBack:[],
+      multipleSelection:[],
+      options:[],
+      currentPage:1,
+      createdDom:true
+    }
+  },
+  computed: {
+    searchData: function () {
+      var search = this.search;
+      var searchVal = '';
+      if (search) {
+        searchVal = this.products.filter(function (product) {
+          return Object.keys(product).some(function (key) {
+            return String(product[key]).toLowerCase().indexOf(search) > -1;
+          })
+        })
+        return searchVal;
+      }
+    }
+  },
+  created(){
+    // this.searchFrom.group = this.increaseNewUserProps.group
+  },
+  mounted(){
+    this.$nextTick(()=>{
+      this.getRoleItemList()
+      this.getRoleGroupeList()
+    })
+    
+  },
+  methods:{
+    getRoleGroupeList(){
+      getRoleGroupe().then(res=>{
+        this.options = res.data
+      }).catch(err=>{
+
+      })
+    },
+    getRoleItemList(){
+      if(this.searchFrom.group){
+        getRoleItem(this.searchFrom.group).then(res=>{
+          this.tableData = res.users
+          this.tableDataBack = res.users
+          this.total = res.users.length
+          this.searchList()
+        })
+      }else{
+        this.getusersList()
+      }
+    },
+    submitForm(){
+      if(this.multipleSelection.length !== 0){
+        this.multipleSelection.forEach(async item=>{
+          await putBond_user({
+            role_id:this.increaseNewUserProps.group,
+            user_id:item.id
+          }).then(res=>{
+
+          }).catch(err=>{
+            console.log(err)
+          })
+        })
+        this.$notify({
+          title: '成功',
+          message: '用户新增成功',
+          type: 'success'
+        });
+        this.increaseNewUserProps.dialogVisible = false
+        this.$emit('getNewUserlist')
+      }else{
+        this.$message({
+          message: '您未选择需要添加的用户',
+          type: 'warning'
+        });
+      }
+    },
+    handleClose(){
+      this.increaseNewUserProps.dialogVisible = false
+    },
+    handleSizeChange(val) {
+      console.log(`每页 ${val} 条`);
+    },
+    handleCurrentChange(val) {
+      console.log(`当前页: ${val}`);
+      this.currentPage = val
+      this.$forceUpdate()
+    },
+    handleSelectionChange(val) {
+      this.multipleSelection = val;
+    },
+    searchList(){
+      let name = this.searchFrom.name
+      var searchVal = '';
+      this.tableData = this.tableDataBack
+      if (name) {
+        searchVal = this.tableData.filter(function (product) {
+          return Object.keys(product).some(function (key) {
+            return String(product[key]).toLowerCase().indexOf(name) > -1;
+          })
+        })
+        this.tableData = searchVal
+        this.total = searchVal.length
+        this.currentPage = 1
+      }
+    },
+    getusersList(){
+      getusers(this.selectFrom).then(res=>{
+        this.tableData = res.data
+        this.tableDataBack = res.data
+        this.total = res.data.length
+        this.searchList()
+      })
+    }
+  }
+}
+</script>
+
+<style lang="scss">
+#increaseNewUser{
+  .search_from{
+    display: flex;
+    margin-bottom: 10px;
+    .search_item{
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-right: 15px;
+      label{
+        width:90px;
+        text-align: right;
+      }
+    }
+  }
+}
+</style>

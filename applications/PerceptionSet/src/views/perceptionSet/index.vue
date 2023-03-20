@@ -3,6 +3,12 @@
     <el-card class="box-card">
         <div slot="header" class="clearfix">
             <!-- <span>查询感知集合</span> -->
+
+
+
+
+
+            
             <span>{{$t('aware.QueryAwareSet')}}</span>
         </div>
         <div>
@@ -57,6 +63,7 @@
             :data="tableData"
             tooltip-effect="dark"
             style="width: 100%"
+            :header-cell-style="{ background: '#eef1f6', color: '#606266' }"
             :height="tableHeight"
             @selection-change="handleSelectionChange">
             <el-table-column
@@ -128,7 +135,7 @@
               show-overflow-tooltip
               width="150">
               <template slot-scope="scope">
-                {{ getSFM(scope.row.duration_s,'H小时i分s秒') }}
+                {{ getSFM(scope.row.duration_s,'H:i:s') }}
               </template>
             </el-table-column>
             <el-table-column

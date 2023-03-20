@@ -124,7 +124,7 @@ export default {
     displayRoute(row){
       if(row.route_desc == ''){
         this.$notify({
-          title: '警告',
+          title: this.$store.getters.language === 'zh'?'警告':'Warning',
           message: '未设置此路线路径',
           type: 'warning'
         });

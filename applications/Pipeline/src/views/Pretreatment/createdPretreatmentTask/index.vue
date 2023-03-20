@@ -83,7 +83,7 @@ export default {
         },
         rules: {
           trip_id: [
-            { required: true, message: '请选择tripID', trigger: 'change' }
+            { required: true, message: this.$store.getters.language === 'zh'?'请选择tripID':'Please select tripID', trigger: 'change' }
           ],
           // 请输入源数据目录
           mateData: [

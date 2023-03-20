@@ -99,6 +99,7 @@
 
 <script>
 import { getFIledefPath , exportCSV,label_content } from '@/api/scenario'
+import Cookies from 'js-cookie'
 export default {
   props:{
     ImportCSVPorps:{
@@ -136,9 +137,7 @@ export default {
     }
   },
   created(){
-    console.log(this.$store.getters.language,'111');
-    let WEB_CONFIGURE = JSON.parse(sessionStorage.getItem('WEB_CONFIGURE'))
-    console.log(WEB_CONFIGURE.configurePermissions.functions);
+    let WEB_CONFIGURE = JSON.parse(Cookies.get('WEB_CONFIGURE'))
     this.cexunvisible = WEB_CONFIGURE.configurePermissions.functions[3].visible;
 
 

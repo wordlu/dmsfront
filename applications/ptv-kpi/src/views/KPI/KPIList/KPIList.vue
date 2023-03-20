@@ -96,6 +96,7 @@
 <script>
 import { KpiTaskList , Pdfdown } from '@/api/kpi.js'
 import createKpi from '../createKPI/createKpi.vue'
+import Cookies from 'js-cookie'
 export default {
   components: { createKpi},
   data() {
@@ -138,7 +139,7 @@ export default {
   },
   created() {
     // return
-    let WEB_CONFIGURE = JSON.parse(sessionStorage.getItem('WEB_CONFIGURE'))
+    let WEB_CONFIGURE = JSON.parse(Cookies.get('WEB_CONFIGURE'))
     // this.Comparison_type_SHOW = WEB_CONFIGURE.configurePermissions.functions[4].visible;
     WEB_CONFIGURE.configurePermissions.functions.forEach(item=>{
       if (item.function_name =='RTK'&& item.system.includes(process.env.VUE_APP_BASE_API) ) {

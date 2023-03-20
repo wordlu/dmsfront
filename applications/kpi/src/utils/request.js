@@ -12,7 +12,7 @@ const service = axios.create({
 })
 
 service.interceptors.request.use( config => {
-  let token =  sessionStorage.getItem('Token');
+  let token = Cookies.get('Token');
   config.baseURL = process.env.VUE_APP_BASE_API
   if(token){
     config.headers.Authorization = token
@@ -46,7 +46,7 @@ service.interceptors.response.use(
         }
         if(res.status_code === 401){
           if(res.error_message == 'Token expired'){
-            sessionStorage.setItem('Token', sessionStorage.getItem('refresh_token'))
+            Cookies.set('Token', Cookies.get('refresh_token'))
           }else if(res.error_message == '未检索到数据'){
             
           }
@@ -64,8 +64,8 @@ service.interceptors.response.use(
     const res = (error.response || {}).data || {};
     const message = res.code ? res.message : error.message;
     if(error == `Error: Request failed with status code 401`){
-      if(sessionStorage.getItem('refresh_token')){
-        store.dispatch('user/resetToken',sessionStorage.getItem('refresh_token')).then(() => {
+      if(Cookies.get('refresh_token')){
+        store.dispatch('user/resetToken',Cookies.get('refresh_token')).then(() => {
           location.reload()
         })
       }else{
