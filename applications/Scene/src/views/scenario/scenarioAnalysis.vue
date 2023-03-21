@@ -145,7 +145,7 @@
           </el-option>
         </el-select>
 
-        <el-select v-model="searchFrom.calculationY" size="mini">
+        <el-select v-model="searchFrom.calculationY" v-if="lang==='en'" size="mini">
           <el-option
             v-for="(item,index) in paramsY"
             :key="index"
