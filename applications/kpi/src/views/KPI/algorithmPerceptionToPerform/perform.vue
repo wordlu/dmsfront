@@ -150,13 +150,15 @@
             </template>
           </el-table-column>
 
-          <el-table-column :label="$t('sceanrioBank.file')" align="center">
+          <el-table-column :label="$t('sceanrioBank.file')" align="center" min-width=“200”>
             <template slot-scope="scope" v-if="scope.row.algorithm_status">
               <span v-if="scope.row.true_value_file_path">
-                GT:{{scope.row.true_value_file_path}}<br />
+                GT:{{scope.row.true_value_file_path}}
+                <a v-clipboard:copy="scope.row.true_value_file_path" v-clipboard:success="onCopy" v-clipboard:error="onError" ><i id="copy" class="el-icon-document-copy"></i></a> <br />
               </span>
               <span v-if="scope.row.data_file_path">
                 DUT:{{scope.row.data_file_path}}
+                <a v-clipboard:copy="scope.row.data_file_path" v-clipboard:success="onCopy" v-clipboard:error="onError" ><i id="copy" class="el-icon-document-copy"></i></a> <br />
               </span>
             </template>
           </el-table-column>
@@ -889,6 +891,35 @@ export default {
         value = new Date()
       }
       return moment(value).format(formater);
+    },
+    onCopy(e) {  // 复制成功
+      this.$message({
+        message: this.$t('KPI_management.Copysucceeded'),
+        type: 'success'
+      })
+    },
+    onError(e) { // 复制失败
+      this.$message({
+        message: this.$t('KPI_management.copyfailed'),
+        type: 'error'
+      })
+    },
+    copyToClip(value) {
+      let _this = this
+      // 等待数据写入label
+      setTimeout(() => {
+        _this.$copyText(value).then(function (e) {
+          // alert('Copied')
+          _this.$message({
+            message: this.$t('KPI_management.Copysucceeded'),
+            type: 'success'
+          });
+          console.log(e)
+        }, function (e) {
+          // alert('Can not copy')
+          console.log(e)
+        })
+      }, 0);
     },
   }
 }
