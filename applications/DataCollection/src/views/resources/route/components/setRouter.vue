@@ -110,7 +110,7 @@ export default {
       areaList:[],
       area:'',
       ruleForm: {
-        route_cities: '',
+        route_cities: 'Beijing',
         route_name:'',
         route_desc:[],
         route_desc_cn:''
