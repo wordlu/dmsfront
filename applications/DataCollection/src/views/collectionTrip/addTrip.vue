@@ -92,7 +92,7 @@
                 </el-option>
               </el-select>
             </el-form-item>
-            
+
             <!-- <el-form-item label="根目录">
               <el-input v-model.trim="ruleForm.file_root_directory"></el-input>
             </el-form-item> -->
@@ -105,7 +105,7 @@
             </el-form-item>
           </el-form>
         </div>
-        
+
       </el-dialog>
       <sceneTree :sceneTreeProps="sceneTreeProps" @setSceneIds="setSceneIds" v-if="sceneTreeProps.dialogVisible"/>
   </div>
@@ -168,7 +168,7 @@ export default {
       Area:[],
       DeviceCombinationList:[],
       routes:[],
-      data_source_type_list:[],
+      data_source_type_list:[{id: 1,label: "车端",name: "VEHICLE"}],
       pickerOptions: {
         shortcuts: [{
           text: '最近一周',
@@ -222,6 +222,7 @@ export default {
       getDeviceCombinationList().then(res=>{
         this.DeviceCombinationList = res.message
       })
+
       data_source_type().then(res=>{
         res.forEach((item,index)=>{
           if(item.name == 'VEHICLE'){
@@ -230,6 +231,8 @@ export default {
             item.label = '路端'
           }
         })
+        return
+        // 隐藏路端 直接对data_source_type_list进行赋值
         this.data_source_type_list = res
       })
     })
@@ -239,7 +242,7 @@ export default {
     selectScene(){
       this.sceneTreeProps.ids = this.ruleForm.environment_scene_tree_ids
       this.sceneTreeProps.dialogVisible = true
-    },  
+    },
     setSceneIds(ids,names){
       this.ruleForm.environment_scene_tree_ids = ids
       this.ruleForm.names = names
