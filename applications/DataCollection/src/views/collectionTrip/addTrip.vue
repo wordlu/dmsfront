@@ -32,7 +32,7 @@
                 :end-placeholder="$t('taskmanagementList.EndDate')"
                 value-format="yyyy-MM-dd HH:mm:ss"
                 @change="getStartandEndTime(ruleForm.date)"
-                :picker-options="pickerOptions"
+                :picker-options="$store.getters.language === 'zh'?pickerOptions:pickerOptions_en"
                 :default-time="['12:00:00', '08:00:00']">
               </el-date-picker>
             </el-form-item>
@@ -195,7 +195,34 @@ export default {
             picker.$emit('pick', [start, end]);
           }
         }]
-      }
+      },
+      pickerOptions_en: {
+        shortcuts: [{
+          text: 'Nearly a week',
+          onClick(picker) {
+            const end = new Date();
+            const start = new Date();
+            start.setTime(start.getTime() - 3600 * 1000 * 24 * 7);
+            picker.$emit('pick', [start, end]);
+          }
+        }, {
+          text: 'Nearly a month',
+          onClick(picker) {
+            const end = new Date();
+            const start = new Date();
+            start.setTime(start.getTime() - 3600 * 1000 * 24 * 30);
+            picker.$emit('pick', [start, end]);
+          }
+        }, {
+          text: 'Nearly three month',
+          onClick(picker) {
+            const end = new Date();
+            const start = new Date();
+            start.setTime(start.getTime() - 3600 * 1000 * 24 * 90);
+            picker.$emit('pick', [start, end]);
+          }
+        }]
+      },
     };
   },
   computed: {
