@@ -373,6 +373,7 @@ export default {
       review_scene_type_list({scene_group_id:this.value , is_review:false}).then(res=>{
         this.Scene_type_list = res.message
         console.log(res,'getScene_type_list');
+        this.RemoveTheSelected() //清除选中的场景
       })
     },
     // 新需求openx 导出
