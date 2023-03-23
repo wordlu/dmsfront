@@ -759,8 +759,6 @@ export default {
               // csv表格的头部-无准召和tp等
               let heads_min = ['computing_task_id','algorithm_name', 'perception_set_name','frames_count',"duration_s",
               ]
-
-
                // csv表格的头部-准召
               let heads_zhunzhao = ['computing_task_id','algorithm_name', 'perception_set_name','frames_count',"duration_s",
               'alls/f1_score','alls/precision','alls/recall',
@@ -809,18 +807,6 @@ export default {
 
                 let pushData={}
 
-                // for(let j=0; j<heads.length; j++){
-                //   // 存在 / (algorithm_name 或者 alls/f1_score两类)
-
-                //   pushData[heads[j]] = heads[j].includes("/") ?
-
-                //     ((obj[heads[j].split("/")[0]]?obj[heads[j].split("/")[0]][heads[j].split("/")[1]]:'')) :
-
-                //     obj[heads[j]]
-
-                // }
-
-
                 for(let j = 0; j < heads.length; j++) {
                   // 判断当前元素是否包含 /
                   if (heads[j].includes("/")) {
@@ -837,6 +823,7 @@ export default {
                   }
 
                 }
+                csvData.push(pushData)
               }
               // heads.unshift("computing_task_id")
               // 导出csv文件:
