@@ -223,7 +223,7 @@
             :label="$t('aware.Duration')"
             width="120">
             <template slot-scope="scope">
-              {{formatSeconds(scope.row.duration_s)}}
+              {{scope.row.duration_s==0?(scope.row.duration_s+'s'):formatSeconds(scope.row.duration_s)}}
             </template>
           </el-table-column>
           <el-table-column
