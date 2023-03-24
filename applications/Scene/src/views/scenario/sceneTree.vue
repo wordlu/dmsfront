@@ -226,7 +226,10 @@ export default {
       if(this.lang !== 'zh'){
         this.setting.data.key.name = 'code_name'
       }
-      this.zNodes = res.message
+      this.zNodes = this.replaceNullWithEmpty(res.message);
+
+
+      // this.zNodes = res.message
       let treeObj =$.fn.zTree.init($("#treeDemo"),this.setting,this.zNodes)
       treeObj.expandAll(true);
     }).catch(err=>{
@@ -234,6 +237,22 @@ export default {
     })
   },
   methods:{
+    //
+    replaceNullWithEmpty(obj) {
+      if (Array.isArray(obj)) { // 如果是数组
+        obj.forEach((item, index) => { // 遍历数组中的每一项
+          obj[index] = this.replaceNullWithEmpty(item); // 递归处理当前项
+        });
+      } else if (typeof obj === 'object' && obj !== null) { // 如果是对象
+        Object.keys(obj).forEach(key => { // 遍历对象的每一个属性
+          obj[key] = this.replaceNullWithEmpty(obj[key]); // 递归处理当前属性
+        });
+      } else if (obj === null) { // 如果当前值是 null，则替换为空字符串
+        obj = '';
+      }
+      return obj; // 返回处理后的对象或数组
+    },
+    //
     processCharacter( obj ) {
       for(var i in obj ) {
         if(obj['node_type'] == "valueE"){
