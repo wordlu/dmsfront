@@ -7,11 +7,11 @@
         <!-- 新建KPI任务form表单 -->
         <el-form :model="ruleForm" :rules="rules" ref="ruleForm" label-width="100px" size="mini" class="demo-ruleForm">
           <!-- 真值数据选取 -->
-          <el-form-item :label="$t('KPI_management.Truth_File')" prop="ground_truth_file">
+          <el-form-item :label="createKpi.type == 'file'?$t('KPI_management.Truth_File'):$t('KPI_management.Truth_dir')" prop="ground_truth_file">
             <div style="display:flex">
               <!-- 真值地址 -->
               <!-- 请输入真值文件地址 -->
-              <el-input style="width:300px" v-model="ruleForm.ground_truth_file" size="mini" :placeholder="$t('KPI_management.Truth_File')"
+              <el-input style="width:300px" v-model="ruleForm.ground_truth_file" size="mini" :placeholder="createKpi.type == 'file'?$t('KPI_management.Truth_File'):$t('KPI_management.Truth_dir')"
                 @blur="getBagTimeRange(ruleForm.ground_truth_file, 'truth')"></el-input>
               <!-- 真值展示时间范围 -->
               <el-date-picker style="margin-left:15px;width:400px" v-model="ruleForm.ground_truth_time"
@@ -23,11 +23,11 @@
             </div>
           </el-form-item>
           <!-- 待测数据 -->
-          <el-form-item :label="$t('KPI_management.FilestobeCompared')" prop="evaluated_file">
+          <el-form-item :label="createKpi.type == 'file'?$t('KPI_management.FilestobeCompared'):$t('KPI_management.DirstobeCompared')" prop="evaluated_file">
             <div style="display:flex">
               <!-- 真值输入 -->
               <!-- 请输入待测数据地址 -->
-              <el-input style="width:300px" v-model="ruleForm.evaluated_file" size="mini" :placeholder="$t('KPI_management.FilestobeCompared')"
+              <el-input style="width:300px" v-model="ruleForm.evaluated_file" size="mini" :placeholder="createKpi.type == 'file'?$t('KPI_management.FilestobeCompared'):$t('KPI_management.DirstobeCompared')"
                 @blur="getBagTimeRange(ruleForm.evaluated_file, 'evaluate')">
               </el-input>
               <!-- 待测值展示时间范围 -->
@@ -112,7 +112,7 @@
                 v-if="(ruleForm.time_interval.length - 1)"></el-button>
             </div>
             <!-- 增加时间段 -->
-            <el-button circle icon="el-icon-plus" v-if="(ruleForm.time_interval.length == 1)" @click="addList()">
+            <el-button circle icon="el-icon-plus" v-if="(ruleForm.time_interval.length == 1) && createKpi.type == 'file'" @click="addList()">
             </el-button>
           </el-form-item>
         </el-form>

@@ -2,9 +2,14 @@
   <div id="KPIList">
     <el-card class="box-card">
       <!-- 新增KPI任务 -->
-      <el-button type="primary" @click="openCreateBox" size="mini" style="margin-bottom:10px">
+      <el-button type="primary" @click="openCreateBox('file')" size="mini" style="margin-bottom:10px">
         <!-- 新增KPI任务 -->
-        {{ $t('KPI_management.addTask')}}
+        {{ $t('KPI_management.addTask')}} - {{$t('KPI_management.file')}}
+      </el-button>
+
+      <el-button type="primary" @click="openCreateBox('dir')" size="mini" style="margin-bottom:10px">
+        <!-- 新增KPI任务 -->
+        {{ $t('KPI_management.addTask')}} - {{$t('KPI_management.dir')}}
       </el-button>
       <!-- 测试验证隐藏 -->
       <!-- <el-button type="primary" size="mini" @click="openResultComparison('keyIndicators')" plain>结果对比-主要指标</el-button> -->
@@ -39,13 +44,13 @@
             </template>
           </el-table-column>
           <!-- 真值文件地址 -->
-          <el-table-column prop="ground_truth_file" :label="$t('KPI_management.Truth_File')"  width="200">
+          <el-table-column prop="ground_truth_file" :label="$t('KPI_management.Truth_File')+' / '+$t('KPI_management.dir')"  width="200">
             <template slot-scope="scope">
               {{scope.row.ground_truth_file}} <a v-clipboard:copy="scope.row.ground_truth_file" v-clipboard:success="onCopy" v-clipboard:error="onError" ><i id="copy" class="el-icon-document-copy"></i></a> <br />
             </template>
           </el-table-column>
           <!-- 被测评文件地址 -->
-          <el-table-column prop="evaluated_file"  :label="$t('KPI_management.FilestobeCompared')" width="180">
+          <el-table-column prop="evaluated_file"  :label="$t('KPI_management.FilestobeCompared')+' / '+$t('KPI_management.dir')" width="180">
             <template slot-scope="scope">
               {{scope.row.evaluated_file}} <a v-clipboard:copy="scope.row.evaluated_file" v-clipboard:success="onCopy" v-clipboard:error="onError" ><i id="copy" class="el-icon-document-copy"></i></a> <br />
             </template>
@@ -241,7 +246,8 @@ export default {
     resetForm(formName) {
       this.$refs[formName].resetFields();
     },
-    openCreateBox() {
+    openCreateBox(e) {
+      this.createKpi.type = e
       this.createKpi.dialogVisible = true
     },
     getList() {

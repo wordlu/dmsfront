@@ -238,10 +238,15 @@ export default {
     AddTask:'添加任务'
   },
   KPI_management:{
+    dir:'目录',
     addTask:'新增KPI任务',
     taskID:'任务ID',
     Truth_File:'真值文件',
     FilestobeCompared:'待测文件',
+
+    
+    Truth_dir:'真值目录',
+    DirstobeCompared:'待测目录',
     Finished:'已生成',
     Processing:'生成中',
     Exception:'异常',
