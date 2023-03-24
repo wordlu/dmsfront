@@ -99,23 +99,23 @@
           </div>
           <div v-if="radio2screening == 'circle'">
             <!-- 圆形 -->
-            <el-form-item :label="$store.getters.language === 'zh'?'中心点坐标':'Center point coordinates'" prop="circle.center"  :required="radio2screening == 'circle'?true:false">
+            <el-form-item :label="$store.getters.language === 'zh'?'中心点坐标':'Center point coordinates'" prop="circle.center"  >
               <el-input :placeholder="$store.getters.language === 'zh'?'0,0(只支持数字、英文符号)':'0,0(Only digits and English symbols)'" style="width:300px" v-model="ruleForm.circle.center" size="mini"></el-input>
             </el-form-item>
-            <el-form-item :label="$store.getters.language === 'zh'?'半径（米）':'Radius (m)'"  prop="circle.radius" :required="radio2screening == 'circle'?true:false">
+            <el-form-item :label="$store.getters.language === 'zh'?'半径（米）':'Radius (m)'"  prop="circle.radius" >
               <el-input placeholder="0" style="width:300px" v-model="ruleForm.circle.radius" size="mini"></el-input>
             </el-form-item>
           </div>
           <div v-if="radio2screening == 'x'">
             <!-- X方向距离 -->
-            <el-form-item  :label="$store.getters.language === 'zh'?'长度（米）':'Length (m)'"  prop="x" :required="radio2screening == 'x'?true:false">
+            <el-form-item  :label="$store.getters.language === 'zh'?'长度（米）':'Length (m)'"  prop="x" >
               <el-input placeholder="0,155" style="width:300px" v-model="ruleForm.x" size="mini"></el-input>
             </el-form-item>
           </div>
           <div v-if="radio2screening == 'points'">
             <!-- 单多边形 -->
             <div class="roiClass">
-              <el-form-item prop="points" :label="$store.getters.language === 'zh'?'顶点坐标序列：':'Vertex coordinate sequence'" :required="radio2screening == 'points'?true:false">
+              <el-form-item prop="points" :label="$store.getters.language === 'zh'?'顶点坐标序列：':'Vertex coordinate sequence'" >
                 <el-input
                   type="textarea"
                   style="width:90px"
@@ -141,7 +141,7 @@
           </div>
           <div v-if="radio2screening == 'annotation'">
             <!-- Annotion range -->
-            <el-form-item :label="$store.getters.language === 'zh'?'选择状态':'Check'" prop="annotation"  :required="radio2screening == 'annotation'?true:false">
+            <el-form-item :label="$store.getters.language === 'zh'?'选择状态':'Check'" prop="annotation"  >
               <el-checkbox v-model="ruleForm.annotation" disabled>annotation range</el-checkbox>
             </el-form-item>
           </div>
