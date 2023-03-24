@@ -981,7 +981,7 @@ export default {
       DeviceCombinationList:[],
       routes:[],
       isEidet:false,
-      data_source_type_list:[],
+      data_source_type_list:[{id: 1,label: "车端",name: "VEHICLE"}],
       sensorList:[],
       sensortabPosition:'all',
       pickerOptions: {
@@ -1143,7 +1143,8 @@ export default {
             item.label = '路端'
           }
         })
-        this.data_source_type_list = res
+        // 隐藏路端
+        // this.data_source_type_list = res
       })
       this.getFIleList()
     })
