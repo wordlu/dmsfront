@@ -155,11 +155,13 @@ export default {
     Task_desc:'Task desc',
   },
   KPI_management:{
-
+    dir:'dir',
     addTask:'Add KPI Evaluation Task',//新增KPI任务
     taskID:'TaskID',
     Truth_File:'Ground Truth File',
     FilestobeCompared:'DUT file',//被测
+    Truth_dir:'Ground Truth dir',
+    DirstobeCompared:'DUT dir',
 
     Finished:'Finished',
     Processing:'Processing',

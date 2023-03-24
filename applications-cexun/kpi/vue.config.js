@@ -57,8 +57,8 @@ module.exports = {
     // 代理
     proxy: {
       '/api': {
-        // target: 'http://192.168.1.26:80',
-        target: 'http://10.86.38.119:80',
+        target: 'http://10.86.24.63:8081',
+        // target: 'http://10.86.38.119:80',
         changeOrigin: true,
         ws: true,
         pathRewrite:{
@@ -66,8 +66,8 @@ module.exports = {
         }
       },
       '/ld_perception_statics': {
-        // target: 'http://192.168.1.26:80',
-        target: 'http://10.86.38.119:80',
+        target: 'http://10.86.24.63:8081',
+        // target: 'http://10.86.38.119:80',
         changeOrigin: true,
         ws: true,
         pathRewrite:{
@@ -76,7 +76,7 @@ module.exports = {
       },
       // PDF静态
       '/ld_kpi_statics': {
-        target: 'http://192.168.1.26:80',
+        target: 'http://10.86.24.63:8081',
         changeOrigin: true,
         ws: true,
         pathRewrite:{
