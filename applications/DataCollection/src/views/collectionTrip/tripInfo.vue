@@ -268,7 +268,7 @@
               value-format="yyyy-MM-dd HH:mm:ss"
               @change="getStartandEndTime(ruleForm.date)"
               v-else
-              :picker-options="pickerOptions"
+              :picker-options="$store.getters.language === 'zh'?pickerOptions:pickerOptions_en"
               :default-time="['12:00:00', '08:00:00']">
             </el-date-picker>
           </el-descriptions-item>
