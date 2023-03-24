@@ -96,7 +96,7 @@ export default {
           created_custom_search_scene(ruleForm).then(res=>{
             this.createdProps.dialogVisible = false
             this.$message({
-              message: '创建成功',
+               message: this.$store.getters.language === 'zh'?'创建成功，请稍后查看':'Created successfully, please check back later',
               type: 'success'
             });
             this.$emit('createCustomSceneOk',true)

@@ -355,7 +355,8 @@ export default {
             this.$emit('getNewRouter','ok')
             this.$notify({
               title:  this.$store.getters.language === 'zh'?'成功':'successfully',
-              message: '路线创建成功',
+              // message: '路线创建成功',
+              message: '',
               type: 'success'
             });
           }).catch(err=>{

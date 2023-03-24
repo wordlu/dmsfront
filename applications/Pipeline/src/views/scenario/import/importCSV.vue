@@ -8,13 +8,13 @@
       <div>
         <div class="fileRadioItem">
           <el-radio v-model="radio" label="1">默认地址：</el-radio>
-          <!-- <el-input size="mini" v-model="input" placeholder="请输入内容"></el-input> -->
+          <!-- <el-input size="mini" v-model="input" :placeholder="$store.getters.language === 'zh'?'请输入内容':'Please enter the content'"></el-input> -->
           {{default_path}}
         </div>
 
         <div class="fileRadioItem">
           <el-radio v-model="radio" label="2">目标目录地址：</el-radio>
-          <el-input size="mini" v-model="export_path" :disabled="radio == '1'?true:false" placeholder="请输入内容"></el-input>
+          <el-input size="mini" v-model="export_path" :disabled="radio == '1'?true:false" :placeholder="$store.getters.language === 'zh'?'请输入内容':'Please enter the content'"></el-input>
         </div>
       </div>
       <span slot="footer" class="dialog-footer">

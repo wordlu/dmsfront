@@ -4,7 +4,7 @@
       <el-card class="box-card">
         <span style="margin-right:10px">
           <label>trip ID:</label>
-          <el-select v-model="isFromTrip" size="mini" @change="selectTrip" filterable placeholder="请选择">
+          <el-select v-model="isFromTrip" size="mini" @change="selectTrip" filterable :placeholder="$store.getters.language === 'zh'?'请选择':'Please select'">
             <el-option
               v-for="item in FromTripList"
               :key="item.trip_id"
@@ -18,7 +18,7 @@
             <!-- 文件名: -->
             {{$t('sceanrioBank.filename')}}
           </label>
-          <el-select v-model="fileId" size="mini" @change="selectFile" placeholder="请选择">
+          <el-select v-model="fileId" size="mini" @change="selectFile" :placeholder="$store.getters.language === 'zh'?'请选择':'Please select'">
             <el-option
               v-for="item in fileList"
               :key="item.file_id"
@@ -34,7 +34,7 @@
             {{$t('sceanrioBank.groupname')}}
           </label>
 
-          <el-select v-model="isToGroup" @change="selectGroup" size="mini" placeholder="请选择">
+          <el-select v-model="isToGroup" @change="selectGroup" size="mini" :placeholder="$store.getters.language === 'zh'?'请选择':'Please select'">
             <el-option
               v-for="item in ToGroupList"
               :key="item.scene_group_id"
@@ -47,7 +47,7 @@
         <!-- <span style="margin-right:10px">
           <label>当前标签:</label>
           <el-input
-            placeholder="请输入内容"
+            :placeholder="$store.getters.language === 'zh'?'请输入内容':'Please enter the content'"
             v-model="scene_name"
             size="mini"
             style="width:150px"
@@ -83,7 +83,7 @@
           <el-button type="success" size="mini" @click="openDialog()" plain>{{$t('sceanrioBank.trigger2')}}</el-button>
           <!-- <span style="margin-left:20px">
             <label style="font-size:13px">物体 ID:</label>
-            <el-select style="width:100px" v-model="ObjId" size="mini" filterable placeholder="请选择">
+            <el-select style="width:100px" v-model="ObjId" size="mini" filterable :placeholder="$store.getters.language === 'zh'?'请选择':'Please select'">
               <el-option
                 v-for="item in ObjIdList"
                 :key="item"
@@ -428,7 +428,7 @@ export default {
     },
     getObjId(e){
       if(!e){
-        this.$message('取消打标');
+        this.$message($store.getters.language === 'zh'?'取消打标':'Cancel marking');
       }else{
         let isRepeat = false
         for(let item of this.ObjIdList){

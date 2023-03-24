@@ -9,7 +9,7 @@
         <div class="fileRadioItem">
           <!-- 默认地址： -->
           <el-radio v-model="radio" label="1">{{$t('sceanrioBank.DefaultDir')}}：</el-radio>
-          <!-- <el-input size="mini" v-model="input" placeholder="请输入内容"></el-input> -->
+          <!-- <el-input size="mini" v-model="input" :placeholder="$store.getters.language === 'zh'?'请输入内容':'Please enter the content'"></el-input> -->
           {{default_path}}
         </div>
 

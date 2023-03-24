@@ -282,7 +282,7 @@ export default {
           ps_add(this.ruleForm).then(res=>{
             this.loading = false
             this.$message({
-              message: '创建成功',
+               message: this.$store.getters.language === 'zh'?'创建成功，请稍后查看':'Created successfully, please check back later',
               type: 'success'
             });
             this.$emit('Destroyframe',true)

@@ -5,7 +5,7 @@
         <div>
           <!-- 物体组 -->
           <label>{{$t('taskmanagementList.ObjectGroup')}}：</label>
-          <el-select v-model="objsearchFrom.group_id" @change="selectGroup" placeholder="请选择" size="mini">
+          <el-select v-model="objsearchFrom.group_id" @change="selectGroup" :placeholder="$store.getters.language === 'zh'?'请选择':'Please select'" size="mini">
               <el-option
               v-for="item in ObjectLibrary_groups"
               :key="item.group_id"

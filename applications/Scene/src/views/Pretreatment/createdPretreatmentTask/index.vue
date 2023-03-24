@@ -168,7 +168,7 @@ export default {
               if(res.status_code == 200){
                 this.$emit('getCreatedComputingTaskData',true)
                 this.$message({
-                  message: '创建成功',
+                   message: this.$store.getters.language === 'zh'?'创建成功，请稍后查看':'Created successfully, please check back later',
                   type: 'success'
                 });
               } else if (res.status_code == 500) {
@@ -201,7 +201,7 @@ export default {
               if(res.status_code == 200){
                 this.$emit('getCreatedComputingTaskData',true)
                 this.$message({
-                  message: '创建成功',
+                   message: this.$store.getters.language === 'zh'?'创建成功，请稍后查看':'Created successfully, please check back later',
                   type: 'success'
                 });
               } else if (res.status_code == 500) {

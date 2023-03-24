@@ -40,7 +40,7 @@
         </el-table>
         <span class="isExamineClass" v-if="urlParams.isExamine">
           审核状态:
-          <el-select v-model="isExamine" size="mini" placeholder="请选择" style="width:100px">
+          <el-select v-model="isExamine" size="mini" :placeholder="$store.getters.language === 'zh'?'请选择':'Please select'" style="width:100px">
             <el-option v-for="(item,index) in ExamineArr" :key="index" :label="item.label" :value="item.type">
             </el-option>
           </el-select>
@@ -223,7 +223,7 @@ export default {
       index:0,
       isStop:true,
       urlParams:null,
-      
+
 
     }
   },
