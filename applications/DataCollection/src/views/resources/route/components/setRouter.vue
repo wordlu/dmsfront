@@ -110,7 +110,7 @@ export default {
       areaList:[],
       area:'',
       ruleForm: {
-        route_cities: '',
+        route_cities: 'Beijing',
         route_name:'',
         route_desc:[],
         route_desc_cn:''
@@ -355,7 +355,8 @@ export default {
             this.$emit('getNewRouter','ok')
             this.$notify({
               title:  this.$store.getters.language === 'zh'?'成功':'successfully',
-              message: '路线创建成功',
+              // message: '路线创建成功',
+              message: '',
               type: 'success'
             });
           }).catch(err=>{

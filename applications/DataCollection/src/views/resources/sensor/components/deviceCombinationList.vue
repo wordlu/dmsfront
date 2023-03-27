@@ -26,7 +26,8 @@
               {{$t('Resourcemanagement.Device_list')}}
             </span>
             <span v-else>
-              待测设备
+              <!-- 待测设备 -->
+              {{$store.getters.language === 'zh'?'待测设备':'Equipment under test'}}
             </span>
           </template>
         </el-table-column>

@@ -10,7 +10,7 @@
         <div class="objIdLabel">
           <!-- 根据上一页传递ID -->
           <label style="margin-right:5px">{{lang == 'zh'?'真值物体':'Obj'}} ID:</label>
-          <el-input v-model="timeChartProps.row.obj_id" size="mini" disabled style="width:150px" placeholder="请输入内容"></el-input>
+          <el-input v-model="timeChartProps.row.obj_id" size="mini" disabled style="width:150px" :placeholder="$store.getters.language === 'zh'?'请输入内容':'Please enter the content'"></el-input>
         </div>
         <div class="timeCharts">
           <div v-for="(item,index) in algorithmList" :key="index" :id="'timeLine'+item.kpi_task_id" style="width:100%;height:200px"></div>

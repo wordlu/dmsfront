@@ -315,7 +315,15 @@ export default {
                   { color: '#75d874'},
                   { color: '#e0bc78'},
                   { color: '#dc77dc'},
-                  { color: '#72b362'}
+                  { color: '#72b362'},
+                  { color: '#00FF99'},
+                  { color: '#FF6600'},
+                  { color: '#9900FF'},
+                  { color: '#33FFFF'},
+                  { color: '#FFCC99'},
+                  { color: '#99CC99'},
+                  { color: '#CCCC99'},
+                  { color: '#CC6666'}
                 ];
                 let appednDom = ''
                 self.sceneData[i].enum_list.forEach((item,index)=>{
@@ -326,7 +334,6 @@ export default {
                     <span>${this.lang == 'zh'? item.display_name:item.code_name}</span>
                   </div>`
                 })
-
 
                 $('#'+self.sceneData[i].GanttChart_id).append(`
                   <div class="appednDom ">
@@ -453,7 +460,15 @@ export default {
                   { color: '#75d874'},
                   { color: '#e0bc78'},
                   { color: '#dc77dc'},
-                  { color: '#72b362'}
+                  { color: '#72b362'},
+                  { color: '#00FF99'},
+                  { color: '#FF6600'},
+                  { color: '#9900FF'},
+                  { color: '#33FFFF'},
+                  { color: '#FFCC99'},
+                  { color: '#99CC99'},
+                  { color: '#CCCC99'},
+                  { color: '#CC6666'}
                 ];
                 let objList = []
                 this.sceneData[i].data = this.sceneData[i].data.sort(this.compare)
@@ -568,12 +583,20 @@ export default {
               this.sceneData[i].GanttChart = this.$echarts.init(document.getElementById(self.sceneData[i].GanttChart_id))
               let data = [];
               let types = [
-                  { color: '#7b9ce1'},
-                  { color: '#bd6d6c'},
-                  { color: '#75d874'},
-                  { color: '#e0bc78'},
-                  { color: '#dc77dc'},
-                  { color: '#72b362'}
+                { color: '#7b9ce1'},
+                { color: '#bd6d6c'},
+                { color: '#75d874'},
+                { color: '#e0bc78'},
+                { color: '#dc77dc'},
+                { color: '#72b362'},
+                { color: '#00FF99'},
+                { color: '#FF6600'},
+                { color: '#9900FF'},
+                { color: '#33FFFF'},
+                { color: '#FFCC99'},
+                { color: '#99CC99'},
+                { color: '#CCCC99'},
+                { color: '#CC6666'}
               ];
               let objList = []
               objList.push(this.sceneData[i].code_name)
@@ -702,17 +725,17 @@ export default {
               }
               //点击跳转至详情页
               self.sceneData[i].GanttChart.on('click',  function(param) {
-                  let params={
-                    scene_id:param.data.value[4],
-                    obj_id:param.data.value[5]
+                let params={
+                  scene_id:param.data.value[4],
+                  obj_id:param.data.value[5]
+                }
+                let routeUrl = self.$router.resolve({
+                  name:'Detailspage',
+                  params:{
+                    id:self.$Base64.encode(JSON.stringify(params))
                   }
-                  let routeUrl = self.$router.resolve({
-                    name:'Detailspage',
-                    params:{
-                      id:self.$Base64.encode(JSON.stringify(params))
-                    }
-                  })
-                  window.open(routeUrl.href, '_blank');
+                })
+                window.open(routeUrl.href, '_blank');
               });
             }
           }

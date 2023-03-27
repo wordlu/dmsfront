@@ -17,14 +17,12 @@
             @selection-change="handleSelectionChange">
             <!-- <el-table-column
               type="selection"
-              fixed="left"
               header-align="center"
               align="center"
               width="55">
             </el-table-column> -->
             <el-table-column
               :label="$store.getters.language === 'zh'?'任务ID':'Task ID'"
-              fixed="left"
               header-align="center"
               align="center"
               show-overflow-tooltip
@@ -35,7 +33,7 @@
             </el-table-column>
             <el-table-column
             :label="$store.getters.language === 'zh'?'感知集合ID':'Perception set ID'"
-              fixed="left"
+
               header-align="center"
               align="center"
               show-overflow-tooltip
@@ -46,7 +44,7 @@
             </el-table-column>
             <el-table-column
               :label="$store.getters.language === 'zh'?'感知集合名':'Perception set name'"
-              fixed="left"
+
               header-align="center"
               align="center"
               width="200"
@@ -59,7 +57,7 @@
 
             <el-table-column
               :label="$store.getters.language === 'zh'?'状态':'Status'"
-              fixed="left"
+
               header-align="center"
               align="center"
               show-overflow-tooltip
@@ -98,7 +96,7 @@
 
             <el-table-column
               :label="$store.getters.language === 'zh'?'导出物体列表':'Export object list'"
-              fixed="left"
+
               header-align="center"
               align="center"
               width="180">
@@ -140,7 +138,6 @@
             </el-table-column>
             <el-table-column
               :label="$store.getters.language === 'zh'?'计算物体位置分布':'Calculate object position distribution'"
-              fixed="left"
               header-align="center"
               align="center"
               show-overflow-tooltip
@@ -183,7 +180,7 @@
             </el-table-column>
             <el-table-column
               :label="$store.getters.language === 'zh'?'结果入库':'Result into database'"
-              fixed="left"
+              show-overflow-tooltip
               header-align="center"
               align="center"
 

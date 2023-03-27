@@ -21,7 +21,7 @@
           v-model="input"
           size="mini"
           :fetch-suggestions="querySearch"
-          placeholder="请输入内容"
+          :placeholder="$store.getters.language === 'zh'?'请输入内容':'Please enter the content'"
           @select="handleSelect"
         ></el-autocomplete>
         <div v-if="isShowObjArr" style="font-size:12px;color:#5e6d82;margin-top:10px;line-height:20px">

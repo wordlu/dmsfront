@@ -4,7 +4,7 @@
       <div class="group_select">
         <!-- 场景集合 -->
         {{ $t('sceanrioBank.scenaioSet')}}：
-        <el-select v-model="scene_group_id" filterable size="mini" placeholder="场景集选择" @change="cut_sceneGroup(scene_group_id)">
+        <el-select v-model="scene_group_id" filterable size="mini" :placeholder="$store.getters.language === 'zh'?'请选择':'Please select'" @change="cut_sceneGroup(scene_group_id)">
           <el-option
             v-for="item in sceneSet"
             :key="item.scene_group_id"

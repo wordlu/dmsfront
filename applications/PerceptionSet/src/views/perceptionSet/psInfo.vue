@@ -87,7 +87,7 @@
               <span v-if="!isEidet">
                 {{labelData.trip_ids}}
               </span>
-              <el-input v-model="ruleForm.trip_ids" size="mini" placeholder="请输入内容" v-else></el-input>
+              <el-input v-model="ruleForm.trip_ids" size="mini" :placeholder="$store.getters.language === 'zh'?'请输入内容':'Please enter the content'" v-else></el-input>
             </span>
           </el-descriptions-item>
           <!-- 算法类型 -->
@@ -100,7 +100,7 @@
               {{labelData.algorithm}}
             </span>
 
-            <el-select v-model="ruleForm.algorithm" @change="getalgorithm" size="mini" :clearable="true" @clear="ruleForm.algorithm = null" placeholder="请选择" v-else>
+            <el-select v-model="ruleForm.algorithm" @change="getalgorithm" size="mini" :clearable="true" @clear="ruleForm.algorithm = null" :placeholder="$store.getters.language === 'zh'?'请选择':'Please select'" v-else>
               <el-option
                 v-for="(item,index) in set_algorithmList"
                 :key="index"
@@ -148,7 +148,7 @@
               {{$t('aware.duration')}}
             </template>
             <span v-if="!isEidet">
-              {{ getSFM(labelData.duration_s,'H:i:s') }}
+              {{ labelData.duration_s?getSFM(labelData.duration_s,'H:i:s'):""}}
             </span>
             <el-input v-model.trim="ruleForm.duration_s" size="mini" v-else></el-input>
           </el-descriptions-item>
@@ -223,7 +223,7 @@
             :label="$t('aware.Duration')"
             width="120">
             <template slot-scope="scope">
-              {{formatSeconds(scope.row.duration_s)}}
+              {{scope.row.duration_s==0?(scope.row.duration_s+'s'):formatSeconds(scope.row.duration_s)}}
             </template>
           </el-table-column>
           <el-table-column

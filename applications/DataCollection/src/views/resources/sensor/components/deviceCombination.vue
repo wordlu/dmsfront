@@ -82,11 +82,11 @@
         },
         rules: {
           name: [
-            { required: true, trigger: 'blur' ,message:"请输入组合名称"},
+            { required: true, trigger: 'blur' ,message:this.$store.getters.language === 'zh'?"请输入组合名称":'Please enter a combination name'},
             { min: 1, max: 50, message: this.$store.getters.language === 'zh'?'长度在 1 到 50 个字符':'The value contains 1 to 50 characters', trigger: 'blur' }
           ],
           device: [
-            { type:'array',required: true, trigger: 'change',message:"请选择设备"}
+            { type:'array',required: true, trigger: 'change',message:this.$store.getters.language === 'zh'?"请选择设备":'Please select device'}
           ],
           desc:[
             { min: 0, max: 250, message: this.$store.getters.language === 'zh'?'长度在 0 到 250 个字符':'The value contains 0 to 250 characters', trigger: 'blur' }

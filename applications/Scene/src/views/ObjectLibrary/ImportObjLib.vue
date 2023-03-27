@@ -151,7 +151,7 @@ export default {
         })
       }else{
         this.$message({
-          message: '请先选择需要导入的物体库',
+           message: this.$store.getters.language === 'zh'?'请先选择需要导入的物体库':'Select the object library you want to import',
           type: 'warning'
         });
       }

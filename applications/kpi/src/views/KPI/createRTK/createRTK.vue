@@ -78,7 +78,7 @@
                 type="textarea"
                 style="width:90px"
                 :rows="10"
-                placeholder="请输入内容"
+                :placeholder="$store.getters.language === 'zh'?'请输入内容':'Please enter the content'"
                 v-model="polygon[index]">
               </el-input>
             </el-form-item>

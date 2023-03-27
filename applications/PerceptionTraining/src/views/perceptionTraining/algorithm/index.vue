@@ -259,9 +259,9 @@ export default {
         return obj.id;
       }).join(",")
 
-      this.$confirm('此操作将永久删除该文件, 是否继续?', '提示', {
-          confirmButtonText: '确定',
-          cancelButtonText: '取消',
+      this.$confirm(this.$store.getters.language === 'zh'?'此操作将永久删除该文件, 是否继续?':'This operation will delete the file permanently. Do you want to continue? ', this.$store.getters.language === 'zh'?'提示':'tips', {
+        confirmButtonText: this.$store.getters.language === 'zh'?'确定':'confirm',
+        cancelButtonText: this.$store.getters.language === 'zh'?'取消':'cancel',
           type: 'warning'
         }).then(() => {
           delete_algorithms_list({ ids: arrnew }).then(res => {

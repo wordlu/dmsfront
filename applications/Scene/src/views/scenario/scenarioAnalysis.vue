@@ -16,7 +16,7 @@
 
       <!-- <div class="search_item">
         <label class="label_item">X轴参数名称:</label>
-        <el-select v-model="searchFrom.paramsX" size="mini" placeholder="请选择">
+        <el-select v-model="searchFrom.paramsX" size="mini" :placeholder="$store.getters.language === 'zh'?'请选择':'Please select'">
           <el-option
             v-for="(item,index) in paramsX"
             :key="index"
@@ -101,7 +101,7 @@
 
       <!-- <div class="search_item">
         <label class="label_item">Y轴事件点:</label>
-        <el-select v-model="searchFrom.eventY" size="mini" placeholder="请选择">
+        <el-select v-model="searchFrom.eventY" size="mini" :placeholder="$store.getters.language === 'zh'?'请选择':'Please select'">
           <el-option
             v-for="(item,index) in eventY"
             :key="index"
@@ -145,7 +145,7 @@
           </el-option>
         </el-select>
 
-        <el-select v-model="searchFrom.calculationY" size="mini">
+        <el-select v-model="searchFrom.calculationY" v-if="lang==='en'" size="mini">
           <el-option
             v-for="(item,index) in paramsY"
             :key="index"
