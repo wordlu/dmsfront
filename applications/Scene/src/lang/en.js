@@ -856,6 +856,7 @@ export default {
     createNewTask: "Create new task",
     status: "status",
     filename: "File name",
+    framePreprocess: "start time",
     framePreprocessing: "Frame preprocessing",
     semanticRecognitionLv0: "Semantic  Lv0",
     semanticRecognitionLv1: "Semantic  Lv1",
