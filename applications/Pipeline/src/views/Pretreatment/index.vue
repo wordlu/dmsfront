@@ -574,7 +574,7 @@ export default {
       forced_stop(e).then(res => {
         // console.log(res)
         this.$message({
-          message: '操作成功',
+          message: (this.$store.getters.language === 'zh') ? '操作成功' : 'Operation succeeded',
           type: 'success'
         });
         // 获取父任务 列表

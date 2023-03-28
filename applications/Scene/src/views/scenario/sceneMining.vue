@@ -754,41 +754,44 @@ export default {
         }
       }
     },
-    implement_forced_stop(e){
-      forced_stop(e).then(res=>{
+    implement_forced_stop(e) {
+      forced_stop(e).then(res => {
         console.log(res)
 
         setTimeout(() => {
-        this.$nextTick(() => {
-          this.propsCreatedComputingTask.dialogVisible = false
-          parent_task_param(this.formInline, this.currentPage, this.pagesize).then(res => {
-            res.results.forEach(item => {
-              item.hasChildren = true
-              item.children = []
-              item.node = 1
-            });
-            this.tableData = res.results
-            this.total = res.total
-            this.$set(this.tableData)
-          }).catch(err => {
-            console.log(err)
+          this.$nextTick(() => {
+            this.propsCreatedComputingTask.dialogVisible = false
+            parent_task_param(this.formInline, this.currentPage, this.pagesize).then(res => {
+              res.results.forEach(item => {
+                item.hasChildren = true
+                item.children = []
+                item.node = 1
+              });
+              this.tableData = res.results
+              this.total = res.total
+              this.$set(this.tableData)
+            }).catch(err => {
+              console.log(err)
+            })
           })
-        })
+          this.$message({
+            message: this.$store.getters.language === 'zh' ? '当前列表已刷新' : 'The current list is refreshed',
+            type: 'success'
+          });
+        }, 1000);
+
         this.$message({
-          message: this.$store.getters.language === 'zh'?'当前列表已刷新':'The current list is refreshed',
-          type: 'success'
-        });
-      }, 1000);
-        this.$message({
-          message:res.message,
+          // message: res.message,
+          message:this.$store.getters.language === 'zh'?(res.message_cn||res.message):res.message ,
           type: 'success'
         });
 
 
-      }).catch(err=>{
+      }).catch(err => {
         console.log(err)
         this.$message({
-          message:err.error_message,
+          // message: err.error_message,
+          message:this.$store.getters.language === 'zh'?( err.error_message_cn|| err.error_message): err.error_message ,
           type: 'warning'
         });
       })

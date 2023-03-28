@@ -162,13 +162,14 @@ export default {
               this.$emit('getCreatedComputingTaskData')
               this.$notify({
                 title:  this.$store.getters.language === 'zh'?'成功':'successfully',
-                message: res.message,
+                // message: res.message,
+                message:this.$store.getters.language === 'zh'?(res.message_cn||res.message):res.message ,
                 type: 'success'
               });
             }).catch(err=>{
               this.$notify({
                 title: this.$store.getters.language === 'zh'?'警告':'Warning',
-                message: err.error_message,
+                message:this.$store.getters.language === 'zh'?err.error_message_cn:err.error_message ,
                 type: 'warning'
               });
             })
@@ -184,7 +185,7 @@ export default {
             }).catch(err=>{
               this.$notify({
                 title: this.$store.getters.language === 'zh'?'警告':'Warning',
-                message: err.error_message,
+                message:this.$store.getters.language === 'zh'?err.error_message_cn:err.error_message ,
                 type: 'warning'
               });
             })
