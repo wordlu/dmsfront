@@ -775,7 +775,7 @@ export default {
           })
         })
         this.$message({
-          message: '当前列表已刷新',
+          message: this.$store.getters.language === 'zh'?'当前列表已刷新':'The current list is refreshed',
           type: 'success'
         });
       }, 1000);
@@ -819,7 +819,7 @@ export default {
           })
         })
         _this.$message({
-          message: '当前列表已刷新完成',
+          message: this.$store.getters.language === 'zh'?'当前列表已刷新':'The current list is refreshed',
           type: 'success'
         });
       }, 3000);

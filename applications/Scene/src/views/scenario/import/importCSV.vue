@@ -388,11 +388,11 @@ export default {
     },
     // 选中标签数据
     handleCheckedLabelChange(value2) {
-      // console.log(value2,'选中');
+      console.log(value2,'选中');
       this.mark_tags_name=value2.toString()
       this.mark_tags=[]
       this.labelData.map(x => {
-        if (value2.includes(x.name)) {
+        if (value2.includes(x.name)||value2.includes(x.code_name)) {
           this.mark_tags.push(x)
           // return x
         }
