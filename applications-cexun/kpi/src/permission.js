@@ -20,7 +20,6 @@ router.beforeEach(async(to, from, next) => {
     } else {
       //判断是否获取到权限
       const hasRoles = store.getters.roles && store.getters.roles.length > 0
-      console.log(hasRoles,'hasRoles')
       if (hasRoles && isToken) {
         next()
       } else {

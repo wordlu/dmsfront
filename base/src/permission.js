@@ -31,6 +31,7 @@ router.beforeEach(async(to, from, next) => {
         next()
       } else {
         try {
+          store.dispatch('operation/getConfigure_sql')
           await store.dispatch('operation/getConfigure')
           // 获取用户信息
           const roles  = await store.dispatch('operation/getInfo')
