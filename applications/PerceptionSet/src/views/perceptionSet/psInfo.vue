@@ -148,7 +148,8 @@
               {{$t('aware.duration')}}
             </template>
             <span v-if="!isEidet">
-              {{ labelData.duration_s?getSFM(labelData.duration_s,'H:i:s'):""}}
+              <!-- {{ labelData.duration_s?formatDuration(labelData.duration_s,'H:i:s'):""}} -->
+              {{(labelData.duration_s||labelData.duration_s==0)?(getSFM(labelData.duration_s,'H:i:s')):''}}
             </span>
             <el-input v-model.trim="ruleForm.duration_s" size="mini" v-else></el-input>
           </el-descriptions-item>
@@ -223,7 +224,7 @@
             :label="$t('aware.Duration')"
             width="120">
             <template slot-scope="scope">
-              {{scope.row.duration_s==0?(scope.row.duration_s+'s'):formatSeconds(scope.row.duration_s)}}
+              {{(scope.row.duration_s||scope.row.duration_s==0)?(getSFM(scope.row.duration_s,'H:i:s')):''}}
             </template>
           </el-table-column>
           <el-table-column
