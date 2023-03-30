@@ -531,6 +531,9 @@ export default {
       }
     },
     difference(beginTime, endTime){
+      if (beginTime== null||endTime ==null||beginTime ==''||endTime =='') {
+        return '';
+      }
         var dateBegin = new Date(beginTime);
         var dateEnd = new Date(endTime);
         var dateDiff = dateEnd.getTime() - dateBegin.getTime();//时间差的毫秒数
@@ -557,6 +560,9 @@ export default {
           diff =dayDiff +'day'+  hours +':'+ minutes +':'+ seconds //兼容超过24小时情况
         }else{
           diff = hours +':'+ minutes +':'+ seconds
+        }
+        if (seconds==NaN) {
+          return ''
         }
         return diff;
         // document.getElementById("show").innerHTML = "<h1>" + "相差" + dayDiff + "天" + hours + "小时" + minutes + "分钟" + seconds + "秒" + "</h1>";

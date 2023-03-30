@@ -659,6 +659,9 @@ export default {
       }
     },
     difference(beginTime, endTime){
+      if (beginTime== null||endTime ==null||beginTime ==''||endTime =='') {
+        return '';
+      }
         var dateBegin = new Date(beginTime);
         var dateEnd = new Date(endTime);
         var dateDiff = dateEnd.getTime() - dateBegin.getTime();//时间差的毫秒数
