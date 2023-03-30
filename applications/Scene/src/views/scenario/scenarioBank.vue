@@ -453,6 +453,7 @@ export default {
       self.selectData.forEach((item,index)=>{
         ids.push(item.scene_id)
       })
+      let trips
       if(ids.length == 0){
         if (this.$store.getters.language === 'zh') {
           trips = '请先选择需要删除的场景'
