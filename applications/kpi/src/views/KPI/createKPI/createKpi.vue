@@ -683,4 +683,8 @@ export default {
   }
 }
 
+#createKpi label.el-radio-button.el-radio-button--medium.is-active {
+    margin: 3px 0;
+}
+
 </style>
