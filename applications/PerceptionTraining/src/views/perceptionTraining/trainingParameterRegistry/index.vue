@@ -16,6 +16,7 @@
         </div>
         <!-- yarm 树 -->
         <div class="yarmTree">
+          <!-- <yarmTreeVue :yarmTreeVueProps="yarmTreeVueProps"  /> -->
           <yarmTreeVue :yarmTreeVueProps="yarmTreeVueProps" v-if="yarmTreeVueProps" />
         </div>
       </div>
@@ -40,7 +41,7 @@ export default {
       },
       checked: true,
       yarmList:[],
-      yarmTreeVueProps:null
+      yarmTreeVueProps:1
     }
   },
   watch:{
@@ -54,7 +55,7 @@ export default {
         this.yarmList = res;
         this.tabPosition = JSON.parse(JSON.stringify(res[0]));
         this.getYarmTree(this.tabPosition);
-      })    
+      })
     })
   },
   methods:{
@@ -64,7 +65,10 @@ export default {
         adjustable:this.checked?true:''
       }
       training_params_arg(param).then(res=>{
-        this.yarmTreeVueProps = res
+        if (res) {
+          this.yarmTreeVueProps = res
+        }
+
       })
     },
     setTabPosition(e,row){
