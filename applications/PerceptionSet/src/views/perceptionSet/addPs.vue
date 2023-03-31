@@ -17,7 +17,7 @@
             </el-form-item>
             <el-form-item  :label="$t('aware.use')">
               <el-select v-model="ruleForm.purpose" :clearable="true" @clear="delete ruleForm.purpose;">
-                <el-option v-for="(item,index) in set_purposeList" :key="index" :label="item.cn_name" :value="item.name"></el-option>
+                <el-option v-for="(item,index) in set_purposeList" :key="index"  :label="$store.getters.language === 'zh'?item.cn_name:item.name"     :value="item.name"></el-option>
               </el-select>
             </el-form-item>
             <el-form-item  :label="$t('aware.AlgorithmType')">
