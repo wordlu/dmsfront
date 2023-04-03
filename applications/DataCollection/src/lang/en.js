@@ -367,7 +367,18 @@ export default {
     evaluating:'Evaluating',
     ObjectLibrary:'ObjectLibrary',
     ObjectLibrary_search:'ObjectLibrary search',
-    ObjectLibrary_management:'ObjectLibrary management'
+    ObjectLibrary_management:'ObjectLibrary management',
+    collectionTrip: "Collection Trip",
+    collectionTrip_info: "Trip Details",
+    fileManagement: "All files",
+    collectionPlaninfo: "Project Details Page",
+    collectionTaskinfo: "Task detail page",
+    collectionTrip_info: "Trip detail page",
+    notClassified: "notClassified",
+    dataLeveInfo: "dataLeveInfo",
+    FileManage: "FileManage",
+    disk: "disk",
+    fileDirTree:'fileDirTree'
   },
   TableListName:{
     type:'Type',
