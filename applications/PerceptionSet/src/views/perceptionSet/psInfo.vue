@@ -23,7 +23,7 @@
             </template>
             <span v-if="!isEidet">
               <span v-for="(item,index) in labelData.names" :key="index">
-                {{item}} <span v-if="index < labelData.names.length-1">,</span>
+                {{item}}111 <span v-if="index < labelData.names.length-1">,</span>
               </span>
             </span>
             <el-input size="mini" v-model.trim="ruleForm.names" disabled :placeholder="$t('aware.Please_select_scenario')" style="width:420px" v-else>
@@ -50,7 +50,7 @@
             </template>
             <span v-if="!isEidet">
               <span v-for="(item,index) in label_content_list" :key="index">
-                {{lang == 'zh'?item.name:item.code_name}} <span v-if="index < label_content_list.length-1">,</span>
+                {{$store.getters.language === 'zh'?item.name:item.code_name}} <span v-if="index < label_content_list.length-1">,</span>
               </span>
             </span>
 
@@ -148,7 +148,8 @@
               {{$t('aware.duration')}}
             </template>
             <span v-if="!isEidet">
-              {{ labelData.duration_s?getSFM(labelData.duration_s,'H:i:s'):""}}
+              <!-- {{ labelData.duration_s?formatDuration(labelData.duration_s,'H:i:s'):""}} -->
+              {{(labelData.duration_s||labelData.duration_s==0)?(getSFM(labelData.duration_s,'H:i:s')):''}}
             </span>
             <el-input v-model.trim="ruleForm.duration_s" size="mini" v-else></el-input>
           </el-descriptions-item>
@@ -223,7 +224,7 @@
             :label="$t('aware.Duration')"
             width="120">
             <template slot-scope="scope">
-              {{scope.row.duration_s==0?(scope.row.duration_s+'s'):formatSeconds(scope.row.duration_s)}}
+              {{(scope.row.duration_s||scope.row.duration_s==0)?(getSFM(scope.row.duration_s,'H:i:s')):''}}
             </template>
           </el-table-column>
           <el-table-column

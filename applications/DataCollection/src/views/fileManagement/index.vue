@@ -14,7 +14,7 @@
             <el-input v-model.trim="formInline.trip_id" :clearable="true" @clear="delete formInline.trip_id"></el-input>
           </el-form-item>
           <!-- 计划或任务名称 -->
-          <el-form-item :label="$t('new.planOrTask')">
+          <el-form-item v-if="isShow" :label="$t('new.planOrTask')">
             <el-input v-model.trim="formInline.plan_task_name" :clearable="true" @clear="delete formInline.plan_task_name"></el-input>
           </el-form-item>
           <br>

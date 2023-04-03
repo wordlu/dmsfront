@@ -326,7 +326,8 @@ export default {
         // console.log(res);
         this.ImportCSVPorps.dialogVisible = false
         this.$message({
-          message: res.results,
+          // message: res.results,
+          message:this.$store.getters.language === 'zh'?(res.results_cn||res.results):res.results ,
           type: 'success'
         });
         // 2022.10。27浩东增加切包错误 warnings message
@@ -342,7 +343,8 @@ export default {
       }).catch(err=>{
         if(err&&err.error_message){
           this.$message({
-          message: err.error_message,
+          // message: err.error_message,
+          message:this.$store.getters.language === 'zh'?(err.error_message_cn||err.error_message):err.error_message ,
           type: 'warning'
         });
         }
@@ -388,11 +390,11 @@ export default {
     },
     // 选中标签数据
     handleCheckedLabelChange(value2) {
-      // console.log(value2,'选中');
+      console.log(value2,'选中');
       this.mark_tags_name=value2.toString()
       this.mark_tags=[]
       this.labelData.map(x => {
-        if (value2.includes(x.name)) {
+        if (value2.includes(x.name)||value2.includes(x.code_name)) {
           this.mark_tags.push(x)
           // return x
         }

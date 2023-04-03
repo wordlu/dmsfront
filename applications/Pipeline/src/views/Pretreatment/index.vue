@@ -62,7 +62,7 @@
         <el-button type="primary" size="mini" @click="openCreatedtask">{{$t('sceanrioBank.CreateNewTask')}}</el-button>
       </div>
       <div class="common_sceneList">
-        <el-table :data="tableData" style="width: 100%" row-key="pipeline_task_id" border :height="tableHeight"
+        <el-table :data="tableData" style="width: 100%" row-key="pipeline_task_id" border  :height="screenHeight"
           :header-cell-style="{ background: '#eef1f6', color: '#606266' }"
           :span-method="arraySpanMethod" lazy :header-row-style="{height:'38px'}" ref="singleTable" :load="load"
           :tree-props="{children: 'children', hasChildren: 'hasChildren'}">
@@ -213,7 +213,8 @@ export default {
       searchParams:{
 
       },
-      tableHeight:(window.innerHeight - 30 - 180 - 49 - 20 - 32 - 86)<400?400: window.innerHeight - 30 - 180 - 49 - 20 - 32 - 86,
+      // tableHeight:(window.innerHeight - 30 - 180 - 49 - 20 - 32 - 86)<400?400: window.innerHeight - 30 - 180 - 49 - 20 - 32 - 86,
+      screenHeight:window.innerHeight - 50,
       propsCreatedComputingTask:{
         dialogVisible: false,
         //pipeline_name:this.config.pipeline_name //流水线名称
@@ -271,6 +272,7 @@ export default {
 
       // 重新初始化
       this.inincommonCompass(newVal)
+      this.updateScreenHeight();
 
     },
     // lang(newVal){
@@ -319,8 +321,26 @@ export default {
     this.$nextTick(() => {
       this.$refs.singleTable.doLayout();// 解决表格错位
     });
+
+    this.updateScreenHeight();
+    window.addEventListener("resize", this.updateScreenHeight);
+    this.timer = setInterval(() => {
+      this.screenHeight++;
+      console.log(this.screenHeight);
+    }, 0);
+
+  },
+  destroyed() {
+    window.removeEventListener("resize", this.updateScreenHeight);
+    clearInterval(this.timer);
   },
   methods:{
+    updateScreenHeight() {
+      console.log(this.screenHeight);
+
+      this.screenHeight = window.innerHeight-40;
+
+    },
     onCopy(e) {  // 复制成功
       this.$message({
         message: '复制成功！',
@@ -386,6 +406,7 @@ export default {
     },
     // 父任务列表
     getparent_task_param(){
+      this.updateScreenHeight();
       // pipeline_name
       this.formInline.pipeline_name = this.pipeline_name
       getPretreatmentTask_parent(this.formInline).then(res=>{
@@ -403,6 +424,7 @@ export default {
     },
     // 懒加载
     load(tree, treeNode, resolve) {
+      this.updateScreenHeight();
       console.log(tree,tree,'getPretreatmentTask_sub');
       getPretreatmentTask_sub(tree.pipeline_task_id,this.config.pipeline_name).then(res=>{
         console.log(res.results,'子任务')
@@ -509,6 +531,9 @@ export default {
       }
     },
     difference(beginTime, endTime){
+      if (beginTime== null||endTime ==null||beginTime ==''||endTime =='') {
+        return '';
+      }
         var dateBegin = new Date(beginTime);
         var dateEnd = new Date(endTime);
         var dateDiff = dateEnd.getTime() - dateBegin.getTime();//时间差的毫秒数
@@ -536,6 +561,9 @@ export default {
         }else{
           diff = hours +':'+ minutes +':'+ seconds
         }
+        if (seconds==NaN) {
+          return ''
+        }
         return diff;
         // document.getElementById("show").innerHTML = "<h1>" + "相差" + dayDiff + "天" + hours + "小时" + minutes + "分钟" + seconds + "秒" + "</h1>";
     },
@@ -552,7 +580,7 @@ export default {
       forced_stop(e).then(res => {
         // console.log(res)
         this.$message({
-          message: '操作成功',
+          message: (this.$store.getters.language === 'zh') ? '操作成功' : 'Operation succeeded',
           type: 'success'
         });
         // 获取父任务 列表
@@ -590,6 +618,9 @@ export default {
     },
      // 获取流水线配置信息
     getPipelinesConfig(name){
+
+      this.updateScreenHeight();
+
       let  _this =this
       getPipelines_config(name).then(res => {
         console.log(res.results[0],'获取流水线配置信息')

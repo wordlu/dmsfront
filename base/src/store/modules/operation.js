@@ -3,6 +3,7 @@ import { getToken, setToken, removeToken } from '@/utils/auth'
 import router, { resetRouter } from '@/router'
 import Cookies from 'js-cookie'
 import axios from 'axios';
+import $api from '@/jsonapi/api'
 
 const state = {
   token: getToken(),
@@ -111,7 +112,6 @@ const actions = {
       // })
     })
   },
-
   // user logout
   logout({ commit, state, dispatch }) {
     return new Promise((resolve, reject) => {
@@ -182,6 +182,15 @@ const actions = {
         resolve(res.data)
       }).catch(error => {
         reject(error)
+      })
+    })
+  },
+  //获取前端配置
+  getConfigure_sql({ commit, dispatch }){
+    return new Promise(async (resolve,reject) => {
+      // /micro_frontend/client/1/micro_frontend_conf/
+      $api['findAll'](`/client/1/micro_frontend_conf`,{}).then(res=>{
+        resolve(res.data)
       })
     })
   },

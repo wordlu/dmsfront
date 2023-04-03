@@ -106,7 +106,7 @@ export default {
     Editsucceeded:'Edit succeeded',
     Please_enter_the_trip_name:'Please enter the trip name',
     charactersLength:'1 to 64 characters in length',
-    
+    charactersLength3:'3 to 128 characters in length',
     charactersLength2:'4 to 128 characters in length',
     Createdsuccessfully:'Created successfully',
     Sign_up_reminder:'This operation will overwrite the original files of this system under this path, but will not affect the files of other systems. Do you want to continue?',
@@ -184,12 +184,12 @@ export default {
     storage_address_prefix_is_too_short:"Unable to save, a storage address prefix is too short.",
     Checked_item_without_prefix:"Checked item without prefix",
     Status_updated_successfully:"Status updated successfully",
-    canceled_online_storage:`You canceled online storage. Do you want to 
+    canceled_online_storage:`You canceled online storage. Do you want to
     disk delete all online files?`,
     Cameravideo:'Camera video',
     Main_Lidar_video:"Main Lidar video",
-    The_content_cannot_be_found_or_has_not_been_generated:`The content cannot be found or has not been 
-    generated. Please confirm whether the trip has 
+    The_content_cannot_be_found_or_has_not_been_generated:`The content cannot be found or has not been
+    generated. Please confirm whether the trip has
     implemented the preprocessing process.`,
     Tripnotselected:'Trip not selected',
     Storage_status_icon_description:'Storage status icon description',
@@ -237,12 +237,12 @@ export default {
     Are_you_sure_to_delete:"Are you sure to delete?",
   },
   trip:{
-    CutBagNotes:`Notes: You can specify the CSV or JSON file 
+    CutBagNotes:`Notes: You can specify the CSV or JSON file
     address for LiangDao TaggingTool output.
-    You can also directly enter the scenario period in 
+    You can also directly enter the scenario period in
     the text box.
-    For the scenario period you manually enter on the 
-    page, the default scenario type is always "User 
+    For the scenario period you manually enter on the
+    page, the default scenario type is always "User
     specified period".`,
     Submit:'Submit'
   },
@@ -367,7 +367,18 @@ export default {
     evaluating:'Evaluating',
     ObjectLibrary:'ObjectLibrary',
     ObjectLibrary_search:'ObjectLibrary search',
-    ObjectLibrary_management:'ObjectLibrary management'
+    ObjectLibrary_management:'ObjectLibrary management',
+    collectionTrip: "Collection Trip",
+    collectionTrip_info: "Trip Details",
+    fileManagement: "All files",
+    collectionPlaninfo: "Project Details Page",
+    collectionTaskinfo: "Task detail page",
+    collectionTrip_info: "Trip detail page",
+    notClassified: "notClassified",
+    dataLeveInfo: "dataLeveInfo",
+    FileManage: "FileManage",
+    disk: "disk",
+    fileDirTree:'fileDirTree'
   },
   TableListName:{
     type:'Type',

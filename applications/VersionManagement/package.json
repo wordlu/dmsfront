@@ -70,7 +70,6 @@
     "socket.io-client": "^4.0.1",
     "sortablejs": "1.8.4",
     "stompjs": "^2.3.3",
-    "tui-editor": "1.3.3",
     "videojs-contrib-hls": "^5.15.0",
     "videojs-contrib-hls.js": "^3.2.0",
     "vue": "2.6.10",

@@ -11,7 +11,7 @@
             <div style="display:flex">
               <!-- 真值地址 -->
               <!-- 请输入真值文件地址 -->
-              <el-input style="width:300px" v-model="ruleForm.ground_truth_file" size="mini" :placeholder="createKpi.type == 'file'?$t('KPI_management.Truth_File'):$t('KPI_management.Truth_dir')"
+              <el-input style="width:300px" v-model="ruleForm.ground_truth_file" size="mini" @input="ruleForm.ground_truth_file = createKpi.type == 'file'?ruleForm.ground_truth_file:ruleForm.ground_truth_file.replace(/\./g, '')" :placeholder="createKpi.type == 'file'?$t('KPI_management.Truth_File'):$t('KPI_management.Truth_dir')"
                 @blur="getBagTimeRange(ruleForm.ground_truth_file, 'truth')"></el-input>
               <!-- 真值展示时间范围 -->
               <el-date-picker style="margin-left:15px;width:400px" v-model="ruleForm.ground_truth_time"
@@ -27,7 +27,7 @@
             <div style="display:flex">
               <!-- 真值输入 -->
               <!-- 请输入待测数据地址 -->
-              <el-input style="width:300px" v-model="ruleForm.evaluated_file" size="mini" :placeholder="createKpi.type == 'file'?$t('KPI_management.FilestobeCompared'):$t('KPI_management.DirstobeCompared')"
+              <el-input style="width:300px" v-model="ruleForm.evaluated_file" size="mini" @input="ruleForm.evaluated_file = createKpi.type == 'file'?ruleForm.evaluated_file:ruleForm.evaluated_file.replace(/\./g, '')" :placeholder="createKpi.type == 'file'?$t('KPI_management.FilestobeCompared'):$t('KPI_management.DirstobeCompared')"
                 @blur="getBagTimeRange(ruleForm.evaluated_file, 'evaluate')">
               </el-input>
               <!-- 待测值展示时间范围 -->
@@ -112,7 +112,7 @@
                 v-if="(ruleForm.time_interval.length - 1)"></el-button>
             </div>
             <!-- 增加时间段 -->
-            <el-button circle icon="el-icon-plus" v-if="(ruleForm.time_interval.length == 1) && createKpi.type == 'file'" @click="addList()">
+            <!-- <el-button circle icon="el-icon-plus" v-if="(ruleForm.time_interval.length == 1) && createKpi.type == 'file'" @click="addList()"> -->
             </el-button>
           </el-form-item>
         </el-form>
@@ -334,28 +334,30 @@ export default {
                 res.data.start_time,
                 res.data.end_time
               ];
+              _this.startTime = res.data.start_time
+              _this.endTime = res.data.end_time
               //获取测试和真值的交集（开始真值小于待测，用待测）---真值判断开始
-              if (
-                _this.ruleForm.evaluated_time[0] &&
-                new Date(res.data.start_time) >
-                new Date(_this.ruleForm.evaluated_time[0])
-              ) {
-                _this.startTime = res.data.start_time;
-              } else {
-                // 真值赋值 开始时间-------------------startTime
-                _this.startTime = _this.ruleForm.evaluated_time[0]; //不存在待 或者开始时间 大于待测 用真值
-              }
+              // if (
+              //   _this.ruleForm.evaluated_time[0] &&
+              //   new Date(res.data.start_time) >
+              //   new Date(_this.ruleForm.evaluated_time[0])
+              // ) {
+              //   _this.startTime = res.data.start_time;
+              // } else {
+              //   // 真值赋值 开始时间-------------------startTime
+              //   _this.startTime = _this.ruleForm.evaluated_time[0]; //不存在待 或者开始时间 大于待测 用真值
+              // }
 
               //获取测试和真值的交集（结束真值大于待测，用待测）---真值判断结束
-              if (
-                _this.ruleForm.evaluated_time[1] &&
-                new Date(res.data.end_time) <
-                new Date(_this.ruleForm.evaluated_time[1])
-              ) {
-                _this.endTime = res.data.start_time;
-              } else {
-                _this.endTime = _this.ruleForm.evaluated_time[1]; //不存在待 或者开始时间 大于待测 用真值
-              }
+              // if (
+              //   _this.ruleForm.evaluated_time[1] &&
+              //   new Date(res.data.end_time) <
+              //   new Date(_this.ruleForm.evaluated_time[1])
+              // ) {
+              //   _this.endTime = res.data.start_time;
+              // } else {
+              //   _this.endTime = _this.ruleForm.evaluated_time[1]; //不存在待 或者开始时间 大于待测 用真值
+              // }
             } else if (type == "evaluate") {
               //待测
               _this.ruleForm.evaluated_time = [
@@ -363,29 +365,29 @@ export default {
                 res.data.end_time
               ];
 
-              //测试和真值的交集开始的时间 待测和真比较 ----待测值
-              if (
-                _this.ruleForm.ground_truth_time[0] &&
-                new Date(res.data.start_time) >
-                new Date(_this.ruleForm.ground_truth_time[0])
-              ) {
-                _this.startTime = res.data.start_time;
-              } else {
-                _this.startTime = _this.ruleForm.ground_truth_time[0];
-              }
+              // //测试和真值的交集开始的时间 待测和真比较 ----待测值
+              // if (
+              //   _this.ruleForm.ground_truth_time[0] &&
+              //   new Date(res.data.start_time) >
+              //   new Date(_this.ruleForm.ground_truth_time[0])
+              // ) {
+              //   _this.startTime = res.data.start_time;
+              // } else {
+              //   _this.startTime = _this.ruleForm.ground_truth_time[0];
+              // }
 
-              if (
-                _this.ruleForm.ground_truth_time[1] &&
-                new Date(res.data.start_time) <
-                new Date(_this.ruleForm.ground_truth_time[1])
-              ) {
-                _this.endTime = res.data.end_time;
-              } else {
-                //
-                _this.endTime = _this.ruleForm.ground_truth_time[1];
-              }
+              // if (
+              //   _this.ruleForm.ground_truth_time[1] &&
+              //   new Date(res.data.start_time) <
+              //   new Date(_this.ruleForm.ground_truth_time[1])
+              // ) {
+              //   _this.endTime = res.data.end_time;
+              // } else {
+              //   //
+              //   _this.endTime = _this.ruleForm.ground_truth_time[1];
+              // }
 
-              console.log(_this.startTime, _this.endTime, "开始结束赋值");
+              // console.log(_this.startTime, _this.endTime, "开始结束赋值");
 
             }
           } else {
@@ -417,7 +419,7 @@ export default {
               this.ruleForm.roi_area = arr;
             })
           }
-
+          this.ruleForm.type = this.createKpi.type;
           createdKpiTask(this.ruleForm)
             .then(res => {
               // 刷新列表页
@@ -427,6 +429,10 @@ export default {
             })
             .catch(err => {
               console.log(err);
+              this.$message({
+                message: err.message,
+                type: 'warning'
+              });
             });
         } else {
           console.log("error submit!!");

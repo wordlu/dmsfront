@@ -117,21 +117,21 @@
               v-if="isShow"
               width="150">
             </el-table-column>
-            <el-table-column
+
+            <!-- <el-table-column
               prop="task_desc"
               header-align="center"
               align="center"
               show-overflow-tooltip
                :label="$t('route.collectionTask')"
               width="150">
-            </el-table-column>
+            </el-table-column> -->
             <el-table-column
               prop="environment_scene_tree_ids"
               header-align="center"
               align="center"
               show-overflow-tooltip
                :label="$t('new.Scenario_type')"
-              v-if="isShow"
               width="150">
               <template slot-scope="scope">
                 <span v-for="(item,index) in scope.row.environment_scene_tree_ids" :key="index">

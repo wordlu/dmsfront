@@ -147,7 +147,7 @@
                   {{difference(formatter(props.row.level_3[0].start_time,"yyyy-MM-dd hh:mm:ss"),formatter(props.row.level_3[0].end_time,"yyyy-MM-dd hh:mm:ss"))}}
                   <!-- {{props.row.level_3[0].computing_time_s}} -->
                 </div>
-                <div @click="lookLogs(props.row.level_3[0].computing_task_id)"
+                <!-- <div @click="lookLogs(props.row.level_3[0].computing_task_id)"
                   v-if="props.row.level_3[0].task_status == 'Finished'">
                   <span>{{$t('sceanrioBank.completed')}}：</span>
                   <el-button type="text">{{$t('sceanrioBank.viewLog')}}</el-button>
@@ -155,7 +155,7 @@
                 <div @click="lookErrer(props.row.level_3[0].computing_task_id)"
                   v-if="props.row.level_3[0].task_status == 'errer'">
                   <el-button type="text" style="color:red">{{$t('sceanrioBank.Viewerrorlog')}}</el-button>
-                </div>
+                </div> -->
               </div>
             </template>
           </el-table-column>
@@ -188,7 +188,7 @@
                   {{difference(formatter(props.row.level_3[1].start_time,"yyyy-MM-dd hh:mm:ss"),formatter(props.row.level_3[1].end_time,"yyyy-MM-dd hh:mm:ss"))}}
                   <!-- {{props.row.level_3[1].computing_time_s}} -->
                 </div>
-                <div @click="lookLogs(props.row.level_3[1].computing_task_id)"
+                <!-- <div @click="lookLogs(props.row.level_3[1].computing_task_id)"
                   v-if="props.row.level_3[1].task_status == 'Finished'">
                   <span>{{$t('sceanrioBank.completed')}}：</span>
                   <el-button type="text">{{$t('sceanrioBank.viewLog')}}</el-button>
@@ -196,7 +196,7 @@
                 <div @click="lookErrer(props.row.level_3[1].computing_task_id)"
                   v-if="props.row.level_3[1].task_status == 'errer'">
                   <el-button type="text" style="color:red">{{$t('sceanrioBank.Viewerrorlog')}}</el-button>
-                </div>
+                </div> -->
               </div>
             </template>
           </el-table-column>
@@ -229,7 +229,7 @@
                   {{difference(formatter(props.row.level_3[2].start_time,"yyyy-MM-dd hh:mm:ss"),formatter(props.row.level_3[2].end_time,"yyyy-MM-dd hh:mm:ss"))}}
                   <!-- {{props.row.level_3[2].computing_time_s}} -->
                 </div>
-                <div @click="lookLogs(props.row.level_3[2].computing_task_id)"
+                <!-- <div @click="lookLogs(props.row.level_3[2].computing_task_id)"
                   v-if="props.row.level_3[2].task_status == 'Finished'">
                   <span>{{$t('sceanrioBank.completed')}}：</span>
                   <el-button type="text">{{$t('sceanrioBank.viewLog')}}</el-button>
@@ -237,7 +237,7 @@
                 <div @click="lookErrer(props.row.level_3[2].computing_task_id)"
                   v-if="props.row.level_3[2].task_status == 'errer'">
                   <el-link type="danger">{{$t('sceanrioBank.Viewerrorlog')}}</el-link>
-                </div>
+                </div> -->
               </div>
             </template>
           </el-table-column>
@@ -270,7 +270,7 @@
                   {{difference(formatter(props.row.level_3[3].start_time,"yyyy-MM-dd hh:mm:ss"),formatter(props.row.level_3[3].end_time,"yyyy-MM-dd hh:mm:ss"))}}
                   <!-- {{props.row.level_3[3].computing_time_s}} -->
                 </div>
-                <div @click="lookLogs(props.row.level_3[3].computing_task_id)"
+                <!-- <div @click="lookLogs(props.row.level_3[3].computing_task_id)"
                   v-if="props.row.level_3[3].task_status == 'Finished'">
                   <span>{{$t('sceanrioBank.completed')}}：</span>
                   <el-button type="text">{{$t('sceanrioBank.viewLog')}}</el-button>
@@ -278,7 +278,7 @@
                 <div @click="lookErrer(props.row.level_3[3].computing_task_id)"
                   v-if="props.row.level_3[3].task_status == 'errer'">
                   <el-button type="text" style="color:red">{{$t('sceanrioBank.Viewerrorlog')}}</el-button>
-                </div>
+                </div> -->
               </div>
             </template>
           </el-table-column>
@@ -311,7 +311,7 @@
                   {{difference(formatter(props.row.level_3[4].start_time,"yyyy-MM-dd hh:mm:ss"),formatter(props.row.level_3[4].end_time,"yyyy-MM-dd hh:mm:ss"))}}
                   <!-- {{props.row.level_3[4].computing_time_s}} -->
                 </div>
-                <div @click="lookLogs(props.row.level_3[4].computing_task_id)"
+                <!-- <div @click="lookLogs(props.row.level_3[4].computing_task_id)"
                   v-if="props.row.level_3[4].task_status == 'Finished'">
                   <span>{{$t('sceanrioBank.completed')}}：</span>
                   <el-button type="text">{{$t('sceanrioBank.viewLog')}}</el-button>
@@ -319,7 +319,7 @@
                 <div @click="lookErrer(props.row.level_3[4].computing_task_id)"
                   v-if="props.row.level_3[4].task_status == 'errer'">
                   <el-button type="text" style="color:red">{{$t('sceanrioBank.Viewerrorlog')}}</el-button>
-                </div>
+                </div> -->
               </div>
             </template>
           </el-table-column>
@@ -352,7 +352,7 @@
                   {{difference(formatter(props.row.level_3[5].start_time,"yyyy-MM-dd hh:mm:ss"),formatter(props.row.level_3[5].end_time,"yyyy-MM-dd hh:mm:ss"))}}
                   <!-- {{props.row.level_3[5].computing_time_s}} -->
                 </div>
-                <div @click="lookLogs(props.row.level_3[5].computing_task_id)"
+                <!-- <div @click="lookLogs(props.row.level_3[5].computing_task_id)"
                   v-if="props.row.level_3[5].task_status == 'Finished'">
                   <span>{{$t('sceanrioBank.completed')}}：</span>
                   <el-button type="text">{{$t('sceanrioBank.viewLog')}}</el-button>
@@ -360,7 +360,7 @@
                 <div @click="lookErrer(props.row.level_3[5].computing_task_id)"
                   v-if="props.row.level_3[5].task_status == 'errer'">
                   <el-button type="text" style="color:red">{{$t('sceanrioBank.Viewerrorlog')}}</el-button>
-                </div>
+                </div> -->
               </div>
             </template>
           </el-table-column>
@@ -393,7 +393,7 @@
                   {{difference(formatter(props.row.level_3[6].start_time,"yyyy-MM-dd hh:mm:ss"),formatter(props.row.level_3[6].end_time,"yyyy-MM-dd hh:mm:ss"))}}
                   <!-- {{props.row.level_3[6].computing_time_s}} -->
                 </div>
-                <div @click="lookLogs(props.row.level_3[6].computing_task_id)"
+                <!-- <div @click="lookLogs(props.row.level_3[6].computing_task_id)"
                   v-if="props.row.level_3[6].task_status == 'Finished'">
                   <span>{{$t('sceanrioBank.completed')}}：</span>
                   <el-button type="text">{{$t('sceanrioBank.viewLog')}}</el-button>
@@ -401,7 +401,7 @@
                 <div @click="lookErrer(props.row.level_3[6].computing_task_id)"
                   v-if="props.row.level_3[6].task_status == 'errer'">
                   <el-button type="text" style="color:red">{{$t('sceanrioBank.Viewerrorlog')}}</el-button>
-                </div>
+                </div> -->
               </div>
             </template>
           </el-table-column>

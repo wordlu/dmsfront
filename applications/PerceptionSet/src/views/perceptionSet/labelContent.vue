@@ -9,7 +9,7 @@
         <!-- {{labelContentProps.label_content_list}} -->
         <el-checkbox-group v-model="checkList" @change="getcheckList">
           <div style="margin-bottom:5px" v-for="(item,index) in labelContentProps.label_content_list" :key="index" >
-            <el-checkbox :label="item.id">{{lang == 'zh'?item.name:item.code_name}}</el-checkbox>
+            <el-checkbox :label="item.id">{{$store.getters.language === 'zh'?item.name:item.code_name}}</el-checkbox>
           </div>
         </el-checkbox-group>
       </span>
@@ -52,7 +52,7 @@ export default {
         .catch(_ => {});
     },
     getcheckList(){
-      
+
     },
     savetags(){
       this.$emit('setlabel',this.checkList)

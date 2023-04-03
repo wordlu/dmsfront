@@ -14,7 +14,7 @@
         </div>
         <div class="radio_item">
           <!-- 自定义地址 -->
-          <el-radio v-model.trim="radio" label="2">{{$t('aware.User_specified_address')}}:</el-radio> 
+          <el-radio v-model.trim="radio" label="2">{{$t('aware.User_specified_address')}}:</el-radio>
           <el-input size="mini" :disabled="isDefault" v-model="custom_target_path"></el-input>
         </div>
       </span>
@@ -101,7 +101,7 @@ export default {
         perception_set_file_copy(options).then(res=>{
           this.exportPerceptionSetProps.dialogVisible = false
           this.$message({
-            message: '导出成功',
+            message:this.$store.getters.language === 'zh'?'导出成功。':'Export successfully.' ,
             type: 'success'
           });
         }).catch(err=>{
@@ -114,7 +114,7 @@ export default {
         perception_scene_file_copy(options).then(res=>{
           this.exportPerceptionSetProps.dialogVisible = false
           this.$message({
-            message: '导出成功',
+            message:this.$store.getters.language === 'zh'?'导出成功。':'Export successfully.' ,
             type: 'success'
           });
         }).catch(err=>{

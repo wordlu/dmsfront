@@ -136,7 +136,7 @@
                   <div v-if="item.task_status == 'Finished'">
                     <span>{{$t('sceanrioBank.cost')}}：</span>{{item.start_time?difference(formatter(item.start_time,"yyyy-MM-dd hh:mm:ss"),formatter(item.end_time,"yyyy-MM-dd hh:mm:ss")):""}}
                   </div>
-                  <div @click="lookLogs(item.computing_task_id)"
+                  <!-- <div @click="lookLogs(item.computing_task_id)"
                     v-if="item.task_status == 'Finished'">
                     <span>{{$t('sceanrioBank.completed')}}：</span>
                     <el-button type="text">{{$t('sceanrioBank.viewLog')}}</el-button>
@@ -144,7 +144,7 @@
                   <div @click="lookErrer(item.computing_task_id)"
                     v-if="item.task_status == 'errer'">
                     <el-button type="text" style="color:red">{{$t('sceanrioBank.Viewerrorlog')}}</el-button>
-                  </div>
+                  </div> -->
                 </div>
               </div>
             </template>
@@ -169,7 +169,7 @@
                   <div v-if="item.task_status == 'Finished'">
                     <span>{{$t('sceanrioBank.cost')}}：</span>{{item.start_time?difference(formatter(item.start_time,"yyyy-MM-dd hh:mm:ss"),formatter(item.end_time,"yyyy-MM-dd hh:mm:ss")):""}}
                   </div>
-                  <div @click="lookLogs(item.computing_task_id)"
+                  <!-- <div @click="lookLogs(item.computing_task_id)"
                     v-if="item.task_status == 'Finished'">
                     <span>{{$t('sceanrioBank.completed')}}：</span>
                     <el-button type="text">{{$t('sceanrioBank.viewLog')}}</el-button>
@@ -177,7 +177,7 @@
                   <div @click="lookErrer(item.computing_task_id)"
                     v-if="item.task_status == 'errer'">
                     <el-button type="text" style="color:red">{{$t('sceanrioBank.Viewerrorlog')}}</el-button>
-                  </div>
+                  </div> -->
                 </div>
               </div>
             </template>
@@ -202,7 +202,7 @@
                   <div v-if="item.task_status == 'Finished'">
                     <span>{{$t('sceanrioBank.cost')}}：</span>{{item.start_time?difference(formatter(item.start_time,"yyyy-MM-dd hh:mm:ss"),formatter(item.end_time,"yyyy-MM-dd hh:mm:ss")):''}}
                   </div>
-                  <div @click="lookLogs(item.computing_task_id)"
+                  <!-- <div @click="lookLogs(item.computing_task_id)"
                     v-if="item.task_status == 'Finished'">
                     <span>{{$t('sceanrioBank.completed')}}：</span>
                     <el-button type="text">{{$t('sceanrioBank.viewLog')}}</el-button>
@@ -210,7 +210,7 @@
                   <div @click="lookErrer(item.computing_task_id)"
                     v-if="item.task_status == 'errer'">
                     <el-button type="text" style="color:red">{{$t('sceanrioBank.Viewerrorlog')}}</el-button>
-                  </div>
+                  </div> -->
                 </div>
               </div>
             </template>
@@ -235,7 +235,7 @@
                   <div v-if="item.task_status == 'Finished'">
                     <span>{{$t('sceanrioBank.cost')}}：</span>{{item.start_time?difference(formatter(item.start_time,"yyyy-MM-dd hh:mm:ss"),formatter(item.end_time,"yyyy-MM-dd hh:mm:ss")):''}}
                   </div>
-                  <div @click="lookLogs(item.computing_task_id)"
+                  <!-- <div @click="lookLogs(item.computing_task_id)"
                     v-if="item.task_status == 'Finished'">
                     <span>{{$t('sceanrioBank.completed')}}：</span>
                     <el-button type="text">{{$t('sceanrioBank.viewLog')}}</el-button>
@@ -243,7 +243,7 @@
                   <div @click="lookErrer(item.computing_task_id)"
                     v-if="item.task_status == 'errer'">
                     <el-button type="text" style="color:red">{{$t('sceanrioBank.Viewerrorlog')}}</el-button>
-                  </div>
+                  </div> -->
                 </div>
               </div>
             </template>
@@ -268,7 +268,7 @@
                   <div v-if="item.task_status == 'Finished'">
                     <span>{{$t('sceanrioBank.cost')}}：</span>{{item.start_time?difference(formatter(item.start_time,"yyyy-MM-dd hh:mm:ss"),formatter(item.end_time,"yyyy-MM-dd hh:mm:ss")):""}}
                   </div>
-                  <div @click="lookLogs(item.computing_task_id)"
+                  <!-- <div @click="lookLogs(item.computing_task_id)"
                     v-if="item.task_status == 'Finished'">
                     <span>{{$t('sceanrioBank.completed')}}：</span>
                     <el-button type="text">{{$t('sceanrioBank.viewLog')}}</el-button>
@@ -276,7 +276,8 @@
                   <div @click="lookErrer(item.computing_task_id)"
                     v-if="item.task_status == 'errer'">
                     <el-button type="text" style="color:red">{{$t('sceanrioBank.Viewerrorlog')}}</el-button>
-                  </div>
+                  </div> -->
+
                 </div>
               </div>
             </template>
@@ -301,7 +302,7 @@
                   <div v-if="item.task_status == 'Finished'">
                     <span>{{$t('sceanrioBank.cost')}}：</span>{{item.start_time?difference(formatter(item.start_time,"yyyy-MM-dd hh:mm:ss"),formatter(item.end_time,"yyyy-MM-dd hh:mm:ss")):''}}
                   </div>
-                  <div @click="lookLogs(item.computing_task_id)"
+                  <!-- <div @click="lookLogs(item.computing_task_id)"
                     v-if="item.task_status == 'Finished'">
                     <span>{{$t('sceanrioBank.completed')}}：</span>
                     <el-button type="text">{{$t('sceanrioBank.viewLog')}}</el-button>
@@ -309,7 +310,7 @@
                   <div @click="lookErrer(item.computing_task_id)"
                     v-if="item.task_status == 'errer'">
                     <el-button type="text" style="color:red">{{$t('sceanrioBank.Viewerrorlog')}}</el-button>
-                  </div>
+                  </div> -->
                 </div>
               </div>
             </template>
@@ -334,7 +335,7 @@
                   <div v-if="item.task_status == 'Finished'">
                     <span>{{$t('sceanrioBank.cost')}}：</span>{{item.start_time?difference(formatter(item.start_time,"yyyy-MM-dd hh:mm:ss"),formatter(item.end_time,"yyyy-MM-dd hh:mm:ss")):''}}
                   </div>
-                  <div @click="lookLogs(item.computing_task_id)"
+                  <!-- <div @click="lookLogs(item.computing_task_id)"
                     v-if="item.task_status == 'Finished'">
                     <span>{{$t('sceanrioBank.completed')}}：</span>
                     <el-button type="text">{{$t('sceanrioBank.viewLog')}}</el-button>
@@ -342,7 +343,7 @@
                   <div @click="lookErrer(item.computing_task_id)"
                     v-if="item.task_status == 'errer'">
                     <el-button type="text" style="color:red">{{$t('sceanrioBank.Viewerrorlog')}}</el-button>
-                  </div>
+                  </div> -->
                 </div>
               </div>
             </template>
@@ -717,7 +718,7 @@ export default {
         var dateEnd = new Date(endTime);
         var dateDiff = dateEnd.getTime() - dateBegin.getTime();//时间差的毫秒数
 
-        dateDiff =  (dateDiff/20<1000)?1000:(dateDiff/20)    //时间调整20倍速
+        //dateDiff =  (dateDiff/20<1000)?1000:(dateDiff/20)    //时间调整20倍速
 
         var dayDiff = Math.floor(dateDiff / (24 * 3600 * 1000));//计算出相差天数
         var leave1 = dateDiff % (24 * 3600 * 1000);    //计算天数后剩余的毫秒数
@@ -753,41 +754,44 @@ export default {
         }
       }
     },
-    implement_forced_stop(e){
-      forced_stop(e).then(res=>{
+    implement_forced_stop(e) {
+      forced_stop(e).then(res => {
         console.log(res)
 
         setTimeout(() => {
-        this.$nextTick(() => {
-          this.propsCreatedComputingTask.dialogVisible = false
-          parent_task_param(this.formInline, this.currentPage, this.pagesize).then(res => {
-            res.results.forEach(item => {
-              item.hasChildren = true
-              item.children = []
-              item.node = 1
-            });
-            this.tableData = res.results
-            this.total = res.total
-            this.$set(this.tableData)
-          }).catch(err => {
-            console.log(err)
+          this.$nextTick(() => {
+            this.propsCreatedComputingTask.dialogVisible = false
+            parent_task_param(this.formInline, this.currentPage, this.pagesize).then(res => {
+              res.results.forEach(item => {
+                item.hasChildren = true
+                item.children = []
+                item.node = 1
+              });
+              this.tableData = res.results
+              this.total = res.total
+              this.$set(this.tableData)
+            }).catch(err => {
+              console.log(err)
+            })
           })
-        })
+          this.$message({
+            message: this.$store.getters.language === 'zh' ? '当前列表已刷新' : 'The current list is refreshed',
+            type: 'success'
+          });
+        }, 1000);
+
         this.$message({
-          message: '当前列表已刷新',
-          type: 'success'
-        });
-      }, 1000);
-        this.$message({
-          message:res.message,
+          // message: res.message,
+          message:this.$store.getters.language === 'zh'?(res.message_cn||res.message):res.message ,
           type: 'success'
         });
 
 
-      }).catch(err=>{
+      }).catch(err => {
         console.log(err)
         this.$message({
-          message:err.error_message,
+          // message: err.error_message,
+          message:this.$store.getters.language === 'zh'?( err.error_message_cn|| err.error_message): err.error_message ,
           type: 'warning'
         });
       })
@@ -818,7 +822,7 @@ export default {
           })
         })
         _this.$message({
-          message: '当前列表已刷新完成',
+          message: this.$store.getters.language === 'zh'?'当前列表已刷新':'The current list is refreshed',
           type: 'success'
         });
       }, 3000);

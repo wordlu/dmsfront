@@ -57,7 +57,7 @@ export default {
       }).then(res=>{
         this.ImportCSVPorps.dialogVisible = false
         this.$message({
-          message: '导出成功',
+          message:this.$store.getters.language === 'zh'?'导出成功。':'Export successfully.' ,
           type: 'success'
         });
       }).catch(err=>{

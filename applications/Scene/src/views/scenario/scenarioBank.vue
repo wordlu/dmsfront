@@ -415,7 +415,7 @@ export default {
         console.log(params);
         console.log(res)
         this.$message({
-          message: '数据已导出至'+res.results,
+          message:this.$store.getters.language === 'zh'?( '数据已导出至'+res.results):( 'The data has been exported to'+res.results),
           type: 'success'
         })
 
@@ -453,6 +453,7 @@ export default {
       self.selectData.forEach((item,index)=>{
         ids.push(item.scene_id)
       })
+      let trips
       if(ids.length == 0){
         if (this.$store.getters.language === 'zh') {
           trips = '请先选择需要删除的场景'
@@ -528,7 +529,7 @@ export default {
         this.setsaveUrl = res.results //默认
 
         // this.$message({
-        //   message: '数据已导出至'+res.results,
+        //   message:this.$store.getters.language === 'zh'?( '数据已导出至'+res.results):( 'The data has been exported to'+res.results),
         //   type: 'success'
         // })
 
