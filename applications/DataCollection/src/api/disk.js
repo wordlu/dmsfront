@@ -19,21 +19,30 @@ export function disk_info(data) {
 }
 
 //磁盘信息
-export function disk_space_info(data) {
-  let url = '/api/ld_dm/data_center/access_count/trip'
-  let matrix = Object.entries(data)
-  matrix.forEach((item,index)=>{
-    if(index == 0){
-      url+=`?${item[0]}=${item[1]}`
-    }else{
-      url+=`&${item[0]}=${item[1]}`
-    }
-  })
+
+export function disk_space_info(params) {
+  console.log(params);
   return request({
-    url: url,
-    method: 'GET'
-  })
+    url: "/api/ld_dm/data_center/access_count/trip",
+    method: "GET",
+    params
+  });
 }
+// export function disk_space_info(data) {
+//   let url = '/api/ld_dm/data_center/access_count/trip'
+//   let matrix = Object.entries(data)
+//   matrix.forEach((item,index)=>{
+//     if(index == 0){
+//       url+=`?${item[0]}=${item[1]}`
+//     }else{
+//       url+=`&${item[0]}=${item[1]}`
+//     }
+//   })
+//   return request({
+//     url: url,
+//     method: 'GET'
+//   })
+// }
 
 //trip文件信息信息
 export function disk_file_info(data) {
