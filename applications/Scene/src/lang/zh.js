@@ -777,7 +777,7 @@ export default {
     begin: "开始",
     completed: "已完成",
     processing: "进行中",
-    viewLog: "查看log",
+    viewLog: "下载log",
     reset: "还原",
     exit: "强制终止",
     Viewerrorlog: "查看错误日志",
