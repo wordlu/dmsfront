@@ -550,7 +550,7 @@ export default {
     viewLog: "查看log",
     reset: "还原",
     exit: "强制终止",
-    Viewerrorlog: "查看错误日志",
+    Viewerrorlog: "下载错误日志",
 
     chooseTrip: "trip选择",
     choosecollection_plan: "选择采集计划",

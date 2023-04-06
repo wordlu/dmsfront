@@ -142,7 +142,7 @@
                     <el-button type="text">{{$t('sceanrioBank.viewLog')}}</el-button>
                   </div>
                   <div @click="lookLogs(item. computing_task_id,item.task_type)"
-                    v-if="item.task_status == 'errer'">
+                    v-if="item.task_status == 'Exception'">
                     <el-button type="text" style="color:red">{{$t('sceanrioBank.Viewerrorlog')}}</el-button>
                   </div>
                 </div>
@@ -175,7 +175,7 @@
                     <el-button type="text">{{$t('sceanrioBank.viewLog')}}</el-button>
                   </div>
                   <div @click="lookLogs(item. computing_task_id,item.task_type)"
-                    v-if="item.task_status == 'errer'">
+                    v-if="item.task_status == 'Exception'">
                     <el-button type="text" style="color:red">{{$t('sceanrioBank.Viewerrorlog')}}</el-button>
                   </div>
                 </div>
@@ -208,7 +208,7 @@
                     <el-button type="text">{{$t('sceanrioBank.viewLog')}}</el-button>
                   </div>
                   <div @click="lookLogs(item. computing_task_id,item.task_type)"
-                    v-if="item.task_status == 'errer'">
+                    v-if="item.task_status == 'Exception'">
                     <el-button type="text" style="color:red">{{$t('sceanrioBank.Viewerrorlog')}}</el-button>
                   </div>
                 </div>
@@ -241,7 +241,7 @@
                     <el-button type="text">{{$t('sceanrioBank.viewLog')}}</el-button>
                   </div>
                   <div @click="lookLogs(item. computing_task_id,item.task_type)"
-                    v-if="item.task_status == 'errer'">
+                    v-if="item.task_status == 'Exception'">
                     <el-button type="text" style="color:red">{{$t('sceanrioBank.Viewerrorlog')}}</el-button>
                   </div>
                 </div>
@@ -274,7 +274,7 @@
                     <el-button type="text">{{$t('sceanrioBank.viewLog')}}</el-button>
                   </div>
                   <div @click="lookLogs(item. computing_task_id,item.task_type)"
-                    v-if="item.task_status == 'errer'">
+                    v-if="item.task_status == 'Exception'">
                     <el-button type="text" style="color:red">{{$t('sceanrioBank.Viewerrorlog')}}</el-button>
                   </div>
 
@@ -308,7 +308,7 @@
                     <el-button type="text">{{$t('sceanrioBank.viewLog')}}</el-button>
                   </div>
                   <div @click="lookLogs(item. computing_task_id,item.task_type)"
-                    v-if="item.task_status == 'errer'">
+                    v-if="item.task_status == 'Exception'">
                     <el-button type="text" style="color:red">{{$t('sceanrioBank.Viewerrorlog')}}</el-button>
                   </div>
                 </div>
@@ -341,7 +341,7 @@
                     <el-button type="text">{{$t('sceanrioBank.viewLog')}}</el-button>
                   </div>
                   <div @click="lookLogs(item. computing_task_id,item.task_type)"
-                    v-if="item.task_status == 'errer'">
+                    v-if="item.task_status == 'Exception'">
                     <el-button type="text" style="color:red">{{$t('sceanrioBank.Viewerrorlog')}}</el-button>
                   </div>
                 </div>

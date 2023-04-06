@@ -596,7 +596,7 @@ export default {
     viewLog: "View log",
     reset: "Reset",
     exit: "exit",
-    Viewerrorlog: "View error logs",
+    Viewerrorlog: "Download error logs",
     value: "value",
     duration: "duration",
 
