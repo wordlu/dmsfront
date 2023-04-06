@@ -113,7 +113,7 @@
                 <el-button slot="append" icon="el-icon-search" @click="selectScene()"></el-button>
               </el-input>
             </span>
-            
+
           </el-descriptions-item>
 
           <el-descriptions-item>
@@ -908,10 +908,12 @@ export default {
       }).catch((err)=>{
         this.$notify({
           title: this.$t('cutIn.warning'),
-          message: err.error_message == 'duration_s A valid integer is required.'?
-            '时长格式输入错误,例：两小时三十分五十秒 = 2:30:50':err.error_message=='set_name This field may not be blank.'?
-            '名称不能为空':err.error_message == 'non_field_errors The fields set_name must make a unique set.'?
-            '名称重复':err.error_message,
+          // message: err.error_message == 'duration_s A valid integer is required.'?
+          //   '时长格式输入错误,例：两小时三十分五十秒 = 2:30:50':err.error_message=='set_name This field may not be blank.'?
+          //   '名称不能为空':err.error_message == 'non_field_errors The fields set_name must make a unique set.'?
+          //   '名称重复':err.error_message,
+          // message: err.error_message
+          message:this.$store.getters.language === 'zh'?(err.error_message_cn||err.error_message):err.error_message,
           type: 'warning'
         });
       })
