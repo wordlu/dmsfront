@@ -502,6 +502,19 @@
               {{labelData.path_preprocess}}
             </span>
           </el-descriptions-item>
+          <el-descriptions-item>
+            <template slot="label">
+              <i class="el-icon-mobile-phone"></i>
+              <!-- 采集区域 -->
+              {{$t('new.collectionArea')}}
+            </template>
+            <span v-if="!isEidet">
+              {{labelData.area_name}}
+            </span>
+            <el-select v-model="ruleForm.area" size="mini" @change="getAreaList(ruleForm.area)" :clearable="true" @clear="ruleForm.area=null;routes=[];ruleForm.route = null;" v-else>
+              <el-option v-for="(item,index) in Area" :key="index" :label="item.area_name" :value="item.area_id"></el-option>
+            </el-select>
+          </el-descriptions-item>
 
           <el-descriptions-item>
             <template slot="label">

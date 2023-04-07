@@ -10,7 +10,7 @@
             <el-form-item :label="$t('new.tripname')" prop="trip_name">
               <el-input v-model.trim="ruleForm.trip_name"></el-input>
             </el-form-item>
-            <el-form-item  :label="$t('new.area')" v-if="isShow">
+            <el-form-item  :label="$t('new.area')">
               <el-select v-model="ruleForm.area" @change="getAreaList(ruleForm.area)" :clearable="true" @clear="delete ruleForm.area;routes=[];delete ruleForm.route;">
                 <el-option v-for="(item,index) in Area" :key="index" :label="item.area_name" :value="item.area_id"></el-option>
               </el-select>
