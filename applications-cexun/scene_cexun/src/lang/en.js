@@ -862,10 +862,10 @@ export default {
     begin: "Begin",
     completed: "Completed",
     processing: "Processing",
-    viewLog: "View log",
+    viewLog: "Download log",
     reset: "Reset",
     exit: "force stop",
-    Viewerrorlog: "View error logs",
+    Viewerrorlog: "Download error logs",
     value: "value",
     duration: "Duration(s)",
 
