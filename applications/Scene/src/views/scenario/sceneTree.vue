@@ -406,7 +406,7 @@ export default {
       $("#rMenu").hide()
     },
     removeHoverDomrMenu:function(treeNode,treeNodeId) {
-      his.$confirm(this.$store.getters.language === 'zh'?'此操作将永久删除该文件, 是否继续?':'This operation will delete the file permanently. Do you want to continue? ', this.$store.getters.language === 'zh'?'提示':'tips', {
+      this.$confirm(this.$store.getters.language === 'zh'?'此操作将永久删除该文件, 是否继续?':'This operation will delete the file permanently. Do you want to continue? ', this.$store.getters.language === 'zh'?'提示':'tips', {
         confirmButtonText: this.$store.getters.language === 'zh'?'确定':'confirm',
         cancelButtonText: this.$store.getters.language === 'zh'?'取消':'cancel',
         type: 'warning'
@@ -444,7 +444,7 @@ export default {
     },
     deleteNodeBefore:function(treeId, treeNode) {
       var zTree = $.fn.zTree.getZTreeObj(treeId);
-      his.$confirm(this.$store.getters.language === 'zh'?'此操作将永久删除该文件, 是否继续?':'This operation will delete the file permanently. Do you want to continue? ', this.$store.getters.language === 'zh'?'提示':'tips', {
+      this.$confirm(this.$store.getters.language === 'zh'?'此操作将永久删除该文件, 是否继续?':'This operation will delete the file permanently. Do you want to continue? ', this.$store.getters.language === 'zh'?'提示':'tips', {
         confirmButtonText: this.$store.getters.language === 'zh'?'确定':'confirm',
         cancelButtonText: this.$store.getters.language === 'zh'?'取消':'cancel',
         type: 'warning'

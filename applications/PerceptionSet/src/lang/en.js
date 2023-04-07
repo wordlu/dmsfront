@@ -130,7 +130,8 @@ export default {
     preview:"preview",
     Cancel_input:"Cancel input",
     Batch_file_import:"Batch file import",
-    swatheFile:"This operation will overwrite the original files of this system under this path, but will not affect the files of other systems. Do you want to continue?"
+    swatheFile:"This operation will overwrite the original files of this system under this path, but will not affect the files of other systems. Do you want to continue?",
+    No_files_selected_for_deletion:'No file is selected for deletion',
   },
   route: {
     dashboard: 'Dashboard',

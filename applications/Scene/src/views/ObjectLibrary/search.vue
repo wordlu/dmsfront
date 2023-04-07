@@ -248,7 +248,7 @@ export default {
         this.ImportObjLibProps.dialogVisible = true
       }else{
         this.$message({
-          message: '请先选择需要导入的物体',
+          message: this.$store.getters.language === 'zh'?'请先选择需要导入的物体':'Select the object  you want to import',
           type: 'warning'
         });
       }

@@ -612,8 +612,10 @@ export default {
     },
     // 本行子文件下载
     openExportBox(id,row){
-      this.$alert('数据导出为csv格式文件', '数据导出', {
-        confirmButtonText: '导 出',
+      this.$alert(this.$store.getters.language === 'zh'?'数据导出为csv格式文件':'Export data to csv file', this.$store.getters.language === 'zh'?'数据导出':'Data export', {
+
+
+        confirmButtonText: this.$store.getters.language === 'zh'?'数据导出':'Data export',
         callback: action => {
           console.log(action,'action')
           if(action == 'cancel'){
@@ -758,8 +760,8 @@ export default {
     },
     // 本页集合下载
     openExportBoxDownloadSet(){
-      this.$alert('数据导出为csv格式文件', '数据导出', {
-        confirmButtonText: '导 出',
+      this.$alert(this.$store.getters.language === 'zh'?'数据导出为csv格式文件':'Export data to csv file', this.$store.getters.language === 'zh'?'数据导出':'Data export', {
+        confirmButtonText: this.$store.getters.language === 'zh'?'数据导出':'Data export',
         callback: action => {
           console.log(action,'action')
           if(action == 'cancel'){
@@ -870,8 +872,8 @@ export default {
     },
     //文件结果列表
     openExportBoxDownloadFile(){
-      this.$alert('数据导出为csv格式文件', '数据导出', {
-        confirmButtonText: '导 出',
+      this.$alert(this.$store.getters.language === 'zh'?'数据导出为csv格式文件':'Export data to csv file', this.$store.getters.language === 'zh'?'数据导出':'Data export', {
+        confirmButtonText: this.$store.getters.language === 'zh'?'数据导出':'Data export',
         callback: action => {
           console.log(action,'action')
           if(action == 'cancel'){
