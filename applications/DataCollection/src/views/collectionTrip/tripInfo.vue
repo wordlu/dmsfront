@@ -609,7 +609,7 @@
             <template slot="label">
               <i class="el-icon-mobile-phone"></i>
               <!-- storage_status_online -->
-              {{$t('new.storage_status_half_online')}}
+              {{$t('new.Semi_online_storage_status')}}
             </template>
             {{storage_status.storage_status_online?$t('new.true'):$t('new.false')}}
           </el-descriptions-item>
@@ -621,7 +621,7 @@
             </template>
             {{storage_status.storage_status_offline?$t('new.true'):$t('new.false')}}
           </el-descriptions-item>
-          <el-descriptions-item>
+          <el-descriptions-item v-if="0">
             <template slot="label">
               <i class="el-icon-mobile-phone"></i>
               <!-- Offline_storage_status -->
