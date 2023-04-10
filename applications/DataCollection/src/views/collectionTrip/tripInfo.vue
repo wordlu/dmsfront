@@ -346,7 +346,7 @@
           <el-descriptions-item>
             <template slot="label">
               <i class="el-icon-mobile-phone"></i>
-              <!-- Semi_online_storage_status -->
+              <!-- 半在线 -->
               {{$t('new.Semi_online_storage_status')}}
             </template>
             {{storage_status.storage_status_half_online?$t('new.true'):$t('new.false')}}
@@ -608,10 +608,10 @@
           <el-descriptions-item>
             <template slot="label">
               <i class="el-icon-mobile-phone"></i>
-              <!-- storage_status_online -->
+              <!-- 半在线 -->
               {{$t('new.Semi_online_storage_status')}}
             </template>
-            {{storage_status.storage_status_online?$t('new.true'):$t('new.false')}}
+            {{storage_status.storage_status_half_online?$t('new.true'):$t('new.false')}}
           </el-descriptions-item>
           <el-descriptions-item>
             <template slot="label">
