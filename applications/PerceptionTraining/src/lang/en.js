@@ -394,7 +394,7 @@ export default {
     Description:"Description",
     Test_set:"Test set",
     Parameter_file:"Parameter file",
-    Parameter_range:"Parameter range",
+    Parameter_range:"Parameter range/Text",
     Parameter_range_cannot_be_empty:"Parameter range cannot be empty",
     Parameter_range_type_error:"Parameter range type error",
     file:"File",
