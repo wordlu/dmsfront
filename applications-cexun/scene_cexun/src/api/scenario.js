@@ -715,3 +715,14 @@ export function tagging_check_scene_tree(file_path) {
     method: 'GET'
   })
 }
+
+
+// 增加日志下载相关 ?task_step=interpret
+
+export function downloadLog(params) {
+  return request({
+    url: `/api/ld_sm/smp_task/task_log/${params.task_id}`,
+    method: 'GET',
+    params
+  })
+}
