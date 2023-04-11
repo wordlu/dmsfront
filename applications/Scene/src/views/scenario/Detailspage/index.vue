@@ -554,6 +554,17 @@ export default {
     exportdetail(){
       let self = this;
       self.isloading = true
+
+      if (this.urlParams.obj_id == null) {
+        this.$message({
+          // message: '警告哦，这是一条警告消息',
+
+          message:this.$store.getters.language === 'zh'?('没有csv文件可以下载'):'There is no csv file to download',
+          type: 'warning'
+        });
+        return
+      }
+
       sceneid_scene_info_detail(self.urlParams.scene_id).then(res=>{
         let heads = ['obj_id', 'ts','obj_class',"speed","acc_value",'ego_lane_left_x','ego_lane_left_y','ego_lane_right_x','ego_lane_right_y','frame_id',
           'pos_x','pos_y','pos_z','height_cm','length_cm','line_distance2ego_cm','velocity_x','velocity_y','velocity_z','width_cm','yaw'

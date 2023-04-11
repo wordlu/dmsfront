@@ -718,3 +718,14 @@ export function sceneid_scene_info_details(params) {
     params
   })
 }
+
+
+// 增加日志下载相关 ?task_step=interpret
+
+export function downloadLog(params) {
+  return request({
+    url: `/api/ld_sm/smp_task/task_log/${params.task_id}`,
+    method: 'GET',
+    params
+  })
+}

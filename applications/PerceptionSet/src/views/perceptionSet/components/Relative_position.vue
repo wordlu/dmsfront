@@ -53,7 +53,7 @@
                     <span v-if="checkList.includes('长宽高和yaw')">{{$store.getters.language === 'zh'?'长':'Length'}}:{{itemchildren.dimension_x_cm}}<br/></span>
                     <span v-if="checkList.includes('长宽高和yaw')">{{$store.getters.language === 'zh'?'宽':'Width'}}:{{itemchildren.dimension_y_cm}}<br/></span>
                     <span v-if="checkList.includes('长宽高和yaw')">{{$store.getters.language === 'zh'?'高':'Height'}}:{{itemchildren.dimension_z_cm}}<br/></span>
-                    <span v-if="checkList.includes('长宽高和yaw')">{{$store.getters.language === 'zh'?'yaw':'yae'}}:{{itemchildren.yaw}}<br/></span>
+                    <span v-if="checkList.includes('长宽高和yaw')">{{$store.getters.language === 'zh'?'yaw':'yaw'}}:{{itemchildren.yaw}}<br/></span>
                   </div>
 
                 </el-col>

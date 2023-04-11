@@ -88,9 +88,8 @@ export default {
         console.log(err.scene_group_name);
 
         if (err.scene_group_name[0] == "This field may not be blank.") {
-          let message = '此字段不能为空白'
           this.$message({
-            message: message,
+            message: this.$store.getters.language === 'zh'?'此字段不能为空白':'This field may not be blank.',
             type: 'warning'
           });
         } else {

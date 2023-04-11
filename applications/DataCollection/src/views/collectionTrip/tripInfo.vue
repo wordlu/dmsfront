@@ -346,7 +346,7 @@
           <el-descriptions-item>
             <template slot="label">
               <i class="el-icon-mobile-phone"></i>
-              <!-- Semi_online_storage_status -->
+              <!-- 半在线 -->
               {{$t('new.Semi_online_storage_status')}}
             </template>
             {{storage_status.storage_status_half_online?$t('new.true'):$t('new.false')}}
@@ -502,6 +502,19 @@
               {{labelData.path_preprocess}}
             </span>
           </el-descriptions-item>
+          <el-descriptions-item>
+            <template slot="label">
+              <i class="el-icon-mobile-phone"></i>
+              <!-- 采集区域 -->
+              {{$t('new.collectionArea')}}
+            </template>
+            <span v-if="!isEidet">
+              {{labelData.area_name}}
+            </span>
+            <el-select v-model="ruleForm.area" size="mini" @change="getAreaList(ruleForm.area)" :clearable="true" @clear="ruleForm.area=null;routes=[];ruleForm.route = null;" v-else>
+              <el-option v-for="(item,index) in Area" :key="index" :label="item.area_name" :value="item.area_id"></el-option>
+            </el-select>
+          </el-descriptions-item>
 
           <el-descriptions-item>
             <template slot="label">
@@ -595,10 +608,10 @@
           <el-descriptions-item>
             <template slot="label">
               <i class="el-icon-mobile-phone"></i>
-              <!-- storage_status_online -->
-              {{$t('new.storage_status_half_online')}}
+              <!-- 半在线 -->
+              {{$t('new.Semi_online_storage_status')}}
             </template>
-            {{storage_status.storage_status_online?$t('new.true'):$t('new.false')}}
+            {{storage_status.storage_status_half_online?$t('new.true'):$t('new.false')}}
           </el-descriptions-item>
           <el-descriptions-item>
             <template slot="label">
@@ -608,7 +621,7 @@
             </template>
             {{storage_status.storage_status_offline?$t('new.true'):$t('new.false')}}
           </el-descriptions-item>
-          <el-descriptions-item>
+          <el-descriptions-item v-if="0">
             <template slot="label">
               <i class="el-icon-mobile-phone"></i>
               <!-- Offline_storage_status -->

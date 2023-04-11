@@ -509,7 +509,7 @@ export default {
         custom_search_scene_info(this.simpleInfo_scene_node_id).then(res=>{
           this.searchListParams_ReallyCommitData = res.search_condition
           this.$message({
-            message: '成功获取搜索信息',
+            message: this.$store.getters.language === 'zh'?'成功获取搜索信息':'Successfully retrieve search information',
             type: 'success'
           });
         }).catch(err=>{

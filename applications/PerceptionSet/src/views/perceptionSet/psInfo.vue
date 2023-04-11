@@ -23,7 +23,7 @@
             </template>
             <span v-if="!isEidet">
               <span v-for="(item,index) in labelData.names" :key="index">
-                {{item}}111 <span v-if="index < labelData.names.length-1">,</span>
+                {{item}} <span v-if="index < labelData.names.length-1">,</span>
               </span>
             </span>
             <el-input size="mini" v-model.trim="ruleForm.names" disabled :placeholder="$t('aware.Please_select_scenario')" style="width:420px" v-else>

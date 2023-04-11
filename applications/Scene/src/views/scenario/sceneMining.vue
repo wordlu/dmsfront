@@ -136,15 +136,15 @@
                   <div v-if="item.task_status == 'Finished'">
                     <span>{{$t('sceanrioBank.cost')}}：</span>{{item.start_time?difference(formatter(item.start_time,"yyyy-MM-dd hh:mm:ss"),formatter(item.end_time,"yyyy-MM-dd hh:mm:ss")):""}}
                   </div>
-                  <!-- <div @click="lookLogs(item.computing_task_id)"
+                  <div @click="lookLogs(item. computing_task_id,item.task_type)"
                     v-if="item.task_status == 'Finished'">
                     <span>{{$t('sceanrioBank.completed')}}：</span>
                     <el-button type="text">{{$t('sceanrioBank.viewLog')}}</el-button>
                   </div>
-                  <div @click="lookErrer(item.computing_task_id)"
-                    v-if="item.task_status == 'errer'">
+                  <div @click="lookLogs(item. computing_task_id,item.task_type)"
+                    v-if="item.task_status == 'Exception'">
                     <el-button type="text" style="color:red">{{$t('sceanrioBank.Viewerrorlog')}}</el-button>
-                  </div> -->
+                  </div>
                 </div>
               </div>
             </template>
@@ -169,15 +169,15 @@
                   <div v-if="item.task_status == 'Finished'">
                     <span>{{$t('sceanrioBank.cost')}}：</span>{{item.start_time?difference(formatter(item.start_time,"yyyy-MM-dd hh:mm:ss"),formatter(item.end_time,"yyyy-MM-dd hh:mm:ss")):""}}
                   </div>
-                  <!-- <div @click="lookLogs(item.computing_task_id)"
+                  <div @click="lookLogs(item. computing_task_id,item.task_type)"
                     v-if="item.task_status == 'Finished'">
                     <span>{{$t('sceanrioBank.completed')}}：</span>
                     <el-button type="text">{{$t('sceanrioBank.viewLog')}}</el-button>
                   </div>
-                  <div @click="lookErrer(item.computing_task_id)"
-                    v-if="item.task_status == 'errer'">
+                  <div @click="lookLogs(item. computing_task_id,item.task_type)"
+                    v-if="item.task_status == 'Exception'">
                     <el-button type="text" style="color:red">{{$t('sceanrioBank.Viewerrorlog')}}</el-button>
-                  </div> -->
+                  </div>
                 </div>
               </div>
             </template>
@@ -202,15 +202,15 @@
                   <div v-if="item.task_status == 'Finished'">
                     <span>{{$t('sceanrioBank.cost')}}：</span>{{item.start_time?difference(formatter(item.start_time,"yyyy-MM-dd hh:mm:ss"),formatter(item.end_time,"yyyy-MM-dd hh:mm:ss")):''}}
                   </div>
-                  <!-- <div @click="lookLogs(item.computing_task_id)"
+                  <div @click="lookLogs(item. computing_task_id,item.task_type)"
                     v-if="item.task_status == 'Finished'">
                     <span>{{$t('sceanrioBank.completed')}}：</span>
                     <el-button type="text">{{$t('sceanrioBank.viewLog')}}</el-button>
                   </div>
-                  <div @click="lookErrer(item.computing_task_id)"
-                    v-if="item.task_status == 'errer'">
+                  <div @click="lookLogs(item. computing_task_id,item.task_type)"
+                    v-if="item.task_status == 'Exception'">
                     <el-button type="text" style="color:red">{{$t('sceanrioBank.Viewerrorlog')}}</el-button>
-                  </div> -->
+                  </div>
                 </div>
               </div>
             </template>
@@ -235,15 +235,15 @@
                   <div v-if="item.task_status == 'Finished'">
                     <span>{{$t('sceanrioBank.cost')}}：</span>{{item.start_time?difference(formatter(item.start_time,"yyyy-MM-dd hh:mm:ss"),formatter(item.end_time,"yyyy-MM-dd hh:mm:ss")):''}}
                   </div>
-                  <!-- <div @click="lookLogs(item.computing_task_id)"
+                  <div @click="lookLogs(item. computing_task_id,item.task_type)"
                     v-if="item.task_status == 'Finished'">
                     <span>{{$t('sceanrioBank.completed')}}：</span>
                     <el-button type="text">{{$t('sceanrioBank.viewLog')}}</el-button>
                   </div>
-                  <div @click="lookErrer(item.computing_task_id)"
-                    v-if="item.task_status == 'errer'">
+                  <div @click="lookLogs(item. computing_task_id,item.task_type)"
+                    v-if="item.task_status == 'Exception'">
                     <el-button type="text" style="color:red">{{$t('sceanrioBank.Viewerrorlog')}}</el-button>
-                  </div> -->
+                  </div>
                 </div>
               </div>
             </template>
@@ -268,15 +268,15 @@
                   <div v-if="item.task_status == 'Finished'">
                     <span>{{$t('sceanrioBank.cost')}}：</span>{{item.start_time?difference(formatter(item.start_time,"yyyy-MM-dd hh:mm:ss"),formatter(item.end_time,"yyyy-MM-dd hh:mm:ss")):""}}
                   </div>
-                  <!-- <div @click="lookLogs(item.computing_task_id)"
+                  <div @click="lookLogs(item. computing_task_id,item.task_type)"
                     v-if="item.task_status == 'Finished'">
                     <span>{{$t('sceanrioBank.completed')}}：</span>
                     <el-button type="text">{{$t('sceanrioBank.viewLog')}}</el-button>
                   </div>
-                  <div @click="lookErrer(item.computing_task_id)"
-                    v-if="item.task_status == 'errer'">
+                  <div @click="lookLogs(item. computing_task_id,item.task_type)"
+                    v-if="item.task_status == 'Exception'">
                     <el-button type="text" style="color:red">{{$t('sceanrioBank.Viewerrorlog')}}</el-button>
-                  </div> -->
+                  </div>
 
                 </div>
               </div>
@@ -302,15 +302,15 @@
                   <div v-if="item.task_status == 'Finished'">
                     <span>{{$t('sceanrioBank.cost')}}：</span>{{item.start_time?difference(formatter(item.start_time,"yyyy-MM-dd hh:mm:ss"),formatter(item.end_time,"yyyy-MM-dd hh:mm:ss")):''}}
                   </div>
-                  <!-- <div @click="lookLogs(item.computing_task_id)"
+                  <div @click="lookLogs(item. computing_task_id,item.task_type)"
                     v-if="item.task_status == 'Finished'">
                     <span>{{$t('sceanrioBank.completed')}}：</span>
                     <el-button type="text">{{$t('sceanrioBank.viewLog')}}</el-button>
                   </div>
-                  <div @click="lookErrer(item.computing_task_id)"
-                    v-if="item.task_status == 'errer'">
+                  <div @click="lookLogs(item. computing_task_id,item.task_type)"
+                    v-if="item.task_status == 'Exception'">
                     <el-button type="text" style="color:red">{{$t('sceanrioBank.Viewerrorlog')}}</el-button>
-                  </div> -->
+                  </div>
                 </div>
               </div>
             </template>
@@ -335,15 +335,15 @@
                   <div v-if="item.task_status == 'Finished'">
                     <span>{{$t('sceanrioBank.cost')}}：</span>{{item.start_time?difference(formatter(item.start_time,"yyyy-MM-dd hh:mm:ss"),formatter(item.end_time,"yyyy-MM-dd hh:mm:ss")):''}}
                   </div>
-                  <!-- <div @click="lookLogs(item.computing_task_id)"
+                  <div @click="lookLogs(item. computing_task_id,item.task_type)"
                     v-if="item.task_status == 'Finished'">
                     <span>{{$t('sceanrioBank.completed')}}：</span>
                     <el-button type="text">{{$t('sceanrioBank.viewLog')}}</el-button>
                   </div>
-                  <div @click="lookErrer(item.computing_task_id)"
-                    v-if="item.task_status == 'errer'">
+                  <div @click="lookLogs(item. computing_task_id,item.task_type)"
+                    v-if="item.task_status == 'Exception'">
                     <el-button type="text" style="color:red">{{$t('sceanrioBank.Viewerrorlog')}}</el-button>
-                  </div> -->
+                  </div>
                 </div>
               </div>
             </template>
@@ -362,7 +362,7 @@
 </template>
 
 <script>
-import { parent_task_param , smp_sub_task , forced_stop , task_log  } from '@/api/scenario'
+import { parent_task_param , smp_sub_task , forced_stop , task_log ,downloadLog } from '@/api/scenario'
 import createdComputingTask from './createdComputingTask/index'
 import moment from 'moment'
 export default {
@@ -639,14 +639,45 @@ export default {
         console.log(err)
       })
     },
-    //查看日志
-    lookLogs(e){
-      task_log(e).then(res=>{
-        this.$confirm(res.message[0].log_str, 'logs', {
-          confirmButtonText: this.$t('sceanrioBank.confirm'),
-          type: 'info'
+    //下载日志
+    // lookLogs(e){
+
+
+    //   task_log(e).then(res=>{
+    //     this.$confirm(res.message[0].log_str, 'logs', {
+    //       confirmButtonText: this.$t('sceanrioBank.confirm'),
+    //       type: 'info'
+    //     })
+    //   }).catch(err=>{
+    //     console.log(err)
+    //   })
+    // },
+
+    lookLogs(task_id,task_step) {
+      console.log(task_id,task_step,'lookLogs');
+      // task_id,task_step
+      let params = {
+        'task_id': task_id,
+        'task_step': task_step
+      }
+      downloadLog(params).then(res => {
+        console.log(res,'downloadLog');
+        // this.$confirm(res.message[0].log_str, 'logs', {
+        //   confirmButtonText: this.$t('sceanrioBank.confirm'),
+        //   type: 'info'
+        // })
+        // console.log(res);
+        let name = task_id  + '.log'
+        let log_url = process.env.VUE_APP_BASE_API + '/ld_sm_statics/' + res.log_path
+        const a = document.createElement('a')
+        // 这里是将url转成blob地址，
+        fetch(log_url).then(res => res.blob()).then(blob => { // 将链接地址字符内容转变成blob地址
+          a.href = URL.createObjectURL(blob)
+          a.download = name || '' // 下载文件的名字
+          document.body.appendChild(a)
+          a.click()
         })
-      }).catch(err=>{
+      }).catch(err => {
         console.log(err)
       })
     },

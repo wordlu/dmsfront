@@ -12,7 +12,7 @@
                   <el-input v-model.trim="formInline.trip_id"  @change="watchformInline('trip_id')"></el-input>
               </el-form-item>
               <!-- 区域 -->
-              <el-form-item  :label="$t('new.area')" v-if="isShow">
+              <el-form-item  :label="$t('new.area')">
                   <el-select v-model="formInline.area"  :clearable="true" @clear="delete formInline.area_id">
                     <el-option v-for="(item,index) in Area" :key="index" :label="item.area_name" :value="item.area_id"></el-option>
                   </el-select>
@@ -160,7 +160,6 @@
               align="center"
                :label="$t('new.area')"
               show-overflow-tooltip
-              v-if="isShow"
               width="150">
             </el-table-column>
             <el-table-column
