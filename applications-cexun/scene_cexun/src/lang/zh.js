@@ -26,8 +26,13 @@ export default {
     download:'下载',
     Review_the_status:'审核状态',
     Update_the_status:'更新状态',
-
-
+    Please_select_date_and_time:"选择日期时间",
+    Time_search:"时间搜索",
+    EndTime: "截止时间",
+    startTime: "起始时间",
+    today:'今天',
+    yesterday:'昨天',
+    A_week_ago:'一周前'
   },
   route: {
     dashboard: "首页",

@@ -358,9 +358,9 @@ export default {
                             Obj_id:category.obj_id,
                             value: [
                               index,
-                              parseInt(category.scene_info[j].start_t),
-                              parseInt(category.scene_info[j].end_t),
-                              parseInt(category.scene_info[j].duration_s),
+                              parseFloat(parseFloat(category.scene_info[j].start_t).toFixed(2)),
+                              parseFloat(parseFloat(category.scene_info[j].end_t).toFixed(2)),
+                              parseFloat(parseFloat(parseFloat(category.scene_info[j].end_t).toFixed(2)) - parseFloat(parseFloat(category.scene_info[j].start_t).toFixed(2))).toFixed(1),
                               parseInt(category.scene_info[j].scene_id),
                               parseInt(category.obj_id),
                               category.scene_info[j].tree_info.display_name,
@@ -379,33 +379,33 @@ export default {
                 // console.log(data,'this.sceneData[i].data')
                 this.sceneData[i].GanttChart.setOption({
                   tooltip: {
-                      formatter: function (params) {
-                        let str = '<div style="display:inline-block;margin-right:5px;border-radius:50%;width:10px;height:10px;left:5px;background-color:'+params.data.itemStyle.color+'"></div>' + params.data.name + "<br />"+
-                        'scene id : '+ params.data.value[4] +' <br />'+
-                        'start time : '+ params.data.value[1] +' s <br />'+
-                        'end time : '+ params.data.value[2] +' s <br />'+
-                        'duration : '+ params.data.value[3] +' s <br />'+
-                        'type : '+ params.data.value[6] +' <br />'
-                        return str
-                      }
+                    formatter: function (params) {
+                      let str = '<div style="display:inline-block;margin-right:5px;border-radius:50%;width:10px;height:10px;left:5px;background-color:'+params.data.itemStyle.color+'"></div>' + params.data.name + "<br />"+
+                      'scene id : '+ params.data.value[4] +' <br />'+
+                      'start time : '+ params.data.value[1] +' s <br />'+
+                      'end time : '+ params.data.value[2] +' s <br />'+
+                      'duration : '+ params.data.value[3] +' s <br />'+
+                      'type : '+ params.data.value[6] +' <br />'
+                      return str
+                    }
                   },
                   title: {
                       text: this.lang == 'zh'?this.sceneData[i].display_name:this.sceneData[i].code_name,
                       left: 'center'
                   },
                   dataZoom: [{
-                      type: 'slider',
-                      filterMode: 'weakFilter',
-                      showDataShadow: false,
-                      bottom: 0,
-                      labelFormatter: ''
+                    type: 'slider',
+                    filterMode: 'weakFilter',
+                    showDataShadow: false,
+                    bottom: 0,
+                    labelFormatter: ''
                   }, {
-                      type: 'inside',
-                      filterMode: 'weakFilter',
-                      yAxisIndex:[0],
-                      showDataShadow: false,
-                      right: -300,
-                      labelFormatter: ''
+                    type: 'inside',
+                    filterMode: 'weakFilter',
+                    yAxisIndex:[0],
+                    showDataShadow: false,
+                    right: -300,
+                    labelFormatter: ''
                   }],
                   xAxis: {
                     min: 0,
@@ -418,19 +418,19 @@ export default {
                     }
                   },
                   yAxis: {
-                      data: objList
+                    data: objList
                   },
                   series: [{
-                      type: 'custom',
-                      renderItem: this.renderItem,
-                      itemStyle: {
-                          opacity: 0.8
-                      },
-                      encode: {
-                          x: [1, 2],
-                          y: 0
-                      },
-                      data: data
+                    type: 'custom',
+                    renderItem: this.renderItem,
+                    itemStyle: {
+                        opacity: 0.8
+                    },
+                    encode: {
+                        x: [1, 2],
+                        y: 0
+                    },
+                    data: data
                   }]
                 })
                 self.sceneData[i].GanttChart.on('click', function(param) {
@@ -465,7 +465,6 @@ export default {
                   }else{
                     objList.push('Obj' + ((!item.obj_id || item.obj_id == null || item.obj_id == 'null') ? '' : item.obj_id))//tagtool不要显示null 尝试
                   }
-
                 })
                 // Generate mock data
                 this.sceneData[i].data.forEach(function (category, index) {
@@ -476,9 +475,9 @@ export default {
                       Obj_id:category.obj_id,
                       value: [
                         index,
-                        parseInt(category.scene_info[j].start_t),
-                        parseInt(category.scene_info[j].end_t),
-                        parseInt(category.scene_info[j].duration_s),
+                        parseFloat(parseFloat(category.scene_info[j].start_t).toFixed(2)),
+                        parseFloat(parseFloat(category.scene_info[j].end_t).toFixed(2)),
+                        parseFloat(parseFloat(parseFloat(category.scene_info[j].end_t).toFixed(2)) - parseFloat(parseFloat(category.scene_info[j].start_t).toFixed(2))).toFixed(1),
                         parseInt(category.scene_info[j].scene_id),
                         parseInt(category.obj_id)
                       ],
@@ -492,32 +491,32 @@ export default {
                 });
                 this.sceneData[i].GanttChart.setOption({
                   tooltip: {
-                      formatter: function (params) {
-                        let str = '<div style="display:inline-block;margin-right:5px;border-radius:50%;width:10px;height:10px;left:5px;background-color:'+params.data.itemStyle.color+'"></div>' + params.data.name + "<br />"+
-                        'scene id : '+ params.data.value[4] +' <br />'+
-                        'start time : '+ params.data.value[1] +' s <br />'+
-                        'end time : '+ params.data.value[2] +' s <br />'+
-                        'duration : '+ params.data.value[3] +' s <br />'
-                        return str
-                      }
+                    formatter: function (params) {
+                      let str = '<div style="display:inline-block;margin-right:5px;border-radius:50%;width:10px;height:10px;left:5px;background-color:'+params.data.itemStyle.color+'"></div>' + params.data.name + "<br />"+
+                      'scene id : '+ params.data.value[4] +' <br />'+
+                      'start time : '+ params.data.value[1] +' s <br />'+
+                      'end time : '+ params.data.value[2] +' s <br />'+
+                      'duration : '+ params.data.value[3] +' s <br />'
+                      return str
+                    }
                   },
                   title: {
-                      text: this.lang == 'zh'?this.sceneData[i].display_name:this.sceneData[i].code_name,
-                      left: 'center'
+                    text: this.lang == 'zh'?this.sceneData[i].display_name:this.sceneData[i].code_name,
+                    left: 'center'
                   },
                   dataZoom: [{
-                      type: 'slider',
-                      filterMode: 'weakFilter',
-                      showDataShadow: false,
-                      bottom: 0,
-                      labelFormatter: ''
+                    type: 'slider',
+                    filterMode: 'weakFilter',
+                    showDataShadow: false,
+                    bottom: 0,
+                    labelFormatter: ''
                   }, {
-                      type: 'inside',
-                      filterMode: 'weakFilter',
-                      yAxisIndex:[0],
-                      showDataShadow: false,
-                      right: -300,
-                      labelFormatter: ''
+                    type: 'inside',
+                    filterMode: 'weakFilter',
+                    yAxisIndex:[0],
+                    showDataShadow: false,
+                    right: -300,
+                    labelFormatter: ''
                   }],
                   xAxis: {
                     min: 0,
@@ -530,19 +529,19 @@ export default {
                     }
                   },
                   yAxis: {
-                      data: objList
+                    data: objList
                   },
                   series: [{
-                      type: 'custom',
-                      renderItem: this.renderItem,
-                      itemStyle: {
-                          opacity: 0.8
-                      },
-                      encode: {
-                          x: [1, 2],
-                          y: 0
-                      },
-                      data: data
+                    type: 'custom',
+                    renderItem: this.renderItem,
+                    itemStyle: {
+                      opacity: 0.8
+                    },
+                    encode: {
+                      x: [1, 2],
+                      y: 0
+                    },
+                    data: data
                   }]
                 })
                 self.sceneData[i].GanttChart.on('click', function(param) {
@@ -559,17 +558,16 @@ export default {
                   window.open(routeUrl.href, '_blank');
                 });
               }
-
             }else{
               this.sceneData[i].GanttChart = this.$echarts.init(document.getElementById(self.sceneData[i].GanttChart_id))
               let data = [];
               let types = [
-                  { color: '#7b9ce1'},
-                  { color: '#bd6d6c'},
-                  { color: '#75d874'},
-                  { color: '#e0bc78'},
-                  { color: '#dc77dc'},
-                  { color: '#72b362'}
+                { color: '#7b9ce1'},
+                { color: '#bd6d6c'},
+                { color: '#75d874'},
+                { color: '#e0bc78'},
+                { color: '#dc77dc'},
+                { color: '#72b362'}
               ];
               let objList = []
               objList.push(this.sceneData[i].code_name)
@@ -579,68 +577,68 @@ export default {
                 for (let i = 0; i < category.scene_info.length; i++) {
                   let typeItem = types[Math.round(Math.random() * (types.length - 1))];
                   data.push({
-                      name: "Obj" + ((!category.obj_id || category.obj_id == null || category.obj_id == 'null') ? '' : category.obj_id),//tagtool不要显示null 尝试
-                      value: [
-                        0,
-                        parseInt(category.scene_info[i].start_t),
-                        parseInt(category.scene_info[i].end_t),
-                        parseInt(category.scene_info[i].duration_s),
-                        parseInt(category.scene_info[i].scene_id),
-                        parseInt(category.obj_id)
-                      ],
-                      itemStyle: {
-                        normal: {
-                            color: typeItem.color
-                        }
+                    name: "Obj" + ((!category.obj_id || category.obj_id == null || category.obj_id == 'null') ? '' : category.obj_id),//tagtool不要显示null 尝试
+                    value: [
+                      0,
+                      parseFloat(parseFloat(category.scene_info[i].start_t).toFixed(2)),
+                      parseFloat(parseFloat(category.scene_info[i].end_t).toFixed(2)),
+                      parseFloat(parseFloat(parseFloat(category.scene_info[i].end_t).toFixed(2)) - parseFloat(parseFloat(category.scene_info[i].start_t).toFixed(2))).toFixed(1),
+                      parseInt(category.scene_info[i].scene_id),
+                      parseInt(category.obj_id)
+                    ],
+                    itemStyle: {
+                      normal: {
+                        color: typeItem.color
                       }
+                    }
                   });
                 }
               });
               if(this.sceneData[i].scene_node_id == 10){
                 this.sceneData[i].GanttChart.setOption({
                   tooltip: {
-                      formatter: function (params) {
-                        let str = '<div style="display:inline-block;margin-right:5px;border-radius:50%;width:10px;height:10px;left:5px;background-color:'+params.data.itemStyle.color+'"></div>' + 'ego' + "<br />"+
-                        'scene id : '+ params.data.value[4] +' <br />'+
-                        'start time : '+ params.data.value[1] +' s <br />'+
-                        'end time : '+ params.data.value[2] +' s <br />'+
-                        'duration : '+ params.data.value[3] +' s <br />'
-                        return str
-                      }
+                    formatter: function (params) {
+                      let str = '<div style="display:inline-block;margin-right:5px;border-radius:50%;width:10px;height:10px;left:5px;background-color:'+params.data.itemStyle.color+'"></div>' + 'ego' + "<br />"+
+                      'scene id : '+ params.data.value[4] +' <br />'+
+                      'start time : '+ params.data.value[1] +' s <br />'+
+                      'end time : '+ params.data.value[2] +' s <br />'+
+                      'duration : '+ params.data.value[3] +' s <br />'
+                      return str
+                    }
                   },
                   title: {
-                      text: this.lang == 'zh'?this.sceneData[i].display_name:this.sceneData[i].code_name,
-                      left: 'center'
+                    text: this.lang == 'zh'?this.sceneData[i].display_name:this.sceneData[i].code_name,
+                    left: 'center'
                   },
                   dataZoom: [{
-                      type: 'slider'
+                    type: 'slider'
                   }, {
-                      type: 'slider'
+                    type: 'slider'
                   }],
                   xAxis: {
-                      min: 0,
-                      minInterval: 1,
-                      scale: true,
-                      axisLabel: {
-                          formatter: function (val) {
-                            return self.formatSecondsNew(Math.max(0, val - 0));
-                          }
+                    min: 0,
+                    minInterval: 1,
+                    scale: true,
+                    axisLabel: {
+                      formatter: function (val) {
+                        return self.formatSecondsNew(Math.max(0, val - 0));
                       }
+                    }
                   },
                   yAxis: {
-                      data: objList
+                    data: objList
                   },
                   series: [{
-                      type: 'custom',
-                      renderItem: this.type2renderItem,
-                      itemStyle: {
-                          opacity: 0.8
-                      },
-                      encode: {
-                          x: [1, 2],
-                          y: 0
-                      },
-                      data: data
+                    type: 'custom',
+                    renderItem: this.type2renderItem,
+                    itemStyle: {
+                      opacity: 0.8
+                    },
+                    encode: {
+                      x: [1, 2],
+                      y: 0
+                    },
+                    data: data
                   }]
                 })
               }else{
@@ -656,13 +654,13 @@ export default {
                     }
                   },
                   title: {
-                      text: this.lang == 'zh'?this.sceneData[i].display_name:this.sceneData[i].code_name,
-                      left: 'center'
+                    text: this.lang == 'zh'?this.sceneData[i].display_name:this.sceneData[i].code_name,
+                    left: 'center'
                   },
                   dataZoom: [{
-                      type: 'slider'
+                    type: 'slider'
                   }, {
-                      type: 'slider'
+                    type: 'slider'
                   }],
                   xAxis: {
                     min: 0,
@@ -675,35 +673,35 @@ export default {
                     }
                   },
                   yAxis: {
-                      data: objList
+                    data: objList
                   },
                   series: [{
-                      type: 'custom',
-                      renderItem: this.type2renderItem,
-                      itemStyle: {
-                        opacity: 0.8
-                      },
-                      encode: {
-                        x: [1, 2],
-                        y: 0
-                      },
-                      data: data
+                    type: 'custom',
+                    renderItem: this.type2renderItem,
+                    itemStyle: {
+                      opacity: 0.8
+                    },
+                    encode: {
+                      x: [1, 2],
+                      y: 0
+                    },
+                    data: data
                   }]
                 })
               }
               //点击跳转至详情页
               self.sceneData[i].GanttChart.on('click',  function(param) {
-                  let params={
-                    scene_id:param.data.value[4],
-                    obj_id:param.data.value[5]
+                let params={
+                  scene_id:param.data.value[4],
+                  obj_id:param.data.value[5]
+                }
+                let routeUrl = self.$router.resolve({
+                  name:'Detailspage',
+                  params:{
+                    id:self.$Base64.encode(JSON.stringify(params))
                   }
-                  let routeUrl = self.$router.resolve({
-                    name:'Detailspage',
-                    params:{
-                      id:self.$Base64.encode(JSON.stringify(params))
-                    }
-                  })
-                  window.open(routeUrl.href, '_blank');
+                })
+                window.open(routeUrl.href, '_blank');
               });
             }
           }
@@ -782,15 +780,15 @@ export default {
       var height = api.size([0, 1])[1] * .2;
 
       var rectShape = this.$echarts.graphic.clipRectByRect({
-          x: start[0],
-          y: start[1] - height / 2,
-          width: end[0] - start[0],
-          height: height
+        x: start[0],
+        y: start[1] - height / 2,
+        width: end[0] - start[0],
+        height: height
       }, {
-          x: params.coordSys.x,
-          y: params.coordSys.y,
-          width: params.coordSys.width,
-          height: params.coordSys.height
+        x: params.coordSys.x,
+        y: params.coordSys.y,
+        width: params.coordSys.width,
+        height: params.coordSys.height
       });
 
       return rectShape && {

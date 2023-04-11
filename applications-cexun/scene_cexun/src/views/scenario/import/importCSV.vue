@@ -93,7 +93,6 @@
 
 <script>
 import { getFIledefPath , exportCSV,label_content } from '@/api/scenario'
-import Cookies from 'js-cookie'
 export default {
   props:{
     ImportCSVPorps:{
@@ -131,15 +130,23 @@ export default {
     }
   },
   created(){
-    let WEB_CONFIGURE = JSON.parse(Cookies.get('WEB_CONFIGURE'))
+    console.log(this.$store.getters.language,'111');
+    let WEB_CONFIGURE = JSON.parse(sessionStorage.getItem('WEB_CONFIGURE'))
+    console.log(WEB_CONFIGURE.configurePermissions.functions);
     this.cexunvisible = WEB_CONFIGURE.configurePermissions.functions[3].visible;
 
 
     if (!this.ImportCSVPorps.scene_ids.length) {
         this.$message({
-          message: '未勾选导出的场景的id,将导出所有场景数据'
+          message: '未勾选导出的场景的id,将导出所有场景数据',
+          // type: 'warning'
         });
+        // this.ImportCSVPorps.dialogVisible = false
+
     }
+
+
+
 
     getFIledefPath({id:this.ImportCSVPorps.group_id,type:'csv'}).then(res=>{
       console.log(res)

@@ -22,7 +22,7 @@
               </el-option>
             </el-select>
           </div>
-          
+
           <!-- 环境搜索 -->
           <el-card class="box-card">
             <div slot="header" class="clearfix">
@@ -169,7 +169,6 @@
 
 <script>
 import Dialog from '../scenarioSearch/dialog.vue'
-import Cookies from 'js-cookie'
 export default {
   components:{
     Dialog
@@ -278,7 +277,7 @@ export default {
     }
   },
   created(){
-    let WEB_CONFIGURE = JSON.parse(Cookies.get('WEB_CONFIGURE'))
+    let WEB_CONFIGURE = JSON.parse(sessionStorage.getItem('WEB_CONFIGURE'))
     this.envisShow = WEB_CONFIGURE.configurePermissions.functions[2].visible;
     this.objisShow = WEB_CONFIGURE.configurePermissions.functions[2].visible;
   },

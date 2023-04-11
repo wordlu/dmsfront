@@ -25,12 +25,12 @@
       <el-card class="box-card" style="margin-top:40px">
         <div slot="header" class="clearfix" v-if="!(this.urlParams && this.urlParams.trip_id)">
           <span>{{$t('sceanrioBank.scenario_display_list')}}</span>
-          <span class="isExamineClass" v-if="!urlParams.isExamine">
+          <!-- <span class="isExamineClass" v-if="!urlParams.isExamine">
             <el-button type="primary" @click="downLoadOpenDrive" size="mini"><a href="/downloadOpenx/e6mini.xodr"
                 download="e6mini.xodr">{{$t('new.download')}}OpenDrive</a> </el-button>
             <el-button type="primary" @click="downLoadOpenScenario" size="mini"><a
                 href="/downloadOpenx/cut-in_sumo.xosc" download="cut-in_sumo.xosc">{{$t('new.download')}}OpenScenario</a></el-button>
-          </span>
+          </span> -->
         </div>
         <el-table :data="tableData" border style="width: 100%" :header-cell-style="{background:'#7fa077',color:'#606266'}">
           <el-table-column prop="label" :label="$t('sceanrioBank.scenarioDisplay')" width="140">

@@ -28,13 +28,19 @@
         <el-button type="primary" @click="importTaggingProps.dialogVisible = false">{{$t('sceanrioBank.confirm')}}</el-button>
       </span> -->
     </el-dialog>
+
+    <selectTagsVue @setTags="getTags" :selectTagsVueProps="selectTagsVueProps" v-if="selectTagsVueProps.dialogVisible" />
   </div>
 </template>
 
 <script>
-import { importTaggingDataFile } from '@/api/scenario'
-
+import { importTaggingDataFile , tagging_check_scene_tree } from '@/api/scenario'
+import { unwatchFile } from 'fs';
+import selectTagsVue from './selectTags.vue';
 export default {
+  components:{
+    selectTagsVue
+  },
   props:{
     importTaggingProps:{
       type:Object
@@ -42,6 +48,10 @@ export default {
   },
   data() {
     return {
+      selectTagsVueProps:{
+        dialogVisible: false,
+        tags:[]
+      },
       ruleForm: {
       },
       rules: {
@@ -63,38 +73,46 @@ export default {
     submitForm(formName) {
       this.$refs[formName].validate((valid) => {
         if (valid) {
-          importTaggingDataFile(this.ruleForm).then(res=>{
-            console.log(res,'res')
-            if (!(res&&res.results&&res.results.scene_obj_nums)) {
-              res.scene_obj_nums = 0
+          tagging_check_scene_tree(this.ruleForm.file_path).then(res=>{
+            if(res.results.non_existent_scene_tree.length > 0){
+              this.selectTagsVueProps.dialogVisible = true
+              this.selectTagsVueProps.tags = res.results.non_existent_scene_tree
+              // this.ruleForm.create_custom_tags = res.results.non_existent_scene_tree
+              // this.importTaggingFileParams(this.ruleForm)
+            }else{
+              this.importTaggingFileParams(this.ruleForm)
             }
-            this.$message({
-              message: 'Tagging Tool 文件成功导入'+res.results.scene_obj_nums+'条',
-              type: 'success'
-            });
-            this.importTaggingProps.dialogVisible = false
-            this.$emit('refresh');
-          }).catch(err=>{
-            // let msg ='err:'
-            // if (err&&err.trip_id&&err.trip_id.length) {
-            //   msg =msg+ err.trip_id[0];
-            // }
-            // if (err&&err.file_path&&err.file_path.length) {
-            //   msg =msg+ err.file_path[0];
-            // }
-
-            this.$message({
-              message:err.error_message,
-              type: 'error'
-            });
-
-            console.log(err)
           })
         } else {
-          console.log('error submit!!');
           return false;
         }
       });
+    },
+    importTaggingFileParams(ruleForm){
+      importTaggingDataFile(ruleForm).then(res=>{
+        if (!(res&&res.results&&res.results.scene_obj_nums)) {
+          res.scene_obj_nums = 0
+        }
+        this.$message({
+          message: 'Tagging Tool 文件成功导入'+res.results.scene_obj_nums+'条',
+          type: 'success'
+        });
+        this.importTaggingProps.dialogVisible = false
+        this.$emit('refresh');
+      }).catch(err=>{
+        this.$message({
+          message:err.error_message,
+          type: 'error'
+        });
+      })
+    },
+    getTags(tags){
+      if(!tags){
+        this.importTaggingFileParams(this.ruleForm)
+      }else{
+        this.ruleForm.create_custom_tags = tags
+        this.importTaggingFileParams(this.ruleForm)
+      }
     },
     resetForm(formName) {
       this.$refs[formName].resetFields();

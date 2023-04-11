@@ -476,7 +476,8 @@ export default {
     .el-card__body{
       height: 100%;
       .tree_container{
-        height: 100%;
+        height: calc(100% - 50px);
+        padding-bottom: 10px;
         overflow: auto;
       }
     }

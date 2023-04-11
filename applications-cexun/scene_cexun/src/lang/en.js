@@ -25,6 +25,13 @@ export default {
     download:'download ',
     Review_the_status:'Review_the_status',
     Update_the_status:'Update_the_status',
+    Please_select_date_and_time:"Please select date and time",
+    Time_search:"Time search",
+    EndTime: "End time",
+    startTime: "Start time",
+    today:'today',
+    yesterday:'yesterday',
+    A_week_ago:'A week ago'
   },
   route: {
     dashboard: "Dashboard",

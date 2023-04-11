@@ -59,6 +59,7 @@ module.exports = {
     proxy: {
       '/api': {
         target: 'http://10.86.24.63:8081',
+        // target:'http://10.86.24.28:8000',
         changeOrigin: true,
         ws: true,
         pathRewrite:{

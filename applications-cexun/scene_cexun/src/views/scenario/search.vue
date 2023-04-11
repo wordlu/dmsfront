@@ -135,6 +135,39 @@
         </div>
       </el-card>
 
+      <!-- 日期检索 -->
+      <el-card class="box-card">
+        <div slot="header" class="clearfix">
+          <span>{{$t('new.Time_search')}}</span>
+        </div>
+        <div>
+          <div class="scenario_label">
+            <!-- 起始时间 -->
+            <label class="search_label">{{ $t('new.startTime') }}:</label>
+            <el-date-picker
+              v-model="searchListParams_ReallyCommitData.time.start"
+              type="datetime"
+              :placeholder="$t('new.Please_select_date_and_time')"
+              value-format="yyyy-MM-dd HH:mm:ss"
+              align="right"
+              :picker-options="pickerOptions">
+            </el-date-picker>
+          </div>
+          <div class="scenario_label">
+            <!-- 截止时间 -->
+            <label class="search_label">{{ $t('new.EndTime') }}:</label>
+            <el-date-picker
+              v-model="searchListParams_ReallyCommitData.time.end"
+              type="datetime"
+              :placeholder="$t('new.Please_select_date_and_time')"
+              value-format="yyyy-MM-dd HH:mm:ss"
+              align="right"
+              :picker-options="pickerOptions">
+            </el-date-picker>
+          </div>
+        </div>
+      </el-card>
+
       <!-- 搜索 -->
       <el-card class="box-card">
         <div>
@@ -252,7 +285,6 @@ import exportScenario from './exportScenario/exportScenario'
 import { magna_scene_info_type, search_sce, searchList , simple_info , custom_search_scene_info , created_custom_search_scene } from '@/api/scenario'
 import Dialog from './scenarioSearch/dialog'
 import createCustomSceneVue from './createCustomScene/createCustomScene.vue'
-import Cookies from 'js-cookie'
 export default {
   components: { SearchDatas, exportScenario, Dialog , createCustomSceneVue },
 	data(){
@@ -279,6 +311,28 @@ export default {
       //     ego_param: "ego_param"
       //   }
       // },
+      pickerOptions: {
+          shortcuts: [{
+            text: this.$t('new.today'),
+            onClick(picker) {
+              picker.$emit('pick', new Date());
+            }
+          }, {
+            text: this.$t('new.yesterday'),
+            onClick(picker) {
+              const date = new Date();
+              date.setTime(date.getTime() - 3600 * 1000 * 24);
+              picker.$emit('pick', date);
+            }
+          }, {
+            text: this.$t('new.A_week_ago'),
+            onClick(picker) {
+              const date = new Date();
+              date.setTime(date.getTime() - 3600 * 1000 * 24 * 7);
+              picker.$emit('pick', date);
+            }
+          }]
+        },
 
       // 搜索弹窗dialog数据 只有code_name 用于多选框获取场景树
       tree_scene_infos_params: {
@@ -306,6 +360,10 @@ export default {
         "ego": {
           "action": '',
           "ego_param": ''
+        },
+        "time":{
+          "start":'',
+          "end":'',
         }
       },
       // 针对提交单独一套数据-----搜索参数提交
@@ -326,6 +384,10 @@ export default {
         "ego": {
           "action": [],
           "ego_param": []
+        },
+        "time":{
+          "start":null,
+          "end":null,
         }
       },
       createdProps:{
@@ -414,12 +476,7 @@ export default {
   },
   created() {
     // 获取场景搜索条件列表
-    // scene_search_conditions().then(res => {
-    //   console.log(res,'获取数据大类');
-    // }).catch(err => {
-    //   console.log(err);
-    // })
-    let WEB_CONFIGURE = JSON.parse(Cookies.get('WEB_CONFIGURE'))
+    let WEB_CONFIGURE = JSON.parse(sessionStorage.getItem('WEB_CONFIGURE'))
     this.envisShow = WEB_CONFIGURE.configurePermissions.functions[2].visible;
     this.objisShow = WEB_CONFIGURE.configurePermissions.functions[2].visible;
     this.transmit.type=this.value
@@ -449,11 +506,6 @@ export default {
       ]
     }
     this.getsimple_info()
-    // search_sce(params).then(res=>{
-    //   this.getTransmit(res.message,params.obj)
-    // }).catch(err=>{
-    //   console.log(err)
-    // })
     Date.prototype.Format = function (fmt) {
       var o = {
         "M+": this.getMonth() + 1, // 月份
@@ -465,9 +517,9 @@ export default {
         "S": this.getMilliseconds() // 毫秒
       };
       if (/(y+)/.test(fmt))
-          fmt = fmt.replace(RegExp.$1, (this.getFullYear() + ""));
+        fmt = fmt.replace(RegExp.$1, (this.getFullYear() + ""));
       for (var k in o)
-          if (new RegExp("(" + k + ")").test(fmt)) fmt = fmt.replace(RegExp.$1, (RegExp.$1.length == 1) ? (o[k]) : (("00" + o[k]).substr(("" + o[k]).length)));
+        if (new RegExp("(" + k + ")").test(fmt)) fmt = fmt.replace(RegExp.$1, (RegExp.$1.length == 1) ? (o[k]) : (("00" + o[k]).substr(("" + o[k]).length)));
       return fmt;
     }
   },
@@ -482,8 +534,10 @@ export default {
     recursionsearchInfo(obj){
       let isNull = []
       for(let item in obj){
-        if(obj[item].length > 0){
-          isNull.push(true)
+        if(obj[item] !== null){
+          if(obj[item].length > 0){
+            isNull.push(true)
+          }
         }
       }
       if(isNull.length > 0){

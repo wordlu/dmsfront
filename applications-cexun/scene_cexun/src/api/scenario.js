@@ -528,7 +528,7 @@ export function tree_scene_infos(params) {
 }
 
 // 获取场景树大类列表
-///smp_def/scene_search_conditions
+// /smp_def/scene_search_conditions
 export function scene_search_conditions(params) {
   return request({
     url: "/api/ld_sm/smp_def/scene_search_conditions",
@@ -539,7 +539,6 @@ export function scene_search_conditions(params) {
 
 // 场景搜索
 // /ld_sm/smp_def/scenes/actions/search
-
 export function searchList(data,limit,offset) {
   console.log(data,'搜索列表');
   return request({
@@ -701,6 +700,16 @@ export function simple_info(){
 //查询自定义场景详情
 export function custom_search_scene_info(scene_node_id) {
   let url = `/api/ld_sm/smp_def/custom_search_scene/${scene_node_id}`
+  return request({
+    url: url,
+    method: 'GET'
+  })
+}
+
+
+//手动导入人工标签检查
+export function tagging_check_scene_tree(file_path) {
+  let url = `/api/ld_sm/smp_scene/tagging_check_scene_tree?file_path=${file_path}`
   return request({
     url: url,
     method: 'GET'

@@ -1,14 +1,11 @@
 import axios from "axios";
-import { MessageBox, Message } from "element-ui";
+import { MessageBox } from "element-ui";
 import store from "@/store";
-import { getToken } from "@/utils/auth";
-import Cookies from "js-cookie";
 let resetTokenExpire = 0
-
 
 // create an axios instance
 const service = axios.create({
-  // baseURL: process.env.VUE_APP_BASE_API, // url = base url + request url
+  // baseURL: '/site1', // url = base url + request url
   withCredentials: true, // send cookies when cross-domain requests
   timeout: 50000 // request timeout
 });
@@ -16,42 +13,24 @@ const service = axios.create({
 service.interceptors.request.use(
   config => {
     let token = sessionStorage.getItem("Token");
-    config.baseURL = process.env.VUE_APP_BASE_API
+    config.baseURL = '/site1'
     if (token) {
       config.headers.Authorization = token;
     }
     return config;
   },
   error => {
-    // do something with request error
-    console.log(error); // for debug
+    console.log(error);
     return Promise.reject(error);
   }
 );
 
 // response interceptor
 service.interceptors.response.use(
-  /**
-   * If you want to get http information such as headers or status
-   * Please return  response => response
-   */
-
-  /**
-   * Determine the request status by custom code
-   * Here is just an example
-   * You can also judge the status by HTTP Status Code
-   */
   response => {
     const res = response.data;
-    // alert("拦截");
     if (res.hasOwnProperty("status_code") == true) {
       if (res.status_code !== 200 && res.status_code !== 201) {
-        // Message({
-        //   message: res.message || 'Error',
-        //   type: 'error',
-        //   duration: 5 * 1000
-        // })
-
         if (res.code === "Ok" || res.status == 1) {
           return res;
         }
@@ -62,7 +41,6 @@ service.interceptors.response.use(
     } else {
       return res;
     }
-    // if the custom code is not 1000, it is judged as an error.
   },
   error => {
     const res = (error.response || {}).data || {};
