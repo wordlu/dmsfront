@@ -44,24 +44,6 @@ const mutations = {
 
 const actions = {
   // 用户登录
-  // login({ commit }, userInfo) {
-  //   const { user_name, password } = userInfo
-  //   return new Promise((resolve, reject) => {
-  //     login({ user_name: user_name, password: password }).then(response => {
-  //       const data = response
-  //       const roles= data.route
-  //       sessionStorage.setItem('corporation',roles[0])
-  //       commit('SET_TOKEN', data.token)
-  //       // setToken(data.token)
-  //       sessionStorage.setItem('Token', data.token)
-  //       sessionStorage.setItem('refresh_token', data.refresh_token)
-  //       resolve()
-  //     }).catch(error => {
-  //       reject(error)
-  //     })
-  //   })
-  // },
-  // 用户登录
   login({ commit }, userInfo) {
     const { account, password } = userInfo;
     return new Promise((resolve, reject) => {
