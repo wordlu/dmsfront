@@ -44,7 +44,9 @@
           <!-- <el-table-column prop="cfg_file"  :label="$t('KPI_management.PathtoConfigurationFile')" width="180">
           </el-table-column> -->
           <!-- 比较类型 -->
-          <el-table-column width="180" prop="compare_method" :label="$t('KPI_management.ComparisonType')">
+          <el-table-column  v-if="$store.getters.language === 'en'" width="180" prop="compare_method" :label="$t('KPI_management.ComparisonType')">
+          </el-table-column>
+          <el-table-column  v-if="$store.getters.language === 'zh'" width="180" prop="compare_method_cn" :label="$t('KPI_management.ComparisonType')">
           </el-table-column>
           <!-- 被测算法版本 -->
           <el-table-column width="100" prop="evaluated_method_version" :label="$t('KPI_management.EvaluationAlgorithmVersion')">

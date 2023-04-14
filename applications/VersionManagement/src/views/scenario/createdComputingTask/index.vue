@@ -166,7 +166,7 @@ export default {
             }).catch(err=>{
               this.$notify({
                 title: this.$store.getters.language === 'zh'?'警告':'Warning',
-                message: err.error_message,
+                message: this.$store.getters.language === 'zh'? (err.error_message_cn|| err.error_message):err.error_message,
                 type: 'warning'
               });
             })
@@ -182,7 +182,7 @@ export default {
             }).catch(err=>{
               this.$notify({
                 title: this.$store.getters.language === 'zh'?'警告':'Warning',
-                message: err.error_message,
+                message: this.$store.getters.language === 'zh'? (err.error_message_cn|| err.error_message):err.error_message,
                 type: 'warning'
               });
             })

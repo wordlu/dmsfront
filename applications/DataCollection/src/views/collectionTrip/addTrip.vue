@@ -77,7 +77,7 @@
                 <el-option
                   v-for="item in Participant"
                   :key="item.participant_id"
-                  :label="item.participant_name"
+                  :label="$store.getters.language === 'zh'?(participant_name_cn||participant_name):participant_name"
                   :value="item.participant_id">
                 </el-option>
               </el-select>
@@ -87,7 +87,7 @@
                 <el-option
                   v-for="item in Participant"
                   :key="item.participant_id"
-                  :label="item.participant_name"
+                  :label="$store.getters.language === 'zh'?(participant_name_cn||participant_name):participant_name"
                   :value="item.participant_id">
                 </el-option>
               </el-select>
@@ -319,7 +319,7 @@ export default {
           }).catch(err=>{
             this.$notify({
               title: this.$t('cutIn.warning'),
-              message: err.error_message,
+              message: this.$store.getters.language === 'zh'? (err.error_message_cn|| err.error_message):err.error_message,
               type: 'warning'
             });
           })

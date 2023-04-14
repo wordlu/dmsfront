@@ -27,11 +27,11 @@
           <div style="margin-bottom:10px">
             <el-checkbox-group v-model="checkList">
               <el-checkbox label="1" style="padding:7px 0">
-                {{$t('new.Cut_bag_every')}} 
-                <el-input-number 
+                {{$t('new.Cut_bag_every')}}
+                <el-input-number
                   v-model="ruleForm.split_gap"
-                  @change="handleChange" 
-                  :min="1" 
+                  @change="handleChange"
+                  :min="1"
                   size="mini"
                   @blur=" (e, name) => {blurNumber(e, 'split_gap'); } "></el-input-number> {{$t('new.seconds_in_a_scenario')}}
               </el-checkbox>
@@ -41,7 +41,7 @@
               </el-checkbox>
               <br/>
               <el-checkbox label="3" style="padding:7px 0">
-                {{$t('new.Register_to_the_labelling_platform')}}: <el-input v-model="labelContentProps.label_names" style="width:200px" size="mini" :disabled="true"></el-input> 
+                {{$t('new.Register_to_the_labelling_platform')}}: <el-input v-model="labelContentProps.label_names" style="width:200px" size="mini" :disabled="true"></el-input>
                 <el-button type="primary" @click="openLabelContent" size="mini" plain>{{$t('new.choose')}}</el-button>
               </el-checkbox>
             </el-checkbox-group>
@@ -79,7 +79,7 @@
               {{$t('trip.CutBagNotes')}}
             </b>
           </div>
-          
+
           <el-form-item>
             <el-button @click="cutBagProps.dialogVisible = false">{{$t('new.Cancel')}}</el-button>
             <el-button type="primary" @click="submitForm('ruleForm')">{{$t('trip.Submit')}}</el-button>
@@ -237,7 +237,7 @@ export default {
             this.cutBagProps.dialogVisible = false
           }).catch(err=>{
             this.$message({
-              message: err.error_message,
+              message: this.$store.getters.language === 'zh'? (err.error_message_cn|| err.error_message):err.error_message,
               type: 'warning'
             });
           })
@@ -290,7 +290,7 @@ export default {
       this.$refs[formName].resetFields();
     },
     handleChange(value) {
-      
+
     },
     handleClose(){
       this.$confirm(this.$t('Labelling.Confirmclosing'))
