@@ -204,7 +204,7 @@
               <div v-if="scope.row.results_sub_tasks">
                 {{$t('KPI_management.SceneType')}}：{{ $store.getters.language === 'zh'?scope.row.data_file_tags_cn:scope.row.data_file_tags}}<br/>
                 {{$t('KPI_management.file')}}：{{ scope.row.data_file_name }}<br/>
-                <el-button @click.stop="pdfdDownload(scope.row)" type="text" size="small">
+                <el-button @click.stop="pdfdDownload(scope.row)" type="text" size="small" v-if="!(JSON.stringify(scope.row.kpi_indexs) === '{}')">
                 <!-- 下载 -->
                 {{ $t('KPI_management.DownLoad')}}PDF
               </el-button>

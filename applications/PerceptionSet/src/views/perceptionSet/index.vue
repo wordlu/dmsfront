@@ -8,7 +8,7 @@
 
 
 
-            
+
             <span>{{$t('aware.QueryAwareSet')}}</span>
         </div>
         <div>
@@ -30,8 +30,13 @@
                   <el-option v-for="(item,index) in set_algorithmList" :key="index" :label="item.name" :value="item.name"></el-option>
                 </el-select>
               </el-form-item>
-              <el-form-item  :label="$t('aware.Scenario_type')">
+              <el-form-item  :label="$t('aware.Scenario_type')" v-if="$store.getters.language === 'zh'">
                 <el-input v-model.trim="formInline.names" disabled  style="width:420px">
+                  <el-button slot="append" icon="el-icon-search" @click="selectScene('scenario')"></el-button>
+                </el-input>
+              </el-form-item>
+              <el-form-item  :label="$t('aware.Scenario_type')"  v-if="$store.getters.language === 'en'">
+                <el-input v-model.trim="formInline.code_name" disabled  style="width:420px">
                   <el-button slot="append" icon="el-icon-search" @click="selectScene('scenario')"></el-button>
                 </el-input>
               </el-form-item>
@@ -307,13 +312,15 @@ export default {
       }
       this.sceneTreeProps.dialogVisible = true
     },
-    setSceneIds(ids,names,type){
+    setSceneIds(ids,names,type,code_name){
       if(type == 'scenario'){
         this.formInline.tags = ids
         this.formInline.names = names
+        this.formInline.code_name = code_name
       }else{
         this.formInline.object_scene_tree_ids = ids
         this.formInline.objectNames = names
+        this.formInline.object_code_name = code_name
       }
     },
     watchformInline(v){
