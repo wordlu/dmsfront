@@ -106,10 +106,11 @@ export default {
           });
         }).catch(err=>{
           this.$message({
-            message: err.error_message == 'target_path please enter an absolute path'?this.$t('aware.target_path_please_enter_an_absolute_path'):'导出失败',
+            message: this.$store.getters.language === 'zh'? (err.error_message_cn|| err.error_message):err.error_message,
             type: 'warning'
           });
         })
+
       }else{//感知场景
         perception_scene_file_copy(options).then(res=>{
           this.exportPerceptionSetProps.dialogVisible = false

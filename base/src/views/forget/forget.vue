@@ -5,7 +5,7 @@
         <img class="logo-image" :src="logoImge" alt="" draggable="false">
         <span style="margin:0px 15px">|</span>
         <b>
-          {{currentRole == 'SubmitEmil'?'忘记密码':'重置密码'}}
+          {{currentRole == 'SubmitEmil'?($store.getters.language === 'zh'?'忘记密码':'Forgot password'):($store.getters.language === 'zh'?'重置密码':'Reset Password')}}
         </b>
       </div>
     </div>

@@ -60,7 +60,7 @@ module.exports = {
       '/api': {
         // target: 'http://10.86.14.34:80',
         // target: 'http://118.194.240.189:38393',
-        target: 'http://192.168.1.36:7000',
+        target: 'http://zhulu.liangdao.ai/',
         changeOrigin: true,
         ws: true,
         pathRewrite:{
@@ -68,7 +68,7 @@ module.exports = {
         }
       },
       '/front_end_configure/': {
-        target: 'http://192.168.1.36:7000',
+        target: 'http://zhulu.liangdao.ai/',
         // target: 'http://10.86.14.34:80',
         // target: "https://547zm06401.zicp.fun",
         changeOrigin: true,
@@ -77,198 +77,198 @@ module.exports = {
           '^/front_end_configure/':'/front_end_configure/'
         }
       },
-      '/smp_object_lib': {
-        target: 'http://192.168.1.26:15000',
-        changeOrigin: true,
-        ws: true,
-        pathRewrite:{
-          '^/smp_object_lib':'/smp_object_lib'
-        }
-      },
-      '/ld_sm_statics': {
-        target: 'http://192.168.1.26',
-        changeOrigin: true,
-        ws: true,
-        pathRewrite:{
-          '^/ld_sm_statics':'/ld_sm_statics'
-        }
-      },
-      '/lidar_cali': {
-        target: 'http://192.168.1.31:12081',
-        changeOrigin: true,
-        ws: true,
-        pathRewrite:{
-          '^/lidar_cali':'/lidar_cali'
-        }
-      },
-      '/downloadOpenx': {
-        target: 'http://192.168.1.31:10999',
-        changeOrigin: true,
-        ws: true,
-        pathRewrite: {
-          '^/downloadOpenx': '/downloadOpenx'
-        }
-      },
-      '/smp_pub_raw': {
-        target: 'http://192.168.1.31:10081',
-        changeOrigin: true,
-        ws: true,
-        pathRewrite: {
-          '^/smp_pub_raw': '/smp_pub_raw'
-        }
-      },
-      '/userauth': {
-        target: 'http://192.168.1.31:10080',
-        changeOrigin: true,
-        ws: true,
-        pathRewrite: {
-          '^/userauth': '/userauth'
-        }
-      },
-      '/pre_task': {
-        target: 'http://192.168.1.31:8024',
-        changeOrigin: true,
-        ws: true,
-        pathRewrite: {
-          '^/pre_task': '/pre_task'
-        }
-      },
-      '/directions': {
-        target: 'https://api.mapbox.com',
-        changeOrigin: true,
-        ws: true,
-        pathRewrite: {
-          '^/directions': '/directions'
-        }
-      },
-      '/matching/v5/mapbox/driving': {
-        target: 'https://api.mapbox.com',
-        changeOrigin: true,
-        ws: true,
-        pathRewrite: {
-          '^/matching/v5/mapbox/driving': '/matching/v5/mapbox/driving'
-        }
-      },
-      '/v5/direction/driving': {
-        target: 'https://restapi.amap.com',
-        changeOrigin: true,
-        ws: true,
-        pathRewrite: {
-          '^/v5/direction/driving': '/v5/direction/driving'
-        }
-      },
-      '/v5/ip': {
-        target: 'https://restapi.amap.com',
-        changeOrigin: true,
-        ws: true,
-        pathRewrite: {
-          '^/v5/ip': '/v5/ip'
-        }
-      },
-      '/smp_web': {
-        target: 'http://192.168.1.31:10081',
-        changeOrigin: true,
-        ws: true,
-        pathRewrite: {
-          '^/smp_web': '/smp_web'
-        }
-      },
-      '/kpi': {
-        target: 'http://192.168.1.31:8019',
-        changeOrigin: true,
-        ws: true,
-        pathRewrite: {
-          '^/kpi': '/kpi'
-        }
-      },
-      '/statics': {
-        target: 'http://192.168.1.31:8020',
-        changeOrigin: true,
-        ws: true,
-        pathRewrite: {
-          '^/statics': '/statics'
-        }
-      },
-      '/esmini': {
-        target: 'http://192.168.1.222:8080',
-        changeOrigin: true,
-        ws: true,
-        pathRewrite: {
-          '^/esmini': '/esmini'
-        }
-      },
-      '/img': {
-        target: 'http://192.168.1.222:8080',
-        changeOrigin: true,
-        ws: true,
-        pathRewrite: {
-          '^/img': '/img'
-        }
-      },
-      '/video': {
-        target: 'http://192.168.1.31:10090',
-        changeOrigin: true,
-        ws: true,
-        pathRewrite: {
-          '^/video': '/video'
-        }
-      },
-      '/map': {
-        target: 'http://192.168.1.222:8080',
-        changeOrigin: true,
-        ws: true,
-        pathRewrite: {
-          '^/map': '/map'
-        }
-      },
-      '/smp_scene': {
-        target: 'http://192.168.1.31:10081',
-        changeOrigin: true,
-        ws: true,
-        pathRewrite: {
-          '^/smp_scene': '/smp_scene'
-        }
-      },
-      '/smp_sematics': {
-        target: 'http://192.168.1.31:10081',
-        changeOrigin: true,
-        ws: true,
-        pathRewrite: {
-          '^/smp_sematics': '/smp_sematics'
-        }
-      },
-      '/smp_def': {
-        target: 'http://192.168.1.31:10081',
-        changeOrigin: true,
-        ws: true,
-        pathRewrite: {
-          '^/smp_def': '/smp_def'
-        }
-      },
-      '/smp_data':{
-        target: 'http://192.168.1.31:10081',
-        changeOrigin: true,
-        ws: true,
-        pathRewrite: {
-          '^/smp_data': '/smp_data'
-        }
-      },
-      '/smp_task': {
-        target: 'http://192.168.1.31:10081',
-        changeOrigin: true,
-        ws: true,
-        pathRewrite: {
-          '^/smp_task': '/smp_task'
-        }
-      },
-      '/ld_metadata': {
-        target: 'http://192.168.1.31:10081',
-        changeOrigin: true,
-        ws: true,
-        pathRewrite: {
-          '^/ld_metadata': '/ld_metadata'
-        }
-      },
+      // '/smp_object_lib': {
+      //   target: 'http://192.168.1.26:15000',
+      //   changeOrigin: true,
+      //   ws: true,
+      //   pathRewrite:{
+      //     '^/smp_object_lib':'/smp_object_lib'
+      //   }
+      // },
+      // '/ld_sm_statics': {
+      //   target: 'http://192.168.1.26',
+      //   changeOrigin: true,
+      //   ws: true,
+      //   pathRewrite:{
+      //     '^/ld_sm_statics':'/ld_sm_statics'
+      //   }
+      // },
+      // '/lidar_cali': {
+      //   target: 'http://192.168.1.31:12081',
+      //   changeOrigin: true,
+      //   ws: true,
+      //   pathRewrite:{
+      //     '^/lidar_cali':'/lidar_cali'
+      //   }
+      // },
+      // '/downloadOpenx': {
+      //   target: 'http://192.168.1.31:10999',
+      //   changeOrigin: true,
+      //   ws: true,
+      //   pathRewrite: {
+      //     '^/downloadOpenx': '/downloadOpenx'
+      //   }
+      // },
+      // '/smp_pub_raw': {
+      //   target: 'http://192.168.1.31:10081',
+      //   changeOrigin: true,
+      //   ws: true,
+      //   pathRewrite: {
+      //     '^/smp_pub_raw': '/smp_pub_raw'
+      //   }
+      // },
+      // '/userauth': {
+      //   target: 'http://192.168.1.31:10080',
+      //   changeOrigin: true,
+      //   ws: true,
+      //   pathRewrite: {
+      //     '^/userauth': '/userauth'
+      //   }
+      // },
+      // '/pre_task': {
+      //   target: 'http://192.168.1.31:8024',
+      //   changeOrigin: true,
+      //   ws: true,
+      //   pathRewrite: {
+      //     '^/pre_task': '/pre_task'
+      //   }
+      // },
+      // '/directions': {
+      //   target: 'https://api.mapbox.com',
+      //   changeOrigin: true,
+      //   ws: true,
+      //   pathRewrite: {
+      //     '^/directions': '/directions'
+      //   }
+      // },
+      // '/matching/v5/mapbox/driving': {
+      //   target: 'https://api.mapbox.com',
+      //   changeOrigin: true,
+      //   ws: true,
+      //   pathRewrite: {
+      //     '^/matching/v5/mapbox/driving': '/matching/v5/mapbox/driving'
+      //   }
+      // },
+      // '/v5/direction/driving': {
+      //   target: 'https://restapi.amap.com',
+      //   changeOrigin: true,
+      //   ws: true,
+      //   pathRewrite: {
+      //     '^/v5/direction/driving': '/v5/direction/driving'
+      //   }
+      // },
+      // '/v5/ip': {
+      //   target: 'https://restapi.amap.com',
+      //   changeOrigin: true,
+      //   ws: true,
+      //   pathRewrite: {
+      //     '^/v5/ip': '/v5/ip'
+      //   }
+      // },
+      // '/smp_web': {
+      //   target: 'http://192.168.1.31:10081',
+      //   changeOrigin: true,
+      //   ws: true,
+      //   pathRewrite: {
+      //     '^/smp_web': '/smp_web'
+      //   }
+      // },
+      // '/kpi': {
+      //   target: 'http://192.168.1.31:8019',
+      //   changeOrigin: true,
+      //   ws: true,
+      //   pathRewrite: {
+      //     '^/kpi': '/kpi'
+      //   }
+      // },
+      // '/statics': {
+      //   target: 'http://192.168.1.31:8020',
+      //   changeOrigin: true,
+      //   ws: true,
+      //   pathRewrite: {
+      //     '^/statics': '/statics'
+      //   }
+      // },
+      // '/esmini': {
+      //   target: 'http://192.168.1.222:8080',
+      //   changeOrigin: true,
+      //   ws: true,
+      //   pathRewrite: {
+      //     '^/esmini': '/esmini'
+      //   }
+      // },
+      // '/img': {
+      //   target: 'http://192.168.1.222:8080',
+      //   changeOrigin: true,
+      //   ws: true,
+      //   pathRewrite: {
+      //     '^/img': '/img'
+      //   }
+      // },
+      // '/video': {
+      //   target: 'http://192.168.1.31:10090',
+      //   changeOrigin: true,
+      //   ws: true,
+      //   pathRewrite: {
+      //     '^/video': '/video'
+      //   }
+      // },
+      // '/map': {
+      //   target: 'http://192.168.1.222:8080',
+      //   changeOrigin: true,
+      //   ws: true,
+      //   pathRewrite: {
+      //     '^/map': '/map'
+      //   }
+      // },
+      // '/smp_scene': {
+      //   target: 'http://192.168.1.31:10081',
+      //   changeOrigin: true,
+      //   ws: true,
+      //   pathRewrite: {
+      //     '^/smp_scene': '/smp_scene'
+      //   }
+      // },
+      // '/smp_sematics': {
+      //   target: 'http://192.168.1.31:10081',
+      //   changeOrigin: true,
+      //   ws: true,
+      //   pathRewrite: {
+      //     '^/smp_sematics': '/smp_sematics'
+      //   }
+      // },
+      // '/smp_def': {
+      //   target: 'http://192.168.1.31:10081',
+      //   changeOrigin: true,
+      //   ws: true,
+      //   pathRewrite: {
+      //     '^/smp_def': '/smp_def'
+      //   }
+      // },
+      // '/smp_data':{
+      //   target: 'http://192.168.1.31:10081',
+      //   changeOrigin: true,
+      //   ws: true,
+      //   pathRewrite: {
+      //     '^/smp_data': '/smp_data'
+      //   }
+      // },
+      // '/smp_task': {
+      //   target: 'http://192.168.1.31:10081',
+      //   changeOrigin: true,
+      //   ws: true,
+      //   pathRewrite: {
+      //     '^/smp_task': '/smp_task'
+      //   }
+      // },
+      // '/ld_metadata': {
+      //   target: 'http://192.168.1.31:10081',
+      //   changeOrigin: true,
+      //   ws: true,
+      //   pathRewrite: {
+      //     '^/ld_metadata': '/ld_metadata'
+      //   }
+      // },
       // '/dashboard': {
       //   target: 'http://192.168.1.26:10088',
       //   changeOrigin: true,
@@ -277,67 +277,67 @@ module.exports = {
       //     '^/dashboard': '/dashboard'
       //   }
       // },
-      '/Labelling': {
-        target: 'http://118.194.240.188:10089',
-        changeOrigin: true,
-        ws: true,
-        pathRewrite: {
-          '^/Labelling': '/Labelling'
-        }
-      },
-      '/users': {
-        target: 'http://192.168.1.248:3001',
-        changeOrigin: true,
-        ws: true,
-        pathRewrite: {
-          '^/users': '/users'
-        }
-      },
-      '/api.liangdao.com/metadata/datalocation': {
-        target:'http://192.168.1.27:20000',
-        changeOrigin:true,
-        pathRewrite:{
-          '^/api.liangdao.com/metadata/datalocation':'/api.liangdao.com/metadata/datalocation'
-        }
-      },
-      '/api.liangdao.com/metadata/scenario_match': {
-        target:'http://192.168.1.27:20080',
-        changeOrigin:true,
-        pathRewrite:{
-          '^/api.liangdao.com/metadata/scenario_match':'/api.liangdao.com/metadata/scenario_match'
-        }
-      },
-      '/api.liangdao.com/datadir/nas': {
-        target:'http://192.168.1.27:20080',
-        changeOrigin:true,
-        pathRewrite:{
-          '^/api.liangdao.com/datadir/nas':'/api.liangdao.com/datadir/nas'
-        }
-      },
-      '/user/ld': {
-        target:'http://192.168.1.214:8009',
-        ws: true,
-        changeOrigin:true,
-        pathRewrite:{
-          '^/user/ld':'/user/ld'
-        }
-      },
-      '/user/ld/api/sessions': {
-        target:'http://192.168.1.214:8009',
-        ws: true,
-        changeOrigin:true,
-        pathRewrite:{
-          '^/user/ld/api/sessions':'/user/ld/api/sessions'
-        }
-      },
-      '/hub/logo': {
-        target:'http://192.168.1.214:8009',
-        ws: true,
-        changeOrigin:true,
-        pathRewrite:{
-          '^/hub/logo':'/hub/logo'
-        }
-      },
+      // '/Labelling': {
+      //   target: 'http://118.194.240.188:10089',
+      //   changeOrigin: true,
+      //   ws: true,
+      //   pathRewrite: {
+      //     '^/Labelling': '/Labelling'
+      //   }
+      // },
+      // '/users': {
+      //   target: 'http://192.168.1.248:3001',
+      //   changeOrigin: true,
+      //   ws: true,
+      //   pathRewrite: {
+      //     '^/users': '/users'
+      //   }
+      // },
+      // '/api.liangdao.com/metadata/datalocation': {
+      //   target:'http://192.168.1.27:20000',
+      //   changeOrigin:true,
+      //   pathRewrite:{
+      //     '^/api.liangdao.com/metadata/datalocation':'/api.liangdao.com/metadata/datalocation'
+      //   }
+      // },
+      // '/api.liangdao.com/metadata/scenario_match': {
+      //   target:'http://192.168.1.27:20080',
+      //   changeOrigin:true,
+      //   pathRewrite:{
+      //     '^/api.liangdao.com/metadata/scenario_match':'/api.liangdao.com/metadata/scenario_match'
+      //   }
+      // },
+      // '/api.liangdao.com/datadir/nas': {
+      //   target:'http://192.168.1.27:20080',
+      //   changeOrigin:true,
+      //   pathRewrite:{
+      //     '^/api.liangdao.com/datadir/nas':'/api.liangdao.com/datadir/nas'
+      //   }
+      // },
+      // '/user/ld': {
+      //   target:'http://192.168.1.214:8009',
+      //   ws: true,
+      //   changeOrigin:true,
+      //   pathRewrite:{
+      //     '^/user/ld':'/user/ld'
+      //   }
+      // },
+      // '/user/ld/api/sessions': {
+      //   target:'http://192.168.1.214:8009',
+      //   ws: true,
+      //   changeOrigin:true,
+      //   pathRewrite:{
+      //     '^/user/ld/api/sessions':'/user/ld/api/sessions'
+      //   }
+      // },
+      // '/hub/logo': {
+      //   target:'http://192.168.1.214:8009',
+      //   ws: true,
+      //   changeOrigin:true,
+      //   pathRewrite:{
+      //     '^/hub/logo':'/hub/logo'
+      //   }
+      // },
     }
   },
   configureWebpack: {

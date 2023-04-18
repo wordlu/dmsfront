@@ -418,7 +418,6 @@ export default {
           message:this.$store.getters.language === 'zh'?( '数据已导出至'+res.results):( 'The data has been exported to'+res.results),
           type: 'success'
         })
-
         this.openxUrldialogVisible = false;
 
       }).catch(err => {

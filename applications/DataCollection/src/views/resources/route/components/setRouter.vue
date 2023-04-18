@@ -360,19 +360,11 @@ export default {
               type: 'success'
             });
           }).catch(err=>{
-            if(err.error_message == 'route_name route with this route name already exists.'){
               this.$notify({
                 title: this.$store.getters.language === 'zh'?'警告':'Warning',
-                message: '路线名称重复',
+                message: this.$store.getters.language === 'zh'?err.error_message_cn:err.error_message,
                 type: 'warning'
               });
-            }else{
-              this.$notify({
-                title: this.$store.getters.language === 'zh'?'警告':'Warning',
-                message: '路线生成失败',
-                type: 'warning'
-              });
-            }
             console.log(err)
           })
         } else {
