@@ -127,7 +127,7 @@ export default {
                     }else{
                         this.$notify({
                         title: this.$store.getters.language === 'zh'?'警告':'Warning',
-                        message: '创建失败',
+                        message: err.error_message,
                         type: 'warning'
                         });
                     }
