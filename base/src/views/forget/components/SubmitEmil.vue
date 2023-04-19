@@ -4,7 +4,7 @@
         <el-card class="box-card">
             <div slot="header" class="clearfix">
               <!-- 请输入您要找回密码的邮箱地址 -->
-                <span>{{$t('home.forgetMesage')}}</span>
+                <span>{{$t('home.forgetMesage')}}11</span>
             </div>
             <div>
                 <el-form :model="dynamicValidateForm" ref="dynamicValidateForm" label-width="100px" class="demo-dynamic">

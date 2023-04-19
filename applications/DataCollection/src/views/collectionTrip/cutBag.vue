@@ -229,6 +229,7 @@ export default {
             delete ruleForm.tagging_file_path
           }
           ruleForm.trip_id = this.cutBagProps.trip_id
+          // 翻译待定
           export_split_scene_data(ruleForm).then(res=>{
             this.$message({
               message: this.$t('new.Createdsuccessfully'),

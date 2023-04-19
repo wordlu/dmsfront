@@ -99,8 +99,12 @@ export default {
             });
             this.$emit('createCustomSceneOk',true)
           }).catch(err=>{
+            // this.$message({
+            //   message: err.error_message.indexOf('already exists') !== -1?'该名称已存在':err.error_message,
+            //   type: 'warning'
+            // });
             this.$message({
-              message: err.error_message.indexOf('already exists') !== -1?'该名称已存在':err.error_message,
+              message: this.$store.getters.language === 'zh'? (err.error_message_cn|| err.error_message):err.error_message,
               type: 'warning'
             });
           })
