@@ -326,7 +326,6 @@ export default {
         // console.log(res);
         this.ImportCSVPorps.dialogVisible = false
         this.$message({
-          // message: res.results,
           message:this.$store.getters.language === 'zh'?(res.results_cn||res.results):res.results ,
           type: 'success'
         });
@@ -334,7 +333,8 @@ export default {
 
         if (res.warnings) {
           this.$message({
-            message: res.warnings,
+            // message: res.warnings,
+            message: this.$store.getters.language === 'zh'?(res.warnings_cn||res.warnings):res.warnings,
             type: 'warning',
             offset:60
           });
@@ -343,7 +343,7 @@ export default {
       }).catch(err=>{
         if(err&&err.error_message){
           this.$message({
-          // message: err.error_message,
+          // message: this.$store.getters.language === 'zh'? (err.error_message_cn|| err.error_message):err.error_message,
           message:this.$store.getters.language === 'zh'?(err.error_message_cn||err.error_message):err.error_message ,
           type: 'warning'
         });

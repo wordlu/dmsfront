@@ -605,7 +605,7 @@ export default {
         this.total = res.total
       }).catch(err=>{
         this.$message({
-          message: err.error_message,
+          message: this.$store.getters.language === 'zh'? (err.error_message_cn|| err.error_message):err.error_message,
           type: 'warning'
         });
       })
@@ -619,7 +619,7 @@ export default {
       for(let i=0;i<this.label_content_listAll.length;i++){
         for(let j=0;j<arg.length;j++){
           if(this.label_content_listAll[i].id == arg[j]){
-            names.push(this.label_content_listAll[i].name)
+            names.push(this.$store.getters.language === 'zh'?this.label_content_listAll[i].name:this.label_content_listAll[i].code_name)
           }
         }
       }
@@ -638,15 +638,19 @@ export default {
       }
       this.sceneTreeProps.dialogVisible = true
     },
-    setSceneIds(ids,names,type){
+    setSceneIds(ids,names,type,code_name){
       if(type == 'scenario'){
         this.labelData.tags = ids
         this.ruleForm.tags = ids
         this.ruleForm.names = names.toString()
+        this.ruleForm.code_name = code_name.toString()
+
+
       }else{
         this.labelData.objTags = ids
         this.ruleForm.object_scene_tree_ids = ids
         this.ruleForm.objectNames = names.toString()
+        this.ruleForm.object_code_name = code_name.toString()
       }
     },
     getSFM(seconds, dateFormat = 'H:i:s') {
@@ -814,61 +818,62 @@ export default {
           type: 'success'
         });
         this.isEidet = false
-        perception_info(parseInt(this.$route.params.id)).then(res=>{
-          this.labelData = res
-          let names = [],tags=[]
-          if(this.labelData.scene_tree_ids.length !== 0){
-            this.labelData.scene_tree_ids.forEach((item,index)=>{
-              names.push(item.name)
-              tags.push(item.id)
-            })
-          }
+        // perception_info(parseInt(this.$route.params.id)).then(res=>{
+        //   this.labelData = res
+        //   let names = [],tags=[]
+        //   if(this.labelData.scene_tree_ids.length !== 0){
+        //     this.labelData.scene_tree_ids.forEach((item,index)=>{
+        //       names.push(item.name)
+        //       tags.push(item.id)
+        //     })
+        //   }
 
-          let objectNames=[],objTags=[]
-          if(this.labelData.object_scene_tree_ids.length !==0){
-            this.labelData.object_scene_tree_ids.forEach((item,index)=>{
-              objectNames.push(this.lang == 'zh'?item.name:item.code_name)
-              objTags.push(item.id)
-            })
-          }
-          this.label_content_list = res.label_content_ids
-          let label_content_ids = []
-          let label_content_names = []
-          if(this.label_content_list.length !== 0){
-            this.label_content_list.forEach((item,index)=>{
-              label_content_ids.push(item.id)
-              label_content_names.push(item.name)
-            })
-          }
-          this.labelContentProps.label_content_ids = label_content_ids
-          this.labelData.names = names
-          this.labelData.tags = tags
-          this.labelData.label_content_ids = label_content_ids
-          this.labelData.label_content_names = label_content_names.toString()
-          this.labelData.objectNames = objectNames
-          this.labelData.objTags = objTags
-          this.ruleForm = {
-            algorithm:this.labelData.algorithm,
-            desc_str: this.labelData.desc_str,
-            duration_s:this.getSFM(this.labelData.duration_s,'H:i:s'),
-            frames: parseInt(this.labelData.frames),
-            path_perception_set: this.labelData.path_perception_set,
-            path_scene_export: this.labelData.path_scene_export,
-            purpose: this.labelData.purpose,
-            register_info: this.labelData.register_info,
-            scene_tree_ids: this.labelData.scene_tree_ids,
-            set_name: this.labelData.set_name,
-            trip_ids: this.labelData.trip_ids,
-            names:this.labelData.names.toString(),
-            tags:this.labelData.tags,
-            names:names.toString(),
-            tags:tags,
-            object_scene_tree_ids:objTags,
-            objectNames:objectNames,
-            label_content_ids:label_content_ids,
-            label_content_names:label_content_names.toString()
-          }
-        })
+        //   let objectNames=[],objTags=[]
+        //   if(this.labelData.object_scene_tree_ids.length !==0){
+        //     this.labelData.object_scene_tree_ids.forEach((item,index)=>{
+        //       objectNames.push(this.lang == 'zh'?item.name:item.code_name)
+        //       objTags.push(item.id)
+        //     })
+        //   }
+        //   this.label_content_list = res.label_content_ids
+        //   let label_content_ids = []
+        //   let label_content_names = []
+        //   if(this.label_content_list.length !== 0){
+        //     this.label_content_list.forEach((item,index)=>{
+        //       label_content_ids.push(item.id)
+        //       label_content_names.push(item.name)
+        //     })
+        //   }
+        //   this.labelContentProps.label_content_ids = label_content_ids
+        //   this.labelData.names = names
+        //   this.labelData.tags = tags
+        //   this.labelData.label_content_ids = label_content_ids
+        //   this.labelData.label_content_names = label_content_names.toString()
+        //   this.labelData.objectNames = objectNames
+        //   this.labelData.objTags = objTags
+        //   this.ruleForm = {
+        //     algorithm:this.labelData.algorithm,
+        //     desc_str: this.labelData.desc_str,
+        //     duration_s:this.getSFM(this.labelData.duration_s,'H:i:s'),
+        //     frames: parseInt(this.labelData.frames),
+        //     path_perception_set: this.labelData.path_perception_set,
+        //     path_scene_export: this.labelData.path_scene_export,
+        //     purpose: this.labelData.purpose,
+        //     register_info: this.labelData.register_info,
+        //     scene_tree_ids: this.labelData.scene_tree_ids,
+        //     set_name: this.labelData.set_name,
+        //     trip_ids: this.labelData.trip_ids,
+        //     names:this.labelData.names.toString(),
+        //     tags:this.labelData.tags,
+        //     names:names.toString(),
+        //     tags:tags,
+        //     object_scene_tree_ids:objTags,
+        //     objectNames:objectNames,
+        //     label_content_ids:label_content_ids,
+        //     label_content_names:label_content_names.toString()
+        //   }
+        // })
+        this.getPsInfo()
       }).catch((err)=>{
         this.$notify({
           title: this.$store.getters.language === 'zh'?'警告':'Warning',

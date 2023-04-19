@@ -24,7 +24,7 @@
                         <el-option
                         v-for="item in Participant"
                         :key="item.participant_id"
-                        :label="item.participant_name"
+                        :label="$store.getters.language === 'zh'?(participant_name_cn||participant_name):participant_name"
                         :value="item.participant_id">
                         </el-option>
                     </el-select>
@@ -125,7 +125,7 @@
                         <el-option
                             v-for="item in Participant"
                             :key="item.participant_id"
-                            :label="item.participant_name"
+                            :label="$store.getters.language === 'zh'?(participant_name_cn||participant_name):participant_name"
                             :value="item.participant_id">
                         </el-option>
                     </el-select>

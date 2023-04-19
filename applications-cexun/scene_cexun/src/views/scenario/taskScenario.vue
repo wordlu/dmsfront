@@ -422,7 +422,7 @@ export default {
                   },
                   series: [{
                     type: 'custom',
-                    renderItem: this.renderItem,
+                    renderItem: this.type2renderItem,
                     itemStyle: {
                         opacity: 0.8
                     },
@@ -533,7 +533,7 @@ export default {
                   },
                   series: [{
                     type: 'custom',
-                    renderItem: this.renderItem,
+                    renderItem: this.type2renderItem,
                     itemStyle: {
                       opacity: 0.8
                     },

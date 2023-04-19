@@ -438,7 +438,7 @@ export default {
       }).catch(err=>{
         this.$message({
           showClose: true,
-          message: err.error_message,
+          message: this.$store.getters.language === 'zh'? (err.error_message_cn|| err.error_message):err.error_message,
           type: 'error'
         });
       })

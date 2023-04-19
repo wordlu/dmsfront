@@ -45,8 +45,13 @@
                 {{$t('aware.seconds')}}
               </div>
             </el-form-item>
-            <el-form-item :label="$t('aware.Scenario_type')">
+            <el-form-item :label="$t('aware.Scenario_type')"  v-if="$store.getters.language === 'zh'">
               <el-input v-model.trim="ruleForm.names" disabled  style="width:420px">
+                <el-button slot="append" icon="el-icon-search" @click="selectScene('scenario')"></el-button>
+              </el-input>
+            </el-form-item>
+            <el-form-item :label="$t('aware.Scenario_type')"  v-if="$store.getters.language === 'en'">
+              <el-input v-model.trim="ruleForm.code_name" disabled  style="width:420px">
                 <el-button slot="append" icon="el-icon-search" @click="selectScene('scenario')"></el-button>
               </el-input>
             </el-form-item>
@@ -219,20 +224,23 @@ export default {
       for(let i=0;i<this.label_content_list.length;i++){
         for(let j=0;j<arg.length;j++){
           if(this.label_content_list[i].id == arg[j]){
-            names.push(this.label_content_list[i].name)
+            // names.push(this.label_content_list[i].name)
+            names.push(this.$store.getters.language === 'zh'?this.label_content_list[i].name:this.label_content_list[i].code_name)
           }
         }
       }
       this.labelContentProps.label_content_ids = arg
       this.ruleForm.label_content_names = names
     },
-    setSceneIds(ids,names,type){
+    setSceneIds(ids,names,type,code_name){
       if(type == 'scenario'){
         this.ruleForm.scene_tree_ids = ids
         this.ruleForm.names = names
+        this.ruleForm.code_name = code_name
       }else{
         this.ruleForm.object_scene_tree_ids = ids
         this.ruleForm.objectNames = names
+        this.ruleForm.label_content_code_name = code_name
       }
     },
     selectChanged(){

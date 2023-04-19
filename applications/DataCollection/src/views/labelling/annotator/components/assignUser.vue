@@ -438,7 +438,7 @@ export default {
         lbl_task_assign(params).then(res=>{
           sessionStorage.removeItem('AssignTaskInfo')
           self.$message({
-            message: res.message,
+            message: this.$store.getters.language === 'zh'? (res.message_cn|| res.message):res.message,
             type: 'success'
           })
           window.close();

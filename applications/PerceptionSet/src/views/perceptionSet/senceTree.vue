@@ -140,6 +140,7 @@ export default {
       },
       checkedIds:[],
       checkedNames:[],
+      checkedcode_name:[],
       datas: {},
       zNodes: [],
       // ztree end
@@ -222,7 +223,7 @@ export default {
   },
   methods:{
     onSubmit(){
-      this.$emit('setSceneIds',this.checkedIds,this.checkedNames,this.sceneTreeProps.type)
+      this.$emit('setSceneIds',this.checkedIds,this.checkedNames,this.sceneTreeProps.type,this.checkedcode_name)
       this.sceneTreeProps.dialogVisible = false
     },
     setNocheck(arg) {
@@ -249,10 +250,11 @@ export default {
     zTreeOnCheck:function(event, treeId, treeNode) {
       var zTree = $.fn.zTree.getZTreeObj("treeDemo"),
       chengeNode = zTree.getCheckedNodes(true)
-      var checkedNames = [],checkedIds = [];
+      var checkedNames = [],checkedIds = [],checkedcode_name=[];
       for(var i = 0; i <= zTree.getCheckedNodes(true).length - 1; i++){
         checkedIds.push(zTree.getCheckedNodes(true)[i].scene_node_id);
         checkedNames.push(this.lang == 'zh'?zTree.getCheckedNodes(true)[i].name:zTree.getCheckedNodes(true)[i].code_name);
+        checkedcode_name.push(zTree.getCheckedNodes(true)[i].code_name);
       };
       this.chengeArr = []
       chengeNode.forEach(item=>{
@@ -263,6 +265,8 @@ export default {
       // this.sceneTreeProps.ids = checkedIds
       this.checkedIds = checkedIds
       this.checkedNames = checkedNames
+      this.checkedcode_name = checkedcode_name
+      // this.checkedNames = 111
     },
     handleClose(done) {
       // 确认关闭？

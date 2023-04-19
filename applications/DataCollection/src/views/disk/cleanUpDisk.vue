@@ -127,15 +127,17 @@ export default {
 			this.getDay()
 	},
 	watch:{
+
 		tabPosition(newVal,oldVal){
 			this.$notify({
 			title: this.$t('sceanrioBank.success'),
-			message: `${this.$t('new.filter')} ${
-				newVal == 'month'?'1月内':
-				newVal == 'quarter'?'1季内':
-				newVal == 'halfAyear'?'半年内':
-				newVal == 'all'?'全部':''
-			} ${this.$t('sceanrioBank.success')}`,
+      // ${newVal == 'month'?'1月内':
+			// 	newVal == 'quarter'?'1季内':
+			// 	newVal == 'halfAyear'?'半年内':
+			// 	newVal == 'all'?'全部':''}
+			message: `${this.$t('new.filter')}
+
+      ${this.$t('sceanrioBank.success')}`,
 			type: 'success'
 			});
 			this.formInline.limit = 10
@@ -173,7 +175,7 @@ export default {
 					this.$message({
 						type: 'info',
 						message: this.$t('new.undelete')
-					});          
+					});
 				});
 			}else{
 				this.$confirm(this.$t('new.You_have_not_selected_the_trip_to_delete'), this.$t('new.Tips'), {
@@ -286,7 +288,7 @@ export default {
 						this.$message({
 							type: 'info',
 							message: this.$t('new.undelete')
-						});          
+						});
 					});
 				}).catch(() => {
 					this.$message({
@@ -404,7 +406,7 @@ export default {
 		align-items: center;
 		margin: 10px 0;
 	}
-	
+
 	.el-radio-group{
 		margin-bottom: 0px!important;
 	}

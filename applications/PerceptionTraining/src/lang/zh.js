@@ -472,7 +472,7 @@ export default {
     Description:"描述",
     Test_set:"测试集",
     Parameter_file:"参数文件",
-    Parameter_range:"参数范围",
+    Parameter_range:"参数范围/纯文本",
     Parameter_range_cannot_be_empty:"参数范围不能为空",
     Parameter_range_type_error:"参数范围类型错误",
     file:"文件",

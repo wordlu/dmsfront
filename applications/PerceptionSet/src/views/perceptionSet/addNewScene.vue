@@ -38,8 +38,13 @@
                 {{$t('aware.seconds')}}
               </div>
             </el-form-item>
-            <el-form-item :label="$t('sceanrioBank.scenarioType')" prop="names">
+            <el-form-item :label="$t('sceanrioBank.scenarioType')" prop="names"  v-if="$store.getters.language === 'zh'">
               <el-input v-model.trim="ruleForm.names" ref="sceneInput" disabled style="width:420px">
+                <el-button slot="append" icon="el-icon-search" @click="selectScene()"></el-button>
+              </el-input>
+            </el-form-item>
+            <el-form-item :label="$t('sceanrioBank.scenarioType')" prop="names"  v-if="$store.getters.language === 'en'">
+              <el-input v-model.trim="ruleForm.code_name" ref="sceneInput" disabled style="width:420px" >
                 <el-button slot="append" icon="el-icon-search" @click="selectScene()"></el-button>
               </el-input>
             </el-form-item>
@@ -115,7 +120,7 @@ export default {
             }
           },
           trigger: "blur"
-        }]        
+        }]
       },
       set_purposeList:[],
       set_algorithmList:[],
@@ -203,16 +208,20 @@ export default {
       for(let i=0;i<this.label_content_list.length;i++){
         for(let j=0;j<arg.length;j++){
           if(this.label_content_list[i].id == arg[j]){
-            names.push(this.label_content_list[i].name)
+            // names.push(this.label_content_list[i].name)
+            names.push(this.$store.getters.language === 'zh'?this.label_content_list[i].name:this.label_content_list[i].code_name)
           }
         }
       }
       this.labelContentProps.label_content_ids = arg
       this.ruleForm.label_content_names = names
     },
-    setSceneIds(ids,names){
+
+    setSceneIds(ids,names,type,code_name){
       this.ruleForm.tags = ids
       this.ruleForm.names = names.toString()
+      this.ruleForm.code_name = code_name.toString()
+
       this.$refs.sceneInput.focus();
       this.$refs.sceneInput.blur();
       this.sceneTreeProps.ids = ids
@@ -262,7 +271,7 @@ export default {
           this.ruleForm.perception_set_id = this.addNewSceneProps.perception_set_id
           this.ruleForm.duration_s = this.formatHMStoS(this.ruleForm)
           this.ruleForm.scene_tree_ids = this.ruleForm.tags
-          if(this.ruleForm.scene_id == ''){    
+          if(this.ruleForm.scene_id == ''){
             this.ruleForm.scene_id = null
           }
           if(this.ruleForm.trip_id == ''){

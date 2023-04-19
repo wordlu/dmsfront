@@ -270,7 +270,7 @@ export default {
         // console.log(res);
         this.ImportCSVPorps.dialogVisible = false
         this.$message({
-          message: res.results,
+          message:this.$store.getters.language === 'zh'?(res.results_cn||res.results):res.results ,
           type: 'success'
         });
         // 2022.10。27浩东增加切包错误 warnings message
