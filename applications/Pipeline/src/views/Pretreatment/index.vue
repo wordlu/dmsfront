@@ -456,7 +456,9 @@ export default {
         // })
         // console.log(res);
         let name = task_id+task_step+'.log'
-        let log_url = process.env.VUE_APP_BASE_API+'/ld_pipeline_statics/'+res.log_path
+        // 针对新登录兼容老系统site1 site2
+        let log_url = (process.env.VUE_APP_BASE_API == '/site1' || process.env.VUE_APP_BASE_API == '/site2' ? process.env.VUE_APP_BASE_API :'')+'/ld_pipeline_statics/'+res.log_path
+
         const a = document.createElement('a')
         // 这里是将url转成blob地址，
         fetch(log_url).then(res => res.blob()).then(blob => { // 将链接地址字符内容转变成blob地址
