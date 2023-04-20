@@ -17,7 +17,8 @@
                     {{$t('new.TaggingUser')}}
                 </template>
                 <span v-if="!updateStatus">
-                    {{ rowInfo.recorder_name }}
+                    <!-- {{ rowInfo.recorder_name }} -->
+                    {{  $store.getters.language === 'zh'?rowInfo.recorder_name_cn:rowInfo.recorder_name  }}
                 </span>
                 <span v-else>
                     <el-select v-model="ruleForm.recorder_id"  :clearable="true" @clear="ruleForm.recorder_id=null" size="mini">
@@ -118,7 +119,8 @@
                 </template>
 
                 <span v-if="!updateStatus">
-                    {{ rowInfo.driver_name }}
+                    <!-- {{ rowInfo.driver_name }} -->
+                    {{  $store.getters.language === 'zh'?rowInfo.driver_name_cn:rowInfo.driver_name  }}
                 </span>
                 <span v-else>
                     <el-select v-model="ruleForm.driver_id"  :clearable="true" @clear="ruleForm.driver_id=null" size="mini">

@@ -203,7 +203,8 @@
               {{$t('new.driver_id')}}
             </template>
             <span v-if="!isEidet">
-              {{labelData.driver_name}}
+              <!-- {{labelData.driver_name}} -->
+              {{  $store.getters.language === 'zh'?labelData.driver_name_cn:labelData.driver_name  }}
             </span>
             <el-select v-model="ruleForm.driver"  :clearable="true" @clear="ruleForm.driver=null" size="mini" v-else>
               <el-option
@@ -234,7 +235,8 @@
               {{$t('new.TaggingUser')}}
             </template>
             <span v-if="!isEidet">
-              {{labelData.recorder_name}}
+              <!-- {{labelData.recorder_name}} -->
+              {{  $store.getters.language === 'zh'?labelData.recorder_name_cn:labelData.recorder_name  }}
             </span>
             <el-select v-model="ruleForm.recorder" :clearable="true" @clear="ruleForm.recorder=null" size="mini" v-else>
                 <el-option
