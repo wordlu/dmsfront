@@ -324,11 +324,11 @@ export default {
 
     this.updateScreenHeight();
     window.addEventListener("resize", this.updateScreenHeight);
-    this.timer = setInterval(() => {
-      this.screenHeight++;
+    this.timer = setTimeout(() => {
+      // this.screenHeight++;
+      this.screenHeight = window.innerHeight-41;
       console.log(this.screenHeight);
-    }, 0);
-
+    }, 1000);
   },
   destroyed() {
     window.removeEventListener("resize", this.updateScreenHeight);
@@ -337,7 +337,6 @@ export default {
   methods:{
     updateScreenHeight() {
       console.log(this.screenHeight);
-
       this.screenHeight = window.innerHeight-40;
 
     },
@@ -642,7 +641,7 @@ export default {
       getRoute_key_map().then(res=>{
         // console.log(res.route_to_key_list,111);
         res.route_to_key_list.forEach((v, i) => {
-          console.log(i,res.route_to_key_list.length-1,'11');
+          // console.log(i,res.route_to_key_list.length-1,'11');
           if (url.split("pipelineManage/")[1] ==v.router_name) {
 
             console.log(v.pipeline_key,'v.pipeline_key');
