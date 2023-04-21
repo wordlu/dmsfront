@@ -26,6 +26,13 @@
             width="100">
           </el-table-column>
           <el-table-column
+            label="公司"
+            width="180">
+            <template slot-scope="scope">
+              <!-- {{ scope.row.creater.account }} -->
+            </template>
+          </el-table-column>
+          <el-table-column
             prop="name"
             label="名称"
             width="180">
@@ -59,7 +66,7 @@
           @size-change="handleSizeChange"
           @current-change="handleCurrentChange"
           :current-page="currentPage"
-          :page-sizes="[50]"
+          :page-sizes="[100]"
           :page-size="formInline.limit"
           layout="total, sizes, prev, pager, next, jumper"
           :total="total">
