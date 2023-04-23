@@ -4,7 +4,7 @@
       <div slot="header" class="clearfix">
         <!-- <span>用户列表</span> -->
         <span>{{$t('home.userList')}}</span>
-        <span style="padding-left:20px">{{$t('home.userList')}}</span>
+        <!-- <span style="padding-left:20px">{{$t('home.userList')}}</span> -->
 
         <!-- 公司名：
         姓名:
@@ -34,7 +34,7 @@
             type="selection"
             width="55">
           </el-table-column>
-          <!-- 姓名 -->
+          <!-- 公司 -->
           <el-table-column
             :label="'公司'"
             width="150">
@@ -150,7 +150,7 @@ export default {
       tableHeight:44.1 * 16,
       currentPage:1,
       formInline:{
-        limit: 50,
+        limit: 100,
         offset: 0,
         sort:'id-'
       },

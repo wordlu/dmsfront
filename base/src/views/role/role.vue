@@ -9,9 +9,10 @@
           <el-button size="mini" type="danger" @click="deleteRoles" plain>删 除</el-button>
           <el-button size="mini" type="success" @click="addNewRole">新 增</el-button>
         </div>
+        <!--  :height="tableHeight" -->
         <el-table
           :data="tableData"
-          :height="tableHeight"
+
           border
           :header-cell-style="{ background: '#eef1f6', color: '#606266' }"
           @selection-change="handleSelectionChange"
@@ -90,7 +91,7 @@ export default {
       tableHeight:44.1 * 16,
       currentPage:1,
       formInline:{
-        limit: 50,
+        limit: 100,
         offset: 0
       },
       total:0,
