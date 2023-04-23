@@ -9,7 +9,7 @@ class api extends ResultModel{
   }
   /**
    * @param { get , post , delete , patch  } 基础查询
-   * @param { getRelated , postRelated , patchRelated , deleteRelated } 关联查询 relationship 
+   * @param { getRelated , postRelated , patchRelated , deleteRelated } 关联查询 relationship
    */
   //通用查询
   async query(module,params){
@@ -21,7 +21,7 @@ class api extends ResultModel{
           data:res._jv.json.data,
           meta:res._jv.json.meta?res._jv.json.meta:{}
         }
-        resolve(result) 
+        resolve(result)
       }).catch(error=>{
         errors(error)
       })
@@ -34,7 +34,7 @@ class api extends ResultModel{
       await store.dispatch(`jv/get`,module)
       .then(res=>{
         let result = this.setFindAllResult(res);
-        resolve(result) 
+        resolve(result)
       }).catch(error=>{
         errors(error)
       })
@@ -86,7 +86,7 @@ class api extends ResultModel{
       await store.dispatch(`curd/get`,module)
       .then(res=>{
         let result = this.setFindAllResult(res);
-        resolve(result) 
+        resolve(result)
       }).catch(error=>{
         errors(error)
       })
@@ -130,7 +130,7 @@ class api extends ResultModel{
         errors(error)
       })
     })
-  } 
+  }
   // link 查询
   async link(link){
     await store.dispatch(`jv/get`,link.self)
@@ -159,7 +159,7 @@ class api extends ResultModel{
     })
 	}
   // getRolePages获取对应权限的页面信息
-  async getRolePages(module,Related,ego_roles,update_roles,client_id,Related){
+  async getRolePages(module,ego_roles,update_roles,client_id,Related){
     return new Promise(async (resolve,rejecet)=>{
       let option = Related?'curd/get':`curd/get`
       let RelatedUrl="";
