@@ -17,7 +17,7 @@
                     </el-select>
                 </el-form-item>
                 <el-form-item label="登录ID" prop="account" required>
-                    <el-input v-model.trim="ruleForm.account"></el-input>
+                    <el-input v-model.trim="ruleForm.account" disabled></el-input>
                 </el-form-item>
                 <el-form-item
                     prop="email"

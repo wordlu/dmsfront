@@ -1,13 +1,14 @@
 {
   "name": "dm",
-  "version": "2023.0418.1681800649164",
+  "version": "2023.0419.1681898163728",
   "description": "A magical vue admin. An out-of-box UI solution for enterprise applications. Newest development stack of vue. Lots of awesome features",
   "author": " <xin.he@liangdao.ai>",
   "license": "MIT",
   "scripts": {
     "dev": "vue-cli-service serve --mode development",
+    "build:app": "vue-cli-service build --mode applications",
     "build:CarEnd": "vue-cli-service build --mode CarEnd",
-    "build:FieldEnd": "vue-cli-service build  --mode FieldEnd",
+    "build:FieldEnd": "vue-cli-service build --mode FieldEnd",
     "build:prod": "vue-cli-service build",
     "build:stage": "vue-cli-service build --mode staging",
     "preview": "node build/index.js --preview",

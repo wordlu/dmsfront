@@ -18,6 +18,9 @@
       <el-dropdown-item :disabled="language==='en'" command="en">
         English
       </el-dropdown-item>
+      <!-- <el-dropdown-item :disabled="language==='es'" command="es">
+        Español
+      </el-dropdown-item> -->
       <el-dropdown-item :disabled="language==='ja'" command="ja">
         日本語
       </el-dropdown-item>
@@ -53,7 +56,7 @@ export default {
       this.saveLanguageInfo(lang,message)
     },
     saveLanguageInfo(lang,message){
-      this.$i18n.loclae = lang
+      this.$i18n.locale = lang
       this.$store.dispatch('app/setLanguage', lang)
       actions.setGlobalState({msg:lang});
       this.$message({

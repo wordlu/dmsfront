@@ -103,12 +103,19 @@ export const asyncRoutes = [
   // 404 page must be placed at the end !!!
   { path: '*',  redirect: '/404', hidden: true }
 ]
-console.log(process.env.VUE_APP_BASE_API,'process.env.VUE_APP_BASE_API')
+
+let baseU
+if (process.env.VUE_APP_BASE_API =='/site1'||process.env.VUE_APP_BASE_API =='/site2') {
+  baseU = window.__POWERED_BY_QIANKUN__ ? `${process.env.VUE_APP_BASE_API}/project/` : '/Version_FrontEnd/'
+}else{
+  baseU = window.__POWERED_BY_QIANKUN__ ? `/project/` : '/project/'
+}
+
 const createRouter = () => new Router({
   mode: 'history', // require service support
   scrollBehavior: () => ({ y: 0 }),
-  base: window.__POWERED_BY_QIANKUN__ ? `${process.env.VUE_APP_BASE_API}/project/` : '/Version_FrontEnd/',
-  routes: constantRoutes
+  base: baseU,
+  routes: constantRoutes,
 })
 
 const router = createRouter()

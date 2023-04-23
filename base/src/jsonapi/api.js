@@ -1,26 +1,40 @@
 import store from '@/store'
 import { errors } from './error'
 import { setQuery } from './lib'
+import ResultModel from './ResultModel'
 
-class api{
+class api extends ResultModel{
+  constructor(props){
+    super(props);
+  }
   /**
    * @param { get , post , delete , patch  } 基础查询
-   * @param { getRelated , postRelated , patchRelated , deleteRelated } 关联查询 relationship 
+   * @param { getRelated , postRelated , patchRelated , deleteRelated } 关联查询 relationship
    */
+  //通用查询
+  async query(module,params){
+    return new Promise(async (resolve,rejecet)=>{
+      module = setQuery(module,params)
+      await store.dispatch(`jv/get`,module)
+      .then(res=>{
+        let result = {
+          data:res._jv.json.data,
+          meta:res._jv.json.meta?res._jv.json.meta:{}
+        }
+        resolve(result)
+      }).catch(error=>{
+        errors(error)
+      })
+    })
+	}
   //查询列表
   async findAll(module,params){
     return new Promise(async (resolve,rejecet)=>{
       module = setQuery(module,params)
       await store.dispatch(`jv/get`,module)
       .then(res=>{
-        let result = {
-          data:[],
-          count:res._jv.json.meta.pagination.count
-        }
-        res._jv.json.data.forEach(async (item,index)=>{
-          await result.data.push(item.attributes)
-        })
-        resolve(result) 
+        let result = this.setFindAllResult(res);
+        resolve(result)
       }).catch(error=>{
         errors(error)
       })
@@ -45,13 +59,34 @@ class api{
       })
     })
 	}
-  //单个查询 - 车辆详情
+  //精准查询
   async findItem(module,id,Related){
     return new Promise(async (resolve,rejecet)=>{
-      let option = Related?'jv/getRelated':`jv/get`
-      await store.dispatch(option,Related?`${module}/${id}/Related`:`${module}/${id}`)
+      let option = Related?'jv/get':`jv/get`
+      let RelatedUrl="";
+      if(Related){
+        for(let i=0;i<Related.length;i++){
+          RelatedUrl+=`/${Related[i]}`
+        }
+      }
+      await store.dispatch(option,Related?`${module}/${id}${RelatedUrl}`:`${module}/${id}`)
       .then(res=>{
-        resolve(res)
+        console.log(res._jv.json.data,'res._jv.json.data')
+        resolve(res._jv.json.data)
+      }).catch(error=>{
+        console.log(error,'jsonapi报错了')
+        errors(error)
+      })
+    })
+	}
+  //查询列表
+  async findclient(module,params){
+    return new Promise(async (resolve,rejecet)=>{
+      module = setQuery(module,params)
+      await store.dispatch(`curd/get`,module)
+      .then(res=>{
+        let result = this.setFindAllResult(res);
+        resolve(result)
       }).catch(error=>{
         errors(error)
       })
@@ -95,7 +130,52 @@ class api{
         errors(error)
       })
     })
-  } 
+  }
+  // link 查询
+  async link(link){
+    await store.dispatch(`jv/get`,link.self)
+    .then(res=>{
+      resolve(res)
+    }).catch(error=>{
+      errors(error)
+    })
+  }
+  // 获取前端配置文件
+  async findConfig(module,id,Related,roles){
+    return new Promise(async (resolve,rejecet)=>{
+      let option = Related?'curd/get':`curd/get`
+      let RelatedUrl="";
+      if(Related){
+        for(let i=0;i<Related.length;i++){
+          RelatedUrl+=`/${Related[i]}`
+        }
+      }
+      await store.dispatch(option,Related?`${module}/${id}${RelatedUrl}?role_ids=${roles}`:`${module}/${id}?role_ids=${roles}`)
+      .then(res=>{
+        resolve(res._jv.json.data)
+      }).catch(error=>{
+        errors(error)
+      })
+    })
+	}
+  // getRolePages获取对应权限的页面信息
+  async getRolePages(module,ego_roles,update_roles,client_id,Related){
+    return new Promise(async (resolve,rejecet)=>{
+      let option = Related?'curd/get':`curd/get`
+      let RelatedUrl="";
+      if(Related){
+        for(let i=0;i<Related.length;i++){
+          RelatedUrl+=`/${Related[i]}`
+        }
+      }
+      await store.dispatch(option,`${module}/${id}${RelatedUrl}?role_ids=${ego_roles}&modify_role_id=${update_roles}&client_id=${client_id}`)
+      .then(res=>{
+        resolve(res._jv.json.data)
+      }).catch(error=>{
+        errors(error)
+      })
+    })
+	}
 }
 
 const apiModules = new api();
