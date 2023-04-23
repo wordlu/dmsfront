@@ -55,8 +55,8 @@ module.exports = {
     },
     proxy: {
       '/api': {
-        // target: 'http://zhulu.dms.liangdao.ai.10.86.14.200.nip.io',
-        target: 'http://zhulu.liangdao.ai/',
+        target: 'http://zhulu.dms.liangdao.ai.10.86.14.200.nip.io',
+        // target: 'http://zhulu.liangdao.ai/',
         changeOrigin: true,
         ws: true,
         pathRewrite:{

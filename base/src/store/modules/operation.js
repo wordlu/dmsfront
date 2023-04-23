@@ -23,11 +23,11 @@ const state = {
   registerMicroApps:[
     {
       name: "dm",
-      entry: "http://localhost:9527/DataCollection_FrontEnd/",
+      entry: "http://localhost:9528/DataCollection_FrontEnd/",
       container: "#Appmicro",
       activeRule: "/DataCollection_FrontEnd",
       props:{
-  
+
       }
     },
     {
@@ -36,7 +36,7 @@ const state = {
       container: "#Appmicro",
       activeRule: "/ps",
       props:{
-  
+
       }
     },
     {
@@ -52,7 +52,7 @@ const state = {
         '/sm/sceneReview'
       ],
       props:{
-  
+
       }
     },
     {
@@ -62,7 +62,7 @@ const state = {
       container: "#Appmicro",
       activeRule: ["/kpi"],
       props:{
-  
+
       }
     },
     {
@@ -71,7 +71,7 @@ const state = {
       container: "#Appmicro",
       activeRule: ["/pt"],
       props:{
-  
+
       }
     },
     {
@@ -80,7 +80,7 @@ const state = {
       container: "#Appmicro",
       activeRule: "/sm/pipelineManage/cexunPipelineList",
       props:{
-  
+
       }
     },
     {
@@ -91,7 +91,7 @@ const state = {
       defaultRule:'/sm/pipelineManage',
       activeRule: ["/sm/pipelineManage/roadList","/sm/pipelineManage/InnovizList","/sm/pipelineManage/h7List"],
       props:{
-  
+
       }
     },
     {
@@ -100,7 +100,7 @@ const state = {
       container: "#Appmicro",
       activeRule: ["/project/versionManage"],
       props:{
-  
+
       }
     }
   ],
@@ -204,11 +204,11 @@ const actions = {
   },
   // user logout
   logout({ commit, state, dispatch }) {
-    return new Promise((resolve, reject) => {   
+    return new Promise((resolve, reject) => {
       Cookies.remove('Token')
       Cookies.remove('refresh_token')
       Cookies.remove('systemId')
-      Cookies.remove('roles')   
+      Cookies.remove('roles')
     resolve('logout')
     })
   },
@@ -294,7 +294,7 @@ const actions = {
           }else{
             setApps[i].entry = "/apps" + micro_app[i].entry;
           }
-          
+
           setApps[i].proxy = micro_app[i].proxy;
           setApps[i].container = "#Appmicro";
           setApps[i].activeRule = await setRouterPrefix(micro_app[i].menu,micro_app[i].router_prefix);
@@ -317,7 +317,7 @@ const actions = {
           for(let i=0;i<menu.length;i++){
             let tmp ={
               path:`/${appName}/${menu[i].menu_code}`,
-              meta: { 
+              meta: {
                 title: menu[i].menu_code,
                 icon: menu[i].menu_code
               },
@@ -364,7 +364,7 @@ const actions = {
   },
   setMicroApps({ commit, dispatch },setApps){
     return new Promise(async resolve => {
-      
+
     })
   },
   //获取子应用的返回值
