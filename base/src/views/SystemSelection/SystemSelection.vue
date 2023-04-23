@@ -1,34 +1,16 @@
 <template>
   <div id="SystemSelection">
-    <!-- <img class="SystemSelection-background" src="@/assets/b_5d7f4e3651282.png" alt=""> -->
-    <el-card shadow="hover">
-      <div class="SystemHeader">
-        车端系统
-      </div>
-      <!-- backSystem. -->
-      <div class="backSystem" @click="openSystem(1)">
-        <svg-icon class-name="international-icon" icon-class="backSystem" style="font-size:36px"/>
-      </div>
-    </el-card>
-
-    <el-card shadow="hover" style="margin-left:20px">
-      <div class="SystemHeader">
-        场端系统
-      </div>
-      <div class="backSystem" @click="openSystem(2)">
-        <svg-icon class-name="international-icon" icon-class="backSystem" style="font-size:36px"/>
-      </div>
-    </el-card>
+    
   </div>
 </template>
 
 <script>
 export default {
-    methods:{
-        openSystem(System_id){
-            console.log(System_id)
-            this.$router.push({path:'/home'})
-        }
+  created(){
+    
+  },
+  methods:{
+    
   }
 }
 </script>
@@ -42,6 +24,7 @@ export default {
     align-items: center;
     position: relative;
     overflow: hidden;
+    background: rgba($color: rgb(2, 0, 15), $alpha: .8);
     .SystemSelection-background{
         position: absolute;
         top: 50%;

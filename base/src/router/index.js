@@ -23,11 +23,6 @@ export const constantRoutes = [
     hidden: true
   },
   {
-    path: '/auth-redirect',
-    component: () => import('@/views/login/auth-redirect'),
-    hidden: true
-  },
-  {
     path: '/404',
     component: () => import('@/views/error-page/404'),
     hidden: true
@@ -93,6 +88,39 @@ export const constantRoutes = [
       },
       {
         path: '/main/user/permissionRoleManage/permissions',
+        component: () => import('@/views/permissions/permissions'),
+        name: 'permissions',
+        meta: { title: 'permissions', icon: 'home', affix: false }
+      }
+    ]
+  },
+  {
+    path:'/base',
+    component: Layout,
+    redirect: '/base/permissionRoleManage/user',
+    hidden:true,
+    children: [
+      {
+        path: '/base/permissionRoleManage/user',
+        component: () => import('@/views/user/user'),
+        name: 'user',
+        meta: { title: 'user', icon: 'home', affix: false }
+      },
+      {
+        path: '/base/permissionRoleManage/role',
+        component: () => import('@/views/role/role'),
+        name: 'role',
+        meta: { title: 'role', icon: 'home', affix: false }
+      },
+      {
+        path: '/base/permissionRoleManage/roleInfo/:id',
+        component: () => import('@/views/role/roleInfo'),
+        name: 'roleInfo',
+        hidden:true,
+        meta: { title: 'roleDetail', icon: 'home', affix: false }
+      },
+      {
+        path: '/base/user/permissionRoleManage/permissions',
         component: () => import('@/views/permissions/permissions'),
         name: 'permissions',
         meta: { title: 'permissions', icon: 'home', affix: false }

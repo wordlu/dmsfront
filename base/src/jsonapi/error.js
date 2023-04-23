@@ -2,6 +2,7 @@ import { Message , Notification } from 'element-ui'
 
 // API error
 export function errors(error){
+  console.log(error,'error')
   if (error.errors) {
     if(error.errors.length == 1){
       Message({

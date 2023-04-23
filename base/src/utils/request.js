@@ -39,12 +39,23 @@ service.interceptors.response.use(
       return res
     }
     // if the custom code is not 1000, it is judged as an error.
-
   },
   async(error) => {
     const res = (error.response || {}).data || {};
     const message = res.code ? res.message : error.message;
-     console.log('err:' + error) // for debug
+    console.log(res,'error')
+    if(res.error_code == 400){
+      MessageBox.alert(res.error_message.indexOf("for key 'email'")!=-1?'该账户邮箱存在重复注册，请联系管理员解决':res.error_message, '登录提示', {
+        confirmButtonText: '确定'
+      });
+    }else if(res.error_code == 409){
+      MessageBox.alert(res.errorMessage == "User exists with same username"?'该用户名已存在':res.error_message, '冲突提示', {
+        confirmButtonText: '确定'
+      });
+    }else{
+      Message.error(res.errorMessage?res.errorMessage:res.error_message)
+    }
+
     if(error == 'Error: Request failed with status code 401'){
       if(Cookies.get('refresh_token')){
         await store.dispatch('operation/resetToken',Cookies.get('refresh_token')).then(() => {
@@ -61,6 +72,20 @@ service.interceptors.response.use(
           }
         });
       }
+    }else if(error == 'Error: Request failed with status code 403'){
+      MessageBox.alert('该账户未分配权限，请联系管理员', '权限分配', {
+        confirmButtonText: '确定',
+        callback: action => {
+          store.dispatch('operation/logout').then(() => {
+            
+            // location.reload()
+            // resetTokenExpire = 0
+          })
+          if(process.env.NODE_ENV !== "development"){
+            location.href = `http://keycloak.liangdao.ai.10.86.14.200.nip.io/auth/realms/ld-user/protocol/openid-connect/logout?redirect_uri=http://${location.host.split('.')[0]}.dms.liangdao.ai.10.86.14.200.nip.io`
+          }
+        }
+      });
     }
     // return handleResponseError(res, message);
     return Promise.reject(res,message)
