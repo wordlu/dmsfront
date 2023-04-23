@@ -53,7 +53,7 @@ export default {
       this.saveLanguageInfo(lang,message)
     },
     saveLanguageInfo(lang,message){
-      this.$i18n.loclae = lang
+      this.$i18n.locale = lang
       this.$store.dispatch('app/setLanguage', lang)
       actions.setGlobalState({msg:lang});
       this.$message({
