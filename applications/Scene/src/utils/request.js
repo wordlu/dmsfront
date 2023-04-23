@@ -8,8 +8,6 @@ let resetTokenExpire = 0
 
 // create an axios instance
 const service = axios.create({
-  baseURL: process.env.VUE_APP_BASE_API, // url = base url + request url
-  // baseURL:'/site1',
   withCredentials: true, // send cookies when cross-domain requests
   timeout: 50000 // request timeout
 });
@@ -17,7 +15,6 @@ const service = axios.create({
 service.interceptors.request.use(
   config => {
     let token = Cookies.get("Token");
-    config.baseURL = process.env.VUE_APP_BASE_API
     if (token) {
       config.headers.Authorization = token;
     }

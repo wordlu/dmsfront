@@ -26,7 +26,6 @@ const month = time.getMonth() + 1 < 10 ? "0" + (time.getMonth() + 1) : time.getM
 const day = time.getDate() < 10 ? "0" + time.getDate() : time.getDate();
 
 const version = `${year}.${month}${day}.${new Date().getTime()}`
-console.log(process.env.VUE_APP_BASE_API,'process.env.VUE_APP_BASE_API')
 // All configuration item explanations can be find in https://cli.vuejs.org/config/
 module.exports = {
   /**

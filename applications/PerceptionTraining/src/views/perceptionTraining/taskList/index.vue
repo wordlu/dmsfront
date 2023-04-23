@@ -184,7 +184,13 @@ export default {
   },
   methods: {
     downloadJson(path,id){
-      let jsonPath = process.env.VUE_APP_BASE_API+'/'+path
+      let jsonPath;
+      if(process.env.VUE_APP_BASE_API == '/site1' || process.env.VUE_APP_BASE_API == '/site2'){
+        jsonPath = process.env.VUE_APP_BASE_API+'/'+path
+      }else{
+        jsonPath = '/'+path
+      }
+      
       const a = document.createElement('a')
       fetch(jsonPath).then(res => res.blob()).then(blob => {
         a.href = URL.createObjectURL(blob)
@@ -333,8 +339,13 @@ export default {
     DownloadFile(row) {
       // pdf文件名
       let name = row.computing_task_id+'.bag'
-      let report_add = process.env.VUE_APP_BASE_API+'/ld_kpi_algorithm_statics' +row.algorithm_result_path
-      console.log(report_add);
+      let report_add
+      if(process.env.VUE_APP_BASE_API == "/site1" || process.env.VUE_APP_BASE_API == "/site2"){
+        report_add = process.env.VUE_APP_BASE_API+'/ld_kpi_algorithm_statics' +row.algorithm_result_path
+      }else{
+        report_add = process.env.VUE_APP_BASE_API+'/ld_kpi_algorithm_statics' +row.algorithm_result_path
+      }
+      
       const a = document.createElement('a')
       // 这里是将url转成blob地址，
       fetch(report_add).then(res => res.blob()).then(blob => { // 将链接地址字符内容转变成blob地址
@@ -348,7 +359,13 @@ export default {
     DownloadLog2(row) {
       // log文件名
       let name = row.computing_task_id+'.log'
-      let log_url = process.env.VUE_APP_BASE_API+'/'+row.log_path
+      let log_url;
+      if(process.env.VUE_APP_BASE_API == "/site1" || process.env.VUE_APP_BASE_API == "/site2"){
+        log_url = process.env.VUE_APP_BASE_API+'/'+row.log_path
+      }else{
+        log_url = process.env.VUE_APP_BASE_API+'/'+row.log_path
+      }
+      
       const a = document.createElement('a')
       // 这里是将url转成blob地址，
       fetch(log_url).then(res => res.blob()).then(blob => { // 将链接地址字符内容转变成blob地址
