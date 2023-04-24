@@ -151,7 +151,7 @@ let baseU
 if (process.env.VUE_APP_BASE_API =='/site1'||process.env.VUE_APP_BASE_API =='/site2') {
   baseU =  window.__POWERED_BY_QIANKUN__ ? `${process.env.VUE_APP_BASE_API}/sm/` : '/Scene_FrontEnd/'
 }else{
-  baseU = window.__POWERED_BY_QIANKUN__ ? `/sm/` : '',
+  baseU = window.__POWERED_BY_QIANKUN__ ? `/sm/` : ''
 }
 
 const createRouter = () => new Router({
