@@ -324,11 +324,11 @@ export default {
 
     this.updateScreenHeight();
     window.addEventListener("resize", this.updateScreenHeight);
-    this.timer = setInterval(() => {
-      this.screenHeight++;
+    this.timer = setTimeout(() => {
+      // this.screenHeight++;
+      this.screenHeight = window.innerHeight-41;
       console.log(this.screenHeight);
-    }, 0);
-
+    }, 1000);
   },
   destroyed() {
     window.removeEventListener("resize", this.updateScreenHeight);
@@ -337,7 +337,6 @@ export default {
   methods:{
     updateScreenHeight() {
       console.log(this.screenHeight);
-
       this.screenHeight = window.innerHeight-40;
 
     },
@@ -457,7 +456,9 @@ export default {
         // })
         // console.log(res);
         let name = task_id+task_step+'.log'
-        let log_url = process.env.VUE_APP_BASE_API+'/ld_pipeline_statics/'+res.log_path
+        // 针对新登录兼容老系统site1 site2
+        let log_url = (process.env.VUE_APP_BASE_API == '/site1' || process.env.VUE_APP_BASE_API == '/site2' ? process.env.VUE_APP_BASE_API :'')+'/ld_pipeline_statics/'+res.log_path
+
         const a = document.createElement('a')
         // 这里是将url转成blob地址，
         fetch(log_url).then(res => res.blob()).then(blob => { // 将链接地址字符内容转变成blob地址
@@ -642,7 +643,7 @@ export default {
       getRoute_key_map().then(res=>{
         // console.log(res.route_to_key_list,111);
         res.route_to_key_list.forEach((v, i) => {
-          console.log(i,res.route_to_key_list.length-1,'11');
+          // console.log(i,res.route_to_key_list.length-1,'11');
           if (url.split("pipelineManage/")[1] ==v.router_name) {
 
             console.log(v.pipeline_key,'v.pipeline_key');

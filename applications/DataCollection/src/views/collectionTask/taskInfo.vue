@@ -17,14 +17,15 @@
                     {{$t('new.TaggingUser')}}
                 </template>
                 <span v-if="!updateStatus">
-                    {{ rowInfo.recorder_name }}
+                    <!-- {{ rowInfo.recorder_name }} -->
+                    {{  $store.getters.language === 'zh'?rowInfo.recorder_name_cn:rowInfo.recorder_name  }}
                 </span>
                 <span v-else>
                     <el-select v-model="ruleForm.recorder_id"  :clearable="true" @clear="ruleForm.recorder_id=null" size="mini">
                         <el-option
                         v-for="item in Participant"
                         :key="item.participant_id"
-                        :label="$store.getters.language === 'zh'?(participant_name_cn||participant_name):participant_name"
+                        :label="$store.getters.language === 'zh'?(item.participant_name_cn||item.participant_name):item.participant_name"
                         :value="item.participant_id">
                         </el-option>
                     </el-select>
@@ -118,14 +119,15 @@
                 </template>
 
                 <span v-if="!updateStatus">
-                    {{ rowInfo.driver_name }}
+                    <!-- {{ rowInfo.driver_name }} -->
+                    {{  $store.getters.language === 'zh'?rowInfo.driver_name_cn:rowInfo.driver_name  }}
                 </span>
                 <span v-else>
                     <el-select v-model="ruleForm.driver_id"  :clearable="true" @clear="ruleForm.driver_id=null" size="mini">
                         <el-option
                             v-for="item in Participant"
                             :key="item.participant_id"
-                            :label="$store.getters.language === 'zh'?(participant_name_cn||participant_name):participant_name"
+                            :label="$store.getters.language === 'zh'?(item.participant_name_cn||item.participant_name):item.participant_name"
                             :value="item.participant_id">
                         </el-option>
                     </el-select>

@@ -4,7 +4,14 @@
       <div slot="header" class="clearfix">
         <!-- <span>用户列表</span> -->
         <span>{{$t('home.userList')}}</span>
+        <!-- <span style="padding-left:20px">{{$t('home.userList')}}</span> -->
+
+        <!-- 公司名：
+        姓名:
+        搜索
+        <el-button size="mini" @click="" type="primary">搜素</el-button> -->
       </div>
+
       <div>
         <div style="padding:10px">
           <el-button size="mini" type="danger" @click="deleteUsers">
@@ -14,9 +21,10 @@
           <el-button size="mini" @click="updateUserinfoFunction" type="primary"> {{$t('edit')}}</el-button>
           <el-button size="mini" @click="addnewUserFunction" type="success"> {{$t('add')}}</el-button>
         </div>
+        <!--  :height="tableHeight" -->
         <el-table
           :data="tableData"
-          :height="tableHeight"
+
           border
           :header-cell-style="{ background: '#eef1f6', color: '#606266' }"
           @selection-change="handleSelectionChange"
@@ -25,6 +33,15 @@
           fixed="left"
             type="selection"
             width="55">
+          </el-table-column>
+          <!-- 公司 -->
+          <el-table-column
+            :label="'公司'"
+            width="150">
+            <template slot-scope="scope">
+              <!-- {{scope.row.name	}} -->
+              <!-- <el-link @click="openroleInfo(scope.row.id)" type="primary">{{ scope.row.name }}</el-link> -->
+            </template>
           </el-table-column>
           <!-- 姓名 -->
           <el-table-column
@@ -38,7 +55,7 @@
           <!-- 部门 -->
           <el-table-column
           :label="$t('department')"
-            width="180">
+            width="140">
             <template slot-scope="scope">
               {{scope.row.department	}}
               <!-- <el-link @click="openroleInfo(scope.row.id)" type="primary">{{ scope.row.name }}</el-link> -->
@@ -47,7 +64,7 @@
           <!-- 登录ID -->
           <el-table-column
           :label="$t('LoginID')"
-            width="180">
+            width="110">
             <template slot-scope="scope">
               {{scope.row.account	}}
               <!-- <el-link @click="openroleInfo(scope.row.id)" type="primary">{{ scope.row.name }}</el-link> -->
@@ -56,7 +73,7 @@
           <!-- 邮箱 -->
           <el-table-column
           :label="$t('email')"
-            width="250">
+            width="200">
             <template slot-scope="scope">
               {{scope.row.email	}}
               <!-- <el-link @click="openroleInfo(scope.row.id)" type="primary">{{ scope.row.name }}</el-link> -->
@@ -65,7 +82,7 @@
           <!-- 电话 -->
           <el-table-column
           :label="$t('phone')"
-            width="180">
+            width="140">
             <template slot-scope="scope">
               {{scope.row.phone	}}
               <!-- <el-link @click="openroleInfo(scope.row.id)" type="primary">{{ scope.row.name }}</el-link> -->
@@ -74,7 +91,7 @@
           <!-- 创建时间 -->
           <el-table-column
           :label="$t('createTime')"
-            width="180">
+            width="140">
             <template slot-scope="scope">
               {{ formatter(scope.row.create_time,"yyyy-MM-dd hh:mm:ss") }}
             </template>
@@ -82,7 +99,7 @@
           <!-- 注销日期 -->
           <el-table-column
           :label="$t('cancellationDate')"
-            width="180">
+            width="140">
             <template slot-scope="scope">
               {{ scope.row.expire_time !=='' ?formatter(scope.row.expire_time,"yyyy-MM-dd hh:mm:ss"):'' }}
             </template>
@@ -90,7 +107,7 @@
           <el-table-column
           :label="$t('operation')"
             fixed="right"
-            width="180">
+            >
             <template slot-scope="scope">
               <el-button type="text" @click="updatePasswordFunction(scope.row)">
                 <!-- 修改密码 -->
@@ -104,7 +121,7 @@
           @size-change="handleSizeChange"
           @current-change="handleCurrentChange"
           :current-page="currentPage"
-          :page-sizes="[50]"
+          :page-sizes="[100]"
           :page-size="formInline.limit"
           layout="total, sizes, prev, pager, next, jumper"
           :total="total">
@@ -133,7 +150,7 @@ export default {
       tableHeight:44.1 * 16,
       currentPage:1,
       formInline:{
-        limit: 50,
+        limit: 100,
         offset: 0,
         sort:'id-'
       },

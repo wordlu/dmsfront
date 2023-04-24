@@ -34,7 +34,7 @@
         <div>
           <el-table
             ref="multipleTable"
-            :data="tableData.slice((currentPage-1)*10,currentPage*10)"
+            :data="tableData.slice((currentPage-1)*100,currentPage*100)"
             :header-cell-style="{ background: '#eef1f6', color: '#606266' }"
             tooltip-effect="dark"
             style="width: 100%"
@@ -58,7 +58,7 @@
             @size-change="handleSizeChange"
             @current-change="handleCurrentChange"
             :current-page="currentPage"
-            :page-sizes="[50]"
+            :page-sizes="[100]"
             layout="total, sizes, prev, pager, next, jumper"
             :total="total">
           </el-pagination>
@@ -133,6 +133,7 @@ export default {
       })
     },
     getRoleItemList(){
+
       if(this.searchFrom.group){
         getRoleItem(this.searchFrom.group).then(res=>{
           this.tableData = res.users

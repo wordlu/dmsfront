@@ -508,6 +508,11 @@ export default {
           label_content_ids:label_content_ids,
           label_content_names:label_content_names.toString()
         }
+      }).catch(err=>{
+        this.$notify({
+          message: this.$store.getters.language === 'zh'? (err.error_message_cn|| err.error_message):err.error_message,
+          type: 'warning'
+        });
       })
     },
     importScenes(){
@@ -578,7 +583,8 @@ export default {
         }).catch(err=>{
           this.$message({
             type: 'error',
-            message: err.error_message.indexOf('does not exist') != -1?'文件路径不存在':err.error_message
+            // message: err.error_message.indexOf('does not exist') != -1?'文件路径不存在':err.error_message
+            message: this.$store.getters.language === 'zh'? (err.error_message_cn|| err.error_message):err.error_message,
           });
         })
       }).catch(() => {

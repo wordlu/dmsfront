@@ -1,4 +1,18 @@
 export default {
+  delete:'delete',
+  edit:'edit',
+  add:'add',
+  name:'name',
+  department:'department',
+  LoginID:'LoginID',
+  email:'email',
+  phone:'phone',
+  createTime:'createTime',
+  cancellationDate:'cancellationDate',
+  operation:'operation',
+  ChangeThePassword:'ChangeThePassword',
+  phone:'phone',
+  company:'company',
   //首页
   home: {
     distance: "Total mileage(km)",

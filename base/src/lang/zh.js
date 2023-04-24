@@ -12,6 +12,7 @@ export default {
   operation:'操作',
   ChangeThePassword:'修改密码',
   phone:'电话',
+  company:'公司',
   //首页
   home: {
     distance: "总里程(km)",

@@ -58,8 +58,9 @@ module.exports = {
     proxy: {
       '/api': {
         // target: 'http://118.194.240.189:38393',
-        target: 'http://192.168.1.36:7000',
+        // target: 'http://192.168.1.36:7000',
         // target: 'https://547zm06401.zicp.fun:443',
+        target: 'http://zhulu.liangdao.ai/',
         changeOrigin: true,
         ws: true,
         pathRewrite:{

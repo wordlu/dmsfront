@@ -157,7 +157,7 @@ export default {
       })
 			add_scene_info(params).then(res=>{
 				this.$message({
-          message: res.message+'成功导入'+res.import_count+'/'+this.exportTransmit.scene_info.length+'条',
+          message: this.$store.getters.language === 'zh'?res.message_cn:res.message,
           type: 'success'
 				});
         this.$emit('getExportTransmit',1)

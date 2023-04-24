@@ -76,9 +76,8 @@ export default {
 					self.$emit('getCreatedTransmit',1)
           self.createdTransmit.innerVisible = false
           if (res.message == 'Create Successful') {
-            let message = '创建成功'
             self.$message({
-              message: message,
+              message: this.$store.getters.language === 'zh'?res.message_cn:res.message,
               type: 'success'
             });
           }

@@ -290,9 +290,10 @@ export default {
               let error = !err.error_message?err:err.error_message
               this.$notify({
                 title: this.$t('cutIn.warning'),
-                message: error == 'non_field_errors The fields set_name must make a unique set.'?
-                '集合名称重复':error.indexOf('timeout') !==-1?
-                '处理时间过长，自动转换为后台处理':error.indexOf('scene_id with value') !==-1?'场景id输入错误':error.indexOf('trip_id trip_id with value') !==-1?'trip id输入错误':error,
+                message: this.$store.getters.language === 'zh'? (err.error_message_cn|| err.error_message):err.error_message,
+                // message: error == 'non_field_errors The fields set_name must make a unique set.'?
+                // '集合名称重复':error.indexOf('timeout') !==-1?
+                // '处理时间过长，自动转换为后台处理':error.indexOf('scene_id with value') !==-1?'场景id输入错误':error.indexOf('trip_id trip_id with value') !==-1?'trip id输入错误':error,
                 type: 'warning'
               });
               if(error.indexOf('timeout') !==-1){

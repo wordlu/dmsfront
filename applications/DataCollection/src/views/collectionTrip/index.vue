@@ -20,7 +20,7 @@
               <!-- 司机 -->
               <el-form-item  :label="$t('new.driver_id')" v-if="isShow">
                   <el-select v-model="formInline.driver"  :clearable="true" @clear="delete formInline.participant_id">
-                    <el-option v-for="(item,index) in Participant" :key="index" :label="$store.getters.language === 'zh'?(participant_name_cn||participant_name):participant_name" :value="item.participant_id"></el-option>
+                    <el-option v-for="(item,index) in Participant" :key="index" :label="$store.getters.language === 'zh'?(item.participant_name_cn||item.participant_name):item.participant_name" :value="item.participant_id"></el-option>
                   </el-select>
               </el-form-item>
               <br/>

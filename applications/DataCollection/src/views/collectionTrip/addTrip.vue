@@ -77,7 +77,7 @@
                 <el-option
                   v-for="item in Participant"
                   :key="item.participant_id"
-                  :label="$store.getters.language === 'zh'?(participant_name_cn||participant_name):participant_name"
+                  :label="$store.getters.language === 'zh'?(item.participant_name_cn||item.participant_name):item.participant_name"
                   :value="item.participant_id">
                 </el-option>
               </el-select>
@@ -87,7 +87,7 @@
                 <el-option
                   v-for="item in Participant"
                   :key="item.participant_id"
-                  :label="$store.getters.language === 'zh'?(participant_name_cn||participant_name):participant_name"
+                  :label="$store.getters.language === 'zh'?(item.participant_name_cn||item.participant_name):item.participant_name"
                   :value="item.participant_id">
                 </el-option>
               </el-select>
@@ -238,6 +238,9 @@ export default {
     this.$nextTick(()=>{
       getParticipant().then(res=>{
         this.Participant = res.message
+        // alert(1)
+        // console.log(res);
+        // console.log(this.Participant[0].participant_name_cn);
       })
       getVehicle().then(res=>{
         this.Vehicle = res.message

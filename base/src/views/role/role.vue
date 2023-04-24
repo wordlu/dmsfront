@@ -9,9 +9,10 @@
           <el-button size="mini" type="danger" @click="deleteRoles" plain>删 除</el-button>
           <el-button size="mini" type="success" @click="addNewRole">新 增</el-button>
         </div>
+        <!--  :height="tableHeight" -->
         <el-table
           :data="tableData"
-          :height="tableHeight"
+
           border
           :header-cell-style="{ background: '#eef1f6', color: '#606266' }"
           @selection-change="handleSelectionChange"
@@ -24,6 +25,13 @@
             prop="id"
             label="组ID"
             width="100">
+          </el-table-column>
+          <el-table-column
+            label="公司"
+            width="180">
+            <template slot-scope="scope">
+              <!-- {{ scope.row.creater.account }} -->
+            </template>
           </el-table-column>
           <el-table-column
             prop="name"
@@ -59,7 +67,7 @@
           @size-change="handleSizeChange"
           @current-change="handleCurrentChange"
           :current-page="currentPage"
-          :page-sizes="[50]"
+          :page-sizes="[100]"
           :page-size="formInline.limit"
           layout="total, sizes, prev, pager, next, jumper"
           :total="total">
@@ -83,7 +91,7 @@ export default {
       tableHeight:44.1 * 16,
       currentPage:1,
       formInline:{
-        limit: 50,
+        limit: 100,
         offset: 0
       },
       total:0,

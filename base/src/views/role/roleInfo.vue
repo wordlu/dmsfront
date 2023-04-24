@@ -67,9 +67,10 @@
             <el-button size="mini" @click="deleteUser" type="danger">删除</el-button>
             <el-button size="mini" @click="inscreaseUser" type="primary">新增</el-button>
           </div>
+          <!-- :data="users" -->
           <el-table
             ref="multipleTable"
-            :data="users"
+            :data="tableData.slice((currentPage-1)*100,currentPage*100)"
             tooltip-effect="dark"
             :header-cell-style="{ background: '#eef1f6', color: '#606266' }"
             style="width: 100%;padding:0 0 20px 0"
@@ -94,6 +95,14 @@
               show-overflow-tooltip>
             </el-table-column>
           </el-table>
+          <el-pagination
+            @size-change="handleSizeChange"
+            @current-change="handleCurrentChange"
+            :current-page="currentPage"
+            :page-sizes="[100]"
+            layout="total, sizes, prev, pager, next, jumper"
+            :total="total">
+          </el-pagination>
         </div>
       </el-card>
     </div>
@@ -103,7 +112,7 @@
 
 <script>
 import increaseNewUser from './increaseNewUser.vue'
-import { getRoleItem , deleteRoleGroupes , putRoleGroupes , getAllfunctions , putRolebondfunction , putRoleunbondfunction , putunbond_user } from '@/api/user'
+import { getRoleItem,getRoleItemPage , deleteRoleGroupes , putRoleGroupes , getAllfunctions , putRolebondfunction , putRoleunbondfunction , putunbond_user } from '@/api/user'
 import store from '@/store'
 import { watch } from 'fs'
 import Cookies from 'js-cookie'
@@ -127,6 +136,10 @@ export default {
         name: ''
       },
       tableData:[],
+      tableDataBack:[],
+      multipleSelection:[],
+      options:[],
+      currentPage:1,
       treeStatus:false,
       increaseNewUserProps:{
         dialogVisible:false,
@@ -143,6 +156,14 @@ export default {
     this.getRoleItemInfo()
   },
   methods:{
+    handleSizeChange(val) {
+      console.log(`每页 ${val} 条`);
+    },
+    handleCurrentChange(val) {
+      console.log(`当前页: ${val}`);
+      this.currentPage = val
+      this.$forceUpdate()
+    },
     deleteRole(){
       this.$confirm('确认删除此用户组?', '提示', {
           confirmButtonText: '确定',
@@ -174,10 +195,14 @@ export default {
       this.functions = []
       this.functionsList = []
       this.users = []
+      // alert(1)
       getRoleItem(this.$route.params.id).then(res=>{
         console.log(res,'resres')
         this.functions = res.functions;
-        this.users = res.users
+
+
+
+
         this.ruleForm.name = res.name
         this.role_id = res.id
         this.infoTable ={
@@ -188,9 +213,28 @@ export default {
           creater_id:res.creater_id
         }
         this.setFunctions(this.functions)
+
+        // 增加分页
+        // this.users = res.users
+        this.tableData = res.users
+        this.tableDataBack = res.users
+        // this.total = res.users.length
+        this.total = this.tableData.length
+        this.currentPage = 1
+        // 分页结束
+
       }).catch(err=>{
         console.log(err)
       })
+
+      // getRoleItemPage(this.$route.params.id).then(res=>{
+      //   console.log(res,'resres')
+      //   // this.users = res.users
+      // }).catch(err=>{
+      //   console.log(err)
+      // })
+
+
     },
     handleSelectionChange(val) {
       this.multipleSelection = val;

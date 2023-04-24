@@ -82,6 +82,16 @@ export function getRoleItem(data){
   })
 }
 
+//获取单个用户组权限信息 可以翻页2023.4.23add暂不启用 目前getRoleItem使用前端分页
+export function getRoleItemPage(data){
+  return request({
+    url: `/api/ld_user/roles/${data}/users`,
+    method: 'GET'
+  })
+}
+
+
+
 //删除用户组
 export function deleteRoleGroupes(data){
   return request({
