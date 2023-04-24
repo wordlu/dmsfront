@@ -1,9 +1,11 @@
-import { login, logout, getInfo,ResetToken, counters } from '@/api/user'
-import { getToken, setToken, removeToken } from '@/utils/auth'
+import { login, counters , getPipelinesConfigure } from '@/api/user'
+import { getToken } from '@/utils/auth'
 import router, { resetRouter } from '@/router'
 import Cookies from 'js-cookie'
 import axios from 'axios';
 import $api from '@/jsonapi/api'
+import Layout1 from '@/layout'
+import i18n from '@/lang'
 
 const state = {
   token: getToken(),
@@ -16,10 +18,104 @@ const state = {
   counters:[],
   System_id:null,
   webConfigure:{},
-  communication:''
+  communication:'',
+  microApp:[],
+  registerMicroApps:[
+    {
+      name: "dm",
+      entry: "http://localhost:9528/DataCollection_FrontEnd/",
+      container: "#Appmicro",
+      activeRule: "/DataCollection_FrontEnd",
+      props:{
+
+      }
+    },
+    {
+      name: "ps",
+      entry:"http://localhost:9533",
+      container: "#Appmicro",
+      activeRule: "/ps",
+      props:{
+
+      }
+    },
+    {
+      name: "sm",
+      entry: "/Scene_FrontEnd/",
+      container: "#Appmicro",
+      activeRule: [
+        '/sm/pipelineManage/Pipeline',
+        '/sm/pipelineManage/scenarioTaskPipeline',
+        '/sm/scenarioManage',
+        '/sm/objectLibraryManage/',
+        '/sm/sceneAnnotationReview',
+        '/sm/sceneReview'
+      ],
+      props:{
+
+      }
+    },
+    {
+      name: "kpi",
+      entry: "http://localhost:9528",
+      // entry: "/Kpi_FrontEnd/",
+      container: "#Appmicro",
+      activeRule: ["/kpi"],
+      props:{
+
+      }
+    },
+    {
+      name: "pt",
+      entry: "/Perception_training_management/",
+      container: "#Appmicro",
+      activeRule: ["/pt"],
+      props:{
+
+      }
+    },
+    {
+      name: "pm_cexun",
+      entry: "/cexun_pipeline_front_end/",
+      container: "#Appmicro",
+      activeRule: "/sm/pipelineManage/cexunPipelineList",
+      props:{
+
+      }
+    },
+    {
+      name: "pm_common",
+      entry: "/common_pipeline_frontend/",
+      container: "#Appmicro",
+      type:'pipeline',
+      defaultRule:'/sm/pipelineManage',
+      activeRule: ["/sm/pipelineManage/roadList","/sm/pipelineManage/InnovizList","/sm/pipelineManage/h7List"],
+      props:{
+
+      }
+    },
+    {
+      name: "version",
+      entry: "/Version_FrontEnd/",
+      container: "#Appmicro",
+      activeRule: ["/project/versionManage"],
+      props:{
+
+      }
+    }
+  ],
+  localeData_route_zh:{
+    route:{}
+  },
+  localeData_route_en:{
+    route:{}
+  }
 }
 
 const mutations = {
+  SET_MICROAPP: (state, microApp) => {
+    state.microApp = microApp
+  },
   SET_TOKEN: (state, token) => {
     state.token = token
   },
@@ -57,28 +153,34 @@ const mutations = {
 
 const actions = {
   // 用户登录
-  login({ commit }, userInfo) {
-    const { account, password , system , department , ststemPrefix } = userInfo
+  login({ commit }, params) {
+    let { account , password , department , systemId } = params
     return new Promise((resolve, reject) => {
-      login({ account: account, password: password
-        ,department:department
+      login({ account: account,password:password,department:department
       }).then(response => {
         const data = response
-        Cookies.set('SET_SYSTEM_PREFIX', ststemPrefix)
-        //获取权限信息存入本地
-        localStorage.setItem('roles', JSON.stringify({roles:data.functions}))
-        const roles= localStorage.getItem('roles')
-        Cookies.set('name', data.name)
-        Cookies.set('creater_id', data.creater_id)
-        //获取token
-        Cookies.set('Token', data.token)
-        Cookies.set('update_time', data.update_time)
-        Cookies.set('refresh_token', data.refresh_token)
-        Cookies.set('USER_ID', data.id)
-        //同步到全局变量
-        commit('SET_ROLES', JSON.parse(roles))
-        commit('SET_TOKEN', data.token)
-        resolve(JSON.parse(roles))
+        Cookies.set('Token',data.token)
+        Cookies.set('refresh_token',data.refresh_token)
+        Cookies.set('systemId',systemId)
+        Cookies.set('roles',data.role_ids.join(','))
+        resolve(data)
+      }).catch(error => {
+        reject(error)
+      })
+    })
+  },
+  // 用户登录
+  ssrlogin({ commit }, params) {
+    let { code , redirect_uri , systemId } = params
+    return new Promise((resolve, reject) => {
+      login({ code: code,redirect_uri:redirect_uri
+      }).then(response => {
+        const data = response
+        Cookies.set('Token',data.token)
+        Cookies.set('refresh_token',data.refresh_token)
+        Cookies.set('systemId',systemId)
+        Cookies.set('roles',data.role_ids.join(','))
+        resolve(data)
       }).catch(error => {
         reject(error)
       })
@@ -88,9 +190,6 @@ const actions = {
     const { pageName, pageUrl } = pageInfo
     return new Promise((resolve, reject) => {
       counters({name:pageName}).then(response=>{
-        //存储页面访问记录
-        // this.counters.push(response)
-        // commit('SET_COUNTERS_INFO', this.counters)
       }).catch(error => {
         reject(error)
       })
@@ -99,33 +198,18 @@ const actions = {
   // 获取用户信息
   getInfo({ commit, state }) {
     return new Promise((resolve, reject) => {
-      commit('SET_ROLES', localStorage.getItem('roles'))
-      resolve(localStorage.getItem('roles'))
-      // getInfo({token:state.token}).then(response => {
-      //   const data = response
-      //   const roles = data.route
-      //   // const { roles, name, avatar, introduction } = data
-      //   commit('SET_ROLES', JSON.parse(roles))
-      //   resolve(JSON.parse(roles))
-      // }).catch(error => {
-      //   reject(error)
-      // })
+      commit('SET_ROLES', Cookies.get('roles'))
+      resolve(Cookies.get('roles'))
     })
   },
   // user logout
   logout({ commit, state, dispatch }) {
     return new Promise((resolve, reject) => {
-      // logout(state.token).then(() => {
-        commit('SET_TOKEN', '')
-        commit('SET_ROLES', [])
-        Cookies.remove('Token')
-        Cookies.remove('refresh_token')
-        resetRouter()
-        dispatch('tagsView/delAllViews', null, { root: true })
-        resolve('logout')
-      // }).catch(error => {
-      //   reject(error)
-      // })
+      Cookies.remove('Token')
+      Cookies.remove('refresh_token')
+      Cookies.remove('systemId')
+      Cookies.remove('roles')
+    resolve('logout')
     })
   },
 
@@ -186,12 +270,101 @@ const actions = {
     })
   },
   //获取前端配置
-  getConfigure_sql({ commit, dispatch }){
+  getConfigure_sql({ commit, dispatch },systemId){
     return new Promise(async (resolve,reject) => {
-      // /micro_frontend/client/1/micro_frontend_conf/
-      $api['findAll'](`/client/1/micro_frontend_conf`,{}).then(res=>{
-        resolve(res.data)
+      console.log(Cookies.get('roles'),'roles')
+      $api['findConfig']('client',systemId,['micro_frontend_conf'],Cookies.get('roles')).then(async res=>{
+        const client = res.client;
+        const accessRoutes = [];
+        const micro_app = res.client.micro_app;
+        let setApps=[]
+        for(let i=0;i<micro_app.length;i++){
+          let development;
+          let isfind = false;
+          setApps[i] = new Object();
+          setApps[i].name = micro_app[i].app_name;
+          if(process.env.NODE_ENV === 'development'){
+            state.registerMicroApps.forEach((item)=>{
+              if(item.name == micro_app[i].app_name){
+                setApps[i].entry = item.entry;
+                development = item;
+                isfind = true
+              }
+            })
+          }else{
+            setApps[i].entry = "/apps" + micro_app[i].entry;
+          }
+
+          setApps[i].proxy = micro_app[i].proxy;
+          setApps[i].container = "#Appmicro";
+          setApps[i].activeRule = await setRouterPrefix(micro_app[i].menu,micro_app[i].router_prefix);
+          setApps[i].props = new Object();
+          setApps[i].props.router = await setMicroRouter(micro_app[i].menu,client.layout[0].layout_name,micro_app[i].app_name);
+          setApps[i].props.api = $api;
+        }
+        console.log(setApps,'setApps')
+        commit('SET_MICROAPP', setApps)
+
+        function setRouterPrefix(menu,router_prefix){
+          let activeRule = []
+          for(let i=0;i<menu.length;i++){
+            activeRule.push(`${router_prefix}/${menu[i].menu_code}`)
+          }
+          return activeRule;
+        }
+        function setMicroRouter(menu,Layout,appName){
+          let router = []
+          for(let i=0;i<menu.length;i++){
+            let tmp ={
+              path:`/${appName}/${menu[i].menu_code}`,
+              meta: {
+                title: menu[i].menu_code,
+                icon: menu[i].menu_code
+              },
+              name:menu[i].menu_code,
+              children:setPage(menu[i].page,appName,menu[i].menu_code)
+            }
+            state.localeData_route_zh.route[menu[i].menu_code] = menu[i].menu_cn_name
+            state.localeData_route_en.route[menu[i].menu_code] = menu[i].menu_name
+            router.push(tmp)
+            setAccessRoutes(JSON.parse(JSON.stringify(tmp)))
+          }
+          return router;
+        }
+        function setAccessRoutes(tmp){
+          tmp.component=Layout1
+          for(let i=0;i<tmp.children.length;i++){
+            delete tmp.children[i].component;
+          }
+          accessRoutes.push(tmp)
+        }
+        function setPage(pages,appName,menu_code){
+          let pageRouter = []
+          for(let i=0;i<pages.length;i++){
+            pageRouter.push(
+              {
+                path:`/${appName}/${menu_code}${pages[i].route}`,
+                component_path: `@${pages[i].uri}`,
+                name: `${pages[i].page_code}`,
+                meta: { title: pages[i].page_code, icon: pages[i].page_code, affix: false },
+                hidden:pages[i].hidden == 1?false:true,
+              }
+            )
+            state.localeData_route_zh.route[pages[i].page_code] = pages[i].page_cn_name;
+            state.localeData_route_en.route[pages[i].page_code] = pages[i].page_name;
+          }
+          return pageRouter;
+        }
+        await i18n.mergeLocaleMessage('zh', state.localeData_route_zh)
+        await i18n.mergeLocaleMessage('en', state.localeData_route_en)
+        console.log(accessRoutes,'accessRoutes')
+        resolve(accessRoutes)
       })
+    })
+  },
+  setMicroApps({ commit, dispatch },setApps){
+    return new Promise(async resolve => {
+
     })
   },
   //获取子应用的返回值

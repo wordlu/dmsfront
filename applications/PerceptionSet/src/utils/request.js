@@ -11,7 +11,6 @@
   })
   service.interceptors.request.use( config => {
     let token =  Cookies.get('Token');
-    config.baseURL = process.env.VUE_APP_BASE_API
     // config.baseURL = '/site1'
     if(token){
       config.headers.Authorization = token

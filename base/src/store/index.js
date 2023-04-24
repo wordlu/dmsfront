@@ -4,6 +4,7 @@ import getters from './getters'
 
 // import axios
 import JsonApiService from '@/utils/JsonApi'
+import curdReq from '@/utils/curdReq'
 import { jsonapiModule } from 'jsonapi-vuex'
 
 Vue.use(Vuex);
@@ -23,7 +24,7 @@ const config = {
 }
 
 modules.jv = jsonapiModule(JsonApiService,config);
-
+modules.curd = jsonapiModule(curdReq,config);
 const store = new Vuex.Store({
   modules,
   getters

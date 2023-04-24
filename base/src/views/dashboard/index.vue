@@ -20,10 +20,10 @@ export default {
   },
   created() {
     this.currentRole = 'adminDashboard'
-    if(sessionStorage.getItem('toPath')){
-      this.$router.push(JSON.parse(sessionStorage.getItem('toPath')))
-      sessionStorage.removeItem('toPath')
-    }
+    // if(sessionStorage.getItem('toPath')){
+    //   this.$router.push(JSON.parse(sessionStorage.getItem('toPath')))
+    //   sessionStorage.removeItem('toPath')
+    // }
   },
   methods:{
     

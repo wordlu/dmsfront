@@ -29,7 +29,7 @@ export function getInfo() {
 //退出登录
 export function logout() {
   return request({
-    url: '/api/userauth/authright',
+    url: 'http://keycloak.liangdao.ai.10.86.14.200.nip.io/auth/realms/master/protocol/openid-connect/logout',
     method: 'GET'
   })
 }
@@ -89,9 +89,6 @@ export function getRoleItemPage(data){
     method: 'GET'
   })
 }
-
-
-
 //删除用户组
 export function deleteRoleGroupes(data){
   return request({

@@ -22,7 +22,7 @@ import ResizeMixin from './mixin/ResizeHandler'
 import { mapState } from 'vuex'
 import actions from '@/micros/actions'
 export default {
-  name: 'Layout',
+  name: 'Layout1',
   components: {
     AppMain,
     Navbar,

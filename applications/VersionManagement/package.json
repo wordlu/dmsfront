@@ -1,11 +1,12 @@
 {
-  "name": "version_management_frontend",
+  "name": "project",
   "version": "2022.1012.1665543888057",
   "description": "A magical vue admin. An out-of-box UI solution for enterprise applications. Newest development stack of vue. Lots of awesome features",
   "author": " <xin.he@liangdao.ai>",
   "license": "MIT",
   "scripts": {
     "dev": "vue-cli-service serve --mode development",
+    "build:app": "vue-cli-service build --mode applications",
     "build:Version": "vue-cli-service build --mode VersionEnd",
     "build:prod": "vue-cli-service build",
     "build:stage": "vue-cli-service build --mode staging",

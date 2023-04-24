@@ -1,16 +1,18 @@
 //设置查询参数
 function setQuery(module,params){
-  let matrix = Object.entries(params)
-  //清除空属性
-  matrix = filterArrayNull(matrix)
-  //设置url
-  matrix.forEach((item,index)=>{
-    if(index == 0){
-      module+=`?${filterQuery(item[0])}=${item[1]}`
-    }else{
-      module+=`&${filterQuery(item[0])}=${item[1]}`
-    }
-  })
+  if(params){
+    let matrix = Object.entries(params)
+    //清除空属性
+    matrix = filterArrayNull(matrix)
+    //设置url
+    matrix.forEach((item,index)=>{
+      if(index == 0){
+        module+=`?${filterQuery(item[0])}=${item[1]}`
+      }else{
+        module+=`&${filterQuery(item[0])}=${item[1]}`
+      }
+    })
+  }
   return module;
 }
 
