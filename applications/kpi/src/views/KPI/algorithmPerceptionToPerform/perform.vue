@@ -196,11 +196,13 @@
             <template slot-scope="scope" v-if="scope.row.kpi_info">
               <div
                 :class="{Exception:(scope.row.kpi_info.status=='Exception'),Finished:(scope.row.kpi_info.status=='Finished'),Processing:(scope.row.kpi_info.status=='Processing')}">
-                {{ ($store.getters.language == 'en')? scope.row.kpi_info.task_status
+                <!-- {{ ($store.getters.language == 'en')? scope.row.kpi_info.status
                 : (scope.row.kpi_info.status=='Exception' ? "异常"
                 : (scope.row.kpi_info.status=='Processing'? "进行中"
                 : (scope.row.kpi_info.status=='Finished' ? "完成"
-                : scope.row.kpi_info.status))) }} {{$t('KPI_management.Takes')}}
+                : scope.row.kpi_info.status))) }}  -->
+                {{ ($store.getters.language == 'en')? scope.row.kpi_info.status:scope.row.kpi_info.status_cn}}
+                {{$t('KPI_management.Takes')}}
                 {{(scope.row.kpi_info.computing_time_s)?(scope.row.kpi_info.computing_time_s.toFixed(2)):$t('KPI_management.NoData')}}
                 <span v-if="scope.row.kpi_info.computing_time_s">s</span>
               </div>
