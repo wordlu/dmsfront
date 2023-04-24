@@ -109,7 +109,8 @@ const state = {
   },
   localeData_route_en:{
     route:{}
-  }
+  },
+  communicationInfo:[]
 }
 
 const mutations = {
@@ -148,7 +149,10 @@ const mutations = {
   },
   SET_COMMUNICATION:(state,config)=>{
     state.communication = config
-  }
+  },
+  SET_COMMUNICATIONINFO:(state,config)=>{
+    state.communicationInfo = config
+  },
 }
 
 const actions = {
@@ -359,6 +363,15 @@ const actions = {
         await i18n.mergeLocaleMessage('en', state.localeData_route_en)
         console.log(accessRoutes,'accessRoutes')
         resolve(accessRoutes)
+      })
+    })
+  },
+  getCommandInfo({ commit, dispatch }){
+    return new Promise(async (resolve,reject) => {
+      $api.getComponent('component',{client_id:Cookies.get('systemId')}).then(res=>{
+        commit('SET_COMMUNICATIONINFO',res.data)
+        console.log(res.data,'res.data')
+        resolve(res.data)
       })
     })
   },

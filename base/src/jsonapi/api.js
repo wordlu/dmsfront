@@ -176,6 +176,19 @@ class api extends ResultModel{
       })
     })
 	}
+  // 获取组件信息
+  async getComponent(module,params){
+    return new Promise(async (resolve,rejecet)=>{
+      module = setQuery(module,params)
+      await store.dispatch(`curd/get`,module)
+      .then(res=>{
+        let result = this.setFindAllResult(res);
+        resolve(result)
+      }).catch(error=>{
+        errors(error)
+      })
+    })
+  }
 }
 
 const apiModules = new api();

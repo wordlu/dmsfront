@@ -73,6 +73,8 @@ router.beforeEach(async(to, from, next) => {
           const asyncRoutes = await store.dispatch('operation/getConfigure_sql',systemId)
           // 权限筛选动态添加路由
           const accessRoutes = await store.dispatch('permission/generateRoutes', asyncRoutes)
+          //获取组件信息
+          await store.dispatch('operation/getCommandInfo')
           // router.matcher = new Router().matcher
           router.addRoutes(accessRoutes)
           next({ ...to, replace: true })

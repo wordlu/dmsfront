@@ -25,7 +25,8 @@ const getters = {
   counters: state => state.operation.counters,
   microApp: state => state.operation.microApp,
   webConfigure: state => state.operation.webConfigure,
-  communication: state => state.operation.communication
+  communication: state => state.operation.communication,
+  communicationInfo: state => state.operation.communicationInfo
 }
 export default getters
 
