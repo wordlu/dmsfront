@@ -124,6 +124,9 @@
                     <!-- 待处理 -->
                     {{$t('sceanrioBank.Created')}}
                   </div>
+                  <!-- 取消 -->
+                  <div v-if="item.task_status == 'Canceled'">{{$t('sceanrioBank.Canceled')}}</div>
+
                   <div
                     v-if="item.task_status == 'Finished' || item.task_status == 'Processing'">
                     <span>{{$t('sceanrioBank.framePreprocess')}}：</span>{{item.start_time?formatter(item.start_time,"yyyy-MM-dd hh:mm:ss"):''}}
@@ -158,6 +161,9 @@
                     <!-- 待处理 -->
                     {{$t('sceanrioBank.Created')}}
                   </div>
+                  <!-- 取消 -->
+                  <div v-if="item.task_status == 'Canceled'">{{$t('sceanrioBank.Canceled')}}</div>
+
                   <div
                     v-if="item.task_status == 'Finished' || item.task_status == 'Processing'">
                     <span>{{$t('sceanrioBank.framePreprocess')}}：</span>{{item.start_time?formatter(item.start_time,"yyyy-MM-dd hh:mm:ss"):''}}
@@ -187,10 +193,12 @@
             <template slot-scope="props" v-if="props.row.node !== 1">
               <div v-for="(item,index) in props.row.level_3" :key="index">
                 <div v-if="item.task_type == 'Generate_video'">
-                  <div v-if="item.task_status == 'Created'">
+                 <div v-if="item.task_status == 'Created'">
                     <!-- 待处理 -->
                     {{$t('sceanrioBank.Created')}}
                   </div>
+                  <!-- 取消 -->
+                  <div v-if="item.task_status == 'Canceled'">{{$t('sceanrioBank.Canceled')}}</div>
                   <div
                     v-if="item.task_status == 'Finished' || item.task_status == 'Processing'">
                     <span>{{$t('sceanrioBank.framePreprocess')}}：</span>{{item.start_time?formatter(item.start_time,"yyyy-MM-dd hh:mm:ss"):''}}
@@ -220,10 +228,12 @@
             <template slot-scope="props" v-if="props.row.node !== 1">
               <div v-for="(item,index) in props.row.level_3" :key="index">
                 <div v-if="item.task_type == 'Semantic_lv0'">
-                  <div v-if="item.task_status == 'Created'">
+                 <div v-if="item.task_status == 'Created'">
                     <!-- 待处理 -->
                     {{$t('sceanrioBank.Created')}}
                   </div>
+                  <!-- 取消 -->
+                  <div v-if="item.task_status == 'Canceled'">{{$t('sceanrioBank.Canceled')}}</div>
                   <div
                     v-if="item.task_status == 'Finished' || item.task_status == 'Processing'">
                     <span>{{$t('sceanrioBank.framePreprocess')}}：</span>{{item.start_time?formatter(item.start_time,"yyyy-MM-dd hh:mm:ss"):''}}
@@ -253,10 +263,12 @@
             <template slot-scope="props" v-if="props.row.node !== 1">
               <div v-for="(item,index) in props.row.level_3" :key="index">
                 <div v-if="item.task_type == 'Semantic_lv1'">
-                  <div v-if="item.task_status == 'Created'">
+                 <div v-if="item.task_status == 'Created'">
                     <!-- 待处理 -->
                     {{$t('sceanrioBank.Created')}}
                   </div>
+                  <!-- 取消 -->
+                  <div v-if="item.task_status == 'Canceled'">{{$t('sceanrioBank.Canceled')}}</div>
                   <div
                     v-if="item.task_status == 'Finished' || item.task_status == 'Processing'">
                     <span>{{$t('sceanrioBank.framePreprocess')}}：</span>{{item.start_time?formatter(item.start_time,"yyyy-MM-dd hh:mm:ss"):''}}
@@ -287,10 +299,12 @@
             <template slot-scope="props" v-if="props.row.node !== 1">
               <div v-for="(item,index) in props.row.level_3" :key="index">
                 <div v-if="item.task_type == 'Semantic_lv2'">
-                  <div v-if="item.task_status == 'Created'">
+                 <div v-if="item.task_status == 'Created'">
                     <!-- 待处理 -->
                     {{$t('sceanrioBank.Created')}}
                   </div>
+                  <!-- 取消 -->
+                  <div v-if="item.task_status == 'Canceled'">{{$t('sceanrioBank.Canceled')}}</div>
                   <div
                     v-if="item.task_status == 'Finished' || item.task_status == 'Processing'">
                     <span>{{$t('sceanrioBank.framePreprocess')}}：</span>{{item.start_time?formatter(item.start_time,"yyyy-MM-dd hh:mm:ss"):''}}
@@ -320,10 +334,12 @@
             <template slot-scope="props" v-if="props.row.node !== 1">
               <div v-for="(item,index) in props.row.level_3" :key="index">
                 <div v-if="item.task_type == 'Index_calculation'">
-                  <div v-if="item.task_status == 'Created'">
+                 <div v-if="item.task_status == 'Created'">
                     <!-- 待处理 -->
                     {{$t('sceanrioBank.Created')}}
                   </div>
+                  <!-- 取消 -->
+                  <div v-if="item.task_status == 'Canceled'">{{$t('sceanrioBank.Canceled')}}</div>
                   <div
                     v-if="item.task_status == 'Finished' || item.task_status == 'Processing'">
                     <span>{{$t('sceanrioBank.framePreprocess')}}：</span>{{item.start_time?formatter(item.start_time,"yyyy-MM-dd hh:mm:ss"):''}}
