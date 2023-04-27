@@ -304,6 +304,7 @@ const actions = {
           setApps[i].props = new Object();
           setApps[i].props.router = await setMicroRouter(micro_app[i].menu,client.layout[0].layout_name);
           setApps[i].props.api = $api;
+          setApps[i].props.setting = state.communicationInfo;
         }
 
         for(let i=0;i<setApps.length;i++){
