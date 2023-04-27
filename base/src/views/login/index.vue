@@ -110,7 +110,7 @@ export default {
             self.loading = true
             let systemId;
             let notSystem = false;
-            await this.$api['findclient']('client').then(async res=>{
+            await this.$systemApi['findclient']('client').then(async res=>{
               res.data.forEach(item => {
                 if(item.client_name == _obj.location.host.split('.')[0]){
                   systemId = item.client_id;
@@ -129,7 +129,7 @@ export default {
           }
         }
       }else{
-        this.$api['findclient']('client').then(res=>{
+        this.$systemApi['findclient']('client').then(res=>{
           console.log(res,'client')
           this.options = res.data
           if(res.data.length > 0){

@@ -1,9 +1,10 @@
-import { login, counters , getPipelinesConfigure } from '@/api/user'
+import { login, counters } from '@/api/user'
 import { getToken } from '@/utils/auth'
 import router, { resetRouter } from '@/router'
 import Cookies from 'js-cookie'
 import axios from 'axios';
 import $api from '@/jsonapi/api'
+import $systemApi from '@/jsonapi/system'
 import Layout1 from '@/layout'
 import i18n from '@/lang'
 
@@ -177,8 +178,7 @@ const actions = {
   ssrlogin({ commit }, params) {
     let { code , redirect_uri , systemId } = params
     return new Promise((resolve, reject) => {
-      login({ code: code,redirect_uri:redirect_uri
-      }).then(response => {
+      login({ code: code,redirect_uri:redirect_uri }).then(response => {
         const data = response
         Cookies.set('Token',data.token)
         Cookies.set('refresh_token',data.refresh_token)
@@ -276,12 +276,12 @@ const actions = {
   //获取前端配置
   getConfigure_sql({ commit, dispatch },systemId){
     return new Promise(async (resolve,reject) => {
-      console.log(Cookies.get('roles'),'roles')
-      $api['findConfig']('client',systemId,['micro_frontend_conf'],Cookies.get('roles')).then(async res=>{
+      $systemApi['findConfig']('client',systemId,['micro_frontend_conf'],Cookies.get('roles')).then(async res=>{
         const client = res.client;
         const accessRoutes = [];
         const micro_app = res.client.micro_app;
         let setApps=[]
+        let special=[]
         for(let i=0;i<micro_app.length;i++){
           let development;
           let isfind = false;
@@ -298,40 +298,56 @@ const actions = {
           }else{
             setApps[i].entry = "/apps" + micro_app[i].entry;
           }
-
           setApps[i].proxy = micro_app[i].proxy;
           setApps[i].container = "#Appmicro";
-          setApps[i].activeRule = await setRouterPrefix(micro_app[i].menu,micro_app[i].router_prefix);
+          setApps[i].activeRule = await setRouterPrefix(micro_app[i].menu);
           setApps[i].props = new Object();
-          setApps[i].props.router = await setMicroRouter(micro_app[i].menu,client.layout[0].layout_name,micro_app[i].app_name);
+          setApps[i].props.router = await setMicroRouter(micro_app[i].menu,client.layout[0].layout_name);
           setApps[i].props.api = $api;
         }
-        console.log(setApps,'setApps')
+
+        for(let i=0;i<setApps.length;i++){
+          for(let j=0;j<special.length;j++){
+            if(setApps[i].name == special[j].page_code.split('_')[1]){
+              setApps[i].activeRule.push(`/${special[j].menu_code}${special[j].route.indexOf(':') != -1?special[j].route.split(':')[0]:special[j].route}`)
+            }
+          }
+        }
+
         commit('SET_MICROAPP', setApps)
 
-        function setRouterPrefix(menu,router_prefix){
+        function setRouterPrefix(menu){
           let activeRule = []
           for(let i=0;i<menu.length;i++){
-            activeRule.push(`${router_prefix}/${menu[i].menu_code}`)
+            for(let j=0;j<menu[i].page.length;j++){
+              if(menu[i].page[j].page_code.indexOf('_') != -1){
+                menu[i].page[j].menu_code = menu[i].menu_code
+                special.push(menu[i].page[j])
+              }else{
+                activeRule.push(`/${menu[i].menu_code}${menu[i].page[j].route.indexOf(':') != -1?menu[i].page[j].route.split(':')[0]:menu[i].page[j].route}`)
+              }
+            }
           }
           return activeRule;
         }
-        function setMicroRouter(menu,Layout,appName){
+        function setMicroRouter(menu){
           let router = []
           for(let i=0;i<menu.length;i++){
-            let tmp ={
-              path:`/${appName}/${menu[i].menu_code}`,
-              meta: {
-                title: menu[i].menu_code,
-                icon: menu[i].menu_code
-              },
-              name:menu[i].menu_code,
-              children:setPage(menu[i].page,appName,menu[i].menu_code)
+            if(menu[i].page.length > 0){
+              let tmp ={
+                path:`/${menu[i].menu_code}`,
+                meta: {
+                  title: menu[i].menu_code,
+                  icon: menu[i].menu_code
+                },
+                name:menu[i].menu_code,
+                children:setPage(menu[i].page,menu[i].menu_code)
+              }
+              state.localeData_route_zh.route[menu[i].menu_code] = menu[i].menu_cn_name
+              state.localeData_route_en.route[menu[i].menu_code] = menu[i].menu_name
+              router.push(tmp)
+              setAccessRoutes(JSON.parse(JSON.stringify(tmp)))
             }
-            state.localeData_route_zh.route[menu[i].menu_code] = menu[i].menu_cn_name
-            state.localeData_route_en.route[menu[i].menu_code] = menu[i].menu_name
-            router.push(tmp)
-            setAccessRoutes(JSON.parse(JSON.stringify(tmp)))
           }
           return router;
         }
@@ -342,12 +358,12 @@ const actions = {
           }
           accessRoutes.push(tmp)
         }
-        function setPage(pages,appName,menu_code){
+        function setPage(pages,menu_code){
           let pageRouter = []
           for(let i=0;i<pages.length;i++){
             pageRouter.push(
               {
-                path:`/${appName}/${menu_code}${pages[i].route}`,
+                path:`/${menu_code}${pages[i].route}`,
                 component_path: `@${pages[i].uri}`,
                 name: `${pages[i].page_code}`,
                 meta: { title: pages[i].page_code, icon: pages[i].page_code, affix: false },
@@ -359,16 +375,17 @@ const actions = {
           }
           return pageRouter;
         }
+
         await i18n.mergeLocaleMessage('zh', state.localeData_route_zh)
         await i18n.mergeLocaleMessage('en', state.localeData_route_en)
-        console.log(accessRoutes,'accessRoutes')
+        
         resolve(accessRoutes)
       })
     })
   },
   getCommandInfo({ commit, dispatch }){
     return new Promise(async (resolve,reject) => {
-      $api.getComponent('component',{client_id:Cookies.get('systemId')}).then(res=>{
+      $systemApi.getComponent('component',{client_id:Cookies.get('systemId')}).then(res=>{
         commit('SET_COMMUNICATIONINFO',res.data)
         console.log(res.data,'res.data')
         resolve(res.data)

@@ -15,7 +15,7 @@ class api extends ResultModel{
   async query(module,params){
     return new Promise(async (resolve,rejecet)=>{
       module = setQuery(module,params)
-      await store.dispatch(`jv/get`,module)
+      await store.dispatch(`common/get`,module)
       .then(res=>{
         let result = {
           data:res._jv.json.data,
@@ -31,7 +31,7 @@ class api extends ResultModel{
   async findAll(module,params){
     return new Promise(async (resolve,rejecet)=>{
       module = setQuery(module,params)
-      await store.dispatch(`jv/get`,module)
+      await store.dispatch(`common/get`,module)
       .then(res=>{
         let result = this.setFindAllResult(res);
         resolve(result)
@@ -45,13 +45,13 @@ class api extends ResultModel{
     return new Promise(async (resolve,rejecet)=>{
       const url = {
         _jv: {
-          type: module,
-        },
+          type: module
+        }
       }
       for(let key in params){
         url[key] = params[key]
       }
-      await store.dispatch(`jv/post`,url)
+      await store.dispatch(`common/post`,url)
       .then(res=>{
         resolve(res)
       }).catch(error=>{
@@ -62,7 +62,7 @@ class api extends ResultModel{
   //精准查询
   async findItem(module,id,Related){
     return new Promise(async (resolve,rejecet)=>{
-      let option = Related?'jv/get':`jv/get`
+      let option = Related?'common/get':`common/get`
       let RelatedUrl="";
       if(Related){
         for(let i=0;i<Related.length;i++){
@@ -73,20 +73,6 @@ class api extends ResultModel{
       .then(res=>{
         console.log(res._jv.json.data,'res._jv.json.data')
         resolve(res._jv.json.data)
-      }).catch(error=>{
-        console.log(error,'jsonapi报错了')
-        errors(error)
-      })
-    })
-	}
-  //查询列表
-  async findclient(module,params){
-    return new Promise(async (resolve,rejecet)=>{
-      module = setQuery(module,params)
-      await store.dispatch(`curd/get`,module)
-      .then(res=>{
-        let result = this.setFindAllResult(res);
-        resolve(result)
       }).catch(error=>{
         errors(error)
       })
@@ -99,7 +85,7 @@ class api extends ResultModel{
    */
   async removeitems(module,params){
     return new Promise(async (resolve,rejecet)=>{
-      await store.dispatch(`jv/delete`,[module,{params:params}])
+      await store.dispatch(`common/delete`,[module,{params:params}])
       .then(res=>{
         resolve('delete')
       }).catch(error=>{
@@ -123,7 +109,7 @@ class api extends ResultModel{
       for(let key in params){
         url[key] = params[key]
       }
-      await store.dispatch(`jv/patch`,[url])
+      await store.dispatch(`common/patch`,[url])
       .then(res=>{
         resolve(res)
       }).catch(error=>{
@@ -133,60 +119,11 @@ class api extends ResultModel{
   }
   // link 查询
   async link(link){
-    await store.dispatch(`jv/get`,link.self)
+    await store.dispatch(`common/get`,link.self)
     .then(res=>{
       resolve(res)
     }).catch(error=>{
       errors(error)
-    })
-  }
-  // 获取前端配置文件
-  async findConfig(module,id,Related,roles){
-    return new Promise(async (resolve,rejecet)=>{
-      let option = Related?'curd/get':`curd/get`
-      let RelatedUrl="";
-      if(Related){
-        for(let i=0;i<Related.length;i++){
-          RelatedUrl+=`/${Related[i]}`
-        }
-      }
-      await store.dispatch(option,Related?`${module}/${id}${RelatedUrl}?role_ids=${roles}`:`${module}/${id}?role_ids=${roles}`)
-      .then(res=>{
-        resolve(res._jv.json.data)
-      }).catch(error=>{
-        errors(error)
-      })
-    })
-	}
-  // getRolePages获取对应权限的页面信息
-  async getRolePages(module,ego_roles,update_roles,client_id,Related){
-    return new Promise(async (resolve,rejecet)=>{
-      let option = Related?'curd/get':`curd/get`
-      let RelatedUrl="";
-      if(Related){
-        for(let i=0;i<Related.length;i++){
-          RelatedUrl+=`/${Related[i]}`
-        }
-      }
-      await store.dispatch(option,`${module}/${id}${RelatedUrl}?role_ids=${ego_roles}&modify_role_id=${update_roles}&client_id=${client_id}`)
-      .then(res=>{
-        resolve(res._jv.json.data)
-      }).catch(error=>{
-        errors(error)
-      })
-    })
-	}
-  // 获取组件信息
-  async getComponent(module,params){
-    return new Promise(async (resolve,rejecet)=>{
-      module = setQuery(module,params)
-      await store.dispatch(`curd/get`,module)
-      .then(res=>{
-        let result = this.setFindAllResult(res);
-        resolve(result)
-      }).catch(error=>{
-        errors(error)
-      })
     })
   }
 }

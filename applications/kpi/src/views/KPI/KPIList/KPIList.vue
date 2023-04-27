@@ -161,7 +161,6 @@ export default {
     WEB_CONFIGURE.configurePermissions.functions.forEach(item=>{
       if (item.function_name =='RTK'&& item.system.includes(process.env.VUE_APP_BASE_API) ) {
         this.rtk_SHOW = item.visible
-        console.log(process.env.VUE_APP_BASE_API,'环境边变量site1 site2');
       }
       if (item.function_name =='comparisonShow'&& item.system.includes(process.env.VUE_APP_BASE_API) ) {
         this.comparisonShow = item.visible

@@ -41,26 +41,29 @@ router.beforeEach(async(to, from, next) => {
       if (hasRoles && isToken) {
         let isMountApp = false
         store.getters.microApp.forEach(async item => {
-          for(let i=0;i<item.activeRule.length;i++){
-            if(to.path.indexOf(item.activeRule[i]) !== -1 ){
-              if(activeApp == item.activeRule[i]){
-                next()
-                isMountApp = true
-              }else{
-                if(activeApp !== ''){
-                  await MicroApp.unmount();
-                }
-                try{
-                  MicroApp = await loadMicroApp(item)
+          if(item.name != 'base'){
+            for(let i=0;i<item.activeRule.length;i++){
+              if(to.path.indexOf(item.activeRule[i]) !== -1 ){
+                if(activeApp == item.activeRule[i]){
                   next()
-                  activeApp = item.activeRule[i]
                   isMountApp = true
-                }catch(err){
-                  next('/404')
+                }else{
+                  if(activeApp !== ''){
+                    await MicroApp.unmount();
+                  }
+                  try{
+                    MicroApp = await loadMicroApp(item)
+                    next()
+                    activeApp = item.activeRule[i]
+                    isMountApp = true
+                  }catch(err){
+                    next('/404')
+                  }
                 }
               }
             }
           }
+          
           if(!isMountApp){
             next()
           }

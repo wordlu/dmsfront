@@ -126,9 +126,10 @@ export default {
       rolesId:[],
       functions:[],
       functionsList:[],
+      def_functionsList:[],
       defaultProps: {
         children: 'children',
-        label: 'description'
+        label: this.$i18n.locale == 'zh'?'cn_name':'name'
       },
       users:[],
       isEditor:false,
@@ -195,14 +196,9 @@ export default {
       this.functions = []
       this.functionsList = []
       this.users = []
-      // alert(1)
+
       getRoleItem(this.$route.params.id).then(res=>{
-        console.log(res,'resres')
-        this.functions = res.functions;
-
-
-
-
+        this.functions = res.functions
         this.ruleForm.name = res.name
         this.role_id = res.id
         this.infoTable ={
@@ -213,7 +209,6 @@ export default {
           creater_id:res.creater_id
         }
         this.setFunctions(this.functions)
-
         // 增加分页
         // this.users = res.users
         this.tableData = res.users
@@ -222,19 +217,9 @@ export default {
         this.total = this.tableData.length
         this.currentPage = 1
         // 分页结束
-
       }).catch(err=>{
         console.log(err)
       })
-
-      // getRoleItemPage(this.$route.params.id).then(res=>{
-      //   console.log(res,'resres')
-      //   // this.users = res.users
-      // }).catch(err=>{
-      //   console.log(err)
-      // })
-
-
     },
     handleSelectionChange(val) {
       this.multipleSelection = val;
@@ -259,7 +244,6 @@ export default {
         })
       }
       self.rolesId = array
-      // self.treeStatus = true
     },
     deleteUser(){
       if(this.multipleSelection.length !== 0){
@@ -304,61 +288,76 @@ export default {
         }
       }
     },
-    async getNodeRow(data,checked,index){
-      console.log(data,'datadatadata')
-      let ischecked = false
-      checked.checkedKeys.forEach(async(item,index)=>{
-        if(item == data.id){
-          ischecked =true
-          await putRolebondfunction({
-            role_id:this.$route.params.id,
-            function_id:data.id
+    async getNodeRow(data,checked){
+      if(data.children){
+        let ids = []
+        data.children.forEach((item)=>{
+          let is_power = false;
+          for(let i=0;i<checked.checkedKeys.length;i++){
+            if(checked.checkedKeys[i] == item.id){
+              item.is_power = true
+              is_power = true
+            }
+          }
+          if(!is_power){
+            item.is_power = false
+          }
+          ids.push({
+            status:is_power,
+            menu_id:item.id.split('_')[0],
+            page_id:item.id.split('_')[1]
           })
-          // console.log(data.children,'data.children')
-          if(data.children){
-            console.log(data.children,'data.children')
-            data.children.forEach(async(c_item,c_index)=>{
-              await putRolebondfunction({
-                role_id:this.$route.params.id,
-                function_id:c_item.id
-              }).catch((err)=>{
-                console.log(err,'err if')
-                putRolebondfunction({
-                  role_id:this.$route.params.id,
-                  function_id:c_item.id
-                })
-              })
-            })
+        })
+
+        this.setRole(ids)
+      }else{
+        let ids = []
+        let is_power = false;
+        for(let i=0;i<checked.checkedKeys.length;i++){
+          if(checked.checkedKeys[i] == data.id){
+            data.is_power = true
+            is_power = true
           }
         }
-      })
-
-      if(!ischecked){
-        await putRoleunbondfunction({
-          role_id:this.$route.params.id,
-          function_id:data.id
-        })
-        if(data.children){
-          data.children.forEach(async(item,index)=>{
-            await store.dispatch('operation/resetToken',Cookies.get('refresh_token')).then(async() => {
-              await putRoleunbondfunction({
-                role_id:this.$route.params.id,
-                function_id:item.id
-              }).catch((err)=>{
-                putRoleunbondfunction({
-                  role_id:this.$route.params.id,
-                  function_id:c_item.id
-                })
-              })
-            })
-          })
+        if(!is_power){
+          data.is_power = false
         }
+        ids.push({
+          status:is_power,
+          menu_id:data.id.split('_')[0],
+          page_id:data.id.split('_')[1]
+        })
+        this.setRole(ids)
       }
-
-      await store.dispatch('operation/changeRoles').then((res)=>{
-        console.log('权限重置')
-        // this.getNewUserlist()
+    },
+    setRole(ids){
+      let option = {
+        modify_role_id:this.$route.params.id
+      };
+      ids.forEach((item)=>{
+        if(item.status){
+          if(!option.is_power){
+            option.is_power = []
+          }
+          option.is_power.push(
+            {
+              menu_id:item.menu_id,
+              page_id:item.page_id
+            }
+          )
+        }else{
+          if(!option.no_power){
+            option.no_power = []
+          }
+          option.no_power.push(
+            {
+              menu_id:item.menu_id,
+              page_id:item.page_id
+            }
+          )
+        }
       })
+      this.$systemApi.setRolePages('/client/micro_frontend_conf_manage',option)
     },
     getNewUserlist(){
       setTimeout(()=>{
@@ -368,26 +367,44 @@ export default {
     inscreaseUser(){
       this.increaseNewUserProps.dialogVisible = true
     },
-    setRoleFunction(functions){
-
-    },
-    setFunctions(functions){
-      getAllfunctions({limit:0,offset:0}).then(res=>{
-        let allFunctions = res.data
-        for(let i=0;i<allFunctions.length;i++){
-          if(allFunctions[i].parent_id == 0){
-            allFunctions[i].children = []
-            this.functionsList.push(allFunctions[i])
-          }else{
-            if(allFunctions[i].url.indexOf('webPage') !== -1){
-              this.recursion(allFunctions[i])
+    setFunctions(){
+      let menuList = []
+      this.$systemApi.getRolePages('client',Cookies.get('roles'),this.$route.params.id,Cookies.get('systemId')).then(res=>{
+        res.client.micro_app.forEach((item)=>{
+          item.menu.forEach((menu_item,index)=>{
+            let active_menu = {
+              id:menu_item.menu_id,
+              name:menu_item.menu_name,
+              cn_name:menu_item.menu_cn_name,
+              children:[]
             }
+            menu_item.page.forEach((page_item)=>{
+              active_menu.children.push({
+                id:menu_item.menu_id+'_'+page_item.page_id,
+                name:page_item.page_name,
+                cn_name:page_item.page_cn_name,
+                is_power:page_item.is_power
+              })
+            })
+            menuList.push(active_menu)
+          })
+        })
+        this.def_functionsList = JSON.parse(JSON.stringify(menuList))
+        this.functionsList = menuList;
+        setTimeout(()=>{
+          this.setChecked()
+        },100)
+      })
+    },
+    setChecked(){
+      for(let i=0;i<this.functionsList.length;i++){
+        for(let j=0;j<this.functionsList[i].children.length;j++){
+          if(this.functionsList[i].children[j].is_power){
+            let node = this.$refs.tree.getNode(this.functionsList[i].children[j].id)
+            this.$refs.tree.setChecked(node,true)
           }
         }
-        this.getrolesId(this.functionsList,functions)
-      }).catch(err=>{
-        console.log(err)
-      })
+      }
     },
     recursion(row){
       this.functionsList.forEach(item => {

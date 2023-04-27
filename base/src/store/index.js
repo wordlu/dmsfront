@@ -3,8 +3,8 @@ import Vuex from 'vuex'
 import getters from './getters'
 
 // import axios
-import JsonApiService from '@/utils/JsonApi'
-import curdReq from '@/utils/curdReq'
+import commonAPI from '@/utils/commonAPI'
+import systemAPI from '@/utils/systemAPI'
 import { jsonapiModule } from 'jsonapi-vuex'
 
 Vue.use(Vuex);
@@ -23,8 +23,10 @@ const config = {
   preserveJson: true // Keep top-level structure
 }
 
-modules.jv = jsonapiModule(JsonApiService,config);
-modules.curd = jsonapiModule(curdReq,config);
+// common api 
+modules.common = jsonapiModule(commonAPI,config);
+// system api
+modules.system = jsonapiModule(systemAPI,config);
 const store = new Vuex.Store({
   modules,
   getters

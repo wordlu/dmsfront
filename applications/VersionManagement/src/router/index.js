@@ -60,7 +60,7 @@ export const constantRoutes = [
     //     meta: { title: 'dashboard', icon: 'dashboard', affix: true }
     //   }
     // ]
-  },{
+  },{ 
     path: '/versionManage',
     component: window.__POWERED_BY_QIANKUN__ ? mainApp : layout,
     name: 'Pretreversionatment',
@@ -108,7 +108,7 @@ let baseU
 if (process.env.VUE_APP_BASE_API =='/site1'||process.env.VUE_APP_BASE_API =='/site2') {
   baseU = window.__POWERED_BY_QIANKUN__ ? `${process.env.VUE_APP_BASE_API}/project/` : '/Version_FrontEnd/'
 }else{
-  baseU = window.__POWERED_BY_QIANKUN__ ? `/project/` : '/project/'
+  baseU = ''
 }
 
 const createRouter = () => new Router({

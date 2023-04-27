@@ -26,7 +26,7 @@ export function errors(error){
   } else {
     // Some other type of error
     Message({
-      message: error.message,
+      message: error.message?error.message:error.error_message,
       type: 'warning'
     })
   }

@@ -234,7 +234,11 @@ export default {
 
               })
             await get_kpi_pdf_path(res.data[i].kpi_task_id).then(res=>{
-              lidar = process.env.VUE_APP_BASE_API+'/'+res.dut_point_cloud_video_path
+              if(process.env.VUE_APP_BASE_API == '/site1' || process.env.VUE_APP_BASE_API == '/site2'){
+                lidar = process.env.VUE_APP_BASE_API+'/'+res.dut_point_cloud_video_path
+              }else{
+                lidar = '/'+res.dut_point_cloud_video_path
+              }
             })
           }
           this.labelData.forEach(async (items,indexs) => {
@@ -449,7 +453,6 @@ export default {
         // let name = report_add + '.mp4'
         let name = report_add
         //let report_add = process.env.VUE_APP_BASE_API + '' + path  //拼接地址
-        console.log(report_add,'下载地址',process.env.VUE_APP_BASE_API);
         const a = document.createElement('a')
         // 这里是将url转成blob地址，
         fetch(report_add).then(res => res.blob()).then(blob => { // 将链接地址字符内容转变成blob地址

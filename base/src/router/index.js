@@ -95,32 +95,32 @@ export const constantRoutes = [
     ]
   },
   {
-    path:'/base',
+    path:'/permissionRoleManage',
     component: Layout,
-    redirect: '/base/permissionRoleManage/user',
+    redirect: '/permissionRoleManage/user',
     hidden:true,
     children: [
       {
-        path: '/base/permissionRoleManage/user',
+        path: '/permissionRoleManage/user',
         component: () => import('@/views/user/user'),
         name: 'user',
         meta: { title: 'user', icon: 'home', affix: false }
       },
       {
-        path: '/base/permissionRoleManage/role',
+        path: '/permissionRoleManage/role',
         component: () => import('@/views/role/role'),
         name: 'role',
         meta: { title: 'role', icon: 'home', affix: false }
       },
       {
-        path: '/base/permissionRoleManage/roleInfo/:id',
+        path: '/permissionRoleManage/roleInfo/:id',
         component: () => import('@/views/role/roleInfo'),
         name: 'roleInfo',
         hidden:true,
         meta: { title: 'roleDetail', icon: 'home', affix: false }
       },
       {
-        path: '/base/user/permissionRoleManage/permissions',
+        path: '/permissionRoleManage/permissions',
         component: () => import('@/views/permissions/permissions'),
         name: 'permissions',
         meta: { title: 'permissions', icon: 'home', affix: false }

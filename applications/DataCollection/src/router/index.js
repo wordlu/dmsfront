@@ -324,7 +324,7 @@ let baseU
 if (process.env.VUE_APP_BASE_API =='/site1'||process.env.VUE_APP_BASE_API =='/site2') {
   baseU = window.__POWERED_BY_QIANKUN__ ? `${process.env.VUE_APP_BASE_API}/dm/` : '/DataCollection_FrontEnd/'
 }else{
-  baseU = window.__POWERED_BY_QIANKUN__ ? `/dm/` : ''
+  baseU = ''
 }
 const createRouter = () => new Router({
   base:baseU,

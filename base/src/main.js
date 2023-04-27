@@ -43,6 +43,7 @@ import vueTree from 'vue-tree-jf'
 
 import fuzzysearch from './fuzzysearch/fuzzysearch.js'
 import api from '@/jsonapi/api'
+import systemApi from '@/jsonapi/system'
 // import Keycloak from '@dsb-norge/vue-keycloak-js';
 
 // 视频播放组件
@@ -55,8 +56,10 @@ axios.defaults.withCredentials = true;
 Vue.prototype.$axios = axios;
 
 Vue.use(api)
+Vue.use(systemApi)
 
 Vue.prototype.$api = api;
+Vue.prototype.$systemApi = systemApi;
 
 Vue.prototype.$Base64 = Base64;
 Vue.prototype.$moment = moment;

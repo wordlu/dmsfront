@@ -128,7 +128,7 @@ let baseU
 if (process.env.VUE_APP_BASE_API =='/site1'||process.env.VUE_APP_BASE_API =='/site2') {
   baseU = window.__POWERED_BY_QIANKUN__ ? `${process.env.VUE_APP_BASE_API}/ps/` : '/PerceptionSet_FrontEnd/'
 }else{
-  baseU = window.__POWERED_BY_QIANKUN__ ? `/ps/` : ''
+  baseU = ''
 }
 
 const createRouter = () => new Router({

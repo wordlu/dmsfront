@@ -63,14 +63,14 @@ module.exports = {
           '^/api':'/api'
         }
       },
-      // '/micro_frontend': {
-      //   target: 'http://10.86.24.128:9527/ld_front',
-      //   changeOrigin: true,
-      //   ws: true,
-      //   pathRewrite:{
-      //     '^/micro_frontend':'/micro_frontend'
-      //   }
-      // },
+      '/micro_frontend': {
+        target: 'http://10.86.24.128:9527/ld_front',
+        changeOrigin: true,
+        ws: true,
+        pathRewrite:{
+          '^/micro_frontend':'/micro_frontend'
+        }
+      },
       '/auth': {
         target: 'http://keycloak.liangdao.ai.10.86.14.200.nip.io',
         changeOrigin: true,
