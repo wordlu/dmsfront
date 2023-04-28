@@ -26,6 +26,7 @@ const getters = {
   microApp: state => state.operation.microApp,
   webConfigure: state => state.operation.webConfigure,
   communication: state => state.operation.communication,
+  // 显示隐藏设置相关
   communicationInfo: state => state.operation.communicationInfo
 }
 export default getters

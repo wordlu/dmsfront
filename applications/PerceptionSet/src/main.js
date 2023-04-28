@@ -64,7 +64,7 @@ Vue.prototype.$axios = axios;
 Vue.prototype.$Base64 = Base64;
 Vue.prototype.$moment = moment;
 Vue.prototype.$echarts = echarts
-Vue.use(VueClipboard) 
+Vue.use(VueClipboard)
 Vue.use(Print)
 
 Vue.use(vueTree)
@@ -105,6 +105,8 @@ export async function bootstrap(props) {
 };
 
 export async function mount(props) {
+  const { setting } = props
+  Vue.prototype.$CommandInfoIsVisible = setting //显示隐藏方法共享
   actions.setActions(props);
   render(props)
 }

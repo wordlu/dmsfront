@@ -100,6 +100,8 @@ export async function bootstrap(props) {
 };
 
 export async function mount(props) {
+  const { setting } = props
+  Vue.prototype.$CommandInfoIsVisible = setting //显示隐藏方法共享
   actions.setActions(props); //多语言切换
   render(props)
 }
