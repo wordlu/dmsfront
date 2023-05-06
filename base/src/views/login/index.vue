@@ -97,7 +97,7 @@ export default {
     this.NODE_ENV = process.env.NODE_ENV
     this.origin = window.location.origin
     this.client = location.host.split('.')[0]
-    console.log(location,'location.href')
+    console.log(location,this.origin,this.client,'location.href')
   },
   mounted() {
     this.$nextTick(()=>{
@@ -111,20 +111,29 @@ export default {
             let systemId;
             let notSystem = false;
             await this.$systemApi['findclient']('client').then(async res=>{
+              console.log(res,'res')
               res.data.forEach(item => {
                 if(item.client_name == _obj.location.host.split('.')[0]){
                   systemId = item.client_id;
                   notSystem = true
                 }
               });
-              await this.$store.dispatch('operation/ssrlogin', {
-                code:_obj.location.href.split('code=')[1],
-                redirect_uri:_obj.location.href.split('?')[0],
-                systemId:systemId
-              }).then(res=>{
-                self.loading =false
-                this.$router.push({path:'/'})
-              })
+              if(notSystem){
+                await this.$store.dispatch('operation/ssrlogin', {
+                  code:_obj.location.href.split('code=')[1],
+                  redirect_uri:_obj.location.href.split('?')[0],
+                  systemId:systemId
+                }).then(res=>{
+                  self.loading =false
+                  this.$router.push({path:'/'})
+                })
+              }else{
+                Cookies.remove('Token')
+                Cookies.remove('refresh_token')
+                Cookies.remove('systemId')
+                Cookies.remove('roles')
+                location.href = `http://keycloak.liangdao.ai.10.86.14.200.nip.io/auth/realms/ld-user/protocol/openid-connect/logout?redirect_uri=http://${location.host.split('.')[0]}.dms.liangdao.ai.10.86.14.200.nip.io`
+              }
             })
           }
         }

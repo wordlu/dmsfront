@@ -4,6 +4,7 @@ import router, { resetRouter } from '@/router'
 import Cookies from 'js-cookie'
 import axios from 'axios';
 import $api from '@/jsonapi/api'
+import $dailyReport from '@/jsonapi/dailyReport'
 import $systemApi from '@/jsonapi/system'
 import Layout1 from '@/layout'
 import i18n from '@/lang'
@@ -304,6 +305,7 @@ const actions = {
           setApps[i].props = new Object();
           setApps[i].props.router = await setMicroRouter(micro_app[i].menu,client.layout[0].layout_name);
           setApps[i].props.api = $api;
+          setApps[i].props.dailyReport = $dailyReport;
           setApps[i].props.setting = state.communicationInfo;
         }
 
@@ -381,6 +383,12 @@ const actions = {
         await i18n.mergeLocaleMessage('en', state.localeData_route_en)
         
         resolve(accessRoutes)
+      }).catch((err)=>{
+        Cookies.remove('Token')
+        Cookies.remove('refresh_token')
+        Cookies.remove('systemId')
+        Cookies.remove('roles')
+        location.href = `http://keycloak.liangdao.ai.10.86.14.200.nip.io/auth/realms/ld-user/protocol/openid-connect/logout?redirect_uri=http://${location.host.split('.')[0]}.dms.liangdao.ai.10.86.14.200.nip.io`
       })
     })
   },

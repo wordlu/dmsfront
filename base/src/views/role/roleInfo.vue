@@ -372,20 +372,62 @@ export default {
       this.$systemApi.getRolePages('client',Cookies.get('roles'),this.$route.params.id,Cookies.get('systemId')).then(res=>{
         res.client.micro_app.forEach((item)=>{
           item.menu.forEach((menu_item,index)=>{
-            let active_menu = {
-              id:menu_item.menu_id,
-              name:menu_item.menu_name,
-              cn_name:menu_item.menu_cn_name,
-              children:[]
-            }
-            menu_item.page.forEach((page_item)=>{
-              active_menu.children.push({
-                id:menu_item.menu_id+'_'+page_item.page_id,
-                name:page_item.page_name,
-                cn_name:page_item.page_cn_name,
-                is_power:page_item.is_power
+            let active_menu;
+            if(this.$route.params.id == 1 && menu_item.menu_code == "permissionRoleManage"){
+              active_menu = {
+                id:menu_item.menu_id,
+                name:menu_item.menu_name,
+                cn_name:menu_item.menu_cn_name,
+                children:[],
+                disabled:true
+              }
+
+              menu_item.page.forEach((page_item)=>{
+                active_menu.children.push({
+                  id:menu_item.menu_id+'_'+page_item.page_id,
+                  name:page_item.page_name,
+                  cn_name:page_item.page_cn_name,
+                  is_power:page_item.is_power,
+                  disabled:true
+                })
               })
-            })
+            }else if(this.$route.params.id != 1 && menu_item.menu_code == "permissionRoleManage"){
+              active_menu = {
+                id:menu_item.menu_id,
+                name:menu_item.menu_name,
+                cn_name:menu_item.menu_cn_name,
+                children:[],
+                disabled:true
+              }
+
+              menu_item.page.forEach((page_item)=>{
+                active_menu.children.push({
+                  id:menu_item.menu_id+'_'+page_item.page_id,
+                  name:page_item.page_name,
+                  cn_name:page_item.page_cn_name,
+                  is_power:false,
+                  disabled:true
+                })
+              })
+            }else{
+              active_menu = {
+                id:menu_item.menu_id,
+                name:menu_item.menu_name,
+                cn_name:menu_item.menu_cn_name,
+                children:[],
+              }
+
+              menu_item.page.forEach((page_item)=>{
+                active_menu.children.push({
+                  id:menu_item.menu_id+'_'+page_item.page_id,
+                  name:page_item.page_name,
+                  cn_name:page_item.page_cn_name,
+                  is_power:page_item.is_power
+                })
+              })
+            }
+            
+            
             menuList.push(active_menu)
           })
         })
