@@ -100,8 +100,10 @@ export async function bootstrap(props) {
   console.log('[vue] vue app bootstraped');
 };
 
+// to do
 export async function mount(props) {
-  const { api } = props
+  const { api,setting } = props
+  Vue.prototype.$CommandInfoIsVisible = setting //显示隐藏方法共享
   Vue.prototype.$api = api //api方法共享
   actions.setActions(props); //多语言切换
   render(props)

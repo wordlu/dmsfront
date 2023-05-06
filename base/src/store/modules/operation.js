@@ -25,7 +25,7 @@ const state = {
   registerMicroApps:[
     {
       name: "dm",
-      entry: "http://localhost:9528/DataCollection_FrontEnd/",
+      entry: "http://localhost:9527/DataCollection_FrontEnd/",
       container: "#Appmicro",
       activeRule: "/DataCollection_FrontEnd",
       props:{
@@ -112,7 +112,7 @@ const state = {
   localeData_route_en:{
     route:{}
   },
-  communicationInfo:[]
+  communicationInfo:[]//显示隐藏相关
 }
 
 const mutations = {
@@ -381,7 +381,7 @@ const actions = {
 
         await i18n.mergeLocaleMessage('zh', state.localeData_route_zh)
         await i18n.mergeLocaleMessage('en', state.localeData_route_en)
-        
+
         resolve(accessRoutes)
       }).catch((err)=>{
         Cookies.remove('Token')

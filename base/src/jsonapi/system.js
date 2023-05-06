@@ -79,7 +79,7 @@ class system extends ResultModel{
       })
     })
 	}
-  // 获取组件信息
+  // 获取组件信息 显示隐藏 接口
   async getComponent(module,params){
     return new Promise(async (resolve,rejecet)=>{
       module = setQuery(module,params)
