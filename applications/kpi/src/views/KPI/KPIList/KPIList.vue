@@ -290,7 +290,16 @@ export default {
       // let arr = []
       // arr = row.report_add.split('/');
       // let report_add = process.env.VUE_APP_BASE_API+'/' + arr[0] + '/' + arr[arr.length - 1]
-      let report_add = process.env.VUE_APP_BASE_API+'/'+row.report_add
+      let report_add
+
+      if (process.env.VUE_APP_BASE_API =='/site1'||process.env.VUE_APP_BASE_API =='/site2') {
+        report_add = process.env.VUE_APP_BASE_API+'/'+row.report_add
+      }else{
+        report_add = ''+'/'+row.report_add
+      }
+      console.log(report_add,'PDF预览地址');
+
+
       window.open(report_add, '_blank');
       return
     },
@@ -299,7 +308,17 @@ export default {
       // pdf文件名
       let name = row.kpi_task_id+'.pdf'
 
-      let report_add = process.env.VUE_APP_BASE_API+'/'+row.report_add
+
+      let report_add
+
+      if (process.env.VUE_APP_BASE_API =='/site1'||process.env.VUE_APP_BASE_API =='/site2') {
+        report_add = process.env.VUE_APP_BASE_API+'/'+row.report_add
+      }else{
+        report_add = ''+'/'+row.report_add
+      }
+      console.log(report_add,'PDF下载地址');
+
+      // let report_add = process.env.VUE_APP_BASE_API+'/'+row.report_add
       const a = document.createElement('a')
       // 这里是将url转成blob地址，
       fetch(report_add).then(res => res.blob()).then(blob => { // 将链接地址字符内容转变成blob地址
