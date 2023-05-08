@@ -137,8 +137,15 @@ export default {
     }
   },
   created(){
-    let WEB_CONFIGURE = JSON.parse(Cookies.get('WEB_CONFIGURE'))
-    this.cexunvisible = WEB_CONFIGURE.configurePermissions.functions[3].visible;
+    // let WEB_CONFIGURE = JSON.parse(Cookies.get('WEB_CONFIGURE'))
+    // this.cexunvisible = WEB_CONFIGURE.configurePermissions.functions[3].visible;
+    let WEB_CONFIGURE = this.$CommandInfoIsVisible
+    WEB_CONFIGURE.forEach(item=>{
+        if(item.component==='Scenario_Export_OpenX'&& item.visible == 1){
+          this.cexunvisible = true
+        }
+
+    })
 
 
     if (!this.ImportCSVPorps.scene_ids.length) {

@@ -135,7 +135,7 @@ export default {
         data_source_type:'VEHICLE'
       },
       rules: {
-        isShow:true,
+        isShow:false,
         trip_name:[
           { required: true, message: this.$t('new.Please_enter_the_trip_name'), trigger: 'blur' },
           { min: 1, max: 64, message: this.$t('new.charactersLength'), trigger: 'blur' }
@@ -231,8 +231,15 @@ export default {
     },
   },
   created(){
-    let WEB_CONFIGURE = JSON.parse(Cookies.get('WEB_CONFIGURE'))
-    this.isShow = WEB_CONFIGURE.configurePermissions.functions[0].visible?WEB_CONFIGURE.configurePermissions.functions[0].visible:false
+    // let WEB_CONFIGURE = JSON.parse(Cookies.get('WEB_CONFIGURE'))
+    // this.isShow = WEB_CONFIGURE.configurePermissions.functions[0].visible?WEB_CONFIGURE.configurePermissions.functions[0].visible:false
+    let WEB_CONFIGURE = this.$CommandInfoIsVisible
+    WEB_CONFIGURE.forEach(item=>{
+        if(item.component==='dataCollection'&& item.visible == 1){
+          this.isShow = true
+        }
+    })
+    // this.isShow = WEB_CONFIGURE.configurePermissions.functions[0].visible?WEB_CONFIGURE.configurePermissions.functions[0].visible:false
   },
   mounted(){
     this.$nextTick(()=>{

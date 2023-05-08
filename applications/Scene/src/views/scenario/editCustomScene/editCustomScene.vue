@@ -278,9 +278,21 @@ export default {
     }
   },
   created(){
-    let WEB_CONFIGURE = JSON.parse(Cookies.get('WEB_CONFIGURE'))
-    this.envisShow = WEB_CONFIGURE.configurePermissions.functions[2].visible;
-    this.objisShow = WEB_CONFIGURE.configurePermissions.functions[2].visible;
+    // let WEB_CONFIGURE = JSON.parse(Cookies.get('WEB_CONFIGURE'))
+    // this.envisShow = WEB_CONFIGURE.configurePermissions.functions[2].visible;
+    // this.objisShow = WEB_CONFIGURE.configurePermissions.functions[2].visible;
+
+
+    let WEB_CONFIGURE = this.$CommandInfoIsVisible
+    WEB_CONFIGURE.forEach(item=>{
+        if(item.component==='sceneSearchENV'&& item.visible == 1){
+          this.envisShow = true
+        }
+
+        if(item.component==='sceneSearchOBJ'&& item.visible == 1){
+          this.objisShow = true
+        }
+    })
   },
   methods: {
     handleClose(done) {
