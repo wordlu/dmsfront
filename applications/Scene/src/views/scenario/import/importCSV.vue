@@ -108,7 +108,7 @@ export default {
   },
   data(){
     return{
-      cexunvisible:true,
+      cexunvisible:false,
       radio: '1',
       export_path:'',
       default_path:'',
