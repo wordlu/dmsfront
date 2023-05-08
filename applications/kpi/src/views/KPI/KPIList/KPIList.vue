@@ -298,8 +298,6 @@ export default {
         report_add = ''+'/'+row.report_add
       }
       // console.log(report_add,'PDF预览地址');
-
-
       window.open(report_add, '_blank');
       return
     },
