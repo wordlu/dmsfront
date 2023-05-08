@@ -50,11 +50,11 @@ export const constantRoutes = [
   {
     path: '/',
     component: Layout,
-    redirect: '/main/user/home',
+    redirect: '/main/home',
     hidden:true,
     children: [
       {
-        path: '/main/user/home',
+        path: '/main/home',
         component: () => import('@/views/dashboard/index'),
         name: 'home',
         meta: { title: 'home', icon: 'home', affix: true }

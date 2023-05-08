@@ -63,7 +63,6 @@ router.beforeEach(async(to, from, next) => {
               }
             }
           }
-
           if(!isMountApp){
             next()
           }
@@ -79,7 +78,6 @@ router.beforeEach(async(to, from, next) => {
 
           // 权限筛选动态添加路由
           const accessRoutes = await store.dispatch('permission/generateRoutes', asyncRoutes)
-
           // router.matcher = new Router().matcher
           router.addRoutes(accessRoutes)
           next({ ...to, replace: true })
