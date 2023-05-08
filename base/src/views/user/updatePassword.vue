@@ -58,26 +58,26 @@ export default {
             if (valid) {
                 if(this.ruleForm.password !== this.ruleForm.newpassword){
                     this.$message({
-                    message: '两次输入密码不一致',
-                    type: 'warning'
+                        message: '两次输入密码不一致',
+                        type: 'warning'
                     });
                 }else{
                     let options={
                         user_id:this.updatePasswordProps.row.id,
-                        password:md5(this.ruleForm.password)
+                        password:this.ruleForm.password
                     }
                     putUsers(options).then(res=>{
                         this.$notify({
-                        title:  this.$store.getters.language === 'zh'?'成功':'successfully',
-                        message: '新密码修改成功',
-                        type: 'success'
+                            title:  this.$store.getters.language === 'zh'?'成功':'successfully',
+                            message: '新密码修改成功',
+                            type: 'success'
                         });
                         this.updatePasswordProps.dialogVisible = false
                     }).catch(err=>{
                         this.$notify({
-                        title: this.$store.getters.language === 'zh'?'警告':'Warning',
-                        message: '修改失败',
-                        type: 'warning'
+                            title: this.$store.getters.language === 'zh'?'警告':'Warning',
+                            message: '修改失败',
+                            type: 'warning'
                         });
                     })
                 }

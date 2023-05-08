@@ -431,9 +431,9 @@ export default {
         // algorithm_name: '', //算法名称
         // perception_set_name: '',//集合名称
         // sort: '-ct_time',
-        sort: 'alls_precision',
-        orderbysort:'-',
-        computing_task_id:null
+        // sort: 'alls_precision',
+        // orderbysort:'-',
+        // computing_task_id:null
       },
       // new
       // tableHeight: window.innerHeight - 195, //表格高度

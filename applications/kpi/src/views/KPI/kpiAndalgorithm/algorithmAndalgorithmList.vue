@@ -265,7 +265,12 @@ export default {
       let name = row.computing_task_id+'dut.log'
 
       get_kpi_log_path(row.generate_video_task_id).then(res=>{
-        let report_add = process.env.VUE_APP_BASE_API+'/' +res.log_path
+        let report_add
+        if(process.env.VUE_APP_BASE_API == '/site1' || process.env.VUE_APP_BASE_API == '/site2'){
+          report_add = process.env.VUE_APP_BASE_API+'/' +res.log_path //拼接bag包
+        }else{
+          report_add = '/'+row.log_path
+        }
 
         const a = document.createElement('a')
         // 这里是将url转成blob地址，
@@ -282,7 +287,12 @@ export default {
     DownloadFileMp4(row) {
       console.log(row,'mp4');
       let name = row.computing_task_id+'dut.mp4'
-      let report_add = process.env.VUE_APP_BASE_API+'/' +row.generate_video_path
+      let report_add
+      if(process.env.VUE_APP_BASE_API == '/site1' || process.env.VUE_APP_BASE_API == '/site2'){
+        report_add = process.env.VUE_APP_BASE_API+'/' +res.generate_video_path //拼接bag包
+      }else{
+        report_add = '/'+row.generate_video_path
+      }
       // console.log(process.env.VUE_APP_BASE_API,'process.env.VUE_APP_BASE_API')
       console.log(report_add);
       // window.open(report_add)
@@ -482,7 +492,12 @@ export default {
     },
     //打开pdf
     openPdf(row) {
-      let report_add = process.env.VUE_APP_BASE_API+'/'+row.report_add
+      let report_add
+      if(process.env.VUE_APP_BASE_API == '/site1' || process.env.VUE_APP_BASE_API == '/site2'){
+        report_add = process.env.VUE_APP_BASE_API+'/' +res.report_add //拼接bag包
+      }else{
+        report_add = '/'+row.report_add
+      }
       window.open(report_add, '_blank');
       return
     },
@@ -494,7 +509,12 @@ export default {
       // console.log(row);
       // arr = row.algorithm_result_path.split('/');
       //
-      let report_add = process.env.VUE_APP_BASE_API+'/' +row.algorithm_result_path
+      let report_add
+      if(process.env.VUE_APP_BASE_API == '/site1' || process.env.VUE_APP_BASE_API == '/site2'){
+        report_add = process.env.VUE_APP_BASE_API+'/' +res.algorithm_result_path //拼接bag包
+      }else{
+        report_add = '/'+row.algorithm_result_path
+      }
       // console.log(process.env.VUE_APP_BASE_API,'process.env.VUE_APP_BASE_API')
       console.log(report_add);
       // window.open(report_add)
@@ -517,7 +537,12 @@ export default {
 
       get_kpi_log_path(row.computing_task_id).then(res=>{
         // let report_add = process.env.VUE_APP_BASE_API+'/ld_kpi_algorithm_statics' +row.log_path
-        let report_add = process.env.VUE_APP_BASE_API+'/' +res.log_path
+        let report_add
+        if(process.env.VUE_APP_BASE_API == '/site1' || process.env.VUE_APP_BASE_API == '/site2'){
+          report_add = process.env.VUE_APP_BASE_API+'/' +res.log_path //拼接bag包
+        }else{
+          report_add = '/'+row.log_path
+        }
 
         const a = document.createElement('a')
         // 这里是将url转成blob地址，
@@ -539,7 +564,12 @@ export default {
       let name = row.computing_task_id+'kpi_info_error.log'
       get_kpi_log_path(row.computing_task_id).then(res=>{
         // let report_add = process.env.VUE_APP_BASE_API+'/ld_kpi_algorithm_statics' +row.log_path
-        let report_add = process.env.VUE_APP_BASE_API+'/' +res.log_path
+        let report_add
+        if(process.env.VUE_APP_BASE_API == '/site1' || process.env.VUE_APP_BASE_API == '/site2'){
+          report_add = process.env.VUE_APP_BASE_API+'/' +res.log_path //拼接bag包
+        }else{
+          report_add = '/'+row.log_path
+        }
 
         const a = document.createElement('a')
         // 这里是将url转成blob地址，

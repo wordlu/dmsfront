@@ -200,7 +200,7 @@ export default {
       currentPage: 0,
       radio:1,
       dialogVisible:false,
-      isShow:true
+      isShow:false
     }
   },
   computed: {
@@ -209,8 +209,14 @@ export default {
     },
   },
   created(){
-    let WEB_CONFIGURE = JSON.parse(Cookies.get('WEB_CONFIGURE'))
-    this.isShow = WEB_CONFIGURE.configurePermissions.functions[0].visible?WEB_CONFIGURE.configurePermissions.functions[0].visible:false
+    // let WEB_CONFIGURE = JSON.parse(Cookies.get('WEB_CONFIGURE'))
+    // this.isShow = WEB_CONFIGURE.configurePermissions.functions[0].visible?WEB_CONFIGURE.configurePermissions.functions[0].visible:false
+    let WEB_CONFIGURE = this.$CommandInfoIsVisible
+    WEB_CONFIGURE.forEach(item=>{
+        if(item.component==='dataCollection'&& item.visible == 1){
+          this.isShow = true
+        }
+    })
     this.getFIleList()
     data_source_system().then(res=>{
       this.data_source_list = res.results

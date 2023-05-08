@@ -261,8 +261,8 @@ export default {
   components: { SearchDatas, exportScenario, Dialog , createCustomSceneVue },
 	data(){
     return {
-      envisShow:true,
-      objisShow:true,
+      envisShow:false,
+      objisShow:false,
       // 场景搜索条件列表 未使用
       // scene_search_conditions: {
       //   environment: {
@@ -423,9 +423,19 @@ export default {
     // }).catch(err => {
     //   console.log(err);
     // })
-    let WEB_CONFIGURE = JSON.parse(Cookies.get('WEB_CONFIGURE'))
-    this.envisShow = WEB_CONFIGURE.configurePermissions.functions[2].visible;
-    this.objisShow = WEB_CONFIGURE.configurePermissions.functions[2].visible;
+    // let WEB_CONFIGURE = JSON.parse(Cookies.get('WEB_CONFIGURE'))
+    // this.envisShow = WEB_CONFIGURE.configurePermissions.functions[2].visible;
+    // this.objisShow = WEB_CONFIGURE.configurePermissions.functions[2].visible;
+    let WEB_CONFIGURE = this.$CommandInfoIsVisible
+    WEB_CONFIGURE.forEach(item=>{
+        if(item.component==='sceneSearchENV'&& item.visible == 1){
+          this.envisShow = true
+        }
+
+        if(item.component==='sceneSearchOBJ'&& item.visible == 1){
+          this.objisShow = true
+        }
+    })
     this.transmit.type=this.value
     let params ={
       sce_node_type: "StatusE",

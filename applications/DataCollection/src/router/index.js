@@ -78,9 +78,9 @@ export const constantRoutes = [
     ]
   },
   {
-    path: '/deviceManage',
+    path: '/resourcesManage',
     component: window.__POWERED_BY_QIANKUN__ ? mainApp : layout,
-    redirect: '/deviceManage/vehicleManage',
+    redirect: '/resourcesManage/vehicleManage',
     meta: { title: 'resourceManagement',roles: ['市场','销售','研发','数据平台'], icon: 'ziyuan', noCache: true },
     children: [
       {
@@ -320,8 +320,14 @@ export const asyncRoutes = [
 //     return originalPush.call(this, location).catch((err) => { return err })
 // }
 
+let baseU
+if (process.env.VUE_APP_BASE_API =='/site1'||process.env.VUE_APP_BASE_API =='/site2') {
+  baseU = window.__POWERED_BY_QIANKUN__ ? `${process.env.VUE_APP_BASE_API}/dm/` : '/DataCollection_FrontEnd/'
+}else{
+  baseU = ''
+}
 const createRouter = () => new Router({
-  base: window.__POWERED_BY_QIANKUN__ ? `${process.env.VUE_APP_BASE_API}/dm/` : '/DataCollection_FrontEnd/',
+  base:baseU,
   mode: 'history', // require service support
   scrollBehavior: () => ({ y: 0 }),
   routes: constantRoutes

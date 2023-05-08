@@ -983,7 +983,7 @@ export default {
       storage_path:{},
       activeNames: [],
       tableHeight:67 * 11,
-      isShow:true,
+      isShow:false,
       tabPosition: 'all',
       editName:'编辑 Trip',
       editType:'primary',
@@ -1092,8 +1092,14 @@ export default {
     }
   },
   created(){
-    let WEB_CONFIGURE = JSON.parse(Cookies.get('WEB_CONFIGURE'))
-    this.isShow = WEB_CONFIGURE.configurePermissions.functions[0].visible?WEB_CONFIGURE.configurePermissions.functions[0].visible:false
+    // let WEB_CONFIGURE = JSON.parse(Cookies.get('WEB_CONFIGURE'))
+    // this.isShow = WEB_CONFIGURE.configurePermissions.functions[0].visible?WEB_CONFIGURE.configurePermissions.functions[0].visible:false
+    let WEB_CONFIGURE = this.$CommandInfoIsVisible
+    WEB_CONFIGURE.forEach(item=>{
+        if(item.component==='dataCollection'&& item.visible == 1){
+          this.isShow = true
+        }
+    })
     trip_info(parseInt(this.$route.params.id)).then(res=>{
       this.labelData = res
       this.map_url = res.map_url

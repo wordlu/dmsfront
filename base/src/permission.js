@@ -1,3 +1,12 @@
+/*
+ * @Author: your name
+ * @Date: 2021-07-09 14:48:54
+ * @LastEditTime: 2021-12-13 10:32:32
+ * @LastEditors: Please set LastEditors
+ * @Description: In User Settings Edit
+ * @FilePath: \data-management-system\src\permission.js
+ */
+
 import router from './router'
 import store from './store'
 import NProgress from 'nprogress' // progress bar
@@ -5,10 +14,15 @@ import 'nprogress/nprogress.css' // progress bar style
 import getPageTitle from '@/utils/get-page-title'
 import actions from '@/micros/actions'
 import Cookies from 'js-cookie'
+import { loadMicroApp } from 'qiankun';
+
+let activeApp = ''
+let MicroApp;
+
 
 NProgress.configure({ showSpinner: false }) // NProgress Configuration
 
-const whiteList = ['/login', '/auth-redirect'] // no redirect whitelist
+const whiteList = ['/login', '/auth-redirect','/SystemSelection'] // no redirect whitelist
 const otherList = ['/forget/password','/forget/emil']
 
 router.beforeEach(async(to, from, next) => {
@@ -25,18 +39,45 @@ router.beforeEach(async(to, from, next) => {
       //判断是否获取到权限
       const hasRoles = store.getters.roles && store.getters.roles.length > 0
       if (hasRoles && isToken) {
-        if(to.matched.length === 0){
-          next('/404')
-        }
-        next()
+        let isMountApp = false
+        store.getters.microApp.forEach(async item => {
+          if(item.name != 'base'){
+            for(let i=0;i<item.activeRule.length;i++){
+              if(to.path.indexOf(item.activeRule[i]) !== -1 ){
+                if(activeApp == item.activeRule[i]){
+                  next()
+                  isMountApp = true
+                }else{
+                  if(activeApp !== ''){
+                    await MicroApp.unmount();
+                  }
+                  try{
+                    MicroApp = await loadMicroApp(item)
+                    next()
+                    activeApp = item.activeRule[i]
+                    isMountApp = true
+                  }catch(err){
+                    next('/404')
+                  }
+                }
+              }
+            }
+          }
+          if(!isMountApp){
+            next()
+          }
+        });
       } else {
         try {
-          // store.dispatch('operation/getConfigure_sql')
-          await store.dispatch('operation/getConfigure')
+          await store.dispatch('operation/getInfo')
+          const systemId = Cookies.get('systemId')
+          //获取组件信息
+          await store.dispatch('operation/getCommandInfo') //显示隐藏相关
           // 获取用户信息
-          const roles  = await store.dispatch('operation/getInfo')
+          const asyncRoutes = await store.dispatch('operation/getConfigure_sql',systemId)
+
           // 权限筛选动态添加路由
-          const accessRoutes = await store.dispatch('permission/generateRoutes', roles)
+          const accessRoutes = await store.dispatch('permission/generateRoutes', asyncRoutes)
           // router.matcher = new Router().matcher
           router.addRoutes(accessRoutes)
           next({ ...to, replace: true })
@@ -59,7 +100,6 @@ router.beforeEach(async(to, from, next) => {
         NProgress.done()
       }else{
         // 其他没有访问权限的页面将被重定向到登录页面
-        sessionStorage.setItem('toPath',JSON.stringify(to))
         next(`/login`)
         NProgress.done()
       }
@@ -70,4 +110,5 @@ router.beforeEach(async(to, from, next) => {
 router.afterEach(() => {
   // finish progress bar
   NProgress.done()
+
 })

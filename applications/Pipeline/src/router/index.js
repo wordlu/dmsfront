@@ -133,15 +133,7 @@ export const Routeslocal = [
   {
     path: '/',
     component:  window.__POWERED_BY_QIANKUN__ ? mainApp : layout,
-    redirect: '/pipelineManage',
-    // children: [
-    //   {
-    //     path: 'dashboard',
-    //     component: () => import('@/views/dashboard/index'),
-    //     name: 'Dashboard',
-    //     meta: { title: 'dashboard', icon: 'dashboard', affix: true }
-    //   }
-    // ]
+    redirect: '/pipelineManage'
   },
   {
     path: '/pipelineManage',
@@ -173,9 +165,7 @@ export const Routeslocal = [
         name: 'h7List',
         meta: { title: 'ShanghaiH7Innoviz流水线', noCache: true,roles: ['研发','销售','客户','数据平台'] }
       },
-
-    ],
-
+    ]
   }
 ]
 
@@ -188,10 +178,18 @@ export const asyncRoutes = [
   { path: '*',  redirect: '/404', hidden: true }
 ]
 console.log(process.env.VUE_APP_BASE_API,'process.env.VUE_APP_BASE_API')
+
+let baseU
+if (process.env.VUE_APP_BASE_API =='/site1'||process.env.VUE_APP_BASE_API =='/site2') {
+  baseU =  window.__POWERED_BY_QIANKUN__ ? `${process.env.VUE_APP_BASE_API}/sm/` : '/common_pipeline_frontend/'
+}else{
+  baseU = ''
+}
+
 const createRouter = () => new Router({
   mode: 'history', // require service support
   scrollBehavior: () => ({ y: 0 }),
-  base: window.__POWERED_BY_QIANKUN__ ? `${process.env.VUE_APP_BASE_API}/sm/` : '/common_pipeline_frontend/',
+  base:baseU,
   routes: window.__POWERED_BY_QIANKUN__  ? constantRoutes : Routeslocal
 })
 

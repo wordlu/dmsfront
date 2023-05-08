@@ -3,7 +3,9 @@ import Vuex from 'vuex'
 import getters from './getters'
 
 // import axios
-import JsonApiService from '@/utils/JsonApi'
+import commonAPI from '@/utils/commonAPI'
+import systemAPI from '@/utils/systemAPI'
+import dailyReportApi from '@/utils/dailyReportApi'
 import { jsonapiModule } from 'jsonapi-vuex'
 
 Vue.use(Vuex);
@@ -22,8 +24,12 @@ const config = {
   preserveJson: true // Keep top-level structure
 }
 
-modules.jv = jsonapiModule(JsonApiService,config);
-
+// common api 
+modules.common = jsonapiModule(commonAPI,config);
+// system api
+modules.system = jsonapiModule(systemAPI,config);
+//dailyReport api
+modules.dailyReport = jsonapiModule(dailyReportApi,config);
 const store = new Vuex.Store({
   modules,
   getters

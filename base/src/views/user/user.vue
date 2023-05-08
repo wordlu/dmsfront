@@ -206,12 +206,15 @@ export default {
           type: 'warning'
         }).then(() => {
           this.multipleSelection.forEach((item,index) => {
-            deleteUsers(item.id).catch(res=>{
+            deleteUsers(item.id).then(res=>{
+              //获取列表 正常状态
+              this.getusersList()
 
             }).catch(err=>{
-
+               //获取列表 异常状态
+              this.getusersList()
             })
-            this.getusersList()
+
           });
           this.$message({
             type: 'success',

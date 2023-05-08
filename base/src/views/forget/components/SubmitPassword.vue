@@ -28,73 +28,73 @@ import { SubmitEmil } from '@/api/user'
 import md5 from 'js-md5';
 
 export default {
-    data() {
-        var validatePass = (rule, value, callback) => {
-            if (value === '') {
-            callback(new Error('请输入密码'));
-            } else {
-            if (this.dynamicValidateForm.password !== '') {
-                this.$refs.dynamicValidateForm.validateField('confirm');
-            }
-            callback();
-            }
-        };
-        var validatePass2 = (rule, value, callback) => {
-            if (value === '') {
-            callback(new Error('请再次输入密码'));
-            } else if (value !== this.dynamicValidateForm.password) {
-            callback(new Error('两次输入密码不一致!'));
-            } else {
-            callback();
+  data() {
+      var validatePass = (rule, value, callback) => {
+        if (value === '') {
+        callback(new Error('请输入密码'));
+        } else {
+        if (this.dynamicValidateForm.password !== '') {
+            this.$refs.dynamicValidateForm.validateField('confirm');
+        }
+        callback();
         }
       };
-      return {
-        dynamicValidateForm: {
-          password: '',
-          confirm: '',
-        },
-        rules: {
-          password: [
-            { validator: validatePass, trigger: 'blur' }
-          ],
-          confirm: [
-            { validator: validatePass2, trigger: 'blur' }
-          ]
-        }
-      };
-    },
-    created(){
-      
-    },
-    methods: {
-      submitForm(formName) {
-        this.$refs[formName].validate((valid) => {
-          if (valid) {
-            let options = {
-              password:md5(this.dynamicValidateForm.password),
-              confirm:md5(this.dynamicValidateForm.confirm),
-              token:this.$route.query.token
-            }
-            SubmitEmil(options).then(res=>{
-                this.$alert('密码修改成功，请重新登录', '密码修改成功', {
-                    confirmButtonText: '确定',
-                    callback: action => {
-                      this.$router.push('/login')
-                    }
-                });
-            }).catch((err)=>{
-                this.$message({
-                    message: '密码修改失败',
-                    type: 'warning'
-                });
-            })
-          } else {
-            console.log('error submit!!');
-            return false;
-          }
-        });
+      var validatePass2 = (rule, value, callback) => {
+        if (value === '') {
+        callback(new Error('请再次输入密码'));
+        } else if (value !== this.dynamicValidateForm.password) {
+        callback(new Error('两次输入密码不一致!'));
+        } else {
+        callback();
       }
+    };
+    return {
+      dynamicValidateForm: {
+        password: '',
+        confirm: '',
+      },
+      rules: {
+        password: [
+          { validator: validatePass, trigger: 'blur' }
+        ],
+        confirm: [
+          { validator: validatePass2, trigger: 'blur' }
+        ]
+      }
+    };
+  },
+  created(){
+    
+  },
+  methods: {
+    submitForm(formName) {
+      this.$refs[formName].validate((valid) => {
+        if (valid) {
+          let options = {
+            password:this.dynamicValidateForm.password,
+            confirm:this.dynamicValidateForm.confirm,
+            token:this.$route.query.token
+          }
+          SubmitEmil(options).then(res=>{
+            this.$alert('密码修改成功，请重新登录', '密码修改成功', {
+              confirmButtonText: '确定',
+              callback: action => {
+                this.$router.push('/login')
+              }
+            });
+          }).catch((err)=>{
+            this.$message({
+              message: '密码修改失败',
+              type: 'warning'
+            });
+          })
+        } else {
+          console.log('error submit!!');
+          return false;
+        }
+      });
     }
+  }
 }
 </script>
 

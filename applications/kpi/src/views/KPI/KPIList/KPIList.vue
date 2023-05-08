@@ -156,17 +156,26 @@ export default {
   },
   created() {
     // return
-    let WEB_CONFIGURE = JSON.parse(Cookies.get('WEB_CONFIGURE'))
+    // let WEB_CONFIGURE = JSON.parse(Cookies.get('WEB_CONFIGURE'))
     // this.Comparison_type_SHOW = WEB_CONFIGURE.configurePermissions.functions[4].visible;
-    WEB_CONFIGURE.configurePermissions.functions.forEach(item=>{
-      if (item.function_name =='RTK'&& item.system.includes(process.env.VUE_APP_BASE_API) ) {
-        this.rtk_SHOW = item.visible
-        console.log(process.env.VUE_APP_BASE_API,'环境边变量site1 site2');
-      }
-      if (item.function_name =='comparisonShow'&& item.system.includes(process.env.VUE_APP_BASE_API) ) {
-        this.comparisonShow = item.visible
-      }
+    let WEB_CONFIGURE = this.$CommandInfoIsVisible
+    WEB_CONFIGURE.forEach(item=>{
+        if(item.component==='RTK'&& item.visible == 1){
+          this.rtk_SHOW = true
+        }
+
+        if(item.component==='comparisonShow'&& item.visible == 1){
+          this.comparisonShow = true
+        }
     })
+    // WEB_CONFIGURE.configurePermissions.functions.forEach(item=>{
+    //   if (item.function_name =='RTK'&& item.system.includes(process.env.VUE_APP_BASE_API) ) {
+    //     this.rtk_SHOW = item.visible
+    //   }
+    //   if (item.function_name =='comparisonShow'&& item.system.includes(process.env.VUE_APP_BASE_API) ) {
+    //     this.comparisonShow = item.visible
+    //   }
+    // })
   },
   methods: {
     openRTK(){

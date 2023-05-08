@@ -1,8 +1,3 @@
-/*
- * @Date: 2021-09-10 16:04:57
- * @Last Modified by:  karson
- * @Last Modified time: 2021-09-10 16:04:57
- */
 import store from '@/store'
 import { getPipelinesConfigure } from '@/api/user'
 import api from '@/jsonapi/api'

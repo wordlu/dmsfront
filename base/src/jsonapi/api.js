@@ -1,26 +1,40 @@
 import store from '@/store'
 import { errors } from './error'
 import { setQuery } from './lib'
+import ResultModel from './ResultModel'
 
-class api{
+class api extends ResultModel{
+  constructor(props){
+    super(props);
+  }
   /**
    * @param { get , post , delete , patch  } 基础查询
-   * @param { getRelated , postRelated , patchRelated , deleteRelated } 关联查询 relationship 
+   * @param { getRelated , postRelated , patchRelated , deleteRelated } 关联查询 relationship
    */
+  //通用查询
+  async query(module,params){
+    return new Promise(async (resolve,rejecet)=>{
+      module = setQuery(module,params)
+      await store.dispatch(`common/get`,module)
+      .then(res=>{
+        let result = {
+          data:res._jv.json.data,
+          meta:res._jv.json.meta?res._jv.json.meta:{}
+        }
+        resolve(result)
+      }).catch(error=>{
+        errors(error)
+      })
+    })
+	}
   //查询列表
   async findAll(module,params){
     return new Promise(async (resolve,rejecet)=>{
       module = setQuery(module,params)
-      await store.dispatch(`jv/get`,module)
+      await store.dispatch(`common/get`,module)
       .then(res=>{
-        let result = {
-          data:[],
-          count:res._jv.json.meta.pagination.count
-        }
-        res._jv.json.data.forEach(async (item,index)=>{
-          await result.data.push(item.attributes)
-        })
-        resolve(result) 
+        let result = this.setFindAllResult(res);
+        resolve(result)
       }).catch(error=>{
         errors(error)
       })
@@ -31,13 +45,13 @@ class api{
     return new Promise(async (resolve,rejecet)=>{
       const url = {
         _jv: {
-          type: module,
-        },
+          type: module
+        }
       }
       for(let key in params){
         url[key] = params[key]
       }
-      await store.dispatch(`jv/post`,url)
+      await store.dispatch(`common/post`,url)
       .then(res=>{
         resolve(res)
       }).catch(error=>{
@@ -45,13 +59,20 @@ class api{
       })
     })
 	}
-  //单个查询 - 车辆详情
+  //精准查询
   async findItem(module,id,Related){
     return new Promise(async (resolve,rejecet)=>{
-      let option = Related?'jv/getRelated':`jv/get`
-      await store.dispatch(option,Related?`${module}/${id}/Related`:`${module}/${id}`)
+      let option = Related?'common/get':`common/get`
+      let RelatedUrl="";
+      if(Related){
+        for(let i=0;i<Related.length;i++){
+          RelatedUrl+=`/${Related[i]}`
+        }
+      }
+      await store.dispatch(option,Related?`${module}/${id}${RelatedUrl}`:`${module}/${id}`)
       .then(res=>{
-        resolve(res)
+        console.log(res._jv.json.data,'res._jv.json.data')
+        resolve(res._jv.json.data)
       }).catch(error=>{
         errors(error)
       })
@@ -64,7 +85,7 @@ class api{
    */
   async removeitems(module,params){
     return new Promise(async (resolve,rejecet)=>{
-      await store.dispatch(`jv/delete`,[module,{params:params}])
+      await store.dispatch(`common/delete`,[module,{params:params}])
       .then(res=>{
         resolve('delete')
       }).catch(error=>{
@@ -88,14 +109,23 @@ class api{
       for(let key in params){
         url[key] = params[key]
       }
-      await store.dispatch(`jv/patch`,[url])
+      await store.dispatch(`common/patch`,[url])
       .then(res=>{
         resolve(res)
       }).catch(error=>{
         errors(error)
       })
     })
-  } 
+  }
+  // link 查询
+  async link(link){
+    await store.dispatch(`common/get`,link.self)
+    .then(res=>{
+      resolve(res)
+    }).catch(error=>{
+      errors(error)
+    })
+  }
 }
 
 const apiModules = new api();

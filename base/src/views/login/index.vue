@@ -7,40 +7,38 @@
           <span class="logo-title-rows-span">
             <b>{{$t('login.title')}}</b>
           </span>
-          <lang-select class="set-language language-box" />
+          <!-- <lang-select class="set-language language-box" /> -->
         </div>
       </div>
       <div class="login-from-container">
-        <el-form :model="ruleForm" status-icon :rules="rules" ref="ruleForm" label-width="100px" class="demo-ruleForm">
-          <!-- 账户 -->
+        <!-- cexun.dms.10.86.14.200.nip.io
+        zhulu.dms.10.86.14.200.nip.io -->
+        <iframe v-if="NODE_ENV !== 'development'" id="loginFrom" :src="`http://keycloak.liangdao.ai.10.86.14.200.nip.io/auth/realms/ld-user/protocol/openid-connect/auth?response_type=code&scope=openid+email+roles&client_id=${client}&redirect_uri=${origin}/SystemSelection`" frameborder="0"></iframe>
+          
+        <el-form v-else :model="ruleForm" status-icon :rules="rules" ref="ruleForm" label-width="100px" class="demo-ruleForm">
           <el-form-item :label="$t('login.username')" prop="account">
             <el-input type="text" v-model.trim="ruleForm.account" tabindex="1" autocomplete="on" size="small"></el-input>
           </el-form-item>
-          <!-- 密码 -->
           <el-form-item  :label="$t('login.password')" prop="password">
             <el-input type="password" v-model.trim="ruleForm.password" autocomplete="off" show-password size="small"></el-input>
           </el-form-item>
-          <!-- 系统 -->
           <el-form-item :label="$t('login.system')" prop="system">
-            <el-select v-model="ruleForm.system" aria-setsize="mini">
+            <el-select v-model="ruleForm.system" aria-setsize="mini" @change="getSystemInfo()">
               <el-option
                 v-for="item in options"
-                :key="item.DeptName"
-                :label="lang == 'zh'?item.DeptNameCh:item.DeptName"
-                :value="item.id">
+                :key="item.client_id"
+                :label="lang == 'zh'?item.client_cn_name:item.client_name"
+                :value="item.client_name">
               </el-option>
             </el-select>
           </el-form-item>
-          <div style="margin-left:60px;margin-bottom:15px">
-            <el-checkbox v-model="savePassWord"> {{$store.getters.language === 'zh'?'记住密码':'Remember the password'}}</el-checkbox>
-          </div>
           <el-form-item>
-            <!-- 登录 -->
             <el-button size="small" type="" @click="submitForm('ruleForm')" >{{ $t('login.logIn') }}</el-button>
-            <!-- 忘记密码 -->
             <el-button type="text" @click="openChangePasswordPage" style="font-size:12px;float:right">{{ $t('login.forgot') }}</el-button>
           </el-form-item>
         </el-form>
+
+        <el-button class="changePasswordPage" v-if="NODE_ENV !== 'development'" type="text" @click="openChangePasswordPage" style="font-size:12px;float:right">{{ $t('login.forgot') }}</el-button>
       </div>
     </div>
   </div>
@@ -49,14 +47,11 @@
 <script>
 import Cookies from 'js-cookie'
 import LangSelect from '@/components/LangSelect'
-import SocialSign from './components/SocialSignin'
 import md5 from 'js-md5';
 import store from '@/store'
-
-
 export default {
   name: 'Login',
-  components: { LangSelect, SocialSign },
+  components: { LangSelect },
   data() {
     var validateUser = (rule, value, callback) => {
       if (value === '') {
@@ -76,12 +71,15 @@ export default {
       }
     };
     return {
+      origin:null,
+      client:null,
       loading:false,
-      savePassWord:false,
+      NODE_ENV:null,
       ruleForm: {
         account: '',
         password: '',
-        system:1
+        system:null,
+        systemId:null
       },
       options:[],
       rules: {
@@ -96,20 +94,60 @@ export default {
     }
   },
   created(){
-    if(Cookies.get('spw')){
-      let spw = JSON.parse(Cookies.get('spw'))
-      this.ruleForm.account = spw.account
-      this.ruleForm.password = spw.password
-      this.ruleForm.system = spw.system
-      this.savePassWord = true
-    }
-    store.dispatch('operation/getConfigure').then(res=>{
-      if(!Cookies.get('spw')){
-        this.ruleForm.system = res.system.department[0].id?parseInt(res.system.department[0].id):null
+    this.NODE_ENV = process.env.NODE_ENV
+    this.origin = window.location.origin
+    this.client = location.host.split('.')[0]
+    console.log(location,this.origin,this.client,'location.href')
+  },
+  mounted() {
+    this.$nextTick(()=>{
+      let self = this
+      if(this.NODE_ENV !== "development"){
+        let iframeBox=document.getElementById("loginFrom");
+        iframeBox.onload= async ()=>{
+          let _obj=iframeBox.contentWindow || iframeBox.contentDocument;
+          if(_obj.location.href){
+            self.loading = true
+            let systemId;
+            let notSystem = false;
+            await this.$systemApi['findclient']('client').then(async res=>{
+              console.log(res,'res')
+              res.data.forEach(item => {
+                if(item.client_name == _obj.location.host.split('.')[0]){
+                  systemId = item.client_id;
+                  notSystem = true
+                }
+              });
+              if(notSystem){
+                await this.$store.dispatch('operation/ssrlogin', {
+                  code:_obj.location.href.split('code=')[1],
+                  redirect_uri:_obj.location.href.split('?')[0],
+                  systemId:systemId
+                }).then(res=>{
+                  self.loading =false
+                  this.$router.push({path:'/'})
+                })
+              }else{
+                Cookies.remove('Token')
+                Cookies.remove('refresh_token')
+                Cookies.remove('systemId')
+                Cookies.remove('roles')
+                location.href = `http://keycloak.liangdao.ai.10.86.14.200.nip.io/auth/realms/ld-user/protocol/openid-connect/logout?redirect_uri=http://${location.host.split('.')[0]}.dms.liangdao.ai.10.86.14.200.nip.io`
+              }
+            })
+          }
+        }
+      }else{
+        this.$systemApi['findclient']('client').then(res=>{
+          console.log(res,'client')
+          this.options = res.data
+          if(res.data.length > 0){
+            this.ruleForm.system = res.data[0].client_name
+            this.ruleForm.systemId = res.data[0].client_id
+          }
+        })
       }
-      this.options = res.system.department;
     })
-
   },
   computed: {
     lang() {
@@ -117,55 +155,33 @@ export default {
     }
   },
   methods: {
+    getSystemInfo(){
+      for(let i=0;i<this.options.length;i++){
+        if(this.options[i].client_name == this.ruleForm.system){
+          this.ruleForm.systemId = this.options[i].client_id
+        }
+      }
+    },
     openChangePasswordPage(){
-      // let herf = 'http://192.168.1.36/api/ld_user/password'
-      // window.open(herf);
       let routeUrl = this.$router.resolve({
         path: '/forget/emil'
       })
       window.open(routeUrl.href, '_blank')
     },
-     getPrefix(){
-      let isTrue = false
-      for(let i=0;i<this.options.length;i++){
-        if(this.options[i].id == this.ruleForm.system){
-          isTrue = true
-          return this.options[i].routerPrefix
-        }
-      }
-      // this.options.forEach(item => {
-      //   if(item.id == this.ruleForm.system){
-      //     console.log(item.routerPrefix ,'item.id ')
-      //     isTrue = true
-      //     return item.routerPrefix
-      //   }
-      // });
-      if(!isTrue){
-        console.log('daozhele ')
-        return false
-      }
-    },
     async submitForm(formName) {
-      let getPrefix = this.getPrefix()
-      console.log(this.ruleForm,'this.ruleForm')
       let ruleForm = {
         account:this.ruleForm.account,
         password:md5(this.ruleForm.password),
-        system:this.ruleForm.system,
-        ststemPrefix:getPrefix?getPrefix:'',
-        department:this.ruleForm.system == 3?'version':this.ruleForm.system == 1?'vehicle' :this.ruleForm.system == 2?'road':''
+        department:this.ruleForm.system,
+        systemId:this.ruleForm.systemId
       }
-
       this.$refs[formName].validate((valid) => {
         if (valid) {
           this.loading = true
           this.$store.dispatch('operation/login', ruleForm)
-            .then(() => {
+            .then(async () => {
               this.$router.push({ path: '/' })
               this.loading = false
-              if(this.savePassWord){
-                Cookies.set('spw', JSON.stringify(this.ruleForm))
-              }
             })
             .catch((err) => {
               this.loading = false
@@ -193,6 +209,10 @@ export default {
     },
     resetForm(formName) {
       this.$refs[formName].resetFields();
+    },
+    getIframUrl(){
+      var url = parent.document.getElementById("loginFrom").contentWindow.location.href;
+      return url;
     }
   }
 }
@@ -238,8 +258,26 @@ export default {
       }
     }
     .login-from-container{
-      padding: 10px 20px;
+      width: 100%;
+      padding: 30px 20px;
+      display: flex;
+      position: relative;
+      #loginFrom{
+        width: 100%;
+        height: 250px;
+        overflow: hidden;
+      }
+      .el-form{
+        width: 80%;
+      }
+
+      .changePasswordPage{
+        position: absolute;
+        bottom: 30px;
+        right: 30px;
+      }
     }
   }
+  
 }
 </style>

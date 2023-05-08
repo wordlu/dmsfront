@@ -114,7 +114,7 @@ export const constantRoutes = [
   HIL,
   sceneReview,
   // //标定工具
-  // { 
+  // {
   //   path: '/SensorCalibration',
   //   component:  window.__POWERED_BY_QIANKUN__ ? mainApp : layout,
   //   meta: { roles: ['标定','研发'] },
@@ -146,10 +146,18 @@ export const asyncRoutes = [
   { path: '*',  redirect: '/404', hidden: true }
 ]
 console.log(process.env.VUE_APP_BASE_API,'process.env.VUE_APP_BASE_API')
+
+let baseU;
+if (process.env.VUE_APP_BASE_API =='/site1'||process.env.VUE_APP_BASE_API =='/site2') {
+  baseU =  window.__POWERED_BY_QIANKUN__ ? `${process.env.VUE_APP_BASE_API}/sm/` : '/Scene_FrontEnd/'
+}else{
+  baseU = ''
+}
+
 const createRouter = () => new Router({
   mode: 'history', // require service support
   scrollBehavior: () => ({ y: 0 }),
-  base: window.__POWERED_BY_QIANKUN__ ? `${process.env.VUE_APP_BASE_API}/sm/` : '/Scene_FrontEnd/',
+  base: baseU,
   routes: constantRoutes
 })
 
