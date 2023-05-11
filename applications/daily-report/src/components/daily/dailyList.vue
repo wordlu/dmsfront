@@ -2,121 +2,358 @@
   <div id="dailyList">
     <el-table
       :data="tableData"
+      style="width: 100%;height:calc(100% - 32px);"
+      row-key="id"
+      :height="tableHeight"
       border
-      style="width: 100%">
+      lazy
+      :load="load"
+      :header-cell-style="{background:'#DCDFE6', color:'#000000', 'line-hight':'50px', 'text-align': 'center'}"
+      :tree-props="{children: 'children', hasChildren: 'hasChildren'}">
       <el-table-column
         fixed
-        prop="date"
+        prop="id"
         label="序号"
+        align="center"
         width="150">
       </el-table-column>
       <el-table-column
-        prop="name"
+        prop="account"
+        label="名称"
+        align="center"
+        width="150">
+      </el-table-column>
+      <el-table-column
+        prop="department"
+        label="部门"
+        align="center"
+        width="150">
+      </el-table-column>
+      <el-table-column
+        prop="status"
+        label="状态"
+        align="center"
+        width="150">
+        <template slot-scope="scope">
+          <el-link type="success" v-if="scope.row.status == '已审核'">审核通过</el-link>
+          <el-link type="danger" v-if="scope.row.status == '审核不通过'">审核不通过</el-link>
+          <el-link type="info " v-if="scope.row.status == '未审核'">待审核</el-link>
+        </template>
+      </el-table-column>
+      <el-table-column
         label="日期"
-        width="120">
+        align="center"
+        width="150">
+        <template slot-scope="scope">
+          {{ dateFormat('YYYY-mm-dd',scope.row.date?scope.row.date:scope.row.updated) }}
+        </template>
       </el-table-column>
       <el-table-column
-        prop="province"
-        label="项目"
-        width="120">
+        prop="normaltime"
+        label="正常工时(小时)"
+        align="center"
+        width="150">
+        <template slot-scope="scope">
+          {{parseFloat(parseFloat(scope.row.normaltime).toFixed(1)) == NaN?0:parseFloat(parseFloat(scope.row.normaltime).toFixed(1))}}
+        </template>
       </el-table-column>
       <el-table-column
-        prop="city"
-        label="任务"
-        width="120">
+        prop="overtime"
+        label="加班工时(小时)"
+        align="center"
+        width="150">
+        <template slot-scope="scope">
+          {{parseFloat(parseFloat(scope.row.overtime).toFixed(1)) == NaN?0:parseFloat(parseFloat(scope.row.overtime).toFixed(1))}}
+        </template>
       </el-table-column>
       <el-table-column
-        prop="address"
-        label="工作类型"
+        prop="comments"
+        label="进展描述"
+        align="center"
         width="300">
       </el-table-column>
       <el-table-column
-        prop="zip"
-        label="进展描述"
-        width="120">
-      </el-table-column>
-      <el-table-column
-        prop="zip"
-        label="正常工时"
-        width="120">
-      </el-table-column>
-      <el-table-column
-        prop="zip"
-        label="加班工时"
-        width="120">
-      </el-table-column>
-      <el-table-column
         fixed="right"
+        align="center"
         label="操作"
-        width="100">
+        width="200">
         <template slot-scope="scope">
-          <el-button @click="handleClick(scope.row)" type="text" size="small">查看</el-button>
-          <el-button type="text" size="small">编辑</el-button>
+          <span v-if="scope.row.hasChildren && listType.name == 'dailyList'">
+            <el-button @click="handleClick(scope.row)" type="text" size="small">查看</el-button>
+            <el-button type="text" size="small" @click="editer(scope.row)" :disabled="scope.row.status == '已审核'?true:false">编辑</el-button>
+          </span>
+
+          <span v-if="scope.row.hasChildren && listType.name == 'dailyReview'">
+            <el-link type="primary" v-if="scope.row.status == '未审核'" @click="pass(scope.row)">通过</el-link>
+            <el-link type="primary" v-if="scope.row.status == '未审核'" @click="noPass(scope.row)">不通过</el-link>
+            <el-link type="primary" v-if="scope.row.status == '已审核' || scope.row.status == '审核不通过'" @click="rePass(scope.row)">重新审核</el-link>
+          </span>
         </template>
       </el-table-column>
     </el-table>
+    
     <el-pagination
       @size-change="handleSizeChange"
       @current-change="handleCurrentChange"
       :current-page="currentPage"
-      :page-sizes="[100, 200, 300, 400]"
-      :page-size="100"
+      :page-sizes="[15, 20, 30, 40]"
+      :page-size="options.limit"
       layout="total, sizes, prev, pager, next, jumper"
-      :total="400">
+      :total="total">
     </el-pagination>
   </div>
 </template>
 
 <script>
+import Cookies from 'js-cookie'
+
 export default {
-  methods: {
-    handleClick(row) {
-      console.log(row);
-    },
-    handleSizeChange(val) {
-      console.log(`每页 ${val} 条`);
-    },
-    handleCurrentChange(val) {
-      console.log(`当前页: ${val}`);
-    }
+  props:{
+    listType:Object,
+    reList:Number
   },
   data() {
     return {
-      tableData: [{
-        date: '2016-05-02',
-        name: '王小虎',
-        province: '上海',
-        city: '普陀区',
-        address: '上海市普陀区金沙江路 1518 弄',
-        zip: 200333
-      }, {
-        date: '2016-05-04',
-        name: '王小虎',
-        province: '上海',
-        city: '普陀区',
-        address: '上海市普陀区金沙江路 1517 弄',
-        zip: 200333
-      }, {
-        date: '2016-05-01',
-        name: '王小虎',
-        province: '上海',
-        city: '普陀区',
-        address: '上海市普陀区金沙江路 1519 弄',
-        zip: 200333
-      }, {
-        date: '2016-05-03',
-        name: '王小虎',
-        province: '上海',
-        city: '普陀区',
-        address: '上海市普陀区金沙江路 1516 弄',
-        zip: 200333
-      }],
-      currentPage: 1
+      options:{
+        limit:10,
+        offset:0
+      },
+      tableData: [],
+      currentPage: 1,
+      total:0,
+      tableHeight:0
     }
-  }
+  },
+  watch:{
+    reList(newVal,oldVal){
+      console.log(newVal,'newVal')
+      this.getList()
+    }
+  },
+  created(){
+    console.log(this.$route.name,'route')
+    this.tableHeight = $('#dailyList').height() - 32
+  },
+  mounted() {
+    this.$nextTick(()=>{
+      
+      this.getList()
+    })
+  },
+  methods: {
+    pass(row){
+      this.$confirm(`通过账户 ${row.account} 序号为 ${row.id} 的日报(${this.dateFormat('YYYY-mm-dd',row.date)}日)`, '操作提示', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'success'
+      }).then(() => {
+        let index = null;
+        for(let i=0;i<row.reviewers.length;i++){
+          if(row.reviewers[i] == Cookies.get('account')){
+            index = i;
+          }
+        }
+        if(index){
+          row.reviewstatus[index] = 1;
+          this.$api['updateItem']('reports',row.id,{
+            account:row.account,
+            date:row.date,
+            status:"已审核",
+            reviewers:row.reviewers,
+            reviewstatus:row.reviewstatus,
+            department:row.department,
+            normaltime:row.normaltime,
+            overtime:row.overtime,
+            projects:row.projects
+          }).then(res=>{
+            this.getList()
+          })
+        }else{
+          this.$message({
+            message: '您没有审核权限',
+            type: 'warning'
+          });
+        }
+      }).catch(() => {
+               
+      });
+    },
+    noPass(row){
+      this.$confirm(`不通过账户 ${row.account} 序号为 ${row.id} 的日报(${this.dateFormat('YYYY-mm-dd',row.date)}日)`, '操作提示', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'error'
+      }).then(() => {
+        let index = null;
+        for(let i=0;i<row.reviewers.length;i++){
+          if(row.reviewers[i] == Cookies.get('account')){
+            index = i;
+          }
+        }
+        if(index){
+          row.reviewstatus[index] = -1;
+          
+          this.$api['updateItem']('reports',row.id,{
+            account:row.account,
+            date:row.date,
+            status:"审核不通过",
+            reviewers:row.reviewers,
+            reviewstatus:row.reviewstatus,
+            department:row.department,
+            normaltime:row.normaltime,
+            overtime:row.overtime,
+            projects:row.projects
+          }).then(res=>{
+            this.getList()
+          })
+        }else{
+          this.$message({
+            message: '您没有审核权限',
+            type: 'warning'
+          });
+        }
+      }).catch(() => {
+               
+      });
+    },
+    rePass(row){
+      this.$confirm(`重审账户 ${row.account} 序号为 ${row.id} 的日报(${this.dateFormat('YYYY-mm-dd',row.date)}日)`, '操作提示', {
+        confirmButtonText: '通过',
+        cancelButtonText: '不通过',
+        type: 'error'
+      }).then(() => {
+        let index = null;
+        for(let i=0;i<row.reviewers.length;i++){
+          if(row.reviewers[i] == Cookies.get('account')){
+            index = i;
+          }
+        }
+        if(index){
+          row.reviewstatus[index] = 1;
+          
+          this.$api['updateItem']('reports',row.id,{
+            account:row.account,
+            date:row.date,
+            status:"已审核",
+            reviewers:row.reviewers,
+            reviewstatus:row.reviewstatus,
+            department:row.department,
+            normaltime:row.normaltime,
+            overtime:row.overtime,
+            projects:row.projects
+          }).then(res=>{
+            this.getList()
+          })
+        }else{
+          this.$message({
+            message: '您没有审核权限',
+            type: 'warning'
+          });
+        }
+      }).catch(() => {
+        let index = null;
+        for(let i=0;i<row.reviewers.length;i++){
+          if(row.reviewers[i] == Cookies.get('account')){
+            index = i;
+          }
+        }
+        if(index){
+          row.reviewstatus[index] = -1;
+          
+          this.$api['updateItem']('reports',row.id,{
+            account:row.account,
+            date:row.date,
+            status:"审核不通过",
+            reviewers:row.reviewers,
+            reviewstatus:row.reviewstatus,
+            department:row.department,
+            normaltime:row.normaltime,
+            overtime:row.overtime,
+            projects:row.projects
+          }).then(res=>{
+            this.getList()
+          })
+        }else{
+          this.$message({
+            message: '您没有审核权限',
+            type: 'warning'
+          });
+        }
+      });
+    },
+    handleClick(row) {
+      this.$emit('openReViewDaily',row)
+    },
+    editer(row){
+      this.$emit('openEditerDaily',true,row)
+    },
+    handleSizeChange(val) {
+      this.options.limit = val
+      this.getList()
+    },
+    handleCurrentChange(val) {
+      this.options.offset = (val - 1) * this.options.limit;
+      this.getList()
+    },
+    getList(){
+      let self = this
+      this.$api['findAll']('reports',{
+        'page[limit]':self.options.limit,
+        'page[offset]':self.options.offset,
+        "sort":"-updated"
+      }).then(res=>{
+        let list = JSON.parse(JSON.stringify(res.data))
+        for(let i=0;i<list.length;i++){
+          list[i].hasChildren = true;
+        }
+        self.tableData = list;
+        self.total = res.count
+      })
+    },
+    load(tree, treeNode, resolve) {
+      this.$api['findAll'](`tasks`,{
+        report:tree.id
+      }).then(res=>{
+        resolve(res.data)
+      })
+    },
+    sum(arr,key) {
+      var s = 0;
+      for (var i=arr.length-1; i>=0; i--) {
+        if(arr[i][key]!== '' && arr[i][key]!== null){
+          s += arr[i][key];
+        }
+      }
+      return s;
+    },
+    dateFormat(fmt, date) {
+      let ret="";
+      date = new Date(date);
+      const opt = {
+        'Y+': date.getFullYear().toString(),
+        'm+': (date.getMonth() + 1).toString(),
+        'd+': date.getDate().toString(),
+        'H+': date.getHours().toString(),
+        'M+': date.getMinutes().toString(),
+        'S+': date.getSeconds().toString()
+      }
+      for (let k in opt) {
+        ret = new RegExp('(' + k + ')').exec(fmt)
+        if (ret) {
+          fmt = fmt.replace(
+            ret[1],
+            ret[1].length == 1 ? opt[k] : opt[k].padStart(ret[1].length, '0')
+          )
+        }
+      }
+      return fmt
+    },
+  },
 }
 </script>
 
-<style>
-
+<style lang="scss">
+#dailyList{
+  // height: calc(100% - 150px);
+}
 </style>

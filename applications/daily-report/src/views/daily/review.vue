@@ -2,15 +2,17 @@
   <div id="review">
     <el-card class="box-card">
       <searchFrom @openEditerDaily="openEditerDaily" />
+      <dailyListVue :listType="{name:'dailyReview'}"  />
     </el-card>
   </div>
 </template>
 
 <script>
 import searchFrom from '@/components/daily/searchFrom.vue';
+import dailyListVue from '@/components/daily/dailyList.vue';
 
 export default {
-  components:{ searchFrom },
+  components:{ searchFrom , dailyListVue },
   data(){
     return {
       
