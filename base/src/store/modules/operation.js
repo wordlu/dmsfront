@@ -28,62 +28,42 @@ const state = {
       entry: "http://localhost:9527/DataCollection_FrontEnd/",
       container: "#Appmicro",
       activeRule: "/DataCollection_FrontEnd",
-      props:{
-
-      }
+      props:{}
     },
     {
       name: "ps",
       entry:"http://localhost:9533",
       container: "#Appmicro",
-      activeRule: "/ps",
-      props:{
-
-      }
+      activeRule: [],
+      props:{}
     },
     {
       name: "sm",
       entry: "/Scene_FrontEnd/",
       container: "#Appmicro",
-      activeRule: [
-        '/sm/pipelineManage/Pipeline',
-        '/sm/pipelineManage/scenarioTaskPipeline',
-        '/sm/scenarioManage',
-        '/sm/objectLibraryManage/',
-        '/sm/sceneAnnotationReview',
-        '/sm/sceneReview'
-      ],
-      props:{
-
-      }
+      activeRule: [],
+      props:{}
     },
     {
       name: "kpi",
       entry: "http://localhost:9528",
-      // entry: "/Kpi_FrontEnd/",
       container: "#Appmicro",
       activeRule: ["/kpi"],
-      props:{
-
-      }
+      props:{}
     },
     {
       name: "pt",
       entry: "/Perception_training_management/",
       container: "#Appmicro",
       activeRule: ["/pt"],
-      props:{
-
-      }
+      props:{}
     },
     {
       name: "pm_cexun",
       entry: "/cexun_pipeline_front_end/",
       container: "#Appmicro",
-      activeRule: "/sm/pipelineManage/cexunPipelineList",
-      props:{
-
-      }
+      activeRule: [],
+      props:{}
     },
     {
       name: "pm_common",
@@ -91,10 +71,8 @@ const state = {
       container: "#Appmicro",
       type:'pipeline',
       defaultRule:'/sm/pipelineManage',
-      activeRule: ["/sm/pipelineManage/roadList","/sm/pipelineManage/InnovizList","/sm/pipelineManage/h7List"],
-      props:{
-
-      }
+      activeRule: [],
+      props:{}
     },
     {
       name: "version",
@@ -106,14 +84,19 @@ const state = {
       }
     },
     {
+      name: "dailyReport",
+      entry: "http://localhost:9333/DailyReport_FrontEnd/",
+      container: "#Appmicro",
+      activeRule: [],
+      props:{}
+    },
+    {
       name: "lable",//标注
       // entry: "/LDP_FrontEnd/",
       entry: "http://localhost:9985/Labeling_Platform/",
       container: "#Appmicro",
       activeRule: [],
-      props:{
-
-      }
+      props:{}
     },
   ],
   localeData_route_zh:{
@@ -175,6 +158,7 @@ const actions = {
       login({ account: account,password:password,department:department
       }).then(response => {
         const data = response
+        Cookies.set('account',data.account)
         Cookies.set('Token',data.token)
         Cookies.set('refresh_token',data.refresh_token)
         Cookies.set('systemId',systemId)
@@ -191,6 +175,7 @@ const actions = {
     return new Promise((resolve, reject) => {
       login({ code: code,redirect_uri:redirect_uri }).then(response => {
         const data = response
+        Cookies.set('account',data.account)
         Cookies.set('Token',data.token)
         Cookies.set('refresh_token',data.refresh_token)
         Cookies.set('systemId',systemId)
@@ -303,7 +288,7 @@ const actions = {
               if(item.name == micro_app[i].app_name){
                 setApps[i].entry = item.entry;
                 development = item;
-                isfind = true
+                isfind = true;
               }
             })
           }else{

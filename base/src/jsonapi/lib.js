@@ -22,6 +22,8 @@ function filterQuery(arg){
     return 'page[limit]';
   }else if(arg.includes('offset') || arg.includes('page[offset]')){
     return 'page[offset]';
+  }else if(arg.includes('sort')){
+    return arg;
   }else{
     if(arg.includes('filter')){
       return arg;
