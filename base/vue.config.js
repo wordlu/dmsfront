@@ -55,7 +55,8 @@ module.exports = {
     },
     proxy: {
       '/api': {
-        target: 'http://zhulu.dms.liangdao.ai.10.86.14.200.nip.io',
+        //日报管理系统
+        target: 'http://daily-report.dms.liangdao.ai.10.86.14.200.nip.io',
         // target: 'http://zhulu.liangdao.ai/',
         changeOrigin: true,
         ws: true,

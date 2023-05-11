@@ -4,7 +4,7 @@
       <span class="from-item">
         <b>日期：</b>
         <el-date-picker
-          v-model="value2"
+          v-model="searchs.date"
           align="right"
           type="date"
           size="mini"
@@ -24,10 +24,10 @@
         </el-select>
       </span>
       <span class="from-item">
-        <b>组：</b>
-        <el-select v-model="value" placeholder="请选择" size="mini">
+        <b>部门：</b>
+        <el-select v-model="searchs.department" placeholder="请选择" size="mini">
           <el-option
-            v-for="item in options"
+            v-for="item in func_reviewers_info.departments"
             :key="item.value"
             :label="item.label"
             :value="item.value">
@@ -36,7 +36,7 @@
       </span>
       <span class="from-item">
         <b>用户名称：</b>
-        <el-select v-model="value" placeholder="请选择" size="mini">
+        <el-select v-model="searchs.account" placeholder="请选择" size="mini">
           <el-option
             v-for="item in options"
             :key="item.value"
@@ -47,9 +47,9 @@
       </span>
       <span class="from-item">
         <b>审核状态：</b>
-        <el-select v-model="value" placeholder="请选择" size="mini">
+        <el-select v-model="searchs.status" placeholder="请选择" size="mini">
           <el-option
-            v-for="item in options"
+            v-for="item in auditStatus"
             :key="item.value"
             :label="item.label"
             :value="item.value">
@@ -62,7 +62,7 @@
         </el-button>
       </span>
       <span class="from-item">
-        <el-button size="mini" icon="el-icon-refresh">重置</el-button>
+        <el-button size="mini" @click="searchRefresh" icon="el-icon-refresh">重置</el-button>
       </span>
       
       <span class="from-item">
@@ -74,6 +74,8 @@
 </template>
 
 <script>
+import Cookies from 'js-cookie'
+
 export default {
   data(){
     return {
@@ -102,30 +104,83 @@ export default {
           }
         }]
       },
-      options: [{
-        value: '选项1',
-        label: '黄金糕'
-      }, {
-        value: '选项2',
-        label: '双皮奶'
-      }, {
-        value: '选项3',
-        label: '蚵仔煎'
-      }, {
-        value: '选项4',
-        label: '龙须面'
-      }, {
-        value: '选项5',
-        label: '北京烤鸭'
-      }],
+      options: [],
       value: '',
-      value2:''
+      value2:'',
+      auditState:"全部",
+      auditStatus:[
+        {
+          value:"全部",
+          label:"全部"
+        },{
+          value:"未审核",
+          label:"未审核"
+        },{
+          value:"审核通过",
+          label:"审核通过"
+        },{
+          value:"审核不通过",
+          label:"审核不通过"
+        }
+      ],
+      searchs:{
+        date:"",
+        department:"",
+        status:"",
+        account:""
+      },
+      searchs_bak:{
+        date:"",
+        department:"",
+        status:"",
+        account:""
+      }
     }
   },
+  computed: {
+    func_reviewers_info() {
+      return this.$store.getters.func_reviewers_info
+    }
+  },
+  watch:{
+    func_reviewers_info: {
+      handler: function () {
+        this.searchs.department = this.func_reviewers_info?this.func_reviewers_info.user_department.department:""
+        this.searchs_bak = JSON.parse(JSON.stringify(this.searchs))
+      },
+      deep: true
+    }
+  },
+  created() {
+    this.getNowTime()
+    
+  },
+  mounted() {    
+    this.searchs.status = this.auditStatus[0].value
+    this.searchs.account = Cookies.get("account")
+    this.searchs.department = this.func_reviewers_info?this.func_reviewers_info.user_department.department:""
+    this.searchs_bak = JSON.parse(JSON.stringify(this.searchs))
+    
+  },
   methods:{
+    searchRefresh(){
+      this.searchs = JSON.parse(JSON.stringify(this.searchs_bak))
+    },
     openEditerDaily(){
       this.$emit('openEditerDaily',true)
-    }
+    },
+    getNowTime() {
+      var now = new Date();
+      var year = now.getFullYear(); //得到年份
+      var month = now.getMonth(); //得到月份
+      var date = now.getDate(); //得到日期
+      month = month + 1;
+      month = month.toString().padStart(2, "0");
+      date = date.toString().padStart(2, "0");
+      var defaultDate = `${year}-${month}-${date}`;
+      this.defaultDate = defaultDate
+      this.searchs.date = defaultDate
+    },
   }
 }
 </script>

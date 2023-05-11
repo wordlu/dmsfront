@@ -17,7 +17,6 @@ export default {
     }
   },
   created(){
-    console.log(this.$i18n,'this.$i18n')
     if(this.$i18n.locale == 'ja'){
       $('.html').css('font-family','msgothic')
       $('body').css('font-family','msgothic')

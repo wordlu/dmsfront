@@ -97,6 +97,26 @@ class api extends ResultModel{
       })
     })
   }
+  async removeitem(module,id){
+    return new Promise(async (resolve,rejecet)=>{
+      const url = {
+        _jv: {
+          type: module,
+          id:id
+        }
+      }
+      await store.dispatch(`dailyReport/delete`,url)
+      .then(res=>{
+        resolve('delete')
+      }).catch(error=>{
+        if(error.includes('deleteRecord: Missing')){
+          resolve('delete')
+        }else{
+          errors(error)
+        }
+      })
+    })
+  }
   //更新数据
   async updateItem(module,id,params){
     return new Promise(async (resolve,rejecet)=>{
