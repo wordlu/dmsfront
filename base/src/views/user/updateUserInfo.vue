@@ -10,11 +10,11 @@
                 <el-form-item  :label="$t('home.name')" prop="name">
                     <el-input v-model.trim="ruleForm.name"></el-input>
                 </el-form-item>
-                <el-form-item :label="$t('department')" >
-                    <el-select v-model="ruleForm.department" placeholder="请选择系统" :clearable="true" @clear="ruleForm.department = ''">
-                        <el-option label="车端事业部" value="vehicle"></el-option>
-                        <el-option label="场端部门" value="road"></el-option>
-                    </el-select>
+                <!-- 2023 修改公司 -->
+                <el-form-item :label="$t('company')" >
+                  <el-select v-model="ruleForm.company_id" placeholder="" :clearable="true" @clear="ruleForm.company_id = ''">
+                    <el-option v-for="item in companyListData" :label="item.name" :value="item.id"></el-option>
+                  </el-select>
                 </el-form-item>
                 <el-form-item label="登录ID" prop="account" required>
                     <el-input v-model.trim="ruleForm.account" disabled></el-input>
@@ -53,7 +53,7 @@
 </template>
 
 <script>
-import { put_user_info } from '@/api/user'
+import { put_user_info,getCompanys} from '@/api/user'
 export default {
     props:{
         updateUserInfoProps:{
@@ -62,6 +62,7 @@ export default {
     },
     data(){
       return{
+        companyListData:[],
         pickerOptions: {
           disabledDate(time) {
             return time.getTime() < Date.now() - 8.64e7;
@@ -92,7 +93,10 @@ export default {
       }
     },
     created(){
+      this.getCompanyList()
+
         this.ruleForm = JSON.parse(JSON.stringify(this.updateUserInfoProps.row))
+        console.log( this.ruleForm,'ccc');
         if(this.updateUserInfoProps.row.expire_time == '9999-12-12T23:59:59'){
           delete this.ruleForm.expire_time;
         }else{
@@ -102,14 +106,32 @@ export default {
                 this.ruleForm.expire_time = this.formatter(this.updateUserInfoProps.row.expire_time,"yyyy-MM-dd hh:mm:ss")
             }
         }
+
+        // this.ruleForm.email = this.ruleForm.email?this.ruleForm.email:'@liangdao.ai'
     },
     methods:{
+       // 获取公司信息列表
+       getCompanyList(){
+        getCompanys().then(res=>{
+          // console.log(res,'ccc')
+          this.companyListData = res.data
+        }).catch(err=>{
+          console.log(err)
+        })
+      },
 			handleClose(){
 				this.updateUserInfoProps.dialogVisible = false
 			},
 			submitForm(formName) {
 				this.$refs[formName].validate((valid) => {
 				if (valid) {
+
+          if (this.ruleForm.email&&!this.ruleForm.email.includes('@liangdao')) {
+            this.$message('非主公司的用户，登录ID将默认设置为其邮箱');
+            this.ruleForm.account = this.ruleForm.email
+
+          }
+
           this.ruleForm = JSON.parse(JSON.stringify(this.ruleForm))
           if(this.ruleForm.expire_time == null){
             this.ruleForm.expire_time = ''
