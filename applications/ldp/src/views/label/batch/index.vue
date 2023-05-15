@@ -55,14 +55,13 @@
       <el-button type="success" size="mini"   @click="">重新统计</el-button>
     </el-card>
     <el-card class="box-card" style="margin-bottom:5px">
-      <el-button type="primary" size="mini"   @click="">常见批次</el-button>
+      <el-button type="primary" size="mini"   @click="">新建批次</el-button>
       <el-button type="primary" size="mini"   @click="">导出批次csv</el-button>
       <el-button type="primary" size="mini"   @click="">重新统计Trips.csv</el-button>
       <el-button type="primary" size="mini"   @click="">导出文件csv</el-button>
       <div  style="margin-bottom:5px"></div>
       <!-- 表格 -->
-      <el-table   ref="multipleTable" :data="tableData" tooltip-effect="dark" border  style="width: 100%" :cell-class-name="delLine"
-        @selection-change="handleSelectionChange"  :load="load" row-key="rander_id"  lazy :tree-props="{children: 'children', hasChildren: 'hasChildren'}" >
+      <el-table   ref="multipleTable" :data="tableData" tooltip-effect="dark" border  style="width: 100%" >
         <!-- 是否选中 -->
         <!-- <el-table-column type="selection" width="55">
         </el-table-column> -->
@@ -77,19 +76,28 @@
         </el-table-column>
         <el-table-column  label="批次短名">
           <template slot-scope="scope">
-            {{ scope.row.mask_short_name }}
-            <span v-if=" scope.row.project_name">{{ scope.row.mask_short_name }}</span>
-            <span v-if=" scope.row.full_name">{{ scope.row.full_name }}</span>
+            <!-- {{ scope.row.mask_short_name }} -->
+            <span v-for="(item, index) in scope.row.mask_short_name" >
+              <span v-if="item.type=='h'" style="color: red;">{{item.word}}</span>
+              <span v-else >{{item.word}}</span>
+            </span>
           </template>
         </el-table-column>
         <el-table-column  label="批次状态">
           <template slot-scope="scope">
-            {{ scope.row.status_display }}
+
+            <span v-if="scope.row.status=='Created'" style="color: blue;"> {{ scope.row.status_display }}</span>
+            <span v-if="scope.row.status=='Processing'" style="color: orange;"> {{ scope.row.status_display }}</span>
+            <span v-if="scope.row.status=='Finished'" style="color: green" > {{ scope.row.status_display }}</span>
+            <span v-if="scope.row.status=='Error'" style="color: red;"> {{ scope.row.status_display }}</span>
+            <span v-if="scope.row.status=='Canceled'" style="color: gary;"> {{ scope.row.status_display }}</span>
+            <span v-if="scope.row.status=='Refuse'" style="color: gary;"> {{ scope.row.status_display }}</span>
+
           </template>
         </el-table-column>
-        <el-table-column  label="数据日期">
+        <el-table-column  label="接收日期">
           <template slot-scope="scope">
-            {{ scope.row.data_delivery_date }}
+            {{ scope.row.contracted_receive_date }}
 
           </template>
         </el-table-column>
@@ -123,73 +131,13 @@
       </el-table>
     </el-card>
 
-        <!-- 编辑模块 -->
-        <el-dialog title="编辑" :visible.sync="createTask.dialogVisible" width="650px" :before-close="handleClose">
-      <!-- <span></span> -->
-      <!-- 表单 -->
-      <el-form :model="ruleForm" :rules="rules" ref="ruleForm" label-width="120px" class="demo-ruleForm"
-        style="width: 600px">
-        <el-form-item label="应用名" prop="app_name">
-          <el-select v-model="ruleForm.app_name" style="width:480px">
-            <el-option label="DMS" value="DMS"> </el-option>
-            <el-option label="Editor" value="Editor"> </el-option>
-            <el-option label="Recorder" value="Recorder"> </el-option>
-            <el-option label="ALT" value="ALT"> </el-option>
-            <el-option label="Calibrator" value="Calibrator"> </el-option>
-            <el-option label="TaggingTool" value="TaggingTool"> </el-option>
-
-          </el-select>
-        </el-form-item>
-        <!--  -->
-        <el-form-item label="适合场合" prop="occasions">
-          <el-select v-model="ruleForm.occasions" style="width:480px">
-            <el-option label="通用" value="通用"> </el-option>
-            <el-option label="亮道场端" value="亮道场端"> </el-option>
-            <el-option label="亮道路端" value="亮道路端"> </el-option>
-            <el-option label="客户定制" value="客户定制"> </el-option>
-          </el-select>
-          <!-- <el-input  v-model="ruleForm.PerceptionCollection"></el-input> -->
-        </el-form-item>
-
-        <el-form-item label="模块名" prop="module_name">
-          <el-input v-model="ruleForm.module_name"></el-input>
-        </el-form-item>
-        <el-form-item label="版本号" prop="module_version">
-          <el-input v-model="ruleForm.module_version"></el-input>
-        </el-form-item>
-        <el-form-item label="开发负责人" prop="tech_leader">
-          <el-input v-model="ruleForm.tech_leader"></el-input>
-        </el-form-item>
-        <el-form-item label="安装类型" prop="setup_type">
-          <el-select v-model="ruleForm.setup_type" style="width:480px">
-            <el-option label="Docker" value="Docker"> </el-option>
-            <el-option label="自动安装" value="自动安装"> </el-option>
-            <el-option label="手动拷贝" value="手动拷贝"> </el-option>
-          </el-select>
-          <!-- <el-input  v-model="ruleForm.PerceptionCollection"></el-input> -->
-        </el-form-item>
-        <!-- <el-table-column prop="publish_time" label="发布时间">
-
-            </el-table-column> -->
-        <el-form-item label="发布时间" prop="publish_time">
-          <el-date-picker v-model="ruleForm.publish_time" type="datetime" placeholder="选择日期时间" align="right"
-            :picker-options="pickerOptions" format="yyyy-MM-dd HH:mm:ss" value-format="yyyy-MM-dd HH:mm:ss">
-          </el-date-picker>
-        </el-form-item>
-        <el-form-item label="版本根目录" prop="root_dir">
-          <el-input v-model="ruleForm.root_dir"></el-input>
-        </el-form-item>
-        <el-form-item label="版本描述" prop="description">
-          <el-input v-model="ruleForm.description"></el-input>
-        </el-form-item>
-
-      </el-form>
-      <!-- 表单结束 -->
-      <span slot="footer" class="dialog-footer">
-        <el-button @click="cancelsub">取 消</el-button>
-        <el-button type="primary" @click="submitForm('ruleForm')">确 定</el-button>
-      </span>
-    </el-dialog>
+      <!-- 编辑模块 -->
+      <!-- <el-dialog title="编辑" :visible.sync="createTask.dialogVisible" width="650px" :before-close="handleClose">
+        <span slot="footer" class="dialog-footer">
+          <el-button @click="cancelsub">取 消</el-button>
+          <el-button type="primary" @click="submitForm('ruleForm')">确 定</el-button>
+        </span>
+      </el-dialog> -->
 
 
 
@@ -314,6 +262,7 @@ export default {
     }
   },
   created() {
+    // alert(1)
 
     databatches().then(res => {
 
