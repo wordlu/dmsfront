@@ -3,8 +3,14 @@
 import mainApp from '@/App.vue'
 import layout from '@/layout'
 
-import batch from '@/views/sceneLabeling/index.vue' //test
-import tripList from '@/views/sceneLabeling/evaluating/evaluating'  //test
+// import batch from '@/views/sceneLabeling/index.vue' //test
+// import tripList from '@/views/sceneLabeling/evaluating/evaluating'  //test
+
+import batch from '@/views/label/batch/index.vue'
+import tripList from '@/views/label/tripList/trip_index.vue'
+
+import fileList from '@/views/label/index'
+
 
 const scenario = {
   path: '/labelingPlatform',//父级菜单
@@ -28,6 +34,12 @@ const scenario = {
       component:tripList,
       name: 'tripList',
       meta: { title: 'tripList', noCache: true,roles: ['市场','销售','研发','客户','数据平台'] }
+    },
+    {
+      path: 'fileList',
+      component:fileList,
+      name: 'fileList',
+      meta: { title: 'fileList', noCache: true,roles: ['市场','销售','研发','客户','数据平台'] }
     },
   ]
 }

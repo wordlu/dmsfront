@@ -25,7 +25,7 @@ import pageerror from '@/views/error-page/401'
 // import calibrationSystem from '@/views/calibration/blank'
 // import sceneReview from '@/router/modules/sceneReview'
 
-import labelingPlatform from './modules/labelingPlatform'
+import labelingPlatform from './modules/labelingPlatform' //标注
 
 export const constantRoutes = [
   {
@@ -62,7 +62,7 @@ export const constantRoutes = [
   {
     path: '/',
     component:  window.__POWERED_BY_QIANKUN__ ? mainApp : layout,
-    redirect: '/objectLibraryManage',
+    redirect: '/labelingPlatform',
     // children: [
     //   {
     //     path: 'dashboard',
@@ -72,6 +72,15 @@ export const constantRoutes = [
     //   }
     // ]
   },
+  // ObjectLibrary,
+  // scenario,
+  // sceneLabeling,
+  labelingPlatform,
+  // HIL,
+  // sceneReview,
+
+
+
   // {
   //   path: '/scenarioManage/scenarioDetails/:id',
   //   component:scenarioDetails,
@@ -117,12 +126,7 @@ export const constantRoutes = [
   //     }
   //   ]
   // },
-  // ObjectLibrary,
-  // scenario,
-  // sceneLabeling,
-  labelingPlatform,
-  // HIL,
-  // sceneReview,
+
   // //标定工具
   // {
   //   path: '/SensorCalibration',
