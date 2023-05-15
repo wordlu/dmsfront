@@ -6,7 +6,7 @@ const curdService = axios.create({
   headers: {
     'Content-Type':'application/vnd.api+json'
   },
-  baseURL:process.env.NODE_ENV == "development"?"/micro_frontend":"/api/ld_front/micro_frontend",
+  baseURL:process.env.NODE_ENV == "development"?"/api/ld_front/micro_frontend":"/api/ld_front/micro_frontend",
   withCredentials: true, // send cookies when cross-domain requests
   timeout: 5000 // request timeout
 })
