@@ -1,102 +1,145 @@
 <template>
   <div id="label">
-    tripList
+    <el-card class="box-card" style="margin-bottom:5px">
+      <div slot="header" style="color:#303313;font-size:14px">
+        批次详情页
+      </div>
+      <table class="customers" >
+
+        <tr>
+          <td>选择当前批次</td>
+          <!-- <td>{{ databatches_detail.name }}</td> -->
+        </tr>
+      </table>
+
+      <table class="customers">
+
+
+        <tr>
+          <td>批次ID</td>
+          <td>{{ databatches_detail.id }}</td>
+          <td>总包负责人</td>
+          <td>{{ databatches_detail.contracted_manager_name }}</td>
+          <td>数据时长</td>
+          <td>{{ databatches_detail.total_seconds }}</td>
+        </tr>
+
+        <tr>
+          <td>批次名称</td>
+          <td>{{ databatches_detail.name }}</td>
+          <td>批次状态</td>
+          <td>{{ databatches_detail.status_display }}</td>
+          <td>数据帧数</td>
+          <td>{{ databatches_detail.total_frames }}</td>
+        </tr>
+
+        <tr>
+          <td>客户名称</td>
+          <td>{{ databatches_detail.customer_name }}</td>
+          <td>接受日期</td>
+          <td>{{ databatches_detail.contracted_receive_date }}</td>
+          <td>总人数</td>
+          <td>{{ databatches_detail.total_work_count }}</td>
+        </tr>
+
+        <tr>
+          <td>标注标准</td>
+          <td>{{ databatches_detail.label_standard }}</td>
+          <td>交付日期</td>
+          <td>{{ databatches_detail.contracted_delivery_date }}
+            <!-- {{databatches_detail.status}}/ -->
+          </td>
+          <td>总人时</td>
+          <td>{{ databatches_detail.total_work_seconds }}</td>
+        </tr>
+
+        <tr>
+          <td>标注内容</td>
+          <td>{{ databatches_detail.标注内容 }}</td>
+          <td>交付批次名</td>
+          <td>{{ databatches_detail.delivery_batch_name }}
+            <!-- {{databatches_detail.status}}/ -->
+          </td>
+          <td></td>
+          <td></td>
+        </tr>
+
+        <tr>
+          <td>流程文件地址</td>
+          <td>{{ databatches_detail.config_file_path }}</td>
+
+        </tr>
+        <tr>
+          <td>原始数据原始根目录</td>
+          <td>{{ databatches_detail.raw_data_init_dir }}</td>
+
+        </tr>
+        <tr>
+          <td>原始数据下载根目录</td>
+          <td>{{ databatches_detail.raw_data_download_dir }}</td>
+
+        </tr>
+        <tr>
+          <td>交付数据根目录</td>
+          <td>{{ databatches_detail.delivery_data_dir }}</td>
+
+        </tr>
+
+
+
+      </table>
+
+
+      <el-button type="success" size="mini" @click="">编辑</el-button>
+      <el-button type="success" size="mini" @click="">重新统计</el-button>
+    </el-card>
+
+
+
+    <el-card class="box-card" style="margin-bottom:5px">
+
+      <table class="customers">
+
+        <tr>
+          <td>Trip短名掩码</td>
+          <td>{{ databatches_detail.trip_mask }}</td>
+
+        </tr>
+        <tr>
+          <td>文件短名掩码</td>
+          <td>{{ databatches_detail.file_mask }}</td>
+
+        </tr>
+
+
+
+
+      </table>
+
+
+      <el-button type="success" size="mini" @click="">编辑</el-button>
+
+    </el-card>
+
   </div>
 </template>
 
 <script>
 // import labelingTable from './components/labelingTable.vue'
-// import { mark_trip_list , trip_file_list , scene_group_list,tree_scene_info , mark_scene_list , mark_scene_add } from '@/api/scenario'
+import { get_one_databatches_detail } from '@/api/labeling_ldp.js'
 
 export default {
-  components:{
+  components: {
     // videoConent,
     // labelingTable,
     // labelingChart,
     // labelingDialog
   },
-  data(){
-    return{
-      repeat:{
-        dialogVisible:false
-      },
-      dialogInfo:{
-        dialogVisible: false,
-        restaurants:[]
-      },
-      FromTripList:[
-
-      ],
-      ToGroupList:[
-
-      ],
-      mark_list:[],
-      fileList:[],
-      ObjId:'',
-      ObjIdList:[],
-      isFromTrip:'',
-      isToGroup:'',
-      fileId:'',
-      scene_name:{
-        name:"切入",
-        scene_node_id:5,
-        code_name: "CutIn"
-      },
-      //场景标签
-      filterText: '',
+  data() {
+    return {
+      project_id: '',
       data: [],
-      treeNodeId:'',
-      treeNode:[],
-      searchInput:'',
-      hiddenNodes:[],
-      chengeArr:[],
-      scenarioFileMatchingData:{
-        dialogVisible: false,
-        data:[]
-      },
-      setting:{
-        check: {
-          enable: true,
-          chkStyle: "radio",
-          radioType: "all"
-        },
-        data: {
-          simpleData: {
-            enable: true,
-            removeTitle: "删除节点",
-            renameTitle: "编辑节点名称",
-          },
-          key:{
-            name:'name'
-          }
-        },
-        view:{
-          addDiyDom:this.addDiyDom,
-          addHoverDom:this.addHoverDom,
-          removeHoverDom:this.removeHoverDom,
-          selectedMulti:false
-        },
-        callback: {
-          beforeClick:this.beforeClick,
-          onCheck:this.zTreeOnCheck,
-          onRightClick:this.onRightClick,
-          beforeRemove:this.deleteNodeBefore,
-          beforeEditName:this.zTreeBeforeEditName,
-          beforeExpand: this.zTreeBeforeExpand
-        },
-      },
-      datas:{},
-      zNodes:[],
-      isSetect:false, //当前选中显示开关
-      isSrc:false,
-      isStop:false,
-      videoTime:'',
-      timeupdate:0,
-      controlVideoStatus:'',
-      pagination:{
-        limit:999999999,
-        offset:0
-      },
+      databatches_detail: {}
     }
   },
   computed: {
@@ -105,8 +148,8 @@ export default {
     }
   },
   watch: {
-    lang(val){
-      console.log(val,'val')
+    lang(val) {
+      console.log(val, 'val')
       // if(val !== 'zh'){
       //   this.setting.data.key.name = 'code_name'
       //   let treeObj =$.fn.zTree.init($("#treeDemo"),this.setting,this.zNodes)
@@ -118,28 +161,154 @@ export default {
       // }
     }
   },
-  created(){
+  created() {
+    // 获取路由中传递的参数
+    const id = this.$route.params.id ? this.$route.params.id : 1;
+    this.project_id = id
+    console.log(id); // 输出路由传递的 id 值
+    if (this.$route.params.id) {
+      // alert(id)
+      get_one_databatches_detail({ id: id }).then(res => {
+        // alert('qing')
+        this.databatches_detail = res
+        console.log(res, 'get_one_databatches_detail111');
+      }).catch(err => {
+        console.log(err)
+      })
+    }
+    // alert(1)
+
+
     return
 
-    tree_scene_info().then(res=>{
-    }).catch(err=>{
+    tree_scene_info().then(res => {
+    }).catch(err => {
       console.log(err)
     })
 
   },
-  methods:{
+  methods: {
   }
 }
 </script>
 <style>
-body{
-  padding-right: 0 !important
+.cell {
+  font-size: 13px;
+}
+
+.el-table th,
+.el-table td {
+  padding: 9px 0;
+}
+
+.el-card__header {
+  padding: 10px 20px;
+}
+
+.el-card__body {
+  padding: 10px 20px;
+}
+
+body .el-table th.gutter {
+  display: table-cell !important;
 }
 </style>
-
 <style lang="scss">
-body{
-  padding-right: 0 !important
+// html body   .el-table__body-wrapper.is-scrolling-none {
+//     min-height: 100% !important;
+// }
+html body .el-table__body-wrapper {
+  height: 100% !important; //具体百分比可以根据自身情况调整
 }
 
+#moduledtail {
+  .el-table {
+    width: 360px !important;
+  }
+}
+
+
+.margin {
+  margin-right: 10px;
+}
+
+.cell {
+  font-size: 13px;
+
+  .el-table__indent {
+    padding-left: 0 !important
+  }
+}
+
+.el-table th,
+.el-table td {
+  padding: 9px 0;
+}
+
+.el-card__header {
+  padding: 10px 20px;
+}
+
+body .el-table th.gutter {
+  display: table-cell !important;
+}
+
+// .el-icon-circle-close::before{
+//   color:red!important;
+//   background: red!important;
+// }
+#copy:hover {
+  color: blue;
+}
+</style>
+<style scoped>
+.st-table {
+  padding: 10px;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+table,
+th,
+td {
+  border: 0.5px solid rgba(204, 204, 204, 0.6)
+}
+
+td {
+  height: 40px;
+  min-width: 180px;
+}
+
+.bg {
+  background: rgba(204, 204, 204, 0.6);
+}
+
+td {
+  text-align: center;
+  box-sizing: border-box;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: normal;
+  word-break: break-all;
+  line-height: 23px;
+  padding-left: 10px;
+  padding-right: 10px;
+  font-size: 13px;
+}
+
+td:nth-child(odd) {
+  background: rgba(137, 207, 240, 0.6);
+  text-align: center;
+
+}
+
+.customers {
+  margin-bottom: 10px;
+}
+
+#moduledtail button {
+  margin-right: 20px;
+}
 </style>
