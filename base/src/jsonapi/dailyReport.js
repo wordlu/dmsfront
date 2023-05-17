@@ -36,6 +36,7 @@ class api extends ResultModel{
         let result = this.setFindAllResult(res);
         resolve(result)
       }).catch(error=>{
+        console.log(error,'error')
         errors(error)
       })
     })

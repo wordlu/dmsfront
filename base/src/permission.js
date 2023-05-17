@@ -72,10 +72,14 @@ router.beforeEach(async(to, from, next) => {
           await store.dispatch('operation/getInfo')
           const systemId = Cookies.get('systemId')
           //获取组件信息
-          await store.dispatch('operation/getCommandInfo') //显示隐藏相关
+          await store.dispatch('operation/getCommandInfo').then((res)=>{
+            
+          }).catch((error)=>{
+            console.log(error,'getCommandInfo')
+          }) //显示隐藏相关
           // 获取用户信息
           const asyncRoutes = await store.dispatch('operation/getConfigure_sql',systemId)
-
+          console.log(asyncRoutes,'asyncRoutes')
           // 权限筛选动态添加路由
           const accessRoutes = await store.dispatch('permission/generateRoutes', asyncRoutes)
           // router.matcher = new Router().matcher

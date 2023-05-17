@@ -9,7 +9,6 @@
       :before-close="handleClose">
       <span>
         <el-form :model="ruleForm" :inline="true" :rules="rules" ref="ruleForm" label-width="100px" class="demo-ruleForm" size="mini"
-          
           v-loading="loading"
           element-loading-text="自动拉取日报"
           element-loading-spinner="el-icon-loading"
@@ -294,6 +293,7 @@ export default {
               let itemReviewer = this.func_reviewers_info.projects.filter((item)=>{
                 return item.projectkey == this.tableData[i].projectkey
               })
+
               if(itemReviewer.length>0){
                 if(itemReviewer[0].projectlead == '' || !itemReviewer[0].projectlead){
                   reviewers.push(this.func_reviewers_info.user_department.leader)
@@ -362,6 +362,7 @@ export default {
             for(let i=0;i<this.deleteIds.length;i++){
               this.$api['removeitem']('tasks',this.deleteIds[i])
             }
+
           })
         }else{
           this.$api['addItem']('reports',{

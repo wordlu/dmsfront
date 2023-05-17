@@ -1,8 +1,20 @@
 import { Message , Notification } from 'element-ui'
+import store from '@/store'
+import Cookies from 'js-cookie'
 
 // API error
 export function errors(error){
   console.log(error,'error')
+  if(error.error_code){
+    if(error.error_code == 401){
+      store.dispatch('operation/resetToken',Cookies.get('refresh_token')).then(() => {}).catch(error=>{
+        store.dispatch('operation/logout').then(() => {
+          location.reload()
+        })
+      })
+    }
+  }
+
   if (error.errors) {
     if(error.errors.length == 1){
       Message({

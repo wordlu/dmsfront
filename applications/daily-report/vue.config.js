@@ -10,7 +10,7 @@ function resolve(dir) {
 var webpack = require('webpack');
 const { date } = require('jszip/lib/defaults')
 
-const name = defaultSettings.title || 'DataCollection' // page title
+const name = defaultSettings.title || 'DailyReport' // page title
 
 // If your port is set to 80,
 // use administrator privileges to execute the command line.
@@ -54,14 +54,13 @@ module.exports = {
     },
     proxy: {
       '/api': {
-        target: "http://zhulu.liangdao.ai/",
+        target: 'http://daily-report.dms.liangdao.ai.10.86.14.200.nip.io',
         changeOrigin: true,
         ws: true,
         pathRewrite:{
-          '^/api':'/site1/api'
+          '^/api':'/api'
         }
-      },
-      
+      }
     },
   },
   configureWebpack: {

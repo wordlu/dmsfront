@@ -8,6 +8,7 @@ import $dailyReport from '@/jsonapi/dailyReport'
 import $systemApi from '@/jsonapi/system'
 import Layout1 from '@/layout'
 import i18n from '@/lang'
+import { error } from 'jquery';
 
 const state = {
   token: getToken(),
@@ -212,11 +213,10 @@ const actions = {
     resolve('logout')
     })
   },
-
   // 重置登录状态
-  resetToken({ commit,dispatch },refresh_token) {
+  resetToken({ commit },refresh_token) {
     return new Promise((resolve, reject) => {
-      login({ refresh_token: refresh_token }).then(async response => {
+      login({ refresh_token: refresh_token }).then(response => {
         const data = response
         //获取权限信息存入本地
         localStorage.setItem('roles',JSON.stringify({roles:data.functions}))
@@ -230,8 +230,11 @@ const actions = {
         //同步到全局变量
         commit('SET_ROLES', JSON.parse(roles))
         commit('SET_TOKEN', data.token)
-        resolve(JSON.parse(roles))
+        console.log(JSON.parse(roles),'JSON.parse(roles)')
+        location.reload()
+        resolve(JSON.parse())
       }).catch(error => {
+        console.log('咋回事 catch')
         reject(error)
       })
     })
@@ -376,6 +379,29 @@ const actions = {
           return pageRouter;
         }
 
+        if(client.client_name == 'daily-report'){
+          accessRoutes[0].redirect = accessRoutes[0].children[2].path
+          accessRoutes[0].children[2].meta.affix = true
+          accessRoutes.push(
+            {
+              path: '/',
+              component: Layout1,
+              redirect: accessRoutes[0].children[2].path,
+              hidden:true,
+            }
+          )
+        }else{
+          accessRoutes.push(
+            {
+              path: '/',
+              component: Layout1,
+              redirect: accessRoutes[0].children[0].path,
+              hidden:true,
+            }
+          )
+        }
+        
+
         await i18n.mergeLocaleMessage('zh', state.localeData_route_zh)
         await i18n.mergeLocaleMessage('en', state.localeData_route_en)
 
@@ -395,6 +421,8 @@ const actions = {
         commit('SET_COMMUNICATIONINFO',res.data)
         console.log(res.data,'res.data')
         resolve(res.data)
+      }).catch((error)=>{
+        reject(error)
       })
     })
   },

@@ -111,8 +111,8 @@ const actions = {
       login({ refresh_token: refresh_token }).then(response => {
         const data = response
         //获取权限信息存入本地
-        localStorage.setItem('roles',JSON.stringify({roles:data.functions}))
-        const roles= sessionStorage.getItem('roles')
+        Cookies.set('roles','研发')
+        const roles= Cookies.get('roles')
         Cookies.set('name',data.name)
         Cookies.set('creater_id',data.creater_id)
         //获取token
@@ -167,9 +167,12 @@ const actions = {
     })
   },
   get_func_reviewers({ commit, dispatch }){
-    return new Promise(async resolve=>{
+    return new Promise(async (resolve)=>{
       func_reviewers().then(res=>{
         commit('SET_FUNC_REVIEWERS_INFO', res.data)
+        resolve(res)
+      }).catch(err=>{
+        resolve(err)
       })
     })
   }

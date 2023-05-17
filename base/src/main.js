@@ -10,7 +10,7 @@ import Vue from 'vue'
 import Cookies from 'js-cookie'
 import axios from 'axios';
 
-import start from '@/micros'
+// import start from '@/micros'
 
 import 'normalize.css/normalize.css' // a modern alternative to CSS resets
 
@@ -77,7 +77,7 @@ Object.keys(filters).forEach(key => {
   Vue.filter(key, filters[key])
 })
 
-start()
+// start()
 
 Vue.config.productionTip = false
 

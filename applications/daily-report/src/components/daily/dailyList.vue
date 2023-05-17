@@ -54,7 +54,8 @@
         align="center"
         width="150">
         <template slot-scope="scope">
-          {{parseFloat(parseFloat(scope.row.normaltime).toFixed(1)) == NaN?0:parseFloat(parseFloat(scope.row.normaltime).toFixed(1))}}
+          <span v-if="isNaN(parseFloat(parseFloat(scope.row.normaltime).toFixed(1)))">0</span>
+          <span v-else>{{ parseFloat(parseFloat(scope.row.normaltime).toFixed(1)) }}</span>
         </template>
       </el-table-column>
       <el-table-column
@@ -63,7 +64,8 @@
         align="center"
         width="150">
         <template slot-scope="scope">
-          {{parseFloat(parseFloat(scope.row.overtime).toFixed(1)) == NaN?0:parseFloat(parseFloat(scope.row.overtime).toFixed(1))}}
+          <span v-if="isNaN(parseFloat(parseFloat(scope.row.overtime).toFixed(1)))">0</span>
+          <span v-else>{{ parseFloat(parseFloat(scope.row.overtime).toFixed(1)) }}</span>
         </template>
       </el-table-column>
       <el-table-column
@@ -110,7 +112,8 @@ import Cookies from 'js-cookie'
 export default {
   props:{
     listType:Object,
-    reList:Number
+    reList:Number,
+    searchInfo:Object
   },
   data() {
     return {
@@ -126,18 +129,22 @@ export default {
   },
   watch:{
     reList(newVal,oldVal){
-      console.log(newVal,'newVal')
-      this.getList()
+      this.getList(this.searchInfo)
+    },
+    searchInfo: {
+      handler: function (val) {
+        this.getList(val)
+      },
+      deep: true
     }
   },
   created(){
-    console.log(this.$route.name,'route')
-    this.tableHeight = $('#dailyList').height() - 32
+    
   },
   mounted() {
     this.$nextTick(()=>{
-      
-      this.getList()
+      this.tableHeight = $('#dailyList').height() - 32;
+      // this.getList(this.searchInfo)
     })
   },
   methods: {
@@ -166,7 +173,7 @@ export default {
             overtime:row.overtime,
             projects:row.projects
           }).then(res=>{
-            this.getList()
+            this.getList(this.searchInfo)
           })
         }else{
           this.$message({
@@ -204,7 +211,7 @@ export default {
             overtime:row.overtime,
             projects:row.projects
           }).then(res=>{
-            this.getList()
+            this.getList(this.searchInfo)
           })
         }else{
           this.$message({
@@ -242,7 +249,7 @@ export default {
             overtime:row.overtime,
             projects:row.projects
           }).then(res=>{
-            this.getList()
+            this.getList(this.searchInfo)
           })
         }else{
           this.$message({
@@ -271,7 +278,7 @@ export default {
             overtime:row.overtime,
             projects:row.projects
           }).then(res=>{
-            this.getList()
+            this.getList(this.searchInfo)
           })
         }else{
           this.$message({
@@ -289,19 +296,26 @@ export default {
     },
     handleSizeChange(val) {
       this.options.limit = val
-      this.getList()
+      this.getList(this.searchInfo)
     },
     handleCurrentChange(val) {
       this.options.offset = (val - 1) * this.options.limit;
-      this.getList()
+      this.getList(this.searchInfo)
     },
-    getList(){
+    getList(searchInfo){
       let self = this
-      this.$api['findAll']('reports',{
+      let options={
         'page[limit]':self.options.limit,
         'page[offset]':self.options.offset,
         "sort":"-updated"
-      }).then(res=>{
+      }
+      for(let key in searchInfo){
+        if(searchInfo[key] != "全部"){
+          options[key] = searchInfo[key]
+        }
+        
+      }
+      this.$api['findAll']('reports',options).then(res=>{
         let list = JSON.parse(JSON.stringify(res.data))
         for(let i=0;i<list.length;i++){
           list[i].hasChildren = true;
