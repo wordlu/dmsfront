@@ -80,6 +80,11 @@
               width="55">
             </el-table-column>
             <el-table-column
+            :label="'公司'"
+              width="120">
+              <template slot-scope="scope">{{ scope.row.company_name }}</template>
+            </el-table-column>
+            <el-table-column
             :label="$t('name')"
               width="120">
               <template slot-scope="scope">{{ scope.row.name }}</template>
@@ -426,8 +431,8 @@ export default {
                 })
               })
             }
-            
-            
+
+
             menuList.push(active_menu)
           })
         })

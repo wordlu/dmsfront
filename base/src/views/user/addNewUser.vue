@@ -10,11 +10,11 @@
                 <el-form-item label="姓名" prop="name">
                     <el-input v-model.trim="ruleForm.name"></el-input>
                 </el-form-item>
-                <el-form-item :label="$t('department')" >
-                    <el-select v-model="ruleForm.department" placeholder="请选择系统" :clearable="true" @clear="delete ruleForm.department">
-                        <el-option label="车端事业部" value="vehicle"></el-option>
-                        <el-option label="场端部门" value="road"></el-option>
-                    </el-select>
+
+                <el-form-item :label="$t('company')" >
+                  <el-select v-model="ruleForm.company_id" placeholder="" >
+                    <el-option v-for="item in companyListData" :label="item.name" :value="item.id"></el-option>
+                  </el-select>
                 </el-form-item>
                 <el-form-item label="登录ID" prop="account" required>
                     <el-input v-model.trim="ruleForm.account"></el-input>
@@ -57,7 +57,7 @@
 </template>
 
 <script>
-import { addUsers } from '@/api/user'
+import { addUsers,getCompanys } from '@/api/user'
 export default {
     props:{
         addNewUserProps:{
@@ -66,6 +66,7 @@ export default {
     },
     data(){
         return{
+          companyListData:[],
             pickerOptions: {
                 disabledDate(time) {
                     return time.getTime() < Date.now() - 8.64e7;
@@ -96,12 +97,27 @@ export default {
         }
     },
     methods:{
+       // 获取公司信息列表
+      getCompanyList(){
+        getCompanys().then(res=>{
+          // console.log(res,'ccc')
+          this.companyListData = res.data
+        }).catch(err=>{
+          console.log(err)
+        })
+      },
         handleClose(){
             this.addNewUserProps.dialogVisible = false
         },
         submitForm(formName) {
             this.$refs[formName].validate((valid) => {
             if (valid) {
+              if (this.ruleForm.email&&!this.ruleForm.email.includes('@liangdao')) {
+                this.$message('非主公司的用户，登录ID将默认设置为其邮箱');
+                this.ruleForm.account = this.ruleForm.email
+
+              }
+
                 addUsers(this.ruleForm).then(res=>{
                     this.addNewUserProps.dialogVisible = false
                     this.$notify({
@@ -142,6 +158,9 @@ export default {
         addUser(){
 
         }
+    },
+    created () {
+      this.getCompanyList()
     }
 }
 </script>
