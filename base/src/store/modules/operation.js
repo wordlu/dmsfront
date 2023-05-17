@@ -79,8 +79,10 @@ const state = {
       name: "version",
       entry: "/Version_FrontEnd/",
       container: "#Appmicro",
-      activeRule: [],
-      props:{}
+      activeRule: ["/project/versionManage"],
+      props:{
+
+      }
     },
     {
       name: "dailyReport",
@@ -88,7 +90,15 @@ const state = {
       container: "#Appmicro",
       activeRule: [],
       props:{}
-    }
+    },
+    {
+      name: "lable",//标注
+      // entry: "/LDP_FrontEnd/",
+      entry: "http://localhost:9985/Labeling_Platform/",
+      container: "#Appmicro",
+      activeRule: [],
+      props:{}
+    },
   ],
   localeData_route_zh:{
     route:{}
