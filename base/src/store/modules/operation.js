@@ -47,7 +47,7 @@ const state = {
     },
     {
       name: "kpi",
-      entry: "http://localhost:9528",
+      entry: "http://localhost:9566/Kpi_FrontEnd/",
       container: "#Appmicro",
       activeRule: ["/kpi"],
       props:{}
@@ -398,7 +398,7 @@ const actions = {
             }
           )
         }
-        
+
 
         await i18n.mergeLocaleMessage('zh', state.localeData_route_zh)
         await i18n.mergeLocaleMessage('en', state.localeData_route_en)
