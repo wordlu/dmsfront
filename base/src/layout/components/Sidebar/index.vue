@@ -35,26 +35,16 @@ export default {
     activeMenu() {
       const route = this.$route
       const { meta, path } = route
-      // if set path, the sidebar will highlight the path you set
       if (meta.activeMenu) {
         return meta.activeMenu
       }
-      // window.history.pushState({}, route.name, path);
-
       //计数器
       let ruleForm = {
         pageName:route.name,
         pageUrl:path
       }
       this.$store.dispatch('operation/pageCounter', ruleForm)
-      // .then((res) => {
-      //   console.log('计数成功')
-      // })
-      // .catch((err) => {
-      //   console.log('计数失败：'+ err)
-      // })
-    
-      // return path
+     
     },
     showLogo() {
       return this.$store.state.settings.sidebarLogo

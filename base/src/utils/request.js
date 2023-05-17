@@ -43,7 +43,6 @@ service.interceptors.response.use(
   async(error) => {
     const res = (error.response || {}).data || {};
     const message = res.code ? res.message : error.message;
-    console.log(res,'error')
     if(res.error_code == 400){
       MessageBox.alert(res.error_message.indexOf("for key 'email'")!=-1?'该账户邮箱存在重复注册，请联系管理员解决':res.error_message, '登录提示', {
         confirmButtonText: '确定'
@@ -58,9 +57,32 @@ service.interceptors.response.use(
 
     if(error == 'Error: Request failed with status code 401'){
       if(Cookies.get('refresh_token')){
-        await store.dispatch('operation/resetToken',Cookies.get('refresh_token')).then(() => {
-          console.log('重新登录了')
-        })
+        if(resetTokenExpire == 0){
+          await store.dispatch('operation/resetToken',Cookies.get('refresh_token')).then((res) => {
+            console.log('重新登录了')
+            location.reload()
+          }).catch(err=>{
+            MessageBox.alert('登录过期请重新登录', '登录过期', {
+              confirmButtonText: '确定',
+              callback: action => {
+                store.dispatch('operation/logout').then(() => {
+                  location.reload()
+                  resetTokenExpire = 0
+                })
+              }
+            });
+          });
+        }else{
+          MessageBox.alert('登录过期请重新登录', '登录过期', {
+            confirmButtonText: '确定',
+            callback: action => {
+              store.dispatch('operation/logout').then(() => {
+                location.reload()
+                resetTokenExpire = 0
+              })
+            }
+          });
+        }
       }else{
         MessageBox.alert('登录过期请重新登录', '登录过期', {
           confirmButtonText: '确定',
@@ -72,6 +94,7 @@ service.interceptors.response.use(
           }
         });
       }
+      resetTokenExpire++
     }else if(error == 'Error: Request failed with status code 403'){
       MessageBox.alert('该账户未分配权限，请联系管理员', '权限分配', {
         confirmButtonText: '确定',

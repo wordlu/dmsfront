@@ -1,8 +1,8 @@
 <template>
   <div id="list">
     <el-card class="box-card">
-      <searchFrom @openEditerDaily="openEditerDaily"/>  
-      <dailyListVue :reList="reList" :listType="{name:'dailyList'}" @openEditerDaily="openEditerDaily"  @openReViewDaily="openReViewDaily"/>
+      <searchFrom @setSearchInfo="getSearchInfo" @openEditerDaily="openEditerDaily"/>  
+      <dailyListVue :searchInfo="searchInfo" :reList="reList" :listType="{name:'dailyList'}" @openEditerDaily="openEditerDaily"  @openReViewDaily="openReViewDaily"/>
       <editerDailyVue :editerDailyProps="editerDailyProps" @closeEditer="closeEditer" v-if="editerDailyProps.dialogVisible" />
       <reViewDaily :reViewDailyProps="reViewDailyProps" v-if="reViewDailyProps.dialogVisible"/>
     </el-card>
@@ -25,10 +25,17 @@ export default {
         dialogVisible:false,
         row:null
       },
+      searchInfo:{},
       reList:0
     }
   },
+  created(){
+    
+  },
   methods:{
+    getSearchInfo(e){
+      this.searchInfo = e;
+    },
     openEditerDaily(e,row){
       if(e){
         this.editerDailyProps.dialogVisible = true;

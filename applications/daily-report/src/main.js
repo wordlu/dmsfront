@@ -47,7 +47,8 @@ import vueTree from 'vue-tree-jf'
 import fuzzysearch from './fuzzysearch/fuzzysearch.js'
 import actions from './actions/actions'  // 多语言切换
 
-// import singleSpaVue from "single-spa-vue";
+import * as d3 from 'd3'
+
 
 // 视频播放组件
 import VideoPlayer from 'vue-video-player'
@@ -62,6 +63,8 @@ Vue.prototype.$Base64 = Base64;
 Vue.prototype.$moment = moment;
 Vue.prototype.$echarts = echarts
 Vue.use(VueClipboard)
+
+Vue.prototype.$d3 = d3
 
 Vue.use(vueTree)
 Vue.use(Element, {
