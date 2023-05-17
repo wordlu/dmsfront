@@ -11,21 +11,10 @@
                     <el-input v-model.trim="ruleForm.name"></el-input>
                 </el-form-item>
 
-
-
                 <el-form-item :label="$t('company')" >
-
-
-
                   <el-select v-model="ruleForm.company_id" placeholder="" >
                     <el-option v-for="item in companyListData" :label="item.name" :value="item.id"></el-option>
                   </el-select>
-
-
-                    <!-- <el-select v-model="ruleForm.company_id"  :clearable="true" @clear="delete ruleForm.company_name">
-                        <el-option label="亮道" value="liangdao"></el-option>
-                        <el-option label="其他" value="other"></el-option>
-                    </el-select> -->
                 </el-form-item>
                 <el-form-item label="登录ID" prop="account" required>
                     <el-input v-model.trim="ruleForm.account"></el-input>
@@ -172,7 +161,6 @@ export default {
     },
     created () {
       this.getCompanyList()
-      // this.ruleForm.email = this.ruleForm.email?this.ruleForm.email:'@liangdao.ai'
     }
 }
 </script>

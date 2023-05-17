@@ -27,13 +27,6 @@
             width="100">
           </el-table-column>
           <!-- todo 公司名的值 -->
-          <!-- <el-table-column
-            label="公司"
-            width="180">
-            <template slot-scope="scope">
-              {{ scope.row.creater.company_name }}
-            </template>
-          </el-table-column> -->
           <el-table-column
             prop="name"
             label="名称"
