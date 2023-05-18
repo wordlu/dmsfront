@@ -8,6 +8,8 @@ import layout from '@/layout'
 
 import batch from '@/views/label/batch/index.vue'
 import tripList from '@/views/label/tripList/trip_index.vue'
+import batchDetail from '@/views/label/batchDetail/index.vue' //批次详情
+
 
 import fileList from '@/views/label/index'
 
@@ -23,6 +25,7 @@ const scenario = {
     roles: ['市场','销售','研发','客户','数据平台']
   },
   children: [
+    // 批次
     {
       path: 'batch',
       component:batch,
@@ -34,6 +37,30 @@ const scenario = {
       component:tripList,
       name: 'tripList',
       meta: { title: 'tripList', noCache: true,roles: ['市场','销售','研发','客户','数据平台'] }
+    },
+    {
+      path: 'fileList',
+      component:fileList,
+      name: 'fileList',
+      meta: { title: 'fileList', noCache: true,roles: ['市场','销售','研发','客户','数据平台'] }
+    },
+    {
+      path: 'batchDetail',
+      component:batchDetail,
+      name: 'batchDetail',
+      meta: { title: 'batchDetail', noCache: true,roles: ['市场','销售','研发','客户','数据平台'] }
+    },
+    {
+      path: 'fileList',
+      component:fileList,
+      name: 'fileList',
+      meta: { title: 'fileList', noCache: true,roles: ['市场','销售','研发','客户','数据平台'] }
+    },
+    {
+      path: 'fileList',
+      component:fileList,
+      name: 'fileList',
+      meta: { title: 'fileList', noCache: true,roles: ['市场','销售','研发','客户','数据平台'] }
     },
     {
       path: 'fileList',
