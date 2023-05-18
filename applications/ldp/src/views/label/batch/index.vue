@@ -51,7 +51,7 @@
 
 
       </table>
-      <el-button type="success" size="mini" @click="">编辑</el-button>
+      <el-button type="success" size="mini" @click="edit()">编辑</el-button>
       <el-button type="success" size="mini" @click="">重新统计</el-button>
     </el-card>
     <el-card class="box-card" style="margin-bottom:5px">
@@ -131,13 +131,84 @@
       </el-table>
     </el-card>
 
-    <!-- 编辑模块 -->
-    <!-- <el-dialog title="编辑" :visible.sync="createTask.dialogVisible" width="650px" :before-close="handleClose">
-        <span slot="footer" class="dialog-footer">
-          <el-button @click="cancelsub">取 消</el-button>
-          <el-button type="primary" @click="submitForm('ruleForm')">确 定</el-button>
-        </span>
-      </el-dialog> -->
+      <!-- 编辑 -->
+      <el-dialog title="编辑" :visible.sync="createTask.dialogVisible" width="650px">
+      <el-form :model="ruleForm"  ref="ruleForm" label-width="120px" class="demo-ruleForm"
+        style="width: 600px">
+
+        <el-form-item label="客户" prop="customer">
+          <el-select v-model="ruleForm.customer" style="width:480px">
+            <el-option v-for="item in customersData" :label="item.short_name" :value="item.id"> </el-option>
+          </el-select>
+        </el-form-item>
+
+        <el-form-item label="项目名称" prop="name">
+          <el-input v-model="ruleForm.name"></el-input>
+        </el-form-item>
+        <el-form-item label="负责人" prop="manager_id">
+          <el-select
+            v-model="ruleForm.manager_id"
+            filterable
+            remote
+            placeholder="请输入邮箱"
+            :remote-method="searchUser">
+            <el-option
+              v-for="item in user_options"
+              :key="item.id"
+              :label="item.name"
+              :value="item.id">
+            </el-option>
+          </el-select>
+        </el-form-item>
+        <el-form-item label="开始时间" prop="start_date">
+          <!-- <el-input v-model="ruleForm.start_date"></el-input> -->
+          <el-date-picker
+            v-model="ruleForm.start_date"
+            type="date"
+            placeholder="选择开始时间"
+            value-format="yyyy-MM-dd">
+          </el-date-picker>
+        </el-form-item>
+        <el-form-item label="结束时间" prop="end_date">
+          <!-- <el-input v-model="ruleForm.end_date"></el-input> -->
+          <el-date-picker
+            v-model="ruleForm.end_date"
+            type="date"
+            placeholder="选择结束时间"
+            value-format="yyyy-MM-dd">
+          </el-date-picker>
+        </el-form-item>
+        <el-form-item label="项目状态" prop="status">
+          <el-select v-model="ruleForm.status" style="width:480px">
+            <el-option label="已创建" value="Created"> </el-option>
+            <el-option label="进行中" value="Processing"> </el-option>
+            <el-option label="已完成" value="Finished"> </el-option>
+            <el-option label="错误" value="Error"> </el-option>
+            <el-option label="取消" value="Canceled"> </el-option>
+            <el-option label="被退回" value="Refuse"> </el-option>
+          </el-select>
+        </el-form-item>
+
+        <el-form-item label="英文目录名" prop="dir_name_en">
+          <el-input v-model="ruleForm.dir_name_en"></el-input>
+        </el-form-item>
+        <el-form-item label="批次掩码" prop="mask">
+          <el-input v-model="ruleForm.mask"></el-input>
+        </el-form-item>
+
+        <!-- <el-form-item label="发布时间" prop="publish_time">
+          <el-date-picker v-model="ruleForm.publish_time" type="datetime" placeholder="选择日期时间" align="right"
+            :picker-options="pickerOptions" format="yyyy-MM-dd HH:mm:ss" value-format="yyyy-MM-dd HH:mm:ss">
+          </el-date-picker>
+        </el-form-item> -->
+
+      </el-form>
+      <!-- 表单结束 -->
+      <span slot="footer" class="dialog-footer">
+        <el-button @click="cancelsub">取 消</el-button>
+        <el-button type="primary" @click="submitForm('ruleForm')">确 定</el-button>
+      </span>
+    </el-dialog>
 
 
 
@@ -146,7 +217,7 @@
 
 <script>
 // import labelingTable from './components/labelingTable.vue'
-import { customers, projects, databatches, post_databatches } from '@/api/labeling_ldp'
+import { customers, projects, databatches, post_databatches,projects_update ,get_user} from '@/api/labeling_ldp'
 
 export default {
   components: {
@@ -157,89 +228,18 @@ export default {
   },
   data() {
     return {
-      repeat: {
-        dialogVisible: false
+      // 编辑模块
+      createTask: {
+        dialogVisible: false,//新建
       },
-      dialogInfo: {
-        dialogVisible: false,
-        restaurants: []
-      },
-      FromTripList: [
+      ruleForm: {
 
-      ],
-      ToGroupList: [
+      },
 
-      ],
-      mark_list: [],
-      fileList: [],
-      ObjId: '',
-      ObjIdList: [],
-      isFromTrip: '',
-      isToGroup: '',
-      fileId: '',
-      scene_name: {
-        name: "切入",
-        scene_node_id: 5,
-        code_name: "CutIn"
-      },
-      //场景标签
-      filterText: '',
-      data: [],
-      treeNodeId: '',
-      treeNode: [],
-      searchInput: '',
-      hiddenNodes: [],
-      chengeArr: [],
-      scenarioFileMatchingData: {
-        dialogVisible: false,
-        data: []
-      },
-      setting: {
-        check: {
-          enable: true,
-          chkStyle: "radio",
-          radioType: "all"
-        },
-        data: {
-          simpleData: {
-            enable: true,
-            removeTitle: "删除节点",
-            renameTitle: "编辑节点名称",
-          },
-          key: {
-            name: 'name'
-          }
-        },
-        view: {
-          addDiyDom: this.addDiyDom,
-          addHoverDom: this.addHoverDom,
-          removeHoverDom: this.removeHoverDom,
-          selectedMulti: false
-        },
-        callback: {
-          beforeClick: this.beforeClick,
-          onCheck: this.zTreeOnCheck,
-          onRightClick: this.onRightClick,
-          beforeRemove: this.deleteNodeBefore,
-          beforeEditName: this.zTreeBeforeEditName,
-          beforeExpand: this.zTreeBeforeExpand
-        },
-      },
-      datas: {},
-      zNodes: [],
-      isSetect: false, //当前选中显示开关
-      isSrc: false,
-      isStop: false,
-      videoTime: '',
-      timeupdate: 0,
-      controlVideoStatus: '',
-      pagination: {
-        limit: 999999999,
-        offset: 0
-      },
-      //
       project_detail: {},
       tableData: [],
+      customersData:[],
+      user_options:[]
     }
   },
   computed: {
@@ -262,29 +262,77 @@ export default {
     }
   },
   created() {
-    // alert(1)
-    databatches().then(res => {
-      console.log(res, '111');
-      this.tableData = res.results
-      console.log(this.tableData, 'ttt');
-
-    }).catch(err => {
-
-      console.log(err)
-    })
 
     this.getpreject()
 
-    // this.get_databatches()
+    this.get_databatches()
 
+    this.get_customers()
 
-
+    this.searchUser()
 
 
 
 
   },
   methods: {
+    searchUser(email){
+      get_user({'email':email}).then(res => {
+        console.log(res,'user');
+        this.user_options = res.data
+
+      }).catch(err => {
+        console.log(err)
+      })
+    },
+    get_customers(){
+      customers().then(res => {
+        console.log(res,'customers');
+        this.customersData = res.results
+
+      }).catch(err => {
+        console.log(err)
+      })
+    },
+    cancelsub(){
+      this.createTask.dialogVisible = false
+    },
+    edit() {
+      // 编辑  写入数据
+      this.createTask.dialogVisible = true
+      this.ruleForm = this.project_detail
+    },
+    // 编辑模块
+    submitForm(formName) {
+      this.$refs[formName].validate(valid => {
+        if (valid) {
+          projects_update(this.ruleForm)
+            .then(res => {
+              this.$message({
+                message: '编辑成功',
+                type: 'success'
+              });
+              // 刷新列表页
+              this.createTask.dialogVisible = false;
+              // this.getList()
+              // this.closeDialog('ruleForm')
+              this.getpreject()
+            })
+            .catch(err => {
+              this.$message({
+                message: err.message_cn,
+                type: 'error'
+              });
+
+              console.log(err);
+              // this.getList()
+            });
+        } else {
+          console.log("error submit!!");
+          return false;
+        }
+      });
+    },
     // 新建批次
     add_databatches() {
       post_databatches({
@@ -296,6 +344,9 @@ export default {
         console.log(res, '批次');
         // this.project_detail = res.results[0]
         this.get_databatches()
+
+        this.goDetail(res)
+
       }).catch(err => {
         console.log(err)
       })
@@ -305,6 +356,7 @@ export default {
       projects().then(res => {
         // console.log(res,'ppp');
         this.project_detail = res.results[0]
+        this.ruleForm = this.project_detail
         console.log(this.project_detail);
       }).catch(err => {
         console.log(err)
@@ -313,22 +365,26 @@ export default {
 
     // 获取批次
     get_databatches() {
-      databatches().then(res => {
-        console.log(res, '111');
+      databatches({'sort':'-id'}).then(res => {
+        // console.log(res, '111');
         this.tableData = res.results
         console.log(this.tableData, 'ttt');
 
       }).catch(err => {
-
         console.log(err)
       })
     },
 
     // 跳转到详情页
     goDetail(row) {
+      if (row.id) {
+        this.$router.push({ name: 'batchDetail', params: { id: row.id } })
+      }else{
+        this.$message('id不存在无法进入详情页');
+      }
       // alert('详情')
       // return
-      this.$router.push({ name: 'tripList', params: { id: row.id } })
+      // this.$router.push({ path: '/batchDetail/'+row.id })
     },
   }
 }

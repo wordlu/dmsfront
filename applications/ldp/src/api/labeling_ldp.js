@@ -20,6 +20,14 @@ export function projects(params){
     params
   })
 }
+// 项目编辑
+export function projects_update(data) {
+  return request({
+    url: `/api/ld_labeling/projects//${data.id}`,
+    method: 'PUT',
+    data
+  })
+}
 // 批次列表
 
 export function databatches(params){
@@ -34,7 +42,7 @@ export function databatches(params){
 export function post_databatches(data){
   return request({
     url: `/api/ld_labeling/databatches/`,
-    method: 'P0ST',
+    method: 'POST',
     data
   })
 }
@@ -48,7 +56,28 @@ export function get_one_databatches_detail(params){
     // params
   })
 }
-// /api/ld_labeling/databatches/{id}/
+
+
+// 获取用户
+export function get_user(params){
+  return request({
+    url: `/api/ld_user/users`,
+    method: 'GET',
+    params
+  })
+}
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

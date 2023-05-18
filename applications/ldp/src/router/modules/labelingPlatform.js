@@ -45,6 +45,7 @@ const scenario = {
       meta: { title: 'fileList', noCache: true,roles: ['市场','销售','研发','客户','数据平台'] }
     },
     {
+      // path: '/batchDetail/:id',
       path: 'batchDetail',
       component:batchDetail,
       name: 'batchDetail',

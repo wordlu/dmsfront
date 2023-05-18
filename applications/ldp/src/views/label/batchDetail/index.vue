@@ -1,5 +1,5 @@
 <template>
-  <div id="label">
+  <div id="batchDetail">
     <el-card class="box-card" style="margin-bottom:5px">
       <div slot="header" style="color:#303313;font-size:14px">
         批次详情页
@@ -162,29 +162,43 @@ export default {
     }
   },
   created() {
+
+    let cookie_id
+    const cookies = document.cookie.split(';');
+    for (let i = 0; i < cookies.length; i++) {
+      const cookie = cookies[i].trim();
+      if (cookie.startsWith('batchDetailID=')) {
+        cookie_id = cookie.substring(14);
+        console.log('ID:', cookie_id);
+        // alert(cookie_id)
+        // 在这里可以将获取的 ID 值赋给组件的属性或进行其他操作
+        break;
+      }
+    }
+    //
+
     // 获取路由中传递的参数
-    const id = this.$route.params.id ? this.$route.params.id : 1;
+    const id = this.$route.params.id ? this.$route.params.id : cookie_id;
+
     this.project_id = id
+
     console.log(id); // 输出路由传递的 id 值
-    if (this.$route.params.id) {
+    // alert(id)
+    if (id) {
+      document.cookie = `batchDetailID=${id}`;
       // alert(id)
       get_one_databatches_detail({ id: id }).then(res => {
         // alert('qing')
         this.databatches_detail = res
         console.log(res, 'get_one_databatches_detail111');
+        // alert(111)
       }).catch(err => {
+        // alert(222)
         console.log(err)
       })
     }
-    // alert(1)
 
 
-    return
-
-    tree_scene_info().then(res => {
-    }).catch(err => {
-      console.log(err)
-    })
 
   },
   methods: {
