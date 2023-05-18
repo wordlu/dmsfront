@@ -78,15 +78,6 @@
               <!-- <el-link @click="openroleInfo(scope.row.id)" type="primary">{{ scope.row.name }}</el-link> -->
             </template>
           </el-table-column>
-          <!-- 部门 -->
-          <el-table-column
-          :label="$t('department')"
-            width="140">
-            <template slot-scope="scope">
-              {{scope.row.department	}}
-              <!-- <el-link @click="openroleInfo(scope.row.id)" type="primary">{{ scope.row.name }}</el-link> -->
-            </template>
-          </el-table-column>
           <!-- 登录ID -->
           <el-table-column
           :label="$t('LoginID')"
