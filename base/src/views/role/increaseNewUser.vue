@@ -3,10 +3,17 @@
     <el-dialog
       title="新增用户"
       :visible.sync="increaseNewUserProps.dialogVisible"
-      width="50%"
+      width="1200"
       :before-close="handleClose">
       <span>
         <div class="search_from">
+          <span>
+              <!-- <label>{{$t('company')}}：</label> -->
+              <label>公司：</label>
+              <el-select v-model="searchFrom.company_id" size="mini" @change="searchList_company_id" clearable @clear="delete searchFrom.company_id; searchList()" placeholder="全部">
+                      <el-option v-for=" item  in  companyListData " :label=" item.name " :value=" item.id "></el-option>
+              </el-select>
+            </span>
           <span class="search_item">
             <label>姓名：</label>
             <el-input
@@ -14,7 +21,7 @@
               v-model="searchFrom.name"
               size="mini"
               @input="searchList"
-               @clear="total = tableData.length"
+              @clear="total = tableData.length;searchList_company_id()"
               clearable>
             </el-input>
           </span>
@@ -45,6 +52,10 @@
               width="55">
             </el-table-column>
             <el-table-column
+              label="公司">
+              <template slot-scope="scope">{{ scope.row.company_name }}</template>
+            </el-table-column>
+            <el-table-column
               label="名称"
               width="250">
               <template slot-scope="scope">{{ scope.row.account }}</template>
@@ -73,7 +84,7 @@
 </template>
 
 <script>
-import { getusers , getRoleGroupe , getRoleItem , putBond_user } from '@/api/user'
+import { getusers , getRoleGroupe , getRoleItem , putBond_user ,getCompanys} from '@/api/user'
 export default {
   props:{
     increaseNewUserProps:{
@@ -82,6 +93,7 @@ export default {
   },
   data(){
     return{
+      companyListData:[],
       input:'',
       users:'',
       selectFrom:{
@@ -116,6 +128,7 @@ export default {
   },
   created(){
     // this.searchFrom.group = this.increaseNewUserProps.group
+    this.getCompanyList()
   },
   mounted(){
     this.$nextTick(()=>{
@@ -125,6 +138,15 @@ export default {
 
   },
   methods:{
+    // 获取公司信息列表
+    getCompanyList(){
+      getCompanys().then(res=>{
+        console.log(res,'ccc')
+        this.companyListData = res.data
+      }).catch(err=>{
+        console.log(err)
+      })
+    },
     getRoleGroupeList(){
       getRoleGroupe().then(res=>{
         this.options = res.data
@@ -187,7 +209,8 @@ export default {
     },
     searchList(){
       let name = this.searchFrom.name
-      var searchVal = '';
+      let company_id = this.searchFrom.company_id
+      let searchVal = '';
       this.tableData = this.tableDataBack
       if (name) {
         searchVal = this.tableData.filter(function (product) {
@@ -195,10 +218,45 @@ export default {
             return String(product[key]).toLowerCase().indexOf(name) > -1;
           })
         })
+
+        // searchVal = this.tableData.filter(item => item.account.includes === name);
+        if (company_id) {
+          searchVal = searchVal.filter(item => item.company_id === company_id);
+        }
         this.tableData = searchVal
         this.total = searchVal.length
         this.currentPage = 1
       }
+    },
+    searchList_company_id(){
+      let name = this.searchFrom.name
+      let company_id = this.searchFrom.company_id
+
+      let searchVal = '';
+      this.tableData = this.tableDataBack
+      if (company_id) {
+        // searchVal = this.tableData.filter(function (product) {
+        //   return Object.keys(product).some(function (key) {
+        //     return String(product[key]).toLowerCase().indexOf(company_id) > -1;
+        //   })
+        // })
+        searchVal = this.tableData.filter(item => item.company_id === company_id);
+
+        if (name) {
+          searchVal =searchVal.filter(function (product) {
+            return Object.keys(product).some(function (key) {
+              return String(product[key]).toLowerCase().indexOf(name) > -1;
+            })
+          })
+        }
+
+
+        this.tableData = searchVal
+        this.total = searchVal.length
+        this.currentPage = 1
+      }
+
+      console.log(company_id,searchVal,'searchList_company_id');
     },
     getusersList(){
       getusers(this.selectFrom).then(res=>{

@@ -54,6 +54,18 @@ module.exports = {
       'Access-Control-Allow-Origin': '*'
     },
     proxy: {
+
+
+      '/api/ld_labeling/databatches': {
+        // 接口
+        target: 'http://192.168.1.36:8011',
+        // target: 'http://zhulu.liangdao.ai/',
+        changeOrigin: true,
+        ws: true,
+        pathRewrite:{
+          '^/api/ld_labeling/databatches':'/api/ld_labeling/databatches'
+        }
+      },
       '/api': {
         //日报管理系统
         target: 'http://zhulu.dms.liangdao.ai.10.86.14.200.nip.io',

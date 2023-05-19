@@ -427,12 +427,14 @@ export default {
       computing_task_id_save_sub_tasks_maps: new Map(),  // 用来记录每个层级懒加载函数的参数
       // 查询表单
       search_params: {
+        sort:'ct_time',
+
         // computing_task_id: '',  //集合任务ID
         // algorithm_name: '', //算法名称
         // perception_set_name: '',//集合名称
         // sort: '-ct_time',
         // sort: 'alls_precision',
-        // orderbysort:'-',
+        orderbysort:'-',
         // computing_task_id:null
       },
       // new

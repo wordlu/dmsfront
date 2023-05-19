@@ -23,7 +23,7 @@ const state = {
   webConfigure:{},
   communication:'',
   microApp:[],
-  registerMicroApps:[
+  registerMicroApps:[ //修改子框架
     {
       name: "dm",
       entry: "http://localhost:9527/DataCollection_FrontEnd/",
@@ -47,7 +47,7 @@ const state = {
     },
     {
       name: "kpi",
-      entry: "http://localhost:9528",
+      entry: "http://localhost:9566/Kpi_FrontEnd/",
       container: "#Appmicro",
       activeRule: ["/kpi"],
       props:{}
@@ -304,7 +304,9 @@ const actions = {
           setApps[i].props.router = await setMicroRouter(micro_app[i].menu,client.layout[0].layout_name);
           setApps[i].props.api = $api;
           setApps[i].props.dailyReport = $dailyReport;
-          setApps[i].props.setting = state.communicationInfo;
+          // console.log(state.communicationInfo,'state.communicationInfo');
+          // 增加显示隐藏设置的config
+          setApps[i].props.setting = state.communicationInfo; // 显示隐藏相关communicationInfo-》setting
         }
 
         for(let i=0;i<setApps.length;i++){
@@ -398,7 +400,7 @@ const actions = {
             }
           )
         }
-        
+
 
         await i18n.mergeLocaleMessage('zh', state.localeData_route_zh)
         await i18n.mergeLocaleMessage('en', state.localeData_route_en)
