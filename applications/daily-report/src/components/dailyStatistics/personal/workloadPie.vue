@@ -4,8 +4,6 @@
       <div class="workloadPie"></div>
     </el-card>
   </div>
-  
-  
 </template>
 
 <script>
@@ -63,19 +61,21 @@ export default {
       // 接下来给每个g添加path
       arcs.append('path')
         .attr('fill', function (d, i) {
-            return color[i]
+          return color[i]
         })
         .attr('d', function (d) {
-            return arc(d)
+          return arc(d)
         })
       // 添加文本
       arcs.append("text")
         .attr("transform", function (d) {
-            return "translate(" + arc.centroid(d) + ")";
+          return "translate(" + arc.centroid(d) + ")";
         })
         .attr("text-anchor", "middle")//水平居中；
         .text(function (d) {
+          if(d.data !== 0){
             return d.data;
+          }
         });
 
       let title = this.svg.append('g');

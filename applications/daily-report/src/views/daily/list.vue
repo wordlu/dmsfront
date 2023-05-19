@@ -1,7 +1,7 @@
 <template>
   <div id="list">
     <el-card class="box-card">
-      <searchFrom @setSearchInfo="getSearchInfo" @openEditerDaily="openEditerDaily"/>  
+      <searchFrom @setSearchInfo="getSearchInfo" @openEditerDaily="openEditerDaily" :listType="{name:'dailyList'}"/>  
       <dailyListVue :searchInfo="searchInfo" :reList="reList" :listType="{name:'dailyList'}" @openEditerDaily="openEditerDaily"  @openReViewDaily="openReViewDaily"/>
       <editerDailyVue :editerDailyProps="editerDailyProps" @closeEditer="closeEditer" v-if="editerDailyProps.dialogVisible" />
       <reViewDaily :reViewDailyProps="reViewDailyProps" v-if="reViewDailyProps.dialogVisible"/>

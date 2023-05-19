@@ -22,19 +22,28 @@
           <el-radio-button @click.native="defaultDate(183)" label="最近半年"></el-radio-button>
           <el-radio-button @click.native="defaultDate(365)" label="最近一年"></el-radio-button>
         </el-radio-group>
+
+        <el-select v-model="project" size="mini" v-if="tabPositionPage == 'projectlead' || tabPositionPage == 'department_leader'" filterable placeholder="请选择项目">
+          <el-option
+            v-for="item in projects"
+            :key="item"
+            :label="item"
+            :value="item">
+          </el-option>
+        </el-select>
       </div>
     </el-card>
     <el-tabs type="border-card" v-model="tabPositionPage">
-      <el-tab-pane label="个人统计" name="个人统计">
-        <personalVue :search="search" v-if="tabPositionPage == '个人统计'" />
+      <el-tab-pane label="个人统计" name="member">
+        <personalVue :search="search" v-if="tabPositionPage == 'member'" />
       </el-tab-pane>
-      <el-tab-pane label="项目统计" name="项目统计">
-        <projectVue :search="search" v-if="tabPositionPage == '项目统计'"/>
+      <el-tab-pane label="项目统计" name="projectlead">
+        <projectVue :search="search" :activeProject="project" @setProjects="getProjects" v-if="tabPositionPage == 'projectlead'"/>
       </el-tab-pane>
-      <el-tab-pane label="部门统计" name="部门统计">
+      <el-tab-pane label="部门统计" name="department_leader">
         
       </el-tab-pane>
-      <el-tab-pane label="统计" name="统计">
+      <el-tab-pane label="统计" name="rdvp">
         
       </el-tab-pane>
     </el-tabs>
@@ -85,20 +94,30 @@ export default {
         start_date:null,
         end_date:null
       },
-      tabPositionPage:'个人统计'
+      projects:[],
+      project:'',
+      tabPositionPage:'member'
+    }
+  },
+  watch:{
+    tabPositionPage(newV){
+      this.search.stat_type = newV
     }
   },
   mounted(){
     this.defaultDate(30)
   },
   methods:{
+    getProjects(e){
+      this.projects = e
+      this.project = this.projects[0]
+    },
     defaultDate(day){
       const end = new Date();
       const start = new Date();
-
       start.setTime(start.getTime() - 3600 * 1000 * 24 * day);
-      this.value2 = [this.dateFormat('YYYY-mm-dd',start),this.dateFormat('YYYY-mm-dd',end)]
-
+      this.value2 = [this.dateFormat('YYYY-mm-dd',start),this.dateFormat('YYYY-mm-dd',end)] 
+      this.search.stat_type = this.tabPositionPage
       this.search.start_date = this.value2[0]
       this.search.end_date = this.value2[1]
     },
@@ -137,7 +156,6 @@ export default {
   .date-picker{
     width: 100%;
     display: flex;
-    // justify-content: center;
     .el-radio-group{
       margin-left: 10px;
       margin-bottom: 0px!important;

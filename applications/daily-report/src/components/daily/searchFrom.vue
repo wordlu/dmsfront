@@ -5,9 +5,13 @@
         <b>日期：</b>
         <el-date-picker
           v-model="searchs.date"
-          type="date"
+          type="daterange"
+          align="right"
           size="mini"
-          placeholder="选择日期"
+          unlink-panels
+          range-separator="至"
+          start-placeholder="开始日期"
+          end-placeholder="结束日期"
           value-format="yyyy-MM-dd"
           :picker-options="pickerOptions">
         </el-date-picker>
@@ -64,7 +68,7 @@
       <span class="from-item">
         <el-button size="mini" @click="searchRefresh" icon="el-icon-refresh">重置</el-button>
       </span>
-      <span class="from-item" v-if="!listType">
+      <span class="from-item" v-if="listType.name == 'dailyList'">
         <el-button type="primary" size="mini" icon="el-icon-plus" @click="openEditerDaily" plain>新 增</el-button>
       </span>
       
@@ -106,6 +110,10 @@ export default {
           }
         }]
       },
+      date:{
+        startDate:'',
+        endDate:''
+      },
       options: [],
       value: '',
       value2:'',
@@ -126,14 +134,14 @@ export default {
         }
       ],
       searchs:{
-        date:"",
+        date:[],
         department:"",
         status:"",
         account:"",
         projects:""
       },
       searchs_bak:{
-        date:"",
+        date:[],
         department:"",
         status:"",
         account:""
@@ -163,8 +171,8 @@ export default {
   mounted() {
     this.$nextTick(()=>{
       this.searchs.status = this.auditStatus[0].value
-      if(this.listType == 'dailyReview'){
-
+      if(this.listType.name == 'dailyReview'){
+        this.searchs.account = '全部'
       }else{
         this.searchs.account = Cookies.get("account")
         this.accounts.push(this.searchs.account)
@@ -173,18 +181,24 @@ export default {
       this.getDepartments()
       if(this.func_reviewers_info){
         this.searchs.department = this.departments[0];
-        this.members = this.func_reviewers_info.departments[this.departments[0]].members
+        if(this.listType.name == 'dailyReview'){
+          this.members = JSON.parse(JSON.stringify(this.func_reviewers_info.departments[this.departments[0]].members))
+          this.members.unshift('全部')
+        }else{
+          this.members = [Cookies.get("account")]
+        }
+        
         this.projects = JSON.parse(JSON.stringify(this.func_reviewers_info.projects));
       }
       this.projects.unshift({projectkey: "全部",projectlead: ""})
       this.searchs.projects = "全部"
       this.searchs_bak = JSON.parse(JSON.stringify(this.searchs))
-      this.$emit('setSearchInfo',this.searchs)
+      this.$emit('setSearchInfo',JSON.parse(JSON.stringify(this.searchs)))
     })
   },
   methods:{
     searchList(){
-      this.$emit('setSearchInfo',this.searchs)
+      this.$emit('setSearchInfo',JSON.parse(JSON.stringify(this.searchs)))
     },
     getDepartments(){
       if(this.func_reviewers_info.user_department.department == "rdvp"){
@@ -194,8 +208,6 @@ export default {
       }else{
         this.departments.push(this.func_reviewers_info.user_department.department)
       }
-
-      
     },
     searchRefresh(){
       this.searchs = JSON.parse(JSON.stringify(this.searchs_bak))
@@ -204,16 +216,42 @@ export default {
       this.$emit('openEditerDaily',true)
     },
     getNowTime() {
-      var now = new Date();
-      var year = now.getFullYear(); //得到年份
-      var month = now.getMonth(); //得到月份
-      var date = now.getDate(); //得到日期
+      let now = new Date();
+      let year = now.getFullYear(); //得到年份
+      let month = now.getMonth(); //得到月份
+      let date = now.getDate(); //得到日期
       month = month + 1;
       month = month.toString().padStart(2, "0");
       date = date.toString().padStart(2, "0");
-      var defaultDate = `${year}-${month}-${date}`;
+
+      let endDate = now.setTime(now.getTime() - 3600 * 1000 * 24 * 30);
+      
+      let defaultDate = `${year}-${month}-${date}`;
       this.defaultDate = defaultDate
-      this.searchs.date = defaultDate
+
+      this.searchs.date = [this.dateFormat('YYYY-mm-dd',endDate),defaultDate]
+    },
+    dateFormat(fmt, date) {
+      let ret="";
+      date = new Date(date);
+      const opt = {
+        'Y+': date.getFullYear().toString(),
+        'm+': (date.getMonth() + 1).toString(),
+        'd+': date.getDate().toString(),
+        'H+': date.getHours().toString(),
+        'M+': date.getMinutes().toString(),
+        'S+': date.getSeconds().toString()
+      }
+      for (let k in opt) {
+        ret = new RegExp('(' + k + ')').exec(fmt)
+        if (ret) {
+          fmt = fmt.replace(
+            ret[1],
+            ret[1].length == 1 ? opt[k] : opt[k].padStart(ret[1].length, '0')
+          )
+        }
+      }
+      return fmt
     },
   }
 }

@@ -12,9 +12,9 @@
 
 <script>
 import { func_report_statistics } from '@/api/dailyReport'
-import workType from './workType.vue'
-import workloadbar from './workloadbar.vue'
-import workloadPie from './workloadPie.vue'
+import workType from './personal/workType.vue'
+import workloadbar from './personal/workloadbar.vue'
+import workloadPie from './personal/workloadPie.vue'
 
 export default {
   components:{

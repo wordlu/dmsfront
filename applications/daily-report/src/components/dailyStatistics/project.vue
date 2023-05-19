@@ -5,29 +5,32 @@
       <workloadbar :statisticsData="statisticsData" v-if="showWorkType"/>
     </div>
     <el-card class="box-card">
-      <workType :statisticsData="statisticsData" :search="search" v-if="showWorkType"/>
+      <workType :statisticsData="datas" :search="search" v-if="showWorkType"/>
     </el-card>
   </div>
 </template>
 
 <script>
 import { func_report_statistics } from '@/api/dailyReport'
-import workType from './workType.vue'
-import workloadbar from './workloadbar.vue'
-import workloadPie from './workloadPie.vue'
+import workType from './personal/workType.vue'
+import workloadbar from './personal/workloadbar.vue'
+import workloadPie from './personal/workloadPie.vue'
 
 export default {
   components:{
     workType , workloadbar , workloadPie
   },
   props:{
-    search:Object
+    search:Object,
+    activeProject:String
   },
   data(){
     return{
       statisticsData:[],
       showWorkType:false,
-      pieData:[0,0]
+      pieData:[0,0],
+      projects:[],
+      datas:[]
     }
   },
   watch:{
@@ -36,6 +39,15 @@ export default {
         this.getStatisicsInfo(true) 
       },
       deep: true
+    },
+    activeProject(newV){
+      for(let i=0;i<this.statisticsData.length;i++){
+        for(let key in this.statisticsData[i]){
+          if(key == newV){
+            this.datas = this.statisticsData[i][key]
+          }
+        }
+      }
     }
   },
   created(){
@@ -43,15 +55,19 @@ export default {
   },
   methods:{
     getStatisicsInfo(update){
-      console.log(this.search,'this.search')
       func_report_statistics(this.search).then(res=>{
         this.statisticsData = res.data
 
         console.log(this.statisticsData,'this.statisticsData')
         for(let i=0;i<this.statisticsData.length;i++){
-          this.pieData[0] += this.statisticsData[i].sumnortime
-          this.pieData[1] += this.statisticsData[i].sumovertime
+          // this.pieData[0] += this.statisticsData[i].sumnortime
+          // this.pieData[1] += this.statisticsData[i].sumovertime
+          for(let key in this.statisticsData[i]){
+            this.projects.push(key)
+          }
         }
+
+        this.$emit('setProjects',this.projects)
         this.pieData[0] = parseFloat(parseFloat(this.pieData[0]).toFixed(2))
 
         this.pieData[1] = parseFloat(parseFloat(this.pieData[1]).toFixed(2))

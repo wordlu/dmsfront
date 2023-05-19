@@ -2,7 +2,8 @@
   <div id="review">
     <el-card class="box-card">
       <searchFrom @setSearchInfo="getSearchInfo"  :searchInfo="searchInfo" :listType="{name:'dailyReview'}" />
-      <dailyListVue :searchInfo="searchInfo" :listType="{name:'dailyReview'}"  />
+      <dailyListVue :searchInfo="searchInfo" :listType="{name:'dailyReview'}" @openReViewDaily="openReViewDaily" />
+      <reViewDaily :reViewDailyProps="reViewDailyProps" v-if="reViewDailyProps.dialogVisible"/>
     </el-card>
   </div>
 </template>
@@ -10,17 +11,28 @@
 <script>
 import searchFrom from '@/components/daily/searchFrom.vue';
 import dailyListVue from '@/components/daily/dailyList.vue';
+import reViewDaily from '@/components/daily/reViewDaily.vue';
 
 export default {
-  components:{ searchFrom , dailyListVue },
+  components:{ searchFrom , dailyListVue , reViewDaily },
   data(){
     return {
       searchInfo:{},
+      reViewDailyProps:{
+        dialogVisible:false,
+        row:null
+      },
     }
   },
   methods:{
     getSearchInfo(e){
       this.searchInfo = e;
+    },
+    openReViewDaily(e){
+      if(e){
+        this.reViewDailyProps.row = e;
+        this.reViewDailyProps.dialogVisible = true;
+      }
     },
   }
 }

@@ -22,6 +22,9 @@
         label="名称"
         align="center"
         width="150">
+        <template slot-scope="scope">
+          {{ scope.row.account?scope.row.account:scope.row.summary }}
+        </template>
       </el-table-column>
       <el-table-column
         prop="department"
@@ -35,9 +38,8 @@
         align="center"
         width="150">
         <template slot-scope="scope">
-          <el-link type="success" v-if="scope.row.status == '已审核'">审核通过</el-link>
-          <el-link type="danger" v-if="scope.row.status == '审核不通过'">审核不通过</el-link>
-          <el-link type="info " v-if="scope.row.status == '未审核'">待审核</el-link>
+          <el-link :type="setReviewstatus(scope.row.reviewstatus).type" v-if="scope.row.reviewstatus">{{setReviewstatus(scope.row.reviewstatus).status}}</el-link>
+          <span v-else>{{ scope.row.status }}</span>
         </template>
       </el-table-column>
       <el-table-column
@@ -82,13 +84,14 @@
         <template slot-scope="scope">
           <span v-if="scope.row.hasChildren && listType.name == 'dailyList'">
             <el-button @click="handleClick(scope.row)" type="text" size="small">查看</el-button>
-            <el-button type="text" size="small" @click="editer(scope.row)" :disabled="scope.row.status == '已审核'?true:false">编辑</el-button>
+            <el-button type="text" size="small" @click="editer(scope.row)" :disabled="setReviewstatus(scope.row.reviewstatus).status == '已审核'?true:setReviewstatus(scope.row.reviewstatus).status == '审核不通过'?false:true">编辑</el-button>
           </span>
 
           <span v-if="scope.row.hasChildren && listType.name == 'dailyReview'">
+            <el-button @click="handleClick(scope.row)" type="text" size="small">查看</el-button>
             <el-link type="primary" v-if="scope.row.status == '未审核'" @click="pass(scope.row)">通过</el-link>
             <el-link type="primary" v-if="scope.row.status == '未审核'" @click="noPass(scope.row)">不通过</el-link>
-            <el-link type="primary" v-if="scope.row.status == '已审核' || scope.row.status == '审核不通过'" @click="rePass(scope.row)">重新审核</el-link>
+            <el-link type="primary" v-if="scope.row.status == '已审核' || scope.row.status == '审核不通过' || scope.row.status == '审核中'" @click="rePass(scope.row)">重新审核</el-link>
           </span>
         </template>
       </el-table-column>
@@ -144,10 +147,38 @@ export default {
   mounted() {
     this.$nextTick(()=>{
       this.tableHeight = $('#dailyList').height() - 32;
-      // this.getList(this.searchInfo)
     })
   },
   methods: {
+    setReviewstatus(reviewstatus){
+      if(reviewstatus.filter((item)=>{
+        return item == -1
+      }).length > 0){
+        return {
+          status:"审核不通过",
+          type:'danger'
+        }
+      }else if(reviewstatus.filter((item)=>{
+        return item == 0
+      }).length == reviewstatus.length){
+        return {
+          status:"待审核",
+          type:'info'
+        }
+      }else if(reviewstatus.filter((item)=>{
+        return item == 1
+      }).length == reviewstatus.length){
+        return {
+          status:"审核通过",
+          type:'success'
+        }
+      }else{
+        return {
+          status:"审核中",
+          type:'primary'
+        }
+      }
+    },
     pass(row){
       this.$confirm(`通过账户 ${row.account} 序号为 ${row.id} 的日报(${this.dateFormat('YYYY-mm-dd',row.date)}日)`, '操作提示', {
         confirmButtonText: '确定',
@@ -160,7 +191,7 @@ export default {
             index = i;
           }
         }
-        if(index){
+        if(index !== null){
           row.reviewstatus[index] = 1;
           this.$api['updateItem']('reports',row.id,{
             account:row.account,
@@ -192,12 +223,13 @@ export default {
         type: 'error'
       }).then(() => {
         let index = null;
+        console.log(row.reviewers,Cookies.get('account'),'row.reviewers')
         for(let i=0;i<row.reviewers.length;i++){
           if(row.reviewers[i] == Cookies.get('account')){
             index = i;
           }
         }
-        if(index){
+        if(index !== null){
           row.reviewstatus[index] = -1;
           
           this.$api['updateItem']('reports',row.id,{
@@ -224,18 +256,20 @@ export default {
       });
     },
     rePass(row){
+      console.log(row.reviewers,Cookies.get('account'),'row.reviewers')
       this.$confirm(`重审账户 ${row.account} 序号为 ${row.id} 的日报(${this.dateFormat('YYYY-mm-dd',row.date)}日)`, '操作提示', {
         confirmButtonText: '通过',
         cancelButtonText: '不通过',
         type: 'error'
       }).then(() => {
         let index = null;
+        
         for(let i=0;i<row.reviewers.length;i++){
           if(row.reviewers[i] == Cookies.get('account')){
             index = i;
           }
         }
-        if(index){
+        if(index !== null){
           row.reviewstatus[index] = 1;
           
           this.$api['updateItem']('reports',row.id,{
@@ -264,7 +298,7 @@ export default {
             index = i;
           }
         }
-        if(index){
+        if(index !== null){
           row.reviewstatus[index] = -1;
           
           this.$api['updateItem']('reports',row.id,{
@@ -307,13 +341,22 @@ export default {
       let options={
         'page[limit]':self.options.limit,
         'page[offset]':self.options.offset,
-        "sort":"-updated"
+        "sort":"-updated",
+        // "include":"tasks"
       }
+      if(this.listType.name == 'dailyReview'){
+        options.reviewers = Cookies.get('account')
+      }
+
       for(let key in searchInfo){
         if(searchInfo[key] != "全部"){
-          options[key] = searchInfo[key]
+          if(key == 'date'){
+            options['date_min'] = searchInfo[key][0]
+            options['date_max'] = searchInfo[key][1]
+          }else{
+            options[key] = searchInfo[key]
+          }
         }
-        
       }
       this.$api['findAll']('reports',options).then(res=>{
         let list = JSON.parse(JSON.stringify(res.data))
@@ -328,6 +371,7 @@ export default {
       this.$api['findAll'](`tasks`,{
         report:tree.id
       }).then(res=>{
+        console.log(res.data,'resresresresres zi ')
         resolve(res.data)
       })
     },

@@ -22,8 +22,12 @@ function filterQuery(arg){
     return 'page[limit]';
   }else if(arg.includes('offset') || arg.includes('page[offset]')){
     return 'page[offset]';
-  }else if(arg.includes('sort')){
+  }else if(arg.includes('sort') || arg.includes('include')){
     return arg;
+  }else if(arg.includes('date_max')){
+    return `filter[date][max]`;
+  }else if(arg.includes('date_min')){
+    return `filter[date][min]`;
   }else{
     if(arg.includes('filter')){
       return arg;

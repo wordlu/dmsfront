@@ -94,7 +94,7 @@
                 label="正常工时(小时)"
                 width="180">
                 <template slot-scope="scope">
-                  <el-input-number v-model="scope.row.normaltime" size="mini" :precision="1" :min="0.0" :step="0.1" :max="24"></el-input-number>
+                  <el-input-number v-model="scope.row.normaltime" size="mini" :precision="1" :min="0.0" :step="0.5" :max="24"></el-input-number>
                 </template>
               </el-table-column>
               <el-table-column
@@ -102,7 +102,7 @@
                 label="加班工时(小时)"
                 width="180">
                 <template slot-scope="scope">
-                  <el-input-number v-model="scope.row.overtime" size="mini" :precision="1" :min="0.0" :step="0.1" :max="24"></el-input-number>
+                  <el-input-number v-model="scope.row.overtime" size="mini" :precision="1" :min="0.0" :step="0.5" :max="24"></el-input-number>
                 </template>
               </el-table-column>
               <el-table-column
@@ -324,6 +324,23 @@ export default {
 
           }
         } 
+        if(normaltime > 8){
+          this.$confirm('正常工时不得超过八小时', '提示', {
+            confirmButtonText: '确定',
+            showCancelButton:false,
+            type: 'warning'
+          })
+          return;
+        }
+
+        if(overtime > 4 ){
+          this.$confirm('加班工时不得超过四小时', '提示', {
+            confirmButtonText: '确定',
+            showCancelButton:false,
+            type: 'warning'
+          })
+          return;
+        }
 
         reviewers.push('xin.he')
 
@@ -389,7 +406,6 @@ export default {
         }
         this.$emit('closeEditer')
         this.handleClose()
-        
       }
     },
     handleAdd(index,row){
@@ -428,7 +444,6 @@ export default {
     },
     getList(){
       let self = this
-      console.log(this.editerDailyProps,'this.editerDailyProps')
       if(this.editerDailyProps.row){
         this.$api['findAll'](`tasks`,{
           report:this.editerDailyProps.row.id

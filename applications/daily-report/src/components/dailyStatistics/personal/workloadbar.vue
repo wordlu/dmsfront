@@ -85,21 +85,40 @@ export default {
         if(!this.matrix[j]){
           this.matrix[j] = []
         }
+        
         for(let i=0;i<this.statisticsData.length;i++){
-          if(this.projects.filter((item)=>{
-            return item == this.statisticsData[i].projectkey
-          }).length == 0){
-            this.projects.push(this.statisticsData[i].projectkey)
-          }
-          if(j==0){
-            this.matrix[j].push([
-              this.statisticsData[i].projectkey,this.workTypes[j].lable,this.statisticsData[i].sumnortime
-            ])
+          if(this.statisticsData[i].projectkey){
+            if(this.projects.filter((item)=>{
+              return item == this.statisticsData[i].projectkey
+            }).length == 0){
+              this.projects.push(this.statisticsData[i].projectkey)
+            }
+            if(j==0){
+              this.matrix[j].push([
+                this.statisticsData[i].projectkey,this.workTypes[j].lable,this.statisticsData[i].sumnortime
+              ])
+            }else{
+              this.matrix[j].push([
+                this.statisticsData[i].projectkey,this.workTypes[j].lable,this.statisticsData[i].sumovertime
+              ])
+            }
           }else{
-            this.matrix[j].push([
-              this.statisticsData[i].projectkey,this.workTypes[j].lable,this.statisticsData[i].sumovertime
-            ])
+            if(this.projects.filter((item)=>{
+              return item == this.statisticsData[i].account
+            }).length == 0){
+              this.projects.push(this.statisticsData[i].account)
+            }
+            if(j==0){
+              this.matrix[j].push([
+                this.statisticsData[i].account,this.workTypes[j].lable,this.statisticsData[i].sumnortime
+              ])
+            }else{
+              this.matrix[j].push([
+                this.statisticsData[i].account,this.workTypes[j].lable,this.statisticsData[i].sumovertime
+              ])
+            }
           }
+          
         }
       }
 
@@ -127,6 +146,9 @@ export default {
           }
         }
       }
+
+      
+
       this.draw()
     },
     draw(){
@@ -220,20 +242,22 @@ export default {
           .attr("transform", function(d, idx) {
             if(d[4]){
               return "translate(" + xScale(idx * 100) + "," + yScale(d[4]) + ")";
+            }else{
+              return 0;
             }
-            
           });
           
         bar.append("rect")
-          .attr("x", intervalX / 4)
-          .attr("width", intervalX/2)
+          .attr("x", intervalX / 2 - 30)
+          .attr("width", 60)
           .attr("height", function(d,i) { 
-            if(d[3] == 0){
-              return 300 - yScale(d[2]) - bottom - .5;
-            }else{
-              return 300 - yScale(d[2]) - bottom - .5;
+            if(d[4]){
+              if(d[3] == 0){
+                return 300 - yScale(d[2]) - bottom - .5;
+              }else{
+                return 300 - yScale(d[2]) - bottom - .5;
+              }
             }
-            
           })
           .attr("stroke", sp[i])
           .attr("fill", sp[i]);
@@ -241,18 +265,20 @@ export default {
         bar.append("text")
           .attr("dy", ".75em")
           .attr("y", function(d,i) { 
-            if(d[3] == 0){
-              return (300 - yScale(d[2]) - bottom - .5) / 2 - 6;
-            }else{
-              return (300 - yScale(d[2]) - bottom - .5) / 2 - 6;
+            if(d[4]){
+              if(d[3] == 0){
+                return (300 - yScale(d[2]) - bottom - .5) / 2 - 6;
+              }else{
+                return (300 - yScale(d[2]) - bottom - .5) / 2 - 6;
+              }
             }
+            
           })
           .attr("x", intervalX / 2)
           .attr("text-anchor", "middle")
           .attr("font-size", "14px")
           .attr("fill", "White")
           .text(function(d) {
-            // console.log(d,'d')
             return d[2];
           });
       }

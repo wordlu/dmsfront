@@ -124,12 +124,22 @@ export default {
       let count = {}
       for(let i = 0;i<this.dataInfo.length;i++){
         // 获取project
-        let project = this.projects.filter((item)=>{
-          return item == this.dataInfo[i].projectkey
-        })
-        if(project.length==0){
-          this.projects.push(this.dataInfo[i].projectkey)
+        if(this.dataInfo[i].projectkey){
+          let project = this.projects.filter((item)=>{
+            return item == this.dataInfo[i].projectkey
+          })
+          if(project.length==0){
+            this.projects.push(this.dataInfo[i].projectkey)
+          }
+        }else{
+          let project = this.projects.filter((item)=>{
+            return item == this.dataInfo[i].account
+          })
+          if(project.length==0){
+            this.projects.push(this.dataInfo[i].account)
+          }
         }
+        
       }
       for(let j=0;j<this.workTypes.length;j++){
         matrix.push([])
@@ -141,9 +151,16 @@ export default {
           for(let key in this.dataInfo[i]){
             if(key == this.workTypes[j].lable){
               matrix[j].forEach((item,index)=>{
-                if(item[0] == this.dataInfo[i].projectkey){
-                  matrix[j][index].push(key)
-                  matrix[j][index].push(this.dataInfo[i][key],j,index)
+                if(this.dataInfo[i].projectkey){
+                  if(item[0] == this.dataInfo[i].projectkey){
+                    matrix[j][index].push(key)
+                    matrix[j][index].push(this.dataInfo[i][key],j,index)
+                  }
+                }else{
+                  if(item[0] == this.dataInfo[i].account){
+                    matrix[j][index].push(key)
+                    matrix[j][index].push(this.dataInfo[i][key],j,index)
+                  }
                 }
               })
             }
@@ -176,7 +193,7 @@ export default {
           }
         }
       }
-      console.log(matrix,'matrix')
+      console.log(matrix,this.projects,'matrix workType' )
 
       this.matrix = matrix;
       
@@ -218,7 +235,6 @@ export default {
       for(let i=0;i<this.projects.length;i++){
         this.$set(projectsList,i,this.projects[i])
       }
-      console.log(this.projects,'this.projects')
 
       projectsList.push('')
 
@@ -279,14 +295,15 @@ export default {
           .attr("class", "bar"+i)
           .attr("transform", function(d, idx) {
             if(d[2]){
-              console.log(d,'d')
               return "translate(" + xScale(idx * 100) + "," + yScale(d[6]) + ")";
+            }else{
+              return "translate(" + xScale(idx * 100) + "," + yScale(0) + ")"
             }
           });
           
         bar.append("rect")
-          .attr("x", intervalX / 4)
-          .attr("width", intervalX/2)
+          .attr("x", intervalX / 2 - 30)
+          .attr("width", 60)
           .attr("height", function(d,i) { 
             if(d[2]){
               if(d[3] == 0){
@@ -294,6 +311,8 @@ export default {
               }else{
                 return 400 - yScale(d[2]) - bottom - .5;
               }
+            }else{
+              return 0
             }
           })
           .attr("stroke", sp[i])
@@ -308,6 +327,8 @@ export default {
               }else{
                 return (400 - yScale(d[2]) - bottom - .5) / 2 - 6;
               }
+            }else{
+              return 0
             }
           })
           .attr("x", intervalX / 2)
