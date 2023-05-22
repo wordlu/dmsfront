@@ -120,6 +120,18 @@ export function tripDetail(params){
   })
 }
 
+// 步骤
+
+export function stepDetail(params){
+  return request({
+    url: `/api/ld_labeling/step/`,
+    method: 'GET',
+    params
+  })
+}
+
+// /api/ld_labeling/step/
+
 
 
 
