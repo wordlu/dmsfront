@@ -4,7 +4,6 @@
       <div slot="header" style="color:#303313;font-size:14px">
         项目详情页
       </div>
-      <!-- 应用模块详情 -->
       <table id="customers">
         <tr>
           <td>客户</td>
@@ -195,12 +194,6 @@
         <el-form-item label="批次掩码" prop="mask">
           <el-input v-model="ruleForm.mask"></el-input>
         </el-form-item>
-
-        <!-- <el-form-item label="发布时间" prop="publish_time">
-          <el-date-picker v-model="ruleForm.publish_time" type="datetime" placeholder="选择日期时间" align="right"
-            :picker-options="pickerOptions" format="yyyy-MM-dd HH:mm:ss" value-format="yyyy-MM-dd HH:mm:ss">
-          </el-date-picker>
-        </el-form-item> -->
 
       </el-form>
       <!-- 表单结束 -->

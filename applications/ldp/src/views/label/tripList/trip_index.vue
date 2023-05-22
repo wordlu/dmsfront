@@ -2,13 +2,39 @@
   <div id="label">
     <el-card class="box-card" style="margin-bottom:5px">
       <div slot="header" style="color:#303313;font-size:14px">
-        批次详情页
+        Trip详情页
       </div>
       <table class="customers" >
 
         <tr>
-          <td>选择当前批次</td>
-          <!-- <td>{{ databatches_detail.name }}</td> -->
+          <td>客户</td>
+
+          <el-select v-model="ruleForm.customer" style="width:160px"  @change="get_databatches()" >
+            <el-option v-for="item in customersData" :label="item.short_name" :value="item.id"> </el-option>
+          </el-select>
+
+
+          <td>
+            <el-select v-model="change_id" style="width:160px" @change="change_id_detail(change_id)">
+              <el-option v-for="item in customersData" :label="item.short_name" :value="item.id"> </el-option>
+          </el-select>
+          </td>
+          <td>批次</td>
+          <td>
+            <el-select v-model="change_id" style="width:160px" @change="change_id_detail(change_id)">
+            <el-option v-for="item in databatchesData_batches" :label="'id-'+item.id+','+item.name" :value="item.id" :key="item.id"></el-option>
+          </el-select>
+          </td>
+          <td>Trip名称</td>
+          <td>
+            <el-select v-model="change_id" style="width:160px" @change="change_id_detail(change_id)">
+            <el-option v-for="item in databatchesData_trip" :label="'id-'+item.id+','+item.name" :value="item.id" :key="item.id"></el-option>
+          </el-select>
+          </td>
+        </tr>
+        <tr>
+
+
         </tr>
       </table>
 
@@ -126,7 +152,7 @@
 
 <script>
 // import labelingTable from './components/labelingTable.vue'
-import { get_one_databatches_detail } from '@/api/labeling_ldp.js'
+import { customers,databatches,projects,tripList,tripDetail,get_one_databatches_detail } from '@/api/labeling_ldp.js'
 
 export default {
   components: {
@@ -139,7 +165,18 @@ export default {
     return {
       project_id: '',
       data: [],
-      databatches_detail: {}
+      databatches_detail: {},
+      customersData:[],
+      databatchesData_batches:[],
+      databatchesData_trip:[],
+
+      ruleForm:{
+        customer:'',
+        batches:'',
+        trip
+
+      }
+
     }
   },
   computed: {
@@ -162,32 +199,96 @@ export default {
     }
   },
   created() {
-    // 获取路由中传递的参数
-    const id = this.$route.params.id ? this.$route.params.id : 1;
-    this.project_id = id
-    console.log(id); // 输出路由传递的 id 值
-    if (this.$route.params.id) {
-      // alert(id)
-      get_one_databatches_detail({ id: id }).then(res => {
-        // alert('qing')
-        this.databatches_detail = res
-        console.log(res, 'get_one_databatches_detail111');
-      }).catch(err => {
-        console.log(err)
-      })
-    }
-    // alert(1)
 
-
-    return
-
-    tree_scene_info().then(res => {
-    }).catch(err => {
-      console.log(err)
-    })
+    this.init_trip_id()//处理初始化值
 
   },
   methods: {
+    //trip详情
+    //
+    getTripDetail(){
+      tripDetail().then(res => {
+        // console.log(res, '111');
+        this.tableData = res.results
+        console.log(this.tableData, 'ttt');
+
+      }).catch(err => {
+        console.log(err)
+      })
+    },
+
+    // trip列表
+    get_tripList(){
+      tripList().then(res => {
+        // console.log(res, '111');
+        this.tableData = res.results
+        console.log(this.tableData, 'ttt');
+
+      }).catch(err => {
+        console.log(err)
+      })
+    },
+
+
+    // 获取批次
+    get_databatches() {
+
+      databatches({'sort':'-id','customer':this.ruleForm.customer}).then(res => {
+        // console.log(res, '111');
+        this.databatchesData_batches = res.results
+        console.log(this.tableData, 'ttt');
+
+      }).catch(err => {
+        console.log(err)
+      })
+    },
+    // 获取项目
+    getpreject() {
+      projects().then(res => {
+        // console.log(res,'ppp');
+        this.project_detail = res.results[0]
+        this.ruleForm = this.project_detail
+        console.log(this.project_detail);
+      }).catch(err => {
+        console.log(err)
+      })
+    },
+    // 获取客户
+    get_customers(){
+      customers().then(res => {
+        console.log(res,'customers');
+        this.customersData = res.results
+
+      }).catch(err => {
+        console.log(err)
+      })
+    },
+    init_trip_id() {
+      let cookie_id
+      const cookies = document.cookie.split(';');
+      for (let i = 0; i < cookies.length; i++) {
+        const cookie = cookies[i].trim();
+        if (cookie.startsWith('btripDetailID=')) {
+          cookie_id = cookie.substring(14);
+          console.log('ID:', cookie_id);
+          break;
+        }
+      }
+      // 获取路由中传递的参数
+      const id = this.$route.params.id ? this.$route.params.id : cookie_id;
+      this.project_id = id
+      console.log(id); // 输出路由传递的 id 值
+      // alert(id)
+      if (id) {
+        document.cookie = `btripDetailID=${id}`;
+      }
+
+      this.init_trip_ihandle(id)
+    },
+    init_trip_ihandle(id){
+      this.get_customers()
+    }
+
   }
 }
 </script>
