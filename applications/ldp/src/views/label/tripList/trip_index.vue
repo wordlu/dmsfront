@@ -1,4 +1,5 @@
-<template>  <div id="label">
+<template>
+  <div id="label">
     <el-card class="box-card" style="margin-bottom:5px">
       <div slot="header" style="color:#303313;font-size:14px">
         Trip详情页
@@ -183,6 +184,114 @@
       <el-button type="success" size="mini" @click="">重读JIRA结果</el-button>
       <el-button type="success" size="mini" @click="">批量该状态</el-button>
 
+      <!-- table -->
+      <el-table ref="stepTable_data" :data="stepTable_data" tooltip-effect="dark" border style="width: 100%;margin-top:10px" >
+        <!-- 是否选中 -->
+        <el-table-column type="selection" width="55">
+        </el-table-column>
+        <el-table-column prop="project_number" label="文件ID" width="120">
+          <template slot-scope="scope">
+            <span @click="goDetail(scope.row)"><el-button type="text">{{ scope.row.id }}</el-button></span>
+          </template>
+        </el-table-column>
+        <el-table-column prop="project_number" label="文件短名" width="120">
+          <template slot-scope="scope">
+            <!-- <span @click="goDetail(scope.row)"><el-button type="text">{{ scope.row.id }}</el-button></span> -->
+            <!-- customer_short_name -->
+            {{ scope.row.customer_short_name }}
+            <!-- <span v-for="(item, index) in scope.row.mask_short_name">
+              <span v-if="item.type == 'h'" style="color: red;">{{ item.word }}</span>
+              <span v-else>{{ item.word }}</span>
+            </span> -->
+          </template>
+        </el-table-column>
+        <el-table-column prop="project_number" label="基本汇总" width="120">
+          <template slot-scope="scope">
+            <!-- <span @click="goDetail(scope.row)"><el-button type="text">{{ scope.row.id }}</el-button></span> -->
+            {{ scope.row.total_seconds }}秒
+            <br />
+            {{ scope.row.total_frames }}帧
+
+
+          </template>
+        </el-table-column>
+
+        <!-- 接口获取 -->
+        <!--  -->
+        <el-table-column v-for="item in batch_trip_configData" prop="project_number" :label="item.display+''" width="120">
+          <template slot-scope="scope">
+            <span v-if="checked2status">
+              {{scope.row.step_trip[item.value]?scope.row.step_trip[item.value].manager_name:''}}<br />
+            </span>
+
+            <span v-if="checked2date">
+              下发：{{scope.row.step_trip[item.value]?scope.row.step_trip[item.value].issued_date:'暂无数据'}}<br />
+            期待：{{scope.row.step_trip[item.value]?scope.row.step_trip[item.value].expect_delivery_date:'暂无数据'}}<br />
+            完成{{scope.row.step_trip[item.value]?scope.row.step_trip[item.value].actual_delivery_date:'暂无数据'}}<br />
+            工时：{{scope.row.step_trip[item.value]?scope.row.step_trip[item.value].total_work_seconds:'暂无数据'}}<br />
+            </span>
+
+            <span v-if="checked2jira">
+              Jira:{{scope.row.step_trip[item.value]?scope.row.step_trip[item.value].jira_name:'暂无数据'}}<br />
+            Error:{{scope.row.step_trip[item.value]?scope.row.step_trip[item.value].Error_FILE:'暂无数据'}}<br /></span>
+            <span v-if="checked2status">
+              <span @click="" v-if="scope.row.step_trip[item.value]&&scope.row.step_trip[item.value].status_display"><el-button type="text">{{ scope.row.step_trip[item.value]?scope.row.step_trip[item.value].status_display:'null'  }}</el-button></span>
+            </span>
+          </template>
+        </el-table-column>
+          <!--  -->
+        <!-- 接口 -->
+        <!-- <el-table-column v-if="item in batch_trip_configData" prop="project_number" label="预处理" width="120">
+          <template slot-scope="scope">
+            {{scope.row.step_trip.pretreatment?scope.row.step_trip.pretreatment.manager_name:'暂无数据'}}<br />
+            下发：{{scope.row.step_trip.pretreatment?scope.row.step_trip.pretreatment.issued_date:'暂无下发数据'}}<br />
+            期待：{{scope.row.step_trip.pretreatment?scope.row.step_trip.pretreatment.expect_delivery_date:'暂无期待数据'}}<br />
+            完成{{scope.row.step_trip.pretreatment?scope.row.step_trip.pretreatment.actual_delivery_date:'暂无完成数据'}}<br />
+            工时：{{scope.row.step_trip.pretreatment?scope.row.step_trip.pretreatment.total_work_seconds:'暂无工时数据'}}<br />
+            Jira:{{scope.row.step_trip.pretreatment?scope.row.step_trip.pretreatment.jira_name:'null'}}<br />
+            Error:{{scope.row.step_trip.pretreatment?scope.row.step_trip.pretreatment.Error_FILE:'null'}}<br />
+            <span @click="" v-if="scope.row.step_trip.pretreatment&&scope.row.step_trip.pretreatment.status_display"><el-button type="text">{{ scope.row.step_trip.pretreatment?scope.row.step_trip.pretreatment.status_display:'null'  }}</el-button></span>
+          </template>
+        </el-table-column> -->
+
+        <el-table-column  prop="project_number" label="后台处理1" width="120">
+          <template slot-scope="scope">
+            姓名：{{scope.row.creater_name}}<br>
+            状态：{{scope.row.status}}<br>
+            Jira：{{scope.row.jira_name}}<br>
+            错误<br>
+            输出<br>
+          </template>
+        </el-table-column>
+        <el-table-column  prop="project_number" label="标注" width="120">
+          <template slot-scope="scope">
+            姓名：{{scope.row.creater_name}}<br>
+            状态：{{scope.row.status}}<br>
+            Jira：{{scope.row.jira_name}}<br>
+            错误<br>
+            输出<br>
+          </template>
+        </el-table-column>
+        <el-table-column  prop="project_number" label="质检" width="120">
+          <template slot-scope="scope">
+            姓名：{{scope.row.creater_name}}<br>
+            状态：{{scope.row.status}}<br>
+            Jira：{{scope.row.jira_name}}<br>
+            错误<br>
+            输出<br>
+          </template>
+        </el-table-column>
+        <el-table-column  prop="project_number" label="后台处理2" width="120">
+          <template slot-scope="scope">
+            姓名：{{scope.row.creater_name}}<br>
+            状态：{{scope.row.status}}<br>
+            Jira：{{scope.row.jira_name}}<br>
+            错误<br>
+            输出<br>
+          </template>
+        </el-table-column>
+      </el-table>
+
     </el-card>
 
   </div>
@@ -216,6 +325,7 @@ export default {
 
       },
       step_data:{},
+      stepTable_data:{},
       content_fiftter:{
         status:true,
         err:true,
@@ -283,8 +393,7 @@ export default {
         // console.log(res, '111');
         console.log(res,'stepDetail');
         this.step_data = res.results[0]
-
-
+        this.stepTable_data = res.results
 
 
       }).catch(err => {
