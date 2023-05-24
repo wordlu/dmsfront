@@ -1,20 +1,20 @@
 <template>
   <div id="project">
     <div class="workload">
-      <workloadPie :pieData="pieData" v-if="showWorkType"/>
-      <workloadbar :statisticsData="statisticsData" v-if="showWorkType"/>
+      <workloadPie :activeProject="activeProject" :type="'project'" :pieData="pieData" v-if="showWorkType"/>
+      <workloadbar :activeProject="activeProject" :type="'project'" :statisticsData="datas" v-if="showWorkType"/>
     </div>
     <el-card class="box-card">
-      <workType :statisticsData="datas" :search="search" v-if="showWorkType"/>
+      <workType :activeProject="activeProject" :type="'project'" :statisticsData="datas" :search="search" v-if="showWorkType"/>
     </el-card>
   </div>
 </template>
 
 <script>
 import { func_report_statistics } from '@/api/dailyReport'
-import workType from './personal/workType.vue'
-import workloadbar from './personal/workloadbar.vue'
-import workloadPie from './personal/workloadPie.vue'
+import workType from './charts/workType.vue'
+import workloadbar from './charts/workloadbar.vue'
+import workloadPie from './charts/workloadPie.vue'
 
 export default {
   components:{
@@ -36,6 +36,7 @@ export default {
   watch:{
     search: {
       handler: function (val) {
+        console.log('刷新')
         this.getStatisicsInfo(true) 
       },
       deep: true
@@ -45,6 +46,13 @@ export default {
         for(let key in this.statisticsData[i]){
           if(key == newV){
             this.datas = this.statisticsData[i][key]
+            this.pieData = [0,0]
+            for(let k=0;k<this.datas.length;k++){
+              this.pieData[0] += this.datas[k].sumnortime
+              this.pieData[1] += this.datas[k].sumovertime
+            }
+            this.pieData[0] = parseFloat(parseFloat(this.pieData[0]).toFixed(2))
+            this.pieData[1] = parseFloat(parseFloat(this.pieData[1]).toFixed(2))
           }
         }
       }
@@ -57,22 +65,33 @@ export default {
     getStatisicsInfo(update){
       func_report_statistics(this.search).then(res=>{
         this.statisticsData = res.data
-
-        console.log(this.statisticsData,'this.statisticsData')
+        this.projects = []
         for(let i=0;i<this.statisticsData.length;i++){
-          // this.pieData[0] += this.statisticsData[i].sumnortime
-          // this.pieData[1] += this.statisticsData[i].sumovertime
+          
           for(let key in this.statisticsData[i]){
             this.projects.push(key)
           }
         }
-
         this.$emit('setProjects',this.projects)
-        this.pieData[0] = parseFloat(parseFloat(this.pieData[0]).toFixed(2))
 
-        this.pieData[1] = parseFloat(parseFloat(this.pieData[1]).toFixed(2))
-        console.log(this.pieData,'pieData')
+        if(this.activeProject){
+          for(let i=0;i<this.statisticsData.length;i++){
+            for(let key in this.statisticsData[i]){
+              if(key == this.activeProject){
+                this.datas = this.statisticsData[i][key]
+                this.pieData = [0,0]
+                for(let k=0;k<this.datas.length;k++){
+                  this.pieData[0] += this.datas[k].sumnortime
+                  this.pieData[1] += this.datas[k].sumovertime
+                }
+                this.pieData[0] = parseFloat(parseFloat(this.pieData[0]).toFixed(2))
+                this.pieData[1] = parseFloat(parseFloat(this.pieData[1]).toFixed(2))
+              }
+            }
+          }
+        }
         this.showWorkType = true
+
       })
     },
   }

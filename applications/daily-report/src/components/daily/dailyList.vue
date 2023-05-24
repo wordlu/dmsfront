@@ -6,9 +6,10 @@
       row-key="id"
       :height="tableHeight"
       border
+      :span-method="arraySpanMethod"
       lazy
       :load="load"
-      :header-cell-style="{background:'#DCDFE6', color:'#000000', 'line-hight':'50px', 'text-align': 'center'}"
+      :header-cell-style="{ color:'#000000', 'line-hight':'50px', 'text-align': 'center'}"
       :tree-props="{children: 'children', hasChildren: 'hasChildren'}">
       <el-table-column
         fixed
@@ -19,11 +20,15 @@
       </el-table-column>
       <el-table-column
         prop="account"
-        label="名称"
-        align="center"
+        label="名称 "
         width="150">
         <template slot-scope="scope">
-          {{ scope.row.account?scope.row.account:scope.row.summary }}
+          <span v-if="scope.row.account">
+            {{ scope.row.account}}
+          </span>
+          <span v-else>
+            <b>任务名称:</b> {{ scope.row.summary }}
+          </span>
         </template>
       </el-table-column>
       <el-table-column
@@ -38,16 +43,46 @@
         align="center"
         width="150">
         <template slot-scope="scope">
-          <el-link :type="setReviewstatus(scope.row.reviewstatus).type" v-if="scope.row.reviewstatus">{{setReviewstatus(scope.row.reviewstatus).status}}</el-link>
+          <el-link :type="setReviewstatus(scope.row.reviewstatus).type" v-if="scope.row.reviewstatus">
+            <i class="el-icon-success" v-if="setReviewstatus(scope.row.reviewstatus).status == '审核通过'" style="color:#13ce66"></i>
+            <i class="el-icon-error" v-if="setReviewstatus(scope.row.reviewstatus).status == '审核不通过'" style="color:#F56C6C"></i>
+            <i class="el-icon-edit-outline" v-if="setReviewstatus(scope.row.reviewstatus).status == '审核中'" style="color:#409EFF"></i>
+            {{setReviewstatus(scope.row.reviewstatus).status}}
+          </el-link>
           <span v-else>{{ scope.row.status }}</span>
         </template>
+      </el-table-column>
+      <el-table-column label="任务详情">
+        <el-table-column
+          prop="projectkey"
+          label="项目"
+          width="120">
+          <template slot-scope="scope">
+          <span v-if="scope.row.account">
+            <el-tag>{{scope.row.projects.toString()}}</el-tag>
+          </span>
+          <span v-else>
+            {{ scope.row.projectkey}}
+          </span>
+        </template>
+        </el-table-column>
+        <el-table-column
+          prop="worktype"
+          label="工时类型"
+          width="120">
+        </el-table-column>
+        <el-table-column
+          prop="comments"
+          label="进展描述"
+          width="300">
+        </el-table-column>
       </el-table-column>
       <el-table-column
         label="日期"
         align="center"
         width="150">
         <template slot-scope="scope">
-          {{ dateFormat('YYYY-mm-dd',scope.row.date?scope.row.date:scope.row.updated) }}
+          {{ scope.row.date?dateFormat('YYYY-mm-dd',scope.row.date):'' }}
         </template>
       </el-table-column>
       <el-table-column
@@ -71,12 +106,6 @@
         </template>
       </el-table-column>
       <el-table-column
-        prop="comments"
-        label="进展描述"
-        align="center"
-        width="300">
-      </el-table-column>
-      <el-table-column
         fixed="right"
         align="center"
         label="操作"
@@ -86,12 +115,19 @@
             <el-button @click="handleClick(scope.row)" type="text" size="small">查看</el-button>
             <el-button type="text" size="small" @click="editer(scope.row)" :disabled="setReviewstatus(scope.row.reviewstatus).status == '已审核'?true:setReviewstatus(scope.row.reviewstatus).status == '审核不通过'?false:true">编辑</el-button>
           </span>
-
           <span v-if="scope.row.hasChildren && listType.name == 'dailyReview'">
             <el-button @click="handleClick(scope.row)" type="text" size="small">查看</el-button>
             <el-link type="primary" v-if="scope.row.status == '未审核'" @click="pass(scope.row)">通过</el-link>
             <el-link type="primary" v-if="scope.row.status == '未审核'" @click="noPass(scope.row)">不通过</el-link>
-            <el-link type="primary" v-if="scope.row.status == '已审核' || scope.row.status == '审核不通过' || scope.row.status == '审核中'" @click="rePass(scope.row)">重新审核</el-link>
+            <el-link type="primary" v-if="(scope.row.status == '已审核' || scope.row.status == '审核不通过' || scope.row.status == '审核中') && !isEgo(scope.row)" @click="rePass(scope.row)">重新审核</el-link>
+            <span v-if="(scope.row.status == '已审核' || scope.row.status == '审核不通过' || scope.row.status == '审核中') && isEgo(scope.row)">
+              <el-link type="primary" @click="pass(scope.row)">通过</el-link>
+              <el-link type="primary" @click="noPass(scope.row)">不通过</el-link>
+              <el-tooltip v-if="scope.row.status == '审核不通过'" class="item" effect="dark" content="已被别的审核员置为未通过" placement="left">
+                <i class="el-icon-warning" style="color:#E6A23C"></i>
+              </el-tooltip>
+            </span>
+            <el-link type="primary" v-if="scope.row.status == '审核通过'" @click="rePass(scope.row)">重新审核</el-link>
           </span>
         </template>
       </el-table-column>
@@ -150,6 +186,43 @@ export default {
     })
   },
   methods: {
+    isEgo(row){
+      
+      let idx;
+      for(let i=0;i<row.reviewers.length;i++){
+        if(row.reviewers[i] == Cookies.get('account')){
+          idx = i
+        }
+      }
+
+      if(idx !== null){
+        if(row.reviewstatus[idx] !== 1 || row.reviewstatus[idx] !== -1){
+          return true
+        }else{
+          return false
+        }
+      }else{
+        return false
+      }
+      
+    },
+    arraySpanMethod({ row, column, rowIndex, columnIndex }) {
+      if(row.summary){
+        if(columnIndex == 1){
+          return [1, 2];
+        }else if(columnIndex == 2){
+          return [0, 0];
+        }
+      }else{
+        if(columnIndex == 4){
+          return [1, 3];
+        }else if(columnIndex == 5){
+          return [0, 0];
+        }else if(columnIndex == 6){
+          return [0, 0];
+        }
+      }
+    },
     setReviewstatus(reviewstatus){
       if(reviewstatus.filter((item)=>{
         return item == -1
@@ -192,11 +265,27 @@ export default {
           }
         }
         if(index !== null){
+          let status;
           row.reviewstatus[index] = 1;
+          let idx = row.reviewstatus.filter((item)=>{
+            return item == 0
+          })
+          let noPass = row.reviewstatus.filter((item)=>{
+            return item == -1
+          })
+          if(noPass.length > 0){
+            status = "审核不通过"
+          }else{
+            if(idx.length > 0 ){
+              status = "审核中"
+            }else{
+              status = "审核通过"
+            }
+          }
           this.$api['updateItem']('reports',row.id,{
             account:row.account,
             date:row.date,
-            status:"已审核",
+            status:status,
             reviewers:row.reviewers,
             reviewstatus:row.reviewstatus,
             department:row.department,
@@ -223,7 +312,6 @@ export default {
         type: 'error'
       }).then(() => {
         let index = null;
-        console.log(row.reviewers,Cookies.get('account'),'row.reviewers')
         for(let i=0;i<row.reviewers.length;i++){
           if(row.reviewers[i] == Cookies.get('account')){
             index = i;
@@ -256,7 +344,6 @@ export default {
       });
     },
     rePass(row){
-      console.log(row.reviewers,Cookies.get('account'),'row.reviewers')
       this.$confirm(`重审账户 ${row.account} 序号为 ${row.id} 的日报(${this.dateFormat('YYYY-mm-dd',row.date)}日)`, '操作提示', {
         confirmButtonText: '通过',
         cancelButtonText: '不通过',
@@ -271,11 +358,13 @@ export default {
         }
         if(index !== null){
           row.reviewstatus[index] = 1;
-          
+          let idx = row.reviewstatus.filter((item)=>{
+            return item == 0
+          })
           this.$api['updateItem']('reports',row.id,{
             account:row.account,
             date:row.date,
-            status:"已审核",
+            status:idx > 0?"审核中":"审核通过",
             reviewers:row.reviewers,
             reviewstatus:row.reviewstatus,
             department:row.department,
@@ -342,7 +431,7 @@ export default {
         'page[limit]':self.options.limit,
         'page[offset]':self.options.offset,
         "sort":"-updated",
-        // "include":"tasks"
+        "include":"tasks"
       }
       if(this.listType.name == 'dailyReview'){
         options.reviewers = Cookies.get('account')

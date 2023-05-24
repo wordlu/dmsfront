@@ -7,18 +7,38 @@
         border
         style="width: 100%">
         <el-table-column
+          v-if="type == 'personal'"
           label="项目"
           width="180">
           <template slot-scope="scope">
             {{ scope.row.projectkey }}
           </template>
         </el-table-column>
+
+        <el-table-column
+          v-if="type == 'project'"
+          label="姓名"
+          width="180">
+          <template slot-scope="scope">
+            {{ scope.row.account }}
+          </template>
+        </el-table-column>
+
         <el-table-column
           v-for="(item,index) in workTypes"
           :key="index"
           :label="item.lable">
           <template slot-scope="scope">
             {{ scope.row[item.lable] }}
+          </template>
+        </el-table-column>
+
+        <el-table-column
+          label="合计"
+          fixed="right"
+          width="180">
+          <template slot-scope="scope">
+            {{ scope.row.totaltime }}
           </template>
         </el-table-column>
       </el-table>
@@ -30,7 +50,9 @@
 export default {
   props:{
     search:Object,
-    statisticsData:Array
+    statisticsData:Array,
+    type:String,
+    activeProject:String
   },
   data(){
     return{
@@ -113,13 +135,14 @@ export default {
   },
   mounted(){
     this.$nextTick(()=>{
-      this.svgWidth = $('#personal').width();
+      this.svgWidth = $('#workType').width();
       this.getStatisicsInfo() 
     })
   },
   methods:{
     getStatisicsInfo(update){
       this.dataInfo = this.statisticsData;
+      this.projects = []
       let matrix = []
       let count = {}
       for(let i = 0;i<this.dataInfo.length;i++){
@@ -139,7 +162,6 @@ export default {
             this.projects.push(this.dataInfo[i].account)
           }
         }
-        
       }
       for(let j=0;j<this.workTypes.length;j++){
         matrix.push([])
@@ -193,33 +215,57 @@ export default {
           }
         }
       }
-      console.log(matrix,this.projects,'matrix workType' )
 
       this.matrix = matrix;
       
       if(typeof update == 'boolean'){
-        this.setBar(this.svg,this.d3,this.projectsList,this.xScale,this.yScale,this.workTypes);
+        this.updateDraw();
       }else{
         this.draw();
       }
+
     },
     draw(){
+      let self = this
       this.d3 = this.$d3;
+      let d3 = this.d3
       //初始化画板
       this.svg = this.d3.select(".chart").append('svg')
+      let svg = this.svg
 
-      this.xScale = null;
-      this.yScale = null;
 
       this.projectsList = []
       this.rangeX = []
       
-      this.xScale = this.setxAxis(this.svg,this.d3,this.projectsList,this.rangeX,this.xScale);
-      this.yScale = this.setyAxis(this.svg,this.d3,this.yScale);
+      this.setxAxis(this.svg,this.d3,this.projectsList,this.rangeX,this.xScale);
+      this.setyAxis(this.svg,this.d3,this.yScale);
 
       this.setBar(this.svg,this.d3,this.projectsList,this.xScale,this.yScale,this.workTypes);
       this.setLegend(this.svg,this.d3,this.workTypes)
+
+      this.svg.call(
+        this.d3.zoom()
+          .translateExtent([[0,0], [Infinity, 400]])
+          .scaleExtent([1,1])
+          .on('zoom',zoomed)
+      )
+
+      function zoomed({transform}){
+        const scaledX = transform.rescaleX(self.xScale);
+        self.xAxis.scale(scaledX);
+        d3.select(this).select('.r-xAxis').call(self.xAxis);
+
+        let rects = svg.selectAll("rect");
+        rects.attr("transform",transform)
+        let barText = svg.selectAll(".row-text");
+        barText.attr("transform",transform)
+      }
       
+    },
+    updateDraw(){   
+      this.d3.select(".chart").selectAll('*')
+      .remove();  
+      this.draw();
     },
     setxAxis(svg,d3,projectsList,rangeX,xScale){
       svg.selectAll('.r-yAxis .tick')
@@ -228,44 +274,65 @@ export default {
         .attr('x1', 0)
         .attr('x2', this.svgWidth - this.paddings.left - this.paddings.right)
         .attr('y1', 0)
-        .attr('y2', 0);
-
+        .attr('y2', 0)
+        
       // 设置 x 轴刻度及间距
-      let intervalX = (this.svgWidth - (this.paddings.left + this.paddings.right)) / (this.projects.length);
-      for(let i=0;i<this.projects.length;i++){
-        this.$set(projectsList,i,this.projects[i])
+      projectsList = this.projects
+      // let intervalX = (this.svgWidth - (this.paddings.left + this.paddings.right)) / (this.projects.length);
+      // for(let i=0;i<this.projects.length;i++){
+      //   this.$set(projectsList,i,this.projects[i])
+      // }
+
+      // projectsList.push('')
+
+      // for(let i=0;i<projectsList.length;i++){
+      //   this.$set(rangeX,i,this.paddings.left + (i * intervalX))
+      // }
+      
+      let intervalX = this.svgWidth / 10;
+      let newArr = []
+      for(let i=0;i<10;i++){
+        newArr.push(i)
       }
 
-      projectsList.push('')
-
-      for(let i=0;i<projectsList.length;i++){
+      for(let i=0;i<10;i++){
         this.$set(rangeX,i,this.paddings.left + (i * intervalX))
       }
-      
+
       // 设置 x 轴
-      xScale = d3.scaleOrdinal() // 序数比例尺
-      .domain(projectsList)
+      this.xScale = d3.scaleLinear() // 序数比例尺
+      .domain(newArr)
 			.range(rangeX);
 			
-      let xAxis = d3.axisBottom()
-			.scale(xScale)
-			.ticks(this.projects.length+1);
+      this.xAxis = d3.axisBottom()
+			.scale(this.xScale)
+			.ticks(10)
+      .tickFormat(function(d){
+        if(d > 0){
+          if(projectsList[d - 1]){
+            return projectsList[d - 1]
+          }else{
+            return ''
+          }
+        }else{
+          return ''
+        }
+      });
 			svg.append('g')
-			.call(xAxis)
+      .attr('class', 'r-xAxis')
+			.call(this.xAxis)
 			.attr("transform", "translate(0," + (400 - this.paddings.bottom) + ")")
       .selectAll("text")
-      .attr("dx", intervalX / 2 + "px");;
 
-      return xScale;
 
     },
     setyAxis(svg,d3,yScale){
       // 设置 y 轴
-			yScale = d3.scaleLinear()
+			this.yScale = d3.scaleLinear()
         .domain([0, this.maxY])
         .range([400 - this.paddings.bottom, this.paddings.top]);
 			let yAxis = d3.axisLeft()
-        .scale(yScale)
+        .scale(this.yScale)
         .ticks(10);
 			svg.append('g')
         .attr('class', 'r-yAxis')
@@ -281,11 +348,10 @@ export default {
         .attr('y1', 0)
         .attr('y2', 0);
 
-      return yScale;
     },
     setBar(svg,d3,projectsList,xScale,yScale,workTypes){
       let sp = d3.schemePaired;
-      let intervalX = (this.svgWidth - (this.paddings.left + this.paddings.right)) / (this.projects.length);
+      let intervalX = this.svgWidth / 10;
       
       for(let i=0;i<workTypes.length;i++){
         let bottom = this.paddings.bottom;
@@ -295,14 +361,14 @@ export default {
           .attr("class", "bar"+i)
           .attr("transform", function(d, idx) {
             if(d[2]){
-              return "translate(" + xScale(idx * 100) + "," + yScale(d[6]) + ")";
+              return "translate(" + xScale(idx) + "," + yScale(d[6]) + ")";
             }else{
-              return "translate(" + xScale(idx * 100) + "," + yScale(0) + ")"
+              return "translate(" + xScale(idx) + "," + yScale(0) + ")"
             }
           });
           
         bar.append("rect")
-          .attr("x", intervalX / 2 - 30)
+          .attr("x", intervalX - 30)
           .attr("width", 60)
           .attr("height", function(d,i) { 
             if(d[2]){
@@ -320,6 +386,7 @@ export default {
           
         bar.append("text")
           .attr("dy", ".75em")
+          .attr('class', 'row-text')
           .attr("y", function(d,i) { 
             if(d[2]){
               if(d[3] == 0){
@@ -331,12 +398,17 @@ export default {
               return 0
             }
           })
-          .attr("x", intervalX / 2)
+          .attr("x", intervalX)
           .attr("text-anchor", "middle")
           .attr("font-size", "14px")
-          .attr("fill", "White")
+          .attr("fill", "#000000")
           .text(function(d) {
-            return d[2];
+            if(d[2] < 2){
+              return '';
+            }else{
+              return d[2];
+            }
+            
           });
       }
     },
@@ -346,7 +418,7 @@ export default {
         .attr('class', 'title-label')
         .attr("dy", 13)
         .style("text-anchor", "start")
-        .text('不同项目的工作量投入统计图(工作类型)')
+        .text(this.activeProject?this.activeProject+'项目的工作量投入统计图(项目维度)':'不同项目的工作量投入统计图(项目维度)')
         .attr('fill', "Black")
         .attr('font-size', '18')
         .attr('font-weight', '580')
