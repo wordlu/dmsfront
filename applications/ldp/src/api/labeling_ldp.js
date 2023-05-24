@@ -23,7 +23,7 @@ export function projects(params){
 // 项目编辑
 export function projects_update(data) {
   return request({
-    url: `/api/ld_labeling/projects//${data.id}`,
+    url: `/api/ld_labeling/projects/${data.id}`,
     method: 'PUT',
     data
   })
@@ -66,6 +66,73 @@ export function get_user(params){
     params
   })
 }
+
+// 批次下属trip 批次详情页内
+export function get_trip_from_databatches(params){
+  return request({
+    url: `/api/ld_labeling/trip/`,
+    method: 'GET',
+    params
+  })
+}
+
+
+
+// /api/ld_labeling/databatches/{id}/step_list/
+
+
+//获取步骤配置 批次trip
+export function batch_trip_config(params){
+  return request({
+    url: `/api/ld_labeling/databatches/${params.id}/step_list/`,
+    method: 'GET',
+    params
+  })
+}
+
+
+
+//获取步骤配置 trip
+export function trip_config(params){
+  return request({
+    url: `/api/ld_labeling/trip/${params.id}/get_step_config/`,
+    method: 'GET',
+    params
+  })
+}
+
+// 获取trip列表
+export function tripList(params){
+  return request({
+    url: `/api/ld_labeling/trip/`,
+    method: 'GET',
+    params
+  })
+}
+
+
+// 获取trip详情
+export function tripDetail(params){
+  return request({
+    url: `/api/ld_labeling/trip/${params.id}/`,
+    method: 'GET',
+    params
+  })
+}
+
+// 步骤
+
+export function stepDetail(params){
+  return request({
+    url: `/api/ld_labeling/step/`,
+    method: 'GET',
+    params
+  })
+}
+
+// /api/ld_labeling/step/
+
+
 
 
 
