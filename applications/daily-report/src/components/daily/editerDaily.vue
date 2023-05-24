@@ -15,13 +15,13 @@
           element-loading-background="rgba(0, 0, 0, 0.8)">
           <el-form-item label="部门" prop="region">
             <el-select v-model="ruleForm.department" placeholder="请选择部门">
-              <el-option :label="func_reviewers_info.user_department.department" value="shanghai"></el-option>
+              <el-option :label="func_reviewers_info.user_department.department"></el-option>
             </el-select>
           </el-form-item>
 
           <el-form-item label="姓名" prop="region">
             <el-select v-model="ruleForm.region" placeholder="请选择姓名">
-              <el-option :label="ruleForm.region" value="shanghai"></el-option>
+              <el-option :label="ruleForm.region"></el-option>
             </el-select>
           </el-form-item>
 
@@ -31,11 +31,12 @@
               type="date"
               value-format="yyyy-MM-dd"
               placeholder="选择日期"
+              @change="changeDate"
               :picker-options="pickerOptions">
             </el-date-picker>
           </el-form-item>
 
-          <el-button type="success" size="mini" :disabled="ruleForm.date1 == defaultDate?false:true" @click="exportJiraTask" v-if="!editerDailyProps.row">自动导入jira任务</el-button>
+          <el-button type="success" size="mini" :disabled="ruleForm.date1 == defaultDate?false:true" @click="importJiraTask" v-if="!editerDailyProps.row">自动导入jira任务</el-button>
 
           <br>
 
@@ -43,6 +44,7 @@
             <el-table
               :data="tableData"
               style="width: 100%"
+              height="600px"
               :default-sort = "{prop: 'date', order: 'descending'}"
               >
               <el-table-column
@@ -64,6 +66,7 @@
                       :value="item.projectkey">
                     </el-option>
                   </el-select>
+                  <span v-else-if="scope.row.type == 'add-row'"></span>
                   <span v-else>{{ scope.row.projectkey }}</span>
                 </template>
               </el-table-column>
@@ -72,6 +75,7 @@
                 width="180">
                 <template slot-scope="scope">
                   <el-input size="mini" v-model.trim="scope.row.summary" v-if="scope.row.type == 'add'" placeholder="请输入内容"></el-input>
+                  <span v-else-if="scope.row.type == 'add-row'"></span>
                   <span v-else>{{ scope.row.summary }}</span>
                 </template>
               </el-table-column>
@@ -80,7 +84,8 @@
                 label="工时类型"
                 width="180">
                 <template slot-scope="scope">
-                  <el-select v-model="scope.row.worktype" placeholder="请选择工时类型" size="mini">
+                  <span v-if="scope.row.type == 'add-row'"></span>
+                  <el-select v-else v-model="scope.row.worktype" placeholder="请选择工时类型" size="mini">
                     <el-option
                       v-for="item in workTypes"
                       :key="item"
@@ -94,7 +99,8 @@
                 label="正常工时(小时)"
                 width="180">
                 <template slot-scope="scope">
-                  <el-input-number v-model="scope.row.normaltime" size="mini" :precision="1" :min="0.0" :step="0.5" :max="24"></el-input-number>
+                  <span v-if="scope.row.type == 'add-row'"></span>
+                  <el-input-number v-else v-model="scope.row.normaltime" size="mini" :precision="1" :min="0.0" :step="0.5" :max="24"></el-input-number>
                 </template>
               </el-table-column>
               <el-table-column
@@ -102,15 +108,16 @@
                 label="加班工时(小时)"
                 width="180">
                 <template slot-scope="scope">
-                  <el-input-number v-model="scope.row.overtime" size="mini" :precision="1" :min="0.0" :step="0.5" :max="24"></el-input-number>
+                  <span v-if="scope.row.type == 'add-row'"></span>
+                  <el-input-number v-else v-model="scope.row.overtime" size="mini" :precision="1" :min="0.0" :step="0.5" :max="24"></el-input-number>
                 </template>
               </el-table-column>
               <el-table-column
                 label="状态"
                 width="120">
                 <template slot-scope="scope">
-                  <!-- <el-input size="mini" v-model="scope.row.status" v-if="scope.row.type == 'add'" placeholder="请输入内容"></el-input> -->
-                  <el-select v-model="scope.row.status" placeholder="请选择任务状态" v-if="scope.row.type == 'add'" size="mini">
+                  <span v-if="scope.row.type == 'add-row'"></span>
+                  <el-select v-else v-model="scope.row.status" placeholder="请选择任务状态" size="mini">
                     <el-option
                       v-for="item in taskStatus"
                       :key="item"
@@ -118,14 +125,14 @@
                       :value="item">
                     </el-option>
                   </el-select>
-                  <span v-else>{{ scope.row.status }}</span>
                 </template>
               </el-table-column>
               <el-table-column
                 label="进展描述"
                 width="350">
                 <template slot-scope="scope">
-                  <el-input size="mini" v-model="scope.row.comments"  placeholder="请输入内容"></el-input>
+                  <span v-if="scope.row.type == 'add-row'"></span>
+                  <el-input size="mini" v-else v-model="scope.row.comments"  placeholder="请输入内容"></el-input>
                 </template>
               </el-table-column>
               <el-table-column
@@ -135,26 +142,25 @@
                 width="120"
                 :formatter="formatter">
                 <template slot-scope="scope">
-
+                  <!-- {{ scope.row.type }} -->
                   <el-link 
                     type="primary"
-                    v-if="scope.row.type == 'add'"
+                    v-if="scope.row.type == 'add-row'"
                     @click="handleAdd(scope.$index, scope.row)"
-                  >新增</el-link>
-                  
+                  >新增一条</el-link>
                   <el-link 
                     type="danger"
                     v-else
                     @click="handleDelete(scope.$index, scope.row)"
                   >删除</el-link>
-
                 </template>
               </el-table-column>
             </el-table>
           </div>
             
           <div class="submitForm">
-            <el-button size="mini" type="primary" @click="submitForm('ruleForm')">{{editerDailyProps.row?"提交编辑":"创建日报"}}</el-button>
+            <span v-if="!notTodayTask && !editerDailyProps.row" style="font-size:10px;color:red;line-height: 28px;margin-right: 10px;">* 所选日期已经提交过日报</span>
+            <el-button size="mini" :disabled="!notTodayTask && !editerDailyProps.row" type="primary" @click="submitForm('ruleForm')" :loading="btnloading">{{editerDailyProps.row?"提交编辑":"创建日报"}}</el-button>
             <el-button size="mini" @click="closeDialog">取消</el-button>
           </div>
         </el-form>
@@ -214,37 +220,20 @@ export default {
         desc: '',
         department:""
       },
-      rules: {
-        name: [
-          { required: true, message: '请输入活动名称', trigger: 'blur' },
-          { min: 3, max: 5, message: '长度在 3 到 5 个字符', trigger: 'blur' }
-        ],
-        region: [
-          { required: true, message: '请选择活动区域', trigger: 'change' }
-        ],
-        date1: [
-          { type: 'date', required: true, message: '请选择日期', trigger: 'change' }
-        ],
-        type: [
-          { type: 'array', required: true, message: '请至少选择一个活动性质', trigger: 'change' }
-        ],
-        resource: [
-          { required: true, message: '请选择活动资源', trigger: 'change' }
-        ],
-        desc: [
-          { required: true, message: '请填写活动形式', trigger: 'blur' }
-        ]
+      rules: {  
       },
-      tableData:[{type:"add",projectKey:"无",normaltime:0,overtime:0}],
+      tableData:[{type:"add-row",normaltime:0,overtime:0}],
       currentPage: 1,
       loading: false,
       workTypes:[
-        "项目管理","售前支持","需求分析","架构及详细设计","编码及实现","测试设计及执行","上线部署","验收与售后"
+        "项目管理","售前支持","需求分析","架构及详细设计","编码及实现","测试设计及执行","上线部署","验收与售后","其他"
       ],
       taskStatus:[
         "待开始","进行中（正常）","进行中（延期）","已完成"
       ],
-      deleteIds:[]
+      deleteIds:[],
+      notTodayTask:false,
+      btnloading:false
     }
   },
   computed: {
@@ -253,12 +242,65 @@ export default {
     }
   },
   created(){
-    this.getNowTime()
+    if(this.editerDailyProps.row){
+      this.defaultDate = this.dateFormat('YYYY-mm-dd',this.editerDailyProps.row.date)
+      this.ruleForm.date1 = this.dateFormat('YYYY-mm-dd',this.editerDailyProps.row.date)
+    }else{
+      this.getNowTime()
+    }
+    
     this.getList()
     this.ruleForm.region = Cookies.get('account')
     this.ruleForm.department = this.func_reviewers_info.user_department.department
+    this.hastodayTask()
   },
   methods:{
+    dateFormat(fmt, date) {
+      let ret="";
+      date = new Date(date);
+      const opt = {
+        'Y+': date.getFullYear().toString(),
+        'm+': (date.getMonth() + 1).toString(),
+        'd+': date.getDate().toString(),
+        'H+': date.getHours().toString(),
+        'M+': date.getMinutes().toString(),
+        'S+': date.getSeconds().toString()
+      }
+      for (let k in opt) {
+        ret = new RegExp('(' + k + ')').exec(fmt)
+        if (ret) {
+          fmt = fmt.replace(
+            ret[1],
+            ret[1].length == 1 ? opt[k] : opt[k].padStart(ret[1].length, '0')
+          )
+        }
+      }
+      return fmt
+    },
+    changeDate(){
+      this.hastodayTask()
+    },
+    async hastodayTask(){
+      let options={
+        'page[limit]':10,
+        'page[offset]':0,
+        "sort":"-updated",
+        "include":"tasks",
+        account:Cookies.get('account')
+      }
+      
+      options['date_min'] = this.ruleForm.date1
+      options['date_max'] = this.ruleForm.date1
+
+      await this.$api['findAll']('reports',options).then(res=>{
+        if(res.data.length == 0){
+          this.notTodayTask = true
+        }else{
+          this.notTodayTask = false
+        }
+        return this.notTodayTask;
+      })
+    },
     getNowTime() {
       var now = new Date();
       var year = now.getFullYear(); //得到年份
@@ -271,7 +313,7 @@ export default {
       this.defaultDate = defaultDate
       this.ruleForm.date1 = defaultDate
     },
-    submitForm(){
+    async submitForm(){
       if(this.tableData.length == 1){
         this.$confirm('未添加任务', '提示', {
           confirmButtonText: '确定',
@@ -279,6 +321,7 @@ export default {
           type: 'warning'
         })
       }else{
+        this.btnloading = true
         let reviewers = []
         let reviewstatus = []
         let projects = []
@@ -287,18 +330,32 @@ export default {
         let overtime = 0;
 
         for(let i=0;i<this.tableData.length;i++){
-          if(i > 0){
+          if(i < this.tableData.length-1){
             //寻找审核人
             if(this.tableData[i].projectkey){
+              //找到当前项目对应的人员信息
               let itemReviewer = this.func_reviewers_info.projects.filter((item)=>{
                 return item.projectkey == this.tableData[i].projectkey
               })
 
               if(itemReviewer.length>0){
+                // 若项目没有指定负责人，则直接指向自己的上级
                 if(itemReviewer[0].projectlead == '' || !itemReviewer[0].projectlead){
                   reviewers.push(this.func_reviewers_info.user_department.leader)
-                }else{
-                  reviewers.push(itemReviewer[0].projectlead)
+                }else{ 
+                  // 若项目负责人等于自己
+                  if(itemReviewer[0].projectlead == Cookies.get('account')){
+                    // 若账号是部门的负责人 则指向大部门vp
+                    if(Cookies.get('account') == this.func_reviewers_info.user_department.leader){
+                      reviewers.push(this.func_reviewers_info.rdvp)
+                    }else{
+                      // 否则指向自己的领导
+                      reviewers.push(this.func_reviewers_info.user_department.leader)
+                    }
+                  }else{
+                    // 否则直接指向项目负责人
+                    reviewers.push(itemReviewer[0].projectlead)
+                  }
                 }
               }
 
@@ -310,8 +367,27 @@ export default {
               reviewers.push(this.func_reviewers_info.user_department.leader)
             }
 
+            if(!this.tableData[i].summary || !this.tableData[i].worktype || !this.tableData[i].status){
+              this.$confirm(`请完善序号为 ${i + 1} 任务内容(任务名称、工时类型、正常工时及任务状态属于必填内容)`, '提示', {
+                confirmButtonText: '确定',
+                showCancelButton:true,
+                type: 'warning'
+              })
+              this.btnloading = false
+              return;
+            }
+            
             //计算正常工时及加班工时
             if(this.tableData[i].normaltime !== null){
+              if(this.tableData[i].normaltime == 0 && this.tableData[i].overtime == 0){
+                this.$confirm(`序号 ${i + 1} 正常工时及加班工时不得同时为0小时(必须其中一个不为0小时)`, '提示', {
+                  confirmButtonText: '确定',
+                  showCancelButton:false,
+                  type: 'warning'
+                })
+                this.btnloading = false
+                return;
+              }
               normaltime += parseFloat(this.tableData[i].normaltime)
             }
             
@@ -324,12 +400,24 @@ export default {
 
           }
         } 
+
+        if(normaltime == 0){
+          this.$confirm('正常工时不得为0小时', '提示', {
+            confirmButtonText: '确定',
+            showCancelButton:false,
+            type: 'warning'
+          })
+          this.btnloading = false
+          return;
+        }
+
         if(normaltime > 8){
           this.$confirm('正常工时不得超过八小时', '提示', {
             confirmButtonText: '确定',
             showCancelButton:false,
             type: 'warning'
           })
+          this.btnloading = false
           return;
         }
 
@@ -339,88 +427,121 @@ export default {
             showCancelButton:false,
             type: 'warning'
           })
+          this.btnloading = false
           return;
         }
-
-        reviewers.push('xin.he')
 
         for(let i=0;i<Array.from(new Set(reviewers)).length;i++){
           reviewstatus.push(0)
         }
+        console.log(normaltime,'normaltime')
+        if(normaltime <= 8){
+          // this.$confirm(`正常工时为 ${normaltime} 小时，加班工时为 ${overtime} 小时 是否提交?`, '提示', {
+          //   confirmButtonText: '确定',
+          //   showCancelButton:true,
+          //   type: 'warning'
+          // }).then(async ()=>{
+          //   if(this.editerDailyProps.row){
+          //     await this.$api['updateItem']('reports',this.editerDailyProps.row.id,{
+          //       account:Cookies.get('account'),
+          //       date:this.ruleForm.date1,
+          //       status:"未审核",
+          //       reviewers:Array.from(new Set(reviewers)),
+          //       reviewstatus:reviewstatus,
+          //       department:this.ruleForm.department,
+          //       normaltime:normaltime,
+          //       overtime:overtime,
+          //       projects:Array.from(new Set(projects))
+          //     }).then(async res=>{
+          //       let id = res._jv.id
+          //       for(let i=0;i<this.tableData.length;i++){
+          //         if(i < this.tableData.length - 1){
+          //           this.tableData[i].report = id
+          //           if(this.tableData[i].id){
+          //             await this.$api['updateItem']('tasks',this.tableData[i].id,this.tableData[i]).then(res=>{
+          //               console.log(res,'res')
+          //             })
+          //           }else{
+          //             await this.$api['addItem']('tasks',this.tableData[i]).then(res=>{
+          //               console.log(res,'res')
+          //             })
+          //           }
+          //         }
+          //       }
 
-        if(this.editerDailyProps.row){
-          this.$api['updateItem']('reports',this.editerDailyProps.row.id,{
-            account:Cookies.get('account'),
-            date:this.ruleForm.date1,
-            status:"未审核",
-            reviewers:Array.from(new Set(reviewers)),
-            reviewstatus:reviewstatus,
-            department:this.ruleForm.department,
-            normaltime:normaltime,
-            overtime:overtime,
-            projects:Array.from(new Set(projects))
-          }).then(res=>{
-            let id = res._jv.id
-            for(let i=0;i<this.tableData.length;i++){
-              if(i > 0){
-                this.tableData[i].report = id
-                if(this.tableData[i].id){
-                  this.$api['updateItem']('tasks',this.tableData[i].id,this.tableData[i]).then(res=>{
-                    console.log(res,'res')
-                  })
-                }else{
-                  this.$api['addItem']('tasks',this.tableData[i]).then(res=>{
-                    console.log(res,'res')
-                  })
-                }
-              }
-            }
+          //       for(let i=0;i<this.deleteIds.length;i++){
+          //         await this.$api['removeitem']('tasks',this.deleteIds[i])
+          //       }
 
-            for(let i=0;i<this.deleteIds.length;i++){
-              this.$api['removeitem']('tasks',this.deleteIds[i])
-            }
-
-          })
-        }else{
-          this.$api['addItem']('reports',{
-            account:Cookies.get('account'),
-            date:this.ruleForm.date1,
-            status:"未审核",
-            reviewers:Array.from(new Set(reviewers)),
-            reviewstatus:reviewstatus,
-            department:this.ruleForm.department,
-            normaltime:parseFloat(parseFloat(normaltime).toFixed(1)),
-            overtime:parseFloat(parseFloat(overtime).toFixed(1)),
-            projects:Array.from(new Set(projects))
-          }).then(res=>{
-            let id = res._jv.id
-            for(let i=0;i<this.tableData.length;i++){
-              if(i > 0){
-                this.tableData[i].report = id
-                this.$api['addItem']('tasks',this.tableData[i]).then(res=>{
-                  console.log(res,'res')
-                })
-              }
-            }
-          })
+          //     })
+          //   }else{
+          //      await this.$api['addItem']('reports',{
+          //       account:Cookies.get('account'),
+          //       date:this.ruleForm.date1,
+          //       status:"未审核",
+          //       reviewers:Array.from(new Set(reviewers)),
+          //       reviewstatus:reviewstatus,
+          //       department:this.ruleForm.department,
+          //       normaltime:parseFloat(parseFloat(normaltime).toFixed(1)),
+          //       overtime:parseFloat(parseFloat(overtime).toFixed(1)),
+          //       projects:Array.from(new Set(projects))
+          //     }).then(async res=>{
+          //       let id = res._jv.id
+          //       for(let i=0;i<this.tableData.length;i++){
+          //         if(i < this.tableData.length - 1){
+          //           this.tableData[i].report = id
+          //           await this.$api['addItem']('tasks',this.tableData[i]).then(res=>{
+          //             console.log(res,'res')
+          //           })
+          //         }
+          //       }
+          //     })
+          //   }
+          //   this.btnloading = false
+          //   this.$emit('closeEditer')
+          //   this.handleClose()
+          // }).catch(()=>{
+          //   this.btnloading = false
+          // })
         }
-        this.$emit('closeEditer')
-        this.handleClose()
       }
     },
     handleAdd(index,row){
-      if(!row.summary || !row.worktype || !row.normaltime  || !row.status){
-        this.$confirm('请完善任务内容(任务名称、工时类型、正常工时及任务状态属于必填内容)', '提示', {
-          confirmButtonText: '确定',
-          showCancelButton:true,
-          type: 'warning'
-        })
-      }else{
-        delete this.tableData[index].type;
-        this.tableData.unshift({type:"add",projectKey:"无",normaltime:0,overtime:0});
+      if(index == 0){
+        this.$set(this.tableData[index],"type","add")
+        this.tableData.push({type:"add-row",normaltime:0,overtime:0});
         this.total = this.tableData.length;
+      }else{
+        if(!this.tableData[index-1].summary || !this.tableData[index-1].worktype || !this.tableData[index-1].status){
+          this.$confirm('请完善任务内容(任务名称、工时类型、正常工时及任务状态属于必填内容)', '提示', {
+            confirmButtonText: '确定',
+            showCancelButton:true,
+            type: 'warning'
+          })
+        }else if(!this.tableData[index-1].normaltime && !this.tableData[index-1].overtime){
+          this.$confirm('正常工时及加班工时不能同时为0小时(必须有一种工时不为0小时)', '提示', {
+            confirmButtonText: '确定',
+            showCancelButton:true,
+            type: 'warning'
+          })
+        }else{
+          this.$set(this.tableData[index],"type","add")
+          this.tableData.push({type:"add-row",normaltime:0,overtime:0});
+          this.total = this.tableData.length;
+        }
       }
-      
+      // if(!row.summary || !row.worktype || !row.normaltime  || !row.status){
+      //   this.$confirm('请完善任务内容(任务名称、工时类型、正常工时及任务状态属于必填内容)', '提示', {
+      //     confirmButtonText: '确定',
+      //     showCancelButton:true,
+      //     type: 'warning'
+      //   })
+      // }else{
+
+      //   this.$set(this.tableData[index],"type",true)
+      //   this.tableData.push({type:"add-row",projectKey:"无",normaltime:0,overtime:0});
+      //   this.total = this.tableData.length;
+      // }
     },
     handleDelete(index,row){
       if(row.id){
@@ -429,13 +550,15 @@ export default {
       this.tableData.splice(index,1);
       this.total = this.tableData.length;
     },
-    exportJiraTask(){
+    importJiraTask(){
       this.loading = true;
       getJiraTasks().then(res=>{
         for(let i=0;i<res.data.length;i++){
           for(var key in res.data[i].attributes){
             res.data[i][key] = res.data[i].attributes[key]
           }
+          res.data[i].worktype = "编码及实现"
+          res.data[i].overtime = 0
         }
         this.filterTableData(res)
         this.total = this.tableData.length
@@ -450,7 +573,7 @@ export default {
         }).then(res=>{
           console.log(res,'需要编辑的数据')
           for(let i=0;i<res.data.length;i++){
-            this.tableData.push(res.data[i])
+            this.tableData.unshift(res.data[i])
           }
           self.total = 1+res.data.length
         })
@@ -465,7 +588,7 @@ export default {
           return item.issue_key == res.data[j].issue_key
         })
         if(item.length == 0){
-          self.tableData.push(res.data[j])
+          self.tableData.unshift(res.data[j])
         }
       }
     },
@@ -490,6 +613,7 @@ export default {
 
 <style lang="scss">
 #editerDaily{
+  
   .el-form-item__label{
     width: 60px !important;
   }

@@ -18,7 +18,7 @@
       </span>
       <span class="from-item">
         <b>项目：</b>
-        <el-select v-model="searchs.projects" placeholder="请选择" size="mini">
+        <el-select v-model="searchs.projects" filterable placeholder="请选择" size="mini">
           <el-option
             v-for="item in projects"
             :key="item.projectkey"
@@ -29,7 +29,7 @@
       </span>
       <span class="from-item">
         <b>部门：</b>
-        <el-select v-model="searchs.department" placeholder="请选择" size="mini">
+        <el-select v-model="searchs.department" filterable placeholder="请选择" size="mini">
           <el-option
             v-for="item in departments"
             :key="item"
@@ -40,7 +40,7 @@
       </span>
       <span class="from-item">
         <b>用户名称：</b>
-        <el-select v-model="searchs.account" placeholder="请选择" size="mini">
+        <el-select v-model="searchs.account" filterable placeholder="请选择" size="mini">
           <el-option
             v-for="item in members"
             :key="item"
@@ -71,7 +71,6 @@
       <span class="from-item" v-if="listType.name == 'dailyList'">
         <el-button type="primary" size="mini" icon="el-icon-plus" @click="openEditerDaily" plain>新 增</el-button>
       </span>
-      
     </div>
   </div>
 </template>
@@ -124,9 +123,12 @@ export default {
           label:"全部"
         },{
           value:"未审核",
-          label:"未审核"
+          label:"待审核"
         },{
-          value:"审核通过",
+          value:"审核中",
+          label:"审核中"
+        },{
+          value:"已审核",
           label:"审核通过"
         },{
           value:"审核不通过",

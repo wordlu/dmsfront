@@ -9,12 +9,14 @@
 <script>
 export default {
   props:{
-    pieData:Array
+    pieData:Array,
+    type:String,
+    activeProject:String
   },
   watch:{
     pieData:{
       handler: function (val) {
-        
+        this.updateDraw()
       },
       deep: true
     }
@@ -31,29 +33,31 @@ export default {
     }
   },
   mounted(){
-    this.draw()
+    this.$nextTick(()=>{
+      this.draw()
+    })
   },
   methods:{
     draw(){
       this.d3 = this.$d3;
-      var color = this.d3.schemePaired;
+      let color = this.d3.schemePaired;
       //初始化画板
       this.svg = this.d3.select(".workloadPie").append('svg');
       // 这样的值是不能直接绘制图形的，例如绘制饼图的一部分，需要知道一段弧度的起始位置和终止角度，这些值都不存在于数组的dataset中，因此需要用到布局
       // 布局的作用就是：计算出适合于作图的数据
-      var dataset = this.pieData;  
-      var pie = this.d3.pie();
-      var piedata = pie(dataset)
+      let dataset = this.pieData;  
+      let pie = this.d3.pie();
+      let piedata = pie(dataset)
       // 绘制图形
       // 为了根据转换后的piedata绘图，还需要一样工具：生成器
       // 弧生成器
-      var outerRadius = 100;
-      var innerRadius = 0;
-      var arc = this.d3.arc()//弧生成器；
+      let outerRadius = 100;
+      let innerRadius = 0;
+      let arc = this.d3.arc()//弧生成器；
         .innerRadius(innerRadius)//设置内半径
         .outerRadius(outerRadius)//设置外半径
       // 先添加g，再添加path
-      var arcs = this.svg.selectAll('g')
+      let arcs = this.svg.selectAll('g')
         .data(piedata)
         .enter()
         .append('g')
@@ -83,13 +87,20 @@ export default {
         .attr('class', 'title-label')
         .attr("dy", 13)
         .style("text-anchor", "start")
-        .text('工作量统计图')
+        .text(this.activeProject?this.activeProject+'项目工作量统计图':'工作量统计图')
         .attr('fill', "Black")
         .attr('font-size', '18')
         .attr('font-weight', '580')
-        .attr("transform", "translate(" + ((300 / 2)- 55) + "," + 5 + ")");
+        .attr("transform", "translate(" + ((300 / 2)- ( ((this.activeProject.length+6) * 18) / 2 )) + "," + 5 + ")");
 
       this.setLegend(this.svg,this.d3)
+    },
+    updateDraw(){
+      
+      this.d3.select(".workloadPie").selectAll('*')
+      .remove(); 
+      this.draw();
+      
     },
     setLegend(svg,d3){
       for(let i=0;i<this.pieType.length;i++){

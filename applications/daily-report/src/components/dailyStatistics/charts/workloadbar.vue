@@ -14,8 +14,15 @@
           height="300"
           style="width: 100%">
           <el-table-column
+            v-if="type == 'personal'"
             prop="projectkey"
             label="项目"
+            width="100">
+          </el-table-column>
+          <el-table-column
+          v-if="type == 'project'"
+            prop="account"
+            label="姓名"
             width="100">
           </el-table-column>
           <el-table-column
@@ -29,7 +36,7 @@
             width="100">
           </el-table-column>
           <el-table-column
-            label="统计"
+            label="合计"
             width="100">
             <template slot-scope="scope">
               {{ scope.row.sumnortime  + scope.row.sumovertime }}
@@ -38,7 +45,6 @@
         </el-table>
       </div>
     </el-card>
-    
   </div>
 </template>
 
@@ -46,7 +52,17 @@
 export default {
   props:{
     search:Object,
-    statisticsData:Array
+    statisticsData:Array,
+    type:String,
+    activeProject:String
+  },
+  watch:{
+    statisticsData: {
+      handler: function (val) {
+        this.setData(true) 
+      },
+      deep: true
+    }
   },
   data(){
     return{
@@ -79,8 +95,11 @@ export default {
     })
   },
   methods:{
-    setData(){
+    setData(update){
       let count = {}
+      this.projects = []
+      this.matrix = []
+      this.maxY = 0
       for(let j=0;j<this.workTypes.length;j++){
         if(!this.matrix[j]){
           this.matrix[j] = []
@@ -118,7 +137,6 @@ export default {
               ])
             }
           }
-          
         }
       }
 
@@ -142,33 +160,65 @@ export default {
             }else{
               count[this.matrix[i][j][0]+'_max'] = this.matrix[i][j][2]
               this.matrix[i][j][4] = count[this.matrix[i][j][0]+'_max']
+
+              if(this.matrix[i][j][4] > this.maxY){
+                this.maxY = this.matrix[i][j][4]
+              }
             }
           }
         }
       }
 
+      if(typeof update == 'boolean'){
+        this.updateDraw()
+      }else{
+        this.draw()
+      }
       
-
-      this.draw()
     },
     draw(){
+      let self = this
       this.d3 = this.$d3;
+      let d3 = this.d3
       //初始化画板
       this.svg = this.d3.select(".workloadbar").append('svg')
-
-      this.xScale = null;
-      this.yScale = null;
+      let svg = this.svg
 
       this.projectsList = []
       this.rangeX = []
       
-      this.xScale = this.setxAxis(this.svg,this.d3,this.projectsList,this.rangeX,this.xScale);
-      this.yScale = this.setyAxis(this.svg,this.d3,this.yScale);
+      this.setxAxis(this.svg,this.d3,this.projectsList,this.rangeX,this.xScale);
+      this.setyAxis(this.svg,this.d3,this.yScale);
 
       this.setBar(this.svg,this.d3,this.projectsList,this.xScale,this.yScale);
       this.setLegend(this.svg,this.d3)
+
+      this.svg.call(
+        this.d3.zoom()
+          .translateExtent([[0,0], [Infinity, 300]])
+          .scaleExtent([1,1])
+          .on('zoom',zoomed)
+      )
+
+      function zoomed({transform}){
+        const scaledX = transform.rescaleX(self.xScale);
+        self.xAxis.scale(scaledX);
+        d3.select(this).select('.r-xAxis').call(self.xAxis);
+
+        let rects = svg.selectAll("rect");
+        rects.attr("transform",transform)
+        let barText = svg.selectAll(".row-text");
+        barText.attr("transform",transform)
+      }
     },
-    setxAxis(svg,d3,projectsList,rangeX,xScale){
+    updateDraw(){
+      
+      this.d3.select(".workloadbar").selectAll('*')
+      .remove(); 
+      this.draw();
+      
+    },
+    setxAxis(svg,d3,projectsList,rangeX){
       svg.selectAll('.r-yAxis .tick')
         .append('line')
         .attr('class', 'row-grid')
@@ -176,47 +226,63 @@ export default {
         .attr('x2', this.svgWidth - this.paddings.left - this.paddings.right)
         .attr('y1', 0)
         .attr('y2', 0);
-
+      let idx;
+      if(this.projects.length > 20 || this.projects.length < 15){
+        idx = 12
+      }else{
+        idx = this.projects.length
+      }
       // 设置 x 轴刻度及间距
-      let intervalX = (this.svgWidth - (this.paddings.left + this.paddings.right)) / (this.projects.length);
-      for(let i=0;i<this.projects.length;i++){
-        this.$set(projectsList,i,this.projects[i])
+      let intervalX = this.svgWidth / idx;
+      let projects = this.projects
+      let newArr = []
+      for(let i=0;i<idx;i++){
+        newArr.push(i)
       }
 
-      projectsList.push('')
-
-      for(let i=0;i<projectsList.length;i++){
+      for(let i=0;i<idx;i++){
         this.$set(rangeX,i,this.paddings.left + (i * intervalX))
       }
       
       // 设置 x 轴
-      xScale = d3.scaleOrdinal() // 序数比例尺
-      .domain(projectsList)
+      this.xScale = d3.scaleLinear() // 序数比例尺
+      .domain(newArr)
 			.range(rangeX);
 			
-      let xAxis = d3.axisBottom()
-			.scale(xScale)
-			.ticks(this.projects.length+1);
+      this.xAxis = d3.axisBottom()
+			.scale(this.xScale)
+			.ticks(idx)
+      .tickFormat(function(d){
+        if(d > 0){
+          if(projects[d - 1]){
+            return projects[d - 1]
+          }else{
+            return ''
+          }
+        }else{
+          return ''
+        }
+      });
+
+
 			svg.append('g')
-			.call(xAxis)
+      .attr('class', 'r-xAxis')
+			.call(this.xAxis)
 			.attr("transform", "translate(0," + (300 - this.paddings.bottom) + ")")
       .selectAll("text")
-      .attr("dx", intervalX / 2 + "px");;
-
-      return xScale;
 
     },
-    setyAxis(svg,d3,yScale){
+    setyAxis(svg,d3){
       // 设置 y 轴
-			yScale = d3.scaleLinear()
+			this.yScale = d3.scaleLinear()
         .domain([0, this.maxY])
         .range([300 - this.paddings.bottom, this.paddings.top]);
-			let yAxis = d3.axisLeft()
-        .scale(yScale)
+			this.yAxis = d3.axisLeft()
+        .scale(this.yScale)
         .ticks(10);
 			svg.append('g')
         .attr('class', 'r-yAxis')
-        .call(yAxis)
+        .call(this.yAxis)
         .attr("transform", "translate(" + this.paddings.left + ",0)");
 
     // 添加横向网格线
@@ -228,11 +294,16 @@ export default {
         .attr('y1', 0)
         .attr('y2', 0);
 
-      return yScale;
     },
     setBar(svg,d3,projectsList,xScale,yScale){
       let sp = d3.schemePaired;
-      let intervalX = (this.svgWidth - (this.paddings.left + this.paddings.right)) / (this.projects.length);
+      let idx;
+      if(this.projects.length > 20 || this.projects.length < 15){
+        idx = 12
+      }else{
+        idx = this.projects.length
+      }
+      let intervalX = this.svgWidth / idx;
       for(let i=0;i<this.workTypes.length;i++){
         let bottom = this.paddings.bottom;
         let bar = svg.selectAll(".bar"+i)
@@ -241,15 +312,15 @@ export default {
           .attr("class", "bar"+i)
           .attr("transform", function(d, idx) {
             if(d[4]){
-              return "translate(" + xScale(idx * 100) + "," + yScale(d[4]) + ")";
+              return "translate(" + xScale(idx) + "," + yScale(d[4]) + ")";
             }else{
               return 0;
             }
           });
           
         bar.append("rect")
-          .attr("x", intervalX / 2 - 30)
-          .attr("width", 60)
+          .attr("x", intervalX - 12.5)
+          .attr("width", 25)
           .attr("height", function(d,i) { 
             if(d[4]){
               if(d[3] == 0){
@@ -264,6 +335,7 @@ export default {
           
         bar.append("text")
           .attr("dy", ".75em")
+          .attr('class', 'row-text')
           .attr("y", function(d,i) { 
             if(d[4]){
               if(d[3] == 0){
@@ -274,12 +346,16 @@ export default {
             }
             
           })
-          .attr("x", intervalX / 2)
+          .attr("x", intervalX)
           .attr("text-anchor", "middle")
           .attr("font-size", "14px")
-          .attr("fill", "White")
+          .attr("fill", "#000000")
           .text(function(d) {
-            return d[2];
+            if(d[2] < 3){
+              return '';
+            }else{
+              return d[2];
+            }
           });
       }
     },
@@ -302,11 +378,34 @@ export default {
         .attr('class', 'title-label')
         .attr("dy", 13)
         .style("text-anchor", "start")
-        .text('不同项目的工作量投入统计图(工作类型)')
+        .text(this.activeProject?this.activeProject+'项目的工作量投入统计图(人维度)':'不同项目的工作量投入统计图(工作类型)')
         .attr('fill', "Black")
         .attr('font-size', '18')
         .attr('font-weight', '580')
         .attr("transform", "translate(" + ((this.svgWidth / 2)- 171) + "," + 5 + ")");
+
+        for(let i=0;i<this.workTypes.length;i++){
+          let sp = d3.schemePaired;
+          let legend = svg.append('g');
+          legend.append('line')
+            .attr('x1', 0)
+            .attr('y1', 2)
+            .attr('x2', 15)
+            .attr('y2', 2)
+            .attr('stroke', sp[i])
+            .attr('stroke-width', 12);
+
+          legend.append('text')
+            .attr('class', 'legend-label')
+            .attr("dy", -13)
+            .style("text-anchor", "start")
+            .text(this.workTypes[i].lable)
+            .attr('fill', "Black")
+            .attr('font-size', '13')
+            .attr("transform", "translate(" + 18 + "," + 20 + ")");
+          // 图例对应的点击事件	
+          legend.attr("transform", "translate(" + (this.paddings.left*1 + i * 130) + "," +  (this.paddings.top / 2) + ")");
+        }
     }
   }
 }
@@ -335,10 +434,10 @@ export default {
   display: flex;
   
   .table{
-    width: 500px;
+    
   }
   .barChart{
-    width: 100%;
+    flex: 1;
     height: 300px;
     margin-right: 5px;
   }

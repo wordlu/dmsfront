@@ -494,7 +494,6 @@ export default {
     // 多选导出openx
     exportOpenX(data){
       console.log(data,'多选导出');
-
     },
     // 选中后允许导出前处理
     cheeckDataHandler(selectData){

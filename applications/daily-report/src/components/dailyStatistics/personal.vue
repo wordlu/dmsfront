@@ -1,20 +1,21 @@
 <template>
   <div id="personal">
     <div class="workload">
-      <workloadPie :pieData="pieData" v-if="showWorkType"/>
-      <workloadbar :statisticsData="statisticsData" v-if="showWorkType"/>
+      <workloadPie :type="'personal'" :pieData="pieData" v-if="showWorkType"/>
+      <workloadbar :type="'personal'" :statisticsData="statisticsData" v-if="showWorkType"/>
     </div>
+    
     <el-card class="box-card">
-      <workType :statisticsData="statisticsData" :search="search" v-if="showWorkType"/>
+      <workType :type="'personal'" :statisticsData="statisticsData" :search="search" v-if="showWorkType"/>
     </el-card>
   </div>
 </template>
 
 <script>
 import { func_report_statistics } from '@/api/dailyReport'
-import workType from './personal/workType.vue'
-import workloadbar from './personal/workloadbar.vue'
-import workloadPie from './personal/workloadPie.vue'
+import workType from './charts/workType.vue'
+import workloadbar from './charts/workloadbar.vue'
+import workloadPie from './charts/workloadPie.vue'
 
 export default {
   components:{
@@ -43,19 +44,19 @@ export default {
   },
   methods:{
     getStatisicsInfo(update){
-      console.log(this.search,'this.search')
       func_report_statistics(this.search).then(res=>{
         this.statisticsData = res.data
 
-        console.log(this.statisticsData,'this.statisticsData')
+        this.pieData = [0,0]
+
         for(let i=0;i<this.statisticsData.length;i++){
           this.pieData[0] += this.statisticsData[i].sumnortime
           this.pieData[1] += this.statisticsData[i].sumovertime
         }
-        this.pieData[0] = parseFloat(parseFloat(this.pieData[0]).toFixed(2))
 
+        this.pieData[0] = parseFloat(parseFloat(this.pieData[0]).toFixed(2))
         this.pieData[1] = parseFloat(parseFloat(this.pieData[1]).toFixed(2))
-        console.log(this.pieData,'pieData')
+
         this.showWorkType = true
       })
     },
