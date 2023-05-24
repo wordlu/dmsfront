@@ -9,7 +9,7 @@
         <tr>
           <td>选择当前批次</td>
           <td>
-            <el-select v-model="change_id" style="width:160px" @change="change_id_detail(change_id)">
+            <el-select  filterable  v-model="change_id" style="width:160px" @change="change_id_detail(change_id)">
             <el-option v-for="item in databatchesData" :label="'id-'+item.id+','+item.name" :value="item.id" :key="item.id"></el-option>
           </el-select>
           </td>
@@ -69,7 +69,8 @@
               <td></td>
               <td></td>
             </tr>
-
+          </table>
+          <table>
             <tr>
               <td>流程文件地址</td>
               <td>{{ databatches_detail.config_file_path }}</td>
@@ -90,9 +91,6 @@
               <td>{{ databatches_detail.delivery_data_dir }}</td>
 
             </tr>
-
-
-
           </table>
           <el-button type="success" size="mini" @click="">编辑</el-button>
           <el-button type="success" size="mini" @click="">重新统计</el-button>
