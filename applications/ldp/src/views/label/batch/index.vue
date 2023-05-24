@@ -4,7 +4,8 @@
       <div slot="header" style="color:#303313;font-size:14px">
         项目详情页
       </div>
-      <table id="customers">
+
+      <table class="customers">
         <tr>
           <td>客户</td>
           <td>{{ project_detail.customer_name }}</td>
@@ -42,13 +43,12 @@
           <td>统计-时间</td>
           <td>{{ project_detail.statistics_update_time }}</td>
         </tr>
+      </table>
+      <table class="customers">
         <tr>
           <td>批次掩码</td>
           <td>{{ project_detail.mask }}</td>
-
         </tr>
-
-
       </table>
       <el-button type="success" size="mini" @click="edit()">编辑</el-button>
       <el-button type="success" size="mini" @click="">重新统计</el-button>
@@ -495,7 +495,7 @@ export default {
 
   }
 
-  #customers {
+  .customers {
     margin-bottom: 10px;
   }
 
