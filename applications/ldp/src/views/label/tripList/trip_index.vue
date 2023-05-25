@@ -9,19 +9,19 @@
         <tr>
           <td>客户</td>
           <td>
-              <el-select v-model="ruleForm.customer" style="width:160px"  @change="get_databatches();ruleForm.batches = '';ruleForm.trip = ''" >
+              <el-select filterable v-model="ruleForm.customer" style="width:160px"  @change="get_databatches();ruleForm.batches = '';ruleForm.trip = ''" >
                 <el-option v-for="item in customersData" :label="item.short_name" :value="item.id"> </el-option>
               </el-select>
           </td>
           <td>批次</td>
           <td>
-            <el-select v-model="ruleForm.batches"  style="width:160px" @change="get_tripList();ruleForm.trip = ''">
+            <el-select filterable v-model="ruleForm.batches"  style="width:160px" @change="get_tripList();ruleForm.trip = ''">
             <el-option v-for="item in databatchesData_batches" :label="item.name" :value="item.id" :key="item.id"></el-option>
           </el-select>
           </td>
           <td>Trip名称</td>
           <td>
-            <el-select v-model="ruleForm.trip" style="width:160px" @change="getTripDetail2(ruleForm.trip)">
+            <el-select filterable v-model="ruleForm.trip" style="width:160px" @change="getTripDetail2(ruleForm.trip)">
             <el-option v-for="item in databatchesData_trip" :label="item.name" :value="item.id" :key="item.id"></el-option>
           </el-select>
           </td>
@@ -29,33 +29,35 @@
         <tr>
 
 
+
         </tr>
       </table>
+      <el-divider class="custom-divider"></el-divider>
 
       <table class="customers">
         <tr>
           <td>客户</td>
-          <td>{{ tripDetail_data.customer_short_name }}</td>
+          <td class="gray-cell">{{ tripDetail_data.customer_short_name }}</td>
           <td>文件数</td>
-          <td>{{ tripDetail_data.file_count }}</td>
+          <td class="gray-cell">{{ tripDetail_data.file_count }}</td>
 
         </tr>
 
 
         <tr>
           <td>批次</td>
-          <td>{{ tripDetail_data.data_batches_name }}</td>
+          <td class="gray-cell">{{ tripDetail_data.data_batches_name }}</td>
           <td>总时长</td>
-          <td>{{ tripDetail_data.total_seconds }}</td>
+          <td class="gray-cell">{{ tripDetail_data.total_seconds }}</td>
           <!-- <td>数据时长</td>
-          <td>{{ tripDetail_data.total_seconds }}</td> -->
+          <td class="gray-cell">{{ tripDetail_data.total_seconds }}</td> -->
         </tr>
 
         <tr>
           <td>TripID</td>
-          <td>{{ tripDetail_data.id }}</td>
+          <td class="gray-cell">{{ tripDetail_data.id }}</td>
           <td>总帧数</td>
-          <td>{{ tripDetail_data.total_frames }}</td>
+          <td class="gray-cell">{{ tripDetail_data.total_frames }}</td>
 
         </tr>
 
@@ -63,20 +65,22 @@
           <td>Trip名称</td>
           <td>{{ tripDetail_data.name }}</td>
           <td>总人数</td>
-          <td>{{ tripDetail_data.total_work_count }}</td>
+          <td class="gray-cell">{{ tripDetail_data.total_work_count }}</td>
         </tr>
 
         <tr>
           <td>下发公司</td>
           <td>{{ tripDetail_data.issued_company }}</td>
           <td>总工时</td>
-          <td>{{ tripDetail_data.status_display }}</td>
+          <td class="gray-cell">{{ tripDetail_data.total_work_seconds }}</td>
 
         </tr>
 
         <tr>
           <td>组长</td>
           <td>{{ tripDetail_data.manager_name }}</td>
+          <td>统计执行时间</td>
+          <td class="gray-cell">{{ tripDetail_data.statistics_update_time }}</td>
 
         </tr>
 
@@ -100,19 +104,22 @@
         </tr>
 
         <tr>
-          <td>原始数据原始根目录</td>
-          <td>{{ tripDetail_data.raw_data_init_dir }}</td>
+          <td>原数据根目录</td>
+          <td class="gray-cell align-left">{{ tripDetail_data.raw_data_init_dir }}</td>
 
         </tr>
         <tr>
-          <td>原始数据下载根目录</td>
-          <td>{{ tripDetail_data.raw_data_download_dir }}</td>
+          <td>下载后根目录</td>
+          <td class="gray-cell align-left">{{ tripDetail_data.raw_data_download_dir }}</td>
 
         </tr>
-        <tr>
-          <td>交付数据根目录</td>
+        <!-- <tr>
+          <td>下发根目录</td>
           <td>{{ tripDetail_data.delivery_data_dir }}</td>
-
+        </tr> -->
+        <tr>
+          <td>交付根目录</td>
+          <td  class="align-left">{{ tripDetail_data.delivery_data_dir }}</td>
         </tr>
 
 
@@ -217,7 +224,6 @@
         </el-table-column>
 
         <!-- 接口获取 -->
-        <!--  -->
         <el-table-column v-for="item in batch_trip_configData" prop="project_number" :label="item.display+''" width="120">
           <template slot-scope="scope">
             <span v-if="checked2status">
@@ -225,34 +231,21 @@
             </span>
 
             <span v-if="checked2date">
-              下发：{{scope.row.step_trip[item.value]?scope.row.step_trip[item.value].issued_date:'暂无数据'}}<br />
+            下发：{{scope.row.step_trip[item.value]?scope.row.step_trip[item.value].issued_date:'暂无数据'}}<br />
             期待：{{scope.row.step_trip[item.value]?scope.row.step_trip[item.value].expect_delivery_date:'暂无数据'}}<br />
-            完成{{scope.row.step_trip[item.value]?scope.row.step_trip[item.value].actual_delivery_date:'暂无数据'}}<br />
+            完成：{{scope.row.step_trip[item.value]?scope.row.step_trip[item.value].actual_delivery_date:'暂无数据'}}<br />
             工时：{{scope.row.step_trip[item.value]?scope.row.step_trip[item.value].total_work_seconds:'暂无数据'}}<br />
             </span>
 
             <span v-if="checked2jira">
               Jira:{{scope.row.step_trip[item.value]?scope.row.step_trip[item.value].jira_name:'暂无数据'}}<br />
-            Error:{{scope.row.step_trip[item.value]?scope.row.step_trip[item.value].Error_FILE:'暂无数据'}}<br /></span>
+              Error:{{scope.row.step_trip[item.value]?scope.row.step_trip[item.value].Error_FILE:'暂无数据'}}<br /></span>
             <span v-if="checked2status">
               <span @click="" v-if="scope.row.step_trip[item.value]&&scope.row.step_trip[item.value].status_display"><el-button type="text">{{ scope.row.step_trip[item.value]?scope.row.step_trip[item.value].status_display:'null'  }}</el-button></span>
             </span>
           </template>
         </el-table-column>
           <!--  -->
-        <!-- 接口 -->
-        <!-- <el-table-column v-if="item in batch_trip_configData" prop="project_number" label="预处理" width="120">
-          <template slot-scope="scope">
-            {{scope.row.step_trip.pretreatment?scope.row.step_trip.pretreatment.manager_name:'暂无数据'}}<br />
-            下发：{{scope.row.step_trip.pretreatment?scope.row.step_trip.pretreatment.issued_date:'暂无下发数据'}}<br />
-            期待：{{scope.row.step_trip.pretreatment?scope.row.step_trip.pretreatment.expect_delivery_date:'暂无期待数据'}}<br />
-            完成{{scope.row.step_trip.pretreatment?scope.row.step_trip.pretreatment.actual_delivery_date:'暂无完成数据'}}<br />
-            工时：{{scope.row.step_trip.pretreatment?scope.row.step_trip.pretreatment.total_work_seconds:'暂无工时数据'}}<br />
-            Jira:{{scope.row.step_trip.pretreatment?scope.row.step_trip.pretreatment.jira_name:'null'}}<br />
-            Error:{{scope.row.step_trip.pretreatment?scope.row.step_trip.pretreatment.Error_FILE:'null'}}<br />
-            <span @click="" v-if="scope.row.step_trip.pretreatment&&scope.row.step_trip.pretreatment.status_display"><el-button type="text">{{ scope.row.step_trip.pretreatment?scope.row.step_trip.pretreatment.status_display:'null'  }}</el-button></span>
-          </template>
-        </el-table-column> -->
 
         <el-table-column  prop="project_number" label="后台处理1" width="120">
           <template slot-scope="scope">
@@ -609,5 +602,17 @@ td:nth-child(odd) {
 
 #moduledtail button {
   margin-right: 20px;
+}
+
+/* 分隔样式 */
+.custom-divider {
+  border-top: 2px solid blue;
+}
+.gray-cell {
+  background-color: #ccc; /* 灰色背景颜色 */
+}
+
+.align-left {
+  text-align: left; /* 左对齐 */
 }
 </style>
