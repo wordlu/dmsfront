@@ -70,7 +70,7 @@
               <td></td>
             </tr>
           </table>
-          <table>
+          <table class="customers">
             <tr>
               <td>流程文件地址</td>
               <td>{{ databatches_detail.config_file_path }}</td>
@@ -536,5 +536,17 @@ td:nth-child(odd) {
 
 #moduledtail button {
   margin-right: 20px;
+}
+
+/* 分隔样式 */
+.custom-divider {
+  border-top: 2px solid blue;
+}
+.gray-cell {
+  background-color: #ccc; /* 灰色背景颜色 */
+}
+
+.align-left {
+  text-align: left; /* 左对齐 */
 }
 </style>
