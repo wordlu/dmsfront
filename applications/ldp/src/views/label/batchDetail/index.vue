@@ -125,17 +125,16 @@
       <table class="customers">
             <tr>
               <td>大步骤</td>
-              <!-- <td>{{ databatches_detail.trip_mask }}</td> -->
               <td>
-                <el-select v-model="change_buzou" style="width:160px" @change="change_id_detail(change_id)">
+                <el-select filterable v-model="change_buzou" style="width:160px" @change="change_id_detail(change_id)">
                 <el-option label="全部" value="all"></el-option>
                 <!-- <el-option label="全部" value="all"></el-option> -->
-                <el-option v-for="item in batch_trip_configData" :label="item.display" :value="item.value"></el-option>
+                <el-option  v-for="item in batch_trip_configData" :label="item.display" :value="item.value"></el-option>
               </el-select>
               </td>
               <td>状态筛选</td>
               <td>
-                <el-select v-model="change_status" style="width:160px" @change="change_(change_id)">
+                <el-select filterable v-model="change_status" style="width:160px" @change="change_(change_id)">
                 <el-option label="全部" value="all"></el-option>
                 <el-option v-for="item in status_Data" :label="item.display" :value="item.value"></el-option>
               </el-select>
