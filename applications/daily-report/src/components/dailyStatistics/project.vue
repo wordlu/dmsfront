@@ -2,10 +2,10 @@
   <div id="project">
     <div class="workload">
       <workloadPie :activeProject="activeProject" :type="'project'" :pieData="pieData" v-if="showWorkType"/>
-      <workloadbar :activeProject="activeProject" :type="'project'" :statisticsData="datas" v-if="showWorkType"/>
+      <workloadbar :activeProject="activeProject" :title="'工作量投入统计图（人维度）'" :type="'project'" :statisticsData="datas" v-if="showWorkType"/>
     </div>
     <el-card class="box-card">
-      <workType :activeProject="activeProject" :type="'project'" :statisticsData="datas" :search="search" v-if="showWorkType"/>
+      <workType :activeProject="activeProject" :title="'工时类型维度'" :type="'project'" :statisticsData="datas" :search="search" v-if="showWorkType"/>
     </el-card>
   </div>
 </template>

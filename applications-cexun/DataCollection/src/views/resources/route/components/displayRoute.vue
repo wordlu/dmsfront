@@ -21,10 +21,10 @@
 </template>
 
 <script>
-import mapboxgl from 'mapbox-gl'
-import 'mapbox-gl/dist/mapbox-gl.css'
-import MapboxGeocoder from '@mapbox/mapbox-gl-geocoder' ;
-import '@mapbox/mapbox-gl-geocoder/dist/mapbox-gl-geocoder.css' ;
+// import mapboxgl from 'mapbox-gl'
+// import 'mapbox-gl/dist/mapbox-gl.css'
+// import MapboxGeocoder from '@mapbox/mapbox-gl-geocoder' ;
+// import '@mapbox/mapbox-gl-geocoder/dist/mapbox-gl-geocoder.css' ;
 
 import MapboxLanguage  from '@mapbox/mapbox-gl-language'
 import $ from 'jquery'

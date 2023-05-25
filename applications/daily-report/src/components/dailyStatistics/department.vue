@@ -1,7 +1,7 @@
 <template>
   <div id="department">
     <div class="workload">
-      <workloadbar :activeProject="activeProject" :type="'personal'" :statisticsData="datas" v-if="showWorkType"/>
+      <workloadbar :activeProject="activeProject" :title="'工作量投入统计图（项目维度）'" :type="'personal'" :statisticsData="datas" v-if="showWorkType"/>
     </div>
     <el-card class="box-card">
       <div class="legend">
@@ -43,7 +43,6 @@ export default {
   watch:{
     search: {
       handler: function (val) {
-        console.log('这里执行了几次')
         this.getStatisicsInfo(true) 
       },
       deep: true

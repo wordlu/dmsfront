@@ -142,7 +142,6 @@
                 width="120"
                 :formatter="formatter">
                 <template slot-scope="scope">
-                  <!-- {{ scope.row.type }} -->
                   <el-link 
                     type="primary"
                     v-if="scope.row.type == 'add-row'"
@@ -436,73 +435,73 @@ export default {
         }
         console.log(normaltime,'normaltime')
         if(normaltime <= 8){
-          // this.$confirm(`正常工时为 ${normaltime} 小时，加班工时为 ${overtime} 小时 是否提交?`, '提示', {
-          //   confirmButtonText: '确定',
-          //   showCancelButton:true,
-          //   type: 'warning'
-          // }).then(async ()=>{
-          //   if(this.editerDailyProps.row){
-          //     await this.$api['updateItem']('reports',this.editerDailyProps.row.id,{
-          //       account:Cookies.get('account'),
-          //       date:this.ruleForm.date1,
-          //       status:"未审核",
-          //       reviewers:Array.from(new Set(reviewers)),
-          //       reviewstatus:reviewstatus,
-          //       department:this.ruleForm.department,
-          //       normaltime:normaltime,
-          //       overtime:overtime,
-          //       projects:Array.from(new Set(projects))
-          //     }).then(async res=>{
-          //       let id = res._jv.id
-          //       for(let i=0;i<this.tableData.length;i++){
-          //         if(i < this.tableData.length - 1){
-          //           this.tableData[i].report = id
-          //           if(this.tableData[i].id){
-          //             await this.$api['updateItem']('tasks',this.tableData[i].id,this.tableData[i]).then(res=>{
-          //               console.log(res,'res')
-          //             })
-          //           }else{
-          //             await this.$api['addItem']('tasks',this.tableData[i]).then(res=>{
-          //               console.log(res,'res')
-          //             })
-          //           }
-          //         }
-          //       }
+          this.$confirm(`正常工时为 ${normaltime} 小时，加班工时为 ${overtime} 小时 是否提交?`, '提示', {
+            confirmButtonText: '确定',
+            showCancelButton:true,
+            type: 'warning'
+          }).then(async ()=>{
+            if(this.editerDailyProps.row){
+              await this.$api['updateItem']('reports',this.editerDailyProps.row.id,{
+                account:Cookies.get('account'),
+                date:this.ruleForm.date1,
+                status:"未审核",
+                reviewers:Array.from(new Set(reviewers)),
+                reviewstatus:reviewstatus,
+                department:this.ruleForm.department,
+                normaltime:normaltime,
+                overtime:overtime,
+                projects:Array.from(new Set(projects))
+              }).then(async res=>{
+                let id = res._jv.id
+                for(let i=0;i<this.tableData.length;i++){
+                  if(i < this.tableData.length - 1){
+                    this.tableData[i].report = id
+                    if(this.tableData[i].id){
+                      await this.$api['updateItem']('tasks',this.tableData[i].id,this.tableData[i]).then(res=>{
+                        console.log(res,'res')
+                      })
+                    }else{
+                      await this.$api['addItem']('tasks',this.tableData[i]).then(res=>{
+                        console.log(res,'res')
+                      })
+                    }
+                  }
+                }
 
-          //       for(let i=0;i<this.deleteIds.length;i++){
-          //         await this.$api['removeitem']('tasks',this.deleteIds[i])
-          //       }
+                for(let i=0;i<this.deleteIds.length;i++){
+                  await this.$api['removeitem']('tasks',this.deleteIds[i])
+                }
 
-          //     })
-          //   }else{
-          //      await this.$api['addItem']('reports',{
-          //       account:Cookies.get('account'),
-          //       date:this.ruleForm.date1,
-          //       status:"未审核",
-          //       reviewers:Array.from(new Set(reviewers)),
-          //       reviewstatus:reviewstatus,
-          //       department:this.ruleForm.department,
-          //       normaltime:parseFloat(parseFloat(normaltime).toFixed(1)),
-          //       overtime:parseFloat(parseFloat(overtime).toFixed(1)),
-          //       projects:Array.from(new Set(projects))
-          //     }).then(async res=>{
-          //       let id = res._jv.id
-          //       for(let i=0;i<this.tableData.length;i++){
-          //         if(i < this.tableData.length - 1){
-          //           this.tableData[i].report = id
-          //           await this.$api['addItem']('tasks',this.tableData[i]).then(res=>{
-          //             console.log(res,'res')
-          //           })
-          //         }
-          //       }
-          //     })
-          //   }
-          //   this.btnloading = false
-          //   this.$emit('closeEditer')
-          //   this.handleClose()
-          // }).catch(()=>{
-          //   this.btnloading = false
-          // })
+              })
+            }else{
+               await this.$api['addItem']('reports',{
+                account:Cookies.get('account'),
+                date:this.ruleForm.date1,
+                status:"未审核",
+                reviewers:Array.from(new Set(reviewers)),
+                reviewstatus:reviewstatus,
+                department:this.ruleForm.department,
+                normaltime:parseFloat(parseFloat(normaltime).toFixed(1)),
+                overtime:parseFloat(parseFloat(overtime).toFixed(1)),
+                projects:Array.from(new Set(projects))
+              }).then(async res=>{
+                let id = res._jv.id
+                for(let i=0;i<this.tableData.length;i++){
+                  if(i < this.tableData.length - 1){
+                    this.tableData[i].report = id
+                    await this.$api['addItem']('tasks',this.tableData[i]).then(res=>{
+                      console.log(res,'res')
+                    })
+                  }
+                }
+              })
+            }
+            this.btnloading = false
+            this.$emit('closeEditer')
+            this.editerDailyProps.dialogVisible = false;
+          }).catch(()=>{
+            this.btnloading = false
+          })
         }
       }
     },
@@ -593,7 +592,11 @@ export default {
       }
     },
     handleClose(){
-      this.editerDailyProps.dialogVisible = false;
+      this.$confirm('确认关闭？')
+        .then(_ => {
+          this.editerDailyProps.dialogVisible = false;
+        })
+        .catch(_ => {});
     },
     formatter(row, column) {
       return row.address;

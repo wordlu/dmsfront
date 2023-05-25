@@ -77,6 +77,7 @@ export default {
 #RDCenter{
   width: 100%;
   height: 100%;
+  overflow: auto;
   .timeInterval{
     width: 100%;
     display: flex;
