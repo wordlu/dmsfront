@@ -1,6 +1,6 @@
 <template>
   <div id="label">
-标注111
+批次文件列表
   </div>
 </template>
 

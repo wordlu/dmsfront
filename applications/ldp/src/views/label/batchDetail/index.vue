@@ -27,7 +27,7 @@
               <td>总包负责人</td>
               <td>{{ databatches_detail.contracted_manager_name }}</td>
               <td>数据时长</td>
-              <td>{{ databatches_detail.total_seconds }}</td>
+              <td class="gray-cell align-left">{{ databatches_detail.total_seconds }}</td>
             </tr>
 
             <tr>
@@ -36,16 +36,16 @@
               <td>批次状态</td>
               <td>{{ databatches_detail.status_display }}</td>
               <td>数据帧数</td>
-              <td>{{ databatches_detail.total_frames }}</td>
+              <td class="gray-cell align-left">{{ databatches_detail.total_frames }}</td>
             </tr>
 
             <tr>
               <td>客户名称</td>
               <td>{{ databatches_detail.customer_name }}</td>
               <td>接受日期</td>
-              <td>{{ databatches_detail.contracted_receive_date }}</td>
+              <td>{{ databatches_detail.contracted_receive_date }} {{ getWeekNumber(databatches_detail.contracted_receive_date) }}</td>
               <td>总人数</td>
-              <td>{{ databatches_detail.total_work_count }}</td>
+              <td class="gray-cell align-left">{{ databatches_detail.total_work_count }}</td>
             </tr>
 
             <tr>
@@ -53,19 +53,45 @@
               <td>{{ databatches_detail.label_standard }}</td>
               <td>交付日期</td>
               <td>{{ databatches_detail.contracted_delivery_date }}
-                <!-- {{databatches_detail.status}}/ -->
+                {{ getWeekNumber(databatches_detail.contracted_delivery_date) }}
               </td>
               <td>总人时</td>
-              <td>{{ databatches_detail.total_work_seconds }}</td>
+              <td class="gray-cell align-left">{{ databatches_detail.total_work_seconds }}</td>
             </tr>
-
             <tr>
               <td>标注内容</td>
-              <td>{{ databatches_detail.标注内容 }}</td>
+              <td>{{ databatches_detail.label_content }}</td>
               <td>交付批次名</td>
-              <td>{{ databatches_detail.delivery_batch_name }}
-                <!-- {{databatches_detail.status}}/ -->
+              <td>{{ databatches_detail.delivery_batch_name }}</td>
+              <td></td>
+              <td></td>
+            </tr>
+            <tr>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>数据提供日期</td>
+              <td>
+                {{ databatches_detail.data_delivery_date }}
+                {{ getWeekNumber(databatches_detail.data_delivery_date) }}
               </td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>数据提交日期</td>
+              <td>{{ databatches_detail.expect_delivery_date }}
+                {{ getWeekNumber(databatches_detail.expect_delivery_date) }}</td>
+
+              <td></td>
+              <td></td>
               <td></td>
               <td></td>
             </tr>
@@ -73,7 +99,7 @@
           <table class="customers">
             <tr>
               <td>流程文件地址</td>
-              <td>{{ databatches_detail.config_file_path }}</td>
+              <td class="gray-cell align-left">{{ databatches_detail.config_file_path }}</td>
 
             </tr>
             <tr>
@@ -92,7 +118,7 @@
 
             </tr>
           </table>
-          <el-button type="success" size="mini" @click="">编辑</el-button>
+          <el-button type="success" size="mini" @click="edit();istop= true">编辑</el-button>
           <el-button type="success" size="mini" @click="">重新统计</el-button>
         </el-collapse-item>
 
@@ -108,34 +134,31 @@
                   <td>{{ databatches_detail.file_mask }}</td>
                 </tr>
               </table>
-          <el-button type="success" size="mini" @click="">编辑</el-button>
+              <el-button type="success" size="mini" @click="edit();istop= false">编辑</el-button>
         </el-collapse-item>
       </el-collapse>
 
     </el-card>
-
-
 
     <el-card class="box-card" style="margin-bottom:5px">
       <div slot="header" style="color:#303313;font-size:14px">
         批次详情下属Trip列表
       </div>
 
-
       <table class="customers">
             <tr>
               <td>大步骤</td>
               <td>
-                <el-select filterable v-model="change_buzou" style="width:160px" @change="change_id_detail(change_id)">
-                <el-option label="全部" value="all"></el-option>
+                <el-select filterable v-model="change_buzou" style="width:160px" @change="get_tripList()">
+                <el-option label="全部" value=""></el-option>
                 <!-- <el-option label="全部" value="all"></el-option> -->
                 <el-option  v-for="item in batch_trip_configData" :label="item.display" :value="item.value"></el-option>
               </el-select>
               </td>
               <td>状态筛选</td>
               <td>
-                <el-select filterable v-model="change_status" style="width:160px" @change="change_(change_id)">
-                <el-option label="全部" value="all"></el-option>
+                <el-select filterable v-model="change_status" style="width:160px" @change="get_tripList()">
+                <el-option label="全部" value=""></el-option>
                 <el-option v-for="item in status_Data" :label="item.display" :value="item.value"></el-option>
               </el-select>
               </td>
@@ -173,18 +196,16 @@
         <el-table-column prop="project_number" label="Trip短名" width="120">
           <template slot-scope="scope">
             <!-- <span @click="goDetail(scope.row)"><el-button type="text">{{ scope.row.id }}</el-button></span> -->
-            <!-- customer_short_name -->
-            {{ scope.row.customer_short_name }}
-            <!-- <span v-for="(item, index) in scope.row.mask_short_name">
+            <span v-for="(item, index) in scope.row.mask_short_name">
               <span v-if="item.type == 'h'" style="color: red;">{{ item.word }}</span>
               <span v-else>{{ item.word }}</span>
-            </span> -->
+            </span>
           </template>
         </el-table-column>
         <el-table-column prop="project_number" label="基本信息" width="120">
           <template slot-scope="scope">
             <!-- <span @click="goDetail(scope.row)"><el-button type="text">{{ scope.row.id }}</el-button></span> -->
-            {{ scope.row.total_seconds }}秒
+            {{ formattedTime(scope.row.total_seconds) }}
             <br />
             {{ scope.row.total_frames }}帧
 
@@ -199,17 +220,15 @@
             <span v-if="checked2status">
               {{scope.row.step_trip[item.value]?scope.row.step_trip[item.value].manager_name:''}}<br />
             </span>
-
             <span v-if="checked2date">
               下发：{{scope.row.step_trip[item.value]?scope.row.step_trip[item.value].issued_date:'暂无数据'}}<br />
-            期待：{{scope.row.step_trip[item.value]?scope.row.step_trip[item.value].expect_delivery_date:'暂无数据'}}<br />
-            完成{{scope.row.step_trip[item.value]?scope.row.step_trip[item.value].actual_delivery_date:'暂无数据'}}<br />
-            工时：{{scope.row.step_trip[item.value]?scope.row.step_trip[item.value].total_work_seconds:'暂无数据'}}<br />
+              期待：{{scope.row.step_trip[item.value]?scope.row.step_trip[item.value].expect_delivery_date:'暂无数据'}}<br />
+              完成{{scope.row.step_trip[item.value]?scope.row.step_trip[item.value].actual_delivery_date:'暂无数据'}}<br />
+              工时：{{scope.row.step_trip[item.value]?scope.row.step_trip[item.value].total_work_seconds/3600:'暂无数据'}}<br />
             </span>
-
             <span v-if="checked2jira">
               Jira:{{scope.row.step_trip[item.value]?scope.row.step_trip[item.value].jira_name:'暂无数据'}}<br />
-            Error:{{scope.row.step_trip[item.value]?scope.row.step_trip[item.value].Error_FILE:'暂无数据'}}<br /></span>
+              Error:{{scope.row.step_trip[item.value]?scope.row.step_trip[item.value].Error_FILE:'暂无数据'}}<br /></span>
             <span v-if="checked2status">
               <span @click="" v-if="scope.row.step_trip[item.value]&&scope.row.step_trip[item.value].status_display"><el-button type="text">{{ scope.row.step_trip[item.value]?scope.row.step_trip[item.value].status_display:'null'  }}</el-button></span>
             </span>
@@ -229,25 +248,144 @@
             <span @click="" v-if="scope.row.step_trip.pretreatment&&scope.row.step_trip.pretreatment.status_display"><el-button type="text">{{ scope.row.step_trip.pretreatment?scope.row.step_trip.pretreatment.status_display:'null'  }}</el-button></span>
           </template>
         </el-table-column> -->
-
-
-
-
-
-
-
-
-
       </el-table>
-
     </el-card>
+      <!-- 编辑 -->
+      <el-dialog title="编辑" :visible.sync="createTask.dialogVisible" width="650px">
+          <el-form :model="ruleForm"  ref="ruleForm" label-width="140px" class="demo-ruleForm"
+            style="width: 600px">
+
+            <span v-if="istop">
+                <el-form-item label="总包负责人">
+                <el-select
+                  v-model="ruleForm.contracted_manager_id"
+                  filterable
+                  remote
+                  placeholder="请输入邮箱"
+                  :remote-method="searchUser">
+                  <el-option
+                    v-for="item in user_options"
+                    :key="item.id"
+                    :label="item.name"
+                    :value="item.id">
+                  </el-option>
+                </el-select>
+              </el-form-item>
+
+              <el-form-item label="批次名称" prop="name">
+                <el-input v-model="ruleForm.name"></el-input>
+              </el-form-item>
+
+              <el-form-item label="批次状态" prop="status">
+                <el-select v-model="ruleForm.status" style="width:480px">
+                  <el-option label="已创建" value="Created"> </el-option>
+                  <el-option label="进行中" value="Processing"> </el-option>
+                  <el-option label="已完成" value="Finished"> </el-option>
+                  <el-option label="错误" value="Error"> </el-option>
+                  <el-option label="取消" value="Canceled"> </el-option>
+                  <el-option label="被退回" value="Refuse"> </el-option>
+                </el-select>
+              </el-form-item>
+
+              <el-form-item label="客户名称" >
+                <el-select v-model="ruleForm.customer" style="width:480px">
+                  <el-option v-for="item in customersData" :label="item.short_name" :value="item.id"> </el-option>
+                </el-select>
+              </el-form-item>
+
+              <el-form-item label="总包接收日期" prop="start_date">
+                <el-date-picker
+                  v-model="ruleForm.contracted_receive_date"
+                  type="date"
+                  placeholder="选择开始时间"
+                  value-format="yyyy-MM-dd">
+                </el-date-picker>
+              </el-form-item>
+
+              <el-form-item label="总包交付日期" prop="start_date">
+                <el-date-picker
+                  v-model="ruleForm.contracted_delivery_date"
+                  type="date"
+                  placeholder="选择开始时间"
+                  value-format="yyyy-MM-dd">
+                </el-date-picker>
+              </el-form-item>
+
+              <el-form-item label="标注标准" >
+                <el-input v-model="ruleForm.label_standard"></el-input>
+              </el-form-item>
+
+              <el-form-item label="标注内容">
+                <el-input v-model="ruleForm.label_content"></el-input>
+              </el-form-item>
+
+              <el-form-item label="交付批次名">
+                <el-input v-model="ruleForm.delivery_batch_name"></el-input>
+              </el-form-item>
+
+              <el-form-item label="数据提供日期" >
+                <el-date-picker
+                  v-model="ruleForm.data_delivery_date"
+                  type="date"
+                  placeholder="选择开始时间"
+                  value-format="yyyy-MM-dd">
+                </el-date-picker>
+              </el-form-item>
+              <el-form-item label="数据提交日期" prop="end_date">
+                <el-date-picker
+                  v-model="ruleForm.expect_delivery_date"
+                  type="date"
+                  placeholder="选择结束时间"
+                  value-format="yyyy-MM-dd">
+                </el-date-picker>
+              </el-form-item>
+
+
+
+              <el-form-item label="原始数据原始根目录" >
+                <el-input v-model="ruleForm.raw_data_init_dir"></el-input>
+              </el-form-item>
+
+              <el-form-item label="原始数据下载根目录" >
+                <el-input v-model="ruleForm.raw_data_download_dir"></el-input>
+              </el-form-item>
+
+              <el-form-item label="交付数据根目录" >
+                <el-input v-model="ruleForm.delivery_data_dir"></el-input>
+              </el-form-item>
+            </span>
+            <span v-if="!istop">
+              <el-form-item label="Trip短名掩码" >
+                <el-input v-model="ruleForm.trip_mask"></el-input>
+              </el-form-item>
+
+              <el-form-item label="文件短名掩码" >
+                <el-input v-model="ruleForm.file_mask"></el-input>
+              </el-form-item>
+            </span>
+
+
+
+
+
+          </el-form>
+          <!-- 表单结束 -->
+          <span slot="footer" class="dialog-footer">
+            <el-button @click="cancelsub">取 消</el-button>
+            <el-button type="primary" @click="submitForm('ruleForm')">确 定</el-button>
+          </span>
+        </el-dialog>
 
   </div>
 </template>
 
 <script>
 // import labelingTable from './components/labelingTable.vue'
-import { get_one_databatches_detail,databatches ,get_trip_from_databatches ,batch_trip_config} from '@/api/labeling_ldp.js'
+import {customers,get_user,get_one_databatches_detail,edit_one_databatches_detail,databatches ,get_trip_from_databatches ,batch_trip_config} from '@/api/labeling_ldp.js'
+
+// import { post_databatches } from '@/api/labeling_ldp'
+
+import moment from 'moment';
 
 export default {
   components: {
@@ -258,6 +396,17 @@ export default {
   },
   data() {
     return {
+       // 编辑模块
+      createTask: {
+        dialogVisible: false,//新建
+      },
+      ruleForm: {
+        // customer:'',
+      },
+      istop:true,//上半部分编辑
+      customersData:[],
+      user_options:[],
+
       checked2status:true,
       checked2date:false,
       checked2jira:false,
@@ -269,8 +418,8 @@ export default {
       activeNames:['1'],
       tripListData:[],
       batch_trip_configData:[],
-      change_buzou:'all',
-      change_status:'all',
+      change_buzou:'',
+      change_status:'',
       status_Data: [
         {
           "value": "Created",
@@ -303,7 +452,8 @@ export default {
   computed: {
     lang() {
       return this.$store.getters.language
-    }
+    },
+
   },
   watch: {
     lang(val) {
@@ -320,18 +470,126 @@ export default {
     }
   },
   created() {
+    this.get_customers()
+    this.searchUser()
 
     this.init_id()//初始化id
 
+
   },
   methods: {
+    // 秒转化时间
+    formattedTime(seconds) {
+      // const seconds = this.timeInSeconds;
+
+      const days = Math.floor(seconds / (24 * 60 * 60));
+      const hours = Math.floor((seconds % (24 * 60 * 60)) / (60 * 60));
+      const minutes = Math.floor((seconds % (60 * 60)) / 60);
+      const remainingSeconds = seconds % 60;
+      if (seconds>=1) {
+        return `${days}天 ${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${remainingSeconds.toString().padStart(2, '0')}`;
+      }else{
+        return `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${remainingSeconds.toString().padStart(2, '0')}`;
+      }
+    },
+
+
+    searchUser(email){
+      get_user({'email':email}).then(res => {
+        console.log(res,'user');
+        this.user_options = res.data
+
+      }).catch(err => {
+        console.log(err)
+      })
+    },
+    get_customers(){
+      customers().then(res => {
+        console.log(res,'customers--------');
+        this.customersData = res.results
+
+      }).catch(err => {
+        console.log(err)
+      })
+    },
+    cancelsub(){
+      this.createTask.dialogVisible = false
+      // this.init_handle(this.ruleForm.id)
+
+    },
+    edit() {
+      // 编辑  写入数据
+      this.createTask.dialogVisible = true
+    },
+    // 编辑模块
+    submitForm(formName) {
+      this.$refs[formName].validate(valid => {
+        if (valid) {
+          edit_one_databatches_detail(this.ruleForm)
+            .then(res => {
+              this.$message({
+                message: '编辑成功',
+                type: 'success'
+              });
+              // 刷新列表页
+              this.createTask.dialogVisible = false;
+
+              this.init_handle(this.ruleForm.id)
+            })
+            .catch(err => {
+              this.$message({
+                message: err.error_message,
+                type: 'error'
+              });
+
+              console.log(err);
+              // this.getList()
+            });
+        } else {
+          console.log("error submit!!");
+          return false;
+        }
+      });
+    },
+    // 新建批次
+    add_databatches() {
+      post_databatches({
+        project:this.project_detail.id,
+        name:null,
+      }).then(res => {
+        console.log(res, '批次');
+        // this.project_detail = res.results[0]
+        this.get_databatches()
+
+        this.goDetail(res)
+
+      }).catch(err => {
+        console.log(err)
+      })
+    },
+    // 星期
+    getWeekNumber(dateString) {
+      if (dateString) {
+        const date = moment(dateString, 'YYYY-MM-DD');
+        const weekNumber = date.isoWeek();
+        return ` W${weekNumber}`;
+      }
+
+    },
+
     change_id_detail(id){
+      if (id) {
         this.init_handle(id)
+      }
+      else{
+        let id = this.change_id
+        this.init_handle(id)
+      }
     },
     // 跳转到详情页
     goDetail(row) {
       if (row.id) {
-        this.$router.push({ name: 'tripList', params: { id: row.id } })
+        this.$router.push({ name: 'tripDetail', params: { id: row.id } })
       }else{
         this.$message('id不存在无法进入详情页');
       }
@@ -366,9 +624,15 @@ export default {
     },
     init_handle(id){
       if (id) {
-        get_one_databatches_detail({ 'id': id }).then(res => {
+        let params={
+          'id': id ,
+          // 'step':this.change_buzou,
+          // 'step_status':this.change_status
+        }
+        get_one_databatches_detail(params).then(res => {
           this.databatches_detail = res
           console.log(res, 'get_one_databatches_detail111');
+          this.ruleForm = JSON.parse(JSON.stringify(res));
           // alert(111)
         }).catch(err => {
           // alert(222)
@@ -384,6 +648,7 @@ export default {
       batch_trip_config({'id':id}).then(res => {
           this.batch_trip_configData = res.results
           // alert(111)
+          // console.log(this.batch_trip_configData,'数据1');
         }).catch(err => {
           // alert(222)
           console.log(err)
@@ -402,12 +667,21 @@ export default {
     },
     //获取列表
     get_tripList(id) {
-      get_trip_from_databatches({'data_batches':id}).then(res => {
+
+      let params={
+          'data_batches': id||this.project_id,
+          'step':this.change_buzou,
+          'step_status':this.change_status
+        }
+
+      // alert(111)
+      get_trip_from_databatches(params).then(res => {
 
         this.tripListData = res.results
         console.log(this.tripListData, 'get_tripList');
 
         this.change_id = id*1
+
 
       }).catch(err => {
         console.log(err)

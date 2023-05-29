@@ -56,6 +56,14 @@ export function get_one_databatches_detail(params){
     // params
   })
 }
+// 修改单个批次
+export function edit_one_databatches_detail(data){
+  return request({
+    url: `/api/ld_labeling/databatches/`+data.id,
+    method: 'PUT',
+    data
+  })
+}
 
 
 // 获取用户
@@ -115,6 +123,16 @@ export function tripList(params){
 export function tripDetail(params){
   return request({
     url: `/api/ld_labeling/trip/${params.id}/`,
+    method: 'GET',
+    params
+  })
+}
+// trip大步骤页签
+// /api/ld_labeling/trip/{id}/get_step_config/
+
+export function tripDetail_get_step_config(params){
+  return request({
+    url: `/api/ld_labeling/trip/${params.id}/get_step_config/`,
     method: 'GET',
     params
   })

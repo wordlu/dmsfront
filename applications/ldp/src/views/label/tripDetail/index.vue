@@ -1,5 +1,5 @@
 <template>
-  <div id="label">
+  <div id="tripDetail">
     <el-card class="box-card" style="margin-bottom:5px">
       <div slot="header" style="color:#303313;font-size:14px">
         Trip详情页
@@ -70,7 +70,7 @@
 
         <tr>
           <td>下发公司</td>
-          <td>{{ tripDetail_data.issued_company }}</td>
+          <td>{{ tripDetail_data.issued_company_name }}</td>
           <td>总工时</td>
           <td class="gray-cell">{{ tripDetail_data.total_work_seconds }}</td>
 
@@ -139,7 +139,7 @@
       <table class="customers">
         <tr>
           <td>分包公司</td>
-          <td>{{ step_data.issued_company }}</td>
+          <td>{{ step_data.issued_company_name }}</td>
           <td>下发日期</td>
           <td>{{ step_data.issued_date }}</td>
         </tr>

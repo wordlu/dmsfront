@@ -1,5 +1,5 @@
 <template>
-  <div id="label">
+  <div id="batch">
     <el-card class="box-card" style="margin-bottom:5px">
       <div slot="header" style="color:#303313;font-size:14px">
         项目详情页
@@ -12,7 +12,7 @@
           <td>开始时间</td>
           <td>{{ project_detail.start_date }}</td>
           <td>统计-总时长</td>
-          <td>{{ project_detail.total_seconds }}</td>
+          <td class="gray-cell">{{ project_detail.total_seconds }}</td>
         </tr>
 
         <tr>
@@ -21,7 +21,7 @@
           <td>结束</td>
           <td>{{ project_detail.end_date }}</td>
           <td>统计-总帧数</td>
-          <td>{{ project_detail.total_frames }}</td>
+          <td class="gray-cell">{{ project_detail.total_frames }}</td>
         </tr>
 
         <tr>
@@ -30,7 +30,7 @@
           <td>负责人</td>
           <td>{{ project_detail.manager_name }}</td>
           <td>统计-总人时</td>
-          <td>{{ project_detail.total_work_seconds }}</td>
+          <td class="gray-cell">{{ project_detail.total_work_seconds }}</td>
         </tr>
 
         <tr>
@@ -41,7 +41,7 @@
             <!-- {{project_detail.status}}/ -->
           </td>
           <td>统计-时间</td>
-          <td>{{ project_detail.statistics_update_time }}</td>
+          <td class="gray-cell">{{ project_detail.statistics_update_time }}</td>
         </tr>
       </table>
       <table class="customers">
@@ -132,76 +132,76 @@
 
       <!-- 编辑 -->
       <el-dialog title="编辑" :visible.sync="createTask.dialogVisible" width="650px">
-      <el-form :model="ruleForm"  ref="ruleForm" label-width="120px" class="demo-ruleForm"
-        style="width: 600px">
+        <el-form :model="ruleForm"  ref="ruleForm" label-width="120px" class="demo-ruleForm"
+          style="width: 600px">
 
-        <el-form-item label="客户" prop="customer">
-          <el-select v-model="ruleForm.customer" style="width:480px">
-            <el-option v-for="item in customersData" :label="item.short_name" :value="item.id"> </el-option>
-          </el-select>
-        </el-form-item>
+          <el-form-item label="客户" prop="customer">
+            <el-select v-model="ruleForm.customer" style="width:480px">
+              <el-option v-for="item in customersData" :label="item.short_name" :value="item.id"> </el-option>
+            </el-select>
+          </el-form-item>
 
-        <el-form-item label="项目名称" prop="name">
-          <el-input v-model="ruleForm.name"></el-input>
-        </el-form-item>
-        <el-form-item label="负责人" prop="manager_id">
-          <el-select
-            v-model="ruleForm.manager_id"
-            filterable
-            remote
-            placeholder="请输入邮箱"
-            :remote-method="searchUser">
-            <el-option
-              v-for="item in user_options"
-              :key="item.id"
-              :label="item.name"
-              :value="item.id">
-            </el-option>
-          </el-select>
-        </el-form-item>
-        <el-form-item label="开始时间" prop="start_date">
-          <!-- <el-input v-model="ruleForm.start_date"></el-input> -->
-          <el-date-picker
-            v-model="ruleForm.start_date"
-            type="date"
-            placeholder="选择开始时间"
-            value-format="yyyy-MM-dd">
-          </el-date-picker>
-        </el-form-item>
-        <el-form-item label="结束时间" prop="end_date">
-          <!-- <el-input v-model="ruleForm.end_date"></el-input> -->
-          <el-date-picker
-            v-model="ruleForm.end_date"
-            type="date"
-            placeholder="选择结束时间"
-            value-format="yyyy-MM-dd">
-          </el-date-picker>
-        </el-form-item>
-        <el-form-item label="项目状态" prop="status">
-          <el-select v-model="ruleForm.status" style="width:480px">
-            <el-option label="已创建" value="Created"> </el-option>
-            <el-option label="进行中" value="Processing"> </el-option>
-            <el-option label="已完成" value="Finished"> </el-option>
-            <el-option label="错误" value="Error"> </el-option>
-            <el-option label="取消" value="Canceled"> </el-option>
-            <el-option label="被退回" value="Refuse"> </el-option>
-          </el-select>
-        </el-form-item>
+          <el-form-item label="项目名称" prop="name">
+            <el-input v-model="ruleForm.name"></el-input>
+          </el-form-item>
+          <el-form-item label="负责人" prop="manager_id">
+            <el-select
+              v-model="ruleForm.manager_id"
+              filterable
+              remote
+              placeholder="请输入邮箱"
+              :remote-method="searchUser">
+              <el-option
+                v-for="item in user_options"
+                :key="item.id"
+                :label="item.name"
+                :value="item.id">
+              </el-option>
+            </el-select>
+          </el-form-item>
+          <el-form-item label="开始时间" prop="start_date">
+            <!-- <el-input v-model="ruleForm.start_date"></el-input> -->
+            <el-date-picker
+              v-model="ruleForm.start_date"
+              type="date"
+              placeholder="选择开始时间"
+              value-format="yyyy-MM-dd">
+            </el-date-picker>
+          </el-form-item>
+          <el-form-item label="结束时间" prop="end_date">
+            <!-- <el-input v-model="ruleForm.end_date"></el-input> -->
+            <el-date-picker
+              v-model="ruleForm.end_date"
+              type="date"
+              placeholder="选择结束时间"
+              value-format="yyyy-MM-dd">
+            </el-date-picker>
+          </el-form-item>
+          <el-form-item label="项目状态" prop="status">
+            <el-select v-model="ruleForm.status" style="width:480px">
+              <el-option label="已创建" value="Created"> </el-option>
+              <el-option label="进行中" value="Processing"> </el-option>
+              <el-option label="已完成" value="Finished"> </el-option>
+              <el-option label="错误" value="Error"> </el-option>
+              <el-option label="取消" value="Canceled"> </el-option>
+              <el-option label="被退回" value="Refuse"> </el-option>
+            </el-select>
+          </el-form-item>
 
-        <el-form-item label="英文目录名" prop="dir_name_en">
-          <el-input v-model="ruleForm.dir_name_en"></el-input>
-        </el-form-item>
-        <el-form-item label="批次掩码" prop="mask">
-          <el-input v-model="ruleForm.mask"></el-input>
-        </el-form-item>
+          <el-form-item label="英文目录名" prop="dir_name_en">
+            <el-input v-model="ruleForm.dir_name_en"></el-input>
+          </el-form-item>
+          <el-form-item label="批次掩码" prop="mask">
+            <el-input v-model="ruleForm.mask"></el-input>
+          </el-form-item>
 
-      </el-form>
-      <!-- 表单结束 -->
-      <span slot="footer" class="dialog-footer">
-        <el-button @click="cancelsub">取 消</el-button>
-        <el-button type="primary" @click="submitForm('ruleForm')">确 定</el-button>
-      </span>
-    </el-dialog>
+        </el-form>
+        <!-- 表单结束 -->
+        <span slot="footer" class="dialog-footer">
+          <el-button @click="cancelsub">取 消</el-button>
+          <el-button type="primary" @click="submitForm('ruleForm')">确 定</el-button>
+        </span>
+      </el-dialog>
 
 
 
@@ -226,7 +226,7 @@ export default {
         dialogVisible: false,//新建
       },
       ruleForm: {
-
+        customer:''
       },
 
       project_detail: {},
@@ -330,8 +330,6 @@ export default {
     add_databatches() {
       post_databatches({
         project:this.project_detail.id,
-        // customer:this.project_detail.customer,
-        // config_file_path:this.project_detail.config_file_path,
         name:null,
       }).then(res => {
         console.log(res, '批次');
@@ -501,5 +499,17 @@ export default {
 
   #moduledtail button {
     margin-right: 20px;
+  }
+
+  /* 分隔样式 */
+  .custom-divider {
+    border-top: 2px solid blue;
+  }
+  .gray-cell {
+    background-color: #ccc; /* 灰色背景颜色 */
+  }
+
+  .align-left {
+    text-align: left; /* 左对齐 */
   }
 </style>

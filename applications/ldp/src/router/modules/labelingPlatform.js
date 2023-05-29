@@ -7,7 +7,7 @@ import layout from '@/layout'
 // import tripList from '@/views/sceneLabeling/evaluating/evaluating'  //test
 
 import batch from '@/views/label/batch/index.vue'
-import tripList from '@/views/label/tripList/trip_index.vue'
+import tripDetail from '@/views/label/tripDetail/index.vue'
 import batchDetail from '@/views/label/batchDetail/index.vue' //批次详情
 
 
@@ -33,10 +33,10 @@ const scenario = {
       meta: { title: 'batch', noCache: true,roles: ['市场','销售','研发','客户','数据平台'] }
     },
     {
-      path: 'tripList',
-      component:tripList,
-      name: 'tripList',
-      meta: { title: 'tripList', noCache: true,roles: ['市场','销售','研发','客户','数据平台'] }
+      path: 'tripDetail',
+      component:tripDetail,
+      name: 'tripDetail',
+      meta: { title: 'tripDetail', noCache: true,roles: ['市场','销售','研发','客户','数据平台'] }
     },
     {
       path: 'fileList',
