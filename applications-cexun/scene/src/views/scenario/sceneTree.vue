@@ -23,15 +23,15 @@
             <!-- 平均时长 -->
             {{$t('sceanrioBank.Avg_Spent')}}
           </div>
-          <div style="width:180px">
+          <!-- <div style="width:180px"> -->
             <!-- 频率（次/千公里） -->
-            {{$t('sceanrioBank.Frequency')}}
+            <!-- {{$t('sceanrioBank.Frequency')}}
 
-          </div>
-          <div style="width:100px">
+          </div> -->
+          <!-- <div style="width:100px"> -->
             <!-- 当前版本 -->
-            {{$t('sceanrioBank.version')}}
-          </div>
+            <!-- {{$t('sceanrioBank.version')}}
+          </div> -->
           <!-- 需要可配置，暂时隐藏以下四个 zyc20220724 -->
           <!-- <div style="width:100px">
             准确率
@@ -345,17 +345,16 @@ export default {
           <div class="scene_total_item" style="width:100px">
             ${treeNode.scene_info_count.duration  == undefined ?'': treeNode.scene_info_count.duration   == null ?'':treeNode.scene_info_count.duration }
           </div>
-          <div class="scene_total_item" style="width:180px">
-            ${treeNode.scene_info_count.f_per_100  !== undefined ? treeNode.scene_info_count.f_per_100 : "" }
-          </div>
-          <div class="scene_total_item" style="width:100px">
-            ${treeNode.scene_info_count.version  == undefined ? '' :treeNode.scene_info_count.version  == null ? '' :treeNode.scene_info_count.version  }
-          </div>
-
         </div>`
       );
 
-      // 以上为暂时剪切的 后四个不显示内容
+      // 以上为暂时剪切的 后六个不显示内容
+      // <div class="scene_total_item" style="width:180px">
+      //       ${treeNode.scene_info_count.f_per_100  !== undefined ? treeNode.scene_info_count.f_per_100 : "" }
+      //     </div>
+      //     <div class="scene_total_item" style="width:100px">
+      //       ${treeNode.scene_info_count.version  == undefined ? '' :treeNode.scene_info_count.version  == null ? '' :treeNode.scene_info_count.version  }
+      //     </div>
         // <div class="scene_total_item" style="width:100px">
         //     ${treeNode.scene_info_count.accuracy  == undefined ? '' : treeNode.scene_info_count.accuracy  == null ? "" : parseFloat(treeNode.scene_info_count.accuracy * 100).toFixed(2)+'%' }
         //   </div>

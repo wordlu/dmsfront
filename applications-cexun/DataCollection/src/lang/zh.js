@@ -139,7 +139,8 @@ export default {
     Trip_ID_input_format_error:'Trip ID输入格式错误',
     Content_information_is_empty:'内容信息为空',
     Path_copied_successfully:'路径拷贝成功：',
-    Path_copy_failed:'路径拷贝失败'
+    Path_copy_failed:'路径拷贝失败',
+    Delete_data_with_poor_quality:"删除质量差的数据"
 
 
 
