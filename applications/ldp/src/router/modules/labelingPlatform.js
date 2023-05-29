@@ -7,8 +7,12 @@ import layout from '@/layout'
 // import tripList from '@/views/sceneLabeling/evaluating/evaluating'  //test
 
 import batch from '@/views/label/batch/index.vue'
-import tripDetail from '@/views/label/tripDetail/index.vue'
 import batchDetail from '@/views/label/batchDetail/index.vue' //批次详情
+import tripDetail from '@/views/label/tripDetail/index.vue'
+import substepDetail from '@/views/label/substepDetail/index.vue'
+import errorDetail from '@/views/label/errorDetail/index.vue'
+
+
 
 
 import fileList from '@/views/label/index'
@@ -25,43 +29,37 @@ const scenario = {
     roles: ['市场','销售','研发','客户','数据平台']
   },
   children: [
-    // 批次
-    {
+    // 项目-批次
+    { 
       path: 'batch',
       component:batch,
       name: 'batch',
       meta: { title: 'batch', noCache: true,roles: ['市场','销售','研发','客户','数据平台'] }
     },
     {
-      path: 'tripDetail',
-      component:tripDetail,
-      name: 'tripDetail',
-      meta: { title: 'tripDetail', noCache: true,roles: ['市场','销售','研发','客户','数据平台'] }
-    },
-    {
-      path: 'fileList',
-      component:fileList,
-      name: 'fileList',
-      meta: { title: 'fileList', noCache: true,roles: ['市场','销售','研发','客户','数据平台'] }
-    },
-    {
-      // path: '/batchDetail/:id',
+      // path: '/batchDetail/:id',批次详情
       path: 'batchDetail',
       component:batchDetail,
       name: 'batchDetail',
       meta: { title: 'batchDetail', noCache: true,roles: ['市场','销售','研发','客户','数据平台'] }
     },
     {
-      path: 'fileList',
-      component:fileList,
-      name: 'fileList',
-      meta: { title: 'fileList', noCache: true,roles: ['市场','销售','研发','客户','数据平台'] }
+      path: 'tripDetail',//trip详情
+      component:tripDetail,
+      name: 'tripDetail',
+      meta: { title: 'tripDetail', noCache: true,roles: ['市场','销售','研发','客户','数据平台'] }
     },
     {
-      path: 'fileList',
-      component:fileList,
-      name: 'fileList',
-      meta: { title: 'fileList', noCache: true,roles: ['市场','销售','研发','客户','数据平台'] }
+      path: 'substepDetail',//子步骤详情
+      component:substepDetail,
+      name: 'substepDetail',
+      meta: { title: 'substepDetail', noCache: true,roles: ['市场','销售','研发','客户','数据平台'] }
+    },
+    {
+      path: 'errorDetail',//错误详情
+      component:errorDetail,
+      name: 'errorDetail',
+      meta: { title: 'errorDetail', noCache: true,roles: ['市场','销售','研发','客户','数据平台'] }
     },
     {
       path: 'fileList',
