@@ -455,6 +455,9 @@ export default {
       total:0,
       currentPage:1,
       formInlinedate:null,
+      timer:null,
+      timerList:null,
+      maps:{}
     }
   },
   watch:{
@@ -494,10 +497,21 @@ export default {
     }
   },
   mounted(){
+    let self = this
     this.$nextTick(() => {
       this.$refs.singleTable.doLayout(); // 解决表格错位
     });
     this.getparent_task_param()
+
+    self.timerList = setInterval(()=>{
+      let labelData = JSON.parse(JSON.stringify(this.tableData))
+      this.tableData = []
+      this.tableData = labelData;
+    },1000)
+    self.timer = setInterval(()=>{
+      self.getparent_task_param()
+      this.changeLoad()
+    },60000)
   },
   methods:{
     onCopy(e) {  // 复制成功
@@ -577,9 +591,18 @@ export default {
         console.log(err)
       })
     },
+    changeLoad(){
+      for(let key in this.maps){
+        this.load(this.maps[key].tree,this.maps[key].treeNode,this.maps[key].resolve)
+      }
+    },
     load(tree, treeNode, resolve) {
       getPretreatmentTask_sub(tree.computing_task_id).then(res=>{
-        console.log(res,'子任务')
+        this.maps[tree.computing_task_id] = {
+          tree,treeNode,resolve,status:{
+            Frame_preprocess:""
+          }
+        }
         resolve(res.message)
       }).catch(err=>{
         console.log(err)
@@ -721,7 +744,14 @@ export default {
         })
       })
     }
-  }
+  },
+  beforeDestroy() {
+    let self = this
+    clearInterval(self.timer)
+    clearInterval(self.timerList) 
+    self.timer = null
+    self.timerList = null
+  },
 }
 </script>
 <style>

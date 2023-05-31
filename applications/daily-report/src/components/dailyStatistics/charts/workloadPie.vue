@@ -78,7 +78,7 @@ export default {
         .attr("text-anchor", "middle")//水平居中；
         .text(function (d) {
           if(d.data !== 0){
-            return d.data;
+            return parseFloat(parseFloat(d.data).toFixed(1));
           }
         });
 

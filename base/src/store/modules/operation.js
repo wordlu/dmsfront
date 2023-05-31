@@ -33,7 +33,7 @@ const state = {
     },
     {
       name: "ps",
-      entry:"http://localhost:9533",
+      entry: "http://localhost:9533",
       container: "#Appmicro",
       activeRule: [],
       props:{}

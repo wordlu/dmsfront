@@ -145,7 +145,8 @@ export default {
     Trip_ID_input_format_error:'Trip ID input format error',
     Content_information_is_empty:'Content information is empty',
     Path_copied_successfully:'Path copied successfully:',
-    Path_copy_failed:'Path copy failed'
+    Path_copy_failed:'Path copy failed',
+    Delete_data_with_poor_quality:"Delete data with poor quality"
 
 
   },

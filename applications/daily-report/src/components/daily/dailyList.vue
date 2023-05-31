@@ -117,17 +117,28 @@
           </span>
           <span v-if="scope.row.hasChildren && listType.name == 'dailyReview'">
             <el-button @click="handleClick(scope.row)" type="text" size="small">查看</el-button>
-            <el-link type="primary" v-if="scope.row.status == '未审核'" @click="pass(scope.row)">通过</el-link>
-            <el-link type="primary" v-if="scope.row.status == '未审核'" @click="noPass(scope.row)">不通过</el-link>
-            <el-link type="primary" v-if="(scope.row.status == '已审核' || scope.row.status == '审核不通过' || scope.row.status == '审核中') && !isEgo(scope.row)" @click="rePass(scope.row)">重新审核</el-link>
-            <span v-if="(scope.row.status == '已审核' || scope.row.status == '审核不通过' || scope.row.status == '审核中') && isEgo(scope.row)">
-              <el-link type="primary" @click="pass(scope.row)">通过</el-link>
-              <el-link type="primary" @click="noPass(scope.row)">不通过</el-link>
-              <el-tooltip v-if="scope.row.status == '审核不通过'" class="item" effect="dark" content="已被别的审核员置为未通过" placement="left">
-                <i class="el-icon-warning" style="color:#E6A23C"></i>
-              </el-tooltip>
+
+            <!-- 判断是不是审核人 -->
+            <span v-if="isEgo(scope.row).isReviewers">
+              <!-- 如果是审核人 -->
+              <!-- 判断自己是否审核过 -->
+              <span v-if="!isEgo(scope.row).review"> 
+                <!-- 未审核过 -->
+                <el-link type="primary" @click="pass(scope.row)">通过</el-link>
+                <el-link type="primary" @click="noPass(scope.row)">不通过</el-link>
+                
+                <el-tooltip v-if="isEgo(scope.row).isNoPass" class="item" effect="dark" :content="`已被审核员 ${isEgo(scope.row).noPassName.toString()} 置为不通过`" placement="left">
+                  <i class="el-icon-warning" style="color:#E6A23C"></i>
+                </el-tooltip>
+              </span>
+              <span v-if="isEgo(scope.row).review">
+                <!-- 审核过 -->
+                <el-link type="primary" v-if="(scope.row.status == '已审核' || scope.row.status == '审核不通过' || scope.row.status == '审核中' || scope.row.status == '审核通过')" @click="rePass(scope.row)">重新审核</el-link>
+                <el-tooltip v-if="isEgo(scope.row).isNoPass" class="item" effect="dark" :content="`已被审核员 ${isEgo(scope.row).noPassName.toString()} 置为不通过`" placement="left">
+                  <i class="el-icon-warning" style="color:#E6A23C"></i>
+                </el-tooltip>
+              </span>
             </span>
-            <el-link type="primary" v-if="scope.row.status == '审核通过'" @click="rePass(scope.row)">重新审核</el-link>
           </span>
         </template>
       </el-table-column>
@@ -186,23 +197,51 @@ export default {
     })
   },
   methods: {
+    // isNoPassNames(){
+
+    // },
     isEgo(row){
-      
       let idx;
+      let isNoPass = false
+      let noPassName = []
+      // 判断自己是否是审核人
       for(let i=0;i<row.reviewers.length;i++){
         if(row.reviewers[i] == Cookies.get('account')){
           idx = i
         }
       }
-
+     
+      for(let i=0;i<row.reviewstatus.length;i++){
+        if(row.reviewstatus[i] == -1){
+          isNoPass=true;
+          noPassName.push(row.reviewers[i])
+        }
+      }
+      
+      //如果是审核人
       if(idx !== null){
-        if(row.reviewstatus[idx] !== 1 || row.reviewstatus[idx] !== -1){
-          return true
+        // 判断自己是否审核过 未审核 false  审核过 true
+        if(row.reviewstatus[idx] == 0){
+          return {
+            isReviewers:true,
+            review:false,
+            isNoPass:isNoPass,
+            noPassName:noPassName
+          }
         }else{
-          return false
+          return {
+            isReviewers:true,
+            review:true,
+            isNoPass:isNoPass,
+            noPassName:noPassName
+          }
         }
       }else{
-        return false
+        //不是审核人
+        return {
+            isReviewers:false,
+            review:false
+          }
       }
       
     },
@@ -356,15 +395,31 @@ export default {
             index = i;
           }
         }
+
         if(index !== null){
           row.reviewstatus[index] = 1;
+          let status = ''
           let idx = row.reviewstatus.filter((item)=>{
             return item == 0
           })
+          let noPass = row.reviewstatus.filter((item)=>{
+            return item == -1
+          })
+
+          if(noPass.length > 0){
+            status = "审核不通过"
+          }else{
+            if(idx.length > 0){
+              status = "审核中"
+            }else{
+              status = "审核通过"
+            }
+          }
+
           this.$api['updateItem']('reports',row.id,{
             account:row.account,
             date:row.date,
-            status:idx > 0?"审核中":"审核通过",
+            status:status,
             reviewers:row.reviewers,
             reviewstatus:row.reviewstatus,
             department:row.department,

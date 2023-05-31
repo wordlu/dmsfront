@@ -54,7 +54,8 @@ export default {
     search:Object,
     statisticsData:Array,
     type:String,
-    activeProject:String
+    activeProject:String,
+    title:String
   },
   watch:{
     statisticsData: {
@@ -378,7 +379,7 @@ export default {
         .attr('class', 'title-label')
         .attr("dy", 13)
         .style("text-anchor", "start")
-        .text(this.activeProject?this.activeProject+'项目的工作量投入统计图(人维度)':'不同项目的工作量投入统计图(工作类型)')
+        .text(this.activeProject?this.activeProject+this.title:'不同项目的工作量投入统计图(工作类型)')
         .attr('fill', "Black")
         .attr('font-size', '18')
         .attr('font-weight', '580')

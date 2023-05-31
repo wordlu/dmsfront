@@ -21,8 +21,8 @@
           :label="item"
           width="180">
           <template slot-scope="scope">
-            <span>
-              {{ scope.row[item] }}
+            <span v-if="scope.row[item]">
+              {{ parseFloat(parseFloat(scope.row[item]).toFixed(1)) }}
             </span>
           </template>
         </el-table-column>
@@ -31,7 +31,10 @@
           fixed="right"
           width="180">
           <template slot-scope="scope">
-            {{ scope.row.total }}
+            <span v-if="scope.row.total">
+              {{ parseFloat(parseFloat(scope.row.total).toFixed(1)) }}
+            </span>
+            
           </template>
         </el-table-column>
       </el-table>
@@ -444,7 +447,11 @@ export default {
             if(d[2] < 5){
               return '';
             }else{
-              return d[2];
+              if(d[2]){
+                return parseFloat(parseFloat(d[2]).toFixed(1));
+              }else{
+                return ''
+              }
             }
           });
       }
@@ -455,7 +462,7 @@ export default {
         .attr('class', 'title-label')
         .attr("dy", 13)
         .style("text-anchor", "start")
-        .text(this.activeProject?this.activeProject+'项目的工作量投入统计图(项目维度)':'不同项目的工作量投入统计图(项目维度)')
+        .text(this.activeProject?this.activeProject+'项目的工作量投入统计图(人维度)':'不同项目的工作量投入统计图(项目维度)')
         .attr('fill', "Black")
         .attr('font-size', '18')
         .attr('font-weight', '580')
