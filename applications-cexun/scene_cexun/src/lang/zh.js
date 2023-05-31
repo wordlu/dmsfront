@@ -12,7 +12,6 @@ export default {
     RawDataPath:'源数据目录',
     CameraType:'摄像头类型',
     ObjectType:'物体类型',
-
     collect_date:'采集日期',
     start_time:'开始时间',
     end_time:'结束时间',

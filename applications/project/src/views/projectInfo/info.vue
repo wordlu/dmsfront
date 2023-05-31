@@ -1,0 +1,28 @@
+<template>
+  <div id="projectInfo">
+    <!-- 信息及图标展示部分 -->
+    <infoContainer />
+    <!-- 日志信息展示部分 -->
+    <logsContainer />
+  </div>
+</template>
+
+<script>
+import infoContainer from '@/components/projectInfo/infoContainer.vue';
+import logsContainer from '@/components/projectInfo/logsContainer.vue';
+export default {
+  components:{
+    infoContainer , logsContainer
+  }
+}
+</script>
+
+<style lang="scss">
+#projectInfo{
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  padding: 24px 24px 24px 0px;
+  display: flex;
+}
+</style>

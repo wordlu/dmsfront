@@ -1093,18 +1093,22 @@ export default {
         let options = {
           file_path:this.labelData.path_preprocess,
           data_source_system:"PRE_PROCESS",
-          trip_id:this.$route.params.id
+          trip_id:this.$route.params.id,
+          is_delete_poor_data:1
         }
-        re_register_file(options).then(res=>{
-          this.$confirm('删除无用的数据需要一定的时间,清耐心等待?', '提示', {
-            confirmButtonText: '确定',
-            showCancelButton:false,
-            type: 'warning'
+        this.$confirm('删除无用的数据需要一定的时间,清耐心等待?', '提示', {
+          confirmButtonText: '确定',
+          showCancelButton:false,
+          type: 'warning'
+        }).then(()=>{
+          re_register_file(options).then(res=>{
+            
+          }).catch(err=>{
+            this.loading = false
+            this.$message.error('删除失败,请联系额管理员查看具体信息');
           })
-        }).catch(err=>{
-          this.loading = false
-          this.$message.error('删除失败,请联系额管理员查看具体信息');
         })
+        
       }
     },
     deleteFileList(){
