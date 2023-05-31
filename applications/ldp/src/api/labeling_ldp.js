@@ -138,7 +138,7 @@ export function tripDetail_get_step_config(params){
   })
 }
 
-// 步骤
+// 步骤 todo?
 
 export function stepDetail(params){
   return request({
@@ -148,7 +148,31 @@ export function stepDetail(params){
   })
 }
 
-// /api/ld_labeling/step/
+
+
+
+// 获取小步骤 todo
+
+export function substepDetail(params){
+  return request({
+    url: `/api/ld_labeling/child_step/`,
+    method: 'GET',
+    params
+  })
+}
+
+// 小步骤详情
+export function child_step_file(params){
+  return request({
+    url: `/api/ld_labeling/child_step_file/${params.id}/`,
+    method: 'GET',
+    params
+  })
+}
+
+
+
+
 
 
 

@@ -1,6 +1,6 @@
 <template>
-  <div id="label">
-标注
+  <div id="fifterList">
+    批次文件列表
   </div>
 </template>
 
@@ -119,12 +119,7 @@ export default {
     }
   },
   created(){
-    return
 
-    tree_scene_info().then(res=>{
-    }).catch(err=>{
-      console.log(err)
-    })
 
   },
   methods:{

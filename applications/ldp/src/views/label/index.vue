@@ -1,5 +1,5 @@
 <template>
-  <div id="label">
+  <div id="label_file_list">
     <el-card class="box-card" style="margin-bottom:5px">
       <div slot="header" style="color:#303313;font-size:14px">
         批次文件列表
@@ -94,21 +94,21 @@
         <el-table-column v-for="item in batch_trip_configData" prop="project_number" :label="item.display+''" width="120">
           <template slot-scope="scope">
             <span v-if="checked2status">
-              {{scope.row.step_trip[item.value]?scope.row.step_trip[item.value].manager_name:''}}<br />
+              {{scope.row[item.value]?scope.row[item.value].manager_name:''}}<br />
             </span>
 
             <span v-if="checked2date">
-              下发：{{scope.row.step_trip[item.value]?scope.row.step_trip[item.value].issued_date:'暂无数据'}}<br />
-            期待：{{scope.row.step_trip[item.value]?scope.row.step_trip[item.value].expect_delivery_date:'暂无数据'}}<br />
-            完成{{scope.row.step_trip[item.value]?scope.row.step_trip[item.value].actual_delivery_date:'暂无数据'}}<br />
-            工时：{{scope.row.step_trip[item.value]?scope.row.step_trip[item.value].total_work_seconds:'暂无数据'}}<br />
+              下发：{{scope.row[item.value]?scope.row[item.value].issued_date:'暂无数据'}}<br />
+            期待：{{scope.row[item.value]?scope.row[item.value].expect_delivery_date:'暂无数据'}}<br />
+            完成{{scope.row[item.value]?scope.row[item.value].actual_delivery_date:'暂无数据'}}<br />
+            工时：{{scope.row[item.value]?scope.row[item.value].total_work_seconds:'暂无数据'}}<br />
             </span>
 
             <span v-if="checked2jira">
-              Jira:{{scope.row.step_trip[item.value]?scope.row.step_trip[item.value].jira_name:'暂无数据'}}<br />
-            Error:{{scope.row.step_trip[item.value]?scope.row.step_trip[item.value].Error_FILE:'暂无数据'}}<br /></span>
+              Jira:{{scope.row[item.value]?scope.row[item.value].jira_name:'暂无数据'}}<br />
+            Error:{{scope.row[item.value]?scope.row[item.value].Error_FILE:'暂无数据'}}<br /></span>
             <span v-if="checked2status">
-              <span @click="" v-if="scope.row.step_trip[item.value]&&scope.row.step_trip[item.value].status_display"><el-button type="text">{{ scope.row.step_trip[item.value]?scope.row.step_trip[item.value].status_display:'null'  }}</el-button></span>
+              <span @click="" v-if="scope.row[item.value]&&scope.row[item.value].status_display"><el-button type="text">{{ scope.row[item.value]?scope.row[item.value].status_display:'null'  }}</el-button></span>
             </span>
           </template>
         </el-table-column>
@@ -116,14 +116,14 @@
         <!-- 接口 -->
         <!-- <el-table-column v-if="item in batch_trip_configData" prop="project_number" label="预处理" width="120">
           <template slot-scope="scope">
-            {{scope.row.step_trip.pretreatment?scope.row.step_trip.pretreatment.manager_name:'暂无数据'}}<br />
-            下发：{{scope.row.step_trip.pretreatment?scope.row.step_trip.pretreatment.issued_date:'暂无下发数据'}}<br />
-            期待：{{scope.row.step_trip.pretreatment?scope.row.step_trip.pretreatment.expect_delivery_date:'暂无期待数据'}}<br />
-            完成{{scope.row.step_trip.pretreatment?scope.row.step_trip.pretreatment.actual_delivery_date:'暂无完成数据'}}<br />
-            工时：{{scope.row.step_trip.pretreatment?scope.row.step_trip.pretreatment.total_work_seconds:'暂无工时数据'}}<br />
-            Jira:{{scope.row.step_trip.pretreatment?scope.row.step_trip.pretreatment.jira_name:'null'}}<br />
-            Error:{{scope.row.step_trip.pretreatment?scope.row.step_trip.pretreatment.Error_FILE:'null'}}<br />
-            <span @click="" v-if="scope.row.step_trip.pretreatment&&scope.row.step_trip.pretreatment.status_display"><el-button type="text">{{ scope.row.step_trip.pretreatment?scope.row.step_trip.pretreatment.status_display:'null'  }}</el-button></span>
+            {{scope.row.pretreatment?scope.row.pretreatment.manager_name:'暂无数据'}}<br />
+            下发：{{scope.row.pretreatment?scope.row.pretreatment.issued_date:'暂无下发数据'}}<br />
+            期待：{{scope.row.pretreatment?scope.row.pretreatment.expect_delivery_date:'暂无期待数据'}}<br />
+            完成{{scope.row.pretreatment?scope.row.pretreatment.actual_delivery_date:'暂无完成数据'}}<br />
+            工时：{{scope.row.pretreatment?scope.row.pretreatment.total_work_seconds:'暂无工时数据'}}<br />
+            Jira:{{scope.row.pretreatment?scope.row.pretreatment.jira_name:'null'}}<br />
+            Error:{{scope.row.pretreatment?scope.row.pretreatment.Error_FILE:'null'}}<br />
+            <span @click="" v-if="scope.row.pretreatment&&scope.row.pretreatment.status_display"><el-button type="text">{{ scope.row.pretreatment?scope.row.pretreatment.status_display:'null'  }}</el-button></span>
           </template>
         </el-table-column> -->
 
