@@ -55,8 +55,8 @@
     </el-card>
     <el-card class="box-card" style="margin-bottom:5px">
       <el-button type="primary" size="mini" @click="add_databatches()">新建批次</el-button>
-      <el-button type="primary" size="mini" @click="">导出批次csv</el-button>
-      <el-button type="primary" size="mini" @click="">重新统计Trips.csv</el-button>
+      <el-button type="primary" size="mini" @click="ex_patch()">导出批次csv</el-button>
+      <el-button type="primary" size="mini" @click="exportTrip()">重新统计Trips.csv</el-button>
       <el-button type="primary" size="mini" @click="">导出文件csv</el-button>
       <div style="margin-bottom:5px"></div>
       <!-- 表格 -->
@@ -210,7 +210,8 @@
 
 <script>
 // import labelingTable from './components/labelingTable.vue'
-import { customers, projects, databatches, post_databatches,projects_update ,get_user} from '@/api/labeling_ldp'
+import { customers, projects, databatches, post_databatches,projects_update ,get_user,downLoad_batch,downLoad_Trips} from '@/api/labeling_ldp'
+import { saveAs } from 'file-saver';
 
 export default {
   components: {
@@ -269,6 +270,41 @@ export default {
 
   },
   methods: {
+    // 导出批次
+    ex_patch(){
+      let params={
+        'sort':'-id',
+        'format':'xlsx'
+      }
+      downLoad_batch(params)
+      .then((response) => {
+        console.log(response,'blob');
+        const filename = 'example.xlsx'; // 保存文件的名称
+        saveAs(response, filename); // 使用file-saver库保存文件
+      })
+
+
+    },
+    //导出trip
+    exportTrip(){
+
+      let params={
+          'data_batches':1,
+          // 'step':this.change_buzou,
+          // 'step_status':this.change_status
+          'format':'xlsx'
+        }
+
+      downLoad_Trips(params)
+      .then((response) => {
+        console.log(response,'blob');
+        const filename = 'example.xlsx'; // 保存文件的名称
+        saveAs(response, filename); // 使用file-saver库保存文件
+      })
+      .catch((error) => {
+        console.error('下载失败', error);
+      });
+    },
     searchUser(email){
       get_user({'email':email}).then(res => {
         console.log(res,'user');

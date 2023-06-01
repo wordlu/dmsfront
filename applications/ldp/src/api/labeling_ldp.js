@@ -172,6 +172,30 @@ export function child_step_file(params){
 
 
 
+// 下载批次
+export function downLoad_batch(params){
+  return request({
+    url: `/api/ld_labeling/databatches/`,
+    method: 'GET',
+    responseType: 'blob',
+    params
+  })
+}
+
+// 下载TRips
+export function downLoad_Trips(params){
+  return request({
+    url: `/api/ld_labeling/trip/`,
+    method: 'GET',
+    responseType: 'blob',
+    params
+  })
+}
+
+
+
+
+
 
 
 
