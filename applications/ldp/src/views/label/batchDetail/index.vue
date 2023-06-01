@@ -176,7 +176,7 @@
       </table>
 
 
-      <el-button type="success" size="mini" @click="">创建</el-button>
+      <el-button type="success" size="mini" @click="add_trip()">创建</el-button>
       <el-button type="success" size="mini" @click="">批量下发</el-button>
       <el-button type="success" size="mini" @click="">批量编辑状态</el-button>
       <el-button type="primary" size="mini" @click="">导出跨Trip文件进度表</el-button>
@@ -195,7 +195,7 @@
         </el-table-column>
         <el-table-column prop="project_number" label="Trip短名" width="120">
           <template slot-scope="scope">
-            <!-- <span @click="goDetail(scope.row)"><el-button type="text">{{ scope.row.id }}</el-button></span> -->
+
             <span v-for="(item, index) in scope.row.mask_short_name">
               <span v-if="item.type == 'h'" style="color: red;">{{ item.word }}</span>
               <span v-else>{{ item.word }}</span>
@@ -204,7 +204,7 @@
         </el-table-column>
         <el-table-column prop="project_number" label="基本信息" width="120">
           <template slot-scope="scope">
-            <!-- <span @click="goDetail(scope.row)"><el-button type="text">{{ scope.row.id }}</el-button></span> -->
+
             {{ formattedTime(scope.row.total_seconds) }}
             <br />
             {{ scope.row.total_frames }}帧
@@ -367,7 +367,7 @@
 
 <script>
 // import labelingTable from './components/labelingTable.vue'
-import {customers,get_user,get_one_databatches_detail,edit_one_databatches_detail,databatches ,get_trip_from_databatches ,batch_trip_config} from '@/api/labeling_ldp.js'
+import {customers,get_user,get_one_databatches_detail,edit_one_databatches_detail,databatches ,get_trip_from_databatches ,batch_trip_config,substepDetail,add_trips} from '@/api/labeling_ldp.js'
 
 // import { post_databatches } from '@/api/labeling_ldp'
 
@@ -464,6 +464,32 @@ export default {
 
   },
   methods: {
+    // 新建trip
+    add_trip() {
+      console.log(this.project_id);
+      add_trips({
+        data_batches:this.project_id,
+        name:null,
+      }).then(res => {
+        console.log(res, 'trip');
+        // this.project_detail = res.results[0]
+        // this.get_databatches()
+
+        this.goDetail(res)
+
+      }).catch(err => {
+        console.log(err)
+      })
+    },
+    get_child_step(){
+      substepDetail().then(res => {
+        console.log(res,'user');
+        this.user_options = res.data
+
+      }).catch(err => {
+        console.log(err)
+      })
+    },
     // 秒转化时间
     formattedTime(seconds) {
       // const seconds = this.timeInSeconds;
@@ -536,22 +562,6 @@ export default {
           return false;
         }
       });
-    },
-    // 新建批次
-    add_databatches() {
-      post_databatches({
-        project:this.project_detail.id,
-        name:null,
-      }).then(res => {
-        console.log(res, '批次');
-        // this.project_detail = res.results[0]
-        this.get_databatches()
-
-        this.goDetail(res)
-
-      }).catch(err => {
-        console.log(err)
-      })
     },
     // 星期
     getWeekNumber(dateString) {

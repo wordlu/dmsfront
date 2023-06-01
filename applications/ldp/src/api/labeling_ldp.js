@@ -118,6 +118,15 @@ export function tripList(params){
   })
 }
 
+// 新建trip
+export function add_trips(data){
+  return request({
+    url: `/api/ld_labeling/trip/`,
+    method: 'POST',
+    data
+  })
+}
+
 
 // 获取trip详情
 export function tripDetail(params){
