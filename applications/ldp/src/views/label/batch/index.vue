@@ -288,7 +288,9 @@ export default {
     ex_patch(){
       let params={
         'sort':'-id',
-        'format':'xlsx'
+        'format':'xlsx',
+        'project':this.project_detail.id,
+
       }
       downLoad_batch(params)
       .then((response) => {
@@ -303,7 +305,7 @@ export default {
     exportTrip(){
 
       let params={
-          'data_batches':1,
+          'project':this.project_detail.id,
           // 'step':this.change_buzou,
           // 'step_status':this.change_status
           'format':'xlsx'
