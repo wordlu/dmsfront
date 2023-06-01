@@ -270,6 +270,20 @@ export default {
 
   },
   methods: {
+    // 当前时间
+    getTimeValue(){
+      const currentDate = new Date();
+      const year = currentDate.getFullYear();
+      const month = currentDate.getMonth() + 1; // 月份从 0 开始，所以要加 1
+      const day = currentDate.getDate();
+      const hours = currentDate.getHours();
+      const minutes = currentDate.getMinutes();
+      const seconds = currentDate.getSeconds();
+
+      const formattedTime = `${year}-${month}-${day} ${hours}_${minutes}_${seconds}`;
+      console.log(formattedTime);
+      return formattedTime
+    },
     // 导出批次
     ex_patch(){
       let params={
@@ -279,7 +293,7 @@ export default {
       downLoad_batch(params)
       .then((response) => {
         console.log(response,'blob');
-        const filename = 'example.xlsx'; // 保存文件的名称
+        const filename = '批次-'+this.getTimeValue()+'-.xlsx'; // 保存文件的名称
         saveAs(response, filename); // 使用file-saver库保存文件
       })
 
@@ -298,7 +312,7 @@ export default {
       downLoad_Trips(params)
       .then((response) => {
         console.log(response,'blob');
-        const filename = 'example.xlsx'; // 保存文件的名称
+        const filename = 'trip-'+this.getTimeValue()+'-.xlsx'; // 保存文件的名称
         saveAs(response, filename); // 使用file-saver库保存文件
       })
       .catch((error) => {
