@@ -66,6 +66,9 @@ export function edit_one_databatches_detail(data){
 }
 
 
+
+
+
 // 获取用户
 export function get_user(params){
   return request({
@@ -89,7 +92,7 @@ export function get_trip_from_databatches(params){
 // /api/ld_labeling/databatches/{id}/step_list/
 
 
-//获取步骤配置 批次trip
+//获取步骤配置 批次
 export function batch_trip_config(params){
   return request({
     url: `/api/ld_labeling/databatches/${params.id}/step_list/`,
@@ -98,6 +101,7 @@ export function batch_trip_config(params){
   })
 }
 
+// /api/ld_labeling/databatches/{id}/step_status_list/
 
 
 //获取步骤配置 trip
@@ -200,6 +204,26 @@ export function downLoad_Trips(params){
     params
   })
 }
+
+
+
+// 2023 新增获取公司接口
+export function getCompanys() {
+  return request({
+    url: '/api/ld_user/companys',
+    method: 'GET'
+  })
+}
+
+export function issued_trips(data) {
+  return request({
+    url: `/api/ld_labeling/databatches/${data.patches_id}/issued_trips/`,
+    method: 'PUT',
+    data
+  })
+}
+
+
 
 
 

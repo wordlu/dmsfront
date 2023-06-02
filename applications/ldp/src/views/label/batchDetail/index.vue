@@ -150,10 +150,10 @@
               <td>大步骤</td>
               <td>
                 <el-select filterable v-model="change_buzou" style="width:160px" @change="get_tripList()">
-                <el-option label="全部" value=""></el-option>
-                <!-- <el-option label="全部" value="all"></el-option> -->
-                <el-option  v-for="item in batch_trip_configData" :label="item.display" :value="item.value"></el-option>
-              </el-select>
+                  <el-option label="全部" value=""></el-option>
+                  <!-- <el-option label="全部" value="all"></el-option> -->
+                  <el-option  v-for="item in batch_trip_configData" :label="item.display" :value="item.value"></el-option>
+                </el-select>
               </td>
               <td>状态筛选</td>
               <td>
@@ -177,14 +177,14 @@
 
 
       <el-button type="success" size="mini" @click="add_trip()">创建</el-button>
-      <el-button type="success" size="mini" @click="">批量下发</el-button>
+      <el-button type="success" size="mini" @click="BatchDelivery_edit()">批量下发</el-button>
       <el-button type="success" size="mini" @click="">批量编辑状态</el-button>
       <el-button type="primary" size="mini" @click="">导出跨Trip文件进度表</el-button>
         <!-- <br /> -->
       <el-button type="danger" size="mini" @click="">注册</el-button>
 
       <!-- table -->
-      <el-table ref="tripListData" :data="tripListData" tooltip-effect="dark" border style="width: 100%;margin-top:10px" >
+      <el-table ref="tripListData" :data="tripListData" tooltip-effect="dark" border style="width: 100%;margin-top:10px"  @selection-change="handleSelectionChange">
         <!-- 是否选中 -->
         <el-table-column type="selection" width="55">
         </el-table-column>
@@ -236,34 +236,34 @@
         </el-table-column>
       </el-table>
     </el-card>
-      <!-- 编辑 -->
-      <el-dialog title="编辑" :visible.sync="createTask.dialogVisible" width="650px">
-          <el-form :model="ruleForm"  ref="ruleForm" label-width="140px" class="demo-ruleForm"
+    <!-- 编辑 -->
+    <el-dialog title="编辑" :visible.sync=" createTask.dialogVisible " width="650px">
+        <el-form :model=" ruleForm "  ref="ruleForm" label-width="140px" class="demo-ruleForm"
             style="width: 600px">
 
-            <span v-if="istop">
+            <span v-if=" istop ">
                 <el-form-item label="总包负责人">
                 <el-select
-                  v-model="ruleForm.contracted_manager_id"
+                  v-model=" ruleForm.contracted_manager_id "
                   filterable
                   remote
                   placeholder="请输入邮箱"
-                  :remote-method="searchUser">
+                  :remote-method=" searchUser ">
                   <el-option
-                    v-for="item in user_options"
-                    :key="item.id"
-                    :label="item.name"
-                    :value="item.id">
+                    v-for="  item   in   user_options  "
+                    :key=" item.id "
+                    :label=" item.name "
+                    :value=" item.id ">
                   </el-option>
                 </el-select>
               </el-form-item>
 
               <el-form-item label="批次名称" prop="name">
-                <el-input v-model="ruleForm.name"></el-input>
+                <el-input v-model=" ruleForm.name "></el-input>
               </el-form-item>
 
               <el-form-item label="批次状态" prop="status">
-                <el-select v-model="ruleForm.status" style="width:480px">
+                <el-select v-model=" ruleForm.status " style="width:480px">
                   <el-option label="已创建" value="Created"> </el-option>
                   <el-option label="进行中" value="Processing"> </el-option>
                   <el-option label="已完成" value="Finished"> </el-option>
@@ -274,14 +274,14 @@
               </el-form-item>
 
               <el-form-item label="客户名称" >
-                <el-select v-model="ruleForm.customer" style="width:480px">
-                  <el-option v-for="item in customersData" :label="item.short_name" :value="item.id"> </el-option>
+                <el-select v-model=" ruleForm.customer " style="width:480px">
+                  <el-option v-for="  item   in   customersData  " :label=" item.short_name " :value=" item.id "> </el-option>
                 </el-select>
               </el-form-item>
 
               <el-form-item label="总包接收日期" prop="start_date">
                 <el-date-picker
-                  v-model="ruleForm.contracted_receive_date"
+                  v-model=" ruleForm.contracted_receive_date "
                   type="date"
                   placeholder="选择开始时间"
                   value-format="yyyy-MM-dd">
@@ -290,7 +290,7 @@
 
               <el-form-item label="总包交付日期" prop="start_date">
                 <el-date-picker
-                  v-model="ruleForm.contracted_delivery_date"
+                  v-model=" ruleForm.contracted_delivery_date "
                   type="date"
                   placeholder="选择开始时间"
                   value-format="yyyy-MM-dd">
@@ -298,20 +298,20 @@
               </el-form-item>
 
               <el-form-item label="标注标准" >
-                <el-input v-model="ruleForm.label_standard"></el-input>
+                <el-input v-model=" ruleForm.label_standard "></el-input>
               </el-form-item>
 
               <el-form-item label="标注内容">
-                <el-input v-model="ruleForm.label_content"></el-input>
+                <el-input v-model=" ruleForm.label_content "></el-input>
               </el-form-item>
 
               <el-form-item label="交付批次名">
-                <el-input v-model="ruleForm.delivery_batch_name"></el-input>
+                <el-input v-model=" ruleForm.delivery_batch_name "></el-input>
               </el-form-item>
 
               <el-form-item label="数据提供日期" >
                 <el-date-picker
-                  v-model="ruleForm.data_delivery_date"
+                  v-model=" ruleForm.data_delivery_date "
                   type="date"
                   placeholder="选择开始时间"
                   value-format="yyyy-MM-dd">
@@ -319,7 +319,7 @@
               </el-form-item>
               <el-form-item label="数据提交日期" prop="end_date">
                 <el-date-picker
-                  v-model="ruleForm.expect_delivery_date"
+                  v-model=" ruleForm.expect_delivery_date "
                   type="date"
                   placeholder="选择结束时间"
                   value-format="yyyy-MM-dd">
@@ -329,45 +329,100 @@
 
 
               <el-form-item label="原始数据原始根目录" >
-                <el-input v-model="ruleForm.raw_data_init_dir"></el-input>
+                <el-input v-model=" ruleForm.raw_data_init_dir "></el-input>
               </el-form-item>
 
               <el-form-item label="原始数据下载根目录" >
-                <el-input v-model="ruleForm.raw_data_download_dir"></el-input>
+                <el-input v-model=" ruleForm.raw_data_download_dir "></el-input>
               </el-form-item>
 
               <el-form-item label="交付数据根目录" >
-                <el-input v-model="ruleForm.delivery_data_dir"></el-input>
+                <el-input v-model=" ruleForm.delivery_data_dir "></el-input>
               </el-form-item>
             </span>
-            <span v-if="!istop">
+            <span v-if=" !istop ">
               <el-form-item label="Trip短名掩码" >
-                <el-input v-model="ruleForm.trip_mask"></el-input>
+                <el-input v-model=" ruleForm.trip_mask "></el-input>
               </el-form-item>
 
               <el-form-item label="文件短名掩码" >
-                <el-input v-model="ruleForm.file_mask"></el-input>
+                <el-input v-model=" ruleForm.file_mask "></el-input>
               </el-form-item>
             </span>
+        </el-form>
+        <!-- 表单结束 -->
+        <span slot="footer" class="dialog-footer">
+          <el-button @click=" cancelsub ">取 消</el-button>
+          <el-button type="primary" @click=" submitForm('ruleForm') ">确 定</el-button>
+        </span>
+    </el-dialog>
+
+    <!-- 批量下发TRIP -->
+    <el-dialog title="批量下发TRIP" :visible.sync=" BatchDelivery.dialogVisible " width="650px">
+        <el-form :model="BatchDelivery_ruleForm "  ref="BatchDelivery_ruleForm" label-width="120px" class="demo-ruleForm"
+            style="width: 600px">
+              <el-form-item label="大步骤" >
+                <el-select filterable v-model="BatchDelivery_ruleForm.key" style="width:160px" >
+                  <el-option  v-for="item in batch_trip_configData" :label="item.display" :value="item.value"></el-option>
+                </el-select>
+              </el-form-item>
+              <el-form-item label="分包公司" >
+                <el-select filterable multiple v-model="BatchDelivery_ruleForm.issued_company" style="width:160px" >
+                  <el-option  v-for="item in companyListData" :label="item.short_name" :value="item.id"></el-option>
+                </el-select>
+              </el-form-item>
+              <el-form-item label="组长" >
+                <el-select
+                  v-model=" BatchDelivery_ruleForm.manager_id "
+                  filterable
+                  remote
+                  placeholder="请输入邮箱"
+                  :remote-method=" searchUser ">
+                  <el-option
+                    v-for="  item   in   user_options  "
+                    :key=" item.id "
+                    :label=" item.name "
+                    :value=" item.id ">
+                  </el-option>
+                </el-select>
+              </el-form-item>
+              <el-form-item label="下发日期" >
+                <el-date-picker
+                  v-model=" BatchDelivery_ruleForm.issued_date "
+                  type="date"
+                  placeholder="选择开始时间"
+                  value-format="yyyy-MM-dd">
+                </el-date-picker>
+              </el-form-item>
+
+              <el-form-item label="期待日期" >
+                <el-date-picker
+                  v-model=" BatchDelivery_ruleForm.expect_delivery_date "
+                  type="date"
+                  placeholder="选择开始时间"
+                  value-format="yyyy-MM-dd">
+                </el-date-picker>
+              </el-form-item>
+              <el-form-item label="下发根目录" >
+                <el-input v-model=" BatchDelivery_ruleForm.issued_dir "></el-input>
+              </el-form-item>
+              <el-checkbox v-model="BatchDelivery_ruleForm.overwrite">强制覆盖已有的下发信息</el-checkbox>
 
 
-
-
-
-          </el-form>
-          <!-- 表单结束 -->
-          <span slot="footer" class="dialog-footer">
-            <el-button @click="cancelsub">取 消</el-button>
-            <el-button type="primary" @click="submitForm('ruleForm')">确 定</el-button>
-          </span>
-        </el-dialog>
+        </el-form>
+        <!-- 表单结束 -->
+        <span slot="footer" class="dialog-footer">
+          <el-button @click="BatchDelivery_ruleForm_cancelsub">取 消</el-button>
+          <el-button type="primary" @click=" BatchDelivery_submitForm('BatchDelivery_ruleForm') ">确 定</el-button>
+        </span>
+    </el-dialog>
 
   </div>
 </template>
 
 <script>
 // import labelingTable from './components/labelingTable.vue'
-import {customers,get_user,get_one_databatches_detail,edit_one_databatches_detail,databatches ,get_trip_from_databatches ,batch_trip_config,substepDetail,add_trips} from '@/api/labeling_ldp.js'
+import {customers,get_user,get_one_databatches_detail,edit_one_databatches_detail,databatches ,get_trip_from_databatches ,batch_trip_config,substepDetail,add_trips,getCompanys,issued_trips} from '@/api/labeling_ldp.js'
 
 // import { post_databatches } from '@/api/labeling_ldp'
 
@@ -386,7 +441,14 @@ export default {
       createTask: {
         dialogVisible: false,//新建
       },
+       // 批量下发trip
+      BatchDelivery: {
+        dialogVisible: false,//新建
+      },
       ruleForm: {
+        // customer:'',
+      },
+      BatchDelivery_ruleForm: {
         // customer:'',
       },
       istop:true,//上半部分编辑
@@ -396,7 +458,7 @@ export default {
       checked2status:true,
       checked2date:false,
       checked2jira:false,
-      project_id: '',
+      patches_id: '',
       data: [],
       databatches_detail: {},
       databatchesData:[],
@@ -432,6 +494,8 @@ export default {
           "display": "被退回"
         }
       ],
+      companyListData:[],
+      multipleSelection:[]
 
     }
   },
@@ -456,19 +520,39 @@ export default {
     }
   },
   created() {
+    this.getCompanyList()
     this.get_customers()
     this.searchUser()
 
     this.init_id()//初始化id
 
 
+
+
   },
   methods: {
+    handleSelectionChange(val) {
+        this.multipleSelection = val.map(item => item.id);
+        // console.log(this.multipleSelection,'选择');
+        // this.selectedIds = val.map(item => item.id);
+        // console.log(this.multipleSelection, val.map(item => item.id),'选择');
+      },
+     // 获取公司信息列表
+    getCompanyList(){
+      getCompanys().then(res=>{
+        // alert(1)
+        console.log(res,'获取公司信息列表')
+        this.companyListData = res.data
+      }).catch(err=>{
+        // alert(2)
+        console.log(err)
+      })
+    },
     // 新建trip
     add_trip() {
-      console.log(this.project_id);
+      console.log(this.patches_id);
       add_trips({
-        data_batches:this.project_id,
+        data_batches:this.patches_id,
         name:null,
       }).then(res => {
         console.log(res, 'trip');
@@ -529,9 +613,30 @@ export default {
       // this.init_handle(this.ruleForm.id)
 
     },
+    BatchDelivery_ruleForm_cancelsub(){
+      // alert(1)
+      this.BatchDelivery.dialogVisible = false
+
+    },
+
     edit() {
       // 编辑  写入数据
       this.createTask.dialogVisible = true
+    },
+    //批量下发
+    BatchDelivery_edit() {
+      if (this.multipleSelection.length<1) {
+        this.$message('请选择Trip');
+        return
+      }
+
+      // 批量
+      this.BatchDelivery.dialogVisible = true
+
+
+      this.BatchDelivery_ruleForm.patches_id = this.patches_id||this.ruleForm.id
+      this.BatchDelivery_ruleForm.trip_ids = this.multipleSelection
+
     },
     // 编辑模块
     submitForm(formName) {
@@ -563,6 +668,38 @@ export default {
         }
       });
     },
+    // 批量下发
+    BatchDelivery_submitForm(formName) {
+      this.$refs[formName].validate(valid => {
+        if (valid) {
+
+          issued_trips(this.BatchDelivery_ruleForm)
+            .then(res => {
+              this.$message({
+                message: '批量下发成功',
+                type: 'success'
+              });
+              // 刷新列表页
+              this.BatchDelivery.dialogVisible = false;
+
+              // this.init_handle(this.ruleForm.id)
+            })
+            .catch(err => {
+              this.$message({
+                message: err.error_message,
+                type: 'error'
+              });
+
+              console.log(err);
+              // this.getList()
+            });
+        } else {
+          console.log("error submit!!");
+          return false;
+        }
+      });
+    },
+    //
     // 星期
     getWeekNumber(dateString) {
       if (dateString) {
@@ -609,7 +746,7 @@ export default {
       }
       // 获取路由中传递的参数
       const id = this.$route.params.id ? this.$route.params.id : cookie_id;
-      this.project_id = id
+      this.patches_id = id
       console.log(id); // 输出路由传递的 id 值
       // alert(id)
       if (id) {
@@ -663,9 +800,9 @@ export default {
     },
     //获取列表
     get_tripList(id) {
-
+      this.patches_id = id
       let params={
-          'data_batches': id||this.project_id,
+          'data_batches': id||this.patches_id,
           'step':this.change_buzou,
           'step_status':this.change_status
         }
