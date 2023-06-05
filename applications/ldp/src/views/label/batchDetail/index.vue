@@ -392,6 +392,7 @@
                   placeholder="选择开始时间"
                   value-format="yyyy-MM-dd">
                 </el-date-picker>
+                {{ getWeekNumber(BatchDelivery_ruleForm.issued_date) }}
               </el-form-item>
 
               <el-form-item label="期待日期" >
@@ -401,6 +402,7 @@
                   placeholder="选择开始时间"
                   value-format="yyyy-MM-dd">
                 </el-date-picker>
+                {{ getWeekNumber(BatchDelivery_ruleForm.expect_delivery_date) }}
               </el-form-item>
               <el-form-item label="下发根目录" >
                 <el-input v-model=" BatchDelivery_ruleForm.issued_dir "></el-input>
@@ -436,6 +438,7 @@
                   type="date"
                   placeholder="选择时间"
                   value-format="yyyy-MM-dd">
+                  {{ getWeekNumber(update_step_status_ruleForm.status_update) }}
                 </el-date-picker>
               </el-form-item>
               <el-checkbox v-model="update_step_status_ruleForm.overwrite">强制覆盖已有的信息</el-checkbox>
@@ -482,6 +485,8 @@ export default {
     // labelingDialog
   },
   data() {
+    const currentDate = moment(); // 使用moment获取当前日期
+    const nextDay = moment(currentDate).add(1, 'day'); // 使用moment增加一天
     return {
        // 编辑模块
       createTask: {
@@ -502,12 +507,17 @@ export default {
       },
       // 批量下发
       BatchDelivery_ruleForm: {
+        issued_date:currentDate.format('YYYY-MM-DD'), // 格式化日期为 "YYYY-MM-DD
+        expect_delivery_date:nextDay.format('YYYY-MM-DD'), // 格式化日期为 "YYYY-MM-DD
         // customer:'',
       },
       //批量编辑大步骤
       update_step_status_ruleForm: {
         // customer:'',
-        status:''
+        status:'',
+        overwrite:false,
+        ignore_child_step:false,
+        status_update:currentDate.format('YYYY-MM-DD'), // 格式化日期为 "YYYY-MM-DD
       },
       step_status_list: [],
 
@@ -733,6 +743,7 @@ export default {
               this.BatchDelivery.dialogVisible = false;
 
               // this.init_handle(this.ruleForm.id)
+              this.get_tripList()
             })
             .catch(err => {
               this.$message({
@@ -791,6 +802,7 @@ export default {
                 type: 'success'
               });
               // 刷新列表页
+              this.get_tripList()
               this.BatchDelivery_edit.dialogVisible = false;
               // this.init_handle(this.ruleForm.id)
             })
