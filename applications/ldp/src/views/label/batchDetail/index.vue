@@ -175,10 +175,9 @@
             </tr>
       </table>
 
-
       <el-button type="success" size="mini" @click="add_trip()">创建</el-button>
-      <el-button type="success" size="mini" @click="BatchDelivery_edit()">批量下发</el-button>
-      <el-button type="success" size="mini" @click="">批量编辑状态</el-button>
+      <el-button type="success" size="mini" @click="BatchDelivery_trip()">批量下发</el-button>
+      <el-button type="success" size="mini" @click="BatchDelivery_update_step_status()">批量编辑状态</el-button>
       <el-button type="primary" size="mini" @click="">导出跨Trip文件进度表</el-button>
         <!-- <br /> -->
       <el-button type="danger" size="mini" @click="">注册</el-button>
@@ -416,13 +415,60 @@
           <el-button type="primary" @click=" BatchDelivery_submitForm('BatchDelivery_ruleForm') ">确 定</el-button>
         </span>
     </el-dialog>
+    <!-- 批量 编辑大步骤 -->
+    <el-dialog title="批量编辑大步骤状态" :visible.sync=" BatchDelivery_edit.dialogVisible " width="650px">
+        <el-form :model="update_step_status_ruleForm "  ref="update_step_status_ruleForm" label-width="120px" class="demo-ruleForm"
+            style="width: 600px">
+              <el-form-item label="大步骤" >
+                <el-select filterable v-model="update_step_status_ruleForm.key" style="width:160px" @change="getStatus()">
+                  <el-option  v-for="item in batch_trip_configData"  :label="item.display" :value="item.value"></el-option>
+                </el-select>
+              </el-form-item>
+              <el-form-item label="状态" >
+                <el-select filterable v-model="update_step_status_ruleForm.status" style="width:160px" >
+                  <el-option  v-for="item in step_status_list"  :label="item.display" :value="item.value"></el-option>
+                </el-select>
+              </el-form-item>
+
+              <el-form-item label="状态日期" >
+                <el-date-picker
+                  v-model=" update_step_status_ruleForm.status_update "
+                  type="date"
+                  placeholder="选择时间"
+                  value-format="yyyy-MM-dd">
+                </el-date-picker>
+              </el-form-item>
+              <el-checkbox v-model="update_step_status_ruleForm.overwrite">强制覆盖已有的信息</el-checkbox>
+              <el-checkbox v-model="update_step_status_ruleForm.ignore_child_step">强制忽略子步骤完成情况检查</el-checkbox>
+
+
+        </el-form>
+        <!-- 表单结束 -->
+        <span slot="footer" class="dialog-footer">
+          <el-button @click="update_step_status_cancelsub">取 消</el-button>
+          <el-button type="primary" @click=" update_step_status_submitForm('update_step_status_ruleForm') ">确 定</el-button>
+        </span>
+    </el-dialog>
 
   </div>
 </template>
 
 <script>
 // import labelingTable from './components/labelingTable.vue'
-import {customers,get_user,get_one_databatches_detail,edit_one_databatches_detail,databatches ,get_trip_from_databatches ,batch_trip_config,substepDetail,add_trips,getCompanys,issued_trips} from '@/api/labeling_ldp.js'
+import {
+  customers, get_user,
+  get_one_databatches_detail,
+  edit_one_databatches_detail,
+  databatches,
+  get_trip_from_databatches,
+  batch_trip_config,
+  substepDetail,
+  add_trips,
+  getCompanys,
+  issued_trips,
+  update_step_status,
+  step_status_list
+} from '@/api/labeling_ldp.js'
 
 // import { post_databatches } from '@/api/labeling_ldp'
 
@@ -439,18 +485,32 @@ export default {
     return {
        // 编辑模块
       createTask: {
-        dialogVisible: false,//新建
+        dialogVisible: false,
       },
        // 批量下发trip
       BatchDelivery: {
-        dialogVisible: false,//新建
+        dialogVisible: false,
       },
+      //批量编辑
+      BatchDelivery_edit: {
+        dialogVisible: false,
+      },
+
+      //编辑
       ruleForm: {
         // customer:'',
       },
+      // 批量下发
       BatchDelivery_ruleForm: {
         // customer:'',
       },
+      //批量编辑大步骤
+      update_step_status_ruleForm: {
+        // customer:'',
+        status:''
+      },
+      step_status_list: [],
+
       istop:true,//上半部分编辑
       customersData:[],
       user_options:[],
@@ -614,17 +674,22 @@ export default {
 
     },
     BatchDelivery_ruleForm_cancelsub(){
-      // alert(1)
       this.BatchDelivery.dialogVisible = false
 
     },
+    update_step_status_cancelsub(){
+      this.BatchDelivery.dialogVisible = false
+
+    },
+
+
 
     edit() {
       // 编辑  写入数据
       this.createTask.dialogVisible = true
     },
-    //批量下发
-    BatchDelivery_edit() {
+    //批量下发 按钮
+    BatchDelivery_trip() {
       if (this.multipleSelection.length<1) {
         this.$message('请选择Trip');
         return
@@ -638,7 +703,53 @@ export default {
       this.BatchDelivery_ruleForm.trip_ids = this.multipleSelection
 
     },
-    // 编辑模块
+    //批量编辑 按钮
+    BatchDelivery_update_step_status() {
+      if (this.multipleSelection.length<1) {
+        this.$message('请选择Trip');
+        return
+      }
+
+      // 批量
+      this.BatchDelivery_edit.dialogVisible = true
+
+
+      this.update_step_status_ruleForm.patches_id = this.patches_id||this.ruleForm.id
+      this.update_step_status_ruleForm.trip_ids = this.multipleSelection
+
+    },
+    // 批量下发 提交
+    BatchDelivery_submitForm(formName) {
+      this.$refs[formName].validate(valid => {
+        if (valid) {
+
+          issued_trips(this.BatchDelivery_ruleForm)
+            .then(res => {
+              this.$message({
+                message: '批量下发成功',
+                type: 'success'
+              });
+              // 刷新列表页
+              this.BatchDelivery.dialogVisible = false;
+
+              // this.init_handle(this.ruleForm.id)
+            })
+            .catch(err => {
+              this.$message({
+                message: err.error_message,
+                type: 'error'
+              });
+
+              console.log(err);
+              // this.getList()
+            });
+        } else {
+          console.log("error submit!!");
+          return false;
+        }
+      });
+    },
+    // 彼此详情编辑模块
     submitForm(formName) {
       this.$refs[formName].validate(valid => {
         if (valid) {
@@ -668,20 +779,19 @@ export default {
         }
       });
     },
-    // 批量下发
-    BatchDelivery_submitForm(formName) {
+
+        // 批量编辑大步骤
+    update_step_status_submitForm(formName) {
       this.$refs[formName].validate(valid => {
         if (valid) {
-
-          issued_trips(this.BatchDelivery_ruleForm)
+          update_step_status(this.update_step_status_ruleForm)
             .then(res => {
               this.$message({
-                message: '批量下发成功',
+                message: '批量编辑成功',
                 type: 'success'
               });
               // 刷新列表页
-              this.BatchDelivery.dialogVisible = false;
-
+              this.BatchDelivery_edit.dialogVisible = false;
               // this.init_handle(this.ruleForm.id)
             })
             .catch(err => {
@@ -820,6 +930,29 @@ export default {
         console.log(err)
       })
     },
+    // 获取大步骤状态 接口
+    getStatus(){
+      if (!this.update_step_status_ruleForm.key) {
+        return
+      }
+      let params={
+        'patches_id':this.patches_id||this.ruleForm.id,
+        'step_key':this.update_step_status_ruleForm.key,
+        'status':this.update_step_status_ruleForm.status,
+
+      }
+      step_status_list(params)
+      .then(res => {
+
+      console.log(res.results,'获取大步骤状态 接口');
+      this.step_status_list = res.results
+      this.update_step_status_ruleForm.status = ''
+
+
+      }).catch(err => {
+        console.log(err)
+      })
+    }
 
   }
 }

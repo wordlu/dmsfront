@@ -101,7 +101,6 @@ export function batch_trip_config(params){
   })
 }
 
-// /api/ld_labeling/databatches/{id}/step_status_list/
 
 
 //获取步骤配置 trip
@@ -215,6 +214,7 @@ export function getCompanys() {
   })
 }
 
+// 批量下发
 export function issued_trips(data) {
   return request({
     url: `/api/ld_labeling/databatches/${data.patches_id}/issued_trips/`,
@@ -222,6 +222,27 @@ export function issued_trips(data) {
     data
   })
 }
+// 批量编辑
+
+export function update_step_status(data) {
+  return request({
+    url: `/api/ld_labeling/databatches//${data.patches_id}/update_step_status/`,
+    method: 'PUT',
+    data
+  })
+}
+
+//获取大步骤状态列表
+// /api/ld_labeling/databatches/{id}/step_status_list/
+export function step_status_list(params){
+  return request({
+    url: `/api/ld_labeling/databatches/${params.patches_id}/step_status_list/`,
+    method: 'GET',
+    params
+  })
+}
+
+
 
 
 
