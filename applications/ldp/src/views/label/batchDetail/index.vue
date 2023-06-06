@@ -745,7 +745,9 @@ export default {
 
               // this.init_handle(this.ruleForm.id)
 
-              this.get_tripList()
+              setTimeout(() => {
+                  this.get_tripList()
+                }, 0); // 延时时间为 1000 毫秒（1秒）
             })
             .catch(err => {
               this.$message({
@@ -803,10 +805,14 @@ export default {
                 message: '批量编辑成功',
                 type: 'success'
               });
-              // 刷新列表页
-              this.get_tripList()
+
               this.BatchDelivery_edit.dialogVisible = false;
               // this.init_handle(this.ruleForm.id)
+              // 延时执行某个函数
+                setTimeout(() => {
+                  this.get_tripList()
+                }, 0); // 延时时间为 1000 毫秒（1秒）
+              // 刷新列表页
             })
             .catch(err => {
               this.$message({

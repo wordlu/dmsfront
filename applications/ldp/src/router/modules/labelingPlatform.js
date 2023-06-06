@@ -50,13 +50,13 @@ const scenario = {
       meta: { title: 'tripDetail', noCache: true,roles: ['市场','销售','研发','客户','数据平台'] }
     },
     {
-      path: 'substepDetail',//子步骤详情
+      path: 'substepDetail/:id',//子步骤详情
       component:substepDetail,
       name: 'substepDetail',
       meta: { title: 'substepDetail', noCache: true,roles: ['市场','销售','研发','客户','数据平台'] }
     },
     {
-      path: 'errorDetail',//错误详情
+      path: 'errorDetail/:id',//错误详情
       component:errorDetail,
       name: 'errorDetail',
       meta: { title: 'errorDetail', noCache: true,roles: ['市场','销售','研发','客户','数据平台'] }
