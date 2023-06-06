@@ -70,7 +70,7 @@ export default {
       console.log(location,'location')
       await this.$store.dispatch('operation/logout')
       if(process.env.NODE_ENV !== "development"){
-        location.href = `http://keycloak.liangdao.ai.10.86.14.200.nip.io/auth/realms/ld-user/protocol/openid-connect/logout?redirect_uri=http://${location.host.split('.')[0]}.dms.liangdao.ai.10.86.14.200.nip.io`
+        location.href = this.$keycloak.logout
       }else{
         this.$router.push({path:'/login'})
       }

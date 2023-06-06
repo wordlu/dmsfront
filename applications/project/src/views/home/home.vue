@@ -1,5 +1,7 @@
 <template>
-  
+  <div id="home">
+    123456
+  </div>
 </template>
 
 <script>

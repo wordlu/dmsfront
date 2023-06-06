@@ -46,6 +46,10 @@ import api from '@/jsonapi/api'
 import systemApi from '@/jsonapi/system'
 // import Keycloak from '@dsb-norge/vue-keycloak-js';
 
+import keycloak from '@/utils/setKeycloak'
+
+Vue.prototype.$keycloak = keycloak;
+
 // 视频播放组件
 import VideoPlayer from 'vue-video-player'
 require('video.js/dist/video-js.css')

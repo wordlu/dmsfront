@@ -20,7 +20,7 @@ export default {
 <style lang="scss">
 #projectInfo{
   width: 100%;
-  height: 100%;
+  height: calc(100vh - 130px);
   overflow: auto;
   padding: 24px 24px 24px 0px;
   display: flex;

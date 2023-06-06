@@ -7,6 +7,7 @@ import $api from '@/jsonapi/api'
 import $dailyReport from '@/jsonapi/dailyReport'
 import $systemApi from '@/jsonapi/system'
 import Layout1 from '@/layout'
+import Layout2 from '@/layouts/layout2'
 import i18n from '@/lang'
 import { error } from 'jquery';
 
@@ -106,7 +107,11 @@ const state = {
   localeData_route_en:{
     route:{}
   },
-  communicationInfo:[]//显示隐藏相关
+  communicationInfo:[],//显示隐藏相关
+  Layouts:{
+    layout1:Layout1,
+    layout2:Layout2
+  }
 }
 
 const mutations = {
@@ -176,10 +181,10 @@ const actions = {
     return new Promise((resolve, reject) => {
       login({ code: code,redirect_uri:redirect_uri }).then(response => {
         const data = response
-        Cookies.set('account',data.account)
         Cookies.set('Token',data.token)
         Cookies.set('refresh_token',data.refresh_token)
         Cookies.set('systemId',systemId)
+        Cookies.set('account',data.account)
         Cookies.set('roles',data.role_ids.join(','))
         resolve(data)
       }).catch(error => {
@@ -281,6 +286,14 @@ const actions = {
         const micro_app = res.client.micro_app;
         let setApps=[]
         let special=[]
+        let layout;
+        
+        for(let key in state.Layouts){
+          if(key == client.layout[0].layout_name){
+            layout = state.Layouts[key]
+          }
+        }
+
         for(let i=0;i<micro_app.length;i++){
           let development;
           let isfind = false;
@@ -304,7 +317,6 @@ const actions = {
           setApps[i].props.router = await setMicroRouter(micro_app[i].menu,client.layout[0].layout_name);
           setApps[i].props.api = $api;
           setApps[i].props.dailyReport = $dailyReport;
-          // console.log(state.communicationInfo,'state.communicationInfo');
           // 增加显示隐藏设置的config
           setApps[i].props.setting = state.communicationInfo; // 显示隐藏相关communicationInfo-》setting
         }
@@ -316,7 +328,7 @@ const actions = {
             }
           }
         }
-
+        
         commit('SET_MICROAPP', setApps)
 
         function setRouterPrefix(menu){
@@ -355,7 +367,7 @@ const actions = {
           return router;
         }
         function setAccessRoutes(tmp){
-          tmp.component=Layout1
+          tmp.component = layout
           for(let i=0;i<tmp.children.length;i++){
             delete tmp.children[i].component;
           }
@@ -385,7 +397,7 @@ const actions = {
           accessRoutes.push(
             {
               path: '/',
-              component: Layout1,
+              component: layout,
               redirect: accessRoutes[0].children[2].path,
               hidden:true,
             }
@@ -394,24 +406,23 @@ const actions = {
           accessRoutes.push(
             {
               path: '/',
-              component: Layout1,
+              component: layout,
               redirect: accessRoutes[0].children[0].path,
               hidden:true,
             }
           )
         }
 
-
         await i18n.mergeLocaleMessage('zh', state.localeData_route_zh)
         await i18n.mergeLocaleMessage('en', state.localeData_route_en)
-
+        
         resolve(accessRoutes)
       }).catch((err)=>{
         Cookies.remove('Token')
         Cookies.remove('refresh_token')
         Cookies.remove('systemId')
         Cookies.remove('roles')
-        location.href = `http://keycloak.liangdao.ai.10.86.14.200.nip.io/auth/realms/ld-user/protocol/openid-connect/logout?redirect_uri=http://${location.host.split('.')[0]}.dms.liangdao.ai.10.86.14.200.nip.io`
+        location.href = this.$keycloak.logout
       })
     })
   },

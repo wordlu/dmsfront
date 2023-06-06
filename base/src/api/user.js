@@ -1,4 +1,5 @@
 import request from '@/utils/request'
+import keycloakInfo from '@/utils/setKeycloak'
 
 //登录
 export function login(data) {
@@ -29,7 +30,7 @@ export function getInfo() {
 //退出登录
 export function logout() {
   return request({
-    url: 'http://keycloak.liangdao.ai.10.86.14.200.nip.io/auth/realms/master/protocol/openid-connect/logout',
+    url: keycloakInfo.logout,
     method: 'GET'
   })
 }

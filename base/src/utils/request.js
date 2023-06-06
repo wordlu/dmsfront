@@ -2,6 +2,7 @@ import axios from 'axios'
 import { Message , MessageBox } from 'element-ui'
 import store from '@/store'
 import Cookies from 'js-cookie'
+import keycloakInfo from './setKeycloak'
 let resetTokenExpire = 0
 // create an axios instance
 const service = axios.create({
@@ -105,7 +106,7 @@ service.interceptors.response.use(
             // resetTokenExpire = 0
           })
           if(process.env.NODE_ENV !== "development"){
-            location.href = `http://keycloak.liangdao.ai.10.86.14.200.nip.io/auth/realms/ld-user/protocol/openid-connect/logout?redirect_uri=http://${location.host.split('.')[0]}.dms.liangdao.ai.10.86.14.200.nip.io`
+            location.href = keycloakInfo.logout
           }
         }
       });
