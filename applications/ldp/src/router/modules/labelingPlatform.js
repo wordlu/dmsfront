@@ -12,6 +12,9 @@ import tripDetail from '@/views/label/tripDetail/index.vue'
 import substepDetail from '@/views/label/substepDetail/index.vue'
 import errorDetail from '@/views/label/errorDetail/index.vue'
 
+import myTaskList from '@/views/label/myTaskList/index.vue'
+
+
 
 
 
@@ -66,6 +69,12 @@ const scenario = {
       component:fileList,
       name: 'fileList',
       meta: { title: 'fileList', noCache: true,roles: ['市场','销售','研发','客户','数据平台'] }
+    },
+    {
+      path: 'myTaskList',//我的任务
+      component:myTaskList,
+      name: 'myTaskList',
+      meta: { title: 'myTaskList', noCache: true,roles: ['市场','销售','研发','客户','数据平台'] }
     },
   ]
 }
