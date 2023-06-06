@@ -19,7 +19,6 @@ import { loadMicroApp } from 'qiankun';
 let activeApp = ''
 let MicroApp;
 
-
 NProgress.configure({ showSpinner: false }) // NProgress Configuration
 
 const whiteList = ['/login', '/auth-redirect','/SystemSelection'] // no redirect whitelist
@@ -32,6 +31,7 @@ router.beforeEach(async(to, from, next) => {
   const hasToken = 'Admin-Token'
   const isToken = Cookies.get('Token')
   if (hasToken && isToken) {
+    console.log(to.path,'to.path')
     if (to.path === '/login') {
       next({ path: '/' })
       NProgress.done()
@@ -72,14 +72,9 @@ router.beforeEach(async(to, from, next) => {
           await store.dispatch('operation/getInfo')
           const systemId = Cookies.get('systemId')
           //获取组件信息
-          await store.dispatch('operation/getCommandInfo').then((res)=>{
-            
-          }).catch((error)=>{
-            console.log(error,'getCommandInfo')
-          }) //显示隐藏相关
+          await store.dispatch('operation/getCommandInfo')
           // 获取用户信息
           const asyncRoutes = await store.dispatch('operation/getConfigure_sql',systemId)
-          console.log(asyncRoutes,'asyncRoutes')
           // 权限筛选动态添加路由
           const accessRoutes = await store.dispatch('permission/generateRoutes', asyncRoutes)
           // router.matcher = new Router().matcher

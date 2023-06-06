@@ -1,6 +1,7 @@
 import Vue from 'vue'
 import VueRouter from 'vue-router'
-import HomeView from '../views/project/home'
+import layout from '../layout'
+import projectlist from '../views/project/projectlist'
 import projectInfo from '../views/projectInfo/info'
 
 Vue.use(VueRouter)
@@ -8,18 +9,29 @@ Vue.use(VueRouter)
 const routes = [
   {
     path: '/',
-    name: 'home',
-    component: HomeView
+    component: layout,
+    redirect: '/project/projectlist',
   },{
-    path: '/projectInfo/:id',
-    name: 'projectInfo',
-    component: projectInfo
-  }
+    path: '/project',
+    component: layout,
+    children:[
+      {
+        path: 'projectlist',
+        name: 'projectlist',
+        component: projectlist
+      },
+      {
+        path: 'projectInfo/:id',
+        name: 'projectInfo',
+        component: projectInfo
+      }
+    ]
+  },
 ]
 
 const router = new VueRouter({
   mode: 'history',
-  base: process.env.BASE_URL,
+  // base: process.env.BASE_URL,
   routes
 })
 

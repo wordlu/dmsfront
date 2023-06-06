@@ -11,7 +11,7 @@ var webpack = require('webpack');
 const { date } = require('jszip/lib/defaults')
 
 const name = defaultSettings.title || 'LiangDao Data Management System' // page title
-
+console.log(process,'process')
 // If your port is set to 80,
 // use administrator privileges to execute the command line.
 // For example, Mac: sudo npm run
