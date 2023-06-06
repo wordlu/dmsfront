@@ -56,6 +56,17 @@ export function get_one_databatches_detail(params){
     // params
   })
 }
+// 修改单个批次
+export function edit_one_databatches_detail(data){
+  return request({
+    url: `/api/ld_labeling/databatches/`+data.id,
+    method: 'PUT',
+    data
+  })
+}
+
+
+
 
 
 // 获取用户
@@ -81,7 +92,7 @@ export function get_trip_from_databatches(params){
 // /api/ld_labeling/databatches/{id}/step_list/
 
 
-//获取步骤配置 批次trip
+//获取步骤配置 批次
 export function batch_trip_config(params){
   return request({
     url: `/api/ld_labeling/databatches/${params.id}/step_list/`,
@@ -110,6 +121,15 @@ export function tripList(params){
   })
 }
 
+// 新建trip
+export function add_trips(data){
+  return request({
+    url: `/api/ld_labeling/trip/`,
+    method: 'POST',
+    data
+  })
+}
+
 
 // 获取trip详情
 export function tripDetail(params){
@@ -119,8 +139,18 @@ export function tripDetail(params){
     params
   })
 }
+// trip大步骤页签
+// /api/ld_labeling/trip/{id}/get_step_config/
 
-// 步骤
+export function tripDetail_get_step_config(params){
+  return request({
+    url: `/api/ld_labeling/trip/${params.id}/get_step_config/`,
+    method: 'GET',
+    params
+  })
+}
+
+// 步骤 todo?
 
 export function stepDetail(params){
   return request({
@@ -130,7 +160,97 @@ export function stepDetail(params){
   })
 }
 
-// /api/ld_labeling/step/
+
+
+
+// 获取小步骤 todo
+
+export function substepDetail(params){
+  return request({
+    url: `/api/ld_labeling/child_step/`,
+    method: 'GET',
+    params
+  })
+}
+
+// 小步骤详情
+export function child_step_file(params){
+  return request({
+    url: `/api/ld_labeling/child_step_file/${params.id}/`,
+    method: 'GET',
+    params
+  })
+}
+
+
+
+// 下载批次
+export function downLoad_batch(params){
+  return request({
+    url: `/api/ld_labeling/databatches/`,
+    method: 'GET',
+    responseType: 'blob',
+    params
+  })
+}
+
+// 下载TRips
+export function downLoad_Trips(params){
+  return request({
+    url: `/api/ld_labeling/trip/`,
+    method: 'GET',
+    responseType: 'blob',
+    params
+  })
+}
+
+
+
+// 2023 新增获取公司接口
+export function getCompanys() {
+  return request({
+    url: '/api/ld_user/companys',
+    method: 'GET'
+  })
+}
+
+// 批量下发
+export function issued_trips(data) {
+  return request({
+    url: `/api/ld_labeling/databatches/${data.patches_id}/issued_trips/`,
+    method: 'PUT',
+    data
+  })
+}
+// 批量编辑
+
+export function update_step_status(data) {
+  return request({
+    url: `/api/ld_labeling/databatches//${data.patches_id}/update_step_status/`,
+    method: 'PUT',
+    data
+  })
+}
+
+//获取大步骤状态列表
+// /api/ld_labeling/databatches/{id}/step_status_list/
+export function step_status_list(params){
+  return request({
+    url: `/api/ld_labeling/databatches/${params.patches_id}/step_status_list/`,
+    method: 'GET',
+    params
+  })
+}
+
+
+
+
+
+
+
+
+
+
 
 
 

@@ -1,6 +1,6 @@
 <template>
-  <div id="label">
-标注111
+  <div id="errorList">
+    错误详情
   </div>
 </template>
 
@@ -119,7 +119,12 @@ export default {
     }
   },
   created(){
+    return
 
+    tree_scene_info().then(res=>{
+    }).catch(err=>{
+      console.log(err)
+    })
 
   },
   methods:{

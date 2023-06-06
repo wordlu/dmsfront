@@ -116,7 +116,7 @@ export async function unmount(props) {
   instance.$el.innerHTML = '';
   instance=null;
   router=null
-  console.log('场景平台 unmount',router)
+  console.log('LDP平台 unmount',router)
 }
 
 export async function update(props) {

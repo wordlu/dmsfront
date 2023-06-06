@@ -1,4 +1,5 @@
-<template>  <div id="label">
+<template>
+  <div id="tripDetail">
     <el-card class="box-card" style="margin-bottom:5px">
       <div slot="header" style="color:#303313;font-size:14px">
         Trip详情页
@@ -8,19 +9,19 @@
         <tr>
           <td>客户</td>
           <td>
-              <el-select v-model="ruleForm.customer" style="width:160px"  @change="get_databatches();ruleForm.batches = '';ruleForm.trip = ''" >
-                <el-option v-for="item in customersData" :label="item.short_name" :value="item.id"> </el-option>
+              <el-select filterable v-model="ruleForm.customer" style="width:160px"  @change="get_databatches();ruleForm.batches = '';ruleForm.trip = ''" >
+                <el-option v-for="item in customersData" :label="item.short_name" :key="item.id" :value="item.id"> </el-option>
               </el-select>
           </td>
           <td>批次</td>
           <td>
-            <el-select v-model="ruleForm.batches"  style="width:160px" @change="get_tripList();ruleForm.trip = ''">
+            <el-select filterable v-model="ruleForm.batches"  style="width:160px" @change="get_tripList();ruleForm.trip = ''">
             <el-option v-for="item in databatchesData_batches" :label="item.name" :value="item.id" :key="item.id"></el-option>
           </el-select>
           </td>
           <td>Trip名称</td>
           <td>
-            <el-select v-model="ruleForm.trip" style="width:160px" @change="getTripDetail2(ruleForm.trip)">
+            <el-select filterable v-model="ruleForm.trip" style="width:160px" @change="getTripDetail2(ruleForm.trip)">
             <el-option v-for="item in databatchesData_trip" :label="item.name" :value="item.id" :key="item.id"></el-option>
           </el-select>
           </td>
@@ -28,33 +29,35 @@
         <tr>
 
 
+
         </tr>
       </table>
+      <el-divider class="custom-divider"></el-divider>
 
       <table class="customers">
         <tr>
           <td>客户</td>
-          <td>{{ tripDetail_data.customer_short_name }}</td>
+          <td class="gray-cell">{{ tripDetail_data.customer_short_name }}</td>
           <td>文件数</td>
-          <td>{{ tripDetail_data.file_count }}</td>
+          <td class="gray-cell">{{ tripDetail_data.file_count }}</td>
 
         </tr>
 
 
         <tr>
           <td>批次</td>
-          <td>{{ tripDetail_data.data_batches_name }}</td>
+          <td class="gray-cell">{{ tripDetail_data.data_batches_name }}</td>
           <td>总时长</td>
-          <td>{{ tripDetail_data.total_seconds }}</td>
+          <td class="gray-cell">{{ tripDetail_data.total_seconds }}</td>
           <!-- <td>数据时长</td>
-          <td>{{ tripDetail_data.total_seconds }}</td> -->
+          <td class="gray-cell">{{ tripDetail_data.total_seconds }}</td> -->
         </tr>
 
         <tr>
           <td>TripID</td>
-          <td>{{ tripDetail_data.id }}</td>
+          <td class="gray-cell">{{ tripDetail_data.id }}</td>
           <td>总帧数</td>
-          <td>{{ tripDetail_data.total_frames }}</td>
+          <td class="gray-cell">{{ tripDetail_data.total_frames }}</td>
 
         </tr>
 
@@ -62,20 +65,22 @@
           <td>Trip名称</td>
           <td>{{ tripDetail_data.name }}</td>
           <td>总人数</td>
-          <td>{{ tripDetail_data.total_work_count }}</td>
+          <td class="gray-cell">{{ tripDetail_data.total_work_count }}</td>
         </tr>
 
         <tr>
           <td>下发公司</td>
           <td>{{ tripDetail_data.issued_company }}</td>
           <td>总工时</td>
-          <td>{{ tripDetail_data.status_display }}</td>
+          <td class="gray-cell">{{ tripDetail_data.total_work_seconds }}</td>
 
         </tr>
 
         <tr>
           <td>组长</td>
           <td>{{ tripDetail_data.manager_name }}</td>
+          <td>统计执行时间</td>
+          <td class="gray-cell">{{ tripDetail_data.statistics_update_time }}</td>
 
         </tr>
 
@@ -99,21 +104,23 @@
         </tr>
 
         <tr>
-          <td>原始数据原始根目录</td>
-          <td>{{ tripDetail_data.raw_data_init_dir }}</td>
+          <td>原数据根目录</td>
+          <td class="gray-cell align-left">{{ tripDetail_data.raw_data_init_dir }}</td>
 
         </tr>
         <tr>
-          <td>原始数据下载根目录</td>
-          <td>{{ tripDetail_data.raw_data_download_dir }}</td>
+          <td>下载后根目录</td>
+          <td class="gray-cell align-left">{{ tripDetail_data.raw_data_download_dir }}</td>
 
         </tr>
-        <tr>
-          <td>交付数据根目录</td>
+        <!-- <tr>
+          <td>下发根目录</td>
           <td>{{ tripDetail_data.delivery_data_dir }}</td>
-
+        </tr> -->
+        <tr>
+          <td>交付根目录</td>
+          <td  class="align-left">{{ tripDetail_data.delivery_data_dir }}</td>
         </tr>
-
 
 
       </table>
@@ -122,6 +129,15 @@
       <el-button type="success" size="mini" @click="">编辑</el-button>
       <el-button type="success" size="mini" @click="">重新统计</el-button>
     </el-card>
+    <el-card class="box-card" style="margin-bottom:5px">
+      步骤页签：<div style="margin-top: 20px">
+    <el-radio-group v-model="tripSteKey" @change="handleRadioChange()" size="small">
+
+      <el-radio-button v-for="item in getStepConfigData" :label="item.key"  :key="item.id" >{{item.name}}</el-radio-button>
+    </el-radio-group>
+  </div>
+    </el-card>
+
 
     <el-card class="box-card" style="margin-bottom:5px">
       <div slot="header" style="color:#303313;font-size:14px">
@@ -131,7 +147,7 @@
       <table class="customers">
         <tr>
           <td>分包公司</td>
-          <td>{{ step_data.issued_company }}</td>
+          <td>{{ step_data.issued_company_name }}</td>
           <td>下发日期</td>
           <td>{{ step_data.issued_date }}</td>
         </tr>
@@ -183,6 +199,83 @@
       <el-button type="success" size="mini" @click="">重读JIRA结果</el-button>
       <el-button type="success" size="mini" @click="">批量该状态</el-button>
 
+      <!-- table -->
+      <el-table ref="stepTable_data" :data="stepTable_data" tooltip-effect="dark" border style="width: 100%;margin-top:10px" >
+        <!-- 是否选中 -->
+        <el-table-column type="selection" width="55">
+        </el-table-column>
+        <el-table-column prop="project_number" label="文件短名" width="120">
+          <template slot-scope="scope">
+            <!-- <span @click="goDetail(scope.row)"><el-button type="text">{{ scope.row.id }}</el-button></span> -->
+            <!-- customer_short_name -->
+            {{ scope.row.customer_short_name }}
+            <!-- <span v-for="(item, index) in scope.row.mask_short_name">
+              <span v-if="item.type == 'h'" style="color: red;">{{ item.word }}</span>
+              <span v-else>{{ item.word }}</span>
+            </span> -->
+          </template>
+        </el-table-column>
+        <el-table-column prop="project_number" label="基本汇总" width="120">
+          <template slot-scope="scope">
+
+            {{ scope.row.total_seconds }}秒
+            <br />
+            {{ scope.row.total_frames }}帧
+
+
+          </template>
+        </el-table-column>
+        <el-table-column :label="tripStepName">
+          <!-- subStepConfigData -->
+            <el-table-column    v-for="item in 3" :label="item.key" :key="item.id" width="120">
+              <template slot-scope="scope">
+                <!-- {{item.creater_id}} -->
+                姓名：{{scope.row.creater_name}}<br>
+                状态：{{scope.row.status}}<br>
+                Jira：{{scope.row.jira_name}}<br>
+                错误<br>
+                输出<br>
+                <i class="el-icon-edit"  @click="goDetail(scope.row)"></i>
+              </template>
+            </el-table-column>
+
+          <!-- <el-table-column  prop="project_number" label="标注" width="120">
+            <template slot-scope="scope">
+            111
+            </template>
+          </el-table-column>
+          <el-table-column  prop="project_number" label="标注" width="120">
+            <template slot-scope="scope">
+            222
+            </template>
+          </el-table-column>
+          <el-table-column  prop="project_number" label="标注" width="120">
+            <template slot-scope="scope">
+            333
+            </template>
+          </el-table-column>
+          <el-table-column  prop="project_number" label="标注" width="120">
+            <template slot-scope="scope">
+            333
+            </template>
+          </el-table-column>
+          <el-table-column  prop="project_number" label="标注" width="120">
+            <template slot-scope="scope">
+            333
+            </template>
+          </el-table-column>
+          <el-table-column  prop="project_number" label="标注" width="120">
+            <template slot-scope="scope">
+            333
+            </template>
+          </el-table-column> -->
+        </el-table-column>
+        <!--  -->
+
+
+
+      </el-table>
+
     </el-card>
 
   </div>
@@ -190,7 +283,7 @@
 
 <script>
 // import labelingTable from './components/labelingTable.vue'
-import { customers,databatches,projects,tripList,tripDetail,get_one_databatches_detail,stepDetail } from '@/api/labeling_ldp.js'
+import { customers,databatches,projects,tripList,tripDetail,get_one_databatches_detail,stepDetail ,tripDetail_get_step_config,substepDetail} from '@/api/labeling_ldp.js'
 
 export default {
   components: {
@@ -201,7 +294,12 @@ export default {
   },
   data() {
     return {
-      project_id: '',
+      timer: null,
+      // counter: 0,
+      set_trip_id: '',
+
+
+
       data: [],
       databatches_detail: {},
       customersData:[],
@@ -216,6 +314,7 @@ export default {
 
       },
       step_data:{},
+      stepTable_data:{},
       content_fiftter:{
         status:true,
         err:true,
@@ -224,7 +323,13 @@ export default {
         label:true,
         qa:true,
         last:true,
-      }
+      },
+      tripSteKey:'',
+      tripStepName:'',//大步骤名
+      tripSteId:'',//大步骤ID
+      getStepConfigData:[],//大步骤配置
+      subStepConfigData:[],//小步骤配置
+
 
     }
   },
@@ -251,13 +356,74 @@ export default {
 
     this.init_trip_id()//处理初始化值
 
+
+  },
+  mounted() {
+    this.timer = setInterval(() => {
+
+      this.setStep()
+
+      clearInterval(this.timer);
+    }, 1000);
   },
   methods: {
+    // 跳转到详情页
+    goDetail(row) {
+      if (row.id) {
+        this.$router.push({ name: 'substepDetail', params: { id: row.id } })
+      }else{
+        this.$message('id不存在无法进入详情页');
+      }
+      // alert('详情')
+      // return
+      // this.$router.push({ path: '/batchDetail/'+row.id })
+    },
+    handleRadioChange() {
+      this.setStep()
+    },
+
+    setStep(){
+      this.step_data= this.tripDetail_data[this.tripSteKey]; //大步骤信息
+      console.log('数值改变了，当前选中的值为：', this.tripSteKey,this.tripDetail_data[this.tripSteKey]);
+      // 修改步骤名字
+      this.getKeyObject()
+      // this.tripStepName = obj.name
+      // console.log(obj,'obj');
+      // this.tripSteId = obj.id
+
+       // 获取小步骤列表
+      this.getSubStepConfig()
+    },
+
+
+    getKeyObject(){
+
+      let value = this.tripSteKey;
+      const targetObj = this.getStepConfigData.find(obj => obj.key === value);
+
+      if (targetObj) {
+        const { name, id } = targetObj;
+        // console.log(`Name: ${name}, Age: ${id}`);
+        this.tripSteId = id
+        this.tripStepName = name
+      }
+      // return targetObj
+    },
+    getSubStepConfig(){
+      substepDetail({'step_id':this.tripSteId}).then(res => {
+        const clonedData = JSON.parse(JSON.stringify(res.results));
+        // let data = res.results
+        this.subStepConfigData = []
+        this.subStepConfigData= [...res.results];
+        console.log(this.subStepConfigData,res.results,'getSubStepConfig///');
+      }).catch(err => {
+        console.log(err)
+      })
+    },
     getTripDetail2(trip_id){
       tripDetail({'id':trip_id}).then(res => {
         // console.log(res, '111');
         this.tripDetail_data = res
-        // this.init_trip_ihandle()
       }).catch(err => {
         console.log(err)
       })
@@ -265,8 +431,8 @@ export default {
     //trip详情
     getTripDetail(trip_id){
       tripDetail({'id':trip_id}).then(res => {
-        // console.log(res, '111');
-        this.tripDetail_data = res
+
+        this.tripDetail_data = res //获取Trip详情
 
         this.ruleForm.customer = res.customer*1
         this.ruleForm.batches = res.data_batches*1
@@ -282,9 +448,8 @@ export default {
       stepDetail({'trip_id':trip_id}).then(res => {
         // console.log(res, '111');
         console.log(res,'stepDetail');
-        this.step_data = res.results[0]
-
-
+        // this.step_data = res.results[0]
+        this.stepTable_data = res.results
 
 
       }).catch(err => {
@@ -309,7 +474,6 @@ export default {
     // 获取批次
     get_databatches() {
 
-
       databatches({'sort':'-id','customer':this.ruleForm.customer}).then(res => {
         // console.log(res, '111');
         this.databatchesData_batches = res.results
@@ -318,22 +482,25 @@ export default {
         console.log(err)
       })
     },
-    // 获取项目
-    // getpreject() {
-    //   projects().then(res => {
-    //     // console.log(res,'ppp');
-    //     this.project_detail = res.results[0]
-    //     this.ruleForm = this.project_detail
-    //     console.log(this.project_detail);
-    //   }).catch(err => {
-    //     console.log(err)
-    //   })
-    // },
+
     // 获取客户
     get_customers(){
       customers().then(res => {
         console.log(res,'customers');
         this.customersData = res.results
+
+
+      }).catch(err => {
+        console.log(err)
+      })
+    },
+    getStepConfig(id = this.set_trip_id){
+      tripDetail_get_step_config({'id':id}).then(res => {
+        console.log(res,'tripDetail_get_step_config');
+        this.getStepConfigData = res.results
+        if (res.results.length) {
+          this.tripSteKey = res.results[0].key
+        }
 
 
       }).catch(err => {
@@ -354,7 +521,7 @@ export default {
       }
       // 获取路由中传递的参数
       const id = this.$route.params.id ? this.$route.params.id : cookie_id;
-      this.project_id = id
+      this.set_trip_id = id
       console.log(id); // 输出路由传递的 id 值
       // alert(id)
       if (id) {
@@ -362,7 +529,11 @@ export default {
       }
 
 
+
       this.getTripDetail(id)//获取trip详情
+
+
+      this.getStepConfig(id)
 
 
     },
@@ -373,11 +544,11 @@ export default {
       this.get_databatches()
       this.get_tripList()
 
-
-
-
     }
 
+  },
+  beforeDestroy() {
+    clearInterval(this.timer);
   }
 }
 </script>
@@ -500,5 +671,17 @@ td:nth-child(odd) {
 
 #moduledtail button {
   margin-right: 20px;
+}
+
+/* 分隔样式 */
+.custom-divider {
+  border-top: 2px solid blue;
+}
+.gray-cell {
+  background-color: #ccc; /* 灰色背景颜色 */
+}
+
+.align-left {
+  text-align: left; /* 左对齐 */
 }
 </style>
