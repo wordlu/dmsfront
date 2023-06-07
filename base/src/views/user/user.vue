@@ -11,7 +11,7 @@
               <el-col :span="6" :offset="4">
                 <el-form-item :label="'公司名'">
                   <el-select v-model="formInline.company_id" placeholder="" >
-                    <el-option v-for="item in companyListData" :label="item.name" :value="item.id"></el-option>
+                    <el-option v-for="item in companyListData" :label="item.short_name" :value="item.id"></el-option>
                   </el-select>
                 </el-form-item>
 
@@ -65,7 +65,7 @@
             :label="'公司'"
             width="170">
             <template slot-scope="scope">
-              {{scope.row.company_name	}}
+              {{scope.row.company_short_name	}}
               <!-- <el-link @click="openroleInfo(scope.row.id)" type="primary">{{ scope.row.name }}</el-link> -->
             </template>
           </el-table-column>

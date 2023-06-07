@@ -11,7 +11,7 @@
               <!-- <label>{{$t('company')}}：</label> -->
               <label>公司：</label>
               <el-select v-model="searchFrom.company_id" size="mini" @change="searchList_company_id" clearable @clear="delete searchFrom.company_id; searchList()" placeholder="全部">
-                      <el-option v-for=" item  in  companyListData " :label=" item.name " :value=" item.id "></el-option>
+                      <el-option v-for=" item  in  companyListData " :label=" item.short_name " :value=" item.id "></el-option>
               </el-select>
             </span>
           <span class="search_item">
@@ -53,7 +53,7 @@
             </el-table-column>
             <el-table-column
               label="公司">
-              <template slot-scope="scope">{{ scope.row.company_name }}</template>
+              <template slot-scope="scope">{{ scope.row.company_short_name }}</template>
             </el-table-column>
             <el-table-column
               label="名称"
