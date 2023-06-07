@@ -929,11 +929,10 @@ export default {
       })
     },
     //获取列表
-    get_tripList(id) {
-
-      this.patches_id = id
+    get_tripList(patches_id) {
+      let id = patches_id||this.patches_id
       let params={
-          'data_batches': id||this.patches_id,
+          'data_batches': id,
           'step':this.change_buzou,
           'step_status':this.change_status
         }
