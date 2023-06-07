@@ -18,7 +18,7 @@ function setKeycloak(){
   keycloakInfo.login = `${keycloakInfo.ip}/auth/realms/ld-user/protocol/openid-connect/auth?response_type=code&scope=openid+email+roles&client_id=${keycloakInfo.client}&redirect_uri=${keycloakInfo.login_redirect_uri}`;
 
   // set logout uri
-  keycloakInfo.logout = `${keycloakInfo.ip}/.nip.io/auth/realms/ld-user/protocol/openid-connect/logout?redirect_uri=${keycloakInfo.logout_redirect_uri}`;
+  keycloakInfo.logout = `${keycloakInfo.ip}/auth/realms/ld-user/protocol/openid-connect/logout?redirect_uri=${keycloakInfo.logout_redirect_uri}`;
 }
 
 export default keycloakInfo; 

@@ -112,6 +112,13 @@ const state = {
       activeRule: [],
       props:{}
     },
+    {
+      name: "script",
+      entry: "http://localhost:8082/apps/script",
+      container: "#Appmicro",
+      activeRule: [],
+      props:{}
+    },
   ],
   localeData_route_zh:{
     route:{}

@@ -7,10 +7,9 @@
         <span>数据集</span>
       </div>
       <div class="btn-add">
-        <el-button type="primary" icon="el-icon-plus">新增数据</el-button>
+        <el-button type="primary" @click="openAddDataDom" icon="el-icon-plus">新增数据</el-button>
       </div>
     </div>
-
     <!-- 筛选 -->
     <div class="search">
       <div class="search-input">
@@ -38,6 +37,9 @@
     <div class="table_list">
       <dataSetTable :iconsall="iconsall" :search="search" />
     </div>
+
+    <addDataVue :addDataProps="addDataProps" v-if="addDataProps.dialogVisible"/>
+
   </div>
 </template>
 
@@ -45,10 +47,11 @@
 import tagsVue from '@/components/tags/tags.vue'
 import filterTagsVue from '@/components/tags/filterTags.vue'
 import dataSetTable from '@/components/dataSet/table.vue'
+import addDataVue from '@/components/dataSet/addData.vue'
 
 export default {
   components:{
-    tagsVue , filterTagsVue , dataSetTable
+    tagsVue , filterTagsVue , dataSetTable , addDataVue
   },
   data(){
     return{
@@ -58,10 +61,16 @@ export default {
       },
       iconsall:[],
       showFilterContent:false,
-      oneClearTag:{}
+      oneClearTag:{},
+      addDataProps:{
+        dialogVisible:false
+      }
     }
   },
   methods:{
+    openAddDataDom(){
+      this.addDataProps.dialogVisible = true
+    },
     setAllTags(tags){
       this.iconsall = tags
     },
