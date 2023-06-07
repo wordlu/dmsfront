@@ -82,7 +82,7 @@
             <el-table-column
             :label="'公司'"
               width="120">
-              <template slot-scope="scope">{{ scope.row.company_name }}</template>
+              <template slot-scope="scope">{{ scope.row.company_short_name }}</template>
             </el-table-column>
             <el-table-column
             :label="$t('name')"

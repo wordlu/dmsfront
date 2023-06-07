@@ -13,7 +13,7 @@
 
                 <el-form-item :label="$t('company')" >
                   <el-select v-model="ruleForm.company_id" placeholder="" >
-                    <el-option v-for="item in companyListData" :label="item.name" :value="item.id"></el-option>
+                    <el-option v-for="item in companyListData" :label="item.short_name" :value="item.id"></el-option>
                   </el-select>
                 </el-form-item>
                 <el-form-item label="登录ID" prop="account" required>
