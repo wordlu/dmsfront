@@ -220,14 +220,14 @@
               {{scope.row[item.value]?scope.row[item.value].manager_name:''}}<br />
             </span>
             <span v-if="checked2date">
-              下发：{{scope.row[item.value]?scope.row[item.value].issued_date:'暂无数据'}}<br />
-              期待：{{scope.row[item.value]?scope.row[item.value].expect_delivery_date:'暂无数据'}}<br />
-              完成{{scope.row[item.value]?scope.row[item.value].actual_delivery_date:'暂无数据'}}<br />
-              工时：{{scope.row[item.value]?scope.row[item.value].total_work_seconds/3600:'暂无数据'}}<br />
+              下发：{{scope.row[item.value]?scope.row[item.value].issued_date:''}}<br />
+              期待：{{scope.row[item.value]?scope.row[item.value].expect_delivery_date:''}}<br />
+              完成{{scope.row[item.value]?scope.row[item.value].actual_delivery_date:''}}<br />
+              工时：{{scope.row[item.value]?scope.row[item.value].total_work_seconds/3600:''}}<br />
             </span>
             <span v-if="checked2jira">
-              Jira:{{scope.row[item.value]?scope.row[item.value].jira_name:'暂无数据'}}<br />
-              Error:{{scope.row[item.value]?scope.row[item.value].Error_FILE:'暂无数据'}}<br /></span>
+              Jira:{{scope.row[item.value]?scope.row[item.value].jira_name:''}}<br />
+              Error:{{scope.row[item.value]?scope.row[item.value].Error_FILE:''}}<br /></span>
             <span v-if="checked2status">
               <span @click="" v-if="scope.row[item.value]&&scope.row[item.value].status_display"><el-button type="text">{{ scope.row[item.value]?scope.row[item.value].status_display:'null'  }}</el-button></span>
             </span>
@@ -509,6 +509,7 @@ export default {
       BatchDelivery_ruleForm: {
         issued_date:currentDate.format('YYYY-MM-DD'), // 格式化日期为 "YYYY-MM-DD
         expect_delivery_date:nextDay.format('YYYY-MM-DD'), // 格式化日期为 "YYYY-MM-DD
+        overwrite:false,
         // customer:'',
       },
       //批量编辑大步骤
@@ -688,7 +689,7 @@ export default {
 
     },
     update_step_status_cancelsub(){
-      this.BatchDelivery.dialogVisible = false
+      this.BatchDelivery_edit.dialogVisible = false
 
     },
 
@@ -723,7 +724,6 @@ export default {
       // 批量
       this.BatchDelivery_edit.dialogVisible = true
 
-
       this.update_step_status_ruleForm.patches_id = this.patches_id||this.ruleForm.id
       this.update_step_status_ruleForm.trip_ids = this.multipleSelection
 
@@ -742,8 +742,12 @@ export default {
               // 刷新列表页
               this.BatchDelivery.dialogVisible = false;
 
+
               // this.init_handle(this.ruleForm.id)
-              this.get_tripList()
+
+              setTimeout(() => {
+                  this.get_tripList()
+                }, 0); // 延时时间为 1000 毫秒（1秒）
             })
             .catch(err => {
               this.$message({
@@ -801,10 +805,14 @@ export default {
                 message: '批量编辑成功',
                 type: 'success'
               });
-              // 刷新列表页
-              this.get_tripList()
+
               this.BatchDelivery_edit.dialogVisible = false;
               // this.init_handle(this.ruleForm.id)
+              // 延时执行某个函数
+                setTimeout(() => {
+                  this.get_tripList()
+                }, 0); // 延时时间为 1000 毫秒（1秒）
+              // 刷新列表页
             })
             .catch(err => {
               this.$message({
@@ -922,6 +930,7 @@ export default {
     },
     //获取列表
     get_tripList(id) {
+
       this.patches_id = id
       let params={
           'data_batches': id||this.patches_id,
@@ -942,6 +951,7 @@ export default {
         console.log(err)
       })
     },
+
     // 获取大步骤状态 接口
     getStatus(){
       if (!this.update_step_status_ruleForm.key) {

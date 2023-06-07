@@ -226,7 +226,7 @@ export function issued_trips(data) {
 
 export function update_step_status(data) {
   return request({
-    url: `/api/ld_labeling/databatches//${data.patches_id}/update_step_status/`,
+    url: `/api/ld_labeling/databatches/${data.patches_id}/update_step_status/`,
     method: 'PUT',
     data
   })
@@ -241,6 +241,26 @@ export function step_status_list(params){
     params
   })
 }
+// 子步骤错误列表
+// /api/ld_labeling/label_error/
+export function label_error_List(params){
+  return request({
+    url: `/api/ld_labeling/label_error/`,
+    method: 'GET',
+    params
+  })
+}
+
+// 错误详情
+///api/ld_labeling/label_error/{id}/
+export function error_detail(params){
+  return request({
+    url: `/api/ld_labeling/label_error//${params.id}/`,
+    method: 'GET',
+    params
+  })
+}
+
 
 
 

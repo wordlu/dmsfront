@@ -133,7 +133,7 @@
 			</div>
       <el-button type="success" size="mini" @click="">新建错误</el-button>
         <!-- 表格 -->
-        <el-table ref="multipleTable" :data="tableData" tooltip-effect="dark" border style="width: 100%">
+        <el-table ref="multipleTable" :data="errListData" tooltip-effect="dark" border style="width: 100%">
         <!-- 是否选中 -->
         <!-- <el-table-column type="selection" width="55">
         </el-table-column> -->
@@ -143,44 +143,41 @@
         </el-table-column> -->
         <el-table-column prop="project_number" label="错误类型" width="120">
           <template slot-scope="scope">
-            <span @click="goDetail(scope.row)"><el-button type="text">{{ scope.row.id }}</el-button></span>
+            <span @click="goDetail(scope.row)"><el-button type="text">{{ scope.row.error_type }}</el-button></span>
           </template>
         </el-table-column>
         <el-table-column label="错误状态">
           <template slot-scope="scope">
-            <!-- {{ scope.row.mask_short_name }} -->
-            <span v-for="(item, index) in scope.row.mask_short_name">
+            {{ scope.row.status_display }}
+            <!-- {{ scope.row.status }} -->
+
+            <!-- <span v-for="(item, index) in scope.row.mask_short_name">
               <span v-if="item.type == 'h'" style="color: red;">{{ item.word }}</span>
               <span v-else>{{ item.word }}</span>
-            </span>
+            </span> -->
           </template>
         </el-table-column>
         <el-table-column label="错误截图">
           <template slot-scope="scope">
 
-            <span v-if="scope.row.status == 'Created'" style="color: blue;"> {{ scope.row.status_display }}</span>
-            <span v-if="scope.row.status == 'Processing'" style="color: orange;"> {{ scope.row.status_display }}</span>
-            <span v-if="scope.row.status == 'Finished'" style="color: green"> {{ scope.row.status_display }}</span>
-            <span v-if="scope.row.status == 'Error'" style="color: red;"> {{ scope.row.status_display }}</span>
-            <span v-if="scope.row.status == 'Canceled'" style="color: gary;"> {{ scope.row.status_display }}</span>
-            <span v-if="scope.row.status == 'Refuse'" style="color: gary;"> {{ scope.row.status_display }}</span>
+            <a :href="scope.row.error_img_url" target="_blank">{{ scope.row.error_img_url }}</a>
 
           </template>
         </el-table-column>
         <el-table-column label="报错人">
           <template slot-scope="scope">
-            {{ scope.row.contracted_receive_date }}
+            {{ scope.row.creater_name }}
 
           </template>
         </el-table-column>
         <el-table-column label="修改次数">
           <template slot-scope="scope">
-            {{ scope.row.contracted_delivery_date }}
+            {{ scope.row.modify_count }}
           </template>
         </el-table-column>
         <el-table-column label="描述">
           <template slot-scope="scope">
-            {{ scope.row.total_seconds }}
+            {{ scope.row.remark }}
           </template>
         </el-table-column>
 
@@ -193,7 +190,8 @@
 <script>
 // import labelingTable from './components/labelingTable.vue'
 import {
-	child_step_file
+	child_step_file,
+  label_error_List
 } from "@/api/labeling_ldp.js";
 
 export default {
@@ -207,6 +205,7 @@ export default {
 		return {
       subData:{},
       tableData:[],
+      errListData:[],
 
 
     };
@@ -229,8 +228,33 @@ export default {
       child_step_file({id:'23'}).then(res=>{
         console.log(res);
         this.subData = res
+        if (this.subData.id) {
+          this.getErrList(this.subData.id)
+        }
+
       })
-    }
+    },
+    getErrList(id){
+      // let id = 1
+      label_error_List({'child_step_file_id':id}).then(res=>{
+        console.log(res);
+        this.errListData = res.results
+      })
+    },
+        // 跳转到详情页
+    goDetail(row) {
+      if (row.id) {
+        // this.$router.push({ name: 'substepDetail', params: { id: row.id } })
+        this.$router.push({ path: '/labelingPlatform/errorDetail/' + row.id });
+
+      }else{
+        this.$message('id不存在无法进入详情页');
+      }
+      // alert('详情')
+      // return
+      // this.$router.push({ path: '/batchDetail/'+row.id })
+    },
+
   },
 };
 </script>

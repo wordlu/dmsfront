@@ -297,9 +297,6 @@ export default {
       timer: null,
       // counter: 0,
       set_trip_id: '',
-
-
-
       data: [],
       databatches_detail: {},
       customersData:[],
@@ -370,7 +367,9 @@ export default {
     // 跳转到详情页
     goDetail(row) {
       if (row.id) {
-        this.$router.push({ name: 'substepDetail', params: { id: row.id } })
+        // this.$router.push({ name: 'substepDetail', params: { id: row.id } })
+        this.$router.push({ path: '/labelingPlatform/substepDetail/' + row.id });
+
       }else{
         this.$message('id不存在无法进入详情页');
       }
