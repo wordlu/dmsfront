@@ -26,7 +26,7 @@
       </div>
 
       <div class="filter-icons">
-        <el-tooltip class="item" v-for="(item,index) in restaurants" :key="index" effect="dark" :content="item.value" placement="bottom">
+        <el-tooltip class="item" v-for="(item,index) in restaurants" :key="index" effect="dark" :content="item.name" placement="bottom">
           <el-badge :value="item.hasItem?'已选':''" class="item" type="primary">
             <span @click="seticons(item)" :key="index" class="icon-item" :style="{'background':item.color}" >
               <svg-icon
@@ -53,52 +53,20 @@ export default {
     return{
       input:'',
       restaurants: [],
-      icons_all:[
-        {
-          color:"#FF7900",
-          value:"晴"
-        },{
-          color:"#A15412",
-          value:"多云"
-        },{
-          color:"#8DA112",
-          value:"大雨"
-        },{
-          color:"#CED138",
-          value:"小雪"
-        },{
-          color:"#FFE380",
-          value:"雾霾"
-        },{
-          color:"#50BBAE",
-          value:"大风"
-        },{
-          color:"#50BBAE",
-          value:"小雨"
-        },{
-          color:"#50BBAE",
-          value:"中雨"
-        },{
-          color:"#FF7900",
-          value:"中雪"
-        },{
-          color:"#A15412",
-          value:"大雪"
-        }
-      ],
+      icons_all:[],
     }
   }, 
   watch:{
     oneClearTag:{
       handler(newVal){
         for(let i=0;i<this.restaurants.length;i++){
-          if(newVal.value == this.restaurants[i].value){
+          if(newVal.name == this.restaurants[i].name){
             this.$set(this.restaurants[i],'hasItem',null)
           }
         }
 
         for(let i=0;i<this.icons_all.length;i++){
-          if(newVal.value == this.icons_all[i].value){
+          if(newVal.name == this.icons_all[i].name){
             delete this.icons_all[i].hasItem
           }
         }
@@ -106,18 +74,28 @@ export default {
       deep: true
     }
   },
+  created(){
+    this.getIcons()
+  },
   mounted(){
-    this.setIconsAllStatus()
-    this.restaurants = JSON.parse(JSON.stringify(this.icons_all))
+    
   },
   methods:{
+    getIcons(){
+      this.$api['findAll']('tags',{project:this.$route.params.id}).then(res=>{
+        this.icons_all = res.data
+        this.$emit('setAllTags',this.icons_all)
+        this.setIconsAllStatus()
+        this.restaurants = JSON.parse(JSON.stringify(this.icons_all))
+      })
+    },
     setIconsAllStatus(){
       let arr = this.icons.filter((item)=>{
         return item.hasItem == true
       })
       for(let i=0;i<arr.length;i++){
         for(let j=0;j<this.icons_all.length;j++){
-          if(arr[i].hasItem && this.icons_all[j].value == arr[i].value ){
+          if(arr[i].hasItem && this.icons_all[j].name == arr[i].name ){
             this.$set(this.icons_all[j],'hasItem',true)
           }
         }
@@ -135,7 +113,7 @@ export default {
       for(let i=0;i<icons_all.length;i++){
         let hasItem = false;
         for(let j=0;j<this.icons.length;j++){
-          if(icons_all[i].value == this.icons[j].value && this.icons[j].hasItem){
+          if(icons_all[i].name == this.icons[j].name && this.icons[j].hasItem){
             hasItem = true
             this.restaurants.push(JSON.parse(JSON.stringify(this.icons[j])))
           }
@@ -149,7 +127,7 @@ export default {
     seticons(item){
       let c_item = JSON.parse(JSON.stringify(item))
       let arr = this.icons.filter((i)=>{
-        return i.value == c_item.value
+        return i.name == c_item.name
       })
       
       if(arr.length == 0 ){
@@ -157,7 +135,7 @@ export default {
         this.icons.push(c_item)
 
         for(let i=0;i<this.restaurants.length;i++){
-          if(this.restaurants[i].value == c_item.value){
+          if(this.restaurants[i].name == c_item.name){
             this.$set(this.restaurants[i],'hasItem',true)
           }
         }
@@ -172,19 +150,24 @@ export default {
     },
     querySearchAsync(queryString, cb) {
       var restaurants = JSON.parse(JSON.stringify(this.icons_all));
+
+      restaurants.forEach(item => {
+        item.value = item.name
+      });
+
       var results = queryString ? restaurants.filter(this.createStateFilter(queryString)) : restaurants;
       clearTimeout(this.timeout);
       cb(results);
     },
     createStateFilter(queryString) {
       return (state) => {
-        return (state.value.toLowerCase().indexOf(queryString.toLowerCase()) === 0);
+        return (state.name.toLowerCase().indexOf(queryString.toLowerCase()) === 0);
       };
     },
     handleSelect(item) {
       let hasTag = false;
       for(let i=0;i<this.icons.length;i++){
-        if(this.icons[i].value == item.value){
+        if(this.icons[i].name == item.name){
           hasTag = true
           this.restaurants = [JSON.parse(JSON.stringify(this.icons[i]))]
         }

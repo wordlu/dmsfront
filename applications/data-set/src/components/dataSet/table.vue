@@ -3,7 +3,7 @@
     <el-table
       :data="tableData"
       stripe
-      style="width: 100%;height: calc(100% - 70px);">
+      style="width: 100%;height: calc(100% - 70px);overflow: auto;">
       <el-table-column
         prop="name"
         label="数据集名称">
@@ -11,16 +11,19 @@
       <el-table-column
         label="标签">
         <template slot-scope="scope">
-          <!-- <tags :icons="scope.row.tags"/> -->
+          <tags :icons="filterTags(scope.row.tags)"/>
         </template>
       </el-table-column>
       <el-table-column
         prop="size"
         align="center"
         label="数据大小">
+        <template slot-scope="scope">
+          {{ byteToTB(scope.row.size) }}
+        </template>
       </el-table-column>
       <el-table-column
-        prop="date"
+        prop="updated"
         label="时间">
       </el-table-column>
       <el-table-column
@@ -40,50 +43,104 @@
         :current-page.sync="currentPage"
         :page-size="100"
         layout="prev, pager, next, jumper"
-        :total="1000">
+        :total="total">
       </el-pagination>
     </div>
   </div>
 </template>
 
 <script>
+import tags from '@/components/tags/tags.vue'
 export default {
+  components:{
+    tags
+  },
+  props:{
+    search:Object,
+    iconsall:Array
+  },
   data(){
     return{
-      tableData:[{
-        date: '2016-05-02',
-        name: '二十字标题二十字标题二十字标题二十字标题',
-        tags: ['晴','大雨'],
-        size:"32GB"
-      }, {
-        date: '2016-05-04',
-        name: '二十字标题二十字标题二十字标题二十字标题',
-        tags: ['晴','大雨'],
-        size:"32GB"
-      }, {
-        date: '2016-05-01',
-        name: '二十字标题二十字标题二十字标题二十字标题',
-        tags: ['晴','大雨'],
-        size:"32GB"
-      }, {
-        date: '2016-05-03',
-        name: '二十字标题二十字标题二十字标题二十字标题',
-        tags: ['晴','大雨'],
-        size:"32GB"
-      }],
-      currentPage:0
+      tableData:[],
+      currentPage:0,
+      total:0,
+      params:{
+        offset:0,
+        limit:10,
+        project:this.$route.params.id
+      }
     }
   },
+  watch:{
+    search:{
+      handler(newVal){
+        let tags = []
+        newVal.icons.forEach(item => {
+          tags.push(item.id)
+        });
+        this.params.name = newVal.input
+        this.params.tags = tags.toString()
+        this.getList()
+      },
+      deep: true
+    }
+  },
+  created(){
+    this.getList()
+  },
   methods: {
+    filterTags(tags){
+      let tagsArr = []
+      let iconsall = this.iconsall;
+      for(let i=0;i<tags.length;i++){
+        for(let j=0;j<iconsall.length;j++){
+          if(iconsall[j].id == tags[i]){
+            tagsArr.push(iconsall[j])
+          }
+        }
+      }
+      return tagsArr;
+    },  
+    getList(){
+      this.$api['findAll']('datasets',this.params).then(res=>{
+        this.total = res.count
+        this.tableData = res.data
+      })
+    },
     handleSizeChange(val) {
       console.log(`每页 ${val} 条`);
     },
     handleCurrentChange(val) {
+      this.params.offset = this.params.limit * (val - 1)
       console.log(`当前页: ${val}`);
     },
     handleClick(){
       
-    }
+    },
+    byteToTB(e){
+        let byte = e
+        if(byte > 0){
+            let kb = byte / 1024
+            if(kb >= 1024){
+                let mb = kb / 1024
+                if(mb >= 1024){
+                    let gb = mb / 1024
+                    if(gb >= 1024){
+                      let tb = gb / 1024
+                      return tb.toFixed(1) + 'TB'
+                    }else{
+                      return gb = gb.toFixed(1)+'GB'
+                    }
+                }else{
+                    return mb = mb.toFixed(1)+'MB'
+                }
+            }else{
+                return kb = kb.toFixed(1)+'KB'
+            }
+        }else{
+            return '0KB'
+        }
+    },
   },
 }
 </script>

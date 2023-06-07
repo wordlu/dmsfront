@@ -34,11 +34,11 @@
             <div class="project-item-info" @click="toProjectInfo(item)">
               <!-- name -->
               <div class="project-item-info-name">
-                {{ item.label_cn }}
+                {{ item.name }}
               </div>
               <!-- 时间 -->
               <div class="project-item-info-date">
-                {{ item.date }}
+                {{ item.created }}
               </div>
               <!-- 所有者 -->
               <div class="project-item-info-owner">
@@ -68,29 +68,22 @@ export default {
   data(){
     return{
       projectList:[
-        {
-          label:"singleFrame",
-          label_cn:"单帧自动化标注项目",
-          date:"YYYY-MM-DD 00:00:00",
-          owner:"owner"
-        },{
-          label:"multiFrame",
-          label_cn:"多帧自动化标注项目",
-          date:"YYYY-MM-DD 00:00:00",
-          owner:"owner"
-        },{
-          label:"sceneMining",
-          label_cn:"场景挖掘项目",
-          date:"YYYY-MM-DD 00:00:00",
-          owner:"owner"
-        }
+        
       ]
     }
   },
   created(){
-    
+    this.getList()
   },
   methods:{
+    getList(){
+      this.$api['findAll']('projects',{}).then(res=>{
+        console.log(res,'res')
+        this.projectList = res.data
+      }).catch(error=>{
+        console.log(error)
+      })
+    },
     addProject(){
       const h = this.$createElement;
       this.$msgbox({
@@ -124,7 +117,7 @@ export default {
     },
     toProjectInfo(row){
       this.$router.push({name:"projectInfo",params:{
-        id:row.label_cn
+        id:row.id
       }})
     }
   }

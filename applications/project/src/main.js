@@ -36,9 +36,9 @@ export async function bootstrap(props) {
 
 // to do
 export async function mount(props) {
-  const { api,setting } = props
+  const { dmsApi,setting } = props
   Vue.prototype.$CommandInfoIsVisible = setting //显示隐藏方法共享
-  Vue.prototype.$api = api //api方法共享
+  Vue.prototype.$api = dmsApi //api方法共享
   render(props)
 }
 

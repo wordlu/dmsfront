@@ -9,7 +9,6 @@ class ResultModel {
   }
   setFindAllResult(res){
     this.findAll_result.data = []
-    // console.log(res._jv.json.data,'res._jv.json.data')
     for(let i=0;i<res._jv.json.data.length;i++){
       if(res._jv.json.data[i].id){
         res._jv.json.data[i].attributes.id = res._jv.json.data[i].id

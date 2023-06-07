@@ -5,10 +5,10 @@
 
       <div class="project-desc">
         <span class="project-name">
-          {{ $route.params.id }}
+          {{ projectInfo.name }}
         </span>
         <span class="project-explain">
-          君不见，黄河之水天上来，奔流到海不复回。君不见，高堂明镜悲白发，朝如青丝暮成雪。人生得意须尽欢，莫使金樽空对月。
+          {{ projectInfo.description }}
         </span>
       </div>
 
@@ -16,7 +16,7 @@
     </div>
 
     <div class="statistics">
-      <div class="statistics-item" v-for="(item,index) in statisticsList" :key="index">
+      <div class="statistics-item" v-for="(item,index) in statisticsList" @click="toPath(item)" :key="index">
         <div class="White-background"></div>
         <!-- 通过定位升级层级 -->
         <div class="statistics-item-up">
@@ -27,7 +27,7 @@
             </div>
 
             <div class="statistics-item-number">
-              {{ item.number }}
+              {{ item.Count }}
             </div>
           </div>
         </div>
@@ -70,18 +70,54 @@
 export default {
   data(){
     return{
+      projectInfo:{},
       statisticsList:[
         {
           label:"数据集",
-          number:23
+          Count:0
         },{
           label:"算法",
-          number:23
+          Count:0
         },{
           label:"连接器",
-          number:23
+          Count:0
         }
       ]
+    }
+  },
+  created(){
+    this.getprojectInfo()
+    this.getDataSet()
+    this.getScripts()
+    this.getActions()
+  },
+  methods:{
+    toPath(item){
+      if(item.label == "数据集"){
+        this.$router.push(`/dataSet/dataSetList/${this.$route.params.id}`)
+      }else if(item.label == "算法"){
+        this.$router.push(`/script/scriptList/${this.$route.params.id}`)
+      }
+    },
+    getprojectInfo(){
+      this.$api['findItem']('projects',this.$route.params.id).then(res=>{
+        this.projectInfo = res.attributes
+      })
+    },
+    getDataSet(){
+      this.$api['findAll']('datasets',{project:this.$route.params.id}).then(res=>{
+        this.statisticsList[0].Count = res.count
+      })
+    },
+    getScripts(){
+      this.$api['findAll']('scripts',{project:this.$route.params.id}).then(res=>{
+        this.statisticsList[1].Count = res.count
+      })
+    },
+    getActions(){
+      this.$api['findAll']('actions',{project:this.$route.params.id}).then(res=>{
+        this.statisticsList[2].Count = res.count
+      })
     }
   }
 }

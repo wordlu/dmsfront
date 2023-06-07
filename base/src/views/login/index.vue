@@ -1,6 +1,6 @@
 <template>
   <div id="Login">
-    <commonVue v-if="$keycloak.client !== 'dms'"/>
+    <commonVue v-if="$keycloak.client !== 'ca'"/>
     <dmsVue v-else/>
   </div>
 </template>

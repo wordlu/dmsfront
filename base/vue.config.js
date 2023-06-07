@@ -11,7 +11,6 @@ var webpack = require('webpack');
 const { date } = require('jszip/lib/defaults')
 
 const name = defaultSettings.title || 'LiangDao Data Management System' // page title
-console.log(process,'process')
 // If your port is set to 80,
 // use administrator privileges to execute the command line.
 // For example, Mac: sudo npm run
@@ -66,7 +65,9 @@ module.exports = {
       },
       '/api': {
         //日报管理系统
-        target: 'http://daily-report.dms.liangdao.ai.10.86.14.200.nip.io',
+        // target: 'http://daily-report.dms.liangdao.ai.10.86.14.200.nip.io',
+        //数据解决方案
+        target: 'http://ca.dms.10.86.46.254.nip.io',
         // target: 'http://zhulu.liangdao.ai/',
         changeOrigin: true,
         ws: true,

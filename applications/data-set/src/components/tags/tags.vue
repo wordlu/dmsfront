@@ -1,6 +1,6 @@
 <template>
   <div class="tags">
-    <el-tooltip class="item" v-for="(item,index) in icons" :key="index" effect="dark" :content="item.value" placement="top">
+    <el-tooltip class="item" v-for="(item,index) in icons" :key="index" effect="dark" :content="item.name" placement="top">
       <span :class="`icon-item ${item.show?'icon-item-show':''}`" :style="{'background':item.color}">
         <span class="icon-item-Clearday" @click="clickTag(item,index)" >
           <svg-icon

@@ -1,0 +1,183 @@
+<template>
+  <div class="script_table">
+    <el-table
+      :data="tableData"
+      stripe
+      style="width: 100%;height: calc(100% - 70px);overflow: auto;">
+      <el-table-column
+        prop="name"
+        label="数据集名称">
+      </el-table-column>
+      <el-table-column
+        label="标签">
+        <template slot-scope="scope">
+          <tags :icons="filterTags(scope.row.tags)"/>
+        </template>
+      </el-table-column>
+      <el-table-column
+        prop="size"
+        align="center"
+        label="数据大小">
+        <template slot-scope="scope">
+          {{ byteToTB(scope.row.size) }}
+        </template>
+      </el-table-column>
+      <el-table-column
+        prop="updated"
+        label="时间">
+      </el-table-column>
+      <el-table-column
+        prop="name"
+        label="操作"
+        width="50">
+        <template slot-scope="scope">
+          <el-button @click="handleClick(scope.row)" type="text" size="small" icon="el-icon-more"></el-button>
+        </template>
+      </el-table-column>
+    </el-table>
+
+    <div class="paging">
+      <el-pagination
+        @size-change="handleSizeChange"
+        @current-change="handleCurrentChange"
+        :current-page.sync="currentPage"
+        :page-size="100"
+        layout="prev, pager, next, jumper"
+        :total="total">
+      </el-pagination>
+    </div>
+  </div>
+</template>
+
+<script>
+import tags from '@/components/tags/tags.vue'
+export default {
+  components:{
+    tags
+  },
+  props:{
+    search:Object,
+    iconsall:Array
+  },
+  data(){
+    return{
+      tableData:[],
+      currentPage:0,
+      total:0,
+      params:{
+        offset:0,
+        limit:10,
+        project:this.$route.params.id
+      }
+    }
+  },
+  watch:{
+    search:{
+      handler(newVal){
+        let tags = []
+        newVal.icons.forEach(item => {
+          tags.push(item.id)
+        });
+        this.params.name = newVal.input
+        this.params.tags = tags.toString()
+        this.getList()
+      },
+      deep: true
+    }
+  },
+  created(){
+    this.getList()
+  },
+  methods: {
+    filterTags(tags){
+      let tagsArr = []
+      let iconsall = this.iconsall;
+      for(let i=0;i<tags.length;i++){
+        for(let j=0;j<iconsall.length;j++){
+          if(iconsall[j].id == tags[i]){
+            tagsArr.push(iconsall[j])
+          }
+        }
+      }
+      return tagsArr;
+    },  
+    getList(){
+      this.$api['findAll']('scripts',this.params).then(res=>{
+        this.total = res.count
+        this.tableData = res.data
+      })
+    },
+    handleSizeChange(val) {
+      console.log(`每页 ${val} 条`);
+    },
+    handleCurrentChange(val) {
+      this.params.offset = this.params.limit * (val - 1)
+      console.log(`当前页: ${val}`);
+    },
+    handleClick(){
+      
+    },
+    byteToTB(e){
+        let byte = e
+        if(byte > 0){
+            let kb = byte / 1024
+            if(kb >= 1024){
+                let mb = kb / 1024
+                if(mb >= 1024){
+                    let gb = mb / 1024
+                    if(gb >= 1024){
+                      let tb = gb / 1024
+                      return tb.toFixed(1) + 'TB'
+                    }else{
+                      return gb = gb.toFixed(1)+'GB'
+                    }
+                }else{
+                    return mb = mb.toFixed(1)+'MB'
+                }
+            }else{
+                return kb = kb.toFixed(1)+'KB'
+            }
+        }else{
+            return '0KB'
+        }
+    },
+  },
+}
+</script>
+
+<style lang="scss">
+.script_table{
+  height: 100%;
+  padding-top: 15px;
+  .el-table__header-wrapper{
+    display: none;
+  }
+  .paging{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 20px;
+  }
+  .cell{
+    width: 240px;
+    font-family: 'Noto Sans SC';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 22px;
+    /* or 157% */
+
+    /* 01 Netural/N700 */
+
+    color: #2D2F39;
+
+
+    /* Inside auto layout */
+
+    flex: none;
+    order: 0;
+    flex-grow: 0;
+  }
+}
+
+</style>

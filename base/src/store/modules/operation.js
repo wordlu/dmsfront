@@ -6,6 +6,7 @@ import axios from 'axios';
 import $api from '@/jsonapi/api'
 import $dailyReport from '@/jsonapi/dailyReport'
 import $systemApi from '@/jsonapi/system'
+import $dmsApi from '@/jsonapi/dms'
 import Layout1 from '@/layout'
 import Layout2 from '@/layouts/layout2'
 import i18n from '@/lang'
@@ -81,9 +82,7 @@ const state = {
       entry: "/Version_FrontEnd/",
       container: "#Appmicro",
       activeRule: ["/project/versionManage"],
-      props:{
-
-      }
+      props:{}
     },
     {
       name: "dailyReport",
@@ -94,8 +93,21 @@ const state = {
     },
     {
       name: "lable",//标注
-      // entry: "/LDP_FrontEnd/",
       entry: "http://localhost:9985/Labeling_Platform/",
+      container: "#Appmicro",
+      activeRule: [],
+      props:{}
+    },
+    {
+      name: "project",
+      entry: "http://localhost:8081/apps/project",
+      container: "#Appmicro",
+      activeRule: [],
+      props:{}
+    },
+    {
+      name: "dataSet",
+      entry: "http://localhost:8080/apps/dataSet",
       container: "#Appmicro",
       activeRule: [],
       props:{}
@@ -317,6 +329,7 @@ const actions = {
           setApps[i].props.router = await setMicroRouter(micro_app[i].menu,client.layout[0].layout_name);
           setApps[i].props.api = $api;
           setApps[i].props.dailyReport = $dailyReport;
+          setApps[i].props.dmsApi = $dmsApi
           // 增加显示隐藏设置的config
           setApps[i].props.setting = state.communicationInfo; // 显示隐藏相关communicationInfo-》setting
         }
@@ -430,7 +443,6 @@ const actions = {
     return new Promise(async (resolve,reject) => {
       $systemApi.getComponent('component',{client_id:Cookies.get('systemId')}).then(res=>{
         commit('SET_COMMUNICATIONINFO',res.data)
-        console.log(res.data,'res.data')
         resolve(res.data)
       }).catch((error)=>{
         reject(error)

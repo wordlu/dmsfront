@@ -15,11 +15,7 @@ module.exports = defineConfig({
     headers: {
       'Access-Control-Allow-Origin': '*',
     },
-    open: true,
-    overlay: {
-      warnings: false,
-      errors: true
-    },
+    open: true
   },
   configureWebpack:{
     output: {

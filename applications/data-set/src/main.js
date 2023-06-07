@@ -1,6 +1,7 @@
+import './public-path';
 import Vue from 'vue'
 import App from './App.vue'
-import router from './router'
+import routers from './router'
 import store from './store'
 import './icons' // icon
 
@@ -10,8 +11,44 @@ Vue.use(ElementUI);
 
 Vue.config.productionTip = false
 
-new Vue({
-  router,
-  store,
-  render: h => h(App)
-}).$mount('#app')
+let instance = null
+let router = null
+function render(props) {
+  router = routers
+
+  instance = new Vue({
+    router,
+    store,
+    render: h => h(App)
+  }).$mount('#dataSet'); // 这里是挂载到自己的html中  基座会拿到这个挂载后的html 将其插入进去
+}
+
+if (window.__POWERED_BY_QIANKUN__) { // 动态添加publicPath
+  __webpack_public_path__ = window.__INJECTED_PUBLIC_PATH_BY_QIANKUN__;
+}
+if (!window.__POWERED_BY_QIANKUN__) { // 默认独立运行
+  render();
+}
+
+export async function bootstrap(props) {
+  console.log('[vue] vue app bootstraped');
+};
+
+// to do
+export async function mount(props) {
+  const { dmsApi,setting } = props
+  Vue.prototype.$CommandInfoIsVisible = setting //显示隐藏方法共享
+  Vue.prototype.$api = dmsApi //api方法共享
+  render(props)
+}
+
+export async function unmount(props) {
+  instance.$destroy();
+  instance.$el.innerHTML = '';
+  instance=null;
+  router=null
+}
+
+export async function update(props) {
+  render(props);
+}

@@ -19,7 +19,7 @@
           prefix-icon="el-icon-search"
           style="height:40px;width:320px"
           clearable
-          v-model="input">
+          v-model="search.input">
         </el-input>
         <div class="vertical"></div>
       </div>
@@ -27,15 +27,16 @@
       <filterTagsVue 
         :showFilterContent="showFilterContent" 
         :oneClearTag="oneClearTag" 
-        :icons="icons"
+        :icons="search.icons"
+        @setAllTags="setAllTags"
         @reFilter="reFilter"
         @setShowFilterContent="setShowFilterContent" />
-      <tagsVue :icons="icons" @clearTag="clearTag"/>
+      <tagsVue :icons="search.icons" @clearTag="clearTag"/>
     </div>
 
     <!-- 列表 -->
     <div class="table_list">
-      <dataSetTable />
+      <dataSetTable :iconsall="iconsall" :search="search" />
     </div>
   </div>
 </template>
@@ -51,15 +52,19 @@ export default {
   },
   data(){
     return{
-      input:"",
-      icons:[
-        
-      ],
+      search:{
+        input:'',
+        icons:[]
+      },
+      iconsall:[],
       showFilterContent:false,
       oneClearTag:{}
     }
   },
   methods:{
+    setAllTags(tags){
+      this.iconsall = tags
+    },
     setShowFilterContent(bool){
       this.showFilterContent = bool
     },
@@ -68,7 +73,7 @@ export default {
       this.oneClearTag = item
     },
     reFilter(){
-      this.icons = []
+      this.search.icons = []
     }
   }
 }

@@ -31,7 +31,6 @@ router.beforeEach(async(to, from, next) => {
   const hasToken = 'Admin-Token'
   const isToken = Cookies.get('Token')
   if (hasToken && isToken) {
-    console.log(to.path,'to.path')
     if (to.path === '/login') {
       next({ path: '/' })
       NProgress.done()
