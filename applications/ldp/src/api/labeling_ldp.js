@@ -71,6 +71,7 @@ export function edit_one_databatches_detail(data){
 
 // 获取用户
 export function get_user(params){
+  params.limit=9999
   return request({
     url: `/api/ld_user/users`,
     method: 'GET',
@@ -179,6 +180,15 @@ export function child_step_file(params){
     url: `/api/ld_labeling/child_step_file/${params.id}/`,
     method: 'GET',
     params
+  })
+}
+
+// 修改 小步骤详情
+export function put_child_step(data){
+  return request({
+    url: `/api/ld_labeling/child_step_file/${data.id}/`,
+    method: 'GET',
+    data
   })
 }
 
