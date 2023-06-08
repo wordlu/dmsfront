@@ -9,14 +9,13 @@
         <tr>
           <td>选择当前批次</td>
           <td>
-            <el-select  filterable  v-model="change_id" style="width:160px" @change="change_id_detail(change_id)">
+            <el-select  filterable  v-model="change_id" style="width:160px" @change="change_id_detail()">
             <el-option v-for="item in databatchesData" :label="'id-'+item.id+','+item.name" :value="item.id" :key="item.id"></el-option>
           </el-select>
           </td>
 
         </tr>
       </table>
-      <!--  -->
       <el-collapse v-model="activeNames">
         <el-collapse-item title="基本信息" name="1">
           <table class="customers">
@@ -241,7 +240,7 @@
             style="width: 600px">
 
             <span v-if=" istop ">
-                <el-form-item label="总包负责人">
+              <el-form-item label="总包负责人">
                 <el-select
                   v-model=" ruleForm.contracted_manager_id "
                   filterable
@@ -465,7 +464,7 @@ import {
   databatches,
   get_trip_from_databatches,
   batch_trip_config,
-  substepDetail,
+  // substepDetail,
   add_trips,
   getCompanys,
   issued_trips,
@@ -636,15 +635,16 @@ export default {
         console.log(err)
       })
     },
-    get_child_step(){
-      substepDetail().then(res => {
-        console.log(res,'user');
-        this.user_options = res.data
+    // get_child_step(){
+    //   substepDetail().then(res => {
+    //     console.log(res,'user');
+    //     // this.user_options = res.data
+    //     // todo
 
-      }).catch(err => {
-        console.log(err)
-      })
-    },
+    //   }).catch(err => {
+    //     console.log(err)
+    //   })
+    // },
     // 秒转化时间
     formattedTime(seconds) {
       // const seconds = this.timeInSeconds;
@@ -764,7 +764,7 @@ export default {
         }
       });
     },
-    // 彼此详情编辑模块
+    // 批次详情编辑模块
     submitForm(formName) {
       this.$refs[formName].validate(valid => {
         if (valid) {
@@ -840,12 +840,12 @@ export default {
 
     },
 
-    change_id_detail(id){
-      if (id) {
-        this.init_handle(id)
-      }
-      else{
-        let id = this.change_id
+    change_id_detail(){
+
+      this.patches_id = this.change_id //修改当前批次id
+
+      if (this.change_id) {
+        let id  =  this.change_id
         this.init_handle(id)
       }
     },
