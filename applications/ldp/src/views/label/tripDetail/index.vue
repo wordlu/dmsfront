@@ -70,7 +70,7 @@
 
         <tr>
           <td>下发公司</td>
-          <td>{{ tripDetail_data.issued_company }}</td>
+          <td>{{ tripDetail_data.issued_company_name }}</td>
           <td>总工时</td>
           <td class="gray-cell">{{ tripDetail_data.total_work_seconds }}</td>
 
@@ -200,7 +200,7 @@
       <el-button type="success" size="mini" @click="">批量该状态</el-button>
 
       <!-- table -->
-      <el-table ref="stepTable_data" :data="stepTable_data" tooltip-effect="dark" border style="width: 100%;margin-top:10px" >
+      <el-table ref="stepTable_data" :data="fileListData.results" tooltip-effect="dark" border style="width: 100%;margin-top:10px" >
         <!-- 是否选中 -->
         <el-table-column type="selection" width="55">
         </el-table-column>
@@ -208,67 +208,39 @@
           <template slot-scope="scope">
             <!-- <span @click="goDetail(scope.row)"><el-button type="text">{{ scope.row.id }}</el-button></span> -->
             <!-- customer_short_name -->
-            {{ scope.row.customer_short_name }}
-            <!-- <span v-for="(item, index) in scope.row.mask_short_name">
+            <!-- {{ scope.row.name }} -->
+            <span v-for="(item, index) in scope.row.name">
               <span v-if="item.type == 'h'" style="color: red;">{{ item.word }}</span>
               <span v-else>{{ item.word }}</span>
-            </span> -->
+            </span>
           </template>
         </el-table-column>
         <el-table-column prop="project_number" label="基本汇总" width="120">
           <template slot-scope="scope">
 
-            {{ scope.row.total_seconds }}秒
+            {{ scope.row.duration_seconds }}秒
             <br />
-            {{ scope.row.total_frames }}帧
+            {{ scope.row.frames }}帧
 
 
           </template>
         </el-table-column>
-        <el-table-column :label="tripStepName">
+        <el-table-column  :label="tripStepName">
           <!-- subStepConfigData -->
-            <el-table-column    v-for="item in 3" :label="item.key" :key="item.id" width="120">
+              <el-table-column   v-for="(value, key) in fileListData.results[0].child_step"   :label="key" :key="key" width="120">
               <template slot-scope="scope">
                 <!-- {{item.creater_id}} -->
-                姓名：{{scope.row.creater_name}}<br>
-                状态：{{scope.row.status}}<br>
-                Jira：{{scope.row.jira_name}}<br>
+                姓名：{{value.manager_name}}<br>
+                状态：{{value.status_display}}<br>
+                Jira：{{value.jira_link}}<br>
                 错误<br>
                 输出<br>
-                <i class="el-icon-edit"  @click="goDetail(scope.row)"></i>
+                <i class="el-icon-edit"  v-if="value.id" @click="goDetail(value)"></i>
               </template>
             </el-table-column>
 
-          <!-- <el-table-column  prop="project_number" label="标注" width="120">
-            <template slot-scope="scope">
-            111
-            </template>
-          </el-table-column>
-          <el-table-column  prop="project_number" label="标注" width="120">
-            <template slot-scope="scope">
-            222
-            </template>
-          </el-table-column>
-          <el-table-column  prop="project_number" label="标注" width="120">
-            <template slot-scope="scope">
-            333
-            </template>
-          </el-table-column>
-          <el-table-column  prop="project_number" label="标注" width="120">
-            <template slot-scope="scope">
-            333
-            </template>
-          </el-table-column>
-          <el-table-column  prop="project_number" label="标注" width="120">
-            <template slot-scope="scope">
-            333
-            </template>
-          </el-table-column>
-          <el-table-column  prop="project_number" label="标注" width="120">
-            <template slot-scope="scope">
-            333
-            </template>
-          </el-table-column> -->
+
+
         </el-table-column>
         <!--  -->
 
@@ -283,7 +255,9 @@
 
 <script>
 // import labelingTable from './components/labelingTable.vue'
-import { customers,databatches,projects,tripList,tripDetail,get_one_databatches_detail,stepDetail ,tripDetail_get_step_config,substepDetail} from '@/api/labeling_ldp.js'
+import { customers,databatches,projects,tripList,tripDetail,get_one_databatches_detail,stepDetail ,tripDetail_get_step_config,
+  // substepDetail,
+  trip_page_fileList} from '@/api/labeling_ldp.js'
 
 export default {
   components: {
@@ -325,7 +299,10 @@ export default {
       tripStepName:'',//大步骤名
       tripSteId:'',//大步骤ID
       getStepConfigData:[],//大步骤配置
-      subStepConfigData:[],//小步骤配置
+      subStepConfigData:{
+        results:[]
+      },//小步骤配置
+      fileListData:{},
 
 
     }
@@ -391,7 +368,9 @@ export default {
       // this.tripSteId = obj.id
 
        // 获取小步骤列表
-      this.getSubStepConfig()
+      // this.getSubStepConfig()
+      this.getFileList()
+
     },
 
 
@@ -408,17 +387,36 @@ export default {
       }
       // return targetObj
     },
-    getSubStepConfig(){
-      substepDetail({'step_id':this.tripSteId}).then(res => {
-        const clonedData = JSON.parse(JSON.stringify(res.results));
-        // let data = res.results
-        this.subStepConfigData = []
-        this.subStepConfigData= [...res.results];
-        console.log(this.subStepConfigData,res.results,'getSubStepConfig///');
+
+    getFileList(){
+
+      let param = {
+        'step_id':this.tripSteId,
+        'trip_id':this.set_trip_id
+      }
+      trip_page_fileList(param).then(res => {
+        this.fileListData = res
+        // const clonedData = JSON.parse(JSON.stringify(res.results));
+        // // let data = res.results
+        // this.subStepConfigData = []
+        // this.subStepConfigData= [...res.results];
+        console.log(res,'getSubStepConfig///');
       }).catch(err => {
         console.log(err)
       })
     },
+    // getSubStepConfig(){
+    //   substepDetail({'step_id':this.tripSteId}).then(res => {
+    //     this.subStepConfigData = res
+    //     // const clonedData = JSON.parse(JSON.stringify(res.results));
+    //     // // let data = res.results
+    //     // this.subStepConfigData = []
+    //     // this.subStepConfigData= [...res.results];
+    //     console.log(this.subStepConfigData,res,'getSubStepConfig///');
+    //   }).catch(err => {
+    //     console.log(err)
+    //   })
+    // },
     getTripDetail2(trip_id){
       tripDetail({'id':trip_id}).then(res => {
         // console.log(res, '111');
@@ -432,6 +430,7 @@ export default {
       tripDetail({'id':trip_id}).then(res => {
 
         this.tripDetail_data = res //获取Trip详情
+        console.log(this.tripDetail_data,'获取Trip详情');
 
         this.ruleForm.customer = res.customer*1
         this.ruleForm.batches = res.data_batches*1
@@ -444,16 +443,17 @@ export default {
       }).catch(err => {
         console.log(err)
       })
-      stepDetail({'trip_id':trip_id}).then(res => {
-        // console.log(res, '111');
-        console.log(res,'stepDetail');
-        // this.step_data = res.results[0]
-        this.stepTable_data = res.results
+
+      // stepDetail({'trip_id':trip_id}).then(res => {
+      //   // console.log(res, '111');
+      //   console.log(res,'stepDetail');
+      //   // this.step_data = res.results[0]
+      //   this.stepTable_data = res.results
 
 
-      }).catch(err => {
-        console.log(err)
-      })
+      // }).catch(err => {
+      //   console.log(err)
+      // })
     },
 
     // trip列表

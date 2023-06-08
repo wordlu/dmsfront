@@ -265,11 +265,23 @@ export function label_error_List(params){
 ///api/ld_labeling/label_error/{id}/
 export function error_detail(params){
   return request({
-    url: `/api/ld_labeling/label_error//${params.id}/`,
+    url: `/api/ld_labeling/label_error/${params.id}/`,
     method: 'GET',
     params
   })
 }
+
+// trip详情下文件列表
+export function trip_page_fileList(params){
+  return request({
+    url: `/api/ld_labeling/file/`,
+    method: 'GET',
+    params
+  })
+}
+
+
+
 
 
 
