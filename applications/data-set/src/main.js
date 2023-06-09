@@ -1,14 +1,21 @@
 import './public-path';
 import Vue from 'vue'
 import App from './App.vue'
+import axios from 'axios';
 import routers from './router'
 import store from './store'
 import './icons' // icon
 import './utils/elDialog'
+import fuzzysearch from './fuzzysearch/fuzzysearch.js'
+
 
 import ElementUI from 'element-ui';
 import 'element-ui/lib/theme-chalk/index.css';
 Vue.use(ElementUI);
+Vue.use(fuzzysearch);
+
+axios.defaults.withCredentials = true;
+Vue.prototype.$axios = axios;
 
 Vue.config.productionTip = false
 

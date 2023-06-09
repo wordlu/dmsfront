@@ -11,7 +11,7 @@
       <el-table-column
         label="标签">
         <template slot-scope="scope">
-          <tags :icons="filterTags(scope.row.tags)"/>
+          <tags :icons="filterTags(scope.row.tags)" style="width:240px" />
         </template>
       </el-table-column>
       <el-table-column
@@ -31,7 +31,16 @@
         label="操作"
         width="50">
         <template slot-scope="scope">
-          <el-button @click="handleClick(scope.row)" type="text" size="small" icon="el-icon-more"></el-button>
+          <el-dropdown>
+            <span class="el-dropdown-link">
+              <el-button @click="handleClick(scope.row)" type="text" size="small" icon="el-icon-more"></el-button>
+            </span>
+            <el-dropdown-menu slot="dropdown">
+              <el-dropdown-item icon="el-icon-more">数据详情</el-dropdown-item>
+              <el-dropdown-item icon="el-icon-more">编辑</el-dropdown-item>
+              <el-dropdown-item icon="el-icon-more">删除</el-dropdown-item>
+            </el-dropdown-menu>
+          </el-dropdown>
         </template>
       </el-table-column>
     </el-table>
@@ -57,7 +66,8 @@ export default {
   },
   props:{
     search:Object,
-    iconsall:Array
+    iconsall:Array,
+    reList:Number
   },
   data(){
     return{
@@ -67,11 +77,15 @@ export default {
       params:{
         offset:0,
         limit:10,
-        project:this.$route.params.id
+        project:this.$route.params.id,
+        sort:'-created'
       }
     }
   },
   watch:{
+    reList(newVal){
+      this.getList()
+    },
     search:{
       handler(newVal){
         let tags = []

@@ -35,10 +35,10 @@
 
     <!-- 列表 -->
     <div class="table_list">
-      <dataSetTable :iconsall="iconsall" :search="search" />
+      <dataSetTable :reList="reList" :iconsall="iconsall" :search="search" />
     </div>
 
-    <addDataVue :addDataProps="addDataProps" v-if="addDataProps.dialogVisible"/>
+    <addDataVue @closeAddDataDom="closeAddDataDom" :addDataProps="addDataProps" v-if="addDataProps.dialogVisible"/>
 
   </div>
 </template>
@@ -64,12 +64,17 @@ export default {
       oneClearTag:{},
       addDataProps:{
         dialogVisible:false
-      }
+      },
+      reList:0
     }
   },
   methods:{
     openAddDataDom(){
       this.addDataProps.dialogVisible = true
+    },
+    closeAddDataDom(){
+      this.reList ++;
+      this.addDataProps.dialogVisible = false
     },
     setAllTags(tags){
       this.iconsall = tags

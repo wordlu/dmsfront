@@ -20,7 +20,7 @@
           v-model="input">
         </el-autocomplete>
 
-        <button class="refilter-btn" @click="reFilter">
+        <button class="refilter-btn" type='button' @click="reFilter">
           重置筛选
         </button>
       </div>
@@ -47,7 +47,8 @@ export default {
   props:{
     showFilterContent:Boolean,
     icons:Array,
-    oneClearTag:Object
+    oneClearTag:Object,
+    reAllTags:Number
   },
   data(){
     return{
@@ -57,6 +58,9 @@ export default {
     }
   }, 
   watch:{
+    reAllTags(newVal){
+      this.getIcons()
+    },
     oneClearTag:{
       handler(newVal){
         for(let i=0;i<this.restaurants.length;i++){
@@ -245,16 +249,10 @@ export default {
         font-size: 14px;
         line-height: 22px;
         /* identical to box height, or 157% */
-
         text-align: center;
-
         /* 01 Netural/N500 */
-
         color: #5A5E72;
-
-
         /* Inside auto layout */
-
         flex: none;
         order: 0;
         flex-grow: 0;
@@ -274,10 +272,12 @@ export default {
       .icon-item{
         width: 32px;
         height: 32px;
-        display: inline-block;
         border-radius: 8px;
         margin-left: 12px;
-        padding: 6px;
+        // padding: 6px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
         cursor:pointer;
         margin-bottom: 12px;
       }

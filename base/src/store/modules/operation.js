@@ -48,7 +48,7 @@ const state = {
       props:{}
     },
     {
-      name: "kpi",
+      name: "kpi",  
       entry: "http://localhost:9566/Kpi_FrontEnd/",
       container: "#Appmicro",
       activeRule: ["/kpi"],
@@ -115,6 +115,13 @@ const state = {
     {
       name: "script",
       entry: "http://localhost:8082/apps/script",
+      container: "#Appmicro",
+      activeRule: [],
+      props:{}
+    },
+    {
+      name: "dataView",
+      entry: "http://localhost:8083/apps/dataView",
       container: "#Appmicro",
       activeRule: [],
       props:{}
@@ -350,6 +357,7 @@ const actions = {
         }
         
         commit('SET_MICROAPP', setApps)
+        console.log(setApps,'setApps')
 
         function setRouterPrefix(menu){
           let activeRule = []

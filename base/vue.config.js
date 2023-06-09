@@ -132,13 +132,13 @@ module.exports = {
       }
     },
     module: {
-        rules: [
-            {
-                test: /\.mjs$/,
-                include: /node_modules/,
-                type: "javascript/auto"
-            },
-        ]
+      rules: [
+        {
+          test: /\.mjs$/,
+          include: /node_modules/,
+          type: "javascript/auto"
+        },
+      ]
     }
   },
   chainWebpack(config) {
