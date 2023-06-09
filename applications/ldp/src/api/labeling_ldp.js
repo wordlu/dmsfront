@@ -71,6 +71,7 @@ export function edit_one_databatches_detail(data){
 
 // 获取用户
 export function get_user(params){
+  params.limit=9999
   return request({
     url: `/api/ld_user/users`,
     method: 'GET',
@@ -182,6 +183,15 @@ export function child_step_file(params){
   })
 }
 
+// 修改 小步骤详情
+export function put_child_step(data){
+  return request({
+    url: `/api/ld_labeling/child_step_file/${data.id}/`,
+    method: 'GET',
+    data
+  })
+}
+
 
 
 // 下载批次
@@ -255,11 +265,23 @@ export function label_error_List(params){
 ///api/ld_labeling/label_error/{id}/
 export function error_detail(params){
   return request({
-    url: `/api/ld_labeling/label_error//${params.id}/`,
+    url: `/api/ld_labeling/label_error/${params.id}/`,
     method: 'GET',
     params
   })
 }
+
+// trip详情下文件列表
+export function trip_page_fileList(params){
+  return request({
+    url: `/api/ld_labeling/file/`,
+    method: 'GET',
+    params
+  })
+}
+
+
+
 
 
 
