@@ -107,16 +107,16 @@ export default {
       },
       rules: {
         name: [
-          { required: true, message: '请输入活动名称', trigger: 'blur' }
+          { required: true, message: '请输入数据集名称', trigger: 'blur' }
         ],
         prefix: [
           { required: true, message: '请选择数据地址', trigger: 'blur' },
         ],
         connector: [
-          { required: true, message: '请选择活动区域', trigger: 'change' }
+          { required: true, message: '请选择连接器', trigger: 'change' }
         ],
         category: [
-          { required: true, message: '请选择活动区域', trigger: 'change' }
+          { required: true, message: '请选择活连接器类型', trigger: 'change' }
         ],
         tags:[
           { type: 'array', required: true, message: '请至少选择一个标签' }

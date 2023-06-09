@@ -1,4 +1,4 @@
-# dataShow
+# data-show
 
 ## Project setup
 ```

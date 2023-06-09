@@ -31,14 +31,14 @@
         label="操作"
         width="50">
         <template slot-scope="scope">
-          <el-dropdown>
+          <el-dropdown @command="handleCommand">
             <span class="el-dropdown-link">
               <el-button @click="handleClick(scope.row)" type="text" size="small" icon="el-icon-more"></el-button>
             </span>
             <el-dropdown-menu slot="dropdown">
-              <el-dropdown-item icon="el-icon-more">数据详情</el-dropdown-item>
-              <el-dropdown-item icon="el-icon-more">编辑</el-dropdown-item>
-              <el-dropdown-item icon="el-icon-more">删除</el-dropdown-item>
+              <el-dropdown-item command="数据详情" @click="toDataInfo(scope.row)" icon="el-icon-more">数据详情</el-dropdown-item>
+              <el-dropdown-item command="编辑" icon="el-icon-more">编辑</el-dropdown-item>
+              <el-dropdown-item command="删除" icon="el-icon-more">删除</el-dropdown-item>
             </el-dropdown-menu>
           </el-dropdown>
         </template>
@@ -74,6 +74,7 @@ export default {
       tableData:[],
       currentPage:0,
       total:0,
+      activeRow:{},
       params:{
         offset:0,
         limit:10,
@@ -128,8 +129,24 @@ export default {
       this.params.offset = this.params.limit * (val - 1)
       console.log(`当前页: ${val}`);
     },
-    handleClick(){
-      
+    handleCommand(command) {
+      if(command == '数据详情'){
+        this.$router.push(`/dataShow/sceneView/${this.$route.params.id}`)
+      }else if(command == '删除'){
+        this.$api['removeitem']('datasets',this.activeRow.id).then(res=>{
+          this.getList()
+          this.$message({
+            message: `名称为 ${this.activeRow.name} 的数据集已被删除`,
+            type: 'success'
+          });
+        })
+      }
+    },
+    toDataInfo(row){
+      console.log(row,'toDataInfo')
+    },
+    handleClick(e){
+      this.activeRow = e
     },
     byteToTB(e){
         let byte = e

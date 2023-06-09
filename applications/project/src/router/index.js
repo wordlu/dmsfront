@@ -11,11 +11,11 @@ const routes = [
     path: '/',
     name: 'home',
     component: layout,
-    redirect: '/project/projectlist',
+    // redirect: '/project/projectlist',
   },{
     path: '/project',
     component: layout,
-    redirect: '/project/projectlist',
+    // redirect: '/project/projectlist',
     children:[
       {
         path: 'projectlist',

@@ -120,8 +120,8 @@ const state = {
       props:{}
     },
     {
-      name: "dataView",
-      entry: "http://localhost:8083/apps/dataView",
+      name: "dataShow",
+      entry: "http://localhost:8083/apps/dataShow",
       container: "#Appmicro",
       activeRule: [],
       props:{}
@@ -443,7 +443,7 @@ const actions = {
 
         await i18n.mergeLocaleMessage('zh', state.localeData_route_zh)
         await i18n.mergeLocaleMessage('en', state.localeData_route_en)
-        
+        console.log(accessRoutes,'accessRoutes')
         resolve(accessRoutes)
       }).catch((err)=>{
         Cookies.remove('Token')
