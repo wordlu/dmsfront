@@ -183,10 +183,10 @@
         <tr>
           <td>列显示：</td>
           <td>
-                <el-checkbox v-model="content_fiftter.pre" >前处理</el-checkbox>
-                <el-checkbox v-model="content_fiftter.label" >标注</el-checkbox>
-                <el-checkbox v-model="content_fiftter.qa" >质检</el-checkbox>
-                <el-checkbox v-model="content_fiftter.last" >后处理</el-checkbox>
+                <el-checkbox v-model="column.pre" >前处理</el-checkbox>
+                <el-checkbox v-model="column.label" >标注</el-checkbox>
+                <el-checkbox v-model="column.qa" >质检</el-checkbox>
+                <el-checkbox v-model="column.last" >后处理</el-checkbox>
               </td>
 
         </tr>
@@ -197,7 +197,7 @@
       <el-button type="dangerous" size="mini" @click="">删除文件</el-button>
       <el-button type="success" size="mini" @click="">重新检查文件</el-button>
       <el-button type="success" size="mini" @click="">重读JIRA结果</el-button>
-      <el-button type="success" size="mini" @click="">批量该状态</el-button>
+      <el-button type="success" size="mini" @click="">批量改状态</el-button>
 
       <!-- table -->
       <el-table ref="stepTable_data" :data="fileListData.results" tooltip-effect="dark" border style="width: 100%;margin-top:10px" >
@@ -225,11 +225,35 @@
 
           </template>
         </el-table-column>
+
+
         <el-table-column  :label="tripStepName">
-          <!-- subStepConfigData -->
-              <el-table-column   v-for="(value, key) in fileListData.results[0].child_step"   :label="key" :key="key" width="120">
+              <el-table-column   v-for="(value, key) in fileListData.results[0].child_step"   :label="value.name_display" :key="key" width="120">
               <template slot-scope="scope">
-                <!-- {{item.creater_id}} -->
+
+                姓名：{{ scope.row.child_step[key].manager_name}}<br>
+                状态：{{ scope.row.child_step[key].status_display}}<br>
+                Jira：{{ scope.row.child_step[key].jira_link}}<br>
+                错误<br>
+                输出<br>
+                <i class="el-icon-edit"  v-if="value.id" @click="goDetail(value)"></i>
+              </template>
+            </el-table-column>
+        </el-table-column>
+
+
+        <!-- 遍历 tableColumns 数组，创建表头列 -->
+      <!-- <el-table-column v-for="(column, index) in tableColumns" :key="index" :label="column.label" :prop="column.prop">
+        <template v-if="column.children" slot="header">
+
+          <el-table-column v-for="(childColumn, childIndex) in column.children" :key="childIndex" :label="childColumn.label" :prop="childColumn.prop"></el-table-column>
+        </template>
+      </el-table-column> -->
+
+        <!-- <el-table-column  :label="tripStepName">
+          <template slot-scope="scope" slot="header">
+            <el-table-column   v-for="(value, key) in scope.row.child_step"   :label="key" :key="key" width="120">
+              <template  slot-scope="scope">
                 姓名：{{value.manager_name}}<br>
                 状态：{{value.status_display}}<br>
                 Jira：{{value.jira_link}}<br>
@@ -238,11 +262,8 @@
                 <i class="el-icon-edit"  v-if="value.id" @click="goDetail(value)"></i>
               </template>
             </el-table-column>
-
-
-
-        </el-table-column>
-        <!--  -->
+          </template>
+        </el-table-column> -->
 
 
 
@@ -256,7 +277,7 @@
 <script>
 // import labelingTable from './components/labelingTable.vue'
 import { customers,databatches,projects,tripList,tripDetail,get_one_databatches_detail,stepDetail ,tripDetail_get_step_config,
-  // substepDetail,
+  substepDetail,
   trip_page_fileList} from '@/api/labeling_ldp.js'
 
 export default {
@@ -290,10 +311,13 @@ export default {
         status:true,
         err:true,
         other:true,
-        pre:true,
-        label:true,
-        qa:true,
-        last:true,
+        // pre:true,
+        // label:true,
+        // qa:true,
+        // last:true,
+      },
+      column:{
+
       },
       tripSteKey:'',
       tripStepName:'',//大步骤名
@@ -341,6 +365,16 @@ export default {
     }, 1000);
   },
   methods: {
+    get_child_step(){
+      substepDetail().then(res => {
+        console.log(res,'user');
+        // this.user_options = res.data
+        // todo
+
+      }).catch(err => {
+        console.log(err)
+      })
+    },
     // 跳转到详情页
     goDetail(row) {
       if (row.id) {
@@ -356,6 +390,7 @@ export default {
     },
     handleRadioChange() {
       this.setStep()
+      this.getSubStepConfig()
     },
 
     setStep(){
@@ -365,7 +400,7 @@ export default {
       this.getKeyObject()
       // this.tripStepName = obj.name
       // console.log(obj,'obj');
-      // this.tripSteId = obj.id
+      // this.tripStepId = obj.id
 
        // 获取小步骤列表
       // this.getSubStepConfig()
@@ -382,7 +417,7 @@ export default {
       if (targetObj) {
         const { name, id } = targetObj;
         // console.log(`Name: ${name}, Age: ${id}`);
-        this.tripSteId = id
+        this.tripStepId = id
         this.tripStepName = name
       }
       // return targetObj
@@ -391,7 +426,7 @@ export default {
     getFileList(){
 
       let param = {
-        'step_id':this.tripSteId,
+        'step_id':this.tripStepId,
         'trip_id':this.set_trip_id
       }
       trip_page_fileList(param).then(res => {
@@ -405,18 +440,18 @@ export default {
         console.log(err)
       })
     },
-    // getSubStepConfig(){
-    //   substepDetail({'step_id':this.tripSteId}).then(res => {
-    //     this.subStepConfigData = res
-    //     // const clonedData = JSON.parse(JSON.stringify(res.results));
-    //     // // let data = res.results
-    //     // this.subStepConfigData = []
-    //     // this.subStepConfigData= [...res.results];
-    //     console.log(this.subStepConfigData,res,'getSubStepConfig///');
-    //   }).catch(err => {
-    //     console.log(err)
-    //   })
-    // },
+    getSubStepConfig(){
+      substepDetail({'step_id':this.tripStepId}).then(res => {
+        this.subStepConfigData = res
+        // const clonedData = JSON.parse(JSON.stringify(res.results));
+        // // let data = res.results
+        // this.subStepConfigData = []
+        // this.subStepConfigData= [...res.results];
+        console.log(this.subStepConfigData,res,'getSubStepConfig///');
+      }).catch(err => {
+        console.log(err)
+      })
+    },
     getTripDetail2(trip_id){
       tripDetail({'id':trip_id}).then(res => {
         // console.log(res, '111');
