@@ -147,7 +147,7 @@
         </el-table-column> -->
         <el-table-column prop="project_number" label="错误类型" width="120">
           <template slot-scope="scope">
-            <span @click="goDetail(scope.row)"><el-button type="text">{{ scope.row.error_type?scope.row.error_type:'null' }}</el-button></span>
+            <span @click="goDetail(scope.row)"><el-button type="text">{{ scope.row.error_type?scope.row.error_type:'无' }}</el-button></span>
           </template>
         </el-table-column>
         <el-table-column label="错误状态">
