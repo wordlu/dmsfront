@@ -429,7 +429,7 @@ export default {
     edit() {
       // 编辑  写入数据
       this.createTask.dialogVisible = true
-      this.ruleFormEdit = this.tripDetail_data
+      this.ruleFormEdit =    JSON.parse(JSON.stringify(this.tripDetail_data));
     },
     // 编辑模块
     submitForm(formName) {
