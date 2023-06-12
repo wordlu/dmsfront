@@ -117,6 +117,14 @@
 
             </tr>
           </table>
+
+          <table class="customers">
+            <tr v-for="item in databatches_detail.jira_keys" :key="key">
+              <td>{{ item.name }}-Jira.project</td>
+              <td>{{ item.value }}</td>
+            </tr>
+          </table>
+
           <el-button type="success" size="mini" @click="edit();istop= true">编辑</el-button>
           <el-button type="success" size="mini" @click="">重新统计</el-button>
         </el-collapse-item>
@@ -337,6 +345,11 @@
               <el-form-item label="交付数据根目录" >
                 <el-input v-model=" ruleForm.delivery_data_dir "></el-input>
               </el-form-item>
+
+              <el-form-item v-for="(item, key) in ruleForm.jira_keys" :key="key" :label="item.name+'-Jira.project'" >
+                <el-input v-model="item.value"></el-input>
+              </el-form-item>
+              
             </span>
             <span v-if=" !istop ">
               <el-form-item label="Trip短名掩码" >
