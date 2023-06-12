@@ -1,4 +1,4 @@
- <template>
+<template>
   <div id="tripDetail">
     <el-card class="box-card" style="margin-bottom:5px">
       <div slot="header" style="color:#303313;font-size:14px">
@@ -194,13 +194,13 @@
 
       <el-button type="info" disabled  size="mini" @click="">创建文件</el-button>
       <el-button type="success" size="mini" @click="cxzc()">重新注册文件</el-button>
-      <el-button type="danger" size="mini" @click="">删除文件</el-button>
+      <el-button type="danger" size="mini" @click="deleteFile()">删除文件</el-button>
       <el-button type="success" size="mini" @click="">重新检查文件</el-button>
       <el-button type="success" size="mini" @click="">重读JIRA结果</el-button>
       <el-button type="success" size="mini" @click="">批量改状态</el-button>
 
       <!-- table -->
-      <el-table ref="stepTable_data" :data="fileListData.results" tooltip-effect="dark" border style="width: 100%;margin-top:10px" >
+      <el-table ref="stepTable_data" :data="fileListData.results" tooltip-effect="dark" border style="width: 100%;margin-top:10px"   @selection-change="handleSelectionChange">
         <!-- 是否选中 -->
         <el-table-column type="selection" width="55">
         </el-table-column>
@@ -213,6 +213,7 @@
               <span v-if="item.type == 'h'" style="color: red;">{{ item.word }}</span>
               <span v-else>{{ item.word }}</span>
             </span>
+            <span v-if="scope.row.delete_time" style="color: red;">已删除</span>
           </template>
         </el-table-column>
         <el-table-column prop="project_number" label="基本汇总" width="120">
@@ -316,7 +317,9 @@ import { customers,databatches,projects,tripList,tripDetail,get_one_databatches_
   trip_page_fileList,
   get_user,
   edit_tripDetail,
-  register_file} from '@/api/labeling_ldp.js'
+  register_file,
+  delete_file
+} from '@/api/labeling_ldp.js'
 
 export default {
   components: {
@@ -375,6 +378,8 @@ export default {
         results:[]
       },//小步骤配置
       fileListData:{},
+      multipleSelection:[],
+
 
 
     }
@@ -415,10 +420,39 @@ export default {
     }, 1000);
   },
   methods: {
+    handleSelectionChange(val) {
+      this.multipleSelection = val;
+      // this.filtersData[0].value = this.multipleSelection
+      console.log(this.multipleSelection);
+    },
     cxzc(){
       register_file(this.tripStepId).then(res => {
         this.$message({
                 message: '重新注册已执行、',
+                type: 'success'
+              });
+
+      }).catch(err => {
+        console.log(err)
+      })
+    },
+    deleteFile(){
+      if (this.multipleSelection.length<1) {
+        this.$message({
+          message: '请选中文件',
+          type: 'warning'
+        });
+        return
+      }
+      let idList = []
+      this.multipleSelection.forEach(item => {
+        if (item.id) {
+          idList.push(item.id)
+        }
+      });
+      delete_file(idList.join(',')).then(res => {
+        this.$message({
+                message: '已经删除',
                 type: 'success'
               });
 

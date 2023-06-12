@@ -305,7 +305,7 @@ export function upload_file(data,id){
   })
 }
 
-// 重新注册文件
+// trip详情-重新注册文件
 export function register_file (step_id){
   return request({
     url: `/api/ld_labeling/step/${step_id}/register_file/`,
@@ -314,6 +314,16 @@ export function register_file (step_id){
     // params
   })
 }
+
+// trip详情-删除文件
+export function delete_file (id){
+  return request({
+    url: `/api/ld_labeling/file/?ids=${id}`,
+    method: 'DELETE',
+    // params
+  })
+}
+
 
 
 
