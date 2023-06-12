@@ -1,4 +1,4 @@
-<template>
+ <template>
   <div id="tripDetail">
     <el-card class="box-card" style="margin-bottom:5px">
       <div slot="header" style="color:#303313;font-size:14px">
@@ -193,7 +193,7 @@
       </table>
 
       <el-button type="info" disabled  size="mini" @click="">创建文件</el-button>
-      <el-button type="success" size="mini" @click="">重新注册文件</el-button>
+      <el-button type="success" size="mini" @click="cxzc()">重新注册文件</el-button>
       <el-button type="danger" size="mini" @click="">删除文件</el-button>
       <el-button type="success" size="mini" @click="">重新检查文件</el-button>
       <el-button type="success" size="mini" @click="">重读JIRA结果</el-button>
@@ -315,7 +315,8 @@ import { customers,databatches,projects,tripList,tripDetail,get_one_databatches_
   substepDetail,
   trip_page_fileList,
   get_user,
-  edit_tripDetail} from '@/api/labeling_ldp.js'
+  edit_tripDetail,
+  register_file} from '@/api/labeling_ldp.js'
 
 export default {
   components: {
@@ -414,6 +415,17 @@ export default {
     }, 1000);
   },
   methods: {
+    cxzc(){
+      register_file(this.tripStepId).then(res => {
+        this.$message({
+                message: '重新注册已执行、',
+                type: 'success'
+              });
+
+      }).catch(err => {
+        console.log(err)
+      })
+    },
     searchUser(email){
       get_user({'email':email}).then(res => {
         console.log(res,'user');

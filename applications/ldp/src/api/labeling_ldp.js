@@ -305,6 +305,18 @@ export function upload_file(data,id){
   })
 }
 
+// 重新注册文件
+export function register_file (step_id){
+  return request({
+    url: `/api/ld_labeling/step/${step_id}/register_file/`,
+    // url: `/api/ld_labeling/step/1113/register_file/`,
+    method: 'POST',
+    // params
+  })
+}
+
+
+
 
 
 
