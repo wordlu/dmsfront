@@ -177,7 +177,7 @@
           <td>
                 <el-checkbox v-model="content_fiftter.status" >状态</el-checkbox>
                 <el-checkbox v-model="content_fiftter.err" >错误</el-checkbox>
-                <el-checkbox v-model="content_fiftter.other" >其他</el-checkbox>
+                <el-checkbox v-model="content_fiftter.other" >其它</el-checkbox>
               </td>
         </tr>
         <tr>
@@ -194,7 +194,7 @@
 
       <el-button type="info" disabled  size="mini" @click="">创建文件</el-button>
       <el-button type="success" size="mini" @click="">重新注册文件</el-button>
-      <el-button type="dangerous" size="mini" @click="">删除文件</el-button>
+      <el-button type="danger" size="mini" @click="">删除文件</el-button>
       <el-button type="success" size="mini" @click="">重新检查文件</el-button>
       <el-button type="success" size="mini" @click="">重读JIRA结果</el-button>
       <el-button type="success" size="mini" @click="">批量改状态</el-button>
