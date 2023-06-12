@@ -10,7 +10,7 @@
           <td>客户</td>
           <td>
               <el-select filterable v-model="ruleForm.customer" style="width:160px"  @change="get_databatches();ruleForm.batches = '';ruleForm.trip = ''" >
-                <el-option v-for="item in customersData" :label="item.short_name" :key="item.id" :value="item.id"> </el-option>
+                <el-option v-for="item in customersData" :label="item.name" :key="item.id" :value="item.id"> </el-option>
               </el-select>
           </td>
           <td>批次</td>
@@ -37,7 +37,7 @@
       <table class="customers">
         <tr>
           <td>客户</td>
-          <td class="gray-cell">{{ tripDetail_data.customer_short_name }}</td>
+          <td class="gray-cell">{{ tripDetail_data.customer_name }}</td>
           <td>文件数</td>
           <td class="gray-cell">{{ tripDetail_data.file_count }}</td>
 
