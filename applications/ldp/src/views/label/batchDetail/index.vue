@@ -40,7 +40,7 @@
 
             <tr>
               <td>客户名称</td>
-              <td>{{ databatches_detail.customer_name }}</td>
+              <td class="gray-cell">{{ databatches_detail.customer_name }}</td>
               <td>接受日期</td>
               <td>{{ databatches_detail.contracted_receive_date }} {{ getWeekNumber(databatches_detail.contracted_receive_date) }}</td>
               <td>总人数</td>
@@ -276,12 +276,6 @@
                   <el-option label="错误" value="Error"> </el-option>
                   <el-option label="取消" value="Canceled"> </el-option>
                   <el-option label="被退回" value="Refuse"> </el-option>
-                </el-select>
-              </el-form-item>
-
-              <el-form-item label="客户名称" >
-                <el-select v-model=" ruleForm.customer " style="width:480px">
-                  <el-option v-for="  item   in   customersData  " :label=" item.short_name " :value=" item.id "> </el-option>
                 </el-select>
               </el-form-item>
 
