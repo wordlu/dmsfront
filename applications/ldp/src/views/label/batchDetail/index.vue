@@ -103,17 +103,17 @@
             </tr>
             <tr>
               <td>原始数据原始根目录</td>
-              <td>{{ databatches_detail.raw_data_init_dir }}</td>
+              <td class="align-left">{{ databatches_detail.raw_data_init_dir }}</td>
 
             </tr>
             <tr>
               <td>原始数据下载根目录</td>
-              <td>{{ databatches_detail.raw_data_download_dir }}</td>
+              <td class="align-left">{{ databatches_detail.raw_data_download_dir }}</td>
 
             </tr>
             <tr>
               <td>交付数据根目录</td>
-              <td>{{ databatches_detail.delivery_data_dir }}</td>
+              <td class="align-left">{{ databatches_detail.delivery_data_dir }}</td>
 
             </tr>
           </table>
@@ -134,11 +134,11 @@
               <table class="customers">
                 <tr>
                   <td>Trip短名掩码</td>
-                  <td>{{ databatches_detail.trip_mask }}</td>
+                  <td class="align-left">{{ databatches_detail.trip_mask }}</td>
                 </tr>
                 <tr>
                   <td>文件短名掩码</td>
-                  <td>{{ databatches_detail.file_mask }}</td>
+                  <td class="align-left">{{ databatches_detail.file_mask }}</td>
                 </tr>
               </table>
               <el-button type="success" size="mini" @click="edit();istop= false">编辑</el-button>
