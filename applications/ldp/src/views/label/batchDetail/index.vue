@@ -40,7 +40,7 @@
 
             <tr>
               <td>客户名称</td>
-              <td>{{ databatches_detail.customer_name }}</td>
+              <td class="gray-cell">{{ databatches_detail.customer_name }}</td>
               <td>接受日期</td>
               <td>{{ databatches_detail.contracted_receive_date }} {{ getWeekNumber(databatches_detail.contracted_receive_date) }}</td>
               <td>总人数</td>
@@ -103,17 +103,17 @@
             </tr>
             <tr>
               <td>原始数据原始根目录</td>
-              <td>{{ databatches_detail.raw_data_init_dir }}</td>
+              <td class="align-left">{{ databatches_detail.raw_data_init_dir }}</td>
 
             </tr>
             <tr>
               <td>原始数据下载根目录</td>
-              <td>{{ databatches_detail.raw_data_download_dir }}</td>
+              <td class="align-left">{{ databatches_detail.raw_data_download_dir }}</td>
 
             </tr>
             <tr>
               <td>交付数据根目录</td>
-              <td>{{ databatches_detail.delivery_data_dir }}</td>
+              <td class="align-left">{{ databatches_detail.delivery_data_dir }}</td>
 
             </tr>
           </table>
@@ -134,11 +134,11 @@
               <table class="customers">
                 <tr>
                   <td>Trip短名掩码</td>
-                  <td>{{ databatches_detail.trip_mask }}</td>
+                  <td class="align-left">{{ databatches_detail.trip_mask }}</td>
                 </tr>
                 <tr>
                   <td>文件短名掩码</td>
-                  <td>{{ databatches_detail.file_mask }}</td>
+                  <td class="align-left">{{ databatches_detail.file_mask }}</td>
                 </tr>
               </table>
               <el-button type="success" size="mini" @click="edit();istop= false">编辑</el-button>
@@ -286,12 +286,6 @@
                 </el-select>
               </el-form-item>
 
-              <el-form-item label="客户名称" >
-                <el-select v-model=" ruleForm.customer " style="width:480px">
-                  <el-option v-for="  item   in   customersData  " :label=" item.short_name " :value=" item.id "> </el-option>
-                </el-select>
-              </el-form-item>
-
               <el-form-item label="总包接收日期" prop="start_date">
                 <el-date-picker
                   v-model=" ruleForm.contracted_receive_date "
@@ -360,11 +354,11 @@
             </span>
             <span v-if=" !istop ">
               <el-form-item label="Trip短名掩码" >
-                <el-input v-model=" ruleForm.trip_mask "></el-input>
+                <el-input v-model=" ruleForm.trip_mask " placeholder="{d}_{d}_{d}_{h}-{h}"></el-input>
               </el-form-item>
 
               <el-form-item label="文件短名掩码" >
-                <el-input v-model=" ruleForm.file_mask "></el-input>
+                <el-input v-model=" ruleForm.file_mask " placeholder="{}/{d}_{d}_{d}_{d}_{}_000{h}-000{h}"></el-input>
               </el-form-item>
             </span>
         </el-form>
