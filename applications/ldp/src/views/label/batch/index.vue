@@ -192,7 +192,7 @@
             <el-input v-model="ruleForm.dir_name_en"></el-input>
           </el-form-item>
           <el-form-item label="批次掩码" prop="mask">
-            <el-input v-model="ruleForm.mask"></el-input>
+            <el-input v-model="ruleForm.mask" placeholder="{}/{}_{}={d}_{d}_{h}_{h}"></el-input>
           </el-form-item>
 
         </el-form>

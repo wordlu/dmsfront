@@ -347,11 +347,11 @@
             </span>
             <span v-if=" !istop ">
               <el-form-item label="Trip短名掩码" >
-                <el-input v-model=" ruleForm.trip_mask "></el-input>
+                <el-input v-model=" ruleForm.trip_mask " placeholder="{d}_{d}_{d}_{h}-{h}"></el-input>
               </el-form-item>
 
               <el-form-item label="文件短名掩码" >
-                <el-input v-model=" ruleForm.file_mask "></el-input>
+                <el-input v-model=" ruleForm.file_mask " placeholder="{}/{d}_{d}_{d}_{d}_{}_000{h}-000{h}"></el-input>
               </el-form-item>
             </span>
         </el-form>
