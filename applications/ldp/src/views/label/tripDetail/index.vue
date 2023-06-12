@@ -180,7 +180,7 @@
                 <el-checkbox v-model="content_fiftter.other" >其它</el-checkbox>
               </td>
         </tr>
-        <tr>
+        <!-- <tr>
           <td>列显示：</td>
           <td>
                 <el-checkbox v-model="column.pre" >前处理</el-checkbox>
@@ -189,7 +189,7 @@
                 <el-checkbox v-model="column.last" >后处理</el-checkbox>
               </td>
 
-        </tr>
+        </tr> -->
       </table>
 
       <el-button type="info" disabled  size="mini" @click="">创建文件</el-button>
@@ -200,7 +200,7 @@
       <el-button type="success" size="mini" @click="">批量改状态</el-button>
 
       <!-- table -->
-      <el-table ref="stepTable_data" :data="fileListData.results" tooltip-effect="dark" border style="width: 100%;margin-top:10px"   @selection-change="handleSelectionChange">
+      <el-table ref="stepTable_data" :data="fileListData.results" tooltip-effect="dark" border style="width: 100%;margin-top:10px"   @selection-change="handleSelectionChange" row-class-name="getRowClassName">
         <!-- 是否选中 -->
         <el-table-column type="selection" width="55">
         </el-table-column>
@@ -420,6 +420,10 @@ export default {
     }, 1000);
   },
   methods: {
+    getRowClassName({ row }) {
+      alert(123456789)
+      return row.delete_time ? 'deleted-row' : '';
+    },
     handleSelectionChange(val) {
       this.multipleSelection = val;
       // this.filtersData[0].value = this.multipleSelection
@@ -859,5 +863,8 @@ td:nth-child(odd) {
 
 .align-left {
   text-align: left; /* 左对齐 */
+}
+html #tripDetail .deleted-row {
+  background-color: #e31f1f;
 }
 </style>

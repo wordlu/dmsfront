@@ -325,6 +325,17 @@ export function delete_file (id){
 }
 
 
+//新建错误
+
+export function add_label_error (data){
+  return request({
+    url: `/api/ld_labeling/label_error/`,
+    method: 'POST',
+    data
+  })
+}
+
+
 
 
 

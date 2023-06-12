@@ -135,7 +135,7 @@
 			<div slot="header" style="color:#303313;font-size:14px">
         小步骤错误列表
 			</div>
-      <el-button type="success" size="mini" @click="">新建错误</el-button>
+      <el-button type="success" size="mini" @click="addErr()">新建错误</el-button>
         <!-- 表格 -->
         <el-table ref="multipleTable" :data="errListData" tooltip-effect="dark" border style="width: 100%">
         <!-- 是否选中 -->
@@ -147,7 +147,7 @@
         </el-table-column> -->
         <el-table-column prop="project_number" label="错误类型" width="120">
           <template slot-scope="scope">
-            <span @click="goDetail(scope.row)"><el-button type="text">{{ scope.row.error_type }}</el-button></span>
+            <span @click="goDetail(scope.row)"><el-button type="text">{{ scope.row.error_type?scope.row.error_type:'null' }}</el-button></span>
           </template>
         </el-table-column>
         <el-table-column label="错误状态">
@@ -262,7 +262,8 @@ import {
 	child_step_file,
   label_error_List,
   get_user,
-  put_child_step
+  put_child_step,
+  add_label_error
 } from "@/api/labeling_ldp.js";
 
 export default {
@@ -314,6 +315,16 @@ export default {
     //     console.log(err)
     //   })
     // },
+
+    addErr(){
+      add_label_error({'child_step_file':this.subData.id}).then(res => {
+        console.log(res,'user');
+        this.goDetail(res)
+
+      }).catch(err => {
+        console.log(err)
+      })
+    },
     searchUser(email){
       get_user({'email':email}).then(res => {
         console.log(res,'user');
