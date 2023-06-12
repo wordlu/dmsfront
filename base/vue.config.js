@@ -53,6 +53,7 @@ module.exports = {
       'Access-Control-Allow-Origin': '*'
     },
     proxy: {
+      // 临时调试批次
       '/api/ld_labeling/databatches': {
         // 接口
         target: 'http://192.168.1.36:8011',

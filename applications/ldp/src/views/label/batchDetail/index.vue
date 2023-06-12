@@ -233,8 +233,15 @@
               工时：{{scope.row[item.value]?scope.row[item.value].total_work_seconds/3600:''}}<br />
             </span>
             <span v-if="checked2jira">
-              Jira:{{scope.row[item.value]?scope.row[item.value].jira_name:''}}<br />
-              Error:{{scope.row[item.value]?scope.row[item.value].Error_FILE:''}}<br /></span>
+              Jira:
+              <el-link :href="scope.row[item.value]?scope.row[item.value].jira_link:''">{{scope.row[item.value]?scope.row[item.value].jira_name:''}}</el-link>
+            <br />
+
+              Error:
+                <span v-for="(Erroritem, index) in (scope.row[item.value]?scope.row[item.value].error_list:[])">
+                  {{ Erroritem.error_type }}{{scope.row[item.value].error_list.length>1?',':''}}
+                </span>
+              </span>
             <span v-if="checked2status">
               <span @click="" v-if="scope.row[item.value]&&scope.row[item.value].status_display"><el-button type="text">{{ scope.row[item.value]?scope.row[item.value].status_display:'null'  }}</el-button></span>
             </span>
@@ -349,7 +356,7 @@
               <el-form-item v-for="(item, key) in ruleForm.jira_keys" :key="key" :label="item.name+'-Jira.project'" >
                 <el-input v-model="item.value"></el-input>
               </el-form-item>
-              
+
             </span>
             <span v-if=" !istop ">
               <el-form-item label="Trip短名掩码" >
