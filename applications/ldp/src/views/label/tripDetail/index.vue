@@ -21,7 +21,7 @@
           </td>
           <td>Trip名称</td>
           <td>
-            <el-select filterable v-model="ruleForm.trip" style="width:160px" @change="getTripDetail2(ruleForm.trip)">
+            <el-select filterable v-model="ruleForm.trip" style="width:160px" @change="changeTrip(ruleForm.trip)">
             <el-option v-for="item in databatchesData_trip" :label="item.name" :value="item.id" :key="item.id"></el-option>
           </el-select>
           </td>
@@ -429,7 +429,7 @@ export default {
     edit() {
       // 编辑  写入数据
       this.createTask.dialogVisible = true
-      this.ruleFormEdit =    JSON.parse(JSON.stringify(this.tripDetail_data));
+      this.ruleFormEdit =JSON.parse(JSON.stringify(this.tripDetail_data));
     },
     // 编辑模块
     submitForm(formName) {
@@ -443,7 +443,7 @@ export default {
               });
               // 刷新列表页
               this.createTask.dialogVisible = false;
-
+              this.changeTrip(this.set_trip_id)//获取trip详情
 
             })
             .catch(err => {
@@ -548,9 +548,9 @@ export default {
         console.log(err)
       })
     },
-    getTripDetail2(trip_id){
+    changeTrip(trip_id){
       tripDetail({'id':trip_id}).then(res => {
-        // console.log(res, '111');
+        console.log(res, '111');
         this.tripDetail_data = res
       }).catch(err => {
         console.log(err)
