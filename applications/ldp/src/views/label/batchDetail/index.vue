@@ -712,6 +712,7 @@ export default {
     edit() {
       // 编辑  写入数据
       this.createTask.dialogVisible = true
+      this.ruleForm = JSON.parse(JSON.stringify(this.databatches_detail));
     },
     //批量下发 按钮
     BatchDelivery_trip() {

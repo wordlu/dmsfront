@@ -345,7 +345,7 @@ export default {
     edit() {
       // 编辑  写入数据
       this.createTask.dialogVisible = true
-      this.ruleForm = this.project_detail
+      this.ruleForm = JSON.parse(JSON.stringify(this.project_detail))
     },
     // 编辑模块
     submitForm(formName) {
