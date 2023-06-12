@@ -140,6 +140,14 @@ export function tripDetail(params){
     params
   })
 }
+// 编辑trip详情
+export function edit_tripDetail(data){
+  return request({
+    url: `/api/ld_labeling/trip/${data.id}/`,
+    method: 'PUT',
+    data
+  })
+}
 // trip大步骤页签
 // /api/ld_labeling/trip/{id}/get_step_config/
 

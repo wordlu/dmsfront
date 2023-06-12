@@ -126,16 +126,16 @@
       </table>
 
 
-      <el-button type="success" size="mini" @click="">编辑</el-button>
+      <el-button type="success" size="mini"   @click="edit()">编辑</el-button>
       <el-button type="success" size="mini" @click="">重新统计</el-button>
     </el-card>
     <el-card class="box-card" style="margin-bottom:5px">
       步骤页签：<div style="margin-top: 20px">
-    <el-radio-group v-model="tripSteKey" @change="handleRadioChange()" size="small">
+      <el-radio-group v-model="tripSteKey" @change="handleRadioChange()" size="small">
 
-      <el-radio-button v-for="item in getStepConfigData" :label="item.key"  :key="item.id" >{{item.name}}</el-radio-button>
-    </el-radio-group>
-  </div>
+        <el-radio-button v-for="item in getStepConfigData" :label="item.key"  :key="item.id" >{{item.name}}</el-radio-button>
+      </el-radio-group>
+    </div>
     </el-card>
 
 
@@ -248,6 +248,64 @@
 
     </el-card>
 
+      <!-- 编辑 -->
+      <el-dialog title="编辑" :visible.sync=" createTask.dialogVisible " width="650px">
+        <el-form :model=" ruleFormEdit "  ref="ruleFormEdit" label-width="140px" class="demo-ruleForm"
+            style="width: 600px">
+            <el-form-item label="Trip名称" >
+              <el-input v-model=" ruleFormEdit.name "></el-input>
+            </el-form-item>
+            <el-form-item label="下发公司" >
+              <el-input v-model=" ruleFormEdit.issued_company_name "></el-input>
+            </el-form-item>
+            <el-form-item label="组长">
+              <el-select
+                v-model=" ruleFormEdit.manager_id "
+                filterable
+                remote
+                placeholder="请输入邮箱"
+                :remote-method=" searchUser ">
+                <el-option
+                  v-for="  item   in   user_options  "
+                  :key=" item.id "
+                  :label=" item.name "
+                  :value=" item.id ">
+                </el-option>
+              </el-select>
+            </el-form-item>
+
+            <el-form-item label="期待结束时间" prop="start_date">
+
+            <el-date-picker
+              v-model="ruleFormEdit.expect_delivery_date"
+              type="date"
+              placeholder="期待结束时间"
+              value-format="yyyy-MM-dd">
+            </el-date-picker>
+          </el-form-item>
+
+          <el-form-item label="实际结束时间" prop="start_date">
+            <el-date-picker
+              v-model="ruleFormEdit.actual_delivery_date"
+              type="date"
+              placeholder="实际结束时间"
+              value-format="yyyy-MM-dd">
+            </el-date-picker>
+          </el-form-item>
+
+            <el-form-item label="交付根目录" >
+              <el-input v-model=" ruleFormEdit.delivery_data_dir "></el-input>
+            </el-form-item>
+
+        </el-form>
+        <!-- 表单结束 -->
+        <span slot="footer" class="dialog-footer">
+          <el-button @click=" cancelsub ">取 消</el-button>
+          <el-button type="primary" @click=" submitForm('ruleFormEdit') ">确 定</el-button>
+        </span>
+      </el-dialog>
+    <!--  -->
+
   </div>
 </template>
 
@@ -255,7 +313,9 @@
 // import labelingTable from './components/labelingTable.vue'
 import { customers,databatches,projects,tripList,tripDetail,get_one_databatches_detail,stepDetail ,tripDetail_get_step_config,
   substepDetail,
-  trip_page_fileList} from '@/api/labeling_ldp.js'
+  trip_page_fileList,
+  get_user,
+  edit_tripDetail} from '@/api/labeling_ldp.js'
 
 export default {
   components: {
@@ -266,6 +326,16 @@ export default {
   },
   data() {
     return {
+      // 编辑模块
+      createTask: {
+        dialogVisible: false,//新建
+      },
+      ruleFormEdit: {
+        customer:''
+      },
+      user_options:[],
+
+
       timer: null,
       // counter: 0,
       set_trip_id: '',
@@ -330,10 +400,12 @@ export default {
   created() {
 
     this.init_trip_id()//处理初始化值
+    this.searchUser()
 
 
   },
   mounted() {
+
     this.timer = setInterval(() => {
 
       this.setStep()
@@ -342,16 +414,63 @@ export default {
     }, 1000);
   },
   methods: {
-    get_child_step(){
-      substepDetail().then(res => {
+    searchUser(email){
+      get_user({'email':email}).then(res => {
         console.log(res,'user');
-        // this.user_options = res.data
-        // todo
+        this.user_options = res.data
 
       }).catch(err => {
         console.log(err)
       })
     },
+    cancelsub(){
+        this.createTask.dialogVisible = false
+      },
+    edit() {
+      // 编辑  写入数据
+      this.createTask.dialogVisible = true
+      this.ruleFormEdit = this.tripDetail_data
+    },
+    // 编辑模块
+    submitForm(formName) {
+      this.$refs[formName].validate(valid => {
+        if (valid) {
+          edit_tripDetail(this.ruleFormEdit)
+            .then(res => {
+              this.$message({
+                message: '编辑成功',
+                type: 'success'
+              });
+              // 刷新列表页
+              this.createTask.dialogVisible = false;
+
+
+            })
+            .catch(err => {
+              this.$message({
+                message: err.message_cn,
+                type: 'error'
+              });
+
+              console.log(err);
+              // this.getList()
+            });
+        } else {
+          console.log("error submit!!");
+          return false;
+        }
+      });
+    },
+    // get_child_step(){
+    //   substepDetail().then(res => {
+    //     console.log(res,'user');
+    //     // this.user_options = res.data
+    //     // todo
+
+    //   }).catch(err => {
+    //     console.log(err)
+    //   })
+    // },
     // 跳转到详情页
     goDetail(row) {
       if (row.id) {
