@@ -48,7 +48,7 @@ const state = {
       props:{}
     },
     {
-      name: "kpi",
+      name: "kpi",  
       entry: "http://localhost:9566/Kpi_FrontEnd/",
       container: "#Appmicro",
       activeRule: ["/kpi"],
@@ -115,6 +115,13 @@ const state = {
     {
       name: "script",
       entry: "http://localhost:8082/apps/script",
+      container: "#Appmicro",
+      activeRule: [],
+      props:{}
+    },
+    {
+      name: "dataShow",
+      entry: "http://localhost:8083/apps/dataShow",
       container: "#Appmicro",
       activeRule: [],
       props:{}
@@ -350,6 +357,7 @@ const actions = {
         }
         
         commit('SET_MICROAPP', setApps)
+        console.log(setApps,'setApps')
 
         function setRouterPrefix(menu){
           let activeRule = []
@@ -435,7 +443,7 @@ const actions = {
 
         await i18n.mergeLocaleMessage('zh', state.localeData_route_zh)
         await i18n.mergeLocaleMessage('en', state.localeData_route_en)
-        
+        console.log(accessRoutes,'accessRoutes')
         resolve(accessRoutes)
       }).catch((err)=>{
         Cookies.remove('Token')

@@ -4,7 +4,9 @@ import Cookies from 'js-cookie'
 
 // API error
 export function errors(error){
-  console.log(error,'error')
+  // Output error on the console
+  console.error(error,'error')
+
   if(error.error_code){
     if(error.error_code == 401){
       store.dispatch('operation/resetToken',Cookies.get('refresh_token')).then(() => {}).catch(error=>{

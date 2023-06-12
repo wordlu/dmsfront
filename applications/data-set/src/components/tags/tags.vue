@@ -53,8 +53,9 @@ export default {
 <style lang="scss">
 .tags{
   display: flex;
-  justify-content: center;
-  align-items: center;
+  // justify-content: center;
+  // align-items: center;
+  flex-wrap: wrap;
   .icon-item{
     border-radius: 8px;
     display: flex;
@@ -64,7 +65,10 @@ export default {
     cursor:pointer;
     height: 32px;
     .icon-item-Clearday{
-      padding: 6px;
+      padding: 0px 6px;
+      height: 32px;
+      display: flex;
+      align-items: center;
     }
     .clearTag{
       width: 24px;
