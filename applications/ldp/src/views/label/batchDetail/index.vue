@@ -520,7 +520,6 @@ export default {
       },
       // 批量下发
       BatchDelivery_ruleForm: {
-        key:'',
         issued_date:currentDate.format('YYYY-MM-DD'), // 格式化日期为 "YYYY-MM-DD
         expect_delivery_date:nextDay.format('YYYY-MM-DD'), // 格式化日期为 "YYYY-MM-DD
         overwrite:false,
@@ -529,7 +528,6 @@ export default {
       //批量编辑大步骤
       update_step_status_ruleForm: {
         // customer:'',
-        key:'',
         status:'',
         overwrite:false,
         ignore_child_step:false,
@@ -733,6 +731,12 @@ export default {
               });
               // 刷新列表页
               this.BatchDelivery.dialogVisible = false;
+              this.BatchDelivery_ruleForm = {
+                issued_date: moment().format('YYYY-MM-DD'), // 格式化日期为 "YYYY-MM-DD
+                expect_delivery_date: moment().add(1, 'day').format('YYYY-MM-DD'), // 格式化日期为 "YYYY-MM-DD
+                overwrite: false,
+                // customer:'',
+              }
 
 
               // this.init_handle(this.ruleForm.id)
@@ -799,6 +803,12 @@ export default {
               });
 
               this.BatchDelivery_edit.dialogVisible = false;
+              this.update_step_status_ruleForm = {
+                status: '',
+                overwrite: false,
+                ignore_child_step: false,
+                status_update: moment().add(1, 'day').format('YYYY-MM-DD'), // 格式化日期为 "YYYY-MM-DD
+              }
               // this.init_handle(this.ruleForm.id)
               // 延时执行某个函数
                 setTimeout(() => {
