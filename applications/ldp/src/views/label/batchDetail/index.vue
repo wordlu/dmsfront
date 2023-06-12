@@ -41,7 +41,7 @@
             <tr>
               <td>客户名称</td>
               <td class="gray-cell">{{ databatches_detail.customer_name }}</td>
-              <td>接受日期</td>
+              <td>总包接收日期</td>
               <td>{{ databatches_detail.contracted_receive_date }} {{ getWeekNumber(databatches_detail.contracted_receive_date) }}</td>
               <td>总人数</td>
               <td class="gray-cell align-left">{{ databatches_detail.total_work_count }}</td>
@@ -50,7 +50,7 @@
             <tr>
               <td>标注标准</td>
               <td>{{ databatches_detail.label_standard }}</td>
-              <td>交付日期</td>
+              <td>总包交付日期</td>
               <td>{{ databatches_detail.contracted_delivery_date }}
                 {{ getWeekNumber(databatches_detail.contracted_delivery_date) }}
               </td>
@@ -850,7 +850,7 @@ export default {
       if (dateString) {
         const date = moment(dateString, 'YYYY-MM-DD');
         const weekNumber = date.isoWeek();
-        return ` W${weekNumber}`;
+        return ` CW${weekNumber}`;
       }
 
     },

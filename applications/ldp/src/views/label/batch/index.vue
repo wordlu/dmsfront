@@ -18,7 +18,7 @@
         <tr>
           <td>项目ID</td>
           <td>{{ project_detail.id }}</td>
-          <td>结束</td>
+          <td>结束时间</td>
           <td>{{ project_detail.end_date }}</td>
           <td>统计-总帧数</td>
           <td class="gray-cell">{{ project_detail.total_frames }}</td>
@@ -56,7 +56,7 @@
     <el-card class="box-card" style="margin-bottom:5px">
       <el-button type="primary" size="mini" @click="add_databatches()">新建批次</el-button>
       <el-button type="primary" size="mini" @click="ex_patch()">导出批次csv</el-button>
-      <el-button type="primary" size="mini" @click="exportTrip()">重新统计Trips.csv</el-button>
+      <el-button type="primary" size="mini" @click="exportTrip()">导出Trips.csv</el-button>
       <el-button type="primary" size="mini" @click="">导出文件csv</el-button>
       <div style="margin-bottom:5px"></div>
       <!-- 表格 -->
