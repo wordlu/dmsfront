@@ -137,7 +137,7 @@
 
           <el-form-item label="客户" prop="customer">
             <el-select v-model="ruleForm.customer" style="width:480px">
-              <el-option v-for="item in customersData" :label="item.short_name" :value="item.id"> </el-option>
+              <el-option v-for="item in customersData" :label="item.name" :value="item.id"> </el-option>
             </el-select>
           </el-form-item>
 
