@@ -65,27 +65,27 @@
 			</div>
       <table class="customers">
 
-<tr>
-  <td>文件数</td>
-  <td>
-  {{errData.data_batches_name}}
-  </td>
-  <td>总时长</td>
-  <td>
-  {{errData.id}}
-  </td>
-  <td>总帧数</td>
-  <td>
-  {{errData.id}}
-  </td>
-</tr>
+        <tr>
+          <td>文件数</td>
+          <td>
+          {{errData.data_batches_name}}
+          </td>
+          <td>总时长</td>
+          <td>
+          {{errData.id}}
+          </td>
+          <td>总帧数</td>
+          <td>
+          {{errData.id}}
+          </td>
+        </tr>
 
 
 
 
-</table>
-<el-button type="success" size="mini" @click="">认领新任务</el-button>
-<el-button type="success" size="mini" @click="">批量修改状态</el-button>
+      </table>
+      <el-button type="success" size="mini" @click="">认领新任务</el-button>
+      <el-button type="success" size="mini" @click="">批量修改状态</el-button>
       <!-- table -->
       <el-table ref="tripListData" :data="tripListData" tooltip-effect="dark" border style="width: 100%;margin-top:10px"  @selection-change="handleSelectionChange">
         <!-- 是否选中 -->

@@ -98,7 +98,10 @@
 					<td>
 					{{errData.error_img_url}}
 					</td>
-					<td>icon</td>
+					<td>
+            <input type="file" ref="fileInput" @change="handleFileChange">
+            <button @click="uploadFile">上传</button>
+          </td>
 					<td>
 					copy
 					</td>
@@ -135,7 +138,8 @@
 
 
 import {
-	error_detail
+	error_detail,
+  upload_file
 } from "@/api/labeling_ldp.js";
 export default {
   components:{
@@ -146,7 +150,8 @@ export default {
   },
   data(){
     return{
-      errData:{}
+      errData:{},
+      file:{}
     }
   },
   computed: {
@@ -179,6 +184,30 @@ export default {
     // 使用 id 进行相应的操作
   },
   methods:{
+    handleFileChange(event) {
+      // 将选择的文件存储到 data 中，以备上传时使用
+      this.file = event.target.files[0];
+      console.log(this.file);
+    },
+    uploadFile() {
+      const formData = new FormData();
+      formData.append('file', this.file);
+      formData.append('child_step_file', this.$route.params.id);
+       // 将文件添加到 FormData 对象中
+      let data= {
+        id:this.$route.params.id
+      }
+      console.log(formData.file,'formData');
+      upload_file(formData,data.id)
+      .then(response => {
+        // 处理上传成功的逻辑
+        console.log('上传成功:', response);
+      })
+      .catch(error => {
+        // 处理上传失败的逻辑
+        console.error('上传失败:', error);
+      });
+    },
     getErrorData(id){
       error_detail({'id':id}).then(res=>{
         console.log(res);

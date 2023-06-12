@@ -187,7 +187,7 @@ export function child_step_file(params){
 export function put_child_step(data){
   return request({
     url: `/api/ld_labeling/child_step_file/${data.id}/`,
-    method: 'GET',
+    method: 'PUT',
     data
   })
 }
@@ -277,6 +277,23 @@ export function trip_page_fileList(params){
     url: `/api/ld_labeling/file/`,
     method: 'GET',
     params
+  })
+}
+
+// 上传图片
+// /api/ld_labeling/label_error/{id}/upload_file/
+// trip详情下文件列表
+export function upload_file(data,id){
+  return request({
+    url: ` /api/ld_labeling/label_error/${id}/upload_file/`,
+    method: 'POST',
+    data
+    // formData,
+    // config:{
+    //   headers:{
+    //     'Content-Type': 'multipart/form-data'
+    //   }
+    // }
   })
 }
 

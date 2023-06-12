@@ -93,7 +93,11 @@
 				<tr>
 					<td>原始文件短名</td>
 					<td>
-						{{subData.raw_file_name}}
+						<!-- {{subData.raw_file_name}} -->
+            <span v-for="(item, index) in subData.raw_file_name">
+              <span v-if="item.type == 'h'" style="color: red;">{{ item.word }}</span>
+              <span v-else>{{ item.word }}</span>
+            </span>
 					</td>
 				</tr>
 				<tr>
@@ -123,7 +127,7 @@
 
 			</table>
 
-			<el-button type="success" size="mini" @click="">编辑</el-button>
+			<el-button type="success" size="mini" @click="edit()">编辑</el-button>
 			<el-button type="success" size="mini" @click="">重新统计</el-button>
 		</el-card>
 
@@ -183,6 +187,71 @@
 
       </el-table>
 		</el-card>
+      <!-- 编辑 -->
+      <el-dialog title="编辑" :visible.sync=" createTask.dialogVisible " width="650px">
+        <el-form :model=" ruleForm "  ref="ruleForm" label-width="140px" class="demo-ruleForm"
+            style="width: 600px">
+
+            <!-- <el-form-item label="小步骤" >
+              <el-input v-model=" ruleForm.trip_mask "></el-input>
+            </el-form-item> -->
+
+            <el-form-item label="认领日期" >
+              <el-input v-model=" ruleForm.claim_time "></el-input>
+            </el-form-item>
+            <el-form-item label="结束日期" >
+              <el-input v-model=" ruleForm.current_end_time "></el-input>
+            </el-form-item>
+            <el-form-item label="编辑人">
+                <el-select
+                  v-model=" ruleForm.creater_id "
+                  filterable
+                  remote
+                  placeholder="请输入邮箱"
+                  :remote-method=" searchUser ">
+                  <el-option
+                    v-for="  item   in   user_options  "
+                    :key=" item.id "
+                    :label=" item.name "
+                    :value=" item.id ">
+                  </el-option>
+                </el-select>
+              </el-form-item>
+            <el-form-item label="状态" >
+              <el-input v-model=" ruleForm.status "></el-input>
+            </el-form-item>
+            <el-form-item label="返工次数" >
+              <el-input v-model=" ruleForm.rework_nums "></el-input>
+            </el-form-item>
+            <el-form-item label="框数" >
+              <el-input v-model=" ruleForm.boxes_count "></el-input>
+            </el-form-item>
+            <!-- 下部 -->
+            <el-form-item label="原始文件短名" >
+              <el-input v-model=" ruleForm.raw_file_name "></el-input>
+            </el-form-item>
+            <el-form-item label="下发目录" >
+              <el-input v-model=" ruleForm.customer_short_name "></el-input>
+            </el-form-item>
+            <el-form-item label="输入文件-路径" >
+              <el-input v-model=" ruleForm.input_file "></el-input>
+            </el-form-item>
+            <el-form-item label="输出文件-路径" >
+              <el-input v-model=" ruleForm.output_file "></el-input>
+            </el-form-item>
+            <el-form-item label="Jira链接" >
+              <el-input v-model=" ruleForm.jira_link "></el-input>
+            </el-form-item>
+
+
+
+        </el-form>
+        <!-- 表单结束 -->
+        <span slot="footer" class="dialog-footer">
+          <el-button @click=" cancelsub ">取 消</el-button>
+          <el-button type="primary" @click=" submitForm('ruleForm') ">确 定</el-button>
+        </span>
+      </el-dialog>
 
 	</div>
 </template>
@@ -191,21 +260,29 @@
 // import labelingTable from './components/labelingTable.vue'
 import {
 	child_step_file,
-  label_error_List
+  label_error_List,
+  get_user,
+  put_child_step
 } from "@/api/labeling_ldp.js";
 
 export default {
 	components: {
 		// videoConent,
-		// labelingTable,
-		// labelingChart,
-		// labelingDialog
 	},
 	data() {
 		return {
       subData:{},
       tableData:[],
       errListData:[],
+       // 编辑模块
+      createTask: {
+        dialogVisible: false,
+      },
+      //编辑
+      ruleForm: {
+        // customer:'',
+      },
+      user_options:[],
 
 
     };
@@ -222,10 +299,79 @@ export default {
 	},
 	created() {
     this.getChildStepFile()
+
+    this.searchUser()
+
   },
 	methods: {
+    // modification_child_step(){
+    //   // this.ruleForm.
+
+    //   put_child_step(this.ruleForm).then(res => {
+    //     this.getChildStepFile()
+
+    //   }).catch(err => {
+    //     console.log(err)
+    //   })
+    // },
+    searchUser(email){
+      get_user({'email':email}).then(res => {
+        console.log(res,'user');
+        this.user_options = res.data
+
+      }).catch(err => {
+        console.log(err)
+      })
+    },
+    edit() {
+      // 编辑  写入数据
+      this.createTask.dialogVisible = true
+      this.ruleForm = this.subData;
+
+
+
+
+    },
+    cancelsub(){
+      this.createTask.dialogVisible = false
+      // this.init_handle(this.ruleForm.id)
+
+    },
+    //
+    submitForm(formName) {
+      this.$refs[formName].validate(valid => {
+        if (valid) {
+          // todo
+          put_child_step(this.ruleForm)
+            .then(res => {
+              this.$message({
+                message: '编辑成功',
+                type: 'success'
+              });
+              // 刷新列表页
+              this.createTask.dialogVisible = false;
+
+              // this.init_handle(this.ruleForm.id)
+              this.getChildStepFile()
+            })
+            .catch(err => {
+              this.$message({
+                message: err.error_message,
+                type: 'error'
+              });
+
+              console.log(err);
+              // this.getList()
+            });
+        } else {
+          console.log("error submit!!");
+          return false;
+        }
+      });
+    },
     getChildStepFile(){
-      child_step_file({id:'23'}).then(res=>{
+      // 当前写死 todo 需要从trip详情获取id--------------
+      child_step_file({id:this.$route.params.id}).then(res=>{
         console.log(res);
         this.subData = res
         if (this.subData.id) {

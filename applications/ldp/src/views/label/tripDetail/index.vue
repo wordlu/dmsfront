@@ -192,7 +192,7 @@
         </tr>
       </table>
 
-      <el-button type="success" size="mini" @click="">创建文件</el-button>
+      <el-button type="info" disabled  size="mini" @click="">创建文件</el-button>
       <el-button type="success" size="mini" @click="">重新注册文件</el-button>
       <el-button type="dangerous" size="mini" @click="">删除文件</el-button>
       <el-button type="success" size="mini" @click="">重新检查文件</el-button>
@@ -231,42 +231,19 @@
               <el-table-column   v-for="(value, key) in fileListData.results[0].child_step"   :label="value.name_display" :key="key" width="120">
               <template slot-scope="scope">
 
+
                 姓名：{{ scope.row.child_step[key].manager_name}}<br>
-                状态：{{ scope.row.child_step[key].status_display}}<br>
-                Jira：{{ scope.row.child_step[key].jira_link}}<br>
-                错误<br>
-                输出<br>
+                <span v-if="content_fiftter.status">状态：{{ scope.row.child_step[key].status_display}}<br></span>
+                <span v-if="content_fiftter.err">错误<br></span>
+                <span v-if="content_fiftter.other">
+                  Jira：{{ scope.row.child_step[key].jira_link}}<br>
+
+                  输出<br>
+                </span>
                 <i class="el-icon-edit"  v-if="value.id" @click="goDetail(value)"></i>
               </template>
             </el-table-column>
         </el-table-column>
-
-
-        <!-- 遍历 tableColumns 数组，创建表头列 -->
-      <!-- <el-table-column v-for="(column, index) in tableColumns" :key="index" :label="column.label" :prop="column.prop">
-        <template v-if="column.children" slot="header">
-
-          <el-table-column v-for="(childColumn, childIndex) in column.children" :key="childIndex" :label="childColumn.label" :prop="childColumn.prop"></el-table-column>
-        </template>
-      </el-table-column> -->
-
-        <!-- <el-table-column  :label="tripStepName">
-          <template slot-scope="scope" slot="header">
-            <el-table-column   v-for="(value, key) in scope.row.child_step"   :label="key" :key="key" width="120">
-              <template  slot-scope="scope">
-                姓名：{{value.manager_name}}<br>
-                状态：{{value.status_display}}<br>
-                Jira：{{value.jira_link}}<br>
-                错误<br>
-                输出<br>
-                <i class="el-icon-edit"  v-if="value.id" @click="goDetail(value)"></i>
-              </template>
-            </el-table-column>
-          </template>
-        </el-table-column> -->
-
-
-
       </el-table>
 
     </el-card>
