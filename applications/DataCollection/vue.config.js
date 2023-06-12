@@ -340,7 +340,6 @@ module.exports = {
           let pkg = fs.readFileSync(pkgPath);
           pkg = JSON.parse(pkg);
           pkg.version = `${version}`
-          // pkg.name = packageName;
           fs.writeFileSync(pkgPath, JSON.stringify(pkg, null, 2));
         });
       },

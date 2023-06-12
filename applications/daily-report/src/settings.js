@@ -1,5 +1,5 @@
 module.exports = {
-  title: 'DataCollection',
+  title: 'DailyReport',
 
   /**
    * @type {boolean} true | false

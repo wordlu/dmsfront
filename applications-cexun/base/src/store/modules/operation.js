@@ -97,6 +97,7 @@ const actions = {
         //同步到全局变量
         commit('SET_ROLES', JSON.parse(roles))
         commit('SET_TOKEN', data.token)
+
         resolve(JSON.parse(roles))
       }).catch(error => {
         reject(error)
@@ -213,14 +214,13 @@ const actions = {
   //获取前端配置
   getConfigure({ commit, dispatch }){
     return new Promise(async resolve => {
-      axios('/front_end_configure/').then(res=>{
+      await axios('/front_end_configure/').then(res=>{
         commit('SET_WEB_CONFIGURE', res.data)
         sessionStorage.setItem('WEB_CONFIGURE',JSON.stringify(res.data))
         resolve(res.data)
       }).catch(error => {
         reject(error)
       })
-      resolve()
     })
   },
   //获取子应用的返回值

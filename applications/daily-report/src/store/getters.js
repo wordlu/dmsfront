@@ -22,7 +22,8 @@ const getters = {
   errorLogs: state => state.errorLog.logs,
   menuList: state => state.user.menuList,
   isNewTask: state => state.user.isNewTask,
-  webConfigure: state => state.user.webConfigure
+  webConfigure: state => state.user.webConfigure,
+  func_reviewers_info: state => state.user.func_reviewers_info
 }
 export default getters
 

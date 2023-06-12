@@ -34,16 +34,15 @@ router.beforeEach(async(to, from, next) => {
         next()
       } else {
         try {
-          await store.dispatch('user/getConfigure')
           const roles  = await store.dispatch('user/getInfo')
           // 获取用户信息
           // 权限筛选动态添加路由
+          const reviewers = await store.dispatch('user/get_func_reviewers')
           const accessRoutes = await store.dispatch('permission/generateRoutes', roles)
           router.addRoutes(accessRoutes)
           next({ ...to, replace: true })
         } catch (error) {
           // 清除token 并返回至 login页
-          // await store.dispatch('user/resetToken')
           next(`/login`)
           NProgress.done()
         }

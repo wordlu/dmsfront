@@ -4,6 +4,32 @@
       <div slot="header" class="clearfix">
         <!-- <span>用户列表</span> -->
         <span>{{$t('home.userList')}}</span>
+          <div id="searchUser">
+            <el-form id="searchUser2" ref="search_params" :model="formInline" label-width="140px">
+            <el-row :gutter="0">
+
+              <el-col :span="6" :offset="4">
+                <el-form-item :label="'公司名'">
+                  <el-select v-model="formInline.company_id" placeholder="" >
+                    <el-option v-for="item in companyListData" :label="item.short_name" :value="item.id"></el-option>
+                  </el-select>
+                </el-form-item>
+
+              </el-col>
+
+              <el-col :span="6">
+                <el-form-item :label="'姓名'">
+                  <el-input size="mini" v-model="formInline.name"></el-input>
+                </el-form-item>
+              </el-col>
+              <el-col :span="6" :offset="1">
+                <el-button type="primary" size="mini" @click="getusersList()">{{'查询'}}</el-button>
+              </el-col>
+
+            </el-row>
+          </el-form>
+          </div>
+
         <!-- <span style="padding-left:20px">{{$t('home.userList')}}</span> -->
 
         <!-- 公司名：
@@ -37,9 +63,9 @@
           <!-- 公司 -->
           <el-table-column
             :label="'公司'"
-            width="150">
+            width="170">
             <template slot-scope="scope">
-              <!-- {{scope.row.name	}} -->
+              {{scope.row.company_short_name	}}
               <!-- <el-link @click="openroleInfo(scope.row.id)" type="primary">{{ scope.row.name }}</el-link> -->
             </template>
           </el-table-column>
@@ -49,15 +75,6 @@
             width="150">
             <template slot-scope="scope">
               {{scope.row.name	}}
-              <!-- <el-link @click="openroleInfo(scope.row.id)" type="primary">{{ scope.row.name }}</el-link> -->
-            </template>
-          </el-table-column>
-          <!-- 部门 -->
-          <el-table-column
-          :label="$t('department')"
-            width="140">
-            <template slot-scope="scope">
-              {{scope.row.department	}}
               <!-- <el-link @click="openroleInfo(scope.row.id)" type="primary">{{ scope.row.name }}</el-link> -->
             </template>
           </el-table-column>
@@ -136,7 +153,7 @@
 </template>
 
 <script>
-import { getusers , deleteUsers } from '@/api/user'
+import { getusers , deleteUsers,getCompanys } from '@/api/user'
 import addNewUser from './addNewUser.vue'
 import updatePassword from './updatePassword.vue'
 import updateUserInfo from './updateUserInfo.vue'
@@ -146,6 +163,7 @@ export default {
   },
   data(){
     return{
+      companyListData:[],
       tableData: [],
       tableHeight:44.1 * 16,
       currentPage:1,
@@ -165,13 +183,32 @@ export default {
       updatePasswordProps:{
         dialogVisible:false,
         row:null
-      }
+      },
+      search_params: {
+        // computing_task_id: '',  //集合任务ID
+        // algorithm_name: '', //算法名称
+        // perception_set_name: '',//集合名称
+        // sort: '-ct_time',
+        sort: 'alls_precision',
+        orderbysort:'-',
+        computing_task_id:null
+      },
     }
   },
   created(){
     this.getusersList()
+    this.getCompanyList()
   },
   methods:{
+    // 获取公司信息列表
+    getCompanyList(){
+      getCompanys().then(res=>{
+        console.log(res,'ccc')
+        this.companyListData = res.data
+      }).catch(err=>{
+        console.log(err)
+      })
+    },
     getusersList(){
       getusers(this.formInline).then(res=>{
         console.log(res)
@@ -290,5 +327,18 @@ export default {
   max-height: calc(100vh - 84px);
   overflow: auto;
   padding: 10px;
+}
+#searchUser{
+  position: relative;
+  top: -10px;
+  // display: inline-block;
+}
+
+#searchUser .el-form-item{
+  margin-bottom: -0px;
+}
+#searchUser2{
+  position: relative;
+   display: block;
 }
 </style>

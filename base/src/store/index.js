@@ -6,6 +6,7 @@ import getters from './getters'
 import commonAPI from '@/utils/commonAPI'
 import systemAPI from '@/utils/systemAPI'
 import dailyReportApi from '@/utils/dailyReportApi'
+import dmsApi from '@/utils/dmsAPI'
 import { jsonapiModule } from 'jsonapi-vuex'
 
 Vue.use(Vuex);
@@ -28,8 +29,11 @@ const config = {
 modules.common = jsonapiModule(commonAPI,config);
 // system api
 modules.system = jsonapiModule(systemAPI,config);
-//dailyReport api
+// dailyReport api
 modules.dailyReport = jsonapiModule(dailyReportApi,config);
+// dms api
+modules.dms = jsonapiModule(dmsApi,config);
+
 const store = new Vuex.Store({
   modules,
   getters

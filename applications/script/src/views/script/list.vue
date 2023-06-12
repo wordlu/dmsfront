@@ -1,0 +1,155 @@
+<template>
+  <div id="scriptList">
+    <!-- 头部 -->
+    <div class="header">
+      <div class="title">
+        <div class="Grey-Background-box"></div>
+        <span>算法</span>
+      </div>
+      <div class="btn-add">
+        <el-button type="primary" icon="el-icon-plus">新增数据</el-button>
+      </div>
+    </div>
+
+    <!-- 筛选 -->
+    <div class="search">
+      <div class="search-input">
+        <el-input
+          placeholder="搜索数据集"
+          prefix-icon="el-icon-search"
+          style="height:40px;width:320px"
+          clearable
+          v-model="search.input">
+        </el-input>
+        <div class="vertical"></div>
+      </div>
+      <!-- 筛选按钮 -->
+      <filterTagsVue 
+        :showFilterContent="showFilterContent" 
+        :oneClearTag="oneClearTag" 
+        :icons="search.icons"
+        @setAllTags="setAllTags"
+        @reFilter="reFilter"
+        @setShowFilterContent="setShowFilterContent" />
+      <tagsVue :icons="search.icons" @clearTag="clearTag"/>
+    </div>
+
+    <!-- 列表 -->
+    <div class="table_list">
+      <scriptTable :iconsall="iconsall" :search="search" />
+    </div>
+  </div>
+</template>
+
+<script>
+import tagsVue from '@/components/tags/tags.vue'
+import filterTagsVue from '@/components/tags/filterTags.vue'
+import scriptTable from '@/components/script/table.vue'
+
+export default {
+  components:{
+    tagsVue , filterTagsVue , scriptTable
+  },
+  data(){
+    return{
+      search:{
+        input:'',
+        icons:[]
+      },
+      iconsall:[],
+      showFilterContent:false,
+      oneClearTag:{}
+    }
+  },
+  methods:{
+    setAllTags(tags){
+      this.iconsall = tags
+    },
+    setShowFilterContent(bool){
+      this.showFilterContent = bool
+    },
+    clearTag(item){
+      this.oneClearTag = {}
+      this.oneClearTag = item
+    },
+    reFilter(){
+      this.search.icons = []
+    }
+  }
+}
+</script>
+
+<style lang="scss">
+#scriptList{
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  padding: 0 24px;
+  // 头部
+  .header{
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    .btn-add{
+      .el-button--primary{
+        background: #FF7900;
+        border-color: #FF7900;
+        border-radius: 8px;
+      }
+    }
+    .title{
+      display: flex;
+      align-items: center;
+      .Grey-Background-box{
+        width: 40px;
+        height: 40px;
+        background: #F3F4F7;
+        border-radius: 8px;
+      }
+      span{
+        /* Header/text-3xl/I-EL-Medium */
+        font-family: 'Poppins';
+        font-style: normal;
+        font-weight: 600;
+        font-size: 28px;
+        line-height: 40px;
+        /* identical to box height, or 143% */
+        /* 01 Netural/N700 */
+        color: #2D2F39;
+        margin-left: 12px;
+      }
+    }
+  }
+  // 搜索
+  .search{
+    width: 100%;
+    padding: 12px;
+    margin-top: 40px;
+    background: #F9F9FB;
+    border-radius: 12px;
+    display: flex;
+    .search-input{
+      width: 332px;
+      padding-right: 12px;
+      position: relative;
+      .vertical{
+        width: 2px;
+        height: 28px;
+        background: #E1E3EB;
+        border-radius: 99px;
+        position: absolute;
+        top: 50%;
+        margin-top: -14px;
+        right: -1px;
+      }
+    }
+  }
+  .tags{
+    margin-left: 8px;
+  }
+  .table_list{
+    height: calc(100% - 144px);
+  }
+}
+</style>

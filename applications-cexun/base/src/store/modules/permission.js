@@ -53,6 +53,7 @@ export function filterAsyncRoutes(routes) {
   }else{
     systemPath = ''
   }
+  console.log(WEB_CONFIGURE,'WEB_CONFIGURE.external_system.systems')
   routes.roles.forEach(route => {
     const tmp = { ...route }
     if(hasPermission(tmp)){
@@ -111,7 +112,7 @@ export function filterAsyncRoutes(routes) {
       }
     }
   });
-
+  console.log(WEB_CONFIGURE.external_system.systems,'WEB_CONFIGURE.external_system.systems')
   if(WEB_CONFIGURE.external_system.systems && WEB_CONFIGURE.external_system.systems.length > 0){
     WEB_CONFIGURE.external_system.systems.forEach((item,index)=>{
       res.push({
@@ -124,7 +125,6 @@ export function filterAsyncRoutes(routes) {
       })
     })
   }
-  
   for(let i=0;i<res.length;i++){
     if(res[i].children.length > 0){
       for(let j=0;j<res[i].children.length;j++){
@@ -155,14 +155,15 @@ const actions = {
   // 生成路由
   generateRoutes({ commit }, asyncRoutes) {
     return new Promise(resolve => {
+      console.log('generateRoutes 1')
       asyncRoutes = JSON.parse(asyncRoutes)
-      let accessedRoutes
+      let accessedRoutes;
       if(asyncRoutes.roles.length !== 0){
         accessedRoutes = filterAsyncRoutes(asyncRoutes)
       }else{
         accessedRoutes = constantRoutes
       }
-      // console.log(accessedRoutes,'accessedRoutes')
+      
       commit('SET_ROUTES', accessedRoutes)
       resolve(accessedRoutes)
     })

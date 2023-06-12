@@ -37,8 +37,6 @@ import { isExternal } from '@/utils/validate'
 import Item from './Item'
 import AppLink from './Link'
 import FixiOSBug from './FixiOSBug'
-import store from '@/store'
-import { loadMicroApp } from 'qiankun'
 
 let isMountApp = null
 let MicroApp=null
@@ -69,33 +67,8 @@ export default {
   },
   methods: {
     toPath(url){
-      window.history.pushState({}, url.name, url.path);
-      // store.getters.microApp.forEach(item => {
-      //   if(url.path.indexOf(item.activeRule) !== -1){
-      //     if(isMountApp == item.activeRule){
-      //       console.log(item.activeRule,'内部跳转')
-      //       console.log(MicroApp,'MicroApp')
-      //       window.history.pushState({}, url.name, url.path);
-      //     }else if(isMountApp !== null && isMountApp !== item.activeRule){
-      //       console.log(item.activeRule,'切换微服务')
-      //       console.log(MicroApp,'MicroApp')
-      //       MicroApp.unmount();
-      //       setTimeout(()=>{
-      //         MicroApp = loadMicroApp(item)
-      //         window.history.pushState({}, url.name, url.path);
-      //         isMountApp = item.activeRule
-      //       },3000)
-      //     }else if(isMountApp == null){
-      //       console.log('第一次加载')
-      //       MicroApp = loadMicroApp(item)
-      //       window.history.pushState({}, url.name, url.path);
-      //       isMountApp = item.activeRule
-      //     }
-      //   }else{
-
-      //     // window.history.pushState({}, url.name, url.path);
-      //   }
-      // });      
+      this.$router.push({path:url.path})
+      // window.history.pushState({}, url.name, url.path);     
     },
     hasOneShowingChild(children = [], parent) {
       const showingChildren = children.filter(item => {

@@ -1,0 +1,335 @@
+
+import request from '@/utils/request'
+
+//标注管理 2023-5-11
+
+//
+export function customers(params){
+  return request({
+    url: `/api/ld_labeling/customers/`,
+    method: 'GET',
+    params
+  })
+}
+
+//项目详情
+export function projects(params){
+  return request({
+    url: `/api/ld_labeling/projects/`,
+    method: 'GET',
+    params
+  })
+}
+// 项目编辑
+export function projects_update(data) {
+  return request({
+    url: `/api/ld_labeling/projects/${data.id}`,
+    method: 'PUT',
+    data
+  })
+}
+// 批次列表
+
+export function databatches(params){
+  return request({
+    url: `/api/ld_labeling/databatches/`,
+    method: 'GET',
+    params
+  })
+}
+
+// 新建批次
+export function post_databatches(data){
+  return request({
+    url: `/api/ld_labeling/databatches/`,
+    method: 'POST',
+    data
+  })
+}
+
+
+// 单个批次信息xiangqing
+export function get_one_databatches_detail(params){
+  return request({
+    url: `/api/ld_labeling/databatches/`+params.id,
+    method: 'GET',
+    // params
+  })
+}
+// 修改单个批次
+export function edit_one_databatches_detail(data){
+  return request({
+    url: `/api/ld_labeling/databatches/`+data.id,
+    method: 'PUT',
+    data
+  })
+}
+
+
+
+
+
+// 获取用户
+export function get_user(params){
+  params.limit=9999
+  return request({
+    url: `/api/ld_user/users`,
+    method: 'GET',
+    params
+  })
+}
+
+// 批次下属trip 批次详情页内
+export function get_trip_from_databatches(params){
+  return request({
+    url: `/api/ld_labeling/trip/`,
+    method: 'GET',
+    params
+  })
+}
+
+
+
+// /api/ld_labeling/databatches/{id}/step_list/
+
+
+//获取步骤配置 批次
+export function batch_trip_config(params){
+  return request({
+    url: `/api/ld_labeling/databatches/${params.id}/step_list/`,
+    method: 'GET',
+    params
+  })
+}
+
+
+
+//获取步骤配置 trip
+export function trip_config(params){
+  return request({
+    url: `/api/ld_labeling/trip/${params.id}/get_step_config/`,
+    method: 'GET',
+    params
+  })
+}
+
+// 获取trip列表
+export function tripList(params){
+  return request({
+    url: `/api/ld_labeling/trip/`,
+    method: 'GET',
+    params
+  })
+}
+
+// 新建trip
+export function add_trips(data){
+  return request({
+    url: `/api/ld_labeling/trip/`,
+    method: 'POST',
+    data
+  })
+}
+
+
+// 获取trip详情
+export function tripDetail(params){
+  return request({
+    url: `/api/ld_labeling/trip/${params.id}/`,
+    method: 'GET',
+    params
+  })
+}
+// trip大步骤页签
+// /api/ld_labeling/trip/{id}/get_step_config/
+
+export function tripDetail_get_step_config(params){
+  return request({
+    url: `/api/ld_labeling/trip/${params.id}/get_step_config/`,
+    method: 'GET',
+    params
+  })
+}
+
+// 步骤 todo?
+
+export function stepDetail(params){
+  return request({
+    url: `/api/ld_labeling/step/`,
+    method: 'GET',
+    params
+  })
+}
+
+
+
+
+// 获取小步骤 todo
+
+export function substepDetail(params){
+  return request({
+    url: `/api/ld_labeling/child_step/`,
+    method: 'GET',
+    params
+  })
+}
+
+// 小步骤详情
+export function child_step_file(params){
+  return request({
+    url: `/api/ld_labeling/child_step_file/${params.id}/`,
+    method: 'GET',
+    params
+  })
+}
+
+// 修改 小步骤详情
+export function put_child_step(data){
+  return request({
+    url: `/api/ld_labeling/child_step_file/${data.id}/`,
+    method: 'PUT',
+    data
+  })
+}
+
+
+
+// 下载批次
+export function downLoad_batch(params){
+  return request({
+    url: `/api/ld_labeling/databatches/`,
+    method: 'GET',
+    responseType: 'blob',
+    params
+  })
+}
+
+// 下载TRips
+export function downLoad_Trips(params){
+  return request({
+    url: `/api/ld_labeling/trip/`,
+    method: 'GET',
+    responseType: 'blob',
+    params
+  })
+}
+
+
+
+// 2023 新增获取公司接口
+export function getCompanys() {
+  return request({
+    url: '/api/ld_user/companys',
+    method: 'GET'
+  })
+}
+
+// 批量下发
+export function issued_trips(data) {
+  return request({
+    url: `/api/ld_labeling/databatches/${data.patches_id}/issued_trips/`,
+    method: 'PUT',
+    data
+  })
+}
+// 批量编辑
+
+export function update_step_status(data) {
+  return request({
+    url: `/api/ld_labeling/databatches/${data.patches_id}/update_step_status/`,
+    method: 'PUT',
+    data
+  })
+}
+
+//获取大步骤状态列表
+// /api/ld_labeling/databatches/{id}/step_status_list/
+export function step_status_list(params){
+  return request({
+    url: `/api/ld_labeling/databatches/${params.patches_id}/step_status_list/`,
+    method: 'GET',
+    params
+  })
+}
+// 子步骤错误列表
+// /api/ld_labeling/label_error/
+export function label_error_List(params){
+  return request({
+    url: `/api/ld_labeling/label_error/`,
+    method: 'GET',
+    params
+  })
+}
+
+// 错误详情
+///api/ld_labeling/label_error/{id}/
+export function error_detail(params){
+  return request({
+    url: `/api/ld_labeling/label_error/${params.id}/`,
+    method: 'GET',
+    params
+  })
+}
+
+// trip详情下文件列表
+export function trip_page_fileList(params){
+  return request({
+    url: `/api/ld_labeling/file/`,
+    method: 'GET',
+    params
+  })
+}
+
+// 上传图片
+// /api/ld_labeling/label_error/{id}/upload_file/
+// trip详情下文件列表
+export function upload_file(data,id){
+  return request({
+    url: ` /api/ld_labeling/label_error/${id}/upload_file/`,
+    method: 'POST',
+    data
+    // formData,
+    // config:{
+    //   headers:{
+    //     'Content-Type': 'multipart/form-data'
+    //   }
+    // }
+  })
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

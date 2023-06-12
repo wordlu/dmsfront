@@ -2,7 +2,6 @@ import Vue from 'vue'
 import Router from 'vue-router'
 
 Vue.use(Router)
-// saic02account
 import mainApp from '@/App.vue'
 import layout from '@/layout'
 import redirect from '@/views/redirect/index'
@@ -10,6 +9,9 @@ import login from '@/views/login/index'
 import authredirect from '@/views/login/auth-redirect'
 import pagenull from '@/views/error-page/404'
 import pageerror from '@/views/error-page/401'
+import dailyReview from '@/views/daily/review'
+import dailyList from '@/views/daily/list'
+import dailyStatistics from '@/views/daily/statistics'
 
 export const constantRoutes = [
   {
@@ -46,29 +48,35 @@ export const constantRoutes = [
   {
     path: '/',
     component: window.__POWERED_BY_QIANKUN__ ? mainApp : layout,
-    redirect: '/dailyReport'
+    redirect: '/dailyReport',
   },
   {
     path: '/dailyReport',
     component: window.__POWERED_BY_QIANKUN__ ? mainApp : layout,
-    redirect: '/dailyReport/list',
+    redirect: '/dailyReport/table',
     name: 'dailyReport',
     meta: { title: 'dailyReport', icon: 'el-icon-s-help' },
     children: [
       {
-        path: 'list',
-        name: 'list',
-        component: () => import('@/views/daily/list'),
+        path: 'dailyStatistics',
+        name: 'dailyStatistics',
+        component: dailyStatistics,
+        meta: { title: 'dailyStatistics', icon: 'dailyStatistics' }
+      },
+      {
+        path: 'dailyList',
+        name: 'dailyList',
+        component: dailyList,
         meta: { title: 'dailyReportList', icon: 'dailyReportList' }
       },
       {
-        path: 'review',
-        name: 'review',
-        component: () => import('@/views/daily/review'),
+        path: 'dailyReview',
+        name: 'dailyReview',
+        component: dailyReview,
         meta: { title: 'dailyReportReview', icon: 'dailyReportReview' }
       }
     ]
-  },
+  }
 ]
 
 /**

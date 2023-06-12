@@ -1,4 +1,5 @@
 import request from '@/utils/request'
+import keycloakInfo from '@/utils/setKeycloak'
 
 //登录
 export function login(data) {
@@ -29,7 +30,7 @@ export function getInfo() {
 //退出登录
 export function logout() {
   return request({
-    url: 'http://keycloak.liangdao.ai.10.86.14.200.nip.io/auth/realms/master/protocol/openid-connect/logout',
+    url: keycloakInfo.logout,
     method: 'GET'
   })
 }
@@ -232,6 +233,18 @@ export function getConfigure() {
 export function getPipelinesConfigure() {
   return request({
     url: '/api/ld_pipeline/pipelines/config?limit=0',
+    method: 'GET'
+  })
+}
+
+
+// 2023 新增获取公司接口
+
+
+
+export function getCompanys() {
+  return request({
+    url: '/api/ld_user/companys',
     method: 'GET'
   })
 }

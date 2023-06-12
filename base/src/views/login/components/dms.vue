@@ -1,0 +1,267 @@
+<template>
+  <div id="dms">
+    <div class="logo">
+      <img :src="require('@/assets/images/Union.png')" alt="">
+    </div>
+
+    <div class="login-content">
+      <div class="title">
+        Welcome LiangDao
+      </div>
+      <div class="sys_name">
+        在线数据闭环解决方案
+      </div>
+
+      <div class="loginFrom">
+        <iframe
+          id="loginFrom" 
+          :src="$keycloak.login" frameborder="0"></iframe>
+          <el-button class="forgot" type="text" @click="openChangePasswordPage" style="font-size:12px;float:right">{{ $t('login.forgot') }}</el-button>
+      </div>
+    </div>
+
+    <div class="login-bak-img">
+      <img :src="require('@/assets/images/image 3.png')" alt="">
+    </div>
+  </div>
+</template>
+
+<script>
+import Cookies from 'js-cookie'
+import md5 from 'js-md5';
+export default {
+  data(){
+    var validateUser = (rule, value, callback) => {
+      if (value === '') {
+        callback(new Error(this.$t('home.Please_enter_your_name')));
+      } else {
+        if (this.ruleForm.password !== '') {
+          this.$refs.ruleForm.validateField('ruleForm');
+        }
+        callback();
+      }
+    };
+    var validatePass = (rule, value, callback) => {
+      if (value === '') {
+        callback(new Error(this.$t('home.Please_enter_password')));
+      }  else {
+        callback();
+      }
+    };
+    return{
+      origin:null,
+      client:null,
+      keycloakIP:null,
+      loading:false,
+      NODE_ENV:null,
+      ruleForm: {
+        account: '',
+        password: '',
+        system:null,
+        systemId:null
+      },
+      options:[],
+      rules: {
+        account: [
+          { validator: validateUser, trigger: 'blur' }
+        ],
+        password: [
+          { validator: validatePass, trigger: 'blur' }
+        ]
+      },
+      logoImge:require('../../../assets/images/logo.png'),
+    }
+  },
+  created(){
+    this.NODE_ENV = process.env.NODE_ENV
+    this.origin = window.location.origin
+    this.client = location.host.split('.')[0]
+    let First_point= location.host.substring(location.host.indexOf('.')+1)
+    this.keycloakIP = First_point.substring(First_point.indexOf('.')+1)
+  },
+  mounted() {
+    this.$nextTick(()=>{
+      let self = this
+      if(this.NODE_ENV !== "development"){
+        let iframeBox=document.getElementById("loginFrom");
+        iframeBox.onload= async ()=>{
+          let _obj=iframeBox.contentWindow || iframeBox.contentDocument;
+          if(_obj.location.href){
+            self.loading = true
+            let systemId;
+            let notSystem = false;
+            await this.$systemApi['findclient']('client').then(async res=>{
+              res.data.forEach(item => {
+                if(item.client_name == _obj.location.host.split('.')[0]){
+                  systemId = item.client_id;
+                  notSystem = true
+                }
+              });
+              if(notSystem){
+                await this.$store.dispatch('operation/ssrlogin', {
+                  code:_obj.location.href.split('code=')[1],
+                  redirect_uri:_obj.location.href.split('?')[0],
+                  systemId:systemId
+                }).then(res=>{
+                  self.loading =false
+                  this.$router.push({path:'/'})
+                })
+              }else{
+                Cookies.remove('Token')
+                Cookies.remove('refresh_token')
+                Cookies.remove('systemId')
+                Cookies.remove('roles')
+                location.href = this.$keycloak.logout
+              }
+            })
+          }
+        }
+      }else{
+        this.$systemApi['findclient']('client').then(res=>{
+          this.options = res.data
+          if(res.data.length > 0){
+            this.ruleForm.system = res.data[0].client_name
+            this.ruleForm.systemId = res.data[0].client_id
+          }
+        })
+      }
+    })
+  },
+  methods: {
+    getSystemInfo(){
+      for(let i=0;i<this.options.length;i++){
+        if(this.options[i].client_name == this.ruleForm.system){
+          this.ruleForm.systemId = this.options[i].client_id
+        }
+      }
+    },
+    openChangePasswordPage(){
+      let routeUrl = this.$router.resolve({
+        path: '/forget/emil'
+      })
+      window.open(routeUrl.href, '_blank')
+    },
+    async submitForm(formName) {
+      let ruleForm = {
+        account:this.ruleForm.account,
+        password:md5(this.ruleForm.password),
+        department:this.ruleForm.system,
+        systemId:this.ruleForm.systemId
+      }
+      this.$refs[formName].validate((valid) => {
+        if (valid) {
+          this.loading = true
+          this.$store.dispatch('operation/login', ruleForm)
+            .then(async () => {
+              this.$router.push({ path: '/' })
+              this.loading = false
+            })
+            .catch((err) => {
+              this.loading = false
+              if(err.error_message == 'not allowed to enter the system'){
+                this.$message({
+                  message:'该系统未注册此账号，请切换系统尝试',
+                  type: 'warning'
+                });
+              }else if(err.error_message == 'account error or password error'){
+                this.$message({
+                  message:'账户名或密码错误',
+                  type: 'warning'
+                });
+              }else{
+                this.$message({
+                  message:'登录失败',
+                  type: 'warning'
+                });
+              }
+            })
+        } else {
+          return false;
+        }
+      });
+    },
+    resetForm(formName) {
+      this.$refs[formName].resetFields();
+    },
+    getIframUrl(){
+      var url = parent.document.getElementById("loginFrom").contentWindow.location.href;
+      return url;
+    }
+  }
+}
+</script>
+
+<style lang="scss">
+#dms{
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+  .logo{
+    position: absolute;
+    top: 24px;
+    left: 24px;
+    img{
+      width: 123px;
+      height: auto;
+    }
+  }
+
+  .login-bak-img{
+    height: 100%;
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    img{
+      width: auto;
+      height: calc(100% - 48px);
+    }
+  }
+
+  .login-content{
+    width: 480px;
+    height: 410px;
+    position: absolute;
+    top: 50%;
+    margin-top: -205px;
+    left: 15.625%;
+    .loginFrom{
+      position: relative;
+      .forgot{
+        position: absolute;
+        right: 80px;
+        bottom: 120px;
+        color: #FF7900;
+        font-family: 'Noto Sans SC';
+        font-style: normal;
+        font-weight: 400;
+      }
+    }
+    
+    #loginFrom{
+      width: 480px;
+      height: 350px;
+      padding-top: 40px;
+    }
+    .title{
+      text-emphasis-style: Title/text-5xl/I-EL-Medium;
+      font-family: Poppins;
+      font-style: SemiBold;
+      font-size: 40px;
+      line-height: 48px;
+      color: #2D2F39;
+    }
+    .sys_name{
+      text-emphasis-style: General/text-md/CN-Regular;
+      font-family: Noto Sans SC;
+      font-style: Regular;
+      font-size: 14px;
+      line-height: 22px;
+      color: #5A5E72;
+    }
+    .forgot{
+      position: relative;
+    }
+  }
+}
+</style>

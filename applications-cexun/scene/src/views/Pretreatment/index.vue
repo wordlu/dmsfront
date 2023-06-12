@@ -473,6 +473,7 @@ export default {
       total:0,
       currentPage:1,
       formInlinedate:null,//用于储存日期，并切分开始结束
+      timer:null
     }
   },
   watch:{
@@ -512,10 +513,16 @@ export default {
     }
   },
   mounted(){
+    let self = this
     this.$nextTick(() => {
       this.$refs.singleTable.doLayout(); // 解决表格错位
     });
     this.getparent_task_param()
+
+    self.timer = setInterval(()=>{
+      self.getparent_task_param()
+      console.log('刷新了')
+    },30000)
   },
   methods:{
     // 复制
@@ -742,7 +749,12 @@ export default {
         })
       })
     }
-  }
+  },
+  beforeDestroy() {
+    let self = this
+    clearInterval(self.timer)
+    self.timer = null
+  },
 }
 </script>
 <style>

@@ -24,7 +24,7 @@ export default {
     align-items: center;
     position: relative;
     overflow: hidden;
-    background: rgba($color: rgb(2, 0, 15), $alpha: .8);
+    // background: rgba($color: rgb(2, 0, 15), $alpha: .8);
     .SystemSelection-background{
         position: absolute;
         top: 50%;

@@ -71,7 +71,6 @@ class api extends ResultModel{
       }
       await store.dispatch(option,Related?`${module}/${id}${RelatedUrl}`:`${module}/${id}`)
       .then(res=>{
-        console.log(res._jv.json.data,'res._jv.json.data')
         resolve(res._jv.json.data)
       }).catch(error=>{
         errors(error)

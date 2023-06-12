@@ -239,7 +239,7 @@ export default {
       }
     },
     created(){
-      let WEB_CONFIGURE = JSON.parse(Cookies.get('WEB_CONFIGURE'))
+      let WEB_CONFIGURE = JSON.parse(sessionStorage.getItem('WEB_CONFIGURE'))
       this.isShow = WEB_CONFIGURE.configurePermissions.functions[0].visible?WEB_CONFIGURE.configurePermissions.functions[0].visible:false
       this.getTripList()
       getParticipant().then(res=>{

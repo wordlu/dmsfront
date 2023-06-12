@@ -47,20 +47,20 @@ export const constantRoutes = [
     component: () => import('@/views/forget/forget'),
     hidden: true
   },
-  {
-    path: '/',
-    component: Layout,
-    redirect: '/main/home',
-    hidden:true,
-    children: [
-      {
-        path: '/main/home',
-        component: () => import('@/views/dashboard/index'),
-        name: 'home',
-        meta: { title: 'home', icon: 'home', affix: true }
-      }
-    ]
-  },
+  // {
+  //   path: '/',
+  //   component: Layout,
+  //   redirect: '/main/home',
+  //   hidden:true,
+  //   children: [
+  //     {
+  //       path: '/main/home',
+  //       component: () => import('@/views/dashboard/index'),
+  //       name: 'home',
+  //       meta: { title: 'home', icon: 'home', affix: true }
+  //     }
+  //   ]
+  // },
   {
     path:'/main',
     component: Layout,
