@@ -44,7 +44,7 @@
 					</td>
 					<td>编辑人</td>
 					<td>
-						{{subData.creator_name}}
+						{{subData.manager_name}}
 					</td>
 					<td>结束日期</td>
 					<td>
@@ -192,19 +192,26 @@
         <el-form :model=" ruleForm "  ref="ruleForm" label-width="140px" class="demo-ruleForm"
             style="width: 600px">
 
-            <!-- <el-form-item label="小步骤" >
-              <el-input v-model=" ruleForm.trip_mask "></el-input>
-            </el-form-item> -->
-
             <el-form-item label="认领日期" >
-              <el-input v-model=" ruleForm.claim_time "></el-input>
+              <el-date-picker
+              v-model="ruleForm.claim_time"
+              type="date"
+              placeholder="认领日期"
+              value-format="yyyy-MM-dd">
+            </el-date-picker>
             </el-form-item>
+            <!-- end_time -->
             <el-form-item label="结束日期" >
-              <el-input v-model=" ruleForm.current_end_time "></el-input>
+              <el-date-picker
+              v-model="ruleForm.current_end_time"
+              type="date"
+              placeholder="结束日期"
+              value-format="yyyy-MM-dd">
+            </el-date-picker>
             </el-form-item>
             <el-form-item label="编辑人">
                 <el-select
-                  v-model=" ruleForm.creater_id "
+                  v-model=" ruleForm.manager_id "
                   filterable
                   remote
                   placeholder="请输入邮箱"
@@ -228,10 +235,10 @@
             </el-form-item>
             <!-- 下部 -->
             <el-form-item label="原始文件短名" >
-              <el-input v-model=" ruleForm.raw_file_name "></el-input>
+              <el-input v-model=" ruleForm.file_id "></el-input>
             </el-form-item>
             <el-form-item label="下发目录" >
-              <el-input v-model=" ruleForm.customer_short_name "></el-input>
+              <el-input v-model=" ruleForm.issued_dir "></el-input>
             </el-form-item>
             <el-form-item label="输入文件-路径" >
               <el-input v-model=" ruleForm.input_file "></el-input>
