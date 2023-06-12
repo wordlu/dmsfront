@@ -10,7 +10,7 @@
           <td>选择当前批次</td>
           <td>
             <el-select  filterable  v-model="change_id" style="width:160px" @change="change_id_detail()">
-            <el-option v-for="item in databatchesData" :label="'id-'+item.id+','+item.name" :value="item.id" :key="item.id"></el-option>
+            <el-option v-for="item in databatchesData" :label="'id-'+item.id+(item.name===null?'':', '+ item.name)" :value="item.id" :key="item.id"></el-option>
           </el-select>
           </td>
 
