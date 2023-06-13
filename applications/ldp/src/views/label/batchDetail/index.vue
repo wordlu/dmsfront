@@ -126,7 +126,7 @@
           </table>
 
           <el-button type="success" size="mini" @click="edit();istop= true">编辑</el-button>
-          <el-button type="success" size="mini" @click="">重新统计</el-button>
+          <el-button type="success" size="mini" @click="statistics()">重新统计</el-button>
         </el-collapse-item>
 
         <el-collapse-item title="掩码搭配" name="2">
@@ -483,7 +483,8 @@ import {
   getCompanys,
   issued_trips,
   update_step_status,
-  step_status_list
+  step_status_list,
+  statistics_databatches
 } from '@/api/labeling_ldp.js'
 
 // import { post_databatches } from '@/api/labeling_ldp'
@@ -605,6 +606,21 @@ export default {
       }).catch(err=>{
         // alert(2)
         console.log(err)
+      })
+    },
+    //重新统计
+    statistics() {
+      statistics_databatches(this.patches_id).then(res => {
+        this.$message({
+          message: '后台正在重新统计',
+          type: 'success'
+        });
+      }).catch(err => {
+        console.log(err)
+        this.$message({
+          message: err.error_message,
+          type: 'error'
+        });
       })
     },
     // 新建trip

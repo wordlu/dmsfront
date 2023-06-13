@@ -51,7 +51,7 @@
         </tr>
       </table>
       <el-button type="success" size="mini" @click="edit()">编辑</el-button>
-      <el-button type="success" size="mini" @click="">重新统计</el-button>
+      <el-button type="success" size="mini" @click="statistics()">重新统计</el-button>
     </el-card>
     <el-card class="box-card" style="margin-bottom:5px">
       <el-button type="primary" size="mini" @click="add_databatches()">新建批次</el-button>
@@ -60,10 +60,10 @@
       <el-button type="primary" size="mini" @click="">导出文件csv</el-button>
       <div style="margin-bottom:5px"></div>
       <!-- 表格 -->
-      <el-table ref="multipleTable" :data="tableData" tooltip-effect="dark" border style="width: 100%">
+      <el-table ref="multipleTable" :data="tableData" tooltip-effect="dark" border style="width: 100%" @selection-change="handleSelectionChange">
         <!-- 是否选中 -->
-        <!-- <el-table-column type="selection" width="55">
-        </el-table-column> -->
+        <el-table-column type="selection" width="55">
+        </el-table-column>
 
         <!-- <el-table-column label="项目编号" width="120">
           <template slot-scope="scope">{{ scope.row.project_number }}</template>
@@ -210,7 +210,7 @@
 
 <script>
 // import labelingTable from './components/labelingTable.vue'
-import { customers, projects, databatches, post_databatches,projects_update ,get_user,downLoad_batch,downLoad_Trips} from '@/api/labeling_ldp'
+import { customers, projects, databatches, post_databatches,projects_update ,get_user,downLoad_batch,downLoad_Trips, statistics_project } from '@/api/labeling_ldp'
 import { saveAs } from 'file-saver';
 
 export default {
@@ -233,7 +233,9 @@ export default {
       project_detail: {},
       tableData: [],
       customersData:[],
-      user_options:[]
+      user_options: [],
+      multipleSelection: [],
+      data_batches_id_list: []
     }
   },
   computed: {
@@ -284,13 +286,47 @@ export default {
       console.log(formattedTime);
       return formattedTime
     },
+
+    //重新统计
+    statistics() {
+      statistics_project(this.project_detail.id).then(res => {
+        this.$message({
+          message: '后台正在重新统计',
+          type: 'success'
+        });
+      }).catch(err => {
+        console.log(err)
+        this.$message({
+          message: err.error_message,
+          type: 'error'
+        });
+      })
+    },
+    handleSelectionChange(val) {
+      this.multipleSelection = val;
+      this.data_batches_id_list = [];
+      this.multipleSelection.forEach(item => {
+        if (item.id) {
+          this.data_batches_id_list.push(item.id)
+        }
+      });
+      // console.log(this.multipleSelection);
+    },
     // 导出批次
-    ex_patch(){
+    ex_patch() {
+      if (this.data_batches_id_list.length < 1) {
+        this.$message({
+          message: '请选中批次',
+          type: 'warning'
+        });
+        return
+      }
+      
       let params={
         'sort':'-id',
         'format':'xlsx',
-        'project':this.project_detail.id,
-
+        'project': this.project_detail.id,
+        'id_in': this.data_batches_id_list.join(',')
       }
       downLoad_batch(params)
       .then((response) => {
@@ -302,12 +338,17 @@ export default {
 
     },
     //导出trip
-    exportTrip(){
-
+    exportTrip() {
+      if (this.data_batches_id_list.length < 1) {
+        this.$message({
+          message: '请选中批次',
+          type: 'warning'
+        });
+        return
+      }
       let params={
           'project':this.project_detail.id,
-          // 'step':this.change_buzou,
-          // 'step_status':this.change_status
+          'data_batches_in': this.data_batches_id_list.join(','),
           'format':'xlsx'
         }
 
