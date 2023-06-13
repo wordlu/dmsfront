@@ -10,7 +10,7 @@
           <td>选择当前批次</td>
           <td>
             <el-select  filterable  v-model="change_id" style="width:160px" @change="change_id_detail()">
-            <el-option v-for="item in databatchesData" :label="'id-'+item.id+','+item.name" :value="item.id" :key="item.id"></el-option>
+            <el-option v-for="item in databatchesData" :label="'id-'+item.id+(item.name===null?'':', '+ item.name)" :value="item.id" :key="item.id"></el-option>
           </el-select>
           </td>
 
@@ -40,8 +40,8 @@
 
             <tr>
               <td>客户名称</td>
-              <td>{{ databatches_detail.customer_name }}</td>
-              <td>接受日期</td>
+              <td class="gray-cell">{{ databatches_detail.customer_name }}</td>
+              <td>总包接收日期</td>
               <td>{{ databatches_detail.contracted_receive_date }} {{ getWeekNumber(databatches_detail.contracted_receive_date) }}</td>
               <td>总人数</td>
               <td class="gray-cell align-left">{{ databatches_detail.total_work_count }}</td>
@@ -50,7 +50,7 @@
             <tr>
               <td>标注标准</td>
               <td>{{ databatches_detail.label_standard }}</td>
-              <td>交付日期</td>
+              <td>总包交付日期</td>
               <td>{{ databatches_detail.contracted_delivery_date }}
                 {{ getWeekNumber(databatches_detail.contracted_delivery_date) }}
               </td>
@@ -103,22 +103,30 @@
             </tr>
             <tr>
               <td>原始数据原始根目录</td>
-              <td>{{ databatches_detail.raw_data_init_dir }}</td>
+              <td class="align-left">{{ databatches_detail.raw_data_init_dir }}</td>
 
             </tr>
             <tr>
               <td>原始数据下载根目录</td>
-              <td>{{ databatches_detail.raw_data_download_dir }}</td>
+              <td class="align-left">{{ databatches_detail.raw_data_download_dir }}</td>
 
             </tr>
             <tr>
               <td>交付数据根目录</td>
-              <td>{{ databatches_detail.delivery_data_dir }}</td>
+              <td class="align-left">{{ databatches_detail.delivery_data_dir }}</td>
 
             </tr>
           </table>
+
+          <table class="customers">
+            <tr v-for="item, key in databatches_detail.jira_keys" :key="key">
+              <td>{{ item.name }}-Jira.project</td>
+              <td>{{ item.value }}</td>
+            </tr>
+          </table>
+
           <el-button type="success" size="mini" @click="edit();istop= true">编辑</el-button>
-          <el-button type="success" size="mini" @click="">重新统计</el-button>
+          <el-button type="success" size="mini" @click="statistics()">重新统计</el-button>
         </el-collapse-item>
 
         <el-collapse-item title="掩码搭配" name="2">
@@ -126,11 +134,11 @@
               <table class="customers">
                 <tr>
                   <td>Trip短名掩码</td>
-                  <td>{{ databatches_detail.trip_mask }}</td>
+                  <td class="align-left">{{ databatches_detail.trip_mask }}</td>
                 </tr>
                 <tr>
                   <td>文件短名掩码</td>
-                  <td>{{ databatches_detail.file_mask }}</td>
+                  <td class="align-left">{{ databatches_detail.file_mask }}</td>
                 </tr>
               </table>
               <el-button type="success" size="mini" @click="edit();istop= false">编辑</el-button>
@@ -148,7 +156,7 @@
             <tr>
               <td>大步骤</td>
               <td>
-                <el-select filterable v-model="change_buzou" style="width:160px" @change="get_tripList()">
+                <el-select filterable v-model="change_buzou" style="width:160px" @change="change_status=''; getStatus(change_buzou, step_status_list_for_dialog_for_trip);get_tripList()">
                   <el-option label="全部" value=""></el-option>
                   <!-- <el-option label="全部" value="all"></el-option> -->
                   <el-option  v-for="item in batch_trip_configData" :label="item.display" :value="item.value"></el-option>
@@ -158,7 +166,7 @@
               <td>
                 <el-select filterable v-model="change_status" style="width:160px" @change="get_tripList()">
                 <el-option label="全部" value=""></el-option>
-                <el-option v-for="item in status_Data" :label="item.display" :value="item.value"></el-option>
+                <el-option v-for="item in step_status_list_for_dialog_for_trip" :label="item.display" :value="item.value"></el-option>
               </el-select>
               </td>
               <!-- <td>{{ databatches_detail.trip_mask }}</td> -->
@@ -225,8 +233,15 @@
               工时：{{scope.row[item.value]?scope.row[item.value].total_work_seconds/3600:''}}<br />
             </span>
             <span v-if="checked2jira">
-              Jira:{{scope.row[item.value]?scope.row[item.value].jira_name:''}}<br />
-              Error:{{scope.row[item.value]?scope.row[item.value].Error_FILE:''}}<br /></span>
+              Jira:
+              <el-link :href="scope.row[item.value]?scope.row[item.value].jira_link:''">{{scope.row[item.value]?scope.row[item.value].jira_name:''}}</el-link>
+            <br />
+
+              Error:
+                <span v-for="(Erroritem, index) in (scope.row[item.value]?scope.row[item.value].error_list:[])">
+                  {{ Erroritem.error_type }}{{scope.row[item.value].error_list.length>1?',':''}}
+                </span>
+              </span>
             <span v-if="checked2status">
               <span @click="" v-if="scope.row[item.value]&&scope.row[item.value].status_display"><el-button type="text">{{ scope.row[item.value]?scope.row[item.value].status_display:'null'  }}</el-button></span>
             </span>
@@ -268,12 +283,6 @@
                   <el-option label="错误" value="Error"> </el-option>
                   <el-option label="取消" value="Canceled"> </el-option>
                   <el-option label="被退回" value="Refuse"> </el-option>
-                </el-select>
-              </el-form-item>
-
-              <el-form-item label="客户名称" >
-                <el-select v-model=" ruleForm.customer " style="width:480px">
-                  <el-option v-for="  item   in   customersData  " :label=" item.short_name " :value=" item.id "> </el-option>
                 </el-select>
               </el-form-item>
 
@@ -337,14 +346,19 @@
               <el-form-item label="交付数据根目录" >
                 <el-input v-model=" ruleForm.delivery_data_dir "></el-input>
               </el-form-item>
+
+              <el-form-item v-for="(item, key) in ruleForm.jira_keys" :key="key" :label="item.name+'-Jira.project'" >
+                <el-input v-model="item.value"></el-input>
+              </el-form-item>
+
             </span>
             <span v-if=" !istop ">
               <el-form-item label="Trip短名掩码" >
-                <el-input v-model=" ruleForm.trip_mask "></el-input>
+                <el-input v-model=" ruleForm.trip_mask " placeholder="{d}_{d}_{d}_{h}-{h}"></el-input>
               </el-form-item>
 
               <el-form-item label="文件短名掩码" >
-                <el-input v-model=" ruleForm.file_mask "></el-input>
+                <el-input v-model=" ruleForm.file_mask " placeholder="{}/{d}_{d}_{d}_{d}_{}_000{h}-000{h}"></el-input>
               </el-form-item>
             </span>
         </el-form>
@@ -421,13 +435,13 @@
         <el-form :model="update_step_status_ruleForm "  ref="update_step_status_ruleForm" label-width="120px" class="demo-ruleForm"
             style="width: 600px">
               <el-form-item label="大步骤" >
-                <el-select filterable v-model="update_step_status_ruleForm.key" style="width:160px" @change="getStatus()">
+                <el-select filterable v-model="update_step_status_ruleForm.key" style="width:160px" @change="update_step_status_ruleForm.status='';getStatus(update_step_status_ruleForm.key, step_status_list_for_dialog)">
                   <el-option  v-for="item in batch_trip_configData"  :label="item.display" :value="item.value"></el-option>
                 </el-select>
               </el-form-item>
               <el-form-item label="状态" >
                 <el-select filterable v-model="update_step_status_ruleForm.status" style="width:160px" >
-                  <el-option  v-for="item in step_status_list"  :label="item.display" :value="item.value"></el-option>
+                  <el-option  v-for="item in step_status_list_for_dialog"  :label="item.display" :value="item.value"></el-option>
                 </el-select>
               </el-form-item>
 
@@ -469,7 +483,8 @@ import {
   getCompanys,
   issued_trips,
   update_step_status,
-  step_status_list
+  step_status_list,
+  statistics_databatches
 } from '@/api/labeling_ldp.js'
 
 // import { post_databatches } from '@/api/labeling_ldp'
@@ -519,7 +534,6 @@ export default {
         ignore_child_step:false,
         status_update:currentDate.format('YYYY-MM-DD'), // 格式化日期为 "YYYY-MM-DD
       },
-      step_status_list: [],
 
       istop:true,//上半部分编辑
       customersData:[],
@@ -538,32 +552,8 @@ export default {
       batch_trip_configData:[],
       change_buzou:'',
       change_status:'',
-      status_Data: [
-        {
-          "value": "Created",
-          "display": "已创建"
-        },
-        {
-          "value": "Processing",
-          "display": "进行中"
-        },
-        {
-          "value": "Finished",
-          "display": "已完成"
-        },
-        {
-          "value": "Error",
-          "display": "错误"
-        },
-        {
-          "value": "Canceled",
-          "display": "取消"
-        },
-        {
-          "value": "Refuse",
-          "display": "被退回"
-        }
-      ],
+      step_status_list_for_dialog_for_trip: [],  // trip列表筛选用
+      step_status_list_for_dialog: [],  // 批量编辑大步骤状态用
       companyListData:[],
       multipleSelection:[]
 
@@ -616,6 +606,21 @@ export default {
       }).catch(err=>{
         // alert(2)
         console.log(err)
+      })
+    },
+    //重新统计
+    statistics() {
+      statistics_databatches(this.patches_id).then(res => {
+        this.$message({
+          message: '后台正在重新统计',
+          type: 'success'
+        });
+      }).catch(err => {
+        console.log(err)
+        this.$message({
+          message: err.error_message,
+          type: 'error'
+        });
       })
     },
     // 新建trip
@@ -698,6 +703,7 @@ export default {
     edit() {
       // 编辑  写入数据
       this.createTask.dialogVisible = true
+      this.ruleForm = JSON.parse(JSON.stringify(this.databatches_detail));
     },
     //批量下发 按钮
     BatchDelivery_trip() {
@@ -741,6 +747,12 @@ export default {
               });
               // 刷新列表页
               this.BatchDelivery.dialogVisible = false;
+              this.BatchDelivery_ruleForm = {
+                issued_date: moment().format('YYYY-MM-DD'), // 格式化日期为 "YYYY-MM-DD
+                expect_delivery_date: moment().add(1, 'day').format('YYYY-MM-DD'), // 格式化日期为 "YYYY-MM-DD
+                overwrite: false,
+                // customer:'',
+              }
 
 
               // this.init_handle(this.ruleForm.id)
@@ -807,6 +819,12 @@ export default {
               });
 
               this.BatchDelivery_edit.dialogVisible = false;
+              this.update_step_status_ruleForm = {
+                status: '',
+                overwrite: false,
+                ignore_child_step: false,
+                status_update: moment().add(1, 'day').format('YYYY-MM-DD'), // 格式化日期为 "YYYY-MM-DD
+              }
               // this.init_handle(this.ruleForm.id)
               // 延时执行某个函数
                 setTimeout(() => {
@@ -835,7 +853,7 @@ export default {
       if (dateString) {
         const date = moment(dateString, 'YYYY-MM-DD');
         const weekNumber = date.isoWeek();
-        return ` W${weekNumber}`;
+        return ` CW${weekNumber}`;
       }
 
     },
@@ -952,24 +970,19 @@ export default {
     },
 
     // 获取大步骤状态 接口
-    getStatus(){
-      if (!this.update_step_status_ruleForm.key) {
+    getStatus(step_key, status_list) {
+      if (!step_key) {
+        status_list.length = 0;
         return
       }
       let params={
         'patches_id':this.patches_id||this.ruleForm.id,
-        'step_key':this.update_step_status_ruleForm.key,
-        'status':this.update_step_status_ruleForm.status,
-
+        'step_key': step_key,
       }
-      step_status_list(params)
-      .then(res => {
-
-      console.log(res.results,'获取大步骤状态 接口');
-      this.step_status_list = res.results
-      this.update_step_status_ruleForm.status = ''
-
-
+      step_status_list(params).then(res => {
+        console.log(res.results, '获取大步骤状态 接口');
+        status_list.length = 0;
+        status_list.push(...res.results);
       }).catch(err => {
         console.log(err)
       })

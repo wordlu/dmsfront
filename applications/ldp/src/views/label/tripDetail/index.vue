@@ -10,7 +10,7 @@
           <td>客户</td>
           <td>
               <el-select filterable v-model="ruleForm.customer" style="width:160px"  @change="get_databatches();ruleForm.batches = '';ruleForm.trip = ''" >
-                <el-option v-for="item in customersData" :label="item.short_name" :key="item.id" :value="item.id"> </el-option>
+                <el-option v-for="item in customersData" :label="item.name" :key="item.id" :value="item.id"> </el-option>
               </el-select>
           </td>
           <td>批次</td>
@@ -21,7 +21,7 @@
           </td>
           <td>Trip名称</td>
           <td>
-            <el-select filterable v-model="ruleForm.trip" style="width:160px" @change="getTripDetail2(ruleForm.trip)">
+            <el-select filterable v-model="ruleForm.trip" style="width:160px" @change="changeTrip(ruleForm.trip)">
             <el-option v-for="item in databatchesData_trip" :label="item.name" :value="item.id" :key="item.id"></el-option>
           </el-select>
           </td>
@@ -37,7 +37,7 @@
       <table class="customers">
         <tr>
           <td>客户</td>
-          <td class="gray-cell">{{ tripDetail_data.customer_short_name }}</td>
+          <td class="gray-cell">{{ tripDetail_data.customer_name }}</td>
           <td>文件数</td>
           <td class="gray-cell">{{ tripDetail_data.file_count }}</td>
 
@@ -126,16 +126,16 @@
       </table>
 
 
-      <el-button type="success" size="mini" @click="">编辑</el-button>
-      <el-button type="success" size="mini" @click="">重新统计</el-button>
+      <el-button type="success" size="mini"   @click="edit()">编辑</el-button>
+      <el-button type="success" size="mini" @click="statistics()">重新统计</el-button>
     </el-card>
     <el-card class="box-card" style="margin-bottom:5px">
       步骤页签：<div style="margin-top: 20px">
-    <el-radio-group v-model="tripSteKey" @change="handleRadioChange()" size="small">
+      <el-radio-group v-model="tripSteKey" @change="handleRadioChange()" size="small">
 
-      <el-radio-button v-for="item in getStepConfigData" :label="item.key"  :key="item.id" >{{item.name}}</el-radio-button>
-    </el-radio-group>
-  </div>
+        <el-radio-button v-for="item in getStepConfigData" :label="item.key"  :key="item.id" >{{item.name}}</el-radio-button>
+      </el-radio-group>
+    </div>
     </el-card>
 
 
@@ -177,30 +177,30 @@
           <td>
                 <el-checkbox v-model="content_fiftter.status" >状态</el-checkbox>
                 <el-checkbox v-model="content_fiftter.err" >错误</el-checkbox>
-                <el-checkbox v-model="content_fiftter.other" >其他</el-checkbox>
+                <el-checkbox v-model="content_fiftter.other" >其它</el-checkbox>
               </td>
         </tr>
-        <tr>
+        <!-- <tr>
           <td>列显示：</td>
           <td>
-                <el-checkbox v-model="content_fiftter.pre" >前处理</el-checkbox>
-                <el-checkbox v-model="content_fiftter.label" >标注</el-checkbox>
-                <el-checkbox v-model="content_fiftter.qa" >质检</el-checkbox>
-                <el-checkbox v-model="content_fiftter.last" >后处理</el-checkbox>
+                <el-checkbox v-model="column.pre" >前处理</el-checkbox>
+                <el-checkbox v-model="column.label" >标注</el-checkbox>
+                <el-checkbox v-model="column.qa" >质检</el-checkbox>
+                <el-checkbox v-model="column.last" >后处理</el-checkbox>
               </td>
 
-        </tr>
+        </tr> -->
       </table>
 
-      <el-button type="success" size="mini" @click="">创建文件</el-button>
-      <el-button type="success" size="mini" @click="">重新注册文件</el-button>
-      <el-button type="dangerous" size="mini" @click="">删除文件</el-button>
-      <el-button type="success" size="mini" @click="">重新检查文件</el-button>
+      <el-button type="info" disabled  size="mini" @click="">创建文件</el-button>
+      <el-button type="success" size="mini" @click="cxzc()">重新注册文件</el-button>
+      <el-button type="danger" size="mini" @click="deleteFile()">删除文件</el-button>
+      <el-button type="success" size="mini" @click="recheck_files()">重新检查文件</el-button>
       <el-button type="success" size="mini" @click="">重读JIRA结果</el-button>
-      <el-button type="success" size="mini" @click="">批量该状态</el-button>
+      <el-button type="success" size="mini" @click="">批量改状态</el-button>
 
       <!-- table -->
-      <el-table ref="stepTable_data" :data="fileListData.results" tooltip-effect="dark" border style="width: 100%;margin-top:10px" >
+      <el-table ref="stepTable_data" :data="fileListData.results" tooltip-effect="dark" border style="width: 100%;margin-top:10px"   @selection-change="handleSelectionChange" row-class-name="getRowClassName">
         <!-- 是否选中 -->
         <el-table-column type="selection" width="55">
         </el-table-column>
@@ -213,6 +213,7 @@
               <span v-if="item.type == 'h'" style="color: red;">{{ item.word }}</span>
               <span v-else>{{ item.word }}</span>
             </span>
+            <span v-if="scope.row.delete_time" style="color: red;">已删除</span>
           </template>
         </el-table-column>
         <el-table-column prop="project_number" label="基本汇总" width="120">
@@ -225,30 +226,86 @@
 
           </template>
         </el-table-column>
+
+
         <el-table-column  :label="tripStepName">
-          <!-- subStepConfigData -->
-              <el-table-column   v-for="(value, key) in fileListData.results[0].child_step"   :label="key" :key="key" width="120">
+              <el-table-column   v-for="(value, key) in fileListData.results[0].child_step"   :label="value.name_display" :key="key" width="120">
               <template slot-scope="scope">
-                <!-- {{item.creater_id}} -->
-                姓名：{{value.manager_name}}<br>
-                状态：{{value.status_display}}<br>
-                Jira：{{value.jira_link}}<br>
-                错误<br>
-                输出<br>
+
+
+                姓名：{{ scope.row.child_step[key].manager_name}}<br>
+                <span v-if="content_fiftter.status">状态：{{ scope.row.child_step[key].status_display}}<br></span>
+                <span v-if="content_fiftter.err">错误<br></span>
+                <span v-if="content_fiftter.other">
+                  Jira：{{ scope.row.child_step[key].jira_link}}<br>
+
+                  输出<br>
+                </span>
                 <i class="el-icon-edit"  v-if="value.id" @click="goDetail(value)"></i>
               </template>
             </el-table-column>
-
-
-
         </el-table-column>
-        <!--  -->
-
-
-
       </el-table>
 
     </el-card>
+
+      <!-- 编辑 -->
+      <el-dialog title="编辑" :visible.sync=" createTask.dialogVisible " width="650px">
+        <el-form :model=" ruleFormEdit "  ref="ruleFormEdit" label-width="140px" class="demo-ruleForm"
+            style="width: 600px">
+            <el-form-item label="Trip名称" >
+              <el-input v-model=" ruleFormEdit.name "></el-input>
+            </el-form-item>
+            <el-form-item label="下发公司" >
+              <el-input v-model=" ruleFormEdit.issued_company_name "></el-input>
+            </el-form-item>
+            <el-form-item label="组长">
+              <el-select
+                v-model=" ruleFormEdit.manager_id "
+                filterable
+                remote
+                placeholder="请输入邮箱"
+                :remote-method=" searchUser ">
+                <el-option
+                  v-for="  item   in   user_options  "
+                  :key=" item.id "
+                  :label=" item.name "
+                  :value=" item.id ">
+                </el-option>
+              </el-select>
+            </el-form-item>
+
+            <el-form-item label="期待结束时间" prop="start_date">
+
+            <el-date-picker
+              v-model="ruleFormEdit.expect_delivery_date"
+              type="date"
+              placeholder="期待结束时间"
+              value-format="yyyy-MM-dd">
+            </el-date-picker>
+          </el-form-item>
+
+          <el-form-item label="实际结束时间" prop="start_date">
+            <el-date-picker
+              v-model="ruleFormEdit.actual_delivery_date"
+              type="date"
+              placeholder="实际结束时间"
+              value-format="yyyy-MM-dd">
+            </el-date-picker>
+          </el-form-item>
+
+            <el-form-item label="交付根目录" >
+              <el-input v-model=" ruleFormEdit.delivery_data_dir "></el-input>
+            </el-form-item>
+
+        </el-form>
+        <!-- 表单结束 -->
+        <span slot="footer" class="dialog-footer">
+          <el-button @click=" cancelsub ">取 消</el-button>
+          <el-button type="primary" @click=" submitForm('ruleFormEdit') ">确 定</el-button>
+        </span>
+      </el-dialog>
+    <!--  -->
 
   </div>
 </template>
@@ -256,8 +313,15 @@
 <script>
 // import labelingTable from './components/labelingTable.vue'
 import { customers,databatches,projects,tripList,tripDetail,get_one_databatches_detail,stepDetail ,tripDetail_get_step_config,
-  // substepDetail,
-  trip_page_fileList} from '@/api/labeling_ldp.js'
+  substepDetail,
+  trip_page_fileList,
+  get_user,
+  edit_tripDetail,
+  register_file,
+  delete_file,
+  statistics_trip,
+  check_files,
+} from '@/api/labeling_ldp.js'
 
 export default {
   components: {
@@ -268,6 +332,16 @@ export default {
   },
   data() {
     return {
+      // 编辑模块
+      createTask: {
+        dialogVisible: false,//新建
+      },
+      ruleFormEdit: {
+        customer:''
+      },
+      user_options:[],
+
+
       timer: null,
       // counter: 0,
       set_trip_id: '',
@@ -290,10 +364,13 @@ export default {
         status:true,
         err:true,
         other:true,
-        pre:true,
-        label:true,
-        qa:true,
-        last:true,
+        // pre:true,
+        // label:true,
+        // qa:true,
+        // last:true,
+      },
+      column:{
+
       },
       tripSteKey:'',
       tripStepName:'',//大步骤名
@@ -303,6 +380,8 @@ export default {
         results:[]
       },//小步骤配置
       fileListData:{},
+      multipleSelection:[],
+
 
 
     }
@@ -329,10 +408,12 @@ export default {
   created() {
 
     this.init_trip_id()//处理初始化值
+    this.searchUser()
 
 
   },
   mounted() {
+
     this.timer = setInterval(() => {
 
       this.setStep()
@@ -341,6 +422,129 @@ export default {
     }, 1000);
   },
   methods: {
+    getRowClassName({ row }) {
+      alert(123456789)
+      return row.delete_time ? 'deleted-row' : '';
+    },
+    handleSelectionChange(val) {
+      this.multipleSelection = val;
+      // this.filtersData[0].value = this.multipleSelection
+      console.log(this.multipleSelection);
+    },
+    // 重新统计
+    statistics() {
+      statistics_trip(this.set_trip_id).then(res => {
+        this.$message({
+          message: '后台正在重新统计',
+          type: 'success'
+        });
+      }).catch(err => {
+        console.log(err)
+      })
+    },
+    cxzc(){
+      register_file(this.tripStepId).then(res => {
+        this.$message({
+                message: '重新注册已执行',
+                type: 'success'
+              });
+
+      }).catch(err => {
+        console.log(err)
+      })
+    },
+    deleteFile(){
+      if (this.multipleSelection.length<1) {
+        this.$message({
+          message: '请选中文件',
+          type: 'warning'
+        });
+        return
+      }
+      let idList = []
+      this.multipleSelection.forEach(item => {
+        if (item.id) {
+          idList.push(item.id)
+        }
+      });
+      delete_file(idList.join(',')).then(res => {
+        this.$message({
+                message: '已经删除',
+                type: 'success'
+              });
+
+      }).catch(err => {
+        console.log(err)
+      })
+    },
+    // 重新检查文件
+    recheck_files() {
+      check_files(this.tripStepId).then(res => {
+        this.$message({
+          message: '后台正在重新检查',
+          type: 'success'
+        });
+      }).catch(err => {
+        console.log(err)
+      })
+    },
+    searchUser(email){
+      get_user({'email':email}).then(res => {
+        console.log(res,'user');
+        this.user_options = res.data
+
+      }).catch(err => {
+        console.log(err)
+      })
+    },
+    cancelsub(){
+        this.createTask.dialogVisible = false
+      },
+    edit() {
+      // 编辑  写入数据
+      this.createTask.dialogVisible = true
+      this.ruleFormEdit =JSON.parse(JSON.stringify(this.tripDetail_data));
+    },
+    // 编辑模块
+    submitForm(formName) {
+      this.$refs[formName].validate(valid => {
+        if (valid) {
+          edit_tripDetail(this.ruleFormEdit)
+            .then(res => {
+              this.$message({
+                message: '编辑成功',
+                type: 'success'
+              });
+              // 刷新列表页
+              this.createTask.dialogVisible = false;
+              this.changeTrip(this.set_trip_id)//获取trip详情
+
+            })
+            .catch(err => {
+              this.$message({
+                message: err.message_cn,
+                type: 'error'
+              });
+
+              console.log(err);
+              // this.getList()
+            });
+        } else {
+          console.log("error submit!!");
+          return false;
+        }
+      });
+    },
+    // get_child_step(){
+    //   substepDetail().then(res => {
+    //     console.log(res,'user');
+    //     // this.user_options = res.data
+    //     // todo
+
+    //   }).catch(err => {
+    //     console.log(err)
+    //   })
+    // },
     // 跳转到详情页
     goDetail(row) {
       if (row.id) {
@@ -356,6 +560,7 @@ export default {
     },
     handleRadioChange() {
       this.setStep()
+      this.getSubStepConfig()
     },
 
     setStep(){
@@ -365,7 +570,7 @@ export default {
       this.getKeyObject()
       // this.tripStepName = obj.name
       // console.log(obj,'obj');
-      // this.tripSteId = obj.id
+      // this.tripStepId = obj.id
 
        // 获取小步骤列表
       // this.getSubStepConfig()
@@ -382,7 +587,7 @@ export default {
       if (targetObj) {
         const { name, id } = targetObj;
         // console.log(`Name: ${name}, Age: ${id}`);
-        this.tripSteId = id
+        this.tripStepId = id
         this.tripStepName = name
       }
       // return targetObj
@@ -391,7 +596,7 @@ export default {
     getFileList(){
 
       let param = {
-        'step_id':this.tripSteId,
+        'step_id':this.tripStepId,
         'trip_id':this.set_trip_id
       }
       trip_page_fileList(param).then(res => {
@@ -405,21 +610,21 @@ export default {
         console.log(err)
       })
     },
-    // getSubStepConfig(){
-    //   substepDetail({'step_id':this.tripSteId}).then(res => {
-    //     this.subStepConfigData = res
-    //     // const clonedData = JSON.parse(JSON.stringify(res.results));
-    //     // // let data = res.results
-    //     // this.subStepConfigData = []
-    //     // this.subStepConfigData= [...res.results];
-    //     console.log(this.subStepConfigData,res,'getSubStepConfig///');
-    //   }).catch(err => {
-    //     console.log(err)
-    //   })
-    // },
-    getTripDetail2(trip_id){
+    getSubStepConfig(){
+      substepDetail({'step_id':this.tripStepId}).then(res => {
+        this.subStepConfigData = res
+        // const clonedData = JSON.parse(JSON.stringify(res.results));
+        // // let data = res.results
+        // this.subStepConfigData = []
+        // this.subStepConfigData= [...res.results];
+        console.log(this.subStepConfigData,res,'getSubStepConfig///');
+      }).catch(err => {
+        console.log(err)
+      })
+    },
+    changeTrip(trip_id){
       tripDetail({'id':trip_id}).then(res => {
-        // console.log(res, '111');
+        console.log(res, '111');
         this.tripDetail_data = res
       }).catch(err => {
         console.log(err)
@@ -682,5 +887,8 @@ td:nth-child(odd) {
 
 .align-left {
   text-align: left; /* 左对齐 */
+}
+html #tripDetail .deleted-row {
+  background-color: #e31f1f;
 }
 </style>

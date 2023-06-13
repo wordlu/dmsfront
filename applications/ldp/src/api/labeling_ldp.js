@@ -140,6 +140,14 @@ export function tripDetail(params){
     params
   })
 }
+// 编辑trip详情
+export function edit_tripDetail(data){
+  return request({
+    url: `/api/ld_labeling/trip/${data.id}/`,
+    method: 'PUT',
+    data
+  })
+}
 // trip大步骤页签
 // /api/ld_labeling/trip/{id}/get_step_config/
 
@@ -187,7 +195,7 @@ export function child_step_file(params){
 export function put_child_step(data){
   return request({
     url: `/api/ld_labeling/child_step_file/${data.id}/`,
-    method: 'GET',
+    method: 'PUT',
     data
   })
 }
@@ -282,37 +290,72 @@ export function trip_page_fileList(params){
 
 
 
+// trip详情-重新注册文件
+export function register_file (step_id){
+  return request({
+    url: `/api/ld_labeling/step/${step_id}/register_file/`,
+    // url: `/api/ld_labeling/step/1113/register_file/`,
+    method: 'POST',
+    // params
+  })
+}
+
+// trip详情-删除文件
+export function delete_file (id){
+  return request({
+    url: `/api/ld_labeling/file/?ids=${id}`,
+    method: 'DELETE',
+    // params
+  })
+}
 
 
+//新建错误
 
+export function add_label_error (data){
+  return request({
+    url: `/api/ld_labeling/label_error/`,
+    method: 'POST',
+    data
+  })
+}
 
+// 重新统计项目
+export function statistics_project(project_id) {
+  return request({
+    url: `/api/ld_labeling/projects/${project_id}/statistics/`,
+    method: 'POST',
+  })
+}
 
+// 重新统计批次
+export function statistics_databatches(databatches_id) {
+  return request({
+    url: `/api/ld_labeling/databatches/${databatches_id}/statistics/`,
+    method: 'POST',
+  })
+}
 
+// 重新统计trip
+export function statistics_trip(trip_id) {
+  return request({
+    url: `/api/ld_labeling/trip/${trip_id}/statistics/`,
+    method: 'POST',
+  })
+}
 
+// 重新检查文件
+export function check_files(step_id) {
+  return request({
+    url: `/api/ld_labeling/step/${step_id}/statistics/`,
+    method: 'POST',
+  })
+}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+// 重新统计子步骤
+export function statistics_child_step(child_step_file_id) {
+  return request({
+    url: `/api/ld_labeling/child_step_file/${child_step_file_id}/statistics/`,
+    method: 'POST',
+  })
+}
