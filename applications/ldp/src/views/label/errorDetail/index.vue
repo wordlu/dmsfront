@@ -24,8 +24,10 @@
         <tr>
           <td>trip</td>
           <td>
-            {{ errData.mask_short_name }}
-
+            <span v-for="(item, index) in errData.mask_short_name">
+              <span v-if="item.type == 'h'" style="color: red;">{{ item.word }}</span>
+              <span v-else>{{ item.word }}</span>
+            </span>
 
           </td>
           <td>错误类型</td>
