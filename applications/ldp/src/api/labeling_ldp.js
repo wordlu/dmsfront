@@ -279,6 +279,15 @@ export function error_detail(params){
   })
 }
 
+///api/ld_labeling/label_error/{id}/
+export function edit_error_detail(data){
+  return request({
+    url: `/api/ld_labeling/label_error/${data.id}/`,
+    method: 'PUT',
+    data
+  })
+}
+
 // trip详情下文件列表
 export function trip_page_fileList(params){
   return request({

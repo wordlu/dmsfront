@@ -100,7 +100,7 @@
         <tr>
           <td>图片</td>
           <td>
-            {{ errData.error_img_url }}
+            {{ errData.access_url }}
           </td>
           <td>
 
@@ -109,7 +109,7 @@
               drag
               :headers="headerObj"
               :on-success="handleUploadSuccess"
-              :action='`/upload_file/ld_labeling/${this.$route.params.id}/label_error`'
+              :action='`/upload/ld_labeling/img/${this.$route.params.id}/label_error/`'
               multiple>
               <i class="el-icon-upload"></i>
               <div class="el-upload__text">将文件拖到此处，或<em>点击上传</em></div>
@@ -117,7 +117,8 @@
             </el-upload>
           </td>
           <td>
-            copy
+            <!-- 点击此处进行剪切板上传 -->
+            <span>上传剪切板</span>
           </td>
         </tr>
 
@@ -135,17 +136,82 @@
 
 
 
-      <el-button type="success" size="mini" @click="">编辑</el-button>
+      <el-button type="success" size="mini" @click="edit">编辑</el-button>
     </el-card>
     <!-- error_img_url -->
     <el-card class="box-card" style="margin-bottom:5px">
       <div slot="header" style="color:#303313;font-size:14px">
         图片展示
       </div>
-      <img src="./../../../assets/images/1111.png" alt="" srcset="">
+      <img :src="(islocalhost?('http://zhulu.dms.liangdao.ai.10.86.14.200.nip.io'+errData.access_url):errData.access_url)" alt="">
     </el-card>
 
+      <!-- 编辑 -->
+      <el-dialog title="编辑" :visible.sync="createTask.dialogVisible" width="650px">
+            <el-form :model="ruleForm"  ref="ruleForm" label-width="140px" class="demo-ruleForm"
+                style="width: 600px">
 
+                <!-- <el-form-item label="小步骤">
+                    <el-select
+                      v-model="ruleForm.manager_id"
+                      placeholder="请选择小步骤"
+                      >
+                      <el-option
+                        v-for="  item   in   user_options  "
+                        :key="item.id"
+                        :label="item.name"
+                        :value="item.id">
+                      </el-option>
+                    </el-select>
+                </el-form-item> -->
+                <el-form-item label="错误类型" >
+                  <el-input v-model="ruleForm.error_type"></el-input>
+                </el-form-item>
+
+                <el-form-item label="编辑人">
+                    <el-select
+                      v-model="ruleForm.creater_id"
+                      filterable
+                      remote
+                      placeholder="请输入邮箱"
+                      :remote-method="searchUser">
+                      <el-option
+                        v-for="  item   in   user_options  "
+                        :key="item.id"
+                        :label="item.name"
+                        :value="item.id">
+                      </el-option>
+                    </el-select>
+                </el-form-item>
+
+
+                <el-form-item label="完成日期" >
+                  <el-date-picker
+                  v-model="ruleForm.end_time"
+                  type="date"
+                  placeholder="完成日期"
+                  value-format="yyyy-MM-dd">
+                </el-date-picker>
+                </el-form-item>
+
+
+                <el-form-item label="起始帧ID" >
+                  <el-input v-model="ruleForm.start_frame_id"></el-input>
+                </el-form-item>
+                <el-form-item label="结束帧ID" >
+                  <el-input v-model="ruleForm.end_frame_id"></el-input>
+                </el-form-item>
+                <el-form-item label="物体ID" >
+                  <el-input v-model="ruleForm.object_id"></el-input>
+                </el-form-item>
+
+            </el-form>
+            <!-- 表单结束 -->
+            <span slot="footer" class="dialog-footer">
+              <el-button @click="cancelsub">取 消</el-button>
+              <el-button type="primary" @click="submitForm('ruleForm')">确 定</el-button>
+            </span>
+      </el-dialog>
 
   </div>
 </template>
@@ -155,8 +221,8 @@
 import Cookies from "js-cookie";
 import {
   error_detail,
-  upload_file,
   get_user,
+  edit_error_detail
 } from "@/api/labeling_ldp.js";
 export default {
   components: {
@@ -171,12 +237,23 @@ export default {
       errData: {},
       file: {},
       // upurlId:''
+      // 编辑模块
+      createTask: {
+        dialogVisible: false,//新建
+      },
+      ruleForm: {
+        customer:''
+      },
+      user_options:[],
+      islocalhost:false
+
     }
   },
   computed: {
     lang() {
       return this.$store.getters.language
-    }
+    },
+
   },
   watch: {
     lang(val) {
@@ -193,7 +270,7 @@ export default {
     }
   },
   created() {
-    return
+    this.searchUser()
 
   },
   mounted() {
@@ -201,8 +278,31 @@ export default {
     this.getErrorData(id)
 
     // 使用 id 进行相应的操作
+    this.islocal()
+
+    // document.addEventListener('paste', this.handlePaste);
+  },
+  beforeDestroy() {
+    // document.removeEventListener('paste', this.handlePaste);
   },
   methods: {
+    // 处理粘贴事件
+    // handlePaste(event) {
+    //   alert(111)
+    //   var items = (event.clipboardData || event.originalEvent.clipboardData).items;
+    //   for (var i = 0; i < items.length; i++) {
+    //     if (items[i].type.indexOf('image') !== -1) {
+    //       var file = items[i].getAsFile();
+    //       // 将图片文件添加到文件列表
+    //       this.fileList.push(file);
+    //     }
+    //   }
+    //   console.log(this.fileList);
+    // },
+    // islocal(){
+    //   this.islocalhost = window.location.hostname =='localhost'?window.location.origin:false
+
+    // },
     handleUploadSuccess(){
       this.getErrorData(this.$route.params.id)
     },
@@ -228,7 +328,7 @@ export default {
     edit() {
       // 编辑  写入数据
       this.createTask.dialogVisible = true
-      this.ruleForm = this.subData;
+      this.ruleForm = this.errData;
     },
     cancelsub(){
       this.createTask.dialogVisible = false
@@ -240,7 +340,7 @@ export default {
       this.$refs[formName].validate(valid => {
         if (valid) {
           // todo
-          put_child_step(this.ruleForm)
+          edit_error_detail(this.ruleForm)
             .then(res => {
               this.$message({
                 message: '编辑成功',
@@ -250,7 +350,8 @@ export default {
               this.createTask.dialogVisible = false;
 
               // this.init_handle(this.ruleForm.id)
-              this.getChildStepFile()
+              this.getErrorData(this.$route.params.id)
+
             })
             .catch(err => {
               this.$message({
