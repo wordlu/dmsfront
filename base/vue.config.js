@@ -53,6 +53,16 @@ module.exports = {
       'Access-Control-Allow-Origin': '*'
     },
     proxy: {
+      // 上传 临时接口
+      '/upload_file/': {
+        // 接口
+        target: 'http://192.168.1.36:8011',
+        changeOrigin: true,
+        ws: true,
+        pathRewrite:{
+          '^/upload_file':'/upload_file'
+        }
+      },
       // 临时调试批次
       '/api/ld_labeling/databatches': {
         // 接口

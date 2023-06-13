@@ -345,10 +345,6 @@ export default {
       // 编辑  写入数据
       this.createTask.dialogVisible = true
       this.ruleForm = this.subData;
-
-
-
-
     },
     cancelsub(){
       this.createTask.dialogVisible = false
@@ -396,6 +392,16 @@ export default {
           this.getErrList(this.subData.id)
         }
 
+      }).catch(err=>{
+        console.log();
+        if (err.detail =="list index out of range") {
+          this.$message('当前id无数据');
+          // setTimeout(() => {
+
+          //   history.back();
+          // }, 3000);
+
+        }
       })
     },
     getErrList(id){
