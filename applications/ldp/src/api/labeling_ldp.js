@@ -288,22 +288,7 @@ export function trip_page_fileList(params){
   })
 }
 
-// 上传图片
-// /api/ld_labeling/label_error/{id}/upload_file/
-// trip详情下文件列表
-export function upload_file(data,id){
-  return request({
-    url: ` /api/ld_labeling/label_error/${id}/upload_file/`,
-    method: 'POST',
-    data
-    // formData,
-    // config:{
-    //   headers:{
-    //     'Content-Type': 'multipart/form-data'
-    //   }
-    // }
-  })
-}
+
 
 // trip详情-重新注册文件
 export function register_file (step_id){

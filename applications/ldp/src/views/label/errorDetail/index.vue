@@ -25,6 +25,8 @@
           <td>trip</td>
           <td>
             {{ errData.mask_short_name }}
+
+
           </td>
           <td>错误类型</td>
           <td>
@@ -99,20 +101,17 @@
             {{ errData.error_img_url }}
           </td>
           <td>
-            <!-- <input type="file" ref="fileInput" @change="handleFileChange">
-            <button @click="uploadFile">上传</button> -->
 
-
-            <!--  -->
             <el-upload
               class="upload-demo"
               drag
               :headers="headerObj"
-              :action='`/api/ld_labeling/label_error/${this.$route.params.id}/upload_file/`'
+              :on-success="handleUploadSuccess"
+              :action='`/upload_file/ld_labeling/${this.$route.params.id}/label_error`'
               multiple>
               <i class="el-icon-upload"></i>
               <div class="el-upload__text">将文件拖到此处，或<em>点击上传</em></div>
-              <div class="el-upload__tip" slot="tip">只能上传jpg/png文件，且不超过500kb</div>
+              <!-- <div class="el-upload__tip" slot="tip">只能上传jpg/png文件，且不超过500kb</div> -->
             </el-upload>
           </td>
           <td>
@@ -160,9 +159,6 @@ import {
 export default {
   components: {
     // videoConent,
-    // labelingTable,
-    // labelingChart,
-    // labelingDialog
   },
   data() {
 
@@ -205,30 +201,11 @@ export default {
     // 使用 id 进行相应的操作
   },
   methods: {
-    handleFileChange(event) {
-      // 将选择的文件存储到 data 中，以备上传时使用
-      this.file = event.target.files[0];
-      console.log(this.file);
+    handleUploadSuccess(){
+      this.getErrorData(this.$route.params.id)
     },
-    uploadFile() {
-      const formData = new FormData();
-      formData.append('file', this.file);
-      formData.append('child_step_file', this.$route.params.id);
-      // 将文件添加到 FormData 对象中
-      let data = {
-        id: this.$route.params.id
-      }
-      console.log(formData.file, 'formData');
-      upload_file(formData, data.id)
-        .then(response => {
-          // 处理上传成功的逻辑
-          console.log('上传成功:', response);
-        })
-        .catch(error => {
-          // 处理上传失败的逻辑
-          console.error('上传失败:', error);
-        });
-    },
+
+
     getErrorData(id) {
       error_detail({ 'id': id }).then(res => {
         console.log(res);
