@@ -335,42 +335,42 @@ export function add_label_error (data){
   })
 }
 
+// 重新统计项目
+export function statistics_project(project_id) {
+  return request({
+    url: `/api/ld_labeling/projects/${project_id}/statistics/`,
+    method: 'POST',
+  })
+}
 
+// 重新统计批次
+export function statistics_databatches(databatches_id) {
+  return request({
+    url: `/api/ld_labeling/databatches/${databatches_id}/statistics/`,
+    method: 'POST',
+  })
+}
 
+// 重新统计trip
+export function statistics_trip(trip_id) {
+  return request({
+    url: `/api/ld_labeling/trip/${trip_id}/statistics/`,
+    method: 'POST',
+  })
+}
 
+// 重新检查文件
+export function check_files(step_id) {
+  return request({
+    url: `/api/ld_labeling/step/${step_id}/statistics/`,
+    method: 'POST',
+  })
+}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+// 重新统计子步骤
+export function statistics_child_step(child_step_file_id) {
+  return request({
+    url: `/api/ld_labeling/child_step_file/${child_step_file_id}/statistics/`,
+    method: 'POST',
+  })
+}

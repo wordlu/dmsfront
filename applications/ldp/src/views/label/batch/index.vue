@@ -51,7 +51,7 @@
         </tr>
       </table>
       <el-button type="success" size="mini" @click="edit()">编辑</el-button>
-      <el-button type="success" size="mini" @click="">重新统计</el-button>
+      <el-button type="success" size="mini" @click="statistics()">重新统计</el-button>
     </el-card>
     <el-card class="box-card" style="margin-bottom:5px">
       <el-button type="primary" size="mini" @click="add_databatches()">新建批次</el-button>
@@ -210,7 +210,7 @@
 
 <script>
 // import labelingTable from './components/labelingTable.vue'
-import { customers, projects, databatches, post_databatches,projects_update ,get_user,downLoad_batch,downLoad_Trips} from '@/api/labeling_ldp'
+import { customers, projects, databatches, post_databatches,projects_update ,get_user,downLoad_batch,downLoad_Trips, statistics_project } from '@/api/labeling_ldp'
 import { saveAs } from 'file-saver';
 
 export default {
@@ -287,6 +287,21 @@ export default {
       return formattedTime
     },
 
+    //重新统计
+    statistics() {
+      statistics_project(this.project_detail.id).then(res => {
+        this.$message({
+          message: '后台正在重新统计',
+          type: 'success'
+        });
+      }).catch(err => {
+        console.log(err)
+        this.$message({
+          message: err.error_message,
+          type: 'error'
+        });
+      })
+    },
     handleSelectionChange(val) {
       this.multipleSelection = val;
       this.data_batches_id_list = [];
