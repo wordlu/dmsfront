@@ -127,7 +127,7 @@
 
 
       <el-button type="success" size="mini"   @click="edit()">编辑</el-button>
-      <el-button type="success" size="mini" @click="">重新统计</el-button>
+      <el-button type="success" size="mini" @click="statistics()">重新统计</el-button>
     </el-card>
     <el-card class="box-card" style="margin-bottom:5px">
       步骤页签：<div style="margin-top: 20px">
@@ -195,7 +195,7 @@
       <el-button type="info" disabled  size="mini" @click="">创建文件</el-button>
       <el-button type="success" size="mini" @click="cxzc()">重新注册文件</el-button>
       <el-button type="danger" size="mini" @click="deleteFile()">删除文件</el-button>
-      <el-button type="success" size="mini" @click="">重新检查文件</el-button>
+      <el-button type="success" size="mini" @click="recheck_files()">重新检查文件</el-button>
       <el-button type="success" size="mini" @click="">重读JIRA结果</el-button>
       <el-button type="success" size="mini" @click="">批量改状态</el-button>
 
@@ -318,7 +318,9 @@ import { customers,databatches,projects,tripList,tripDetail,get_one_databatches_
   get_user,
   edit_tripDetail,
   register_file,
-  delete_file
+  delete_file,
+  statistics_trip,
+  check_files,
 } from '@/api/labeling_ldp.js'
 
 export default {
@@ -429,10 +431,21 @@ export default {
       // this.filtersData[0].value = this.multipleSelection
       console.log(this.multipleSelection);
     },
+    // 重新统计
+    statistics() {
+      statistics_trip(this.set_trip_id).then(res => {
+        this.$message({
+          message: '后台正在重新统计',
+          type: 'success'
+        });
+      }).catch(err => {
+        console.log(err)
+      })
+    },
     cxzc(){
       register_file(this.tripStepId).then(res => {
         this.$message({
-                message: '重新注册已执行、',
+                message: '重新注册已执行',
                 type: 'success'
               });
 
@@ -460,6 +473,17 @@ export default {
                 type: 'success'
               });
 
+      }).catch(err => {
+        console.log(err)
+      })
+    },
+    // 重新检查文件
+    recheck_files() {
+      check_files(this.tripStepId).then(res => {
+        this.$message({
+          message: '后台正在重新检查',
+          type: 'success'
+        });
       }).catch(err => {
         console.log(err)
       })
