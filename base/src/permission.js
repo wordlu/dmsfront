@@ -25,7 +25,6 @@ const whiteList = ['/login', '/auth-redirect','/SystemSelection'] // no redirect
 const otherList = ['/forget/password','/forget/emil']
 
 router.beforeEach(async(to, from, next) => {
-  console.log(to,'to')
   actions.setGlobalState({url:to.path});
   NProgress.start()
   document.title = getPageTitle(to.meta.title)

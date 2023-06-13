@@ -113,7 +113,7 @@
             </div>
             <!-- 增加时间段 -->
             <!-- <el-button circle icon="el-icon-plus" v-if="(ruleForm.time_interval.length == 1) && createKpi.type == 'file'" @click="addList()"> -->
-            </el-button>
+            <!-- </el-button> -->
           </el-form-item>
         </el-form>
       </span>

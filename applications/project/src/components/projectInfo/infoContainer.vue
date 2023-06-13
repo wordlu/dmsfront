@@ -12,7 +12,7 @@
         </span>
       </div>
 
-      <el-button type="primary">Flow<i class="el-icon-caret-right el-icon--right"></i></el-button>
+      <el-button type="primary" @click="toFlow">Flow<i class="el-icon-caret-right el-icon--right"></i></el-button>
     </div>
 
     <div class="statistics">
@@ -92,6 +92,11 @@ export default {
     this.getActions()
   },
   methods:{
+    toFlow(){
+      this.$router.push({name:'projectFlow',params:{
+        id:this.$route.params.id
+      }})
+    },
     toPath(item){
       if(item.label == "数据集"){
         this.$router.push(`/dataSet/dataSetList/${this.$route.params.id}`)
