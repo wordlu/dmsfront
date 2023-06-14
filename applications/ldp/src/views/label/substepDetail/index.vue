@@ -128,7 +128,7 @@
 			</table>
 
 			<el-button type="success" size="mini" @click="edit()">编辑</el-button>
-			<el-button type="success" size="mini" @click="">重新统计</el-button>
+			<el-button type="success" size="mini" @click="statistics()">重新统计</el-button>
 		</el-card>
 
     <el-card class="box-card" style="margin-bottom:5px">
@@ -270,7 +270,8 @@ import {
   label_error_List,
   get_user,
   put_child_step,
-  add_label_error
+  add_label_error,
+  statistics_child_step
 } from "@/api/labeling_ldp.js";
 
 export default {
@@ -312,6 +313,21 @@ export default {
 
   },
 	methods: {
+    //重新统计
+    statistics() {
+      statistics_child_step(this.$route.params.id).then(res => {
+        this.$message({
+          message: '后台正在重新统计',
+          type: 'success'
+        });
+      }).catch(err => {
+        console.log(err)
+        this.$message({
+          message: err.error_message,
+          type: 'error'
+        });
+      })
+    },
     // modification_child_step(){
     //   // this.ruleForm.
 

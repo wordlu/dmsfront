@@ -352,6 +352,15 @@ export function statistics_trip(trip_id) {
     method: 'POST',
   })
 }
+// // 重新统计小步骤
+// export function statistics_child_step_file(child_step_file_id) {
+//   return request({
+//     url: `/api/ld_labeling/child_step_file/${child_step_file}/statistics/`,
+//     method: 'POST',
+//   })
+// }
+
+
 
 // 重新检查文件
 export function check_files(step_id) {
