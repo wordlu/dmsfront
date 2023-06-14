@@ -253,7 +253,9 @@
               <el-input v-model=" ruleFormEdit.name "></el-input>
             </el-form-item>
             <el-form-item label="下发公司" >
-              <el-input v-model=" ruleFormEdit.issued_company_name "></el-input>
+              <el-select filterable multiple v-model="ruleFormEdit.issued_company">
+                <el-option v-for="item in companyListData" :label="item.short_name" :value="item.id"></el-option>
+              </el-select>
             </el-form-item>
             <el-form-item label="组长">
               <el-select
@@ -317,6 +319,7 @@ import { customers,databatches,projects,tripList,tripDetail,get_one_databatches_
   delete_file,
   statistics_trip,
   check_files,
+  getCompanys,
 } from '@/api/labeling_ldp.js'
 
 export default {
@@ -333,7 +336,8 @@ export default {
         dialogVisible: false,//新建
       },
       ruleFormEdit: {
-        customer:''
+        customer: '',
+        issued_company: []
       },
       user_options:[],
 
@@ -372,7 +376,8 @@ export default {
       getStepConfigData:[],//大步骤配置
       subStepConfigData:[],//小步骤配置
       fileListData: [{ 'child_step': {} }],
-      multipleSelection:[],
+      multipleSelection: [],
+      companyListData: [],
 
     }
   },
@@ -436,7 +441,7 @@ export default {
     // }
   },
   created() {
-
+    this.getCompanyList()
     this.init_trip_id()//处理初始化值
     this.searchUser()
 
@@ -460,6 +465,15 @@ export default {
       this.multipleSelection = val;
       // this.filtersData[0].value = this.multipleSelection
       console.log(this.multipleSelection);
+    },
+    // 获取公司信息列表
+    getCompanyList() {
+      getCompanys().then(res => {
+        console.log(res, '获取公司信息列表')
+        this.companyListData = res.data
+      }).catch(err => {
+        console.log(err)
+      })
     },
     // 重新统计
     statistics() {
