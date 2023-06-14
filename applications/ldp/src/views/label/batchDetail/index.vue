@@ -229,8 +229,13 @@
             <span v-if="checked2date">
               下发：{{scope.row[item.value]?scope.row[item.value].issued_date:''}}<br />
               期待：{{scope.row[item.value]?scope.row[item.value].expect_delivery_date:''}}<br />
-              完成{{scope.row[item.value]?scope.row[item.value].actual_delivery_date:''}}<br />
-              工时：{{scope.row[item.value]?scope.row[item.value].total_work_seconds/3600:''}}<br />
+              完成：{{scope.row[item.value] ?
+                (scope.row[item.value].status_list[scope.row[item.value].status] ?
+                  (scope.row[item.value].status_list[scope.row[item.value].status].type == 'Finished' ? 
+                    scope.row[item.value].status_update : ''
+                  ) : ''
+                ) : ''}}<br />
+              工时：{{scope.row[item.value]?(scope.row[item.value].total_work_seconds/3600).toFixed(1) :''}}h<br />
             </span>
             <span v-if="checked2jira">
               Jira:
@@ -241,6 +246,7 @@
                 <span v-for="(Erroritem, index) in (scope.row[item.value]?scope.row[item.value].error_list:[])">
                   {{ Erroritem.error_type }}{{scope.row[item.value].error_list.length>1?',':''}}
                 </span>
+              <br />
               </span>
             <span v-if="checked2status">
               <span @click="" v-if="scope.row[item.value]&&scope.row[item.value].status_display"><el-button type="text">{{ scope.row[item.value]?scope.row[item.value].status_display:'null'  }}</el-button></span>
