@@ -9,19 +9,19 @@
         <tr>
           <td>客户</td>
           <td>
-              <el-select filterable v-model="ruleForm.customer" style="width:160px"  @change="get_databatches();ruleForm.batches = '';ruleForm.trip = ''" >
+              <el-select filterable v-model="ruleForm.customer" style="width:160px"  @change="ruleForm.batches = '';ruleForm.trip = ''" >
                 <el-option v-for="item in customersData" :label="item.name" :key="item.id" :value="item.id"> </el-option>
               </el-select>
           </td>
           <td>批次</td>
           <td>
-            <el-select filterable v-model="ruleForm.batches"  style="width:160px" @change="get_tripList();ruleForm.trip = ''">
+            <el-select filterable v-model="ruleForm.batches"  style="width:160px" @change="ruleForm.trip = ''">
             <el-option v-for="item in databatchesData_batches" :label="item.name" :value="item.id" :key="item.id"></el-option>
           </el-select>
           </td>
           <td>Trip名称</td>
           <td>
-            <el-select filterable v-model="ruleForm.trip" style="width:160px" @change="changeTrip(ruleForm.trip)">
+            <el-select filterable v-model="ruleForm.trip" style="width:160px" >
             <el-option v-for="item in databatchesData_trip" :label="item.name" :value="item.id" :key="item.id"></el-option>
           </el-select>
           </td>
@@ -131,7 +131,7 @@
     </el-card>
     <el-card class="box-card" style="margin-bottom:5px">
       步骤页签：<div style="margin-top: 20px">
-      <el-radio-group v-model="tripSteKey" @change="handleRadioChange()" size="small">
+      <el-radio-group v-model="tripStepKey" @change="handleRadioChange()" size="small">
 
         <el-radio-button v-for="item in getStepConfigData" :label="item.key"  :key="item.id" >{{item.name}}</el-radio-button>
       </el-radio-group>
@@ -180,16 +180,13 @@
                 <el-checkbox v-model="content_fiftter.other" >其它</el-checkbox>
               </td>
         </tr>
-        <!-- <tr>
+        <tr>
           <td>列显示：</td>
           <td>
-                <el-checkbox v-model="column.pre" >前处理</el-checkbox>
-                <el-checkbox v-model="column.label" >标注</el-checkbox>
-                <el-checkbox v-model="column.qa" >质检</el-checkbox>
-                <el-checkbox v-model="column.last" >后处理</el-checkbox>
-              </td>
+            <el-checkbox v-model="column_filter[item.key+'_'+item.id]" v-for="item in subStepConfigData" :key="item.id" :label="item.name_display"></el-checkbox>
+          </td>
+        </tr>
 
-        </tr> -->
       </table>
 
       <el-button type="info" disabled  size="mini" @click="">创建文件</el-button>
@@ -200,7 +197,7 @@
       <el-button type="success" size="mini" @click="">批量改状态</el-button>
 
       <!-- table -->
-      <el-table ref="stepTable_data" :data="fileListData.results" tooltip-effect="dark" border style="width: 100%;margin-top:10px"   @selection-change="handleSelectionChange" row-class-name="getRowClassName">
+      <el-table ref="stepTable_data" :data="fileListData" tooltip-effect="dark" border style="width: 100%;margin-top:10px"   @selection-change="handleSelectionChange" row-class-name="getRowClassName">
         <!-- 是否选中 -->
         <el-table-column type="selection" width="55">
         </el-table-column>
@@ -229,19 +226,18 @@
 
 
         <el-table-column  :label="tripStepName">
-              <el-table-column   v-for="(value, key) in fileListData.results[0].child_step"   :label="value.name_display" :key="key" width="120">
+              <el-table-column v-for="item in subStepConfigData" v-if="column_filter[item.key+'_'+item.id]" :label="item.name_display" :key="item.id" width="120">
               <template slot-scope="scope">
 
-
-                姓名：{{ scope.row.child_step[key].manager_name}}<br>
-                <span v-if="content_fiftter.status">状态：{{ scope.row.child_step[key].status_display}}<br></span>
+                姓名：{{ (scope.row.child_step[item.key] || {}).manager_name}}<br>
+                <span v-if="content_fiftter.status">状态：{{ (scope.row.child_step[item.key] || {}).status_display}}<br></span>
                 <span v-if="content_fiftter.err">错误<br></span>
                 <span v-if="content_fiftter.other">
-                  Jira：{{ scope.row.child_step[key].jira_link}}<br>
+                  Jira：{{ (scope.row.child_step[item.key] || {}).jira_link}}<br>
 
                   输出<br>
                 </span>
-                <i class="el-icon-edit"  v-if="value.id" @click="goDetail(value)"></i>
+                <i class="el-icon-edit"  v-if="item.id" @click="goDetail(item)"></i>
               </template>
             </el-table-column>
         </el-table-column>
@@ -342,9 +338,9 @@ export default {
       user_options:[],
 
 
-      timer: null,
+      // timer: null,
       // counter: 0,
-      set_trip_id: '',
+      // set_trip_id: '',
       data: [],
       databatches_detail: {},
       customersData:[],
@@ -369,20 +365,14 @@ export default {
         // qa:true,
         // last:true,
       },
-      column:{
-
-      },
-      tripSteKey:'',
+      column_filter: {},
+      tripStepKey:'',
       tripStepName:'',//大步骤名
-      tripSteId:'',//大步骤ID
+      tripStepId:'',//大步骤ID
       getStepConfigData:[],//大步骤配置
-      subStepConfigData:{
-        results:[]
-      },//小步骤配置
-      fileListData:{},
+      subStepConfigData:[],//小步骤配置
+      fileListData: [{ 'child_step': {} }],
       multipleSelection:[],
-
-
 
     }
   },
@@ -403,7 +393,47 @@ export default {
       //   let treeObj =$.fn.zTree.init($("#treeDemo"),this.setting,this.zNodes)
       //   treeObj.expandAll(true);
       // }
-    }
+    },
+    'ruleForm.customer': {
+      handler(new_val, old_val) {
+        if (new_val == old_val) {
+          return
+        }
+        // console.log('下拉ruleForm.customer', new_val, old_val)
+        this.get_databatches()
+      }
+    },
+    'ruleForm.batches': {
+      handler(new_val, old_val) {
+        if (new_val == old_val) {
+          return
+        }
+        // console.log('下拉ruleForm.batches', new_val, old_val)
+        this.get_tripList()
+      }
+    },
+    'ruleForm.trip': {
+      handler(new_val, old_val) {
+        if (new_val == old_val) {
+          return
+        }
+        // console.log('下拉ruleForm.trip', new_val, old_val)
+        this.changeTrip(new_val)
+      }
+    },
+    // tripStepKey(val) {
+    //   this.step_data = {};
+    //   this.fileListData = [{ 'child_step': {} }];
+    //   // this.$refs.stepTable_data.data = [];
+    //   this.tripStepName = '';
+    //   this.subStepConfigData = [];
+    //   // console.log('页签变化', this.tripStepKey, val)
+    //   if (!this.tripStepKey) {
+    //     return
+    //   }
+    //   this.setStep()
+    //   this.getSubStepConfig()
+    // }
   },
   created() {
 
@@ -412,15 +442,15 @@ export default {
 
 
   },
-  mounted() {
+  // mounted() {
 
-    this.timer = setInterval(() => {
+  //   this.timer = setInterval(() => {
 
-      this.setStep()
+  //     this.setStep()
 
-      clearInterval(this.timer);
-    }, 1000);
-  },
+  //     clearInterval(this.timer);
+  //   }, 1000);
+  // },
   methods: {
     getRowClassName({ row }) {
       alert(123456789)
@@ -433,7 +463,7 @@ export default {
     },
     // 重新统计
     statistics() {
-      statistics_trip(this.set_trip_id).then(res => {
+      statistics_trip(this.ruleForm.trip).then(res => {
         this.$message({
           message: '后台正在重新统计',
           type: 'success'
@@ -517,7 +547,7 @@ export default {
               });
               // 刷新列表页
               this.createTask.dialogVisible = false;
-              this.changeTrip(this.set_trip_id)//获取trip详情
+              this.changeTrip(this.ruleForm.trip)//获取trip详情
 
             })
             .catch(err => {
@@ -559,13 +589,25 @@ export default {
       // this.$router.push({ path: '/batchDetail/'+row.id })
     },
     handleRadioChange() {
+      this.step_data = {};
+      this.fileListData = [{ 'child_step': {} }];
+      // this.$refs.stepTable_data.data = [];
+      this.tripStepName = '';
+      this.subStepConfigData = [];
+      // console.log('页签变化', this.tripStepKey, val)
+      if (!this.tripStepKey) {
+        return
+      }
       this.setStep()
       this.getSubStepConfig()
     },
 
-    setStep(){
-      this.step_data= this.tripDetail_data[this.tripSteKey]; //大步骤信息
-      console.log('数值改变了，当前选中的值为：', this.tripSteKey,this.tripDetail_data[this.tripSteKey]);
+    setStep() {
+      if (!this.tripStepKey) {
+        return
+      }
+      this.step_data= this.tripDetail_data[this.tripStepKey]; //大步骤信息
+      console.log('大步骤页签改变了，当前选中的值为：', this.tripStepKey,this.tripDetail_data[this.tripStepKey]);
       // 修改步骤名字
       this.getKeyObject()
       // this.tripStepName = obj.name
@@ -580,8 +622,7 @@ export default {
 
 
     getKeyObject(){
-
-      let value = this.tripSteKey;
+      let value = this.tripStepKey;
       const targetObj = this.getStepConfigData.find(obj => obj.key === value);
 
       if (targetObj) {
@@ -597,10 +638,11 @@ export default {
 
       let param = {
         'step_id':this.tripStepId,
-        'trip_id':this.set_trip_id
+        'trip_id':this.ruleForm.trip
       }
       trip_page_fileList(param).then(res => {
-        this.fileListData = res
+        this.fileListData = res.results || [{ 'child_step': {} }]
+        // this.fileListData = res
         // const clonedData = JSON.parse(JSON.stringify(res.results));
         // // let data = res.results
         // this.subStepConfigData = []
@@ -610,60 +652,70 @@ export default {
         console.log(err)
       })
     },
-    getSubStepConfig(){
+    getSubStepConfig() {
+      this.column_filter = {};
       substepDetail({'step_id':this.tripStepId}).then(res => {
-        this.subStepConfigData = res
+        this.subStepConfigData = res.results
+        this.subStepConfigData.forEach(item => {
+          this.$set(this.column_filter,item.key+'_'+item.id,true)
+        })
+        // console.log('this.column_filter', this.column_filter)
         // const clonedData = JSON.parse(JSON.stringify(res.results));
         // // let data = res.results
         // this.subStepConfigData = []
         // this.subStepConfigData= [...res.results];
-        console.log(this.subStepConfigData,res,'getSubStepConfig///');
+        // console.log(this.subStepConfigData,'getSubStepConfigthis');
       }).catch(err => {
         console.log(err)
       })
     },
-    changeTrip(trip_id){
+    changeTrip(trip_id) {
+      if (!trip_id) {
+        return
+      }
+      this.$router.push(`${this.$route.path}?id=${trip_id}`)
+      // console.log('changeTrip', trip_id)
       tripDetail({'id':trip_id}).then(res => {
         console.log(res, '111');
+        this.ruleForm.customer = res.customer * 1
+        this.ruleForm.batches = res.data_batches * 1
+        this.ruleForm.trip = res.id * 1
         this.tripDetail_data = res
+        
+        this.getStepConfig(trip_id)
+        
       }).catch(err => {
         console.log(err)
       })
+      
     },
     //trip详情
-    getTripDetail(trip_id){
-      tripDetail({'id':trip_id}).then(res => {
+    // getTripDetail(trip_id){
+    //   tripDetail({'id':trip_id}).then(res => {
 
-        this.tripDetail_data = res //获取Trip详情
-        console.log(this.tripDetail_data,'获取Trip详情');
+    //     this.tripDetail_data = res //获取Trip详情
+    //     console.log(this.tripDetail_data,'获取Trip详情');
 
-        this.ruleForm.customer = res.customer*1
-        this.ruleForm.batches = res.data_batches*1
-        // this.ruleForm.trip = res.id*1
+    //     this.ruleForm.customer = res.customer*1
+    //     this.ruleForm.batches = res.data_batches*1
+    //     // this.ruleForm.trip = res.id*1
 
-        this.init_trip_ihandle()
-        this.ruleForm.trip = res.id*1
-
-
-      }).catch(err => {
-        console.log(err)
-      })
-
-      // stepDetail({'trip_id':trip_id}).then(res => {
-      //   // console.log(res, '111');
-      //   console.log(res,'stepDetail');
-      //   // this.step_data = res.results[0]
-      //   this.stepTable_data = res.results
+    //     // this.init_trip_ihandle()
+    //     this.ruleForm.trip = res.id * 1
 
 
-      // }).catch(err => {
-      //   console.log(err)
-      // })
-    },
+    //   }).catch(err => {
+    //     console.log(err)
+    //   })
+    // },
 
     // trip列表
-    get_tripList(){
-      this.ruleForm.trip = ''
+    get_tripList() {
+      if (!this.ruleForm.batches) { 
+        return
+      }
+      this.databatchesData_trip = []
+      // this.ruleForm.trip = ''
       tripList({'data_batches':this.ruleForm.batches}).then(res => {
         // console.log(res, '111');
         this.databatchesData_trip = res.results
@@ -677,7 +729,11 @@ export default {
 
     // 获取批次
     get_databatches() {
-
+      if (!this.ruleForm.customer) { 
+        return
+      }
+      this.databatchesData_batches = []
+      this.databatchesData_trip = []
       databatches({'sort':'-id','customer':this.ruleForm.customer}).then(res => {
         // console.log(res, '111');
         this.databatchesData_batches = res.results
@@ -688,72 +744,58 @@ export default {
     },
 
     // 获取客户
-    get_customers(){
+    get_customers() {
+      this.customersData = []
+      this.databatchesData_batches = []
+      this.databatchesData_trip = []
       customers().then(res => {
         console.log(res,'customers');
         this.customersData = res.results
-
-
       }).catch(err => {
         console.log(err)
       })
     },
-    getStepConfig(id = this.set_trip_id){
+    getStepConfig(id = this.ruleForm.trip){
+      this.tripStepKey = ''
+      console.log('this.tripStepKey-stepConfig', this.tripStepKey)
       tripDetail_get_step_config({'id':id}).then(res => {
         console.log(res,'tripDetail_get_step_config');
         this.getStepConfigData = res.results
         if (res.results.length) {
-          this.tripSteKey = res.results[0].key
+          this.tripStepKey = res.results[0].key
+          this.handleRadioChange()
         }
-
-
+        // console.log('this.tripStepKey', this.tripStepKey)
       }).catch(err => {
         console.log(err)
       })
     },
     // 接收id后初始化
     init_trip_id() {
-      let cookie_id
-      const cookies = document.cookie.split(';');
-      for (let i = 0; i < cookies.length; i++) {
-        const cookie = cookies[i].trim();
-        if (cookie.startsWith('btripDetailID=')) {
-          cookie_id = cookie.substring(14);
-          console.log('ID:', cookie_id);
-          break;
-        }
+      this.get_customers();
+      console.log('this.$route.query.id', this.$route.query.id)
+      if (!this.$route.query.id) {
+        // 直接点击导航标签进到此页默认不加载数据
+        // http://jira.liangdao.ai/browse/LDP-128
+        return
       }
-      // 获取路由中传递的参数
-      const id = this.$route.params.id ? this.$route.params.id : cookie_id;
-      this.set_trip_id = id
+      const id = this.$route.query.id;
+      this.ruleForm.trip = id
       console.log(id); // 输出路由传递的 id 值
-      // alert(id)
-      if (id) {
-        document.cookie = `btripDetailID=${id}`;
-      }
-
-
-
-      this.getTripDetail(id)//获取trip详情
-
-
-      this.getStepConfig(id)
-
-
     },
     // 初始化条件
-    init_trip_ihandle(){
+    // init_trip_ihandle(){
 
-      this.get_customers()
-      this.get_databatches()
-      this.get_tripList()
+    //   this.get_customers()
+    //   this.get_databatches()
+    //   this.get_tripList()
 
-    }
+    // }
 
   },
-  beforeDestroy() {
-    clearInterval(this.timer);
-  }
+  // beforeDestroy() {
+  //   clearInterval(this.timer);
+  // }
 }
 </script>
 <style>

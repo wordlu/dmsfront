@@ -870,7 +870,7 @@ export default {
     // 跳转到详情页
     goDetail(row) {
       if (row.id) {
-        this.$router.push({ name: 'tripDetail', params: { id: row.id } })
+        this.$router.push({ name: 'tripDetail', query: { id: JSON.stringify(row.id) } })
       }else{
         this.$message('id不存在无法进入详情页');
       }
