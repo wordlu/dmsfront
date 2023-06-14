@@ -63,7 +63,7 @@
 					</td>
 					<td>状态</td>
 					<td>
-						{{subData.status}}
+						{{subData.status_display}}
 					</td>
 					<td>时长-小时</td>
 					<td>
@@ -225,7 +225,18 @@
                 </el-select>
               </el-form-item>
             <el-form-item label="状态" >
-              <el-input v-model=" ruleForm.status "></el-input>
+              <!-- <el-input v-model=" ruleForm.status "></el-input> -->
+
+              <el-select
+                  v-model=" ruleForm.status "
+                  >
+                  <el-option
+                    v-for="  item   in   ruleForm.status_list "
+                    :key=" item.value "
+                    :label=" item.display "
+                    :value=" item.value ">
+                  </el-option>
+                </el-select>
             </el-form-item>
             <el-form-item label="返工次数" >
               <el-input v-model=" ruleForm.rework_nums "></el-input>
