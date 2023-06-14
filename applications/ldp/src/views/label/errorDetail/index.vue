@@ -143,7 +143,7 @@
       <div slot="header" style="color:#303313;font-size:14px">
         图片展示
       </div>
-      <img :src="(islocalhost?('http://zhulu.dms.liangdao.ai.10.86.14.200.nip.io'+errData.access_url):errData.access_url)" alt="">
+      <img :src="(islocalhost+errData.access_url)" alt="">
     </el-card>
 
       <!-- 编辑 -->
@@ -299,10 +299,11 @@ export default {
     //   }
     //   console.log(this.fileList);
     // },
-    // islocal(){
-    //   this.islocalhost = window.location.hostname =='localhost'?window.location.origin:false
+    islocal(){
+      this.islocalhost = window.location.hostname =='localhost'?'http://zhulu.dms.liangdao.ai.10.86.14.200.nip.io':window.location.origin
+      // this.islocalhost =window.location.origin
 
-    // },
+    },
     handleUploadSuccess(){
       this.getErrorData(this.$route.params.id)
     },
