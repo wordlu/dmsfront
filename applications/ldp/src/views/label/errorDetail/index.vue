@@ -32,7 +32,7 @@
           </td>
           <td>错误类型</td>
           <td>
-            {{ errData.error_type }}
+            {{ errData.error_type_display }}
           </td>
         </tr>
 
@@ -151,21 +151,32 @@
             <el-form :model="ruleForm"  ref="ruleForm" label-width="140px" class="demo-ruleForm"
                 style="width: 600px">
 
-                <!-- <el-form-item label="小步骤">
+                <el-form-item label="小步骤">
                     <el-select
-                      v-model="ruleForm.manager_id"
+                      v-model="ruleForm.child_step_file"
                       placeholder="请选择小步骤"
                       >
                       <el-option
-                        v-for="  item   in   user_options  "
-                        :key="item.id"
-                        :label="item.name"
-                        :value="item.id">
+                        v-for="  item   in   ruleForm.child_step_list  "
+                        :key="item.child_step_file"
+                        :label="item.child_step_name_display"
+                        :value="item.child_step_file">
                       </el-option>
                     </el-select>
-                </el-form-item> -->
+                </el-form-item>
                 <el-form-item label="错误类型" >
-                  <el-input v-model="ruleForm.error_type"></el-input>
+                  <!-- <el-input v-model="ruleForm.error_type"></el-input> -->
+                  <el-select
+                      v-model="ruleForm.error_type"
+                      placeholder="请选择错误类型"
+                      >
+                      <el-option
+                        v-for="  item   in   ruleForm.error_type_list  "
+                        :key="item.value"
+                        :label="item.display"
+                        :value="item.value">
+                      </el-option>
+                    </el-select>
                 </el-form-item>
 
                 <el-form-item label="编辑人">
