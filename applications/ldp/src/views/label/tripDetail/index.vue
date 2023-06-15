@@ -47,8 +47,8 @@
         <tr>
           <td>批次</td>
           <td class="gray-cell">{{ tripDetail_data.data_batches_name }}</td>
-          <td>总时长</td>
-          <td class="gray-cell">{{ tripDetail_data.total_seconds }}</td>
+          <td>总时长-小时</td>
+          <td class="gray-cell">{{ tripDetail_data.total_seconds?(tripDetail_data.total_seconds/3600).toFixed(1): tripDetail_data.total_seconds }}</td>
           <!-- <td>数据时长</td>
           <td class="gray-cell">{{ tripDetail_data.total_seconds }}</td> -->
         </tr>
@@ -72,7 +72,7 @@
           <td>下发公司</td>
           <td>{{ tripDetail_data.issued_company_name }}</td>
           <td>总工时</td>
-          <td class="gray-cell">{{ tripDetail_data.total_work_seconds }}</td>
+          <td class="gray-cell">{{ tripDetail_data.total_work_seconds?(tripDetail_data.total_work_seconds/3600).toFixed(1): tripDetail_data.total_work_seconds }}</td>
 
         </tr>
 
@@ -83,6 +83,17 @@
           <td class="gray-cell">{{ tripDetail_data.statistics_update_time }}</td>
 
         </tr>
+        <tr>
+            <td>当前状态</td>
+            <td>
+              <span v-if="tripDetail_data.status == 'Created'" style="color: blue;"> {{ tripDetail_data.status_display }}</span>
+              <span v-if="tripDetail_data.status == 'Processing'" style="color: orange;"> {{ tripDetail_data.status_display }}</span>
+              <span v-if="tripDetail_data.status == 'Finished'" style="color: green"> {{ tripDetail_data.status_display }}</span>
+              <span v-if="tripDetail_data.status == 'Error'" style="color: red;"> {{ tripDetail_data.status_display }}</span>
+              <span v-if="tripDetail_data.status == 'Canceled'" style="color: gray;"> {{ tripDetail_data.status_display }}</span>
+              <span v-if="tripDetail_data.status == 'Refuse'" style="color: gray;"> {{ tripDetail_data.status_display }}</span>
+            </td>
+          </tr>
 
         <tr>
           <td>期待结束时间</td>
@@ -103,27 +114,26 @@
         <tr>
           <td>目录英文名</td>
           <td>{{ tripDetail_data.dir_name_en }}</td>
-
-
         </tr>
+      </table>
+      <table class="customers">
 
         <tr>
-          <td>原数据根目录</td>
+          <td>源数据根目录</td>
           <td class="gray-cell align-left">{{ tripDetail_data.raw_data_init_dir }}</td>
 
         </tr>
         <tr>
           <td>下载后根目录</td>
           <td class="gray-cell align-left">{{ tripDetail_data.raw_data_download_dir }}</td>
-
         </tr>
-        <!-- <tr>
+        <tr>
           <td>下发根目录</td>
-          <td>{{ tripDetail_data.delivery_data_dir }}</td>
-        </tr> -->
+          <td class="align-left">{{ tripDetail_data.issued_dir }}</td>
+        </tr>
         <tr>
           <td>交付根目录</td>
-          <td  class="align-left">{{ tripDetail_data.delivery_data_dir }}</td>
+          <td class="align-left">{{ tripDetail_data.delivery_data_dir }}</td>
         </tr>
 
 
@@ -167,12 +177,14 @@
         </tr>
         <tr>
           <td>状态</td>
-          <td>{{ step_data.status_display }}</td>
+          <td :style="`color:${step_data.status_font_color};`">{{ step_data.status_display }}</td>
           <td>实际完成日期</td>
           <td>{{ step_data.actual_delivery_date }}
             {{ getWeekNumber(step_data.actual_delivery_date) }}
           </td>
         </tr>
+      </table>
+      <table class="customers">
         <tr>
           <td>下发根目录</td>
           <td>{{ step_data.issued_dir }}</td>
@@ -207,26 +219,29 @@
       <el-button type="success" size="mini" @click="">批量改状态</el-button>
 
       <!-- table -->
-      <el-table ref="stepTable_data" :data="fileListData" tooltip-effect="dark" border style="width: 100%;margin-top:10px"   @selection-change="handleSelectionChange" row-class-name="getRowClassName">
+      <el-table ref="stepTable_data" :data="fileListData" tooltip-effect="dark" border style="width: 100%;margin-top:10px" @selection-change="handleSelectionChange" :row-class-name="getRowClassName" :cell-style="getCellStyle">
         <!-- 是否选中 -->
-        <el-table-column type="selection" width="55">
+        <el-table-column type="selection" width="55" align="center">
         </el-table-column>
-        <el-table-column prop="project_number" label="文件短名" width="120">
+        <el-table-column prop="project_number" label="文件短名" width="120" align="center">
           <template slot-scope="scope">
             <!-- <span @click="goDetail(scope.row)"><el-button type="text">{{ scope.row.id }}</el-button></span> -->
             <!-- customer_short_name -->
             <!-- {{ scope.row.name }} -->
-            <span v-for="(item, index) in scope.row.name">
-              <span v-if="item.type == 'h'" style="color: red;">{{ item.word }}</span>
-              <span v-else>{{ item.word }}</span>
-            </span>
-            <span v-if="scope.row.delete_time" style="color: red;">已删除</span>
+            <!-- <div style="text-align: center;"> -->
+              <span v-for="(item, index) in scope.row.name">
+                <span v-if="item.type == 'h'" style="color: red;">{{ item.word }}</span>
+                <span v-else>{{ item.word }}</span>
+              </span>
+              <div><span v-if="!scope.row.is_exists" style="color: red;">丢失</span></div>
+              <div><span v-if="scope.row.delete_time" style="color: red;">已删除</span></div>
+            <!-- </div> -->
           </template>
         </el-table-column>
-        <el-table-column prop="project_number" label="信息汇总" width="130">
+        <el-table-column prop="project_number" label="信息汇总" width="130" header-align="center">
           <template slot-scope="scope">
 
-            时长：{{ formattedTime(scope.row.duration_seconds) }}
+            时长：{{ scope.row.duration_seconds === null ? '' : formattedTime(scope.row.duration_seconds) }}
             <br />
             帧数：{{ scope.row.frames }}
             <br />
@@ -237,15 +252,18 @@
         </el-table-column>
 
 
-        <el-table-column  :label="tripStepName">
-              <el-table-column v-for="item in subStepConfigData" v-if="column_filter[item.key+'_'+item.id]" :label="item.name_display" :key="item.id" width="120">
+        <el-table-column  :label="tripStepName" header-align="center">
+              <el-table-column v-for="item in subStepConfigData" v-if="column_filter[item.key+'_'+item.id]" :label="item.name_display" :key="item.id" :column-key="item.key" width="140" header-align="center">
               <template slot-scope="scope">
 
                 姓名：{{ (scope.row.child_step[item.key] || {}).manager_name}}<br>
                 <span v-if="content_fiftter.status">状态：{{ (scope.row.child_step[item.key] || {}).status_display}}<br></span>
                 <span v-if="content_fiftter.err">错误<br></span>
                 <span v-if="content_fiftter.other">
-                  Jira：{{ (scope.row.child_step[item.key] || {}).jira_link}}<br>
+                   
+                  Jira：<span v-if="(scope.row.child_step[item.key] || {}).jira_link">
+                      <el-link href="scope.row.child_step[item.key].jira_link" target="_blank">{{ scope.row.child_step[item.key].jira_name }}</el-link>
+                    </span><br/>
 
                   输出：{{ (scope.row.child_step[item.key] || {}).output_file }}<br>
                 </span>
@@ -284,7 +302,11 @@
                 </el-option>
               </el-select>
             </el-form-item>
-
+            <el-form-item label="当前状态" prop="status">
+              <el-select v-model="ruleFormEdit.status" style="width:480px">
+                <el-option v-for="item in trip_status_list" :key="item.value" :label="item.display" :value="item.value" > </el-option>
+              </el-select>
+            </el-form-item>
             <el-form-item label="期待结束时间" prop="start_date">
 
             <el-date-picker
@@ -305,10 +327,15 @@
             </el-date-picker>
             {{ getWeekNumber(ruleFormEdit.actual_delivery_date) }}
           </el-form-item>
-
-            <el-form-item label="交付根目录" >
-              <el-input v-model=" ruleFormEdit.delivery_data_dir "></el-input>
-            </el-form-item>
+          <el-form-item label="目录英文名" >
+            <el-input v-model="ruleFormEdit.dir_name_en"></el-input>
+          </el-form-item>
+          <el-form-item label="下发根目录" >
+            <el-input v-model="ruleFormEdit.issued_dir"></el-input>
+          </el-form-item>
+          <el-form-item label="交付根目录" >
+            <el-input v-model=" ruleFormEdit.delivery_data_dir "></el-input>
+          </el-form-item>
 
         </el-form>
         <!-- 表单结束 -->
@@ -334,6 +361,7 @@ import { customers,databatches,projects,tripList,tripDetail,get_one_databatches_
   statistics_trip,
   check_files,
   getCompanys,
+  get_trip_status_list,
 } from '@/api/labeling_ldp.js'
 
 import moment from 'moment';
@@ -391,9 +419,10 @@ export default {
       tripStepId:'',//大步骤ID
       getStepConfigData:[],//大步骤配置
       subStepConfigData:[],//小步骤配置
-      fileListData: [{ 'child_step': {} }],
+      fileListData: [],
       multipleSelection: [],
       companyListData: [],
+      trip_status_list: [],
 
     }
   },
@@ -441,24 +470,12 @@ export default {
         // console.log('下拉ruleForm.trip', new_val, old_val)
         this.changeTrip(new_val)
       }
-    },
-    // tripStepKey(val) {
-    //   this.step_data = {};
-    //   this.fileListData = [{ 'child_step': {} }];
-    //   // this.$refs.stepTable_data.data = [];
-    //   this.tripStepName = '';
-    //   this.subStepConfigData = [];
-    //   // console.log('页签变化', this.tripStepKey, val)
-    //   if (!this.tripStepKey) {
-    //     return
-    //   }
-    //   this.setStep()
-    //   this.getSubStepConfig()
-    // }
+    }
   },
   created() {
     this.getCompanyList()
     this.init_trip_id()//处理初始化值
+    this.getTripStatusList()
     this.searchUser()
 
 
@@ -474,8 +491,11 @@ export default {
   // },
   methods: {
     getRowClassName({ row }) {
-      alert(123456789)
       return row.delete_time ? 'deleted-row' : '';
+    },
+    getCellStyle({ row, column, rowIndex, columnIndex }) {
+      // console.log('row,column', row, column, rowIndex, columnIndex);
+      return row.child_step[column.columnKey]? `color: ${row.child_step[column.columnKey].status_font_color}` : ''
     },
     // 秒转化时间
     formattedTime(seconds) {
@@ -507,6 +527,15 @@ export default {
       getCompanys().then(res => {
         console.log(res, '获取公司信息列表')
         this.companyListData = res.data
+      }).catch(err => {
+        console.log(err)
+      })
+    },
+    //获取trip状态列表
+    getTripStatusList() {
+      get_trip_status_list().then(res => {
+        console.log(res, '获取trip状态列表')
+        this.trip_status_list = res.status.choices
       }).catch(err => {
         console.log(err)
       })
@@ -642,7 +671,7 @@ export default {
     },
     handleRadioChange() {
       this.step_data = {};
-      this.fileListData = [{ 'child_step': {} }];
+      this.fileListData = [];
       // this.$refs.stepTable_data.data = [];
       this.tripStepName = '';
       this.subStepConfigData = [];
@@ -693,7 +722,7 @@ export default {
         'trip_id':this.ruleForm.trip
       }
       trip_page_fileList(param).then(res => {
-        this.fileListData = res.results || [{ 'child_step': {} }]
+        this.fileListData = res.results || []
         // this.fileListData = res
         // const clonedData = JSON.parse(JSON.stringify(res.results));
         // // let data = res.results
@@ -808,7 +837,12 @@ export default {
       })
     },
     getStepConfig(id = this.ruleForm.trip){
-      this.tripStepKey = ''
+      this.tripStepKey = '';
+      this.tripStepName = '';
+      this.getStepConfigData = [];
+      this.step_data = {};
+      this.subStepConfigData = [];
+      this.fileListData = [];
       console.log('this.tripStepKey-stepConfig', this.tripStepKey)
       tripDetail_get_step_config({'id':id}).then(res => {
         console.log(res,'tripDetail_get_step_config');
@@ -982,7 +1016,7 @@ td:nth-child(odd) {
 .align-left {
   text-align: left; /* 左对齐 */
 }
-html #tripDetail .deleted-row {
-  background-color: #e31f1f;
+html #tripDetail .el-table >>> .deleted-row {
+  background-color: #ccc;
 }
 </style>

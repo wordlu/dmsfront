@@ -88,6 +88,14 @@ export function get_trip_from_databatches(params){
   })
 }
 
+// 获取trip的状态列表
+export function get_trip_status_list(params) {
+  return request({
+    url: `/api/ld_labeling/trip/enums/`,
+    method: 'GET'
+  })
+}
+
 
 
 // /api/ld_labeling/databatches/{id}/step_list/

@@ -371,19 +371,19 @@
 
     <!-- 批量下发TRIP -->
     <el-dialog title="批量下发TRIP" :visible.sync=" BatchDelivery.dialogVisible " width="650px">
-        <el-form :model="BatchDelivery_ruleForm "  ref="BatchDelivery_ruleForm" label-width="120px" class="demo-ruleForm"
+        <el-form :model="BatchDelivery_ruleForm" :rules="BatchDelivery_rules" ref="BatchDelivery_ruleForm" label-width="120px" class="demo-ruleForm"
             style="width: 600px">
-              <el-form-item label="大步骤" >
+              <el-form-item label="大步骤" prop="key">
                 <el-select filterable v-model="BatchDelivery_ruleForm.key" style="width:160px" >
                   <el-option  v-for="item in batch_trip_configData" :label="item.display" :value="item.value"></el-option>
                 </el-select>
               </el-form-item>
-              <el-form-item label="分包公司" >
+              <el-form-item label="分包公司" prop="issued_company">
                 <el-select filterable multiple v-model="BatchDelivery_ruleForm.issued_company" style="width:160px" >
                   <el-option  v-for="item in companyListData" :label="item.short_name" :value="item.id"></el-option>
                 </el-select>
               </el-form-item>
-              <el-form-item label="组长" >
+              <el-form-item label="组长" prop="manager_id">
                 <el-select
                   v-model=" BatchDelivery_ruleForm.manager_id "
                   filterable
@@ -398,7 +398,7 @@
                   </el-option>
                 </el-select>
               </el-form-item>
-              <el-form-item label="下发日期" >
+              <el-form-item label="下发日期" prop="issued_date">
                 <el-date-picker
                   v-model=" BatchDelivery_ruleForm.issued_date "
                   type="date"
@@ -408,7 +408,7 @@
                 {{ getWeekNumber(BatchDelivery_ruleForm.issued_date) }}
               </el-form-item>
 
-              <el-form-item label="期待日期" >
+              <el-form-item label="期待日期" prop="expect_delivery_date">
                 <el-date-picker
                   v-model=" BatchDelivery_ruleForm.expect_delivery_date "
                   type="date"
@@ -417,7 +417,7 @@
                 </el-date-picker>
                 {{ getWeekNumber(BatchDelivery_ruleForm.expect_delivery_date) }}
               </el-form-item>
-              <el-form-item label="下发根目录" >
+              <el-form-item label="下发根目录" prop="issued_dir">
                 <el-input v-model=" BatchDelivery_ruleForm.issued_dir "></el-input>
               </el-form-item>
               <el-checkbox v-model="BatchDelivery_ruleForm.overwrite">强制覆盖已有的下发信息</el-checkbox>
@@ -525,6 +525,14 @@ export default {
         expect_delivery_date:nextDay.format('YYYY-MM-DD'), // 格式化日期为 "YYYY-MM-DD
         overwrite:false,
         // customer:'',
+      },
+      BatchDelivery_rules: {
+        key: [{ required: true, message: '请选择大步骤', trigger: 'change' }],
+        issued_company: [{ required: true, message: '请选择分包公司', trigger: 'change' }],
+        manager_id: [{ required: true, message: '请选择组长', trigger: 'change' }],
+        issued_date: [{ required: true, message: '请选择下发日期', trigger: 'change' }],
+        expect_delivery_date: [{ required: true, message: '请选择期待日期', trigger: 'change' }],
+        issued_dir: [{ required: true, message: '请输入下发根目录', trigger: 'blur' }],
       },
       //批量编辑大步骤
       update_step_status_ruleForm: {

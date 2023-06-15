@@ -89,8 +89,8 @@
             <span v-if="scope.row.status == 'Processing'" style="color: orange;"> {{ scope.row.status_display }}</span>
             <span v-if="scope.row.status == 'Finished'" style="color: green"> {{ scope.row.status_display }}</span>
             <span v-if="scope.row.status == 'Error'" style="color: red;"> {{ scope.row.status_display }}</span>
-            <span v-if="scope.row.status == 'Canceled'" style="color: gary;"> {{ scope.row.status_display }}</span>
-            <span v-if="scope.row.status == 'Refuse'" style="color: gary;"> {{ scope.row.status_display }}</span>
+            <span v-if="scope.row.status == 'Canceled'" style="color: gray;"> {{ scope.row.status_display }}</span>
+            <span v-if="scope.row.status == 'Refuse'" style="color: gray;"> {{ scope.row.status_display }}</span>
 
           </template>
         </el-table-column>
