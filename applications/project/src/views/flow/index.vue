@@ -1,15 +1,22 @@
 <template>
   <div id="flow">
-    项目详情-flow
+    <params></params>
   </div>
 </template>
 
 <script>
+import params from '@/components/flow/params.vue'
 export default {
-
+  components: {
+    params
+  }
 }
 </script>
 
-<style>
-
+<style scoped lang="scss">
+#flow {
+  position: relative;
+  background-color: #f3f4f7;
+  height: 100%;
+}
 </style>

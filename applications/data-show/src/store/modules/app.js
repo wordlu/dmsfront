@@ -2,6 +2,7 @@ const state = {
   socket:null,
   wsStatus:false,
   framesData:{},
+  imagesData:[],
   checkData:{},
   activeFrame:0,
   PreloadFrame:0,
@@ -35,13 +36,15 @@ const mutations = {
   PLAYING: (state, bool) => {
     state.playing = bool
   },
+  IMAGES_DATA: (state, data) => {
+    state.imagesData = data
+  }
 }
 
 const actions = {
   createMemoryMatrix({ commit },data) {
     const { filePath } = data;
     let memoryMatrix = state.memoryMatrix;
-
     let hasMatrix = memoryMatrix.filter((item)=>{
       return item[0] == filePath
     }).length;
@@ -56,8 +59,6 @@ const actions = {
       }
       memoryMatrix.push([filePath,obj])
     }
-
-    console.log(memoryMatrix,'memoryMatrix')
   },
   insertMemoryMatrix({ commit },obj) {
     const { frame_timestamp ,filePath ,result } =  obj
@@ -67,6 +68,12 @@ const actions = {
         item[1][frame_timestamp].result = result
       }
     })
+  },
+  createImagesData({ commit },data) {
+    commit('IMAGES_DATA',data)
+  },
+  insertImagesData({ commit },obj) {
+    
   },
   setActiveFrame({ commit },data) {
     data++;

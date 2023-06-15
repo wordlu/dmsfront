@@ -9,14 +9,14 @@
       </div>
     </div>
     <div class="controller">
-      <svg-icon icon-class="player_left" class="player_left" style="width:40px;height:40px"/>
+      <svg-icon @click="setPlayingBackUp" icon-class="player_left" class="player_left" style="width:40px;height:40px"/>
+
       <span class="playing" @click="setPlaying">
         <svg-icon icon-class="player_play" class="player_play" style="width:16px;height:20px" v-if="!playing"/>
-
         <svg-icon icon-class="pause2" class="pause2" style="width:20px;height:20px" v-else/>
       </span>
       
-      <svg-icon icon-class="player_rigt" class="player_rigt" style="width:40px;height:40px"/>
+      <svg-icon @click="setPlayingNext" icon-class="player_rigt" class="player_rigt" style="width:40px;height:40px"/>
     </div>
 
     <div class="timeBar">
@@ -62,6 +62,14 @@ export default {
     }
   },
   computed:{
+    loading:{
+      get(){
+        return this.$store.getters.loading
+      },
+      set(val){
+        this.$store.commit('app/LOADING',val)
+      }
+    },
     playing:{
       get(){
         return this.$store.getters.playing
@@ -95,9 +103,43 @@ export default {
       },
       deep: true
     },
+    loading(newVal){
+      if(!newVal && this.playing){
+        this.timer = setInterval(()=>{
+          if(this.activeFrame > this.framesData.frames.length - 1){
+            clearInterval(this.timer)
+            this.timer = false
+            this.$store.commit('app/PLAYING',false)
+          }else{
+            this.activeFrame++
+          }
+        },100)
+      }
+    },
     activeFrame(newVal){
       let progressBar = document.querySelector('.progress-line');
       progressBar.style.width = `${newVal * this.step}px`;
+    },
+    playing(newVal){
+      if(!newVal){
+        clearInterval(this.timer)
+        this.timer = false
+      }else{
+        if(!this.loading && this.playing){
+          if(this.activeFrame == this.framesData.frames.length){
+            this.activeFrame = 0
+          }
+          this.timer = setInterval(()=>{
+            if(this.activeFrame > this.framesData.frames.length - 1){
+              clearInterval(this.timer)
+              this.timer = false
+              this.$store.commit('app/PLAYING',false)
+            }else{
+              this.activeFrame++
+            }
+          },100)
+        }
+      }
     }
   },
   mounted(){
@@ -115,6 +157,22 @@ export default {
     });
   },
   methods:{
+    setPlayingBackUp(){
+      clearInterval(this.timer)
+      this.timer = false
+      this.$store.commit('app/PLAYING',false)
+      if(this.activeFrame > 0){
+        this.activeFrame --
+      }
+    },
+    setPlayingNext(){
+      clearInterval(this.timer)
+      this.timer = false
+      this.$store.commit('app/PLAYING',false)
+      if(this.activeFrame <= this.framesData.frames.length-1){
+        this.activeFrame ++
+      }
+    },
     setPlaying(){
       if(this.playing){
         this.playing = false
@@ -224,9 +282,6 @@ export default {
       color: #FF7900;
     }
   }
-
-  
-
   .controller{
     display: flex;
     align-items: center;
@@ -252,6 +307,7 @@ export default {
     flex: 1;
     display: flex;
     align-items: center;
+    overflow: hidden;
     .timeLine{
       width: 100%;
       height: 8px;
