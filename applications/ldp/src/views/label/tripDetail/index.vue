@@ -48,7 +48,7 @@
           <td>批次</td>
           <td class="gray-cell">{{ tripDetail_data.data_batches_name }}</td>
           <td>总时长-小时</td>
-          <td class="gray-cell">{{ (tripDetail_data.total_seconds/3600).toFixed(1) }}</td>
+          <td class="gray-cell">{{ tripDetail_data.total_seconds?(tripDetail_data.total_seconds/3600).toFixed(1): tripDetail_data.total_seconds }}</td>
           <!-- <td>数据时长</td>
           <td class="gray-cell">{{ tripDetail_data.total_seconds }}</td> -->
         </tr>
@@ -72,7 +72,7 @@
           <td>下发公司</td>
           <td>{{ tripDetail_data.issued_company_name }}</td>
           <td>总工时</td>
-          <td class="gray-cell">{{ (tripDetail_data.total_work_seconds/3600).toFixed(1) }}</td>
+          <td class="gray-cell">{{ tripDetail_data.total_work_seconds?(tripDetail_data.total_work_seconds/3600).toFixed(1): tripDetail_data.total_work_seconds }}</td>
 
         </tr>
 
@@ -414,7 +414,7 @@ export default {
       tripStepId:'',//大步骤ID
       getStepConfigData:[],//大步骤配置
       subStepConfigData:[],//小步骤配置
-      fileListData: [{ 'child_step': {} }],
+      fileListData: [],
       multipleSelection: [],
       companyListData: [],
       trip_status_list: [],
@@ -666,7 +666,7 @@ export default {
     },
     handleRadioChange() {
       this.step_data = {};
-      this.fileListData = [{ 'child_step': {} }];
+      this.fileListData = [];
       // this.$refs.stepTable_data.data = [];
       this.tripStepName = '';
       this.subStepConfigData = [];
@@ -717,7 +717,7 @@ export default {
         'trip_id':this.ruleForm.trip
       }
       trip_page_fileList(param).then(res => {
-        this.fileListData = res.results || [{ 'child_step': {} }]
+        this.fileListData = res.results || []
         // this.fileListData = res
         // const clonedData = JSON.parse(JSON.stringify(res.results));
         // // let data = res.results
@@ -832,7 +832,12 @@ export default {
       })
     },
     getStepConfig(id = this.ruleForm.trip){
-      this.tripStepKey = ''
+      this.tripStepKey = '';
+      this.tripStepName = '';
+      this.getStepConfigData = [];
+      this.step_data = {};
+      this.subStepConfigData = [];
+      this.fileListData = [];
       console.log('this.tripStepKey-stepConfig', this.tripStepKey)
       tripDetail_get_step_config({'id':id}).then(res => {
         console.log(res,'tripDetail_get_step_config');
