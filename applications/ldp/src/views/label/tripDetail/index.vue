@@ -235,7 +235,7 @@
                 <span v-if="content_fiftter.other">
                   Jira：{{ (scope.row.child_step[item.key] || {}).jira_link}}<br>
 
-                  输出<br>
+                  输出：{{ (scope.row.child_step[item.key] || {}).output_file }}<br>
                 </span>
                 <el-button type="text" icon="el-icon-edit" v-if="(scope.row.child_step[item.key] || {}).id" @click="goDetail((scope.row.child_step[item.key] || {}).id)"></el-button>
               </template>
