@@ -1,18 +1,22 @@
 <template>
   <div id="flow">
-    <diagram/>
+    <params></params>
   </div>
 </template>
 
 <script>
-import diagram from '@/components/dag/diagram.vue';
+import params from '@/components/flow/params.vue'
 export default {
-  components:{
-    diagram
+  components: {
+    params
   }
 }
 </script>
 
-<style>
-
+<style scoped lang="scss">
+#flow {
+  position: relative;
+  background-color: #f3f4f7;
+  height: 100%;
+}
 </style>
