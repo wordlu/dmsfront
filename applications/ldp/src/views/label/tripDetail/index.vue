@@ -488,17 +488,18 @@ export default {
     },
     cxzc(){
       register_file(this.tripStepId).then(res => {
+        this.getFileList();
         this.$message({
-                message: '重新注册已执行',
-                type: 'success'
-              });
+          message: '重新注册已执行',
+          type: 'success'
+        });
 
       }).catch(err => {
         console.log(err)
       })
     },
     deleteFile(){
-      if (this.multipleSelection.length<1) {
+      if (this.multipleSelection.length < 1) {
         this.$message({
           message: '请选中文件',
           type: 'warning'
@@ -512,6 +513,7 @@ export default {
         }
       });
       delete_file(idList.join(',')).then(res => {
+        this.getFileList();
         this.$message({
                 message: '已经删除',
                 type: 'success'
