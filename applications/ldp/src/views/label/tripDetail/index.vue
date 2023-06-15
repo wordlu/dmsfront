@@ -213,12 +213,14 @@
             <span v-if="scope.row.delete_time" style="color: red;">已删除</span>
           </template>
         </el-table-column>
-        <el-table-column prop="project_number" label="基本汇总" width="120">
+        <el-table-column prop="project_number" label="信息汇总" width="130">
           <template slot-scope="scope">
 
-            {{ scope.row.duration_seconds }}秒
+            时长：{{ formattedTime(scope.row.duration_seconds) }}
             <br />
-            {{ scope.row.frames }}帧
+            帧数：{{ scope.row.frames }}
+            <br />
+            下发：{{ step_data.issued_date }}
 
 
           </template>
@@ -460,6 +462,18 @@ export default {
     getRowClassName({ row }) {
       alert(123456789)
       return row.delete_time ? 'deleted-row' : '';
+    },
+    // 秒转化时间
+    formattedTime(seconds) {
+      const days = Math.floor(seconds / (24 * 60 * 60));
+      const hours = Math.floor((seconds % (24 * 60 * 60)) / (60 * 60));
+      const minutes = Math.floor((seconds % (60 * 60)) / 60);
+      const remainingSeconds = seconds % 60;
+      if (days >= 1) {
+        return `${days}天 ${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${remainingSeconds.toString().padStart(2, '0')}`;
+      } else {
+        return `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${remainingSeconds.toString().padStart(2, '0')}`;
+      }
     },
     handleSelectionChange(val) {
       this.multipleSelection = val;

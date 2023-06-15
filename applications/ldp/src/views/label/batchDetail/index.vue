@@ -652,13 +652,11 @@ export default {
     // },
     // 秒转化时间
     formattedTime(seconds) {
-      // const seconds = this.timeInSeconds;
-
       const days = Math.floor(seconds / (24 * 60 * 60));
       const hours = Math.floor((seconds % (24 * 60 * 60)) / (60 * 60));
       const minutes = Math.floor((seconds % (60 * 60)) / 60);
       const remainingSeconds = seconds % 60;
-      if (seconds>=1) {
+      if (days >= 1) {
         return `${days}天 ${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${remainingSeconds.toString().padStart(2, '0')}`;
       }else{
         return `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${remainingSeconds.toString().padStart(2, '0')}`;
