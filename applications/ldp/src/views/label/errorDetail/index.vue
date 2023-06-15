@@ -43,13 +43,23 @@
           </td>
           <td>编辑人</td>
           <td>
-            {{ errData.creater_name }}
+            {{ errData.updater_name }}
           </td>
         </tr>
         <tr>
           <td>小步骤</td>
           <td>
             {{ errData.child_step_name_display }}
+          </td>
+          <td>错误状态</td>
+          <td>
+            {{ errData.status_display }}
+          </td>
+        </tr>
+        <tr>
+          <td>报错人</td>
+          <td>
+            {{ errData.creater_name }}
           </td>
           <td>完成日期</td>
           <td>
@@ -181,7 +191,7 @@
 
                 <el-form-item label="编辑人">
                     <el-select
-                      v-model="ruleForm.creater_id"
+                      v-model="ruleForm.updater_id"
                       filterable
                       remote
                       placeholder="请输入邮箱"
