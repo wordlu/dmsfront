@@ -237,7 +237,7 @@
 
                   输出<br>
                 </span>
-                <i class="el-icon-edit"  v-if="item.id" @click="goDetail(item)"></i>
+                <el-button type="text" icon="el-icon-edit" v-if="(scope.row.child_step[item.key] || {}).id" @click="goDetail((scope.row.child_step[item.key] || {}).id)"></el-button>
               </template>
             </el-table-column>
         </el-table-column>
@@ -590,10 +590,10 @@ export default {
     //   })
     // },
     // 跳转到详情页
-    goDetail(row) {
-      if (row.id) {
+    goDetail(id) {
+      if (id) {
         // this.$router.push({ name: 'substepDetail', params: { id: row.id } })
-        this.$router.push({ path: '/labelingPlatform/substepDetail/' + row.id });
+        this.$router.push({ path: '/labelingPlatform/substepDetail/' + id });
 
       }else{
         this.$message('id不存在无法进入详情页');
