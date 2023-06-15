@@ -63,7 +63,7 @@
 					</td>
 					<td>状态</td>
 					<td>
-						{{subData.status}}
+						{{subData.status_display}}
 					</td>
 					<td>时长-小时</td>
 					<td>
@@ -128,7 +128,7 @@
 			</table>
 
 			<el-button type="success" size="mini" @click="edit()">编辑</el-button>
-			<el-button type="success" size="mini" @click="">重新统计</el-button>
+			<el-button type="success" size="mini" @click="statistics()">重新统计</el-button>
 		</el-card>
 
     <el-card class="box-card" style="margin-bottom:5px">
@@ -147,7 +147,7 @@
         </el-table-column> -->
         <el-table-column prop="project_number" label="错误类型" width="120">
           <template slot-scope="scope">
-            <span @click="goDetail(scope.row)"><el-button type="text">{{ scope.row.error_type?scope.row.error_type:'无' }}</el-button></span>
+            <span @click="goDetail(scope.row)"><el-button type="text">{{ scope.row.error_type_display?scope.row.error_type_display:'无' }}</el-button></span>
           </template>
         </el-table-column>
         <el-table-column label="错误状态">
@@ -225,7 +225,18 @@
                 </el-select>
               </el-form-item>
             <el-form-item label="状态" >
-              <el-input v-model=" ruleForm.status "></el-input>
+              <!-- <el-input v-model=" ruleForm.status "></el-input> -->
+
+              <el-select
+                  v-model=" ruleForm.status "
+                  >
+                  <el-option
+                    v-for="  item   in   ruleForm.status_list "
+                    :key=" item.value "
+                    :label=" item.display "
+                    :value=" item.value ">
+                  </el-option>
+                </el-select>
             </el-form-item>
             <el-form-item label="返工次数" >
               <el-input v-model=" ruleForm.rework_nums "></el-input>
@@ -270,7 +281,8 @@ import {
   label_error_List,
   get_user,
   put_child_step,
-  add_label_error
+  add_label_error,
+  statistics_child_step
 } from "@/api/labeling_ldp.js";
 
 export default {
@@ -312,6 +324,21 @@ export default {
 
   },
 	methods: {
+    //重新统计
+    statistics() {
+      statistics_child_step(this.$route.params.id).then(res => {
+        this.$message({
+          message: '后台正在重新统计',
+          type: 'success'
+        });
+      }).catch(err => {
+        console.log(err)
+        this.$message({
+          message: err.error_message,
+          type: 'error'
+        });
+      })
+    },
     // modification_child_step(){
     //   // this.ruleForm.
 

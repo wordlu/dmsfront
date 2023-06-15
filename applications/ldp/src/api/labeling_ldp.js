@@ -279,6 +279,15 @@ export function error_detail(params){
   })
 }
 
+///api/ld_labeling/label_error/{id}/
+export function edit_error_detail(data){
+  return request({
+    url: `/api/ld_labeling/label_error/${data.id}/`,
+    method: 'PUT',
+    data
+  })
+}
+
 // trip详情下文件列表
 export function trip_page_fileList(params){
   return request({
@@ -343,6 +352,15 @@ export function statistics_trip(trip_id) {
     method: 'POST',
   })
 }
+// // 重新统计小步骤
+// export function statistics_child_step_file(child_step_file_id) {
+//   return request({
+//     url: `/api/ld_labeling/child_step_file/${child_step_file}/statistics/`,
+//     method: 'POST',
+//   })
+// }
+
+
 
 // 重新检查文件
 export function check_files(step_id) {

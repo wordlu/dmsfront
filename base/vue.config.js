@@ -53,38 +53,27 @@ module.exports = {
       'Access-Control-Allow-Origin': '*'
     },
     proxy: {
-      // 上传 临时接口
-      '/upload_file/': {
-        // 接口
-        target: 'http://192.168.1.36:8011',
-        changeOrigin: true,
-        ws: true,
-        pathRewrite:{
-          '^/upload_file':'/upload_file'
-        }
-      },
-      // 临时调试批次
-      '/api/ld_labeling/databatches': {
-        // 接口
-        target: 'http://192.168.1.36:8011',
-        // target: 'http://zhulu.liangdao.ai/',
-        changeOrigin: true,
-        ws: true,
-        pathRewrite:{
-          '^/api/ld_labeling/databatches':'/api/ld_labeling/databatches'
-        }
-      },
       '/api': {
         //日报管理系统
         // target: 'http://daily-report.dms.liangdao.ai.10.86.14.200.nip.io',
         //数据解决方案
-        // target: 'http://ca.dms.10.86.46.254.nip.io',
+        target: 'http://ca.dms.10.86.46.254.nip.io',
         //zhulu.dms
-        target: "http://zhulu.dms.liangdao.ai.10.86.14.200.nip.io",
+        // target: "http://zhulu.dms.liangdao.ai.10.86.14.200.nip.io",
         changeOrigin: true,
         ws: true,
         pathRewrite:{
           '^/api':'/api'
+        }
+      },
+      // ldp错误详情图片上传接口
+      '/upload/': {
+        // 接口
+        target: "http://zhulu.dms.liangdao.ai.10.86.14.200.nip.io",
+        changeOrigin: true,
+        ws: true,
+        pathRewrite:{
+          '^/upload':'/upload'
         }
       },
       '/micro_frontend': {
