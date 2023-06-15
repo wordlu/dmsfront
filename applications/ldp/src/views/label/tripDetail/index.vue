@@ -183,6 +183,8 @@
             {{ getWeekNumber(step_data.actual_delivery_date) }}
           </td>
         </tr>
+      </table>
+      <table class="customers">
         <tr>
           <td>下发根目录</td>
           <td>{{ step_data.issued_dir }}</td>
@@ -251,14 +253,17 @@
 
 
         <el-table-column  :label="tripStepName" header-align="center">
-              <el-table-column v-for="item in subStepConfigData" v-if="column_filter[item.key+'_'+item.id]" :label="item.name_display" :key="item.id" :column-key="item.key" width="130" header-align="center">
+              <el-table-column v-for="item in subStepConfigData" v-if="column_filter[item.key+'_'+item.id]" :label="item.name_display" :key="item.id" :column-key="item.key" width="140" header-align="center">
               <template slot-scope="scope">
 
                 姓名：{{ (scope.row.child_step[item.key] || {}).manager_name}}<br>
                 <span v-if="content_fiftter.status">状态：{{ (scope.row.child_step[item.key] || {}).status_display}}<br></span>
                 <span v-if="content_fiftter.err">错误<br></span>
                 <span v-if="content_fiftter.other">
-                  Jira：{{ (scope.row.child_step[item.key] || {}).jira_link}}<br>
+                   
+                  Jira：<span v-if="(scope.row.child_step[item.key] || {}).jira_link">
+                      <el-link href="scope.row.child_step[item.key].jira_link" target="_blank">{{ scope.row.child_step[item.key].jira_name }}</el-link>
+                    </span><br/>
 
                   输出：{{ (scope.row.child_step[item.key] || {}).output_file }}<br>
                 </span>
