@@ -1,26 +1,22 @@
-import './public-path';
-import Vue from 'vue'
+import { createApp } from 'vue'
 import App from './App.vue'
 import routers from './router'
-import store from './store'
-import './icons' // icon
+import store from '@/store'
+import '@/icons'  // 导入图标资源
+import SvgIcon from '@/components/SvgIcon/index.vue'// svg component
 
-import ElementUI from 'element-ui';
-import 'element-ui/lib/theme-chalk/index.css';
-Vue.use(ElementUI);
 
-Vue.config.productionTip = false
+import ElementPlus from 'element-plus'
+import 'element-plus/theme-chalk/index.css'
 
 let instance = null
 let router = null
 function render(props) {
+  const { dmsApi } = props
   router = routers
-
-  instance = new Vue({
-    router,
-    store,
-    render: h => h(App)
-  }).$mount('#project'); // 这里是挂载到自己的html中  基座会拿到这个挂载后的html 将其插入进去
+  instance = createApp(App).component('svg-icon', SvgIcon).use(store).use(router).use(ElementPlus)
+  instance.config.globalProperties.$api = dmsApi
+  instance.mount('#project')
 }
 
 if (window.__POWERED_BY_QIANKUN__) { // 动态添加publicPath
@@ -36,15 +32,10 @@ export async function bootstrap(props) {
 
 // to do
 export async function mount(props) {
-  const { dmsApi,setting } = props
-  Vue.prototype.$CommandInfoIsVisible = setting //显示隐藏方法共享
-  Vue.prototype.$api = dmsApi //api方法共享
   render(props)
 }
 
 export async function unmount(props) {
-  instance.$destroy();
-  instance.$el.innerHTML = '';
   instance=null;
   router=null
 }

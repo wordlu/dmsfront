@@ -1,12 +1,12 @@
 import Vue from 'vue'
-import VueRouter from 'vue-router'
+import { createRouter, createWebHistory } from 'vue-router'
 import layout from '../layout'
 import projectlist from '../views/project/projectlist'
 import projectInfo from '../views/projectInfo/info'
 import projectFlow from '../views/flow/index'
 import projectFlowHistory from '../views/flow/history'
 
-Vue.use(VueRouter)
+const routerHistory = createWebHistory()
 
 const routes = [
   {
@@ -41,8 +41,8 @@ const routes = [
   },
 ]
 
-const router = new VueRouter({
-  mode: 'history',
+const router = new createRouter({
+  history: routerHistory,
   // base: process.env.BASE_URL,
   routes
 })
