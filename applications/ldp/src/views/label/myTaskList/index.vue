@@ -13,14 +13,14 @@
 				<tr>
 					<td>批次</td>
 					<td>
-            <el-select filterable v-model="ruleForm.data_batches_id"  style="width:160px" @change="ruleForm.trip = ''">
+            <el-select filterable v-model="ruleForm.data_batches_id"  style="width:160px" @change="ruleForm.ruleForm.step_key = '';ruleForm.ruleForm.child_step_key = '';ruleForm.ruleForm.status = ''">
               <el-option label="全部" value=""></el-option>
             <el-option v-for="item in databatchesData_batches" :label="item.name" :value="item.id" :key="item.id"></el-option>
           </el-select>
 					</td>
 					<td>大步骤</td>
 					<td>
-            <el-select filterable v-model="ruleForm.step_key"  style="width:160px" @change="ruleForm.trip = ''">
+            <el-select filterable v-model="ruleForm.step_key"  style="width:160px" @change="ruleForm.ruleForm.child_step_key = '';ruleForm.ruleForm.status = ''">
               <el-option label="全部" value=""></el-option>
             <el-option v-for="item in databatchesData_batches" :label="item.name" :value="item.id" :key="item.id"></el-option>
           </el-select>
@@ -30,14 +30,14 @@
         <tr>
 					<td>小步骤</td>
 					<td>
-            <el-select filterable v-model="ruleForm.child_step_key"  style="width:160px" @change="ruleForm.trip = ''">
+            <el-select filterable v-model="ruleForm.child_step_key"  style="width:160px" @change="ruleForm.ruleForm.status = ''">
               <el-option label="全部" value=""></el-option>
             <el-option v-for="item in databatchesData_batches" :label="item.name" :value="item.id" :key="item.id"></el-option>
           </el-select>
 					</td>
 					<td>小步骤状态</td>
 					<td>
-            <el-select filterable v-model="ruleForm.status"  style="width:160px" @change="ruleForm.trip = ''">
+            <el-select filterable v-model="ruleForm.status"  style="width:160px" >
               <el-option label="全部" value=""></el-option>
             <el-option v-for="item in databatchesData_batches" :label="item.name" :value="item.id" :key="item.id"></el-option>
           </el-select>
@@ -143,7 +143,7 @@
         </el-table-column>
         <el-table-column prop="status_display" label="小步骤状态" width="120">
           <template slot-scope="scope">
-            <span :style="getStatusStyle(scope.row.status)"> {{scope.row.status_display}}</span>
+            <span  @click="goDetail_substepDetail(scope.row)" :style="getStatusStyle(scope.row.status)"> {{scope.row.status_display}}</span>
           </template>
         </el-table-column>
         <el-table-column prop="project_number" label="小步骤错误" width="120">
@@ -233,7 +233,33 @@ export default {
       //   let treeObj =$.fn.zTree.init($("#treeDemo"),this.setting,this.zNodes)
       //   treeObj.expandAll(true);
       // }
-    }
+    },
+    //大步骤
+    'ruleForm.step_key': {
+      handler(new_val, old_val) {
+        if (new_val == old_val) {
+          return
+        }
+        // this.get_databatches()
+      }
+    },
+    'ruleForm.child_step_key': {
+      handler(new_val, old_val) {
+        if (new_val == old_val) {
+          return
+        }
+        // this.get_databatches()
+      }
+    },
+    'ruleForm.status': {
+      handler(new_val, old_val) {
+        if (new_val == old_val) {
+          return
+        }
+        // this.get_databatches()
+      }
+    },
+
   },
   created(){
     this.get_databatches()
@@ -318,9 +344,7 @@ export default {
       }else{
         this.$message('id不存在无法进入详情页');
       }
-      // alert('详情')
-      // return
-      // this.$router.push({ path: '/batchDetail/'+row.id })
+
     },
     goDetail_substepDetail(row) {
       if (row.id) {
@@ -330,9 +354,7 @@ export default {
       }else{
         this.$message('id不存在无法进入详情页');
       }
-      // alert('详情')
-      // return
-      // this.$router.push({ path: '/batchDetail/'+row.id })
+
     },
   }
 }
