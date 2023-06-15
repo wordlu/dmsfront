@@ -101,7 +101,6 @@ export default {
       });
 
       threeDom.addEventListener("mousemove", onDocumentMouseMove, false );
-      // threeDom.addEventListener("mouseout", onDocumentMouseout, false );
 
       var selectedObject = [];
       function onDocumentMouseMove( event ) {

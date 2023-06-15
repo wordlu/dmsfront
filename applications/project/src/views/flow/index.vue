@@ -1,12 +1,15 @@
 <template>
   <div id="flow">
-    项目详情-flow
+    <diagram/>
   </div>
 </template>
 
 <script>
+import diagram from '@/components/dag/diagram.vue';
 export default {
-
+  components:{
+    diagram
+  }
 }
 </script>
 

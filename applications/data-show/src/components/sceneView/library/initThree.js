@@ -41,8 +41,8 @@ export { scene , renderer , controls , camera }
 
 //创建相机
 export const setCamera = (width, height) => {
-  camera = new THREE.PerspectiveCamera(75, width / height, 0.1, 1000)
-  camera.position.set(0, 0, 30)
+  camera = new THREE.PerspectiveCamera(125, width / height, 0.1, 1000)
+  camera.position.set(0, -40, 15)
   camera.lookAt(0, 0, 0)
   camera.up.set(0, 0, 1)
   // 在大多数属性发生改变之后，你将需要调用.updateProjectionMatrix来使得这些改变生效
@@ -156,15 +156,10 @@ export const renderDUTBox = (data,dutAllGroup) => {
   return dutAllGroup;
 }
 
+// intensity
 export const setPointCloud = () => {
-  const colors = [];
-  const color = new THREE.Color();
-  const n = 1000, n2 = n / 2; // particles spread in the cube
-
-  
-  
   let material = new THREE.PointsMaterial({
-    color: 0x00ffff,//模型颜色
+    color: 0xE06B06,//模型颜色 #
     size: 0.01,//模型大小
     // vertexColors: true
   });//配置模型的材质对象        
@@ -176,8 +171,8 @@ export const setPointCloud = () => {
   initpoint()
 }
 
-export const DrawPoint = (arr) => {
-  attribue = new THREE.BufferAttribute(new Float32Array(arr), 3);
+export const DrawPoint = (arr,colors) => {
+  attribue = new THREE.BufferAttribute(new Float32Array(arr), 4);
   geometry.attributes.position = attribue;
   geometry.dispose()
 }

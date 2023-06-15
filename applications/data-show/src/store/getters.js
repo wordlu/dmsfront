@@ -16,6 +16,7 @@ const getters = {
   PreloadFrame: state => state.app.PreloadFrame,
   loading: state => state.app.loading,
   playing: state => state.app.playing,
+  imagesData: state => state.app.imagesData,
 }
 export default getters
 

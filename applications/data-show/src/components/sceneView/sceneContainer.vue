@@ -1,7 +1,9 @@
 <template>
   <div id="sceneContainer">
     <div class="video-container">
-      <div class="video-item"></div>
+      <div class="video-item">
+        <img :src="imgUrl">
+      </div>
       <div class="video-item"></div>
       <div class="video-item"></div>
       <div class="video-item"></div>
@@ -26,7 +28,8 @@ export default {
     return{
       socket:null,
       timer:null,
-      loadingText:'创建连接...'
+      loadingText:'创建连接...',
+      imgUrl:''
     }
   },
   computed:{
@@ -37,6 +40,9 @@ export default {
       set(val){
         this.$store.commit('app/LOADING',val)
       }
+    },
+    imagesData() {
+      return this.$store.getters.imagesData
     },
     wsStatus() {
       return this.$store.getters.wsStatus
@@ -65,20 +71,40 @@ export default {
   watch:{
     wsStatus(newVal){
       if(newVal){
-        this.socket.send(JSON.stringify({cmd: "check", data: {dataset: "LD75aedd2", dataparser: "LD396c1d6e"}}));
+        this.socket.send(JSON.stringify({cmd: "check", data: {dataset: "LD2524f13d", dataparser: "LD396c1d6e"}}));
         this.loadingText = '加载文件...'
       }
     },
     checkData:{
       handler:function(newVal, oldVal) {
+        let imagetopics = []
+        for(let i=0;i<newVal.imagetopics.length;i++){
+          imagetopics.push({
+            topic:newVal.imagetopics[i],
+            datas:[]
+          })
+        }
+
+        this.$store.dispatch('app/createImagesData',imagetopics)
+
         this.socket.send(JSON.stringify({
           cmd:"choose",
           data:{
-            dataset:'LD75aedd2',
+            dataset: 'LD2524f13d',
             pointtopics:newVal.pointtopics[0],
             filepath:newVal.files[0]
           }
         }));
+
+        this.socket.send(JSON.stringify({
+          cmd:"choose",
+          data:{
+            dataset: 'LD2524f13d',
+            imagetopics:newVal.imagetopics[0],
+            filepath:newVal.files[0]
+          }
+        }));
+
       },
       deep: true
     },
@@ -87,31 +113,35 @@ export default {
         this.socket.send(JSON.stringify({
           cmd: "parse", 
           data: {
-            dataset: "LD75aedd2", 
+            dataset: "LD2524f13d", 
             filepath: this.checkData.files[0],
             frame_timestamp:newVal.frames,
             pointtopics:this.checkData.pointtopics[0]
           },
         }));
-
+        
         this.loadingText = '文件解析中...'
       },
       deep: true
     },
     loading(newVal){
-      if(!newVal && this.playing){
-        this.timer = setInterval(()=>{
-          if(this.activeFrame > this.framesData.frames.length - 1){
-            clearInterval(this.timer)
-            this.timer = false
-            this.$store.commit('app/PLAYING',false)
-          }else{
-            this.activeFrame++
-          }
-        },100)
+      for(let i=0;i<this.imagesData.length;i++){
+        this.socket.send(JSON.stringify({
+          cmd: "parse", 
+          data: {
+            dataset: "LD2524f13d", 
+            filepath: this.checkData.files[0],
+            frame_timestamp:this.imagesData[i].frames,
+            imagetopics:this.imagesData[i].topic
+          },
+        }));
       }
     },
     activeFrame(newVal){
+
+      for(let i=0;i<this.imagesData.length;i++){
+        this.imgUrl = 'data:image/jpg;base64,'+this.imagesData[i].datas[newVal]
+      }
       DrawPoint(this.memoryMatrix[0][1][this.framesData.frames[this.activeFrame]].result)
     },
     playing(newVal){
@@ -157,7 +187,15 @@ export default {
     z-index: 9;
     .video-item{
       width: calc((100% - 40px) / 4);
-      background: rgba($color: #e2dddd, $alpha: .2);
+      background: rgba($color: #161616, $alpha: .7);
+      display: flex;
+      justify-content: center;
+      border-radius: 12px;
+      overflow: hidden;
+      img{
+        height: 100%;
+        width: auto;
+      }
     }
   }
 }
