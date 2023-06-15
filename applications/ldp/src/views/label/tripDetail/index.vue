@@ -86,13 +86,17 @@
 
         <tr>
           <td>期待结束时间</td>
-          <td>{{ tripDetail_data.expect_delivery_date }}</td>
+          <td>{{ tripDetail_data.expect_delivery_date }}
+            {{ getWeekNumber(tripDetail_data.expect_delivery_date) }}
+          </td>
 
         </tr>
 
         <tr>
           <td>实际结束时间</td>
-          <td>{{ tripDetail_data.actual_delivery_date }}</td>
+          <td>{{ tripDetail_data.actual_delivery_date }}
+            {{ getWeekNumber(tripDetail_data.actual_delivery_date) }}
+          </td>
 
 
         </tr>
@@ -149,19 +153,25 @@
           <td>分包公司</td>
           <td>{{ step_data.issued_company_name }}</td>
           <td>下发日期</td>
-          <td>{{ step_data.issued_date }}</td>
+          <td>{{ step_data.issued_date }}
+            {{ getWeekNumber(step_data.issued_date) }}
+          </td>
         </tr>
         <tr>
           <td>分包负责人</td>
           <td>{{ step_data.manager_name }}</td>
           <td>期待完成日期</td>
-          <td>{{ step_data.expect_delivery_date }}</td>
+          <td>{{ step_data.expect_delivery_date }}
+            {{ getWeekNumber(step_data.expect_delivery_date) }}
+          </td>
         </tr>
         <tr>
           <td>状态</td>
           <td>{{ step_data.status_display }}</td>
           <td>实际完成日期</td>
-          <td>{{ step_data.actual_delivery_date }}</td>
+          <td>{{ step_data.actual_delivery_date }}
+            {{ getWeekNumber(step_data.actual_delivery_date) }}
+          </td>
         </tr>
         <tr>
           <td>下发根目录</td>
@@ -283,6 +293,7 @@
               placeholder="期待结束时间"
               value-format="yyyy-MM-dd">
             </el-date-picker>
+            {{ getWeekNumber(ruleFormEdit.expect_delivery_date) }}
           </el-form-item>
 
           <el-form-item label="实际结束时间" prop="start_date">
@@ -292,6 +303,7 @@
               placeholder="实际结束时间"
               value-format="yyyy-MM-dd">
             </el-date-picker>
+            {{ getWeekNumber(ruleFormEdit.actual_delivery_date) }}
           </el-form-item>
 
             <el-form-item label="交付根目录" >
@@ -323,6 +335,8 @@ import { customers,databatches,projects,tripList,tripDetail,get_one_databatches_
   check_files,
   getCompanys,
 } from '@/api/labeling_ldp.js'
+
+import moment from 'moment';
 
 export default {
   components: {
@@ -473,6 +487,14 @@ export default {
         return `${days}天 ${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${remainingSeconds.toString().padStart(2, '0')}`;
       } else {
         return `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${remainingSeconds.toString().padStart(2, '0')}`;
+      }
+    },
+    // 星期
+    getWeekNumber(dateString) {
+      if (dateString) {
+        const date = moment(dateString, 'YYYY-MM-DD');
+        const weekNumber = date.isoWeek();
+        return ` CW${weekNumber}`;
       }
     },
     handleSelectionChange(val) {
