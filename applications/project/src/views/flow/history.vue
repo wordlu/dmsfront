@@ -1,7 +1,9 @@
 <template>
   <div id="flowHistory">
     <div class="left">
-      <div class="left-top"></div>
+      <div class="left-top">
+        <historyFlow />
+      </div>
       <div class="left-bot">
         <algoDetail :data="selectedLog" />
         <historyLog :data="logData" />
@@ -17,11 +19,12 @@
 import historyList from '@/components/flow/historyList.vue';
 import algoDetail from '@/components/flow/algoDetail.vue'
 import historyLog from '@/components/flow/historyLog.vue'
+import historyFlow from '@/components/flow/historyFlow.vue';
 
 import { fetchFlowHistory, fetchFlowLog } from '@/api/flow'
 
 export default {
-  components: { historyList, algoDetail, historyLog },
+  components: { historyList, algoDetail, historyLog , historyFlow },
   data() {
     return {
       historyData: [],

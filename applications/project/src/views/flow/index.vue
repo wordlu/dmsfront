@@ -1,5 +1,6 @@
 <template>
   <div id="flow">
+    <flowView />
     <params :execParams="execParams" :isRuning="isRuning" @run="updateParams" @stop="stopRuning"></params>
   </div>
 </template>
@@ -7,10 +8,11 @@
 <script>
 import params from '@/components/flow/params.vue'
 import { fetchFlowExecute, updateFlowExecute, stopFlowExecute } from '@/api/flow'
+import flowView from '@/components/flow/flowView.vue';
 
 export default {
   components: {
-    params
+    params,flowView
   },
   data() {
     this.flowId = ''
@@ -62,5 +64,6 @@ export default {
   position: relative;
   background-color: #f3f4f7;
   height: 100%;
+  
 }
 </style>
