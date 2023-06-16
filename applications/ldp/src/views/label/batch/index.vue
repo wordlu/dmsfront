@@ -12,7 +12,7 @@
           <td>开始时间</td>
           <td>{{ project_detail.start_date }}</td>
           <td>统计-总时长</td>
-          <td class="gray-cell">{{ project_detail.total_seconds }}</td>
+          <td class="gray-cell">{{ formattedTime(project_detail.total_seconds) }}</td>
         </tr>
 
         <tr>
@@ -30,7 +30,7 @@
           <td>负责人</td>
           <td>{{ project_detail.manager_name }}</td>
           <td>统计-总人时</td>
-          <td class="gray-cell">{{ project_detail.total_work_seconds }}</td>
+          <td class="gray-cell">{{ (project_detail.total_work_seconds/3600).toFixed(0) }}</td>
         </tr>
 
         <tr>
@@ -68,12 +68,12 @@
         <!-- <el-table-column label="项目编号" width="120">
           <template slot-scope="scope">{{ scope.row.project_number }}</template>
         </el-table-column> -->
-        <el-table-column prop="project_number" label="ID" width="120">
+        <el-table-column prop="project_number" label="ID" width="120" align="center">
           <template slot-scope="scope">
             <span @click="goDetail(scope.row)"><el-button type="text">{{ scope.row.id }}</el-button></span>
           </template>
         </el-table-column>
-        <el-table-column label="批次短名">
+        <el-table-column label="批次短名" header-align="center">
           <template slot-scope="scope">
             <!-- {{ scope.row.mask_short_name }} -->
             <span v-for="(item, index) in scope.row.mask_short_name">
@@ -82,7 +82,7 @@
             </span>
           </template>
         </el-table-column>
-        <el-table-column label="批次状态">
+        <el-table-column label="批次状态" align="center">
           <template slot-scope="scope">
 
             <span v-if="scope.row.status == 'Created'" style="color: blue;"> {{ scope.row.status_display }}</span>
@@ -94,36 +94,36 @@
 
           </template>
         </el-table-column>
-        <el-table-column label="接收日期">
+        <el-table-column label="接收日期" align="center">
           <template slot-scope="scope">
             {{ scope.row.contracted_receive_date }}
 
           </template>
         </el-table-column>
-        <el-table-column label="交付日期">
+        <el-table-column label="交付日期" align="center">
           <template slot-scope="scope">
             {{ scope.row.contracted_delivery_date }}
           </template>
         </el-table-column>
-        <el-table-column label="数据时长">
+        <el-table-column label="数据时长" header-align="center" align="right">
           <template slot-scope="scope">
-            {{ scope.row.total_seconds }}
+            {{ formattedTime(scope.row.total_seconds) }}
           </template>
         </el-table-column>
-        <el-table-column label="数据帧数">
+        <el-table-column label="数据帧数" align="center">
           <template slot-scope="scope">
             {{ scope.row.total_frames }}
           </template>
         </el-table-column>
-        <el-table-column label="总人数">
+        <el-table-column label="总人数" align="center">
           <template slot-scope="scope">
             {{ scope.row.total_work_count }}
 
           </template>
         </el-table-column>
-        <el-table-column label="总人时">
+        <el-table-column label="总人时" align="center">
           <template slot-scope="scope">
-            {{ scope.row.total_work_seconds }}
+            {{ (scope.row.total_work_seconds/3600).toFixed(0) }}
           </template>
         </el-table-column>
 
@@ -290,6 +290,18 @@ export default {
       source_text = source_text.replace(/\{d\}/g, `<span style='color:#000;'>{d}</span>`);
       // console.log('source_text', source_text)
       return source_text;
+    },
+    // 秒转化时间
+    formattedTime(seconds) {
+      const days = Math.floor(seconds / (24 * 60 * 60));
+      const hours = Math.floor((seconds % (24 * 60 * 60)) / (60 * 60));
+      const minutes = Math.floor((seconds % (60 * 60)) / 60);
+      const remainingSeconds = seconds % 60;
+      if (days >= 1) {
+        return `${days}天 ${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${remainingSeconds.toString().padStart(2, '0')}`;
+      } else {
+        return `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${remainingSeconds.toString().padStart(2, '0')}`;
+      }
     },
     //重新统计
     statistics() {
