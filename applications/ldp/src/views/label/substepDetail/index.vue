@@ -145,12 +145,12 @@
         <!-- <el-table-column label="项目编号" width="120">
           <template slot-scope="scope">{{ scope.row.project_number }}</template>
         </el-table-column> -->
-        <el-table-column prop="project_number" label="错误类型" width="120">
+        <el-table-column prop="project_number" label="错误类型" width="120" align="center">
           <template slot-scope="scope">
             <span @click="goDetail(scope.row)"><el-button type="text">{{ scope.row.error_type_display?scope.row.error_type_display:'无' }}</el-button></span>
           </template>
         </el-table-column>
-        <el-table-column label="错误状态">
+        <el-table-column label="错误状态" align="center">
           <template slot-scope="scope">
             {{ scope.row.status_display }}
             <!-- {{ scope.row.status }} -->
@@ -161,25 +161,25 @@
             </span> -->
           </template>
         </el-table-column>
-        <el-table-column label="错误截图">
+        <el-table-column label="错误截图" align="center">
           <template slot-scope="scope">
 
             <a :href="scope.row.error_img_url" target="_blank">{{ scope.row.error_img_url }}</a>
 
           </template>
         </el-table-column>
-        <el-table-column label="报错人">
+        <el-table-column label="报错人" align="center">
           <template slot-scope="scope">
             {{ scope.row.creater_name }}
 
           </template>
         </el-table-column>
-        <el-table-column label="修改次数">
+        <el-table-column label="修改次数" align="center">
           <template slot-scope="scope">
             {{ scope.row.modify_count }}
           </template>
         </el-table-column>
-        <el-table-column label="描述">
+        <el-table-column label="描述" align="center">
           <template slot-scope="scope">
             {{ scope.row.remark }}
           </template>
