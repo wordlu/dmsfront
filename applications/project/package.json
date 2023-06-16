@@ -8,6 +8,10 @@
     "lint": "vue-cli-service lint"
   },
   "dependencies": {
+    "@vue-flow/background": "^1.2.0",
+    "@vue-flow/controls": "^1.1.0",
+    "@vue-flow/core": "^1.20.1",
+    "@vue-flow/minimap": "^1.1.1",
     "core-js": "^3.8.3",
     "element-plus": "^2.3.6",
     "sass": "^1.63.4",
