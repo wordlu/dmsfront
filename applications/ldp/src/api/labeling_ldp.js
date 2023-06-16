@@ -305,7 +305,14 @@ export function trip_page_fileList(params){
   })
 }
 
-
+// trip下原始文件列表
+export function trip_raw_file_list(params) {
+  return request({
+    url: `/api/ld_labeling/file/raw_file/`,
+    method: 'GET',
+    params
+  })
+}
 
 // trip详情-重新注册文件
 export function register_file (step_id){

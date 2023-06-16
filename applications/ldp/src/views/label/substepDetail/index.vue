@@ -246,8 +246,16 @@
             </el-form-item>
             <!-- 下部 -->
             <el-form-item label="原始文件短名" >
-              <el-input v-model=" ruleForm.file_id "></el-input>
+              <el-select v-model="ruleForm.file_id">
+                  <el-option
+                    v-for="item in trip_raw_files"
+                    :key="item.id"
+                    :label="item.short_name"
+                    :value="item.id">
+                  </el-option>
+                </el-select>
             </el-form-item>
+
             <el-form-item label="下发目录" >
               <el-input v-model=" ruleForm.issued_dir "></el-input>
             </el-form-item>
@@ -282,7 +290,8 @@ import {
   get_user,
   put_child_step,
   add_label_error,
-  statistics_child_step
+  statistics_child_step,
+  trip_raw_file_list
 } from "@/api/labeling_ldp.js";
 
 export default {
@@ -302,7 +311,9 @@ export default {
       ruleForm: {
         // customer:'',
       },
-      user_options:[],
+      user_options: [],
+      // 原始文件列表
+      trip_raw_files: [],
 
 
     };
@@ -317,7 +328,7 @@ export default {
 			console.log(val, "val");
 		},
 	},
-	created() {
+  created() {
     this.getChildStepFile()
 
     this.searchUser()
@@ -412,7 +423,9 @@ export default {
     },
     getChildStepFile(){
       // 当前写死 todo 需要从trip详情获取id--------------
-      child_step_file({id:this.$route.params.id}).then(res=>{
+      let child_step_file_id = this.$route.params.id;
+      this.get_trip_raw_file_list(child_step_file_id);
+      child_step_file({id: child_step_file_id }).then(res=>{
         console.log(res);
         this.subData = res
         if (this.subData.id) {
@@ -452,6 +465,21 @@ export default {
       // this.$router.push({ path: '/batchDetail/'+row.id })
     },
 
+    // 获取可选的原始文件下拉列表
+    get_trip_raw_file_list(child_step_file_id) { 
+      trip_raw_file_list({'child_step_file_id': child_step_file_id }).then(res => {
+        console.log(res, 'trip_raw_file_list');
+        this.trip_raw_files = res.results.map(item => {
+          return {
+            'id': item.id, 'short_name': item.short_name.map(c => {
+              return c.word
+            }).join('')
+          }
+        })
+      }).catch(err => {
+        console.log(err)
+      })
+    }
   },
 };
 </script>
