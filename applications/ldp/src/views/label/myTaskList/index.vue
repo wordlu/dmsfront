@@ -60,17 +60,19 @@
             </el-date-picker>
 					</td>
 				</tr>
-			</table>
-      <table>
         <tr>
 					<td>状态性质</td>
-					<td>
+					<td colspan="3" >
             <el-checkbox-group v-model="checkList">
               <el-checkbox v-for="item in databatches_enumsData" :label="item.value">{{item.display}}</el-checkbox>
             </el-checkbox-group>
 					</td>
 
+
 				</tr>
+			</table>
+      <table>
+
       </table>
 		</el-card>
 
