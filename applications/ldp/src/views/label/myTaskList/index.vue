@@ -121,12 +121,12 @@
         <!-- 是否选中 -->
         <el-table-column type="selection" width="55">
         </el-table-column>
-        <el-table-column prop="id" label="小步骤ID" width="120">
+        <el-table-column prop="id" label="小步骤ID" width="120" align="center">
           <template slot-scope="scope">
             <span @click="goDetail_substepDetail(scope.row)"><el-button type="text">{{ scope.row.id }}</el-button></span>
           </template>
         </el-table-column>
-        <el-table-column prop="raw_file_short_name" label="批次" width="120">
+        <el-table-column prop="raw_file_short_name" label="批次" width="120" header-align="center">
           <template slot-scope="scope">
 
             <span v-for="(item, index) in scope.row.data_batches_short_name">
@@ -135,7 +135,7 @@
             </span>
           </template>
         </el-table-column>
-        <el-table-column prop="raw_file_short_name" label="原始文件短名" width="120">
+        <el-table-column prop="raw_file_short_name" label="原始文件短名" width="120" align="center">
           <template slot-scope="scope">
 
             <span v-for="(item, index) in scope.row.raw_file_short_name">
@@ -144,7 +144,7 @@
             </span>
           </template>
         </el-table-column>
-        <el-table-column prop="step_name_display" label="步骤" width="120">
+        <el-table-column prop="step_name_display" label="步骤" width="120" align="center">
           <template slot-scope="scope">
             {{scope.row.step_name_display}}
             <br>
@@ -152,12 +152,12 @@
 
           </template>
         </el-table-column>
-        <el-table-column prop="status_display" label="小步骤状态" width="120">
+        <el-table-column prop="status_display" label="小步骤状态" width="120" align="center">
           <template slot-scope="scope">
             <span  @click="goDetail_substepDetail(scope.row)" :style="getStatusStyle(scope.row.status)"> {{scope.row.status_display}}</span>
           </template>
         </el-table-column>
-        <el-table-column prop="project_number" label="小步骤错误" width="120">
+        <el-table-column prop="project_number" label="小步骤错误" width="120" align="center">
           <template slot-scope="scope">
             <span v-for="(item, index) in scope.row.label_errors">
 
@@ -170,9 +170,9 @@
 
           </template>
         </el-table-column>
-        <el-table-column prop="manager_name" label="负责人" width="120">
+        <el-table-column prop="manager_name" label="负责人" width="120" align="center">
         </el-table-column>
-        <el-table-column prop="project_number" label="前后小步骤" width="120">
+        <el-table-column prop="project_number" label="前后小步骤" width="120" align="center">
           <template slot-scope="scope">
             {{scope.row.previous_child_step_file?scope.row.previous_child_step_file.child_step_name_display:'无前小步骤'}}   {{scope.row.previous_child_step_file?scope.row.previous_child_step_file.manager_name:''}}
             {{scope.row.next_child_step_file?scope.row.next_child_step_file.child_step_name_display:'无后小步骤'}} {{scope.row.next_child_step_file?scope.row.next_child_step_file.manager_name:''}}
