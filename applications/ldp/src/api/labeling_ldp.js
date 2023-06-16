@@ -387,3 +387,52 @@ export function my_tasks(params){
     params
   })
 }
+
+
+export function databatches_enums(params){
+  return request({
+    url: `/api/ld_labeling/databatches/enums/`,
+    method: 'GET',
+    params
+  })
+}
+
+//  获取通过批次id大步骤
+export function patchGetStep(params){
+  return request({
+    url: `/api/ld_labeling/databatches/${params.id}/step_list/`,
+    method: 'GET',
+    params
+  })
+}
+
+//  获取通过批次id小步骤
+export function patchGetSubStep(params){
+  return request({
+    url: `/api/ld_labeling/databatches/${params.id}/child_step_list/`,
+    method: 'GET',
+    params
+  })
+}
+
+//  获取小步骤状态
+export function patchGetSubStepStatus(params){
+  return request({
+    url: `/api/ld_labeling/databatches/${params.id}/child_step_status_list/`,
+    method: 'GET',
+    params
+  })
+}
+// /api/ld_labeling/databatches/{id}/child_step_status_list/
+
+
+
+export function statistics_info(){
+  return request({
+    url: `/api/ld_labeling/my_tasks/statistics_info/`,
+    method: 'GET',
+
+  })
+}
+
+
