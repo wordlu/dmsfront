@@ -223,28 +223,30 @@
         <!--  -->
         <el-table-column v-for="item in batch_trip_configData" prop="project_number" :label="item.display+''" width="130" align="center">
           <template slot-scope="scope">
-            <span v-if="checked2status">
-              {{scope.row[item.value]?scope.row[item.value].manager_name:''}}<br />
-            </span>
-            <span v-if="checked2date">
-              下发：{{scope.row[item.value]?scope.row[item.value].issued_date:''}}<br />
-              期待：{{scope.row[item.value]?scope.row[item.value].expect_delivery_date:''}}<br />
-              完成：{{scope.row[item.value]?scope.row[item.value].actual_delivery_date:''}}<br />
-              工时：{{scope.row[item.value]?(scope.row[item.value].total_work_seconds/3600).toFixed(1):''}}<br />
-            </span>
-            <span v-if="checked2jira">
-              Jira:
-              <el-link :href="scope.row[item.value]?scope.row[item.value].jira_link:''">{{scope.row[item.value]?scope.row[item.value].jira_name:''}}</el-link><br />
-              Error:
-              <span v-for="(Erroritem, index) in (scope.row[item.value]?scope.row[item.value].error_list:[])">
-                {{ Erroritem.error_type ? Erroritem.error_type : '无'}}{{scope.row[item.value].error_list.length > 1 && index < scope.row[item.value].error_list.length-1 ?',':''}}
-              </span><br />
-            </span>
-            <span v-if="checked2status">
-              <el-tag :style="`color:${scope.row[item.value]?scope.row[item.value].status_font_color:'#000'}`" :color="scope.row[item.value]?scope.row[item.value].status_backgroud_color:''">
-                {{ scope.row[item.value]?scope.row[item.value].status_display:'null' }}
-              </el-tag>
-            </span>
+            <div v-if="item.value in scope.row">
+              <span v-if="checked2status">
+                {{scope.row[item.value].manager_name}}<br />
+              </span>
+              <span v-if="checked2date">
+                下发：{{scope.row[item.value].issued_date}}<br />
+                期待：{{scope.row[item.value].expect_delivery_date}}<br />
+                完成：{{scope.row[item.value].actual_delivery_date}}<br />
+                工时：{{(scope.row[item.value].total_work_seconds/3600).toFixed(1)}}<br />
+              </span>
+              <span v-if="checked2jira">
+                Jira:
+                <el-link :href="scope.row[item.value].jira_link">{{scope.row[item.value].jira_name}}</el-link><br />
+                Error:
+                <span v-for="(Erroritem, index) in (scope.row[item.value].error_list||[])">
+                  {{ Erroritem.error_type ? Erroritem.error_type : '无'}}{{scope.row[item.value].error_list.length > 1 && index < scope.row[item.value].error_list.length-1 ?',':''}}
+                </span><br />
+              </span>
+              <span v-if="checked2status">
+                <el-tag :style="`color:${scope.row[item.value].status_font_color||'#000'}`" :color="scope.row[item.value].status_backgroud_color||''">
+                  {{ scope.row[item.value].status_display||'null' }}
+                </el-tag>
+              </span>
+            </div>
           </template>
         </el-table-column>
       </el-table>
@@ -672,6 +674,9 @@ export default {
     // },
     // 秒转化时间
     formattedTime(seconds) {
+      if (seconds === undefined) {
+        return seconds
+      }
       const days = Math.floor(seconds / (24 * 60 * 60));
       const hours = Math.floor((seconds % (24 * 60 * 60)) / (60 * 60));
       const minutes = Math.floor((seconds % (60 * 60)) / 60);
