@@ -134,11 +134,11 @@
               <table class="customers">
                 <tr>
                   <td>Trip短名掩码</td>
-                  <td class="align-left">{{ databatches_detail.trip_mask }}</td>
+                  <td class="align-left" style="color: #ccc" v-html="highlight_string(databatches_detail.trip_mask)"></td>
                 </tr>
                 <tr>
                   <td>文件短名掩码</td>
-                  <td class="align-left">{{ databatches_detail.file_mask }}</td>
+                  <td class="align-left" style="color: #ccc" v-html="highlight_string(databatches_detail.file_mask)"></td>
                 </tr>
               </table>
               <el-button type="success" size="mini" @click="edit();istop= false">编辑</el-button>
@@ -615,6 +615,14 @@ export default {
         // alert(2)
         console.log(err)
       })
+    },
+    // 高亮部分字符
+    highlight_string(source_text) {
+      source_text = source_text.replace(/</g, '&lt;'); // 防止xss攻击
+      source_text = source_text.replace(/\{h\}/g, `<span style='color:red;'>{h}</span>`);
+      source_text = source_text.replace(/\{d\}/g, `<span style='color:#000;'>{d}</span>`);
+      // console.log('source_text', source_text)
+      return source_text;
     },
     //重新统计
     statistics() {

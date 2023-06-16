@@ -47,7 +47,7 @@
       <table class="customers">
         <tr>
           <td>批次掩码</td>
-          <td>{{ project_detail.mask }}</td>
+          <td style="color: #ccc" v-html="highlight_string(project_detail.mask)"></td>
         </tr>
       </table>
       <el-button type="success" size="mini" @click="edit()">编辑</el-button>
@@ -267,9 +267,6 @@ export default {
 
     this.searchUser()
 
-
-
-
   },
   methods: {
     // 当前时间
@@ -286,7 +283,14 @@ export default {
       console.log(formattedTime);
       return formattedTime
     },
-
+    // 高亮部分字符
+    highlight_string(source_text) {
+      source_text = source_text.replace(/</g, '&lt;'); // 防止xss攻击
+      source_text = source_text.replace(/\{h\}/g, `<span style='color:red;'>{h}</span>`);
+      source_text = source_text.replace(/\{d\}/g, `<span style='color:#000;'>{d}</span>`);
+      // console.log('source_text', source_text)
+      return source_text;
+    },
     //重新统计
     statistics() {
       statistics_project(this.project_detail.id).then(res => {
