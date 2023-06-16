@@ -1,27 +1,30 @@
 <template>
   <div id="flow">
-    <params :execParams="execParams" @run="updateParams"></params>
+    <params :execParams="execParams" :isRuning="isRuning" @run="updateParams" @stop="stopRuning"></params>
   </div>
 </template>
 
 <script>
 import params from '@/components/flow/params.vue'
-import { fetchFlowExecute, updateFlowExecute } from '@/api/flow'
+import { fetchFlowExecute, updateFlowExecute, stopFlowExecute } from '@/api/flow'
 
 export default {
   components: {
     params
   },
   data() {
+    this.flowId = ''
+    this.runResult = {}
     return {
       execParams: {},
-      flowId: ''
+      isRuning: false, // 是否在运行中
     }
   },
   created() {
     this.getParams()
   },
   methods: {
+    // 获取参数模板
     getParams() {
       // this.flowId = this.$route.params.id
       this.flowId = 'LD2224a288'
@@ -29,6 +32,7 @@ export default {
         this.execParams = res.data
       })
     },
+    // 点击运行,更新算法参数
     updateParams(params) {
       const postData = {
         flow: this.flowId,
@@ -36,10 +40,18 @@ export default {
         parameters: params
       }
       updateFlowExecute(postData).then(res => {
-        console.log(res)
-        this.$router.push(`/project/projectFlowHistory/12`)
+        this.runResult = res.data.attributes || {}
+        if (this.runResult.runid) {
+          this.isRuning = true
+        }
       })
-      // this.$router.push(`/project/projectFlowHistory/12`)
+    },
+    // 点击停止运行
+    stopRuning() {
+      const { runid, dagname } = this.runResult
+      stopFlowExecute({ runid, dagname, state: "failed"}).then(res => {
+        this.isRuning = false
+      })
     }
   }
 }

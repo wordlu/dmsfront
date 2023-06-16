@@ -15,7 +15,10 @@
         </div>
       </div>
     </div>
-    <el-button type="primary" color="#FF7900" class="run-btn" @click="runClick">
+    <el-button v-if="isRuning" type="danger" class="run-btn" @click="stopClick">
+      <svg-icon icon-class="projectFlowPause" style="width:10px;height:16px"/>
+    </el-button>
+    <el-button v-else type="primary" color="#FF7900" class="run-btn" @click="runClick">
       <svg-icon icon-class="projectFlowRun" style="width:10px;height:16px"/>
     </el-button>
   </div>
@@ -27,6 +30,10 @@ export default {
     execParams: {
       type: Object,
       default: {}
+    },
+    isRuning: {
+      type: Boolean,
+      default: false
     }
   },
   data() {
@@ -44,6 +51,9 @@ export default {
     runClick() {
       this.$emit('run', this.params)
       // this.$router.push(`/project/projectFlowHistory/12`)
+    },
+    stopClick() {
+      this.$emit('stop')
     }
     
   },

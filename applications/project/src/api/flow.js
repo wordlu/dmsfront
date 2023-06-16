@@ -31,3 +31,11 @@ export function updateFlowExecute(data) {
     data
   })
 }
+
+export function stopFlowExecute(data) {
+  return request({
+    url: '/api/func_flow_execute',
+    method: 'PATCH',
+    data
+  })
+}
