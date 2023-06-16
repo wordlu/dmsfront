@@ -350,7 +350,7 @@
               </el-form-item>
 
               <el-form-item v-for="(item, key) in ruleForm.jira_keys" :key="key" :label="item.name+'-Jira.project'" >
-                <el-input v-model="item.value"></el-input>
+                <el-input v-model="item.value" placeholder="请输入Jira项目关键字.如:DLMC"></el-input>
               </el-form-item>
 
             </span>
