@@ -4,22 +4,18 @@
       <p class="params-title">参数</p>
       <div class="params-list">
         <!-- 参数列表 -->
-        <div class="params-item" v-for="(item, index) in paramList" :key="item.key">
-          <p class="params-item-name">{{ item.name }}</p>
-          <div>
-            <p class="params-item-key">key</p>
-            <div class="params-item-key-val">{{ item.key }}</div>
-          </div>
-          <div class="pt-4">
-            <p class="params-item-key">Placeholder</p>
-            <div class="params-item-key-val">{{ item.placeholder }}</div>
-          </div>
+        <div class="params-item" v-for="(val, key, index) in params" :key="key">
           <!-- 分割线 -->
-          <p class="split-line"  :class="{'hide': index === paramList.length -1}"></p>
+          <p class="split-line"  :class="{'hide': index === 0}"></p>
+          <p class="params-item-name">{{ val.name }}</p>
+          <div v-for="(p_val, p_key, p_index) in val.params" :class="{'pt-4': p_index !== 0}">
+            <p class="params-item-key">{{ p_key }}</p>
+            <el-input class="params-item-key-val" v-model="val.params[p_key]" >{{ key }}</el-input>
+          </div>
         </div>
       </div>
     </div>
-    <el-button type="primary" class="run-btn" @click="runClick">
+    <el-button type="primary" color="#FF7900" class="run-btn" @click="runClick">
       <svg-icon icon-class="projectFlowRun" style="width:10px;height:16px"/>
     </el-button>
   </div>
@@ -27,9 +23,15 @@
 
 <script>
 export default {
+  props: {
+    execParams: {
+      type: Object,
+      default: {}
+    }
+  },
   data() {
     return {
-      paramList: [
+      params: [
         {name: '算法一', key: 'default key', placeholder: 'default placeholder'}, 
         {name: '算法二', key: 'default key', placeholder: 'default placeholder'}, 
         {name: '算法三', key: 'default key', placeholder: 'default placeholder'}
@@ -37,13 +39,18 @@ export default {
     }
   },
   created() {
-    // this.getList()
   },
   methods: {
     runClick() {
-      this.$router.push(`/project/projectFlowHistory/12`)
+      this.$emit('run', this.params)
+      // this.$router.push(`/project/projectFlowHistory/12`)
     }
     
+  },
+  watch: {
+    execParams(newVal) {
+      this.params = newVal
+    }
   }
     
 }
@@ -61,12 +68,14 @@ export default {
   right: 16px;
   background-color: #ffffff;
   border-radius: 12px;
-  padding: 24px 16px;
+  padding: 24px 0;
   width: 320px;
   &-content {
     flex: 1;
+    overflow: hidden;
   }
   &-title {
+    padding: 0 16px;
     font-weight: 600;
     font-size: 24px;
     line-height: 32px;
@@ -75,6 +84,7 @@ export default {
   &-list {
     height: calc(100% - 40px);
     overflow: auto;
+    padding: 0 16px;
   }
   &-item {
     padding-top: 24px 0;
@@ -92,17 +102,15 @@ export default {
       margin: 12px 0 4px;
       &-val {
         box-sizing: border-box;
-        line-height: 40px;
-        border: 1px solid #E1E3EB;
+        height: 40px;
         border-radius: 4px;
         font-size: 14px;
-        padding-left: 12px;
         color: #C2C5D6;
       }
     }
   }
   .run-btn {
-    width: 100%;
+    margin: 0 16px;
     border-radius: 8px;
   }
 }
@@ -119,22 +127,5 @@ export default {
   &.hide {
     display: none;
   }
-}
-
-.el-button--primary{
-  background-color: #FF7900!important;
-  border-color: #FF7900!important;
-  color: #ffffff!important;
-}
-.el-button{
-  background: #F3F4F7;
-  color: #2D2F39;
-}
-.el-button:hover{
-  color: #2D2F39;
-  border-color: #DCDFE6;
-}
-.el-button--primary:hover{
-  color: #ffffff;
 }
 </style>

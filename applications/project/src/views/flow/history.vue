@@ -4,11 +4,11 @@
       <div class="left-top"></div>
       <div class="left-bot">
         <algoDetail :data="selectedLog" />
-        <historyLog />
+        <historyLog :data="logData" />
       </div>
     </div>
     <div class="right">
-      <historyList :data="historyData" />
+      <historyList :data="historyData" @item-click="getLog" />
     </div>
   </div>
 </template>
@@ -18,28 +18,44 @@ import historyList from '@/components/flow/historyList.vue';
 import algoDetail from '@/components/flow/algoDetail.vue'
 import historyLog from '@/components/flow/historyLog.vue'
 
+import { fetchFlowHistory, fetchFlowLog } from '@/api/flow'
+
 export default {
   components: { historyList, algoDetail, historyLog },
   data() {
     return {
-      historyData: [
-        { id: 'Run ID1', time: '06-14 12:23:33', user: 'owner', status: 1 },
-        { id: 'Run ID2', time: '06-14 12:20:33', user: '执行人', status: 0 },
-        { id: 'Run ID3', time: '06-14 12:18:33', user: '宝宝', status: -1 },
-        { id: 'Run ID4', time: '06-14 12:20:33', user: '执行人', status: 1 },
-        { id: 'Run ID5', time: '06-14 12:20:33', user: '执行人', status: 1 },
-        { id: 'Run ID6', time: '06-14 12:20:33', user: '执行人', status: 1 },
-        { id: 'Run ID7', time: '06-14 12:20:33', user: '执行人', status: 1 },
-        { id: 'Run ID8', time: '06-14 12:20:33', user: '执行人', status: 1 },
-        { id: 'Run ID9', time: '06-14 12:20:33', user: '执行人', status: 1 },
-        { id: 'Run ID10', time: '06-14 12:20:33', user: '执行人', status: 1 },
-        { id: 'Run ID11', time: '06-14 12:20:33', user: '执行人', status: 1 },
-      ],
+      historyData: [],
       selectedLog: {
         name: '算法标题-算法1',
-        status: 1,
+        status: 'success',
         params: [{key: 'key1', placeholder: 'placeholder1'}, {key: 'key2', placeholder: 'placeholder2'}]
-      }
+      },
+      logData: ''
+    }
+  },
+  created() {
+    this.getHistory()
+    // this.getLog()
+  },
+  methods: {
+    getHistory(){
+      fetchFlowHistory().then(res=>{
+        this.historyData = (res.data || []).map(i => i.attributes)
+      })
+    },
+    getLog(item) {
+      fetchFlowLog({ dagname: item.dagname, runid: item.runid, taskname: 'end' }).then(res=>{
+        this.logData = res.data
+      })
+      // const xhr = new XMLHttpRequest();
+      // xhr.open("GET", '?dagname=hello_dag&runid=lyctest-003&taskname=end');
+      // xhr.responseType = 'json'
+      // xhr.send()
+      // xhr.onload = (res) => {
+      //   console.log(xhr.response)
+      //   // this.historyData = (xhr.response.data || []).map(i => i.attributes)
+      //   // console.log(this.historyData)
+      // }
     }
   }
 }
@@ -84,12 +100,12 @@ export default {
   border-width: 1px;
   border-style: solid;
   transform: scale(0.5);
-  &.done {
+  &.success {
     color: #15B881;
     background: rgba(21, 184, 129, 0.12);
     border-color: #50BBAE;
   }
-  &.doing {
+  &.running {
     color: #FF7900;
     background: rgba(255, 146, 51, 0.12);;
     border-color: #FF7900;
