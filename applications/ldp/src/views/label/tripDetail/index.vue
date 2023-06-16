@@ -258,7 +258,12 @@
 
                 姓名：{{ (scope.row.child_step[item.key] || {}).manager_name}}<br>
                 <span v-if="content_fiftter.status">状态：{{ (scope.row.child_step[item.key] || {}).status_display}}<br></span>
-                <span v-if="content_fiftter.err">错误<br></span>
+                <span v-if="content_fiftter.err">错误：
+                  <span v-for="(item, index) in (scope.row.child_step[item.key] || {}).label_error">
+                    <el-link  @click="goDetail_ErrorDetai(item)">{{ item.error_type_display ? item.error_type_display : '无' }}</el-link>&nbsp;
+                  </span>
+                  <br/>
+                </span>
                 <span v-if="content_fiftter.other">
                    
                   Jira：<span v-if="(scope.row.child_step[item.key] || {}).jira_link">
@@ -495,7 +500,7 @@ export default {
     },
     getCellStyle({ row, column, rowIndex, columnIndex }) {
       // console.log('row,column', row, column, rowIndex, columnIndex);
-      return row.child_step[column.columnKey]? `color: ${row.child_step[column.columnKey].status_font_color}` : ''
+      return row.child_step[column.columnKey]? `color: ${row.child_step[column.columnKey].status_font_color};` : ''
     },
     // 秒转化时间
     formattedTime(seconds) {
@@ -855,6 +860,16 @@ export default {
       }).catch(err => {
         console.log(err)
       })
+    },
+    // 跳转到错误详情页
+    goDetail_ErrorDetai(row) {
+      if (row.id) {
+        // this.$router.push({ name: 'substepDetail', params: { id: row.id } })
+        this.$router.push({ path: '/labelingPlatform/errorDetail/' + row.id });
+      } else {
+        this.$message('id不存在无法进入详情页');
+      }
+
     },
     // 接收id后初始化
     init_trip_id() {
