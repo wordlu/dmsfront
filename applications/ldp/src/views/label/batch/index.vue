@@ -30,7 +30,7 @@
           <td>负责人</td>
           <td>{{ project_detail.manager_name }}</td>
           <td>统计-总人时</td>
-          <td class="gray-cell">{{ (project_detail.total_work_seconds/3600).toFixed(0) }}</td>
+          <td class="gray-cell">{{ (project_detail.total_work_seconds/3600).toFixed(1) }}</td>
         </tr>
 
         <tr>
@@ -123,7 +123,7 @@
         </el-table-column>
         <el-table-column label="总人时" align="center">
           <template slot-scope="scope">
-            {{ (scope.row.total_work_seconds/3600).toFixed(0) }}
+            {{ (scope.row.total_work_seconds/3600).toFixed(1) }}
           </template>
         </el-table-column>
 

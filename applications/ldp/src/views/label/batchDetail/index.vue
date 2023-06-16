@@ -26,7 +26,7 @@
               <td>总包负责人</td>
               <td>{{ databatches_detail.contracted_manager_name }}</td>
               <td>数据时长</td>
-              <td class="gray-cell align-left">{{ databatches_detail.total_seconds }}</td>
+              <td class="gray-cell align-left">{{ formattedTime(databatches_detail.total_seconds) }}</td>
             </tr>
 
             <tr>
@@ -55,7 +55,7 @@
                 {{ getWeekNumber(databatches_detail.contracted_delivery_date) }}
               </td>
               <td>总人时</td>
-              <td class="gray-cell align-left">{{ databatches_detail.total_work_seconds }}</td>
+              <td class="gray-cell align-left">{{ (databatches_detail.total_work_seconds/3600).toFixed(1) }}</td>
             </tr>
             <tr>
               <td>标注内容</td>
