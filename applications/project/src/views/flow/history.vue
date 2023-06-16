@@ -4,7 +4,8 @@
       <div class="left-top">
         <historyFlow />
       </div>
-      <div class="left-bot">
+      <div class="resize" id="resize"></div>
+      <div class="left-bot" id="bot-div">
         <algoDetail :data="selectedLog" />
         <historyLog :data="logData" />
       </div>
@@ -49,6 +50,9 @@ export default {
     this.flowId = this.$route.params.id
     // this.getLog()
   },
+  mounted() {
+    this.dragResize()
+  },
   methods: {
     getHistory(){
       this.historyloading = true
@@ -79,7 +83,34 @@ export default {
       //   // this.historyData = (xhr.response.data || []).map(i => i.attributes)
       //   // console.log(this.historyData)
       // }
-    }
+    },
+    dragResize() {
+      const resize = document.querySelector('#resize');
+      const botDiv = document.querySelector('#bot-div')
+      const pageH = document.documentElement.clientHeight
+      // 鼠标按下事件
+      resize.onmousedown = function (e) {
+        console.log(pageH - e.clientY)
+        const startY = e.clientY;
+        resize.top = resize.offsetTop;
+        // 鼠标拖动事件
+        document.onmousemove = function (e) {
+          const height = pageH - e.clientY;
+          if (height < 60) {
+            height = 60
+          }
+          botDiv.style.height = height + 'px'
+        };
+        // 鼠标松开事件
+        document.onmouseup = function (evt) {
+          document.onmousemove = null; 
+          document.onmouseup = null;
+          resize.releaseCapture && resize.releaseCapture();
+        };
+        resize.setCapture && resize.setCapture(); //该函数在属于当前线程的指定窗口里设置鼠标捕获
+        return false;
+      };
+    },
   }
 }
 </script>
@@ -91,11 +122,14 @@ export default {
   background-color: #f3f4f7;
   .left {
     flex: 1;
+    display: flex;
+    flex-direction: column;
     &-top {
       height: 320px;
+      flex: 1;
     }
     &-bot {
-      height: calc(100% - 320px);
+      height: 320px;
       display: flex;
       background: #ffffff;
       // height: 100%;
@@ -103,6 +137,11 @@ export default {
       display: flex;
       font-family: 'PingFang SC';
       color: #2D2F39;
+    }
+    .resize {
+      height: 6px;
+      background-color: #ffffff;
+      cursor: row-resize;
     }
   }
   .right {

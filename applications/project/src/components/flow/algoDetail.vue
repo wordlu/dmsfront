@@ -63,6 +63,8 @@ export default {
   }
 
   .params {
+    height: calc(100% - 28px);
+    overflow: auto;
     &-label {
       font-size: 16px;
       line-height: 24px;
