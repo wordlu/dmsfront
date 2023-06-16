@@ -451,8 +451,8 @@
                   type="date"
                   placeholder="选择时间"
                   value-format="yyyy-MM-dd">
-                  {{ getWeekNumber(update_step_status_ruleForm.status_update) }}
                 </el-date-picker>
+                {{ getWeekNumber(update_step_status_ruleForm.status_update) }}
               </el-form-item>
               <el-checkbox v-model="update_step_status_ruleForm.overwrite">强制覆盖已有的信息</el-checkbox>
               <el-checkbox v-model="update_step_status_ruleForm.ignore_child_step">强制忽略子步骤完成情况检查</el-checkbox>
