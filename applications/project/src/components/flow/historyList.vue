@@ -2,8 +2,8 @@
   <div class="history">
     <p class="title">历史数据</p>
     <!-- list列表 -->
-    <div class="list">
-      <div class="list-item" v-for="(item, index) in data" :key="item.id" :class="{'lastest': index === 0}" @click="itemClick(item)">
+    <div class="list"  v-infinite-scroll="loadData" :infinite-scroll-disabled="loading || noMore">
+      <div class="list-item" v-for="(item, index) in data" :key="item.id" :class="{ 'selected': selectedId === item._id }" @click="itemClick(item)">
         <!-- runId & 状态 -->
         <div class="list-item-line">
           <span class="list-item-id" :title="item.runid">{{ item.runid }}</span>
@@ -18,6 +18,9 @@
           </span>
         </div>
       </div>
+      <p v-if="!data.length" class="tip-text">暂无数据</p>
+      <p v-else-if="loading" class="tip-text">加载中...</p>
+      <p v-else-if="noMore" class="tip-text">到底了</p>
     </div>
   </div>
 </template>
@@ -28,7 +31,15 @@ export default {
     data: {
       type: Array,
       default: []
-    }
+    },
+    loading: {
+      type: Boolean,
+      default: false
+    },
+    noMore: {
+      type: Boolean,
+      default: false
+    },
   },
   data() {
     this.statusMap = {
@@ -37,12 +48,16 @@ export default {
       'success': '已通过',
     }
     return {
-
+      selectedId: ''
     }
   },
   methods: {
     itemClick(item) {
-      this.$emit('item-click', item)
+      this.selectedId = item._id
+      // this.$emit('item-click', item)
+    },
+    loadData() {
+      this.$emit('loadMore')
     }
   }
 }
@@ -72,7 +87,7 @@ export default {
       font-size: 14px;
       line-height: 22px;
       cursor: pointer;
-      &.lastest {
+      &.selected {
         background: linear-gradient(90deg, #FFF1E5 -3.88%, rgba(255, 241, 229, 0) 100%);
         border-radius: 8px;
       }
@@ -114,6 +129,10 @@ export default {
     margin-left: -48px;
     margin-top: -20px;
     transform-origin: right bottom;
+  }
+  .tip-text {
+    text-align: center;
+    color: #2D2F39;
   }
 }
 </style>

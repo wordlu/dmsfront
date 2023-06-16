@@ -10,7 +10,12 @@
       </div>
     </div>
     <div class="right">
-      <historyList :data="historyData" @item-click="getLog" />
+      <historyList 
+        :data="historyData" 
+        :loading="historyloading" 
+        :noMore="historyNomore" 
+        @item-click="getLog" 
+        @loadMore="getHistory" />
     </div>
   </div>
 </template>
@@ -26,6 +31,7 @@ import { fetchFlowHistory, fetchFlowLog } from '@/api/flow'
 export default {
   components: { historyList, algoDetail, historyLog , historyFlow },
   data() {
+    this.flowId = ''
     return {
       historyData: [],
       selectedLog: {
@@ -33,17 +39,31 @@ export default {
         status: 'success',
         params: [{key: 'key1', placeholder: 'placeholder1'}, {key: 'key2', placeholder: 'placeholder2'}]
       },
-      logData: ''
+      logData: '',
+      historyOffset: -1, // 历史数据当前页码
+      historyloading: false, // 历史数据是否正在加载
+      historyNomore: false // 历史数据是否全部到底
     }
   },
   created() {
-    this.getHistory()
+    this.flowId = this.$route.params.id
     // this.getLog()
   },
   methods: {
     getHistory(){
-      fetchFlowHistory().then(res=>{
-        this.historyData = (res.data || []).map(i => i.attributes)
+      this.historyloading = true
+      this.historyOffset++
+      const query = {
+        offset: this.historyOffset,
+        limit: 10
+      }
+      fetchFlowHistory({ page: query, flow: this.flowId }).then(res=>{
+        const list = (res.data || []).map(i => i.attributes)
+        this.historyData = this.historyData.concat(list)
+        this.historyloading = false
+        if (!res.data?.length) {
+          this.historyNomore = true
+        }
       })
     },
     getLog(item) {
