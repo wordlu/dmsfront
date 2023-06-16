@@ -154,7 +154,10 @@
         </el-table-column>
         <el-table-column prop="status_display" label="小步骤状态" width="120" align="center">
           <template slot-scope="scope">
-            <span  @click="goDetail_substepDetail(scope.row)" :style="getStatusStyle(scope.row.status)"> {{scope.row.status_display}}</span>
+            <!-- 背景颜色 -->
+            <!-- <span  @click="goDetail_substepDetail(scope.row)" :style="{ color: scope.row.status_backgroud_color }" > {{scope.row.status_display}}</span> -->
+            <!-- 字体颜色 -->
+            <span  @click="goDetail_substepDetail(scope.row)" :style="{ color: scope.row.status_font_color }" > {{scope.row.status_display}}</span>
           </template>
         </el-table-column>
         <el-table-column prop="project_number" label="小步骤错误" width="120" align="center">
