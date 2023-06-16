@@ -521,6 +521,7 @@ export default {
       },
       // 批量下发
       BatchDelivery_ruleForm: {
+        issued_company: [],
         issued_date:currentDate.format('YYYY-MM-DD'), // 格式化日期为 "YYYY-MM-DD
         expect_delivery_date:nextDay.format('YYYY-MM-DD'), // 格式化日期为 "YYYY-MM-DD
         overwrite:false,
