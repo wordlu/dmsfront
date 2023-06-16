@@ -262,6 +262,27 @@ export default {
       // }
     },
 
+    'ruleForm.claim_time_after': {
+      handler(new_val, old_val) {
+        if (new_val == old_val) {
+          return
+        }
+        // this.get_databatches()
+        this.getList()
+
+      }
+    },
+    'ruleForm.claim_time_before': {
+      handler(new_val, old_val) {
+        if (new_val == old_val) {
+          return
+        }
+        // this.get_databatches()
+        this.getList()
+
+      }
+    },
+
 
     'ruleForm.data_batches_id': {
       handler(new_val, old_val) {
