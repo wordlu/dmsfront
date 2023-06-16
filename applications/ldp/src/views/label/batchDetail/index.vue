@@ -22,7 +22,7 @@
 
             <tr>
               <td>批次ID</td>
-              <td>{{ databatches_detail.id }}</td>
+              <td class="gray-cell">{{ databatches_detail.id }}</td>
               <td>总包负责人</td>
               <td>{{ databatches_detail.contracted_manager_name }}</td>
               <td>数据时长</td>

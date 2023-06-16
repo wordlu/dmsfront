@@ -10,22 +10,22 @@
 
 				<tr>
 					<td>客户</td>
-					<td>
+					<td class="gray-cell">
 						{{subData.customer_short_name}}
 					</td>
 					<td>步骤ID</td>
-					<td>
+					<td class="gray-cell">
 						{{subData.id}}
 					</td>
 					<td>下发时间</td>
-					<td>
+					<td class="gray-cell">
             {{subData.create_time}}
 					</td>
 				</tr>
 
         <tr>
 					<td>项目</td>
-					<td>
+					<td class="gray-cell">
 						{{subData.project_name}}
 					</td>
 					<td>小步骤</td>
@@ -39,7 +39,7 @@
 				</tr>
         <tr>
 					<td>批次</td>
-					<td>
+					<td class="gray-cell">
 						{{subData.data_batches}}
 					</td>
 					<td>编辑人</td>
@@ -53,7 +53,7 @@
 				</tr>
         <tr>
 					<td>Trip</td>
-					<td>
+					<td class="gray-cell">
 
             <span v-for="(item, index) in subData.trip_name">
               <span v-if="item.type == 'h'" style="color: red;">{{ item.word }}</span>
@@ -66,13 +66,13 @@
 						{{subData.status_display}}
 					</td>
 					<td>时长-小时</td>
-					<td>
+					<td class="gray-cell">
             {{subData.total_seconds}}
 					</td>
 				</tr>
         <tr>
 					<td>大步骤</td>
-					<td>
+					<td class="gray-cell">
 						{{subData.step_name_display}}
 					</td>
 					<td>返工次数</td>

@@ -12,18 +12,18 @@
 
         <tr>
           <td>批次</td>
-          <td>
+          <td class="gray-cell">
             {{ errData.data_batches_name }}
           </td>
           <td>错误ID</td>
-          <td>
+          <td class="gray-cell">
             {{ errData.id }}
           </td>
         </tr>
 
         <tr>
           <td>trip</td>
-          <td>
+          <td class="gray-cell">
             <span v-for="(item, index) in errData.mask_short_name">
               <span v-if="item.type == 'h'" style="color: red;">{{ item.word }}</span>
               <span v-else>{{ item.word }}</span>
@@ -38,7 +38,7 @@
 
         <tr>
           <td>大步骤</td>
-          <td>
+          <td class="gray-cell">
             {{ errData.step_name_display }}
           </td>
           <td>编辑人</td>
@@ -58,7 +58,7 @@
         </tr>
         <tr>
           <td>报错人</td>
-          <td>
+          <td class="gray-cell">
             {{ errData.creater_name }}
           </td>
           <td>完成日期</td>
@@ -69,7 +69,7 @@
 
         <tr>
           <td>报错日期</td>
-          <td>
+          <td class="gray-cell">
             {{ errData.create_time }}
           </td>
           <td>起始帧ID</td>
@@ -80,7 +80,7 @@
 
         <tr>
           <td>修改次数</td>
-          <td>
+          <td class="gray-cell">
             {{ errData.modify_count }}
           </td>
           <td>结束帧id</td>
@@ -90,7 +90,7 @@
         </tr>
         <tr>
           <td>错误帧数</td>
-          <td>
+          <td class="gray-cell">
             {{ errData.error_frames }}
           </td>
           <td>物体id</td>
@@ -101,7 +101,7 @@
 
         <tr>
           <td>错误文件</td>
-          <td>
+          <td class="gray-cell" colspan="3">
             {{ errData.file_path }}
           </td>
 
@@ -134,7 +134,7 @@
 
         <tr>
           <td>备注</td>
-          <td>
+          <td colspan="3">
             {{ errData.remark }}
           </td>
 

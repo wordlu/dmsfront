@@ -17,7 +17,7 @@
 
         <tr>
           <td>项目ID</td>
-          <td>{{ project_detail.id }}</td>
+          <td class="gray-cell">{{ project_detail.id }}</td>
           <td>结束时间</td>
           <td>{{ project_detail.end_date }}</td>
           <td>统计-总帧数</td>
