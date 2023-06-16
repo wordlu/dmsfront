@@ -194,12 +194,12 @@
         <!-- 是否选中 -->
         <el-table-column type="selection" width="55">
         </el-table-column>
-        <el-table-column prop="project_number" label="Trip ID" width="120">
+        <el-table-column prop="project_number" label="Trip ID" width="120" align="center">
           <template slot-scope="scope">
             <span @click="goDetail(scope.row)"><el-button type="text">{{ scope.row.id }}</el-button></span>
           </template>
         </el-table-column>
-        <el-table-column prop="project_number" label="Trip短名" width="120">
+        <el-table-column prop="project_number" label="Trip短名" width="120" header-align="center">
           <template slot-scope="scope">
 
             <span v-for="(item, index) in scope.row.mask_short_name">
@@ -208,7 +208,7 @@
             </span>
           </template>
         </el-table-column>
-        <el-table-column prop="project_number" label="基本信息" width="120">
+        <el-table-column prop="project_number" label="基本信息" width="120" align="center">
           <template slot-scope="scope">
 
             {{ formattedTime(scope.row.total_seconds) }}
@@ -221,7 +221,7 @@
 
         <!-- 接口获取 -->
         <!--  -->
-        <el-table-column v-for="item in batch_trip_configData" prop="project_number" :label="item.display+''" width="120">
+        <el-table-column v-for="item in batch_trip_configData" prop="project_number" :label="item.display+''" width="130" align="center">
           <template slot-scope="scope">
             <span v-if="checked2status">
               {{scope.row[item.value]?scope.row[item.value].manager_name:''}}<br />
@@ -229,21 +229,21 @@
             <span v-if="checked2date">
               下发：{{scope.row[item.value]?scope.row[item.value].issued_date:''}}<br />
               期待：{{scope.row[item.value]?scope.row[item.value].expect_delivery_date:''}}<br />
-              完成{{scope.row[item.value]?scope.row[item.value].actual_delivery_date:''}}<br />
-              工时：{{scope.row[item.value]?scope.row[item.value].total_work_seconds/3600:''}}<br />
+              完成：{{scope.row[item.value]?scope.row[item.value].actual_delivery_date:''}}<br />
+              工时：{{scope.row[item.value]?(scope.row[item.value].total_work_seconds/3600).toFixed(1):''}}<br />
             </span>
             <span v-if="checked2jira">
               Jira:
-              <el-link :href="scope.row[item.value]?scope.row[item.value].jira_link:''">{{scope.row[item.value]?scope.row[item.value].jira_name:''}}</el-link>
-            <br />
-
+              <el-link :href="scope.row[item.value]?scope.row[item.value].jira_link:''">{{scope.row[item.value]?scope.row[item.value].jira_name:''}}</el-link><br />
               Error:
-                <span v-for="(Erroritem, index) in (scope.row[item.value]?scope.row[item.value].error_list:[])">
-                  {{ Erroritem.error_type }}{{scope.row[item.value].error_list.length>1?',':''}}
-                </span>
-              </span>
+              <span v-for="(Erroritem, index) in (scope.row[item.value]?scope.row[item.value].error_list:[])">
+                {{ Erroritem.error_type ? Erroritem.error_type : '无'}}{{scope.row[item.value].error_list.length > 1 && index < scope.row[item.value].error_list.length-1 ?',':''}}
+              </span><br />
+            </span>
             <span v-if="checked2status">
-              <span @click="" v-if="scope.row[item.value]&&scope.row[item.value].status_display"><el-button type="text">{{ scope.row[item.value]?scope.row[item.value].status_display:'null'  }}</el-button></span>
+              <el-tag :style="`color:${scope.row[item.value]?scope.row[item.value].status_font_color:'#000'}`" :color="scope.row[item.value]?scope.row[item.value].status_backgroud_color:''">
+                {{ scope.row[item.value]?scope.row[item.value].status_display:'null' }}
+              </el-tag>
             </span>
           </template>
         </el-table-column>
@@ -619,6 +619,9 @@ export default {
     },
     // 高亮部分字符
     highlight_string(source_text) {
+      if (!source_text) { 
+        return source_text
+      }
       source_text = source_text.replace(/</g, '&lt;'); // 防止xss攻击
       source_text = source_text.replace(/\{h\}/g, `<span style='color:red;'>{h}</span>`);
       source_text = source_text.replace(/\{d\}/g, `<span style='color:#000;'>{d}</span>`);
