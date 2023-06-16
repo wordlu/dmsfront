@@ -95,9 +95,10 @@ export default {
         resize.top = resize.offsetTop;
         // 鼠标拖动事件
         document.onmousemove = function (e) {
-          const height = pageH - e.clientY;
-          if (height < 60) {
-            height = 60
+          let height = pageH - e.clientY;
+          console.log(height)
+          if (height < 100) {
+            height = 100
           }
           botDiv.style.height = height + 'px'
         };
