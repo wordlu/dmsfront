@@ -225,6 +225,9 @@
                 <el-form-item label="物体ID" >
                   <el-input v-model="ruleForm.object_id"></el-input>
                 </el-form-item>
+                <el-form-item label="备注" >
+                  <el-input type="textarea" :rows="2" v-model="ruleForm.remark"></el-input>
+                </el-form-item>
 
             </el-form>
             <!-- 表单结束 -->
