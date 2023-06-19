@@ -109,7 +109,7 @@
 
         <tr>
           <td>图片</td>
-          <td>
+          <td class="gray-cell">
             {{ errData.access_url }}
           </td>
           <td>
