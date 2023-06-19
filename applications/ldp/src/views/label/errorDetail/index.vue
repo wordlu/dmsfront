@@ -83,7 +83,7 @@
           <td class="gray-cell">
             {{ errData.modify_count }}
           </td>
-          <td>结束帧id</td>
+          <td>结束帧ID</td>
           <td>
             {{ errData.end_frame_id }}
           </td>
@@ -93,7 +93,7 @@
           <td class="gray-cell">
             {{ errData.error_frames }}
           </td>
-          <td>物体id</td>
+          <td>物体ID</td>
           <td>
             {{ errData.object_id }}
           </td>
@@ -114,14 +114,8 @@
           </td>
           <td>
 
-            <el-upload
-              class="upload-demo"
-              drag
-              :headers="headerObj"
-              :on-success="handleUploadSuccess"
-              :action='`/upload/ld_labeling/img/${this.$route.params.id}/label_error/`'
-              :show-file-list="false"
-              >
+            <el-upload class="upload-demo" drag :headers="headerObj" :on-success="handleUploadSuccess"
+              :action='`/upload/ld_labeling/img/${this.$route.params.id}/label_error/`' :show-file-list="false">
               <i class="el-icon-upload"></i>
               <div class="el-upload__text">将文件拖到此处，或<em>点击上传</em></div>
               <!-- <div class="el-upload__tip" slot="tip">只能上传jpg/png文件，且不超过500kb</div> -->
@@ -154,89 +148,63 @@
       <div slot="header" style="color:#303313;font-size:14px">
         图片展示
       </div>
-      <img :src="(islocalhost+errData.access_url)" alt="">
+      <img :src="(islocalhost + errData.access_url)" alt="">
     </el-card>
 
-      <!-- 编辑 -->
-      <el-dialog title="编辑" :visible.sync="createTask.dialogVisible" width="650px">
-            <el-form :model="ruleForm"  ref="ruleForm" label-width="140px" class="demo-ruleForm"
-                style="width: 600px">
+    <!-- 编辑 -->
+    <el-dialog title="编辑" :visible.sync="createTask.dialogVisible" width="650px">
+      <el-form :model="ruleForm" ref="ruleForm" label-width="140px" class="demo-ruleForm" style="width: 600px">
 
-                <el-form-item label="小步骤">
-                    <el-select
-                      v-model="ruleForm.child_step_file"
-                      placeholder="请选择小步骤"
-                      >
-                      <el-option
-                        v-for="  item   in   ruleForm.child_step_list  "
-                        :key="item.child_step_file"
-                        :label="item.child_step_name_display"
-                        :value="item.child_step_file">
-                      </el-option>
-                    </el-select>
-                </el-form-item>
-                <el-form-item label="错误类型" >
-                  <!-- <el-input v-model="ruleForm.error_type"></el-input> -->
-                  <el-select
-                      v-model="ruleForm.error_type"
-                      placeholder="请选择错误类型"
-                      >
-                      <el-option
-                        v-for="  item   in   ruleForm.error_type_list  "
-                        :key="item.value"
-                        :label="item.display"
-                        :value="item.value">
-                      </el-option>
-                    </el-select>
-                </el-form-item>
+        <el-form-item label="小步骤">
+          <el-select v-model="ruleForm.child_step_file" placeholder="请选择小步骤">
+            <el-option v-for="  item   in   ruleForm.child_step_list  " :key="item.child_step_file"
+              :label="item.child_step_name_display" :value="item.child_step_file">
+            </el-option>
+          </el-select>
+        </el-form-item>
+        <el-form-item label="错误类型">
+          <!-- <el-input v-model="ruleForm.error_type"></el-input> -->
+          <el-select v-model="ruleForm.error_type" placeholder="请选择错误类型">
+            <el-option v-for="  item   in   ruleForm.error_type_list  " :key="item.value" :label="item.display"
+              :value="item.value">
+            </el-option>
+          </el-select>
+        </el-form-item>
 
-                <el-form-item label="编辑人">
-                    <el-select
-                      v-model="ruleForm.updater_id"
-                      filterable
-                      remote
-                      placeholder="请输入邮箱"
-                      :remote-method="searchUser">
-                      <el-option
-                        v-for="  item   in   user_options  "
-                        :key="item.id"
-                        :label="item.name"
-                        :value="item.id">
-                      </el-option>
-                    </el-select>
-                </el-form-item>
+        <el-form-item label="编辑人">
+          <el-select v-model="ruleForm.updater_id" filterable remote placeholder="请输入邮箱" :remote-method="searchUser">
+            <el-option v-for="  item   in   user_options  " :key="item.id" :label="item.name" :value="item.id">
+            </el-option>
+          </el-select>
+        </el-form-item>
 
 
-                <el-form-item label="完成日期" >
-                  <el-date-picker
-                  v-model="ruleForm.end_time"
-                  type="date"
-                  placeholder="完成日期"
-                  value-format="yyyy-MM-dd">
-                </el-date-picker>
-                </el-form-item>
+        <el-form-item label="完成日期">
+          <el-date-picker v-model="ruleForm.end_time" type="date" placeholder="完成日期" value-format="yyyy-MM-dd">
+          </el-date-picker>
+        </el-form-item>
 
 
-                <el-form-item label="起始帧ID" >
-                  <el-input v-model="ruleForm.start_frame_id"></el-input>
-                </el-form-item>
-                <el-form-item label="结束帧ID" >
-                  <el-input v-model="ruleForm.end_frame_id"></el-input>
-                </el-form-item>
-                <el-form-item label="物体ID" >
-                  <el-input v-model="ruleForm.object_id"></el-input>
-                </el-form-item>
-                <el-form-item label="备注" >
-                  <el-input type="textarea" :rows="2" v-model="ruleForm.remark"></el-input>
-                </el-form-item>
+        <el-form-item label="起始帧ID">
+          <el-input v-model="ruleForm.start_frame_id"></el-input>
+        </el-form-item>
+        <el-form-item label="结束帧ID">
+          <el-input v-model="ruleForm.end_frame_id"></el-input>
+        </el-form-item>
+        <el-form-item label="物体ID">
+          <el-input v-model="ruleForm.object_id"></el-input>
+        </el-form-item>
+        <el-form-item label="备注">
+          <el-input type="textarea" :rows="2" v-model="ruleForm.remark"></el-input>
+        </el-form-item>
 
-            </el-form>
-            <!-- 表单结束 -->
-            <span slot="footer" class="dialog-footer">
-              <el-button @click="cancelsub">取 消</el-button>
-              <el-button type="primary" @click="submitForm('ruleForm')">确 定</el-button>
-            </span>
-      </el-dialog>
+      </el-form>
+      <!-- 表单结束 -->
+      <span slot="footer" class="dialog-footer">
+        <el-button @click="cancelsub">取 消</el-button>
+        <el-button type="primary" @click="submitForm('ruleForm')">确 定</el-button>
+      </span>
+    </el-dialog>
 
   </div>
 </template>
@@ -267,10 +235,10 @@ export default {
         dialogVisible: false,//新建
       },
       ruleForm: {
-        customer:''
+        customer: ''
       },
-      user_options:[],
-      islocalhost:false
+      user_options: [],
+      islocalhost: false
 
     }
   },
@@ -324,12 +292,12 @@ export default {
     //   }
     //   console.log(this.fileList);
     // },
-    islocal(){
-      this.islocalhost = window.location.hostname =='localhost'?'http://zhulu.dms.liangdao.ai.10.86.14.200.nip.io':window.location.origin
+    islocal() {
+      this.islocalhost = window.location.hostname == 'localhost' ? 'http://zhulu.dms.liangdao.ai.10.86.14.200.nip.io' : window.location.origin
       // this.islocalhost =window.location.origin
 
     },
-    handleUploadSuccess(){
+    handleUploadSuccess() {
       this.getErrorData(this.$route.params.id)
     },
 
@@ -342,9 +310,9 @@ export default {
 
       })
     },
-    searchUser(email){
-      get_user({'email':email}).then(res => {
-        console.log(res,'user');
+    searchUser(email) {
+      get_user({ 'email': email }).then(res => {
+        console.log(res, 'user');
         this.user_options = res.data
 
       }).catch(err => {
@@ -354,9 +322,9 @@ export default {
     edit() {
       // 编辑  写入数据
       this.createTask.dialogVisible = true
-      this.ruleForm =  JSON.parse(JSON.stringify(this.errData));
+      this.ruleForm = JSON.parse(JSON.stringify(this.errData));
     },
-    cancelsub(){
+    cancelsub() {
       this.createTask.dialogVisible = false
       // this.init_handle(this.ruleForm.id)
 
