@@ -8,7 +8,7 @@
           <!-- 分割线 -->
           <p class="split-line"  :class="{'hide': index === 0}"></p>
           <p class="params-item-name">{{ val.name }}</p>
-          <div v-for="(p_val, p_key, p_index) in val.params" :class="{'pt-4': p_index !== 0}">
+          <div v-for="(p_val, p_key, p_index) in val.params" :class="{'pt-4': p_index !== 0}" :key="p_index">
             <p class="params-item-key">{{ p_key }}</p>
             <el-input class="params-item-key-val" v-model="val.params[p_key]" >{{ key }}</el-input>
           </div>

@@ -31,3 +31,10 @@ export function updateFlowExecute(data) {
     data
   })
 }
+
+export function fetchFlowstatus() {
+  return request({
+    url: '/api/func_task_status?dagname=hello_dag&runid=hello_dag__2023-06-15__15:29:12__YSjU2g4ckLCwLaSjwLZZUv',
+    method: 'get'
+  })
+}

@@ -14,6 +14,10 @@ const { onConnect, addEdges } = useVueFlow()
 
 const elements = ref(initialElements)
 
+function nodeClick({connectedEdges,event,node}) {
+  return console.log('on connect start', {connectedEdges,event,node})
+}
+
 onConnect((params) => addEdges(params))
 </script>
 <template>
@@ -24,7 +28,8 @@ onConnect((params) => addEdges(params))
       :default-edge-options="{ type: 'smoothstep' }"
       :default-viewport="{ zoom: 1 }"
       :min-zoom="0.2"
-      :max-zoom="4"    
+      :max-zoom="4"
+      @node-click="nodeClick"
       fit-view-on-init  
     >
     <!-- fit-view-on-init -->

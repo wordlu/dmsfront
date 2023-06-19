@@ -21,7 +21,7 @@ import algoDetail from '@/components/flow/algoDetail.vue'
 import historyLog from '@/components/flow/historyLog.vue'
 import historyFlow from '@/components/flow/historyFlow.vue';
 
-import { fetchFlowHistory, fetchFlowLog } from '@/api/flow'
+import { fetchFlowHistory, fetchFlowLog , fetchFlowstatus } from '@/api/flow'
 
 export default {
   components: { historyList, algoDetail, historyLog , historyFlow },
@@ -33,17 +33,31 @@ export default {
         status: 'success',
         params: [{key: 'key1', placeholder: 'placeholder1'}, {key: 'key2', placeholder: 'placeholder2'}]
       },
-      logData: ''
+      logData: '',
+      timer:null,
+      runids:[]
     }
   },
   created() {
     this.getHistory()
     // this.getLog()
+    fetchFlowstatus().then(res=>{
+      console.log(res,'res 123456')
+    })
   },
   methods: {
     getHistory(){
       fetchFlowHistory().then(res=>{
         this.historyData = (res.data || []).map(i => i.attributes)
+        this.runids = []
+        let runingList = this.historyData.filter((item)=>{
+          return item.status == 'running'
+        })
+        runingList.forEach((item,index)=>{
+          this.runids.push(item.runid)
+        })
+
+        this.polling()
       })
     },
     getLog(item) {
@@ -59,6 +73,25 @@ export default {
       //   // this.historyData = (xhr.response.data || []).map(i => i.attributes)
       //   // console.log(this.historyData)
       // }
+    },
+    polling(){
+      if(this.runids.length>0){
+        this.timer = setTimeout(()=>{
+          fetchFlowHistory({runids:this.runids.toString()}).then(res=>{
+            let data = (res.data || []).map(i => i.attributes)
+
+            for(let i=0;i<this.historyData.length;i++){
+              for(let j=0;j<data.length;j++){
+                if(this.historyData[i].runid == data[j].runid){
+                  this.historyData[i].status = data[j].status
+                }
+              }
+            }
+            
+            this.polling()
+          })
+        },3000)
+      }
     }
   }
 }
