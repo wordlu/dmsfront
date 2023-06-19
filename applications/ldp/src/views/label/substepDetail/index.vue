@@ -17,9 +17,9 @@
 					<td class="gray-cell">
 						{{subData.id}}
 					</td>
-					<td>下发时间</td>
+					<td>下发日期</td>
 					<td class="gray-cell">
-            {{subData.create_time}}
+            {{subData.issued_date }}
 					</td>
 				</tr>
 
