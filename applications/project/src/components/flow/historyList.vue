@@ -3,7 +3,7 @@
     <p class="title">历史数据</p>
     <!-- list列表 -->
     <div class="list"  v-infinite-scroll="loadData" :infinite-scroll-disabled="loading || noMore">
-      <div class="list-item" v-for="(item, index) in data" :key="item.id" :class="{ 'selected': selectedId === item._id }" @click="itemClick(item)">
+      <div class="list-item" v-for="item in data" :key="item.id" :class="{ 'selected': selectedId === item._id }"  @click="itemClick(item)">
         <!-- runId & 状态 -->
         <div class="list-item-line">
           <span class="list-item-id" :title="item.runid">{{ item.runid }}</span>
