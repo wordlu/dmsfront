@@ -77,11 +77,17 @@
         </tr>
 
         <tr>
-          <td>组长</td>
-          <td>{{ tripDetail_data.manager_name }}</td>
+          <td>下发日期</td>
+          <td>{{ tripDetail_data.issued_date }}
+            {{ getWeekNumber(tripDetail_data.issued_date) }}
+          </td>
           <td>统计执行时间</td>
           <td class="gray-cell">{{ tripDetail_data.statistics_update_time }}</td>
+        </tr>
 
+        <tr>
+          <td>组长</td>
+          <td>{{ tripDetail_data.manager_name }}</td>
         </tr>
         <tr>
             <td>当前状态</td>
@@ -291,6 +297,15 @@
               <el-select filterable multiple v-model="ruleFormEdit.issued_company">
                 <el-option v-for="item in companyListData" :label="item.short_name" :value="item.id"></el-option>
               </el-select>
+            </el-form-item>
+            <el-form-item label="下发日期" prop="issued_date">
+              <el-date-picker
+                v-model="ruleFormEdit.issued_date"
+                type="date"
+                placeholder="下发日期"
+                value-format="yyyy-MM-dd">
+              </el-date-picker>
+              {{ getWeekNumber(ruleFormEdit.issued_date) }}
             </el-form-item>
             <el-form-item label="组长">
               <el-select
