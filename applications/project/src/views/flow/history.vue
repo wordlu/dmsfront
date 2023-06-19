@@ -41,7 +41,7 @@ export default {
         params: [{key: 'key1', placeholder: 'placeholder1'}, {key: 'key2', placeholder: 'placeholder2'}]
       },
       logData: '',
-      historyOffset: -1, // 历史数据当前页码
+      historyPage: -1, // 历史数据当前页码
       historyloading: false, // 历史数据是否正在加载
       historyNomore: false // 历史数据是否全部到底
     }
@@ -56,9 +56,9 @@ export default {
   methods: {
     getHistory(){
       this.historyloading = true
-      this.historyOffset++
+      this.historyPage++
       const query = {
-        offset: this.historyOffset,
+        offset: (this.historyPage - 1) * 10,
         limit: 10
       }
       fetchFlowHistory({ page: query, flow: this.flowId }).then(res=>{
