@@ -99,7 +99,7 @@
         </thead>
 				<tr>
 					<td>原始文件短名</td>
-          <td></td>
+          <td class="gray-cell">{{ subData.raw_file_zone_name }}</td>
 					<td>
             <span v-for="(item, index) in subData.raw_file_name">
               <span v-if="item.type == 'h'" style="color: red;">{{ item.word }}</span>
@@ -117,9 +117,9 @@
 				</tr>
 				<tr>
 					<td>下发目录</td>
-          <td></td>
+          <td>{{ subData.issued_dir_zone_name }}</td>
 					<td>
-						{{subData.customer_short_name}}
+						{{subData.issued_dir }}
 					</td>
           <td class="gray-cell">
             <span :style="subData.issued_dir_exists ? '' : 'color: red;'">
