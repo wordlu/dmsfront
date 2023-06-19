@@ -12,7 +12,7 @@ const props = defineProps({
 
 <template>
   <div></div>
-  <Handle id="Left" :type="data.left" :position="Position.Left" />
-
-  <Handle id="Right" :type="data.right" :position="Position.Right" />
+  <Handle id="Left" :type="data.position_left" :position="Position.Left" />
+  
+  <Handle id="Right" :type="data.position_right" :position="Position.Right" />
 </template>

@@ -27,7 +27,7 @@ import algoDetail from '@/components/flow/algoDetail.vue'
 import historyLog from '@/components/flow/historyLog.vue'
 import historyFlow from '@/components/flow/historyFlow.vue';
 
-import { fetchFlowHistory, fetchFlowLog } from '@/api/flow'
+import { fetchFlowHistory, fetchFlowLog , fetchFlowstatus } from '@/api/flow'
 
 export default {
   components: { historyList, algoDetail, historyLog , historyFlow },
@@ -43,12 +43,17 @@ export default {
       logData: '',
       historyPage: -1, // 历史数据当前页码
       historyloading: false, // 历史数据是否正在加载
-      historyNomore: false // 历史数据是否全部到底
+      historyNomore: false, // 历史数据是否全部到底
+      timer:null,
+      runids:[]
     }
   },
   created() {
     this.flowId = this.$route.params.id
     // this.getLog()
+    fetchFlowstatus().then(res=>{
+      console.log(res,'res 123456')
+    })
   },
   mounted() {
     this.dragResize()
@@ -68,6 +73,8 @@ export default {
         if (!res.data?.length) {
           this.historyNomore = true
         }
+
+        this.polling()
       })
     },
     getLog(item) {
@@ -112,6 +119,25 @@ export default {
         return false;
       };
     },
+    polling(){
+      if(this.runids.length>0){
+        this.timer = setTimeout(()=>{
+          fetchFlowHistory({runids:this.runids.toString()}).then(res=>{
+            let data = (res.data || []).map(i => i.attributes)
+
+            for(let i=0;i<this.historyData.length;i++){
+              for(let j=0;j<data.length;j++){
+                if(this.historyData[i].runid == data[j].runid){
+                  this.historyData[i].status = data[j].status
+                }
+              }
+            }
+            
+            this.polling()
+          })
+        },3000)
+      }
+    }
   }
 }
 </script>
