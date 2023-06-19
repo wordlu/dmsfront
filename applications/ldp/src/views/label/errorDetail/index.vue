@@ -350,7 +350,7 @@ export default {
     edit() {
       // 编辑  写入数据
       this.createTask.dialogVisible = true
-      this.ruleForm = this.errData;
+      this.ruleForm =  JSON.parse(JSON.stringify(this.errData));
     },
     cancelsub(){
       this.createTask.dialogVisible = false
