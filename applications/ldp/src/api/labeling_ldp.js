@@ -401,7 +401,7 @@ export function my_tasks(params){
   })
 }
 
-
+// 我的任务-状态遍历
 export function databatches_enums(params){
   return request({
     url: `/api/ld_labeling/databatches/enums/`,
@@ -440,12 +440,64 @@ export function patchGetSubStepStatus(params){
 
 
 
-export function statistics_info(){
-  return request({
-    url: `/api/ld_labeling/my_tasks/statistics_info/`,
-    method: 'GET',
 
+// 我的任务-信息-废弃
+// export function statistics_info(){
+//   return request({
+//     url: `/api/ld_labeling/my_tasks/statistics_info/`,
+//     method: 'GET',
+
+//   })
+// }
+
+// 可认领任务的大步骤列表 -复用 批次列表 databatches 多传几个值
+
+
+// 可认领任务的大步骤列表
+export function claimable_steps(params){
+  return request({
+    url: `/api/ld_labeling/my_tasks/claimable_steps/`,
+    method: 'GET',
+    params
   })
 }
+
+//可认领任务的小步骤列表
+export function claimable_child_steps(params){
+  return request({
+    url: `/api/ld_labeling/my_tasks/claimable_child_steps/`,
+    method: 'GET',
+    params
+  })
+}
+
+// 可认领任务的数量, 分Trip和文件统计
+export function claimable_tasks(params){
+  return request({
+    url: `/api/ld_labeling/my_tasks/claimable_tasks/`,
+    method: 'GET',
+    params
+  })
+}
+
+// 认领任务
+export function claim_task(data){
+  return request({
+    url: `/api/ld_labeling/my_tasks/claim_task/`,
+    method: 'POST',
+    data
+  })
+}
+
+// 批量修改我的任务状态
+export function update_status_claim_task(data){
+  return request({
+    url: `/api/ld_labeling/my_tasks/update_status/`,
+    method: 'POST',
+    data
+  })
+}
+
+
 
 

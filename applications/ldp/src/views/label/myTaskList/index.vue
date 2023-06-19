@@ -11,14 +11,14 @@
 				<tr>
 					<td>批次</td>
 					<td>
-            <el-select filterable v-model="ruleForm.data_batches_id"  style="width:160px" @change="ruleForm.step_key = '';ruleForm.child_step_key = '';ruleForm.status = ''">
+            <el-select filterable v-model="parameterData.data_batches_id"  style="width:160px" @change="parameterData.step_key = '';parameterData.child_step_key = '';parameterData.status = ''">
               <el-option label="全部" value=""></el-option>
             <el-option v-for="item in databatchesData_batches" :label="item.name" :value="item.id" :key="item.id"></el-option>
           </el-select>
 					</td>
 					<td>大步骤</td>
 					<td>
-            <el-select filterable v-model="ruleForm.step_key"  style="width:160px" @change="ruleForm.child_step_key = '';ruleForm.status = ''">
+            <el-select filterable v-model="parameterData.step_key"  style="width:160px" @change="parameterData.child_step_key = '';parameterData.status = ''">
               <el-option label="全部" value=""></el-option>
             <el-option v-for="item in databStepList" :label="item.display" :value="item.value" :key="item.value"></el-option>
           </el-select>
@@ -28,14 +28,14 @@
         <tr>
 					<td>小步骤</td>
 					<td>
-            <el-select filterable v-model="ruleForm.child_step_key"  style="width:160px" @change="ruleForm.status = ''">
+            <el-select filterable v-model="parameterData.child_step_key"  style="width:160px" @change="parameterData.status = ''">
               <el-option label="全部" value=""></el-option>
             <el-option v-for="item in databSubStepList" :label="item.display" :value="item.value" :key="item.value"></el-option>
           </el-select>
 					</td>
 					<td>小步骤状态</td>
 					<td>
-            <el-select filterable v-model="ruleForm.status"  style="width:160px" >
+            <el-select filterable v-model="parameterData.status"  style="width:160px" >
               <el-option label="全部" value=""></el-option>
             <el-option v-for="item in databSubStepListStatus" :label="item.display" :value="item.value" :key="item.value"></el-option>
           </el-select>
@@ -46,7 +46,7 @@
 					<td>认领日期范围</td>
 					<td>
             <el-date-picker style="width:160px"
-              v-model="ruleForm.claim_time_after"
+              v-model="parameterData.claim_time_after"
               type="date"
               value-format="yyyy-MM-dd">
             </el-date-picker>
@@ -54,7 +54,7 @@
 					<td>至</td>
 					<td>
             <el-date-picker style="width:160px"
-              v-model="ruleForm.claim_time_before"
+              v-model="parameterData.claim_time_before"
               type="date"
               value-format="yyyy-MM-dd">
             </el-date-picker>
@@ -101,10 +101,10 @@
 
 
       </table>
-      <el-button type="success" size="mini" @click="">认领新任务</el-button>
+      <el-button type="success" size="mini" @click="claimTask()">认领新任务</el-button>
       <el-button type="success" size="mini" @click="">批量修改状态</el-button>
       排序：
-      <el-select filterable v-model="sort_sort"  style="width:160px" @change="ruleForm.child_step_key = '';ruleForm.status = ''">
+      <el-select filterable v-model="sort_sort"  style="width:160px" @change="parameterData.child_step_key = '';parameterData.status = ''">
           <el-option label="认领时间" value="start_time"></el-option>
           <el-option label="结束时间" value="end_time"></el-option>
           <el-option label="大步骤顺序" value="step"></el-option>
@@ -113,7 +113,7 @@
           <el-option label="小步骤状态" value="child_step_status"></el-option>
       </el-select>
 
-      <el-select filterable v-model="sort_pre"  style="width:160px" @change="ruleForm.child_step_key = '';ruleForm.status = ''">
+      <el-select filterable v-model="sort_pre"  style="width:160px" @change="parameterData.child_step_key = '';parameterData.status = ''">
           <el-option label="从大到小" value=""></el-option>
           <el-option label="从小到大" value="-"></el-option>
 
@@ -181,16 +181,109 @@
           <template slot-scope="scope">
             {{scope.row.previous_child_step_file?scope.row.previous_child_step_file.child_step_name_display:'无前小步骤'}}   {{scope.row.previous_child_step_file?scope.row.previous_child_step_file.manager_name:''}}
             {{scope.row.next_child_step_file?scope.row.next_child_step_file.child_step_name_display:'无后小步骤'}} {{scope.row.next_child_step_file?scope.row.next_child_step_file.manager_name:''}}
-
-
-
           </template>
         </el-table-column>
 
 
       </el-table>
 		</el-card>
+      <!-- 认领 dialog -->
+      <el-dialog title="认领新任务" :visible.sync=" createTask.dialogVisible " width="650px">
+        <el-form :model=" ruleForm "  ref="ruleForm" label-width="140px" class="demo-ruleForm"
+            style="width: 600px">
+            <el-form-item label="批次" >
+              <el-select filterable  v-model="ruleForm.data_batches"  @change="ruleForm.step_key = '';ruleForm.child_step_key = '';claimable_stepslist()">
+                <el-option v-for="item in claimableData.batchesList" :label="item.id+'-'+item.name" :key="item.id" :value="item.id"> </el-option>
+              </el-select>
+            </el-form-item>
+            <el-form-item label="大步骤" >
+              <el-select filterable  v-model="ruleForm.step_key"  @change="ruleForm.child_step_key = '';claimable_substepList()">
+                <el-option v-for="item in claimableData.stepList" :label="item.display" :value="item.value" :key="item.value"></el-option>
+              </el-select>
+            </el-form-item>
+            <el-form-item label="小步骤" >
+              <el-select filterable  v-model="ruleForm.child_step_key" @change="claimable_TaskDetail()">
+                <el-option v-for="item in claimableData.subStepList" :label="item.display" :value="item.value" :key="item.value"></el-option>
+              </el-select>
+            </el-form-item>
+            <el-form-item label="认领类型" >
+              <el-select filterable  v-model="ruleForm.claim_type">
+                <el-option label="文件" value="file"></el-option>
+                <el-option label="trip" value="trip"></el-option>
+              </el-select>
+            </el-form-item>
+            <el-form-item label="认领人" >
+              <el-input style="width:200px" disabled v-model="user"></el-input>
+            </el-form-item>
 
+            <!-- <el-form-item label="认领数量" id="rlsl">
+                <el-input style="width:200px"  v-model="ruleForm.dir_name_en"></el-input>
+                剩余：
+                <span v-if="ruleForm.claim_type=='file'"> {{pageData.file_nums}}</span>
+                <span v-if="ruleForm.claim_type=='trip'"> {{pageData.trip_nums}}</span>
+              </el-form-item>
+
+              <el-form-item label="交接人" id="jjr">
+                <el-select
+                  v-model=" ruleForm.manager_id "
+                  filterable
+                  remote
+                  placeholder="请输入邮箱"
+                  :remote-method=" searchUser ">
+                  <el-option
+                    v-for="  item   in   user_options  "
+                    :key=" item.id "
+                    :label=" item.name "
+                    :value=" item.id ">
+                  </el-option>
+                </el-select>
+              </el-form-item> -->
+
+
+
+
+
+
+            <el-form-item label="认领数量" >
+              <el-input :disabled="ruleForm.claim_method=='handover'" style="width:200px"  v-model="ruleForm.claim_number"></el-input>
+
+              <el-radio  id="rlsl" v-model="ruleForm.claim_method" label="number">
+                <span class="hidden-text">number</span>
+                </el-radio>
+
+                <span id="sy">
+              剩余：<span v-if="ruleForm.claim_type=='file'"> {{pageData.file_nums}}</span>
+                <span v-if="ruleForm.claim_type=='trip'"> {{pageData.trip_nums}}</span>
+
+            </span>
+            </el-form-item>
+
+            <el-form-item label="交接人">
+              <el-select
+                :disabled="ruleForm.claim_method=='number'"
+                v-model=" ruleForm.handover_id "
+                filterable
+                remote
+                placeholder="请输入邮箱"
+                :remote-method=" searchUser ">
+                <el-option
+                  v-for="  item   in   user_options  "
+                  :key=" item.id "
+                  :label=" item.name "
+                  :value=" item.id ">
+                </el-option>
+              </el-select>
+              <el-radio  id="jjr" v-model="ruleForm.claim_method" label="handover">
+                <span class="hidden-text" >handover</span>
+              </el-radio>
+            </el-form-item>
+        </el-form>
+        <!-- 表单结束 -->
+        <span slot="footer" class="dialog-footer">
+          <el-button @click=" cancelsub() ">取 消</el-button>
+          <el-button type="primary" @click=" submitForm('ruleForm') ">确 定</el-button>
+        </span>
+      </el-dialog>
 	</div>
 </template>
 
@@ -205,7 +298,15 @@ import {
   patchGetStep,
   patchGetSubStep,
   patchGetSubStepStatus,
-  statistics_info
+  // statistics_info,
+  get_user,
+
+  claimable_steps,
+  claimable_child_steps,
+  claimable_tasks,
+  claim_task,
+  update_status_claim_task,
+
 } from "@/api/labeling_ldp.js";
 export default {
   components:{
@@ -216,9 +317,35 @@ export default {
   },
   data(){
     return{
+      // 编辑模块
+      createTask: {
+        dialogVisible: false,//新建
+      },
+      ruleForm:{ //认领选中
+        // data_batches:'',//批次ID
+        // step_key:"",//大步骤
+        // child_step_key:"",//小步骤
+        claim_type:"file",
+        claim_method:"number",
+        // claim_number:"",
+        // handover_id:"",
+      },
+      user:'',
+      claimableData:{//认领数据
+        batchesList:[],
+        stepList:[],
+        subStepList:[],
+
+      },
+      pageData:{
+          file_nums:'',
+          trip_nums:''
+      },
+      option:'num',
+      user_options:[],
       errData:{},
       tableData:[],
-      ruleForm:{
+      parameterData:{
         data_batches_id:'',//批次ID
         step_key:"",//大步骤
         child_step_key:"",//小步骤
@@ -228,10 +355,14 @@ export default {
         status_type:"",//状态性质
         sort:'start_time'
       },
+
       sort_sort:'start_time',
       sort_pre:'',
       checkList:[],
-      databatchesData_batches:[],
+
+      databatchesData_batches:[],//页面显示批次
+
+
       databStepList:[],
       databSubStepList:[],
       databSubStepStatusList:[],
@@ -262,7 +393,47 @@ export default {
       // }
     },
 
-    'ruleForm.claim_time_after': {
+    // 'ruleForm.data_batches': {//可认领批次
+    //   handler(new_val, old_val) {
+    //     console.log(new_val, old_val,'data_batches');
+    //     if (new_val == old_val) {
+    //       return
+    //     }
+    //     // this.ruleForm.step_key = ''
+    //     // this.ruleForm.step_key = "111";
+    //     this.pageData={}
+    //     this.claimable_stepslist()//获取大步骤
+
+
+    //   }
+    // },
+    // //大步骤
+    // 'ruleForm.step_key': {
+    //   handler(new_val, old_val) {
+    //     console.log(new_val, old_val,'step_key');
+    //     if (new_val == old_val) {
+    //       return
+    //     }
+    //     this.pageData={}
+
+    //     // this.ruleForm.child_step_key = ''
+    //     this.claimable_substepList()//获取小步骤
+    //   }
+    // },
+    // 'ruleForm.child_step_key': {
+    //   handler(new_val, old_val) {
+    //     console.log(new_val, old_val,'child_step_key');
+    //     if (new_val == old_val) {
+    //       return
+    //     }
+    //     this.claimable_TaskDetail()//获取task
+
+    //     // this.get_substepListStatus()
+    //     // this.getList()
+    //   }
+    // },
+
+    'parameterData.claim_time_after': {
       handler(new_val, old_val) {
         if (new_val == old_val) {
           return
@@ -272,7 +443,7 @@ export default {
 
       }
     },
-    'ruleForm.claim_time_before': {
+    'parameterData.claim_time_before': {
       handler(new_val, old_val) {
         if (new_val == old_val) {
           return
@@ -284,7 +455,10 @@ export default {
     },
 
 
-    'ruleForm.data_batches_id': {
+
+
+
+    'parameterData.data_batches_id': {
       handler(new_val, old_val) {
         if (new_val == old_val) {
           return
@@ -297,7 +471,7 @@ export default {
       }
     },
     //大步骤
-    'ruleForm.step_key': {
+    'parameterData.step_key': {
       handler(new_val, old_val) {
         if (new_val == old_val) {
           return
@@ -306,7 +480,7 @@ export default {
         this.getList()
       }
     },
-    'ruleForm.child_step_key': {
+    'parameterData.child_step_key': {
       handler(new_val, old_val) {
         if (new_val == old_val) {
           return
@@ -315,7 +489,7 @@ export default {
         this.getList()
       }
     },
-    'ruleForm.status': {
+    'parameterData.status': {
       handler(new_val, old_val) {
         if (new_val == old_val) {
           return
@@ -327,19 +501,19 @@ export default {
     'checkList': {
       handler(new_val, old_val) {
         console.log(new_val);
-        this.ruleForm.status_type =this.checkList.join(',');
+        this.parameterData.status_type =this.checkList.join(',');
         this.getList()
       }
     },
     'sort_sort': {
       handler(new_val, old_val) {
-        this.ruleForm.sort =this.sort_pre+this.sort_sort
+        this.parameterData.sort =this.sort_pre+this.sort_sort
         this.getList()
       }
     },
     'sort_pre': {
       handler(new_val, old_val) {
-        this.ruleForm.sort =this.sort_pre+this.sort_sort
+        this.parameterData.sort =this.sort_pre+this.sort_sort
         this.getList()
       }
     },
@@ -355,7 +529,9 @@ export default {
     this.setTime()
 
 
-    this.get_statistics_info()
+    // this.get_statistics_info()
+
+    this.user = this.getCookie('account')
 
 
 
@@ -363,25 +539,140 @@ export default {
   mounted() {
 
     this.getList()
+
+    this.searchUser()
+    // this.ruleForm.claim_method = 'number'
+
   },
   methods:{
-    get_statistics_info(){
+    // 编辑模块
+    submitForm(formName) {
+      this.$refs[formName].validate(valid => {
+        if (valid) {
+             //认领任务
+          claim_task(this.ruleForm)
+            .then(res => {
+              this.$message({
+                message: '成功',
+                type: 'success'
+              });
+              // 刷新列表页
+              this.createTask.dialogVisible = false;
+              // this.getList()
+              // this.closeDialog('ruleForm')
+              // this.getpreject()
+            })
+            .catch(err => {
+              this.$message({
+                message: err.error_message,
+                type: 'error'
+              });
 
-      statistics_info({
-      }).then(res => {
-        // this.databStepList = res.results
-        this.statistics_infoData = res
-        console.log(res,'statistics_info')
+              console.log(err);
+              // this.getList()
+            });
+        } else {
+          console.log("error submit!!");
+          return false;
+        }
+      });
+    },
+
+
+
+    searchUser(email){
+      get_user({'email':email}).then(res => {
+        console.log(res,'user');
+        this.user_options = res.data
 
       }).catch(err => {
         console.log(err)
       })
     },
+    cancelsub(){
+        this.createTask.dialogVisible = false
+      },
+    claimTask() {
+      // 编辑  写入数据
+      this.createTask.dialogVisible = true
+      this.claimable_databatches()
+    },
+    // get_statistics_info(){
+
+    //   statistics_info({
+    //   }).then(res => {
+    //     // this.databStepList = res.results
+    //     this.statistics_infoData = res
+    //     console.log(res,'statistics_info')
+
+    //   }).catch(err => {
+    //     console.log(err)
+    //   })
+    // },
     // patchGetSubStepStatus
+
+    // 认领
+        // /api/ld_labeling/my_tasks/claimable_child_steps/
+    //  可认领批次
+    claimable_databatches() {
+      databatches({'sort':'-id','status':'Created,Processing,Refuse'}).then(res => {
+        this.claimableData.batchesList = res.results
+
+      }).catch(err => {
+        console.log(err)
+      })
+    },
+    claimable_stepslist() {
+      if (!this.ruleForm.data_batches) {
+        return
+      }
+      claimable_steps({'data_batches_id':this.ruleForm.data_batches}).then(res => {
+        this.claimableData.stepList = res.results
+        // this.ruleForm.step_key = ''
+      }).catch(err => {
+        console.log(err)
+      })
+    },
+    claimable_substepList(){
+      if (!this.ruleForm.data_batches||!this.ruleForm.step_key) {
+        console.log('claimable_substepList');
+        return
+      }
+      claimable_child_steps({
+        'data_batches_id':this.ruleForm.data_batches,
+        'step_key':this.ruleForm.step_key
+      }).then(res => {
+        this.claimableData.subStepList = res.results
+        console.log(this.claimableData.subStepList,'substep')
+
+      }).catch(err => {
+        console.log(err)
+      })
+    },
+    claimable_TaskDetail(){
+      if (!this.ruleForm.data_batches||!this.ruleForm.step_key||!this.ruleForm.child_step_key) {
+        console.log('claimable_TaskDetail');
+        return
+      }
+      claimable_tasks({
+        'data_batches_id':this.ruleForm.data_batches,
+        'step_key':this.ruleForm.step_key,
+        'child_step_key':this.ruleForm.child_step_key,
+
+      }).then(res => {
+        this.pageData = res
+
+
+      }).catch(err => {
+        console.log(err)
+      })
+    },
+
+    // 认领结束
 
     get_stepList(){
       patchGetStep({
-        'id':this.ruleForm.data_batches_id
+        'id':this.parameterData.data_batches_id
       }).then(res => {
         this.databStepList = res.results
 
@@ -393,8 +684,8 @@ export default {
     },
     get_substepList(){
       patchGetSubStep({
-        'id':this.ruleForm.data_batches_id,
-        'step_key':this.ruleForm.step_key
+        'id':this.parameterData.data_batches_id,
+        'step_key':this.parameterData.step_key
       }).then(res => {
         this.databSubStepList = res.results
 
@@ -406,9 +697,9 @@ export default {
     },
     get_substepListStatus(){
       patchGetSubStepStatus({
-        'id':this.ruleForm.data_batches_id,
-        'step_key':this.ruleForm.step_key,
-        'child_step_key':this.ruleForm.child_step_key,
+        'id':this.parameterData.data_batches_id,
+        'step_key':this.parameterData.step_key,
+        'child_step_key':this.parameterData.child_step_key,
       }).then(res => {
         this.databSubStepListStatus = res.results
 
@@ -418,6 +709,7 @@ export default {
         console.log(err)
       })
     },
+
     get_status_type(){
       databatches_enums().then(res => {
         this.databatches_enumsData = res.status.choices
@@ -467,10 +759,14 @@ export default {
       })
     },
 
+
+
     getList(){
-      my_tasks(this.ruleForm).then(res=>{
+      my_tasks(this.parameterData).then(res=>{
         console.log( this.tableData,'my_tasks');
-        this.tableData = JSON.parse(JSON.stringify(res.results));
+
+        this.tableData = JSON.parse(JSON.stringify(res.results?res.results.task_list:[]));
+        this.statistics_infoData = res.results.statistics_info
 
 
 
@@ -489,8 +785,8 @@ export default {
       const thirtyOneDaysAgoString = thirtyOneDaysAgo.toISOString().split('T')[0];
 
       // 将 31 天前的日期作为认领日期范围的开始时间，当前日期作为结束时间
-      this.ruleForm.claim_time_after = thirtyOneDaysAgoString;
-      this.ruleForm.claim_time_before = currentDateString;
+      this.parameterData.claim_time_after = thirtyOneDaysAgoString;
+      this.parameterData.claim_time_before = currentDateString;
     },
     // http://localhost:1024/labelingPlatform/substepDetail/13
     goDetail_ErrorDetai(row) {
@@ -513,6 +809,27 @@ export default {
       }
 
     },
+
+    getCookie(name) {
+    // const myCookie = getCookie('account');
+
+    // 将 Cookie 字符串拆分为键值对数组
+      const cookies = document.cookie.split(';');
+
+      // 遍历数组查找指定名称的 Cookie
+      for (let i = 0; i < cookies.length; i++) {
+        const cookie = cookies[i].trim();
+
+        // 判断 Cookie 名称是否匹配
+        if (cookie.startsWith(name + '=')) {
+          // 返回 Cookie 值
+          return cookie.substring(name.length + 1);
+        }
+      }
+
+      // 如果未找到匹配的 Cookie，则返回空字符串
+      return '';
+    }
   }
 }
 </script>
@@ -659,5 +976,30 @@ td:nth-child(odd) {
 .align-left {
 	text-align: left; /* 左对齐 */
 }
+
+
+#erg{
+  position: relative;
+  top:25px;
+  left:30px
+}
+#rlsl,#jjr{
+  position: relative;
+  /* top:-28px; */
+  left:-300px
+}
+
+.hidden-text {
+  display: none;
+}
+#sy{
+  position: relative;
+    top: 0px;
+    left: -45px;
+}
 </style>
+
+
+
+
 
