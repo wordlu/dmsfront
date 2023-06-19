@@ -208,7 +208,13 @@ export function put_child_step(data){
   })
 }
 
-
+// 获取所有空间域
+export function agent_zone_list() {
+  return request({
+    url: `/api/ld_labeling/agent_zone/`,
+    method: 'GET',
+  })
+}
 
 // 下载批次
 export function downLoad_batch(params){
