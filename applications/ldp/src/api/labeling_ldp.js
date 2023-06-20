@@ -216,6 +216,15 @@ export function agent_zone_list() {
   })
 }
 
+// 注册trip
+export function register_trip(data) {
+  return request({
+    url: `/api/ld_labeling/trip/register/`,
+    method: 'POST',
+    data
+  })
+}
+
 // 下载批次
 export function downLoad_batch(params){
   return request({

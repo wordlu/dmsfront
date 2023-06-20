@@ -187,7 +187,7 @@
       <el-button type="success" size="mini" @click="BatchDelivery_update_step_status()">批量编辑状态</el-button>
       <el-button type="primary" size="mini" @click="">导出跨Trip文件进度表</el-button>
         <!-- <br /> -->
-      <el-button type="danger" size="mini" @click="">注册</el-button>
+      <el-button type="danger" size="mini" @click="RegisterTrip()">注册</el-button>
 
       <!-- table -->
       <el-table ref="tripListData" :data="tripListData" tooltip-effect="dark" border style="width: 100%;margin-top:10px"  @selection-change="handleSelectionChange">
@@ -468,6 +468,26 @@
         </span>
     </el-dialog>
 
+    <!-- 注册trip -->
+    <el-dialog title="注册Trip" :visible.sync="RegistTrip_edit.dialogVisible" width="650px">
+        <el-form :model="regist_trip_ruleForm"  ref="regist_trip_ruleForm" label-width="120px" class="demo-ruleForm"
+            style="width: 600px">
+              <el-form-item label="区域" >
+                <el-select filterable v-model="regist_trip_ruleForm.zone_id" placeholder="请选择区域" style="width:160px">
+                  <el-option v-for="item in agent_zones"  :label="item.name" :value="item.id" :key="item.id"></el-option>
+                </el-select>
+              </el-form-item>
+
+              <el-form-item label="批次根目录" prop="batches_root_path">
+                <el-input v-model="regist_trip_ruleForm.batches_root_path"></el-input>
+              </el-form-item>
+        </el-form>
+        <span slot="footer" class="dialog-footer">
+          <el-button @click="regist_trip_cancelsub">取 消</el-button>
+          <el-button type="primary" @click="regist_trip_submitForm('regist_trip_ruleForm')">确 定</el-button>
+        </span>
+    </el-dialog>
+
   </div>
 </template>
 
@@ -486,7 +506,9 @@ import {
   issued_trips,
   update_step_status,
   step_status_list,
-  statistics_databatches
+  statistics_databatches,
+  agent_zone_list,
+  register_trip
 } from '@/api/labeling_ldp.js'
 
 // import { post_databatches } from '@/api/labeling_ldp'
@@ -516,7 +538,10 @@ export default {
       BatchDelivery_edit: {
         dialogVisible: false,
       },
-
+      //注册trip
+      RegistTrip_edit: {
+        dialogVisible: false,
+      },
       //编辑
       ruleForm: {
         // customer:'',
@@ -545,6 +570,12 @@ export default {
         ignore_child_step:false,
         status_update:currentDate.format('YYYY-MM-DD'), // 格式化日期为 "YYYY-MM-DD
       },
+      //注册trip
+      regist_trip_ruleForm: {
+        zone_id: null,
+        data_batches: null,
+        batches_root_path: null
+      },
 
       istop:true,//上半部分编辑
       customersData:[],
@@ -566,7 +597,8 @@ export default {
       step_status_list_for_dialog_for_trip: [],  // trip列表筛选用
       step_status_list_for_dialog: [],  // 批量编辑大步骤状态用
       companyListData:[],
-      multipleSelection:[]
+      multipleSelection: [],
+      agent_zones: []
 
     }
   },
@@ -591,6 +623,7 @@ export default {
     }
   },
   created() {
+    this.get_agent_zone_list()
     this.getCompanyList()
     this.get_customers()
     this.searchUser()
@@ -616,6 +649,15 @@ export default {
         this.companyListData = res.data
       }).catch(err=>{
         // alert(2)
+        console.log(err)
+      })
+    },
+    // 获取所有空间域下拉列表
+    get_agent_zone_list() {
+      agent_zone_list().then(res => {
+        console.log(res, 'agent_zone_list');
+        this.agent_zones = res.results;
+      }).catch(err => {
         console.log(err)
       })
     },
@@ -720,8 +762,9 @@ export default {
       this.BatchDelivery_edit.dialogVisible = false
 
     },
-
-
+    regist_trip_cancelsub() {
+      this.RegistTrip_edit.dialogVisible = false
+    },
 
     edit() {
       // 编辑  写入数据
@@ -756,6 +799,10 @@ export default {
       this.update_step_status_ruleForm.patches_id = this.patches_id||this.ruleForm.id
       this.update_step_status_ruleForm.trip_ids = this.multipleSelection
 
+    },
+    // 注册trip 按钮
+    RegisterTrip() {
+      this.RegistTrip_edit.dialogVisible = true
     },
     // 批量下发 提交
     BatchDelivery_submitForm(formName) {
@@ -863,6 +910,38 @@ export default {
 
               console.log(err);
               // this.getList()
+            });
+        } else {
+          console.log("error submit!!");
+          return false;
+        }
+      });
+    },
+    // 注册trip
+    regist_trip_submitForm(formName) {
+      this.$refs[formName].validate(valid => {
+        if (valid) {
+          this.regist_trip_ruleForm.data_batches = this.patches_id
+          console.log('this.regist_trip_ruleForm', this.regist_trip_ruleForm)
+          register_trip(this.regist_trip_ruleForm)
+            .then(res => {
+              this.$message({
+                message: '后台正在注册',
+                type: 'success'
+              });
+              this.RegistTrip_edit.dialogVisible = false;
+              this.regist_trip_ruleForm = {
+                zone_id: null,
+                data_batches: null,
+                batches_root_path: null
+              }
+            })
+            .catch(err => {
+              this.$message({
+                message: err.error_message,
+                type: 'error'
+              });
+              console.log(err);
             });
         } else {
           console.log("error submit!!");
