@@ -361,7 +361,7 @@
         <!-- 表单结束 -->
         <span slot="footer" class="dialog-footer">
           <el-button @click=" cancelsub ">取 消</el-button>
-          <el-button type="primary" @click=" submitFormJira('ruleFormEdit') ">确 定</el-button>
+          <el-button type="primary" @click=" submitForm('ruleFormEdit') ">确 定</el-button>
         </span>
       </el-dialog>
       <!-- 重读jira -->
