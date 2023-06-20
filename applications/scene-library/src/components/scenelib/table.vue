@@ -2,36 +2,45 @@
   <div class="dataSet_table">
     <el-table
       :data="tableData"
-      stripe
-      style="width: 100%;height: calc(100% - 70px);overflow: auto;">
+      stripe>
       <el-table-column
-        prop="name"
-        label="场景库名称">
+        prop="id"
+        label="场景库ID">
       </el-table-column>
       <el-table-column
+        prop="tag"
         label="标签">
         <template #default="scope">
-          <tags :icons="filterTags(scope.row.tags)" style="width:240px" />
+          <span>{{ scope.row.tag }}</span>
+          <!-- <tags style="width:240px" /> -->
+          <!-- <tags :icons="scope.row.tag" style="width:240px" /> -->
         </template>
       </el-table-column>
       <el-table-column
-        prop="start_time"
+        prop="time"
         label="时间">
+        <template #default="scope">
+          <span>{{ scope.row.startdate }} - {{ scope.row.enddate }}</span>
+        </template>
       </el-table-column>
       <el-table-column
         prop="duration"
-        label="持续时间">
+        label="持续时间"
+        width="100">
+        <template #default="scope">
+          <span>持续{{ getDuration(scope.row.startdate, scope.row.enddate) }}s</span>
+        </template>
       </el-table-column>
     </el-table>
 
     <div class="paging">
       <el-pagination
-        @size-change="handleSizeChange"
-        @current-change="handleCurrentChange"
-        :current-page.sync="currentPage"
-        :page-size="100"
+        v-model:current-page.sync="currentPage"
+        v-model:page-size="pageSize"
         layout="prev, pager, next, jumper"
-        :total="total">
+        :total="total"
+        @size-change="getList"
+        @current-change="getList">
       </el-pagination>
     </div>
   </div>
@@ -51,30 +60,20 @@ export default {
   data(){
     return{
       tableData:[],
-      currentPage:0,
+      currentPage: 1,
+      pageSize: 10,
       total:0,
-      activeRow:{},
       params:{
-        offset:0,
-        limit:10,
-        project:this.$route.params.id,
-        sort:'-created'
       }
     }
   },
   watch:{
-    reList(newVal){
-      this.getList()
-    },
+    // reList(newVal){
+    //   this.getList()
+    // },
     search:{
       handler(newVal){
-        let tags = []
-        newVal.icons.forEach(item => {
-          tags.push(item.id)
-        });
-        this.params.name = newVal.input
-        this.params.tags = tags.toString()
-        this.getList()
+        this.getFilterTags(newVal)
       },
       deep: true
     }
@@ -83,74 +82,39 @@ export default {
     this.getList()
   },
   methods: {
-    filterTags(tags){
-      let tagsArr = []
+    filterTags(tag){
       let iconsall = this.iconsall;
-      for(let i=0;i<tags.length;i++){
-        for(let j=0;j<iconsall.length;j++){
-          if(iconsall[j].id == tags[i]){
-            tagsArr.push(iconsall[j])
-          }
+      for(let j=0;j<iconsall.length;j++){
+        if(iconsall[j].id == tag){
+          return iconsall[j]
         }
       }
-      return tagsArr;
-    },  
-    getList(){
-      this.$api['findAll']('datasets',this.params).then(res=>{
+    },
+    getList(tags){
+      const query = {
+        offset: (this.currentPage - 1) * this.pageSize,
+        limit: this.pageSize,
+      }
+      if (tags) {
+        query.tags= tags
+      }
+      this.$api['findAll']('scenes', query).then(res=>{
         this.total = res.count
         this.tableData = res.data
       })
-      this.tableData = [{name: '场景库111111111',tags: ['LD70d056b6'], start_time: '2023-07-23 12:34:22', end_time: '2023-07-23 12:34:22', duration: '8s'}, ]
     },
-    handleSizeChange(val) {
-      console.log(`每页 ${val} 条`);
-    },
-    handleCurrentChange(val) {
-      this.params.offset = this.params.limit * (val - 1)
-      console.log(`当前页: ${val}`);
-    },
-    handleCommand(command) {
-      if(command == '数据详情'){
-        this.$router.push(`/dataShow/sceneView/${this.$route.params.id}`)
-      }else if(command == '删除'){
-        this.$api['removeitem']('datasets',this.activeRow.id).then(res=>{
-          this.getList()
-          this.$message({
-            message: `名称为 ${this.activeRow.name} 的数据集已被删除`,
-            type: 'success'
-          });
-        })
-      }
+    getFilterTags(icons) {
+      const tags = icons.map(item => item.id).join(',')
+      this.getList(tags)
     },
     toDataInfo(row){
       console.log(row,'toDataInfo')
     },
-    handleClick(e){
-      this.activeRow = e
-    },
-    byteToTB(e){
-        let byte = e
-        if(byte > 0){
-            let kb = byte / 1024
-            if(kb >= 1024){
-                let mb = kb / 1024
-                if(mb >= 1024){
-                    let gb = mb / 1024
-                    if(gb >= 1024){
-                      let tb = gb / 1024
-                      return tb.toFixed(1) + 'TB'
-                    }else{
-                      return gb = gb.toFixed(1)+'GB'
-                    }
-                }else{
-                    return mb = mb.toFixed(1)+'MB'
-                }
-            }else{
-                return kb = kb.toFixed(1)+'KB'
-            }
-        }else{
-            return '0KB'
-        }
+    // 获取持续时间
+    getDuration(start, end) {
+      const start_s = new Date(start).getTime()
+      const end_s = new Date(end).getTime()
+      return Math.floor((end_s - start_s) / 1000)
     },
   },
 }

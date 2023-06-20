@@ -101,7 +101,7 @@ export default {
       }
     }
   }
-  #Appmicro,#__qiankun_microapp_wrapper_for_project__{
+  #Appmicro,#__qiankun_microapp_wrapper_for_project__,#__qiankun_microapp_wrapper_for_scene_library__{
     width: 100%;
     height: calc(100% - 130px);
   }

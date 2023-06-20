@@ -1,22 +1,26 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import Layout from '@/layout/index.vue'
+import layout from '@/layout/index.vue'
+import scenelist from '@/views/scene/list.vue'
 
-const router = createRouter({
-  history: createWebHistory(),
-  routes: [
-    {
-      path: '/',
-      name: 'home',
-      component: Layout,
-      redirect: '/sceneLibList',
-    },
-    {
-      path: '/sceneLibList',
-      name: 'sceneLibList',
-      component: () => import('@/views/scene/list.vue')
-    }
-  ]
+const routerHistory = createWebHistory()
+
+const routes = [
+  {
+    path: '/sceneLibrary',
+    component: layout,
+    children:[
+      {
+        path: 'sceneLibList',
+        name: 'sceneLibList',
+        component: scenelist
+      },
+    ]
+  },
+]
+
+const router = new createRouter({
+  history: routerHistory,
+  routes
 })
-console.log(router)
 
 export default router

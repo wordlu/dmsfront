@@ -12,17 +12,17 @@
       <!-- 筛选按钮 -->
       <filterTagsVue 
         :showFilterContent="showFilterContent" 
-        :oneClearTag="oneClearTag" 
         :icons="searchIcons"
+        @seticons="setIcons"
         @setAllTags="setAllTags"
         @reFilter="reFilter"
         @setShowFilterContent="setShowFilterContent" />
-      <tagsVue :icons="searchIcons" @clearTag="clearTag"/>
+      <tagsVue :icons="searchIcons" @clear-tag="clearTag"/>
     </div>
 
     <!-- 列表 -->
     <div class="table_list">
-      <dataSetTable :reList="reList" :iconsall="iconsall" :search="search" />
+      <dataSetTable :reList="reList" :iconsall="iconsall" :search="searchIcons" />
     </div>
 
 
@@ -38,11 +38,18 @@ import dataSetTable from '@/components/scenelib/table.vue'
 const searchIcons = ref([])
 const iconsall = ref([])
 const showFilterContent = ref(false)
-const oneClearTag = ref({})
 const reList = ref(0)
 
-console.log('scene-library')
-
+function setIcons(tag) {
+  const icons = searchIcons.value
+  const _index = icons.findIndex(i => i.name === tag.name)
+  if (_index > -1) {
+    icons.splice(_index, 1)
+  } else {
+    icons.push(tag)
+  }
+  searchIcons.value = icons
+}
 function setAllTags(tags) {
   iconsall.value = tags
 }
@@ -52,13 +59,16 @@ function setShowFilterContent(bool) {
 }
 
 
-function clearTag(item) {
-  oneClearTag.value = {}
-  oneClearTag.value = item
+function clearTag(name) {
+  const icons = searchIcons.value
+  const _index = icons.findIndex(i => i.name === name)
+  icons.splice(_index, 1)
+  searchIcons.value = icons
 }
 
 function reFilter() {
   searchIcons.value = []
+  // this.reList++
 }
 </script>
 

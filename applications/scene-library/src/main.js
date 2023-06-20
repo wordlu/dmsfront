@@ -6,7 +6,6 @@ import routers from './router'
 import ElementPlus from 'element-plus'
 import 'element-plus/theme-chalk/index.css'
 
-console.log(1321321323213)
 let instance = null
 let router = null
 function render(props) {
@@ -18,16 +17,16 @@ function render(props) {
 }
 
 if (window.__POWERED_BY_QIANKUN__) { // 动态添加publicPath
+  // eslint-disable-next-line no-undef
   __webpack_public_path__ = window.__INJECTED_PUBLIC_PATH_BY_QIANKUN__;
 }
-console.log(window.__POWERED_BY_QIANKUN__)
 if (!window.__POWERED_BY_QIANKUN__) { // 默认独立运行
   render();
 }
 
 export async function bootstrap(props) {
   console.log('[vue] vue app bootstraped');
-};
+}
 
 // to do
 export async function mount(props) {

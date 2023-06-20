@@ -64,7 +64,7 @@ export default {
           ]
         },{
           name:"App（场景库）",
-          path:``,
+          path:`/sceneLibrary/sceneLibList/${this.$route.params.id}`,
           iconClass:'',
           openlevel:false,
           isShow:false

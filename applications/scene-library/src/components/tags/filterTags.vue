@@ -11,13 +11,17 @@
       <div class="filter-bar">
         <el-autocomplete
           placeholder="搜索标签"
-          prefix-icon="el-icon-search"
           style="height:32px;width:208px"
           :fetch-suggestions="querySearchAsync"
           clearable
           @select="handleSelect"
           @clear="showAllTags"
           v-model="input">
+          <template #prefix>
+            <el-icon class="el-input__icon">
+              <search />
+            </el-icon>
+          </template>
         </el-autocomplete>
 
         <button class="refilter-btn" type='button' @click="reFilter">
@@ -27,7 +31,7 @@
 
       <div class="filter-icons">
         <el-tooltip class="item" v-for="(item,index) in restaurants" :key="index" effect="dark" :content="item.name" placement="bottom">
-          <el-badge :value="item.hasItem?'已选':''" class="item" type="primary">
+          <el-badge :value="icons.findIndex(i=>i.name === item.name) > -1 ? '已选' : '' " class="item" type="primary">
             <span @click="seticons(item)" :key="index" class="icon-item" :style="{'background':item.color}" >
               <svg-icon
                 icon-class="dataSetListClear_day" 
@@ -42,111 +46,56 @@
   </div>
 </template>
 
-<script setup>
-import { onMounted, ref } from 'vue';
-
-
-const props = defineProps({
-  showFilterContent: Boolean
-})
-const emits = defineEmits(['setAllTags'])
-const input = ref('')
-const restaurants = ref([])
-const icons_all = ref([])
-
-onMounted(()=> {
-  getIcons()
-})
-
-  // watch:{
-  //   reAllTags(newVal){
-  //     this.getIcons()
-  //   },
-  //   oneClearTag:{
-  //     handler(newVal){
-  //       for(let i=0;i<this.restaurants.length;i++){
-  //         if(newVal.name == this.restaurants[i].name){
-  //           this.$set(this.restaurants[i],'hasItem',null)
-  //         }
-  //       }
-
-  //       for(let i=0;i<this.icons_all.length;i++){
-  //         if(newVal.name == this.icons_all[i].name){
-  //           delete this.icons_all[i].hasItem
-  //         }
-  //       }
-  //     },
-  //     deep: true
-  //   }
-  // },
-    function getIcons() {
-      // this.$api['findAll']('tags',{project:this.$route.params.id}).then(res=>{
-      //   this.icons_all = res.data
-      //   this.$emit('setAllTags',this.icons_all)
-      //   this.setIconsAllStatus()
-      //   this.restaurants = JSON.parse(JSON.stringify(this.icons_all))
-      // })
+<script>
+import { Search } from '@element-plus/icons-vue'
+export default {
+  props:{
+    showFilterContent:Boolean,
+    icons:Array,
+  },
+  components: { Search },
+  data(){
+    return{
+      input:'',
+      restaurants: [],
+      icons_all:[],
     }
-    function setIconsAllStatus(){
-      let arr = this.icons.filter((item)=>{
-        return item.hasItem == true
+  }, 
+  created(){
+    this.getIcons()
+  },
+  mounted(){
+    
+  },
+  methods:{
+    getIcons(){
+      this.$api['findAll']('tags').then(res=>{
+        this.icons_all = res.data
+        this.$emit('setAllTags',this.icons_all)
+        this.restaurants = JSON.parse(JSON.stringify(this.icons_all))
       })
-      for(let i=0;i<arr.length;i++){
-        for(let j=0;j<this.icons_all.length;j++){
-          if(arr[i].hasItem && this.icons_all[j].name == arr[i].name ){
-            this.$set(this.icons_all[j],'hasItem',true)
-          }
-        }
-      }
-    }
-    function reFilter(){
+    },
+    
+    reFilter(){
       this.input=''
-      emit('reFilter')
+      this.$emit('reFilter')
       this.restaurants = JSON.parse(JSON.stringify(this.icons_all))
-    }
-    function showAllTags(){
-      let icons_all = JSON.parse(JSON.stringify(this.icons_all))
-      this.restaurants = []
-
-      for(let i=0;i<icons_all.length;i++){
-        let hasItem = false;
-        for(let j=0;j<this.icons.length;j++){
-          if(icons_all[i].name == this.icons[j].name && this.icons[j].hasItem){
-            hasItem = true
-            this.restaurants.push(JSON.parse(JSON.stringify(this.icons[j])))
-          }
-        }
-
-        if(!hasItem){
-          this.restaurants.push(icons_all[i])
-        }
-      }
-    }
-    function seticons(item){
-      let c_item = JSON.parse(JSON.stringify(item))
-      let arr = this.icons.filter((i)=>{
-        return i.name == c_item.name
-      })
-      
-      if(arr.length == 0 ){
-        this.$set(c_item,'hasItem',true)
-        this.icons.push(c_item)
-
-        for(let i=0;i<this.restaurants.length;i++){
-          if(this.restaurants[i].name == c_item.name){
-            this.$set(this.restaurants[i],'hasItem',true)
-          }
-        }
-      }
-    }
-    function openFilterContent(){
-      if(props.showFilterContent){
-        emits('setShowFilterContent',false)
+    },
+    showAllTags(){
+      this.restaurants = this.icons_all
+    },
+    // 设置标签是否选择
+    seticons(item){
+      this.$emit('seticons', item)
+    },
+    openFilterContent(){
+      if(this.showFilterContent){
+        this.$emit('setShowFilterContent',false)
       }else{
-        emits('setShowFilterContent',true)
+        this.$emit('setShowFilterContent',true)
       }
-    }
-    function querySearchAsync(queryString, cb) {
+    },
+    querySearchAsync(queryString, cb) {
       var restaurants = JSON.parse(JSON.stringify(this.icons_all));
 
       restaurants.forEach(item => {
@@ -156,13 +105,13 @@ onMounted(()=> {
       var results = queryString ? restaurants.filter(this.createStateFilter(queryString)) : restaurants;
       clearTimeout(this.timeout);
       cb(results);
-    }
-    function createStateFilter(queryString) {
+    },
+    createStateFilter(queryString) {
       return (state) => {
         return (state.name.toLowerCase().indexOf(queryString.toLowerCase()) === 0);
       };
-    }
-    function handleSelect(item) {
+    },
+    handleSelect(item) {
       let hasTag = false;
       for(let i=0;i<this.icons.length;i++){
         if(this.icons[i].name == item.name){
@@ -174,6 +123,9 @@ onMounted(()=> {
         this.restaurants = [JSON.parse(JSON.stringify(item))]
       }
     }
+  }
+}
+
 </script>
 
 <style lang="scss">
@@ -213,7 +165,7 @@ onMounted(()=> {
     box-shadow: 0px 0px 1px rgba(0, 0, 0, 0.04), 0px 8px 16px rgba(0, 0, 0, 0.08);
     border-radius: 8px;
     padding: 16px 12px 0px 0px;
-    z-index: 1;
+    z-index: 10;
     .filter-bar{
       display: flex;
       margin-left: 12px;

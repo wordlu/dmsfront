@@ -8,9 +8,9 @@
           <!-- 分割线 -->
           <p class="split-line"  :class="{'hide': index === 0}"></p>
           <p class="params-item-name">{{ val.name }}</p>
-          <div v-for="(p_val, p_key, p_index) in val.params" :key="p_val" :class="{'pt-4': p_index !== 0}">
+          <div v-for="(p_val, p_key, p_index) in val.params" :key="p_key" :class="{'pt-4': p_index !== 0}">
             <p class="params-item-key">{{ p_key }}</p>
-            <el-input class="params-item-key-val" v-model="val.params[p_key]" >{{ key }}</el-input>
+            <el-input class="params-item-key-val" v-model="val.params[p_key]" />
           </div>
         </div>
       </div>
@@ -38,11 +38,7 @@ export default {
   },
   data() {
     return {
-      params: [
-        {name: '算法一', key: 'default key', placeholder: 'default placeholder'}, 
-        {name: '算法二', key: 'default key', placeholder: 'default placeholder'}, 
-        {name: '算法三', key: 'default key', placeholder: 'default placeholder'}
-      ]
+      params: []
     }
   },
   created() {

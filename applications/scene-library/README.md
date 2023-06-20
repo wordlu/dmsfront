@@ -1,4 +1,4 @@
-# scene-library
+# sceneLibrary
 
 ## Project setup
 ```
