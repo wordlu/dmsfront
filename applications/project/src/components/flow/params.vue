@@ -50,12 +50,13 @@ export default {
   methods: {
     runClick() {
       this.$emit('run', this.params)
-      // this.$router.push(`/project/projectFlowHistory/12`)
     },
     stopClick() {
       this.$emit('stop')
+    },
+    toHistoryPage(){
+      this.$router.push(`/project/projectFlowHistory/${this.$route.params.id}`)
     }
-    
   },
   watch: {
     execParams(newVal) {

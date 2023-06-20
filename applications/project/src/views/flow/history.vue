@@ -2,7 +2,7 @@
   <div id="flowHistory">
     <div class="left">
       <div class="left-top">
-        <historyFlow />
+        <historyFlow :execution="execution" :showFlow="showFlow" />
       </div>
       <div class="resize" id="resize"></div>
       <div class="left-bot" id="bot-div">
@@ -20,7 +20,40 @@
     </div>
   </div>
 </template>
+<script setup>
+import { nextTick , onUpdated } from 'vue'
 
+onUpdated(()=>{
+  nextTick(()=>{
+    const resize = document.querySelector('#resize');
+    const botDiv = document.querySelector('#bot-div')
+    const pageH = document.documentElement.clientHeight
+    // 鼠标按下事件
+    resize.onmousedown = function (e) {
+      const startY = e.clientY;
+      resize.top = resize.offsetTop;
+      // 鼠标拖动事件
+      document.onmousemove = function (e) {
+        let height = pageH - e.clientY;
+        console.log(height)
+        if (height < 100) {
+          height = 100
+        }
+        botDiv.style.height = height + 'px'
+      };
+      // 鼠标松开事件
+      document.onmouseup = function (evt) {
+        document.onmousemove = null; 
+        document.onmouseup = null;
+        resize.releaseCapture && resize.releaseCapture();
+      };
+      resize.setCapture && resize.setCapture(); //该函数在属于当前线程的指定窗口里设置鼠标捕获
+      return false;
+    };
+  })
+})
+
+</script>
 <script>
 import historyList from '@/components/flow/historyList.vue';
 import algoDetail from '@/components/flow/algoDetail.vue'
@@ -41,22 +74,20 @@ export default {
         params: [{key: 'key1', placeholder: 'placeholder1'}, {key: 'key2', placeholder: 'placeholder2'}]
       },
       logData: '',
-      historyPage: -1, // 历史数据当前页码
+      historyPage: 0, // 历史数据当前页码
       historyloading: false, // 历史数据是否正在加载
       historyNomore: false, // 历史数据是否全部到底
       timer:null,
-      runids:[]
+      runids:[],
+      execution:'',
+      showFlow:false
     }
   },
   created() {
     this.flowId = this.$route.params.id
-    // this.getLog()
-    fetchFlowstatus().then(res=>{
-      console.log(res,'res 123456')
-    })
   },
   mounted() {
-    this.dragResize()
+    
   },
   methods: {
     getHistory(){
@@ -70,11 +101,14 @@ export default {
         const list = (res.data || []).map(i => i.attributes)
         this.historyData = this.historyData.concat(list)
         this.historyloading = false
+
+        this.execution = this.historyData[0]['_id']
         if (!res.data?.length) {
           this.historyNomore = true
         }
 
         this.polling()
+        this.showFlow = true
       })
     },
     getLog(item) {
@@ -138,6 +172,9 @@ export default {
         },3000)
       }
     }
+  },
+  beforeDestrioy(){
+    console.log('销毁前')
   }
 }
 </script>

@@ -55,7 +55,7 @@
 
       <div class="charts-item">
         <div class="chart-right">
-
+          
         </div>
 
         <div class="chart-left">
@@ -67,6 +67,7 @@
 </template>
 
 <script>
+import jsCookie from 'js-cookie'
 export default {
   data(){
     return{
@@ -82,19 +83,20 @@ export default {
           label:"连接器",
           Count:0
         }
-      ]
+      ],
+      flowId:null
     }
   },
   created(){
     this.getprojectInfo()
     this.getDataSet()
     this.getScripts()
-    this.getActions()
+    this.getConnectors()
   },
   methods:{
     toFlow(){
       this.$router.push({name:'projectFlow',params:{
-        id:this.$route.params.id
+        id:this.flowId
       }})
     },
     toPath(item){
@@ -106,7 +108,10 @@ export default {
     },
     getprojectInfo(){
       this.$api['findItem']('projects',this.$route.params.id).then(res=>{
+        console.log(res,'res')
         this.projectInfo = res.attributes
+        this.flowId = res.relationships.flow.data.id
+        jsCookie.set('flowId',res.relationships.flow.data.id)
       })
     },
     getDataSet(){
@@ -119,8 +124,8 @@ export default {
         this.statisticsList[1].Count = res.count
       })
     },
-    getActions(){
-      this.$api['findAll']('actions',{project:this.$route.params.id}).then(res=>{
+    getConnectors(){
+      this.$api['findAll']('connectors',{project:this.$route.params.id}).then(res=>{
         this.statisticsList[2].Count = res.count
       })
     }

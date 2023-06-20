@@ -10,10 +10,6 @@ const routerHistory = createWebHistory()
 
 const routes = [
   {
-    path: '/',
-    name: 'home',
-    component: layout,
-  },{
     path: '/project',
     component: layout,
     children:[

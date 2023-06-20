@@ -2,7 +2,7 @@
   <div class="history">
     <p class="title">历史数据</p>
     <!-- list列表 -->
-    <div class="list"  v-infinite-scroll="loadData" :infinite-scroll-disabled="loading || noMore">
+    <div class="list" v-infinite-scroll="loadData" :infinite-scroll-disabled="loading || noMore" v-if="!isShow">
       <div class="list-item" v-for="item in data" :key="item.id" :class="{ 'selected': selectedId === item._id }"  @click="itemClick(item)">
         <!-- runId & 状态 -->
         <div class="list-item-line">
@@ -48,17 +48,20 @@ export default {
       'success': '已通过',
     }
     return {
-      selectedId: ''
+      selectedId: '',
+      isShow:false
     }
   },
   methods: {
     itemClick(item) {
       this.selectedId = item._id
-      // this.$emit('item-click', item)
     },
     loadData() {
       this.$emit('loadMore')
     }
+  },
+  beforeUnmount(){
+    this.isShow = true
   }
 }
 </script>
@@ -66,6 +69,7 @@ export default {
 <style scoped lang="scss">
 .history {
   height: 100%;
+  overflow: hidden;
   font-family: 'PingFang SC';
   background-color: #ffffff;
   border-radius: 0 0 12px 12px;
