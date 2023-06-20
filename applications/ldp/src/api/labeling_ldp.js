@@ -499,5 +499,14 @@ export function update_status_claim_task(data){
 }
 
 
+//重读jira
+export function read_jira(data){
+  return request({
+    url: `/api/ld_labeling/child_step/${data.id}/read_jira`,
+    method: 'POST',
+    data
+  })
+}
+
 
 

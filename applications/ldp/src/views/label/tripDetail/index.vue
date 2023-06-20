@@ -221,7 +221,7 @@
       <el-button type="success" size="mini" @click="cxzc()">重新注册文件</el-button>
       <el-button type="danger" size="mini" @click="deleteFile()">删除文件</el-button>
       <el-button type="success" size="mini" @click="recheck_files()">重新检查文件</el-button>
-      <el-button type="success" size="mini" @click="">重读JIRA结果</el-button>
+      <el-button type="success" size="mini" @click="edit_jira()">重读JIRA结果</el-button>
       <el-button type="success" size="mini" @click="">批量改状态</el-button>
 
       <!-- table -->
@@ -271,7 +271,7 @@
                   <br/>
                 </span>
                 <span v-if="content_fiftter.other">
-                   
+
                   Jira：<span v-if="(scope.row.child_step[item.key] || {}).jira_link">
                       <el-link :href="scope.row.child_step[item.key].jira_link" target="_blank">{{ scope.row.child_step[item.key].jira_name }}</el-link>
                     </span><br/>
@@ -361,7 +361,28 @@
         <!-- 表单结束 -->
         <span slot="footer" class="dialog-footer">
           <el-button @click=" cancelsub ">取 消</el-button>
-          <el-button type="primary" @click=" submitForm('ruleFormEdit') ">确 定</el-button>
+          <el-button type="primary" @click=" submitFormJira('ruleFormEdit') ">确 定</el-button>
+        </span>
+      </el-dialog>
+      <!-- 重读jira -->
+      <el-dialog title="重读jira" :visible.sync=" createTask.jira " width="650px">
+        <el-form :model=" ruleFormJira "  ref="ruleFormJira" label-width="140px" class="demo-ruleForm"
+            style="width: 600px">
+            <el-form-item label="子任务" >
+              <el-select filterable  v-model="ruleFormJira.id">
+                <el-option v-for="item in ruleFormJiraSubstepDetail" :label="item.name_display" :value="item.id"></el-option>
+              </el-select>
+            </el-form-item>
+            <el-form-item label="Trip总任务URL" >
+              <el-input v-model=" ruleFormJira.jira_link "></el-input>
+            </el-form-item>
+
+
+        </el-form>
+        <!-- 表单结束 -->
+        <span slot="footer" class="dialog-footer">
+          <el-button @click=" cancelsubJira ">取 消</el-button>
+          <el-button type="primary" @click=" submitFormJira('ruleFormJira') ">确 定</el-button>
         </span>
       </el-dialog>
     <!--  -->
@@ -382,6 +403,7 @@ import { customers,databatches,projects,tripList,tripDetail,get_one_databatches_
   check_files,
   getCompanys,
   get_trip_status_list,
+  read_jira,
 } from '@/api/labeling_ldp.js'
 
 import moment from 'moment';
@@ -398,10 +420,17 @@ export default {
       // 编辑模块
       createTask: {
         dialogVisible: false,//新建
+        jira:false,//重读jira
       },
+      ruleFormJiraSubstepDetail:[],
       ruleFormEdit: {
         customer: '',
         issued_company: []
+      },
+      ruleFormJira:{
+        id:'',
+        jira_link:'',
+        "jira_link": "https://liangdao.atlassian.net/jira/software/projects/DLMC/boards/45?selectedIssue=DLMC-12906&text=LJ19537_20230421_013555_76-85"
       },
       user_options:[],
 
@@ -510,6 +539,34 @@ export default {
   //   }, 1000);
   // },
   methods: {
+    //重读jira 获取小步骤
+    jira_sub(){
+      // this.tripStepId  1549
+      substepDetail({'step_id':this.tripStepId,'categories':'background'}).then(res => {
+        this.ruleFormJiraSubstepDetail =JSON.parse(JSON.stringify(res.results));
+
+
+        this.ruleFormJira.id= this.ruleFormJiraSubstepDetail[0].id||'';
+        // console.log( this.ruleFormJira.id,' this.ruleFormJira.id');
+
+
+
+        console.log(res,'jira_sub');
+        // this.subStepConfigData = res.results
+        // this.subStepConfigData.forEach(item => {
+        //   this.$set(this.column_filter,item.key+'_'+item.id,true)
+        // })
+        // console.log('this.column_filter', this.column_filter)
+        // const clonedData = JSON.parse(JSON.stringify(res.results));
+        // // let data = res.results
+        // this.subStepConfigData = []
+        // this.subStepConfigData= [...res.results];
+        // console.log(this.subStepConfigData,'getSubStepConfigthis');
+      }).catch(err => {
+        console.log(err)
+      })
+
+    },
     getRowClassName({ row }) {
       return row.delete_time ? 'deleted-row' : '';
     },
@@ -631,11 +688,13 @@ export default {
     cancelsub(){
         this.createTask.dialogVisible = false
       },
+
     edit() {
       // 编辑  写入数据
       this.createTask.dialogVisible = true
       this.ruleFormEdit =JSON.parse(JSON.stringify(this.tripDetail_data));
     },
+
     // 编辑模块
     submitForm(formName) {
       this.$refs[formName].validate(valid => {
@@ -654,6 +713,45 @@ export default {
             .catch(err => {
               this.$message({
                 message: err.message_cn,
+                type: 'error'
+              });
+
+              console.log(err);
+              // this.getList()
+            });
+        } else {
+          console.log("error submit!!");
+          return false;
+        }
+      });
+    },
+    edit_jira() {
+      // 重读jira
+      this.createTask.jira = true
+      this.jira_sub()
+
+    },
+    cancelsubJira(){
+      this.createTask.jira = false
+    },
+    // 重读jira
+    submitFormJira(formName) {
+      this.$refs[formName].validate(valid => {
+        if (valid) {
+          read_jira(this.ruleFormJira)
+            .then(res => {
+              this.$message({
+                message: '正在重读jira',
+                type: 'success'
+              });
+              // 刷新列表页
+              this.createTask.jira = false;
+              this.changeTrip(this.ruleForm.trip)//获取trip详情
+
+            })
+            .catch(err => {
+              this.$message({
+                message: err.message,
                 type: 'error'
               });
 
@@ -782,13 +880,13 @@ export default {
         this.ruleForm.batches = res.data_batches * 1
         this.ruleForm.trip = res.id * 1
         this.tripDetail_data = res
-        
+
         this.getStepConfig(trip_id)
-        
+
       }).catch(err => {
         console.log(err)
       })
-      
+
     },
     //trip详情
     // getTripDetail(trip_id){
@@ -812,7 +910,7 @@ export default {
 
     // trip列表
     get_tripList() {
-      if (!this.ruleForm.batches) { 
+      if (!this.ruleForm.batches) {
         return
       }
       this.databatchesData_trip = []
@@ -830,7 +928,7 @@ export default {
 
     // 获取批次
     get_databatches() {
-      if (!this.ruleForm.customer) { 
+      if (!this.ruleForm.customer) {
         return
       }
       this.databatchesData_batches = []
