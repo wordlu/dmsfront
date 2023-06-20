@@ -430,7 +430,7 @@ export default {
       ruleFormJira:{
         id:'',
         jira_link:'',
-        "jira_link": "https://liangdao.atlassian.net/jira/software/projects/DLMC/boards/45?selectedIssue=DLMC-12906&text=LJ19537_20230421_013555_76-85"
+        // "jira_link": "https://liangdao.atlassian.net/jira/software/projects/DLMC/boards/45?selectedIssue=DLMC-12906&text=LJ19537_20230421_013555_76-85"
       },
       user_options:[],
 
