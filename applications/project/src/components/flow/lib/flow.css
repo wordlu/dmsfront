@@ -15,7 +15,7 @@
 .vue-flow__node>div:not(.vue-flow__handle){
   width: 56px;
   height: 56px;
-  background: #FFF1E5;
+  /* background: #FFF1E5; */
   border-radius: 4px;
 }
 
@@ -51,10 +51,32 @@
 
 
 
-.vue-flow__node-script{
+.vue-flow__node-task{
   border-radius: 50%;
 }
 
-.vue-flow__node-script>div:not(.vue-flow__handle){
+.vue-flow__node-task>div:not(.vue-flow__handle){
   border-radius: 50%;
+}
+
+.flow-icon-script{
+  width: 56px;
+  height: 56px;
+  background: #0094FF;
+  border-radius: 4px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.flow-icon-input,.flow-icon-output{
+  width: 56px;
+  height: 56px;
+  background: #FF7900;
+  border-radius: 4px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
 }

@@ -1,5 +1,5 @@
   import axios from 'axios'
-  import { MessageBox, Message } from 'element-plus'
+  import { ElMessage } from 'element-plus'
   import store from '@/store'
   import Cookies from 'js-cookie'
   let resetTokenExpire = 0
@@ -57,7 +57,7 @@
           location.reload()
         })
       }else{
-        MessageBox.alert('登录过期请重新登录', '登录过期', {
+        ElMessage.alert('登录过期请重新登录', '登录过期', {
           confirmButtonText: '确定',
           callback: action => {
             store.dispatch('user/logout').then(() => {

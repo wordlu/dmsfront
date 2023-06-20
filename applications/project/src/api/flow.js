@@ -46,3 +46,21 @@ export function fetchFlowstatus() {
     method: 'get'
   })
 }
+
+
+export function func_flow_adapter(data) {
+  let url = '/api/func_flow_adapter'
+  let matrix = Object.entries(data)
+  matrix.forEach((item,index)=>{
+    if(index == 0){
+      url+=`?${item[0]}=${item[1]}`
+    }else{
+      url+=`&${item[0]}=${item[1]}`
+    }
+  })
+  return request({
+    url: url,
+    method: 'get'
+  })
+}
+

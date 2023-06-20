@@ -67,9 +67,7 @@
 export default {
   data(){
     return{
-      projectList:[
-        
-      ]
+      projectList:[]
     }
   },
   created(){
@@ -78,7 +76,6 @@ export default {
   methods:{
     getList(){
       this.$api['findAll']('projects',{}).then(res=>{
-        console.log(res,'res')
         this.projectList = res.data
       }).catch(error=>{
         console.log(error)
