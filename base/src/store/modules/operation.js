@@ -126,6 +126,13 @@ const state = {
       activeRule: [],
       props:{}
     },
+    {
+      name: "sceneLibrary",
+      entry: "http://localhost:8084/apps/sceneLibrary",
+      container: "#Appmicro",
+      activeRule: [],
+      props:{}
+    },
   ],
   localeData_route_zh:{
     route:{}

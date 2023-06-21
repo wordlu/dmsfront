@@ -97,6 +97,7 @@ export default {
         offset: (this.historyPage - 1) * 10,
         limit: 10
       }
+
       fetchFlowHistory({ page: query, flow: this.flowId }).then(res=>{
         const list = (res.data || []).map(i => i.attributes)
         this.historyData = this.historyData.concat(list)
