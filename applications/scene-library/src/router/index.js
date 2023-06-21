@@ -10,7 +10,7 @@ const routes = [
     component: layout,
     children:[
       {
-        path: 'sceneLibList',
+        path: 'sceneLibList/:id',
         name: 'sceneLibList',
         component: scenelist
       },
