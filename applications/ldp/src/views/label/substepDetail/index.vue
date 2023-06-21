@@ -29,7 +29,7 @@
 						{{subData.project_name}}
 					</td>
 					<td>小步骤</td>
-					<td>
+					<td class="gray-cell">
 						{{subData.child_step_name_display}}
 					</td>
 					<td>认领日期</td>
