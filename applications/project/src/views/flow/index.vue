@@ -1,7 +1,8 @@
 <template>
   <div id="flow">
     <flowView  @setClickNode="getClickNode"/>
-    <params :execParams="execParams" :isRuning="isRuning" @run="updateParams" @stop="stopRuning"></params>
+    <params :execParams="execParams" :isRuning="isRuning" @run="updateParams" @stop="stopRuning" />
+    <!-- <dataSet /> -->
   </div>
 </template>
 
@@ -14,6 +15,7 @@ import jsCookie from 'js-cookie';
 export default {
   components: {
     params,flowView
+    // , dataSet
   },
   data() {
     this.flowId = ''
