@@ -278,13 +278,8 @@
               </el-form-item>
 
               <el-form-item label="批次状态" prop="status">
-                <el-select v-model=" ruleForm.status " style="width:480px">
-                  <el-option label="已创建" value="Created"> </el-option>
-                  <el-option label="进行中" value="Processing"> </el-option>
-                  <el-option label="已完成" value="Finished"> </el-option>
-                  <el-option label="错误" value="Error"> </el-option>
-                  <el-option label="取消" value="Canceled"> </el-option>
-                  <el-option label="被退回" value="Refuse"> </el-option>
+                <el-select v-model="ruleForm.status" style="width:480px">
+                  <el-option v-for="item in databatches_status_list" :key="item.value" :label="item.display" :value="item.value" > </el-option>
                 </el-select>
               </el-form-item>
 
@@ -508,7 +503,8 @@ import {
   step_status_list,
   statistics_databatches,
   agent_zone_list,
-  register_trip
+  register_trip,
+  databatches_enums
 } from '@/api/labeling_ldp.js'
 
 // import { post_databatches } from '@/api/labeling_ldp'
@@ -598,7 +594,8 @@ export default {
       step_status_list_for_dialog: [],  // 批量编辑大步骤状态用
       companyListData:[],
       multipleSelection: [],
-      agent_zones: []
+      agent_zones: [],
+      databatches_status_list: [],
 
     }
   },
@@ -629,6 +626,14 @@ export default {
     this.searchUser()
 
     this.init_id()//初始化id
+
+    // 获取批次可选状态
+    databatches_enums().then(res => {
+      console.log(res, 'databatches_enums');
+      this.databatches_status_list = res.status.choices;
+    }).catch(err => {
+      console.log(err)
+    })
 
 
 
