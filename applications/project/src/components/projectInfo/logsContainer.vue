@@ -2,7 +2,7 @@
   <div class="logsContainer">
     <div class="header">
       <span class="Time-Line">Time Line</span>
-      
+
       <div class="Time-Line-Set">
         <svg-icon icon-class="projectInfoLogsSet" class="projectInfoLogsSet" style="width:16px;height:4px"/>
       </div>
@@ -12,19 +12,19 @@
         <div class="operator">
           <div class="log-label"> 
             <svg-icon icon-class="projectInfoLogsOperator" class="projectInfoLogsOperator" style="width:24px;height:24px"/>
-            <span class="log-label-name">{{ item.label }}</span>
+            <span class="log-label-name">{{ item.name }}</span>
           </div>
           <div class="log-time">
-            {{ item.dateTime }}
+            {{ formatter(item.created,"yyyy-MM-dd hh:mm:ss") }}
           </div>
         </div>
         <div class="log-content">
-          {{ item.content }}
+          {{ item.description }}
         </div>
         <div class="log-comment">
           <div class="color-box"></div>
           <span>
-            {{ item.label }}
+            {{ item.name }}
           </span>
         </div>
       </div>
@@ -76,6 +76,37 @@ export default {
         }
       ]
     }
+  },
+  created(){
+    this.getActions()
+  },
+  methods:{
+    getActions(){
+      this.$api['findAll']('actions',{project:this.$route.params.id}).then(res=>{
+        this.logsList = res.data
+      })
+    },
+    formatter(thistime, fmt) {
+      let $this = new Date(thistime)
+      let o = {
+        'M+': $this.getMonth() + 1,
+        'd+': $this.getDate(),
+        'h+': $this.getHours(),
+        'm+': $this.getMinutes(),
+        's+': $this.getSeconds(),
+        'q+': Math.floor(($this.getMonth() + 3) / 3),
+        'S': $this.getMilliseconds()
+      }
+      if (/(y+)/.test(fmt)) {
+        fmt = fmt.replace(RegExp.$1, ($this.getFullYear() + '').substr(4 - RegExp.$1.length))
+      }
+      for (var k in o) {
+        if (new RegExp('(' + k + ')').test(fmt)) {
+          fmt = fmt.replace(RegExp.$1, (RegExp.$1.length === 1) ? (o[k]) : (('00' + o[k]).substr(('' + o[k]).length)))
+        }
+      }
+      return fmt
+    },
   }
 }
 </script>

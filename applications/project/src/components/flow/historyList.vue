@@ -2,22 +2,25 @@
   <div class="history">
     <p class="title">历史数据</p>
     <!-- list列表 -->
-    <div class="list">
-      <div class="list-item" v-for="(item, index) in data" :key="item.id" :class="{'lastest': index === 0}">
+    <div class="list" v-infinite-scroll="loadData" :infinite-scroll-disabled="loading || noMore" v-if="!isShow">
+      <div class="list-item" v-for="item in data" :key="item.id" :class="{ 'selected': selectedId === item._id }"  @click="itemClick(item)">
         <!-- runId & 状态 -->
         <div class="list-item-line">
-          <span class="list-item-id">{{ item.id }}</span>
-          <span class="run-status" :class="statusMap[item.status].class">{{ statusMap[item.status].text }}</span>
+          <span class="list-item-id" :title="item.runid">{{ item.runid }}</span>
+          <span class="run-status" :class="item.status">{{ statusMap[item.status] }}</span>
         </div>
         <!-- 执行时间 & 执行人 -->
         <div class="list-item-line mt-4">
-          <span class="list-item-time">{{ item.time }}</span>
+          <span class="list-item-time">{{ item.startdate || '--' }}</span>
           <span class="list-item-user">
-            <span>{{ item.user }}</span>
+            <span>owner</span>
             <span class="list-item-user-icon"></span>
           </span>
         </div>
       </div>
+      <p v-if="!data.length" class="tip-text">暂无数据</p>
+      <p v-else-if="loading" class="tip-text">加载中...</p>
+      <p v-else-if="noMore" class="tip-text">到底了</p>
     </div>
   </div>
 </template>
@@ -28,17 +31,40 @@ export default {
     data: {
       type: Array,
       default: []
+    },
+    loading: {
+      type: Boolean,
+      default: false
+    },
+    noMore: {
+      type: Boolean,
+      default: false
+    },
+    selectedId:{
+      type: String,
+      default: false
     }
   },
   data() {
     this.statusMap = {
-      '-1': { text: '失败', class: 'failed' },
-      '0': { text: '进行中', class: 'doing' },
-      '1': { text: '已通过', class: 'done' },
+      'failed': '失败',
+      'running': '进行中',
+      'success': '已通过',
     }
     return {
-
+      isShow:false
     }
+  },
+  methods: {
+    itemClick(item) {
+      this.$emit('setSelectedId',item._id)
+    },
+    loadData() {
+      this.$emit('loadMore')
+    }
+  },
+  beforeUnmount(){
+    this.isShow = true
   }
 }
 </script>
@@ -46,6 +72,7 @@ export default {
 <style scoped lang="scss">
 .history {
   height: 100%;
+  overflow: hidden;
   font-family: 'PingFang SC';
   background-color: #ffffff;
   border-radius: 0 0 12px 12px;
@@ -66,7 +93,8 @@ export default {
       color: #9194A1;
       font-size: 14px;
       line-height: 22px;
-      &.lastest {
+      cursor: pointer;
+      &.selected {
         background: linear-gradient(90deg, #FFF1E5 -3.88%, rgba(255, 241, 229, 0) 100%);
         border-radius: 8px;
       }
@@ -81,6 +109,10 @@ export default {
         font-size: 18px;
         line-height: 28px;
         color: #2D2F39;
+        text-overflow: ellipsis;
+        overflow: hidden;
+        white-space: nowrap;
+        flex: 1;
       }
       &-user {
         display: flex;
@@ -90,8 +122,9 @@ export default {
           width: 18px;
           height: 18px;
           border-radius: 50%;
-          background-color: #D9D9D9;
           margin-left: 6px;
+          background-image: url('@/assets/avatar.png');
+          background-size: contain;
         }
       }
     }
@@ -100,8 +133,13 @@ export default {
     margin-top: 4px;
   }
   .run-status {
+    margin-left: -48px;
     margin-top: -20px;
     transform-origin: right bottom;
+  }
+  .tip-text {
+    text-align: center;
+    color: #2D2F39;
   }
 }
 </style>

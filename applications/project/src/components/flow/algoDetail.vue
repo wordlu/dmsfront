@@ -2,19 +2,15 @@
   <div class="algo">
     <div class="algo-name">
       <span>{{ data.name }}</span>
-      <span class="run-status" :class="statusMap[data.status].class">{{ statusMap[data.status].text }}</span>
+      <span class="run-status" :class="data.status">{{ statusMap[data.status] }}</span>
     </div>
     <div class="params">
       <p class="params-label">参数值</p>
       <div class="params-list">
-        <div class="params-item" v-for="(item, index) in data.params" :key="index">
+        <div class="params-item" v-for="( val , key, index) in data.params" :key="index">
           <div>
-            <p class="params-item-key">key</p>
-            <p class="params-item-val">{{ item.key }}</p>
-          </div>
-          <div>
-            <p class="params-item-key">placeholder</p>
-            <p class="params-item-val">{{ item.placeholder }}</p>
+            <p class="params-item-key">{{ key }}</p>
+            <p class="params-item-val">{{ data.params[key] == ''?'无':data.params[key] }}</p>
           </div>
         </div>
       </div>
@@ -32,9 +28,10 @@ export default {
   },
   data() {
     this.statusMap = {
-      '-1': { text: '失败', class: 'failed' },
-      '0': { text: '进行中', class: 'doing' },
-      '1': { text: '已通过', class: 'done' },
+      'failed': '失败',
+      'running': '进行中',
+      'success': '已通过',
+      null:"未执行"
     }
     return {
       
@@ -63,6 +60,8 @@ export default {
   }
 
   .params {
+    height: calc(100% - 28px);
+    overflow: auto;
     &-label {
       font-size: 16px;
       line-height: 24px;

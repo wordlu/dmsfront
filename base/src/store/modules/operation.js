@@ -126,6 +126,13 @@ const state = {
       activeRule: [],
       props:{}
     },
+    {
+      name: "sceneLibrary",
+      entry: "http://localhost:8084/apps/sceneLibrary",
+      container: "#Appmicro",
+      activeRule: [],
+      props:{}
+    },
   ],
   localeData_route_zh:{
     route:{}
@@ -357,7 +364,6 @@ const actions = {
         }
         
         commit('SET_MICROAPP', setApps)
-        console.log(setApps,'setApps')
 
         function setRouterPrefix(menu){
           let activeRule = []
@@ -428,6 +434,7 @@ const actions = {
               component: layout,
               redirect: accessRoutes[0].children[2].path,
               hidden:true,
+              name:'Dashboard'
             }
           )
         }else{
@@ -437,6 +444,7 @@ const actions = {
               component: layout,
               redirect: accessRoutes[0].children[0].path,
               hidden:true,
+              name:'Dashboard'
             }
           )
         }

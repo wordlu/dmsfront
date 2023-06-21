@@ -2,6 +2,7 @@
   <div id="Layout2">
     <div id="topBar">
       <img class="login" :src="require('@/assets/images/Union.png')" alt="">
+      <Dropdown v-if="activeRouter !== '/project/projectlist'"/>
       <div class="userSet">
         <img class="userImg" :src="require('@/assets/images/Ellipse 1.png')" alt="">
         <span class="account">
@@ -9,8 +10,9 @@
         </span>
       </div>
     </div>
+    
     <div class="breadcrumb">
-      <Breadcrumb id="breadcrumb-container" class="breadcrumb-container" v-if="activeRouter !== '/project/projectlist'"/>
+      <Breadcrumb id="breadcrumb-container" class="breadcrumb-container" v-show="activeRouter !== '/project/projectlist'"/>
     </div>
     
     <section id="Appmicro"></section>
@@ -21,9 +23,10 @@
 <script>
 import Cookies from 'js-cookie'
 import Breadcrumb from '@/components/Breadcrumb'
+import Dropdown from '@/components/Dropdown/Dropdown.vue'
 export default {
   components:{
-    Breadcrumb
+    Breadcrumb , Dropdown
   },
   data(){
     return{
@@ -59,9 +62,18 @@ export default {
     padding: 24px;
     display: flex;
     justify-content: space-between;
+    position: relative;
     .login{
       width: 123px;
       height: 32px;
+    }
+    .Dropdown{
+      position: absolute;
+      left: 163px;
+      top: 28px;
+      display: flex;
+      align-items: center;
+      cursor:pointer;
     }
     .userSet{
       .userImg{
@@ -89,7 +101,7 @@ export default {
       }
     }
   }
-  #Appmicro,#__qiankun_microapp_wrapper_for_project__{
+  #Appmicro,#__qiankun_microapp_wrapper_for_project__,#__qiankun_microapp_wrapper_for_scene_library__{
     width: 100%;
     height: calc(100% - 130px);
   }

@@ -1,0 +1,82 @@
+@import '@vue-flow/core/dist/style.css';
+@import '@vue-flow/controls/dist/style.css';
+@import '@vue-flow/minimap/dist/style.css';
+
+.vue-flow__node{
+  height: 72px;
+  width: 72px;
+  background: #ffffff;
+  border: none;
+  border-radius: 8px;
+  border: none;
+  padding: 8px;
+}
+
+.vue-flow__node>div:not(.vue-flow__handle){
+  width: 56px;
+  height: 56px;
+  /* background: #FFF1E5; */
+  border-radius: 4px;
+}
+
+.vue-flow__node-default.selected, 
+.vue-flow__node-default:focus,  
+.vue-flow__node-default:focus-visible, 
+.vue-flow__node-input.selected,
+.vue-flow__node-input:focus,
+.vue-flow__node-input:focus-visible,
+.vue-flow__node-output.selected,
+.vue-flow__node-output:focus, 
+.vue-flow__node-output:focus-visible{
+  border: none;
+
+}
+
+/* .vue-flow__node-output{
+  border-radius: 50%;
+}
+
+.vue-flow__node-output>div:not(.vue-flow__handle){
+  border-radius: 50%;
+} */
+
+.vue-flow__handle{
+  background: #8D91A5;
+  border-radius: 50%;
+}
+
+.vue-flow__edge-path {
+  color: red;
+}
+
+
+
+.vue-flow__node-task{
+  border-radius: 50%;
+}
+
+.vue-flow__node-task>div:not(.vue-flow__handle){
+  border-radius: 50%;
+}
+
+.flow-icon-script{
+  width: 56px;
+  height: 56px;
+  background: #0094FF;
+  border-radius: 4px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.flow-icon-input,.flow-icon-output{
+  width: 56px;
+  height: 56px;
+  background: #FF7900;
+  border-radius: 4px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
