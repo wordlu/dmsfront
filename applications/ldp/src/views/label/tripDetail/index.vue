@@ -258,11 +258,11 @@
         </el-table-column>
 
 
-        <el-table-column  :label="tripStepName" header-align="center">
-              <el-table-column v-for="item in subStepConfigData" v-if="column_filter[item.key+'_'+item.id]" :label="item.name_display" :key="item.id" :column-key="item.key" width="140" header-align="center">
+        <el-table-column :label="tripStepName" header-align="center">
+              <el-table-column v-for="item in subStepConfigData" v-if="column_filter[item.key+'_'+item.id]" :label="item.name_display" :key="item.id" :column-key="item.key" width="150" header-align="center">
               <template slot-scope="scope">
 
-                姓名：{{ (scope.row.child_step[item.key] || {}).manager_name}}<br>
+                姓名：{{ (scope.row.child_step[item.key] || {}).manager_name }} {{ formattedTime((scope.row.child_step[item.key] || {}).total_work_seconds) }}<br>
                 <span v-if="content_fiftter.status">状态：{{ (scope.row.child_step[item.key] || {}).status_display}}<br></span>
                 <span v-if="content_fiftter.err">错误：
                   <span v-for="(item, index) in (scope.row.child_step[item.key] || {}).label_error">
@@ -576,6 +576,9 @@ export default {
     },
     // 秒转化时间
     formattedTime(seconds) {
+      if (!seconds) { 
+        return seconds
+      }
       const days = Math.floor(seconds / (24 * 60 * 60));
       const hours = Math.floor((seconds % (24 * 60 * 60)) / (60 * 60));
       const minutes = Math.floor((seconds % (60 * 60)) / 60);
