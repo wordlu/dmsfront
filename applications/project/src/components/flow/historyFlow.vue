@@ -47,6 +47,9 @@ watch(()=>props.execution,(newValue)=>{
         if(data[i].type == 'output'){
           data[i].type = 'outputCustom'
         }
+        // data[i].style = {}
+        // data[i].style.stroke = 'red'
+        // style: { stroke: 'red' }
         if(data[i].hasOwnProperty('sourcePosition')){
           data[i].sourcePosition = LineType[data[i].sourcePosition]
         }
@@ -69,11 +72,9 @@ watch(()=>props.execution,(newValue)=>{
   }
 })
 
-
 function nodeClick({connectedEdges,event,node}) {
   for(let key in nodes_info.value){
     if(key == node.id){
-      console.log('on connect start', {connectedEdges,event,node})
       emit("setClickNode", nodes_info.value[key],node)
     }
   }
@@ -88,7 +89,9 @@ function nodeClick({connectedEdges,event,node}) {
       :default-edge-options="{ type: 'smoothstep' }"
       :default-viewport="{ zoom: 1 }"
       :min-zoom="0.2"
-      :max-zoom="4"      
+      :max-zoom="4"
+      @node-click="nodeClick" 
+      fit-view-on-init 
     >
       <Background pattern-color="#aaa" gap="8" />
     

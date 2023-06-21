@@ -22,9 +22,6 @@ function render(props) {
 if (window.__POWERED_BY_QIANKUN__) { // 动态添加publicPath
   __webpack_public_path__ = window.__INJECTED_PUBLIC_PATH_BY_QIANKUN__;
 }
-if (!window.__POWERED_BY_QIANKUN__) { // 默认独立运行
-  render();
-}
 
 export async function bootstrap(props) {
   console.log('[vue] vue app bootstraped');
@@ -36,8 +33,9 @@ export async function mount(props) {
 }
 
 export async function unmount(props) {
+  instance.unmount()
   instance=null;
-  router=null
+  router=null;
 }
 
 export async function update(props) {

@@ -9,6 +9,7 @@
 import params from '@/components/flow/params.vue'
 import { fetchFlowExecute, updateFlowExecute, stopFlowExecute } from '@/api/flow'
 import flowView from '@/components/flow/flowView.vue';
+import jsCookie from 'js-cookie';
 
 export default {
   components: {
@@ -41,7 +42,7 @@ export default {
     updateParams(params) {
       const postData = {
         flow: this.flowId,
-        owner: "haodong.li",
+        owner: jsCookie.get('account'),
         parameters: params
       }
       updateFlowExecute(postData).then(res => {

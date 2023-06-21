@@ -10,11 +10,9 @@
         </span>
       </div>
     </div>
-    
     <div class="breadcrumb">
       <Breadcrumb id="breadcrumb-container" class="breadcrumb-container" v-show="activeRouter !== '/project/projectlist'"/>
     </div>
-    
     <section id="Appmicro"></section>
     <router-view />
   </div>

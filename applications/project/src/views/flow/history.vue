@@ -22,14 +22,15 @@
     </div>
   </div>
 </template>
+
 <script setup>
 import { nextTick , onUpdated } from 'vue'
 
 onUpdated(()=>{
   nextTick(()=>{
     const resize = document.querySelector('#resize');
-    const botDiv = document.querySelector('#bot-div')
-    const pageH = document.documentElement.clientHeight
+    const botDiv = document.querySelector('#bot-div');
+    const pageH = document.documentElement.clientHeight;
     // 鼠标按下事件
     resize.onmousedown = function (e) {
       const startY = e.clientY;
@@ -37,11 +38,10 @@ onUpdated(()=>{
       // 鼠标拖动事件
       document.onmousemove = function (e) {
         let height = pageH - e.clientY;
-        console.log(height)
         if (height < 100) {
-          height = 100
+          height = 100;
         }
-        botDiv.style.height = height + 'px'
+        botDiv.style.height = height + 'px';
       };
       // 鼠标松开事件
       document.onmouseup = function (evt) {
@@ -54,7 +54,6 @@ onUpdated(()=>{
     };
   })
 })
-
 </script>
 <script>
 
@@ -63,7 +62,7 @@ import algoDetail from '@/components/flow/algoDetail.vue';
 import historyLog from '@/components/flow/historyLog.vue';
 import historyFlow from '@/components/flow/historyFlow.vue';
 
-import { fetchFlowHistory, fetchFlowLog , fetchFlowstatus } from '@/api/flow'
+import { fetchFlowHistory, fetchFlowLog , fetchFlowstatus } from '@/api/flow';
 
 export default {
   components: { historyList, algoDetail, historyLog , historyFlow },
@@ -94,7 +93,6 @@ export default {
   },
   methods: {
     async getClickNode(info,node){
-      console.log('点击了')
       await fetchFlowstatus({
         dagname:this.activeDag.dagname,
         runid:this.activeDag.runid,
@@ -102,7 +100,11 @@ export default {
       }).then(res=>{
         for(let i=0;i<res.data.length;i++){
           if(res.data[i].attributes.taskname == info.taskname){
-            info.execution_params.status = res.data[i].attributes.status
+            if(!res.data[i].attributes.status){
+              info.execution_params.status = res.data[i].attributes.status;
+            }else{
+              // 提示没有状态
+            }
           }
         }
       })
@@ -126,6 +128,11 @@ export default {
         if (!res.data?.length) {
           this.historyNomore = true
         }
+        for(let i=0;i<this.historyData.length;i++){
+          if(this.historyData[i].status == 'running'){
+            this.runids.push(this.historyData[i].runid)
+          }
+        }
 
         this.activeDag = this.historyData[0]
         this.selectedId = this.activeDag._id
@@ -136,7 +143,6 @@ export default {
     getSelectedId(id){
       this.selectedId = id
       this.execution = id
-      console.log(this.historyData,'this.historyData')
     },
     getLog(item) {
       this.activeDag = item
@@ -186,7 +192,6 @@ export default {
         this.timer = setTimeout(()=>{
           fetchFlowHistory({runids:this.runids.toString()}).then(res=>{
             let data = (res.data || []).map(i => i.attributes)
-
             for(let i=0;i<this.historyData.length;i++){
               for(let j=0;j<data.length;j++){
                 if(this.historyData[i].runid == data[j].runid){
@@ -197,7 +202,7 @@ export default {
             
             this.polling()
           })
-        },3000)
+        },30000)
       }
     }
   },

@@ -96,7 +96,6 @@ export default {
       }
     },
     toPath(item){
-      console.log(item,'item')
       if(!item.openlevel){
         if(this.$route.fullPath !== item.path){
           this.$router.push(item.path)

@@ -11,9 +11,9 @@ export { wsStatus };
 
 export const setSocket = () => {
   // 打开一个 web socket
-  // let ws = new WebSocket(`ws://ca.dms.10.86.46.254.nip.io/ws`);
+  let ws = new WebSocket(`ws://ca.dms.10.86.46.254.nip.io/ws`);
 
-  let ws = new WebSocket(`ws://10.86.24.128:8765`);
+  // let ws = new WebSocket(`ws://10.86.24.128:8765`);
 
   ws.onopen = function() {
     wsStatus = true
