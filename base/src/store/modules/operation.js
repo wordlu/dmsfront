@@ -48,7 +48,7 @@ const state = {
       props:{}
     },
     {
-      name: "kpi",  
+      name: "kpi",
       entry: "http://localhost:9566/Kpi_FrontEnd/",
       container: "#Appmicro",
       activeRule: ["/kpi"],
@@ -320,7 +320,7 @@ const actions = {
         let setApps=[]
         let special=[]
         let layout;
-        
+
         for(let key in state.Layouts){
           if(key == client.layout[0].layout_name){
             layout = state.Layouts[key]
@@ -362,7 +362,7 @@ const actions = {
             }
           }
         }
-        
+
         commit('SET_MICROAPP', setApps)
 
         function setRouterPrefix(menu){
@@ -437,7 +437,23 @@ const actions = {
               name:'Dashboard'
             }
           )
-        }else{
+        }
+        // else if(client.client_name == 'daily-report'){
+        //   accessRoutes[0].redirect = accessRoutes[0].children[2].path
+        //   accessRoutes[0].children[2].meta.affix = true
+        //   accessRoutes.push(
+        //     {
+        //       path: '/',
+        //       component: layout,
+        //       redirect: accessRoutes[0].children[2].path,
+        //       hidden:true,
+        //       name:'Dashboard'
+        //     }
+        //   )
+        // }
+        else{
+          console.log(client.client_name,'client_name');
+          console.log(accessRoutes[0].children[0].path,'patch1234');
           accessRoutes.push(
             {
               path: '/',
