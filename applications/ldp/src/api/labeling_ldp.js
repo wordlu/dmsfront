@@ -311,6 +311,14 @@ export function edit_error_detail(data){
   })
 }
 
+// 错误状态列表
+export function error_status_list() {
+  return request({
+    url: `/api/ld_labeling/label_error/enums/`,
+    method: 'GET',
+  })
+}
+
 // trip详情下文件列表
 export function trip_page_fileList(params){
   return request({
