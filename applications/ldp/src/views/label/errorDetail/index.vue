@@ -178,6 +178,13 @@
           </el-select>
         </el-form-item>
 
+        <el-form-item label="错误状态">
+            <el-select v-model="ruleForm.status">
+              <el-option v-for="item in error_status_list_data" :key="item.value" :label="item.display" :value="item.value">
+              </el-option>
+            </el-select>
+          </el-form-item>
+
 
         <el-form-item label="完成日期">
           <el-date-picker v-model="ruleForm.end_time" type="date" placeholder="完成日期" value-format="yyyy-MM-dd">
@@ -215,7 +222,8 @@ import Cookies from "js-cookie";
 import {
   error_detail,
   get_user,
-  edit_error_detail
+  edit_error_detail,
+  error_status_list
 } from "@/api/labeling_ldp.js";
 export default {
   components: {
@@ -238,7 +246,8 @@ export default {
         customer: ''
       },
       user_options: [],
-      islocalhost: false
+      islocalhost: false,
+      error_status_list_data: []
 
     }
   },
@@ -264,6 +273,10 @@ export default {
   },
   created() {
     this.searchUser()
+    // 获取错误状态可选列表
+    error_status_list().then(res => {
+      this.error_status_list_data = res.status.choices;
+    })
 
   },
   mounted() {
