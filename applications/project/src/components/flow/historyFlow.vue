@@ -3,7 +3,6 @@ import { VueFlow, useVueFlow , MarkerType, Position } from '@vue-flow/core'
 import { Background } from '@vue-flow/background'
 import { Controls } from '@vue-flow/controls'
 import { MiniMap } from '@vue-flow/minimap'
-import { ref } from 'vue'
 import './lib/flow.css'
 import { func_flow_adapter } from '@/api/flow'
 
@@ -14,22 +13,19 @@ import outputNode from './customNodes/output.vue'
 
 import jsCookie from 'js-cookie'
 
-import { getCurrentInstance , watch } from 'vue'
-const internalInstance = getCurrentInstance()
+import { getCurrentInstance , watch , ref } from 'vue'
 
 const props = defineProps({
   execution: {
     type: String,
     required: true,
-  },
-  showFlow:{
-    type: Boolean,
-    required: true,
   }
 })
 
+const emit = defineEmits(["setClickNode"])
 const { onConnect, addEdges } = useVueFlow()
-let elements;
+let elements = ref();
+let nodes_info=ref({});
 const LineType = {
   marker_type_arrow:MarkerType.Arrow,
   position_right:Position.Right,
@@ -42,7 +38,8 @@ watch(()=>props.execution,(newValue)=>{
       flow:jsCookie.get('flowId'),
       execution:props.execution
     }).then(res=>{
-      let data = res.data.node_adapter
+      let data = res.data.node_adapter;
+      nodes_info.value = res.data.nodes_info;
       for(let i=0;i<data.length;i++){
         if(data[i].type == 'input'){
           data[i].type = 'inputCustom'
@@ -50,7 +47,6 @@ watch(()=>props.execution,(newValue)=>{
         if(data[i].type == 'output'){
           data[i].type = 'outputCustom'
         }
-
         if(data[i].hasOwnProperty('sourcePosition')){
           data[i].sourcePosition = LineType[data[i].sourcePosition]
         }
@@ -67,16 +63,21 @@ watch(()=>props.execution,(newValue)=>{
           data[i].data.position_right = data[i].data.right
         }
       }
-      
-      elements = ref(data)
+      elements.value = data 
       onConnect((params) => addEdges(params))
-      internalInstance.proxy.$forceUpdate()
-
     })
   }
 })
 
 
+function nodeClick({connectedEdges,event,node}) {
+  for(let key in nodes_info.value){
+    if(key == node.id){
+      console.log('on connect start', {connectedEdges,event,node})
+      emit("setClickNode", nodes_info.value[key],node)
+    }
+  }
+}
 
 </script>
 <template>
@@ -87,9 +88,10 @@ watch(()=>props.execution,(newValue)=>{
       :default-edge-options="{ type: 'smoothstep' }"
       :default-viewport="{ zoom: 1 }"
       :min-zoom="0.2"
-      :max-zoom="4"      
+      :max-zoom="4"
+      @node-click="nodeClick"
+      fit-view-on-init  
     >
-    <!-- fit-view-on-init -->
       <Background pattern-color="#aaa" gap="8" />
     
       <template #node-task="{ data }">

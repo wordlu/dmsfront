@@ -1,6 +1,6 @@
 <template>
   <div id="flow">
-    <flowView />
+    <flowView  @setClickNode="getClickNode"/>
     <params :execParams="execParams" :isRuning="isRuning" @run="updateParams" @stop="stopRuning"></params>
   </div>
 </template>
@@ -26,6 +26,9 @@ export default {
     this.getParams()
   },
   methods: {
+    async getClickNode(info,node){
+      console.log('点击数据',info,node)
+    },
     // 获取参数模板
     getParams() {
       // this.flowId = this.$route.params.id
