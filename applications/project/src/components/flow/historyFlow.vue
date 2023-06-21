@@ -88,9 +88,7 @@ function nodeClick({connectedEdges,event,node}) {
       :default-edge-options="{ type: 'smoothstep' }"
       :default-viewport="{ zoom: 1 }"
       :min-zoom="0.2"
-      :max-zoom="4"
-      @node-click="nodeClick"
-      fit-view-on-init  
+      :max-zoom="4"      
     >
       <Background pattern-color="#aaa" gap="8" />
     

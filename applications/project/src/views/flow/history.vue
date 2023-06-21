@@ -130,6 +130,7 @@ export default {
         this.activeDag = this.historyData[0]
         this.selectedId = this.activeDag._id
         this.polling()
+        this.showFlow = true
       })
     },
     getSelectedId(id){
