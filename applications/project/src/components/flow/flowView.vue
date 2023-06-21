@@ -3,7 +3,6 @@ import { VueFlow, useVueFlow , MarkerType, Position } from '@vue-flow/core'
 import { Background } from '@vue-flow/background'
 import { Controls } from '@vue-flow/controls'
 import { MiniMap } from '@vue-flow/minimap'
-import { ref } from 'vue'
 import './lib/flow.css'
 import { func_flow_adapter } from '@/api/flow'
 
@@ -14,12 +13,13 @@ import outputNode from './customNodes/output.vue'
 
 import jsCookie from 'js-cookie'
 
-import { reactive , getCurrentInstance } from 'vue'
-const internalInstance = getCurrentInstance()
+import { reactive , getCurrentInstance , ref} from 'vue'
+
+const emit = defineEmits(["setClickNode"])
 
 const { onConnect, addEdges } = useVueFlow()
-let isShow = reactive(false)
-let elements;
+let elements = ref();
+
 const LineType = {
   marker_type_arrow:MarkerType.Arrow,
   position_right:Position.Right,
@@ -55,14 +55,14 @@ func_flow_adapter({
     }
   }
 
-  elements = ref(data)
-  isShow = true
+  elements.value = data
 
   onConnect((params) => addEdges(params))
-
-  internalInstance.ctx.$forceUpdate()
-
 })
+
+function nodeClick({connectedEdges,event,node}) {
+  emit("setClickNode",{},node)
+}
 
 </script>
 <template>
@@ -73,7 +73,8 @@ func_flow_adapter({
       :default-edge-options="{ type: 'smoothstep' }"
       :default-viewport="{ zoom: 1 }"
       :min-zoom="0.2"
-      :max-zoom="4"      
+      :max-zoom="4"
+      @node-click="nodeClick"
     >
     <!-- fit-view-on-init -->
       <Background pattern-color="#aaa" gap="8" />

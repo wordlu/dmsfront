@@ -40,6 +40,10 @@ export default {
       type: Boolean,
       default: false
     },
+    selectedId:{
+      type: String,
+      default: false
+    }
   },
   data() {
     this.statusMap = {
@@ -48,13 +52,12 @@ export default {
       'success': '已通过',
     }
     return {
-      selectedId: '',
       isShow:false
     }
   },
   methods: {
     itemClick(item) {
-      this.selectedId = item._id
+      this.$emit('setSelectedId',item._id)
     },
     loadData() {
       this.$emit('loadMore')

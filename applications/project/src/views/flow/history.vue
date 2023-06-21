@@ -2,11 +2,11 @@
   <div id="flowHistory">
     <div class="left">
       <div class="left-top">
-        <historyFlow :execution="execution" :showFlow="showFlow" />
+        <historyFlow :execution="execution" @setClickNode="getClickNode" />
       </div>
       <div class="resize" id="resize"></div>
       <div class="left-bot" id="bot-div">
-        <algoDetail :data="selectedLog" />
+        <algoDetail :data="clickNode.execution_params" />
         <historyLog :data="logData" />
       </div>
     </div>
@@ -16,6 +16,8 @@
         :loading="historyloading" 
         :noMore="historyNomore" 
         @item-click="getLog" 
+        :selectedId="selectedId"
+        @setSelectedId="getSelectedId"
         @loadMore="getHistory" />
     </div>
   </div>
@@ -55,9 +57,10 @@ onUpdated(()=>{
 
 </script>
 <script>
+
 import historyList from '@/components/flow/historyList.vue';
-import algoDetail from '@/components/flow/algoDetail.vue'
-import historyLog from '@/components/flow/historyLog.vue'
+import algoDetail from '@/components/flow/algoDetail.vue';
+import historyLog from '@/components/flow/historyLog.vue';
 import historyFlow from '@/components/flow/historyFlow.vue';
 
 import { fetchFlowHistory, fetchFlowLog , fetchFlowstatus } from '@/api/flow'
@@ -79,17 +82,33 @@ export default {
       historyNomore: false, // 历史数据是否全部到底
       timer:null,
       runids:[],
+      runid:null,
       execution:'',
-      showFlow:false
+      clickNode:{},
+      activeDag:{},
+      selectedId:''
     }
   },
   created() {
     this.flowId = this.$route.params.id
   },
-  mounted() {
-    
-  },
   methods: {
+    async getClickNode(info,node){
+      console.log('点击了')
+      await fetchFlowstatus({
+        dagname:this.activeDag.dagname,
+        runid:this.activeDag.runid,
+        taskname:info.taskname
+      }).then(res=>{
+        for(let i=0;i<res.data.length;i++){
+          if(res.data[i].attributes.taskname == info.taskname){
+            info.execution_params.status = res.data[i].attributes.status
+          }
+        }
+      })
+      this.clickNode = info
+      this.getLog(this.activeDag)
+    },
     getHistory(){
       this.historyloading = true
       this.historyPage++
@@ -108,12 +127,19 @@ export default {
           this.historyNomore = true
         }
 
+        this.activeDag = this.historyData[0]
+        this.selectedId = this.activeDag._id
         this.polling()
-        this.showFlow = true
       })
     },
+    getSelectedId(id){
+      this.selectedId = id
+      this.execution = id
+      console.log(this.historyData,'this.historyData')
+    },
     getLog(item) {
-      fetchFlowLog({ dagname: item.dagname, runid: item.runid, taskname: 'end' }).then(res=>{
+      this.activeDag = item
+      fetchFlowLog({ dagname: item.dagname, runid: item.runid, taskname: this.clickNode.task.taskname }).then(res=>{
         this.logData = res.data
       })
       // const xhr = new XMLHttpRequest();

@@ -7,14 +7,10 @@
     <div class="params">
       <p class="params-label">参数值</p>
       <div class="params-list">
-        <div class="params-item" v-for="(item, index) in data.params" :key="index">
+        <div class="params-item" v-for="( val , key, index) in data.params" :key="index">
           <div>
-            <p class="params-item-key">key</p>
-            <p class="params-item-val">{{ item.key }}</p>
-          </div>
-          <div>
-            <p class="params-item-key">placeholder</p>
-            <p class="params-item-val">{{ item.placeholder }}</p>
+            <p class="params-item-key">{{ key }}</p>
+            <p class="params-item-val">{{ data.params[key] == ''?'无':data.params[key] }}</p>
           </div>
         </div>
       </div>
@@ -35,6 +31,7 @@ export default {
       'failed': '失败',
       'running': '进行中',
       'success': '已通过',
+      null:"未执行"
     }
     return {
       
