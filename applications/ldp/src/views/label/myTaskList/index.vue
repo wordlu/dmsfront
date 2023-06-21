@@ -102,7 +102,7 @@
 
       </table>
       <el-button type="success" size="mini" @click="claimTask()">认领新任务</el-button>
-      <el-button type="success" size="mini" @click="">批量修改状态</el-button>
+      <el-button type="success" size="mini" @click="edit()">批量修改状态</el-button>
       排序：
       <el-select filterable v-model="sort_sort"  style="width:160px" @change="parameterData.child_step_key = '';parameterData.status = ''">
           <el-option label="认领时间" value="start_time"></el-option>
@@ -177,10 +177,15 @@
         </el-table-column>
         <el-table-column prop="manager_name" label="负责人" width="120" align="center">
         </el-table-column>
-        <el-table-column prop="project_number" label="前后小步骤" width="120" align="center">
+        <el-table-column prop="project_number" label="前后小步骤"  width="240" align="center">
           <template slot-scope="scope">
-            {{scope.row.previous_child_step_file?scope.row.previous_child_step_file.child_step_name_display:'无前小步骤'}}   {{scope.row.previous_child_step_file?scope.row.previous_child_step_file.manager_name:''}}
-            {{scope.row.next_child_step_file?scope.row.next_child_step_file.child_step_name_display:'无后小步骤'}} {{scope.row.next_child_step_file?scope.row.next_child_step_file.manager_name:''}}
+            <span style="color:rgb(100,206,249);margin-right:10px">{{scope.row.previous_child_step_file?scope.row.previous_child_step_file.child_step_name_display:'无'}}</span>{{scope.row.previous_child_step_file?scope.row.previous_child_step_file.manager_name:''}}
+
+              <br>
+              <span style="color:rgb(100,206,249)">
+                {{scope.row.next_child_step_file?scope.row.next_child_step_file.child_step_name_display:'无'}}
+            </span>
+            {{scope.row.next_child_step_file?scope.row.next_child_step_file.manager_name:''}}
           </template>
         </el-table-column>
 
@@ -191,8 +196,8 @@
       <el-dialog title="认领新任务" :visible.sync=" createTask.dialogVisible " width="650px">
         <el-form :model=" ruleForm "  ref="ruleForm" label-width="140px" class="demo-ruleForm"
             style="width: 600px">
-            <el-form-item label="批次" >
-              <el-select filterable  v-model="ruleForm.data_batches"  @change="ruleForm.step_key = '';ruleForm.child_step_key = '';claimable_stepslist()">
+            <el-form-item label="批次"  >
+              <el-select style="width:400px" filterable   v-model="ruleForm.data_batches"  @change="ruleForm.step_key = '';ruleForm.child_step_key = '';claimable_stepslist()" >
                 <el-option v-for="item in claimableData.batchesList" :label="item.id+'-'+item.name" :key="item.id" :value="item.id"> </el-option>
               </el-select>
             </el-form-item>
@@ -284,6 +289,39 @@
           <el-button type="primary" @click=" submitForm('ruleForm') ">确 定</el-button>
         </span>
       </el-dialog>
+      <!-- 批量编辑dialog -->
+      <el-dialog title="批量修改" :visible.sync=" createTask.edit " width="650px">
+        <el-form :model=" batchEditing "  ref="batchEditing" label-width="140px" class="demo-ruleForm"
+            style="width: 600px">
+            <el-form-item label="任务数:" >
+              {{batchEditing.ids.length}}
+              <!-- <el-input style="width:200px" disabled v-model="batchEditing.num"></el-input> -->
+            </el-form-item>
+            <el-form-item label="大步骤:" >
+              {{batchEditData.step_key.length>0?batchEditData.step_key[0]:''}}
+              <!-- <el-select filterable  v-model="batchEditData.step_key"  @change="ruleForm.child_step_key = '';claimable_substepList()">
+                <el-option v-for="item in claimableData.stepList" :label="item.display" :value="item.value" :key="item.value"></el-option>
+              </el-select> -->
+            </el-form-item>
+            <el-form-item label="小步骤:" >
+              {{batchEditData.child_step_key.length>0?batchEditData.child_step_key[0]:''}}
+              <!-- <el-select filterable  v-model="batchEditData.child_step_key" @change="claimable_TaskDetail()">
+                <el-option v-for="item in claimableData.subStepList" :label="item.display" :value="item.value" :key="item.value"></el-option>
+              </el-select> -->
+            </el-form-item>
+
+            <el-form-item label="认领类型:" >
+              <el-select filterable  v-model="batchEditing.status">
+                <el-option v-for="item in batchEditData.child_step_key_status" :label="item.display" :value="item.value"></el-option>
+              </el-select>
+            </el-form-item>
+        </el-form>
+        <!-- 表单结束 -->
+        <span slot="footer" class="dialog-footer">
+          <el-button @click=" cancel_edit() ">取 消</el-button>
+          <el-button type="primary" @click=" submitFormEdit('batchEditing') ">确 定</el-button>
+        </span>
+      </el-dialog>
 	</div>
 </template>
 
@@ -305,7 +343,8 @@ import {
   claimable_child_steps,
   claimable_tasks,
   claim_task,
-  update_status_claim_task,
+  child_step_statuses,
+  my_tasks_child_step_statuses
 
 } from "@/api/labeling_ldp.js";
 export default {
@@ -317,9 +356,10 @@ export default {
   },
   data(){
     return{
-      // 编辑模块
+      //
       createTask: {
-        dialogVisible: false,//新建
+        dialogVisible: false,//认领新任务
+        edit:false,//批量修改
       },
       ruleForm:{ //认领选中
         // data_batches:'',//批次ID
@@ -330,6 +370,17 @@ export default {
         // claim_number:"",
         // handover_id:"",
       },
+
+      batchEditing:{
+        ids:[],
+        status:''
+      },
+      batchEditData:{
+        step_key:[],
+        child_step_key:[],
+        child_step_key_status:[]
+      },
+
       user:'',
       claimableData:{//认领数据
         batchesList:[],
@@ -359,16 +410,13 @@ export default {
       sort_sort:'start_time',
       sort_pre:'',
       checkList:[],
-
       databatchesData_batches:[],//页面显示批次
-
-
       databStepList:[],
       databSubStepList:[],
       databSubStepStatusList:[],
       databSubStepListStatus:[],
       multipleSelection: [],
-      table_list:[],
+      // table_list:[],
       databatches_enumsData:[],
       statistics_infoData:{},
 
@@ -545,20 +593,74 @@ export default {
 
   },
   methods:{
-    // 编辑模块
-    submitForm(formName) {
+    // 批量修改状态
+    edit(){
+      if ( !(this.multipleSelection.length>0)) {
+        this.$message({
+                message: '请选择任务',
+                type: 'info'
+              });
+        return
+      }
+
+
+      const step_key = this.batchEditData.step_key.every((value, index, arr) => {
+
+        return value === this.batchEditData.step_key[0];
+      });
+      const child_step_key = this.batchEditData.child_step_key.every((value, index, arr) => {
+        return value === this.batchEditData.child_step_key[0];
+      });
+      if (!step_key) {
+        this.$message({
+                message: '大步骤不一致',
+                type: 'info'
+              });
+        return
+      }
+      if (!child_step_key) {
+        this.$message({
+                message: '小步骤不一致',
+                type: 'info'
+              });
+        return
+      }
+
+
+
+
+      this.createTask.edit = true
+
+
+
+      child_step_statuses({
+        'ids':this.batchEditing.ids.join(','),
+      }).then(res => {
+        this.batchEditData.child_step_key_status = res.results
+
+        console.log(res.results,'child_step_key_status')
+
+      }).catch(err => {
+        console.log(err)
+      })
+    },
+    cancel_edit(){
+        this.createTask.edit = false
+    },
+    //批量编辑
+    submitFormEdit(formName) {
       this.$refs[formName].validate(valid => {
         if (valid) {
              //认领任务
-          claim_task(this.ruleForm)
+            my_tasks_child_step_statuses(this.batchEditing)
             .then(res => {
               this.$message({
                 message: '成功',
                 type: 'success'
               });
               // 刷新列表页
-              this.createTask.dialogVisible = false;
-              // this.getList()
+              this.createTask.edit = false;
+              this.getList()
               // this.closeDialog('ruleForm')
               // this.getpreject()
             })
@@ -579,7 +681,38 @@ export default {
     },
 
 
+    // 认领
+    submitForm(formName) {
+      this.$refs[formName].validate(valid => {
+        if (valid) {
+             //认领任务
+          claim_task(this.ruleForm)
+            .then(res => {
+              this.$message({
+                message: '成功',
+                type: 'success'
+              });
+              // 刷新列表页
+              this.createTask.dialogVisible = false;
+              this.getList()
+              // this.closeDialog('ruleForm')
+              // this.getpreject()
+            })
+            .catch(err => {
+              this.$message({
+                message: err.error_message,
+                type: 'error'
+              });
 
+              console.log(err);
+              // this.getList()
+            });
+        } else {
+          console.log("error submit!!");
+          return false;
+        }
+      });
+    },
     searchUser(email){
       get_user({'email':email}).then(res => {
         console.log(res,'user');
@@ -739,11 +872,22 @@ export default {
       return {};
     },
     handleSelectionChange(val) {
+
+      console.log(val)
+
+      // step_name_display
+      // child_step_name_display
+
+      this.batchEditing.ids = []
+      this.batchEditData.step_key = []
+      this.batchEditData.child_step_key=[]
       this.multipleSelection = val;
-      this.table_list = [];
+      // this.table_list = [];
       this.multipleSelection.forEach(item => {
         if (item.id) {
-          this.data_batches_id_list.push(item.id)
+          this.batchEditing.ids.push(item.id)
+          this.batchEditData.step_key.push(item.step_name_display)
+          this.batchEditData.child_step_key.push(item.child_step_name_display)
         }
       });
       // console.log(this.multipleSelection);

@@ -498,14 +498,14 @@ export function claim_task(data){
   })
 }
 
-// 批量修改我的任务状态
-export function update_status_claim_task(data){
-  return request({
-    url: `/api/ld_labeling/my_tasks/update_status/`,
-    method: 'POST',
-    data
-  })
-}
+// // 批量修改我的任务状态
+// export function update_status_claim_task(data){
+//   return request({
+//     url: `/api/ld_labeling/my_tasks/update_status/`,
+//     method: 'POST',
+//     data
+//   })
+// }
 
 
 //重读jira
@@ -517,5 +517,25 @@ export function read_jira(data){
   })
 }
 
+
+// 批量修改我的任务状态中小步骤状态列表
+
+export function child_step_statuses(params){
+  return request({
+    url: `/api/ld_labeling/my_tasks/child_step_statuses/`,
+    method: 'GET',
+    params
+  })
+}
+
+
+//批量修改我的任务状态
+export function my_tasks_child_step_statuses(data){
+  return request({
+    url: `/api/ld_labeling/my_tasks/update_status/`,
+    method: 'PUT',
+    data
+  })
+}
 
 
