@@ -367,6 +367,13 @@ export default {
     // labelingDialog
   },
   data() {
+    const currentDate = new Date();
+    // 格式化当前时间为 'yyyy-MM-dd' 的字符串
+    const currentDateString = currentDate.toISOString().split('T')[0];
+    // 获取 31 天前的日期
+    const thirtyOneDaysAgo = new Date();
+    thirtyOneDaysAgo.setDate(currentDate.getDate() - 31);
+    const thirtyOneDaysAgoString = thirtyOneDaysAgo.toISOString().split('T')[0];
     return {
       //
       createTask: {
@@ -413,8 +420,8 @@ export default {
         step_key: "",//大步骤
         child_step_key: "",//小步骤
         status: "",//小步骤状态
-        claim_time_after: '',//认领时间范围
-        claim_time_before: '',//认领时间范围
+        claim_time_after: thirtyOneDaysAgoString,//认领时间范围
+        claim_time_before: currentDateString,//认领时间范围
         status_type: "",//状态性质
         sort: '-start_time'
       },
@@ -586,7 +593,7 @@ export default {
 
 
     this.get_status_type()
-    this.setTime()
+    // this.setTime()
 
 
     // this.get_statistics_info()
@@ -598,7 +605,7 @@ export default {
   },
   mounted() {
 
-    this.getList()
+    // this.getList()  // checkList change会自动触发getList
 
     this.searchUser()
     // this.ruleForm.claim_method = 'number'
@@ -930,22 +937,22 @@ export default {
 
       })
     },
-    setTime() {
-      // 获取当前时间
-      const currentDate = new Date();
+    // setTime() {
+    //   // 获取当前时间
+    //   const currentDate = new Date();
 
-      // 格式化当前时间为 'yyyy-MM-dd' 的字符串
-      const currentDateString = currentDate.toISOString().split('T')[0];
+    //   // 格式化当前时间为 'yyyy-MM-dd' 的字符串
+    //   const currentDateString = currentDate.toISOString().split('T')[0];
 
-      // 获取 31 天前的日期
-      const thirtyOneDaysAgo = new Date();
-      thirtyOneDaysAgo.setDate(currentDate.getDate() - 31);
-      const thirtyOneDaysAgoString = thirtyOneDaysAgo.toISOString().split('T')[0];
+    //   // 获取 31 天前的日期
+    //   const thirtyOneDaysAgo = new Date();
+    //   thirtyOneDaysAgo.setDate(currentDate.getDate() - 31);
+    //   const thirtyOneDaysAgoString = thirtyOneDaysAgo.toISOString().split('T')[0];
 
-      // 将 31 天前的日期作为认领日期范围的开始时间，当前日期作为结束时间
-      this.parameterData.claim_time_after = thirtyOneDaysAgoString;
-      this.parameterData.claim_time_before = currentDateString;
-    },
+    //   // 将 31 天前的日期作为认领日期范围的开始时间，当前日期作为结束时间
+    //   this.parameterData.claim_time_after = thirtyOneDaysAgoString;
+    //   this.parameterData.claim_time_before = currentDateString;
+    // },
     // http://localhost:1024/labelingPlatform/substepDetail/13
     goDetail_ErrorDetai(row) {
       if (row.id) {
