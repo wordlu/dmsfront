@@ -124,7 +124,7 @@ export function trip_config(params){
 // 获取trip列表
 export function tripList(params){
   return request({
-    url: `/api/ld_labeling/trip/`,
+    url: `/api/ld_labeling/trip`,
     method: 'GET',
     params
   })

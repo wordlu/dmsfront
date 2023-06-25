@@ -222,7 +222,7 @@
       <el-button type="danger" size="mini" @click="deleteFile()">删除文件</el-button>
       <el-button type="success" size="mini" @click="recheck_files()">重新检查文件</el-button>
       <el-button type="success" size="mini" @click="edit_jira()">重读JIRA结果</el-button>
-      <el-button type="success" size="mini" @click="">批量改状态</el-button>
+      <el-button type="success" size="mini" @click="patch_edit()">批量改状态</el-button>
 
       <!-- table -->
       <el-table ref="stepTable_data" :data="fileListData" tooltip-effect="dark" border style="width: 100%;margin-top:10px" @selection-change="handleSelectionChange" :row-class-name="getRowClassName" :cell-style="getCellStyle">
@@ -385,6 +385,32 @@
           <el-button type="primary" @click=" submitFormJira('ruleFormJira') ">确 定</el-button>
         </span>
       </el-dialog>
+
+    <!-- 批量改状态 -->
+    <el-dialog title="批量修改" :visible.sync="createTask.patchEditVisible" width="650px">
+      <el-form :model="patchEdit" ref="patchEdit" label-width="140px" class="demo-ruleForm" style="width: 600px">
+        <el-form-item label="文件数:">
+          {{ patchEdit.ids.length }}
+        </el-form-item>
+        <el-form-item label="子任务:">
+          <el-select filterable v-model="patchEdit.child_step" @change="get_child_step_status();patchEdit.status = ''">
+            <el-option v-for="item in subStepConfigData" :label="item.name_display"
+              :value="item.id"></el-option>
+          </el-select>
+        </el-form-item>
+        <el-form-item label="新状态:">
+          <el-select filterable v-model="patchEdit.status">
+            <el-option v-for="(value, key) in get_child_step_status_list" :label="value.name"
+              :value="key"></el-option>
+          </el-select>
+        </el-form-item>
+      </el-form>
+      <!-- 表单结束 -->
+      <span slot="footer" class="dialog-footer">
+        <el-button @click=" cancel_edit()">取 消</el-button>
+        <el-button type="primary" @click=" submitFormEdit('patchEdit')">确 定</el-button>
+      </span>
+    </el-dialog>
     <!--  -->
 
   </div>
@@ -404,6 +430,8 @@ import { customers,databatches,projects,tripList,tripDetail,get_one_databatches_
   getCompanys,
   get_trip_status_list,
   read_jira,
+  substepDetailForOne,
+  trip_patch_statuses,
 } from '@/api/labeling_ldp.js'
 
 import moment from 'moment';
@@ -417,10 +445,11 @@ export default {
   },
   data() {
     return {
-      // 编辑模块
+      //
       createTask: {
         dialogVisible: false,//新建
         jira:false,//重读jira
+        patchEditVisible:false,//批量
       },
       ruleFormJiraSubstepDetail:[],
       ruleFormEdit: {
@@ -431,6 +460,13 @@ export default {
         id:'',
         jira_link:'',
         // "jira_link": "https://liangdao.atlassian.net/jira/software/projects/DLMC/boards/45?selectedIssue=DLMC-12906&text=LJ19537_20230421_013555_76-85"
+      },
+      patchEdit:{//批量编辑参数
+        ids: [
+        ],
+        status: '',
+        child_step: '',
+        trip: ''
       },
       user_options:[],
 
@@ -472,6 +508,7 @@ export default {
       multipleSelection: [],
       companyListData: [],
       trip_status_list: [],
+      get_child_step_status_list:[]
 
     }
   },
@@ -522,6 +559,7 @@ export default {
     }
   },
   created() {
+
     this.getCompanyList()
     this.init_trip_id()//处理初始化值
     this.getTripStatusList()
@@ -539,6 +577,39 @@ export default {
   //   }, 1000);
   // },
   methods: {
+    //批量改状态
+    submitFormEdit(formName) {
+      this.$refs[formName].validate(valid => {
+        if (valid) {
+          //认领任务
+          trip_patch_statuses(this.patchEdit)
+            .then(res => {
+              this.$message({
+                message: '成功',
+                type: 'success'
+              });
+              // 刷新列表页
+              this.createTask.patchEditVisible = false;
+              this.getList()
+              this.changeTrip(this.ruleForm.trip)//获取trip详情
+              // this.closeDialog('ruleForm')
+              // this.getpreject()
+            })
+            .catch(err => {
+              this.$message({
+                message: err.error_message,
+                type: 'error'
+              });
+
+              console.log(err);
+              this.getList()
+            });
+        } else {
+          console.log("error submit!!");
+          return false;
+        }
+      });
+    },
     //重读jira 获取小步骤
     jira_sub(){
       // this.tripStepId  1549
@@ -576,7 +647,7 @@ export default {
     },
     // 秒转化时间
     formattedTime(seconds) {
-      if (!seconds) { 
+      if (!seconds) {
         return seconds
       }
       const days = Math.floor(seconds / (24 * 60 * 60));
@@ -688,14 +759,44 @@ export default {
         console.log(err)
       })
     },
+    //批量改状态
+    cancel_edit(){
+        this.createTask.patchEditVisible = false
+    },
     cancelsub(){
         this.createTask.dialogVisible = false
-      },
+    },
 
     edit() {
       // 编辑  写入数据
       this.createTask.dialogVisible = true
       this.ruleFormEdit =JSON.parse(JSON.stringify(this.tripDetail_data));
+    },
+    //批量改状态
+    patch_edit() {
+      if (this.multipleSelection.length < 1) {
+        this.$message({
+          message: '请选中文件',
+          type: 'warning'
+        });
+        return
+      }
+      let idList = []
+      this.multipleSelection.forEach(item => {
+        if (item.id) {
+          idList.push(item.id)
+        }
+      });
+      this.patchEdit.ids = idList
+
+      this.patchEdit.trip = this.$route.query.id?this.$route.query.id:''
+
+      // 批量
+      this.createTask.patchEditVisible = true
+
+
+
+      // this.ruleFormEdit =JSON.parse(JSON.stringify(this.tripDetail_data));
     },
 
     // 编辑模块
@@ -767,16 +868,20 @@ export default {
         }
       });
     },
-    // get_child_step(){
-    //   substepDetail().then(res => {
-    //     console.log(res,'user');
-    //     // this.user_options = res.data
-    //     // todo
+    get_child_step_status(){
+      console.log(this.subStepConfigData,this.patchEdit,'this.patchEdit');
 
-    //   }).catch(err => {
-    //     console.log(err)
-    //   })
-    // },
+      // substepDetailForOne
+
+      substepDetailForOne(this.patchEdit.child_step).then(res => {
+        console.log(res,'substepDetailForOne');
+        this.get_child_step_status_list = res.status_list
+
+
+      }).catch(err => {
+        console.log(err)
+      })
+    },
     // 跳转到详情页
     goDetail(id) {
       if (id) {
@@ -834,6 +939,9 @@ export default {
         this.tripStepName = name
       }
       // return targetObj
+    },
+    getList(){
+      this. getFileList()
     },
 
     getFileList(){
