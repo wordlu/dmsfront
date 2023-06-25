@@ -119,8 +119,8 @@
 
       <el-select filterable v-model="sort_pre" style="width:160px"
         @change="parameterData.child_step_key = ''; parameterData.status = ''">
-        <el-option label="从大到小" value=""></el-option>
-        <el-option label="从小到大" value="-"></el-option>
+        <el-option label="从大到小" value="-"></el-option>
+        <el-option label="从小到大" value=""></el-option>
 
       </el-select>
       <!-- table -->
@@ -410,11 +410,11 @@ export default {
         claim_time_after: '',//认领时间范围
         claim_time_before: '',//认领时间范围
         status_type: "",//状态性质
-        sort: 'start_time'
+        sort: '-start_time'
       },
 
       sort_sort: 'start_time',
-      sort_pre: '',
+      sort_pre: '-',
       checkList: [],
       databatchesData_batches: [],//页面显示批次
       databStepList: [],
