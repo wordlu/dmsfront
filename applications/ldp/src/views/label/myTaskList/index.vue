@@ -851,7 +851,9 @@ export default {
 
     get_status_type() {
       databatches_enums().then(res => {
-        this.databatches_enumsData = res.status.choices
+        this.databatches_enumsData = res.status.choices.filter((item) => {
+          return item.value != 'Created'
+        })
         console.log(res, '性质状态')
         this.checkList = this.databatches_enumsData.map(obj => obj.value);
 
