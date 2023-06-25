@@ -837,7 +837,8 @@ export default {
     get_substepList() {
       patchGetSubStep({
         'id': this.parameterData.data_batches_id,
-        'step_key': this.parameterData.step_key
+        'step_key': this.parameterData.step_key,
+        'claimable': true
       }).then(res => {
         this.databSubStepList = res.results
 
