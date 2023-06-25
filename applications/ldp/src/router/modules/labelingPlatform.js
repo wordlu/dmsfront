@@ -11,14 +11,8 @@ import batchDetail from '@/views/label/batchDetail/index.vue' //批次详情
 import tripDetail from '@/views/label/tripDetail/index.vue'
 import substepDetail from '@/views/label/substepDetail/index.vue'
 import errorDetail from '@/views/label/errorDetail/index.vue'
-
 import myTaskList from '@/views/label/myTaskList/index.vue'
-
-
-
-
-
-import fileList from '@/views/label/index'
+import fileList from '@/views/label/batchFileList/index'
 
 
 const scenario = {
