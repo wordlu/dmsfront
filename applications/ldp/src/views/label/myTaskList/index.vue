@@ -90,9 +90,9 @@
           <td>
             {{ statistics_infoData.field_count }}
           </td>
-          <td>总时长</td>
+          <td>总时长-小时</td>
           <td>
-            {{ statistics_infoData.total_seconds }}
+            {{ (statistics_infoData.total_seconds / 3600).toFixed(1) }}
           </td>
           <td>总帧数</td>
           <td>
@@ -187,8 +187,9 @@
         </el-table-column>
         <el-table-column prop="project_number" label="前后小步骤" width="240" align="center">
           <template slot-scope="scope">
-            <span
-              style="color:rgb(100,206,249);margin-right:10px">{{ scope.row.previous_child_step_file ? scope.row.previous_child_step_file.child_step_name_display : '无' }}</span>{{ scope.row.previous_child_step_file ? scope.row.previous_child_step_file.manager_name : '' }}
+            <span style="color:rgb(100,206,249);margin-right:10px">{{ scope.row.previous_child_step_file ?
+              scope.row.previous_child_step_file.child_step_name_display : '无' }}</span>{{
+    scope.row.previous_child_step_file ? scope.row.previous_child_step_file.manager_name : '' }}
 
             <br>
             <span style="color:rgb(100,206,249)">
