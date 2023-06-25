@@ -9,7 +9,7 @@
       </div>
       <div class="header-btn">
         <el-button @click="cancelClick">取消</el-button>
-        <el-button type="primary" color="#FF7900" @click="sureClick">确定</el-button>
+        <el-button type="primary" @click="sureClick">确定</el-button>
       </div>
     </div>
     <!-- 筛选 -->

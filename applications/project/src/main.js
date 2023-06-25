@@ -7,7 +7,7 @@ import SvgIcon from '@/components/SvgIcon/index.vue'// svg component
 
 
 import ElementPlus from 'element-plus'
-import 'element-plus/theme-chalk/index.css'
+import '@/styles/element.scss'
 import zhCn from 'element-plus/dist/locale/zh-cn.mjs'
 
 let instance = null
