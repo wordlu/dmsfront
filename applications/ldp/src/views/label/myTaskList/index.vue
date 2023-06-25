@@ -184,6 +184,12 @@
           </template>
         </el-table-column>
         <el-table-column prop="manager_name" label="负责人" width="120" align="center">
+          <template slot-scope="scope">
+            {{ scope.row.manager_name }}
+            <br>
+            {{ scope.row.claim_time.split(' ')[0] }}
+
+          </template>
         </el-table-column>
         <el-table-column prop="project_number" label="前后小步骤" width="240" align="center">
           <template slot-scope="scope">
@@ -192,7 +198,7 @@
     scope.row.previous_child_step_file ? scope.row.previous_child_step_file.manager_name : '' }}
 
             <br>
-            <span style="color:rgb(100,206,249)">
+            <span style="color:rgb(100,206,249);margin-right:10px">
               {{ scope.row.next_child_step_file ? scope.row.next_child_step_file.child_step_name_display : '无' }}
             </span>
             {{ scope.row.next_child_step_file ? scope.row.next_child_step_file.manager_name : '' }}
