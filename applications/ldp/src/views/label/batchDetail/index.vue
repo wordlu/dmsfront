@@ -242,7 +242,7 @@
                 </span><br />
               </span>
               <span v-if="checked2status">
-                <el-tag :style="`color:${scope.row[item.value].status_font_color||'#000'}`" :color="scope.row[item.value].status_backgroud_color||''">
+                <el-tag style="color:#FFF" :color="scope.row[item.value].status_backgroud_color||''">
                   {{ scope.row[item.value].status_display||'null' }}
                 </el-tag>
               </span>
