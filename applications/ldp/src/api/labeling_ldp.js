@@ -180,7 +180,7 @@ export function stepDetail(params){
 
 
 
-// 获取小步骤 todo
+// 获取小步骤列表 todo
 
 export function substepDetail(params){
   return request({
@@ -189,6 +189,17 @@ export function substepDetail(params){
     params
   })
 }
+
+// 获取某个小步骤详情
+
+export function substepDetailForOne(id){
+  return request({
+    url: `/api/ld_labeling/child_step/`+id,
+    method: 'GET',
+    // params
+  })
+}
+
 
 // 小步骤详情
 export function child_step_file(params){
@@ -546,4 +557,22 @@ export function my_tasks_child_step_statuses(data){
   })
 }
 
+//批量修改trip状态
+export function trip_patch_statuses(data){
+  return request({
+    url: `/api/ld_labeling/child_step_file/update_status/`,
+    method: 'PUT',
+    data
+  })
+}
+
+
+// 修改trip大步骤
+export function trip_step_edit(data){
+  return request({
+    url: ` /api/ld_labeling/step/${data.id}/`,
+    method: 'PUT',
+    data
+  })
+}
 

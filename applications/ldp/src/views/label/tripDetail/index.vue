@@ -146,7 +146,7 @@
       </table>
 
 
-      <el-button type="success" size="mini"   @click="edit()">编辑</el-button>
+      <el-button type="success" size="mini"   @click="edit();istop= true">编辑</el-button>
       <el-button type="success" size="mini" @click="statistics()">重新统计</el-button>
     </el-card>
     <el-card class="box-card" style="margin-bottom:5px">
@@ -157,8 +157,6 @@
       </el-radio-group>
     </div>
     </el-card>
-
-
     <el-card class="box-card" style="margin-bottom:5px">
       <div slot="header" style="color:#303313;font-size:14px">
         大步骤信息
@@ -197,7 +195,7 @@
         </tr>
       </table>
 
-      <el-button type="success" size="mini" @click="">编辑</el-button>
+      <el-button type="success" size="mini" style="margin-bottom:8px"  @click="edit();istop= false">编辑</el-button>
       <!-- 内容显示 -->
       <table class="customers">
         <tr>
@@ -290,6 +288,8 @@
       <el-dialog title="编辑" :visible.sync=" createTask.dialogVisible " width="650px">
         <el-form :model=" ruleFormEdit "  ref="ruleFormEdit" label-width="140px" class="demo-ruleForm"
             style="width: 600px">
+          <!-- trip详情 编辑 -->
+          <span v-if="istop">
             <el-form-item label="Trip名称" >
               <el-input v-model=" ruleFormEdit.name "></el-input>
             </el-form-item>
@@ -328,34 +328,95 @@
               </el-select>
             </el-form-item>
             <el-form-item label="期待结束时间" prop="start_date">
+              <el-date-picker
+                v-model="ruleFormEdit.expect_delivery_date"
+                type="date"
+                placeholder="期待结束时间"
+                value-format="yyyy-MM-dd">
+              </el-date-picker>
+              {{ getWeekNumber(ruleFormEdit.expect_delivery_date) }}
+            </el-form-item>
 
-            <el-date-picker
-              v-model="ruleFormEdit.expect_delivery_date"
-              type="date"
-              placeholder="期待结束时间"
-              value-format="yyyy-MM-dd">
-            </el-date-picker>
-            {{ getWeekNumber(ruleFormEdit.expect_delivery_date) }}
-          </el-form-item>
+            <el-form-item label="实际结束时间" prop="start_date">
+              <el-date-picker
+                v-model="ruleFormEdit.actual_delivery_date"
+                type="date"
+                placeholder="实际结束时间"
+                value-format="yyyy-MM-dd">
+              </el-date-picker>
+              {{ getWeekNumber(ruleFormEdit.actual_delivery_date) }}
+            </el-form-item>
+            <el-form-item label="目录英文名" >
+              <el-input v-model="ruleFormEdit.dir_name_en"></el-input>
+            </el-form-item>
+            <el-form-item label="下发根目录" >
+              <el-input v-model="ruleFormEdit.issued_dir"></el-input>
+            </el-form-item>
+            <el-form-item label="交付根目录" >
+              <el-input v-model=" ruleFormEdit.delivery_data_dir "></el-input>
+            </el-form-item>
+          </span>
+          <!-- 大步骤信息 编辑 -->
+          <span v-if="!istop">
+              <el-form-item label="分包公司" >
+                <el-select filterable multiple v-model="step_data.issued_company">
+                  <el-option v-for="item in companyListData" :label="item.short_name" :value="item.id"></el-option>
+                </el-select>
+              </el-form-item>
+              <el-form-item label="分包负责人">
+                <el-select
+                  v-model=" step_data.manager_id "
+                  filterable
+                  remote
+                  placeholder="请输入邮箱"
+                  :remote-method=" searchUser ">
+                  <el-option
+                    v-for="  item   in   user_options  "
+                    :key=" item.id "
+                    :label=" item.name "
+                    :value=" item.id ">
+                  </el-option>
+                </el-select>
+              </el-form-item>
+              <el-form-item label="状态" prop="status">
+                <el-select v-model="step_data.status" style="width:480px">
+                  <el-option v-for="item in trip_status_list" :key="item.value" :label="item.display" :value="item.value" > </el-option>
+                </el-select>
+              </el-form-item>
+              <el-form-item label="下发时间" prop="start_date">
+              <el-date-picker
+                v-model="step_data.issued_date"
+                type="date"
+                placeholder="下发时间"
+                value-format="yyyy-MM-dd">
+              </el-date-picker>
+              {{ getWeekNumber(step_data.issued_date) }}
+            </el-form-item>
+            <el-form-item label="期待完成日期" prop="start_date">
+              <el-date-picker
+                v-model="step_data.expect_delivery_date"
+                type="date"
+                placeholder="期待完成日期"
+                value-format="yyyy-MM-dd">
+              </el-date-picker>
+              {{ getWeekNumber(step_data.expect_delivery_date) }}
+            </el-form-item>
+            <el-form-item label="实际结束时间" prop="start_date">
+              <el-date-picker
+                v-model="step_data.actual_delivery_date"
+                type="date"
+                placeholder="实际结束时间"
+                value-format="yyyy-MM-dd">
+              </el-date-picker>
+              {{ getWeekNumber(step_data.actual_delivery_date) }}
+            </el-form-item>
+            <el-form-item label="下发根目录" >
+              <el-input v-model="step_data.issued_dir"></el-input>
+            </el-form-item>
 
-          <el-form-item label="实际结束时间" prop="start_date">
-            <el-date-picker
-              v-model="ruleFormEdit.actual_delivery_date"
-              type="date"
-              placeholder="实际结束时间"
-              value-format="yyyy-MM-dd">
-            </el-date-picker>
-            {{ getWeekNumber(ruleFormEdit.actual_delivery_date) }}
-          </el-form-item>
-          <el-form-item label="目录英文名" >
-            <el-input v-model="ruleFormEdit.dir_name_en"></el-input>
-          </el-form-item>
-          <el-form-item label="下发根目录" >
-            <el-input v-model="ruleFormEdit.issued_dir"></el-input>
-          </el-form-item>
-          <el-form-item label="交付根目录" >
-            <el-input v-model=" ruleFormEdit.delivery_data_dir "></el-input>
-          </el-form-item>
+
+
+          </span>
 
         </el-form>
         <!-- 表单结束 -->
@@ -432,6 +493,7 @@ import { customers,databatches,projects,tripList,tripDetail,get_one_databatches_
   read_jira,
   substepDetailForOne,
   trip_patch_statuses,
+  trip_step_edit
 } from '@/api/labeling_ldp.js'
 
 import moment from 'moment';
@@ -445,6 +507,7 @@ export default {
   },
   data() {
     return {
+      istop:true,//上半部分编辑
       //
       createTask: {
         dialogVisible: false,//新建
@@ -579,6 +642,7 @@ export default {
   methods: {
     //批量改状态
     submitFormEdit(formName) {
+
       this.$refs[formName].validate(valid => {
         if (valid) {
           //认领任务
@@ -794,16 +858,25 @@ export default {
       // 批量
       this.createTask.patchEditVisible = true
 
-
-
       // this.ruleFormEdit =JSON.parse(JSON.stringify(this.tripDetail_data));
     },
 
     // 编辑模块
     submitForm(formName) {
+
+
+
+      // this.step_data= this.tripDetail_data[this.tripStepKey]; //大步骤信息
+
       this.$refs[formName].validate(valid => {
         if (valid) {
-          edit_tripDetail(this.ruleFormEdit)
+
+
+          //
+          if (!this.istop) {
+            // this.ruleFormEdit[this.tripStepKey] =  this.step_data
+
+            trip_step_edit(this.step_data)
             .then(res => {
               this.$message({
                 message: '编辑成功',
@@ -823,6 +896,32 @@ export default {
               console.log(err);
               // this.getList()
             });
+
+          }else{
+            edit_tripDetail(this.ruleFormEdit)
+            .then(res => {
+              this.$message({
+                message: '编辑成功',
+                type: 'success'
+              });
+              // 刷新列表页
+              this.createTask.dialogVisible = false;
+              this.changeTrip(this.ruleForm.trip)//获取trip详情
+
+            })
+            .catch(err => {
+              this.$message({
+                message: err.message_cn,
+                type: 'error'
+              });
+
+              console.log(err);
+              // this.getList()
+            });
+          }
+          //
+
+
         } else {
           console.log("error submit!!");
           return false;
