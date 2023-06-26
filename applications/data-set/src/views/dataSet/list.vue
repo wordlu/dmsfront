@@ -30,7 +30,7 @@
         @setAllTags="setAllTags"
         @reFilter="reFilter"
         @setShowFilterContent="setShowFilterContent" />
-      <tagsVue :icons="search.icons" @clearTag="clearTag"/>
+      <tagsVue :icons="search.icons" @clearTag="clearTag" :hasClear="true"/>
     </div>
 
     <!-- 列表 -->

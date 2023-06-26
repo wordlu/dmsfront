@@ -1,0 +1,238 @@
+<template>
+  <div class="dataSet_table">
+    <el-table
+      :data="tableData"
+      stripe
+      style="width: 100%;height: calc(100% - 70px);overflow: auto;">
+      <el-table-column
+        prop="name"
+        label="数据集名称">
+      </el-table-column>
+      <el-table-column
+        label="标签">
+        <template slot-scope="scope">
+          <tags :icons="filterTags(scope.row.tags)" style="width:240px" />
+        </template>
+      </el-table-column>
+      <el-table-column
+        prop="size"
+        align="center"
+        label="数据大小">
+        <template slot-scope="scope">
+          {{ byteToTB(scope.row.size) }}
+        </template>
+      </el-table-column>
+      <el-table-column
+        prop="updated"
+        label="时间">
+        <template slot-scope="scope">
+          {{ formatter(scope.row.updated,"yyyy-MM-dd hh:mm:ss") }}
+        </template>
+      </el-table-column>
+      <el-table-column
+        prop="name"
+        label="操作"
+        width="50">
+        <template slot-scope="scope">
+          <el-dropdown @command="handleCommand">
+            <span class="el-dropdown-link">
+              <el-button @click="handleClick(scope.row)" type="text" size="small" icon="el-icon-more"></el-button>
+            </span>
+            <el-dropdown-menu slot="dropdown">
+              <el-dropdown-item command="数据详情" @click="toDataInfo(scope.row)" icon="el-icon-more">数据详情</el-dropdown-item>
+              <el-dropdown-item command="编辑" icon="el-icon-more">编辑</el-dropdown-item>
+              <el-dropdown-item command="删除" icon="el-icon-more">删除</el-dropdown-item>
+            </el-dropdown-menu>
+          </el-dropdown>
+        </template>
+      </el-table-column>
+    </el-table>
+
+    <div class="paging">
+      <el-pagination
+        @size-change="handleSizeChange"
+        @current-change="handleCurrentChange"
+        :current-page.sync="currentPage"
+        :page-size="100"
+        layout="prev, pager, next, jumper"
+        :total="total">
+      </el-pagination>
+    </div>
+  </div>
+</template>
+
+<script>
+import tags from '@/components/tags/tags.vue'
+export default {
+  components:{
+    tags
+  },
+  props:{
+    search:Object,
+    iconsall:Array,
+    reList:Number
+  },
+  data(){
+    return{
+      tableData:[],
+      currentPage:0,
+      total:0,
+      activeRow:{},
+      params:{
+        offset:0,
+        limit:10,
+        project:this.$route.params.id,
+        sort:'-created'
+      }
+    }
+  },
+  watch:{
+    reList(newVal){
+      this.getList()
+    },
+    search:{
+      handler(newVal){
+        let tags = []
+        newVal.icons.forEach(item => {
+          tags.push(item.id)
+        });
+        this.params.name = newVal.input
+        this.params.tags = tags.toString()
+        this.getList()
+      },
+      deep: true
+    }
+  },
+  created(){
+    this.getList()
+  },
+  methods: {
+    filterTags(tags){
+      let tagsArr = []
+      let iconsall = this.iconsall;
+      for(let i=0;i<tags.length;i++){
+        for(let j=0;j<iconsall.length;j++){
+          if(iconsall[j].id == tags[i]){
+            tagsArr.push(iconsall[j])
+          }
+        }
+      }
+      return tagsArr;
+    },  
+    getList(){
+      this.$api['findAll']('datasets',this.params).then(res=>{
+        this.total = res.count
+        this.tableData = res.data
+      })
+    },
+    handleSizeChange(val) {
+      console.log(`每页 ${val} 条`);
+    },
+    handleCurrentChange(val) {
+      this.params.offset = this.params.limit * (val - 1)
+      console.log(`当前页: ${val}`);
+    },
+    handleCommand(command) {
+      if(command == '数据详情'){
+        this.$router.push(`/dataShow/sceneView/${this.$route.params.id}`)
+      }else if(command == '删除'){
+        this.$api['removeitem']('datasets',this.activeRow.id).then(res=>{
+          this.getList()
+          this.$message({
+            message: `名称为 ${this.activeRow.name} 的数据集已被删除`,
+            type: 'success'
+          });
+        })
+      }
+    },
+    toDataInfo(row){
+      console.log(row,'toDataInfo')
+    },
+    handleClick(e){
+      this.activeRow = e
+    },
+    byteToTB(e){
+        let byte = e
+        if(byte > 0){
+            let kb = byte / 1024
+            if(kb >= 1024){
+                let mb = kb / 1024
+                if(mb >= 1024){
+                    let gb = mb / 1024
+                    if(gb >= 1024){
+                      let tb = gb / 1024
+                      return tb.toFixed(1) + 'TB'
+                    }else{
+                      return gb = gb.toFixed(1)+'GB'
+                    }
+                }else{
+                    return mb = mb.toFixed(1)+'MB'
+                }
+            }else{
+                return kb = kb.toFixed(1)+'KB'
+            }
+        }else{
+            return '0KB'
+        }
+    },
+    formatter(thistime, fmt) {
+      let $this = new Date(thistime)
+      let o = {
+        'M+': $this.getMonth() + 1,
+        'd+': $this.getDate(),
+        'h+': $this.getHours(),
+        'm+': $this.getMinutes(),
+        's+': $this.getSeconds(),
+        'q+': Math.floor(($this.getMonth() + 3) / 3),
+        'S': $this.getMilliseconds()
+      }
+      if (/(y+)/.test(fmt)) {
+        fmt = fmt.replace(RegExp.$1, ($this.getFullYear() + '').substr(4 - RegExp.$1.length))
+      }
+      for (var k in o) {
+        if (new RegExp('(' + k + ')').test(fmt)) {
+          fmt = fmt.replace(RegExp.$1, (RegExp.$1.length === 1) ? (o[k]) : (('00' + o[k]).substr(('' + o[k]).length)))
+        }
+      }
+      return fmt
+    },
+  },
+}
+</script>
+
+<style lang="scss">
+.dataSet_table{
+  height: 100%;
+  padding-top: 15px;
+  .el-table__header-wrapper{
+    display: none;
+  }
+  .paging{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 20px;
+  }
+  .cell{
+    width: 240px;
+    font-family: 'Noto Sans SC';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 22px;
+    /* or 157% */
+
+    /* 01 Netural/N700 */
+
+    color: #2D2F39;
+
+
+    /* Inside auto layout */
+
+    flex: none;
+    order: 0;
+    flex-grow: 0;
+  }
+}
+
+</style>

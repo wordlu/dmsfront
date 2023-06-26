@@ -93,6 +93,10 @@ export default {
   },
   methods: {
     async getClickNode(info,node){
+      if(node.type == 'outputCustom'){
+        this.$router.push('/dataShow/sceneView/LD77e243fe')
+        return;
+      }
       await fetchFlowstatus({
         dagname:this.activeDag.dagname,
         runid:this.activeDag.runid,
@@ -100,11 +104,8 @@ export default {
       }).then(res=>{
         for(let i=0;i<res.data.length;i++){
           if(res.data[i].attributes.taskname == info.taskname){
-            if(!res.data[i].attributes.status){
-              info.execution_params.status = res.data[i].attributes.status;
-            }else{
-              // 提示没有状态
-            }
+            info.execution_params.status = res.data[i].attributes.status;
+            console.log(info.execution_params,'info.execution_params')
           }
         }
       })

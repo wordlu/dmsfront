@@ -15,7 +15,6 @@
 
         <svg-icon class="openlevel" icon-class="openlevel" style="width: 12px;height: 12px;" v-if="item.openlevel" />
 
-
         <div class="list-item-l2" v-if="item.openlevel && item.isShow">
           <div class="list-item-l2-list">
             <div class="list-item-l2-item" v-for="(l2_item,l2_index) in item.children" :key="l2_index" @click.stop="toPath(l2_item)">
@@ -55,7 +54,7 @@ export default {
           children:[
             {
               name:"当前流程",
-              path:`/project/projectFlow/${this.$route.params.id}`
+              path:`/project/projectFlow/${jsCookie.get('flowId')}`
             },
             {
               name:"历史记录",

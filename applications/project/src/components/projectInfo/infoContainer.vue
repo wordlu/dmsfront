@@ -25,7 +25,6 @@
             <div class="statistics-item-label">
               {{ item.label }}
             </div>
-
             <div class="statistics-item-number">
               {{ item.Count }}
             </div>
@@ -42,23 +41,13 @@
         </span>
         <svg-icon icon-class="projectHomeSet" class="projectHomeSet" style="width:18px;height:18px"/>
       </div>
-
+      
       <div class="charts-item">
         <div class="chart-left">
-
+          <barChartVue />
         </div>
 
         <div class="chart-right">
-
-        </div>
-      </div>
-
-      <div class="charts-item">
-        <div class="chart-right">
-          
-        </div>
-
-        <div class="chart-left">
 
         </div>
       </div>
@@ -68,7 +57,11 @@
 
 <script>
 import jsCookie from 'js-cookie'
+import barChartVue from './charts/barChart.vue'
 export default {
+  components:{
+    barChartVue
+  },
   data(){
     return{
       projectInfo:{},

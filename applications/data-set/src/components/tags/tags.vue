@@ -8,7 +8,7 @@
             class="dataSetListClear_day" 
             style="width:20px;height:20px"/>
         </span>
-        <div class="clearTag" v-if="item.show" @click="clearTag(index,item)">
+        <div class="clearTag" v-if="item.show && hasClear" @click="clearTag(index,item)">
           <svg-icon icon-class="dataSetListClear" class="dataSetListClear" style="width:16px;height:16px"/>
         </div>
       </span>
@@ -21,18 +21,21 @@ import $ from 'jquery'
 
 export default {
   props:{
-    icons:Array
+    icons:Array,
+    hasClear:Boolean
   },
   mounted(){
     
   },
   methods:{
     clickTag(row,index){
-      if(row.show){
-        this.$set(row,'show',false)
-      }else{
-        this.$set(row,'show',true)
-        this.hideClearTag(index)
+      if(this.hasClear){
+        if(row.show){
+          this.$set(row,'show',false)
+        }else{
+          this.$set(row,'show',true)
+          this.hideClearTag(index)
+        }
       }
     },
     hideClearTag(idx){

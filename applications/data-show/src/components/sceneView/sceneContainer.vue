@@ -71,7 +71,7 @@ export default {
   watch:{
     wsStatus(newVal){
       if(newVal){
-        this.socket.send(JSON.stringify({cmd: "check", data: {dataset: "LD2524f13d", dataparser: "LD396c1d6e"}}));
+        this.socket.send(JSON.stringify({cmd: "check", data: {dataset: "LD75aedd2", dataparser: "LD396c1d6e"}}));
         this.loadingText = '加载文件...'
       }
     },
@@ -90,18 +90,18 @@ export default {
         this.socket.send(JSON.stringify({
           cmd:"choose",
           data:{
-            dataset: 'LD2524f13d',
+            dataset: 'LD75aedd2',
             pointtopics:newVal.pointtopics[0],
-            filepath:newVal.files[0]
+            filepath:newVal.files[2]
           }
         }));
 
         this.socket.send(JSON.stringify({
           cmd:"choose",
           data:{
-            dataset: 'LD2524f13d',
+            dataset: 'LD75aedd2',
             imagetopics:newVal.imagetopics[0],
-            filepath:newVal.files[0]
+            filepath:newVal.files[2]
           }
         }));
 
@@ -113,8 +113,8 @@ export default {
         this.socket.send(JSON.stringify({
           cmd: "parse", 
           data: {
-            dataset: "LD2524f13d", 
-            filepath: this.checkData.files[0],
+            dataset: "LD75aedd2", 
+            filepath: this.checkData.files[2],
             frame_timestamp:newVal.frames,
             pointtopics:this.checkData.pointtopics[0]
           },
@@ -129,8 +129,8 @@ export default {
         this.socket.send(JSON.stringify({
           cmd: "parse", 
           data: {
-            dataset: "LD2524f13d", 
-            filepath: this.checkData.files[0],
+            dataset: "LD75aedd2", 
+            filepath: this.checkData.files[2],
             frame_timestamp:this.imagesData[i].frames,
             imagetopics:this.imagesData[i].topic
           },

@@ -11,7 +11,7 @@
       <el-table-column
         label="标签">
         <template slot-scope="scope">
-          <tags :icons="filterTags(scope.row.tags)" style="width:240px" />
+          <tags :icons="filterTags(scope.row.tags)" style="width:240px" :hasClear="false" />
         </template>
       </el-table-column>
       <el-table-column

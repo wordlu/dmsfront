@@ -1,6 +1,6 @@
 <template>
   <div id="projectInfo">
-    <!-- 信息及图标展示部分 -->
+    <!-- 信息及图表展示部分 -->
     <infoContainer />
     <!-- 日志信息展示部分 -->
     <logsContainer />

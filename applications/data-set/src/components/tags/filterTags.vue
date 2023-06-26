@@ -5,7 +5,7 @@
       <span>
         筛选
       </span>
-      <svg-icon icon-class="dataSetlistRight" class="dataSetlistRight" style="width:12px;height:12px"/>
+      <svg-icon icon-class="dataSetlistRight" class="dataSetlistRight"  style="width:12px;height:12px"/>
     </div>
     <div class="filter-btn-content" v-if="showFilterContent">
       <div class="filter-bar">

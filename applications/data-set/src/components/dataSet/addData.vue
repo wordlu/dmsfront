@@ -5,7 +5,7 @@
       title="新增数据"
       v-loading="loading"
       :visible.sync="addDataProps.dialogVisible"
-      width="30%"
+      width="480px"
       :before-close="handleClose">
       <span>
         <el-form :model="ruleForm" :rules="rules" ref="ruleForm" size="mini" label-width="100px" class="demo-ruleForm">
@@ -72,7 +72,7 @@ import filterTags from '../tags/filterTags.vue';
 import tags from '../tags/tags.vue';
 import addConnector from './addConnector.vue';
 import { func_file_tree } from '@/api/dataset'
-import fileManager from '@/components/fileManager/index.vue'
+import fileManager from '@/components/fileManager/fileManager.vue'
 export default {
   components:{
     filterTags , tags , addTagsVue , addConnector , fileManager
@@ -84,7 +84,8 @@ export default {
     return {
       fileManagerProps:{
         dialogVisible:false,
-        path:''
+        path:'',
+        
       },
       reAllTags:0,
       oneClearTag:{},
@@ -124,7 +125,8 @@ export default {
       },
       connectorconfigs:[],
       connectors:[],
-      activeConnectorCategory:''
+      activeConnectorCategory:'',
+      activeConnectorConnecttype:''
     };
   },
   watch:{
@@ -237,7 +239,7 @@ export default {
     handleClose(){
       this.$confirm('确认关闭？')
         .then(_ => {
-          done();
+          this.addDataProps.dialogVisible = false
         })
         .catch(_ => {});
     },
@@ -273,7 +275,6 @@ export default {
       this.oneClearTag = item
     },
     reFilter(){
-      console.log('执行了')
       this.search.icons = []
     },
     openAddtags(){
@@ -298,6 +299,12 @@ export default {
 .tagsFromBtn{
   display: flex;
 }
+.el-message-box{
+    .el-button--primary{
+      background-color:#FF7900!important;
+      border-color: #FF7900!important;
+    }
+  }
 #addData{
   .el-dialog__body{
     .el-button--primary{
@@ -309,6 +316,7 @@ export default {
       background-color: rgba($color: #FF7900, $alpha: .1);
     }
   }
+  
   .el-dialog__title{
     font-family: 'PingFang SC';
     font-style: normal;
