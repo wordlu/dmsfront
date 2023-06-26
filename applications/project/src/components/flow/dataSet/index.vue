@@ -5,11 +5,11 @@
       <div class="title">
         <div class="Grey-Background-box"></div>
         <span class="title-name">数据集</span>
-        <span class="title-num">共计23项</span>
+        <span class="title-num">共计{{ totalNum }}项</span>
       </div>
       <div class="header-btn">
-        <el-button>取消</el-button>
-        <el-button type="primary" color="#FF7900">确定</el-button>
+        <el-button @click="cancelClick">取消</el-button>
+        <el-button type="primary" @click="sureClick">确定</el-button>
       </div>
     </div>
     <!-- 筛选 -->
@@ -18,35 +18,139 @@
         <el-input
           placeholder="搜索数据集"
           prefix-icon="el-icon-search"
-          style="height:40px;width:320px"
+          size="small"
+          style="width:320px"
           clearable
-          v-model="searchText">
+          v-model="searchText"
+          @input="getSearchList"
+          @compositionstart="searchLock = true"
+          @compositionend="searchLock = false">
         </el-input>
         <div class="vertical"></div>
       </div>
       <!-- 筛选按钮 -->
-      <!-- <filterTagsVue
+      <filterTags
         :showFilterContent="showFilterContent" 
         :oneClearTag="oneClearTag" 
-        :icons="search.icons"
+        :icons="selIcons"
+        @setIcon="setIcon"
         @setAllTags="setAllTags"
         @reFilter="reFilter"
         @setShowFilterContent="setShowFilterContent" />
-      <tagsVue :icons="search.icons" @clearTag="clearTag"/> -->
+      <tags :icons="searchIcons" @clearTag="clearTag"/>
     </div>
 
     <!-- 列表 -->
-    <div class="table_list">
-      dateTable
-      <!-- <dataSetTable :reList="reList" :iconsall="iconsall" :search="search" /> -->
+    <div class="table_list" v-infinite-scroll="getList" :infinite-scroll-disabled="loading || noMore">
+      <tableList :dataList="dataList" :allTags="allTags" :selectedId="selectedId" @select="selectDataSet" />
     </div>
   </div>
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, getCurrentInstance, onMounted, computed } from 'vue'
+import { useRoute } from 'vue-router'
+import filterTags from '@/components/flow/dataSet/filterTags.vue'
+import tags from './tags.vue'
+import tableList from './tableList.vue'
+import { ElMessage } from 'element-plus'
 
-const searchText = ref('') // 搜索关键字
+const { proxy } = getCurrentInstance()
+const route = useRoute()
+
+const emits = defineEmits('handler')
+
+const loading = ref(false) // 是否正在加载中
+const noMore = ref(false) // 是否加载完毕
+const curPage = ref(1) // 数据集列表当前页码
+const dataList = ref([]) // 数据集列表数据
+const totalNum = ref(0) // 数据集列表总数
+const selectedId = ref('') // 当前所选数据集id
+
+const searchText = ref('') // 数据集搜索关键字
+const searchIcons = ref([]) // 搜索标签
+const allTags = ref([]) // 全部标签
+const searchLock = ref(false)
+
+const selIcons = computed(() => searchIcons.value.map(i => i.id)) // 已选tag的id集合
+
+onMounted(async () => {
+  
+})
+
+// 获取全部数据集列表数据
+function getList() {
+  loading.value = true
+  const query = {
+    limit: 10,
+    offset: (curPage.value - 1) * 10,
+    project: route.params.id
+  }
+  if (selIcons.value.length > 0) {
+    query.tags = selIcons.value.join(',')
+  }
+  if (searchText.value) {
+    query.name = searchText.value
+  }
+  proxy.$api['findAll']('datasets', query).then(res=>{
+    dataList.value = dataList.value.concat(res.data)
+    curPage.value++
+    loading.value = false
+    totalNum.value = res.count
+    if (dataList.value.length >= res.count) { 
+      noMore.value = true
+    }
+    // this.tableData = res.data
+  })
+}
+function getSearchList() {
+  curPage.value = 1
+  dataList.value = []
+  getList()
+}
+// 点击指定数据集
+function selectDataSet(id) {
+  selectedId.value = id
+}
+
+function setAllTags(tags) {
+  allTags.value = tags
+}
+// 筛选组件设置标签选择
+function setIcon(tag) {
+  const _index = searchIcons.value.findIndex(i => i.id === tag.id)
+  if (_index > -1) {
+    searchIcons.value.splice(_index, 1)
+  } else {
+    searchIcons.value.push(tag)
+  }
+  getSearchList()
+}
+// 清除指定标签
+function clearTag(id) {
+  const _ind = searchIcons.value.findIndex(i => i.id === id)
+  searchIcons.value.splice(_ind, 1)
+  getSearchList()
+}
+
+// 重置筛选
+function reFilter() {
+  searchIcons.value = []
+  getSearchList()
+}
+
+function cancelClick() {
+  emits('handler', false)
+}
+function sureClick() {
+  if (!selectedId.value) {
+    return ElMessage.error('请选择数据集')
+  }
+  const dataset = dataList.value.find(i => i.id === selectedId.value)
+  emits('handler', true, dataset)
+}
+
+
 </script>
 
 <style scoped lang="scss">
@@ -113,6 +217,11 @@ const searchText = ref('') // 搜索关键字
         right: -1px;
       }
     }
+  }
+
+  .table_list  {
+    height: calc(100% - 100px);
+    overflow: auto;
   }
 }
 </style>

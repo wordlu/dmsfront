@@ -7,14 +7,15 @@ import SvgIcon from '@/components/SvgIcon/index.vue'// svg component
 
 
 import ElementPlus from 'element-plus'
-import 'element-plus/theme-chalk/index.css'
+import '@/styles/element.scss'
+import zhCn from 'element-plus/dist/locale/zh-cn.mjs'
 
 let instance = null
 let router = null
 function render(props) {
   const { dmsApi } = props
   router = routers
-  instance = createApp(App).component('svg-icon', SvgIcon).use(store).use(router).use(ElementPlus)
+  instance = createApp(App).component('svg-icon', SvgIcon).use(store).use(router).use(ElementPlus, { locale: zhCn })
   instance.config.globalProperties.$api = dmsApi
   instance.mount('#project')
 }
