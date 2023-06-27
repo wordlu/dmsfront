@@ -35,10 +35,16 @@
 
     <!-- 列表 -->
     <div class="table_list">
-      <dataSetTable :reList="reList" :iconsall="iconsall" :search="search" />
+      <dataSetTable :reList="reList" :iconsall="iconsall" :search="search" @showDetailClick="showDetailClick" />
     </div>
 
     <addDataVue @closeAddDataDom="closeAddDataDom" :addDataProps="addDataProps" v-if="addDataProps.dialogVisible"/>
+    <showConnectorDetail 
+      @closeShowDetailDialog="closeShowDetailDialog" 
+      :showDetailVisible="showDetailVisible"
+      :activeRow="activeRow" 
+      :iconsall="iconsall"
+      v-if="showDetailVisible"/>
 
   </div>
 </template>
@@ -48,10 +54,10 @@ import tagsVue from '@/components/tags/tags.vue'
 import filterTagsVue from '@/components/tags/filterTags.vue'
 import dataSetTable from '@/components/dataSet/table.vue'
 import addDataVue from '@/components/dataSet/addData.vue'
-
+import showConnectorDetail from '@/components/dataSet/showConnectorDetail.vue'
 export default {
   components:{
-    tagsVue , filterTagsVue , dataSetTable , addDataVue
+    tagsVue , filterTagsVue , dataSetTable , addDataVue, showConnectorDetail
   },
   data(){
     return{
@@ -65,7 +71,9 @@ export default {
       addDataProps:{
         dialogVisible:false
       },
-      reList:0
+      reList:0,
+      showDetailVisible: false,
+      activeRow: null
     }
   },
   methods:{
@@ -88,6 +96,13 @@ export default {
     },
     reFilter(){
       this.search.icons = []
+    },
+    showDetailClick(row) {
+      this.showDetailVisible = true
+      this.activeRow = row
+    },
+    closeShowDetailDialog() {
+      this.showDetailVisible = false
     }
   }
 }
