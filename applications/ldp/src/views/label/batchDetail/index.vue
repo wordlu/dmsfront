@@ -506,7 +506,8 @@ import {
   register_trip,
   databatches_enums,
   downLoad_trip_file
-} from '@/api/labeling_ldp.js'
+} from '@/api/labeling_ldp.js';
+import { messagebox_error } from '@/utils/request.js';
 
 // import { post_databatches } from '@/api/labeling_ldp'
 
@@ -873,29 +874,41 @@ export default {
       });
     },
     // 批次详情编辑模块
+    edit_databatches_detail() {
+      edit_one_databatches_detail(this.ruleForm)
+        .then(res => {
+          this.$message({
+            message: '编辑成功',
+            type: 'success'
+          });
+          // 刷新列表页
+          this.createTask.dialogVisible = false;
+
+          this.init_handle(this.ruleForm.id)
+        })
+        .catch(err => {
+          console.log(err.error_message);
+          if (err.error_message.length == 1 && err.error_message[0].code == 'unterminated trips') {
+            this.$confirm(`${err.error_message[0].text}, 是否强制修改?`, '提示', {
+              confirmButtonText: '确定',
+              cancelButtonText: '取消',
+              type: 'warning'
+            }).then(() => {
+              this.ruleForm.ignore_trips_status = true;
+              this.edit_databatches_detail();
+            }).catch(() => {
+              
+            });
+            
+          } else {
+            messagebox_error(err.error_message)
+          }
+        });
+    },
     submitForm(formName) {
       this.$refs[formName].validate(valid => {
         if (valid) {
-          edit_one_databatches_detail(this.ruleForm)
-            .then(res => {
-              this.$message({
-                message: '编辑成功',
-                type: 'success'
-              });
-              // 刷新列表页
-              this.createTask.dialogVisible = false;
-
-              this.init_handle(this.ruleForm.id)
-            })
-            .catch(err => {
-              this.$message({
-                message: err.error_message,
-                type: 'error'
-              });
-
-              console.log(err);
-              // this.getList()
-            });
+          this.edit_databatches_detail()
         } else {
           console.log("error submit!!");
           return false;

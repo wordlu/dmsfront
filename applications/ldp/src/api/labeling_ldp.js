@@ -61,7 +61,8 @@ export function edit_one_databatches_detail(data){
   return request({
     url: `/api/ld_labeling/databatches/`+data.id,
     method: 'PUT',
-    data
+    data,
+    autoHandleError: false
   })
 }
 
