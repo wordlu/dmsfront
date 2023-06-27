@@ -15,8 +15,7 @@ import dataSet from '@/components/flow/dataSet/index.vue'
 
 export default {
   components: {
-    params,flowView
-    , dataSet
+    params,flowView,dataSet
   },
   data() {
     this.flowId = ''

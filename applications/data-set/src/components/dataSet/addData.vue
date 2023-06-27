@@ -28,7 +28,7 @@
             <el-button type="primary" @click="openAddConnector" icon="el-icon-plus" style="margin-left:10px" size="mini" plain>新增连接器</el-button>
           </el-form-item>
           <el-form-item label="数据位置" prop="prefix">
-            <el-input v-model="ruleForm.prefix" @focus="getPrefix" @blur="setPrefix"></el-input>
+            <el-input ref="input" v-model="ruleForm.prefix" @focus="getPrefix" @blur="setPrefix"></el-input>
           </el-form-item>
           <el-form-item label="数据类型" prop="category">
             <el-select v-model="ruleForm.category" placeholder="请选择活动区域">
@@ -49,14 +49,13 @@
               @setAllTags="setAllTags"
               @reFilter="reFilter"
               @setShowFilterContent="setShowFilterContent" />
-
               <el-button type="primary" @click="openAddtags" icon="el-icon-plus" style="margin-left:10px" size="mini" plain>新增标签</el-button>
             </div>
           </el-form-item>
         </el-form>
         <fileManager @setPath="getPath" :fileManagerProps="fileManagerProps" v-if="fileManagerProps.dialogVisible" />
         <addTagsVue @setAddTagsInnerVisible="setAddTagsInnerVisible" :innerVisible="addTagsInnerVisible" v-if="addTagsInnerVisible"/>
-        <addConnector :connectorconfigs="connectorconfigs" @setAddConnectorInnerVisible="setAddConnectorInnerVisible" :innerVisible="addConnectorInnerVisible" v-if="addConnectorInnerVisible"/>
+        <addConnector :connectorconfigs="connectorconfigs" @closeConnector="closeConnector" @setAddConnectorInnerVisible="setAddConnectorInnerVisible" :innerVisible="addConnectorInnerVisible" v-if="addConnectorInnerVisible"/>
       </span>
       <span slot="footer" class="dialog-footer">
         <el-button size="mini" @click="addDataProps.dialogVisible = false">取 消</el-button>
@@ -71,8 +70,7 @@ import addTagsVue from '../tags/addTags.vue';
 import filterTags from '../tags/filterTags.vue';
 import tags from '../tags/tags.vue';
 import addConnector from './addConnector.vue';
-import { func_file_tree } from '@/api/dataset'
-import fileManager from '@/components/fileManager/fileManager.vue'
+import fileManager from '@/components/fileManager/fileManager.vue';
 export default {
   components:{
     filterTags , tags , addTagsVue , addConnector , fileManager
@@ -82,10 +80,10 @@ export default {
   },
   data() {
     return {
+      imgCodeUrl:'http://ca.dms.10.86.46.254.nip.io/icon/default/连接器.svg',
       fileManagerProps:{
         dialogVisible:false,
-        path:'',
-        
+        path:''
       },
       reAllTags:0,
       oneClearTag:{},
@@ -144,27 +142,25 @@ export default {
     this.getConnectorConfig()
   },
   methods:{
-    getPath(){
-
+    getPath(path){
+      this.ruleForm.prefix = path;
+      this.$refs.input.blur();
     },
     getPrefix(){
       for(let i=0;i<this.connectorconfigs.length;i++){
         if(this.connectorconfigs[i].category == this.activeConnectorCategory){
           for(let j=0;j<this.connectorconfigs[i].connectors.length;j++){
             if(this.connectorconfigs[i].connectors[j].id == this.ruleForm.connector){
-              console.log(this.connectorconfigs[i].connectors[j],'this.connectorconfigs[i].connectors[j]')
               this.fileManagerProps.dialogVisible = true
-              this.fileManagerProps.path = this.connectorconfigs[i].connectors[j].params.path
-              // func_file_tree(this.connectorconfigs[i].connectors[j].params.path).then(res=>{
-              //   console.log(res,'res')
-              // })
+              this.fileManagerProps.path = this.connectorconfigs[i].connectors[j].params.path;
+              this.fileManagerProps.connector = this.ruleForm.connector;
             }
           }
         }
       }
     },
     setPrefix(){
-      console.log('监听到了2')
+      // console.log('监听到了2')
     },
     getConnectorConfig(){
       this.$api['findAll']('connectors').then(res=>{
@@ -197,7 +193,6 @@ export default {
               }
             }
           }
-          console.log(this.connectorconfigs,'this.connectorconfigs')
           this.activeConnectorCategory = this.connectorconfigs[0].category
           this.loading = false;
         })
@@ -279,6 +274,9 @@ export default {
     },
     openAddtags(){
       this.addTagsInnerVisible = true
+    },
+    closeConnector(){
+      this.addConnectorInnerVisible = false
     },
     openAddConnector(){
       this.addConnectorInnerVisible = true

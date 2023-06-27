@@ -19,7 +19,7 @@
             </el-radio-group>
           </el-form-item>
           <el-form-item label="连接参数:">
-
+            
           </el-form-item>
 
           <el-form-item label="类型" prop="connecttype">
@@ -33,7 +33,7 @@
           </el-form-item>
           
           <el-form-item>
-            <el-button size="mini" @click="innerVisible = false">取消创建</el-button>
+            <el-button size="mini" @click="closeConnector">取消创建</el-button>
             <el-button type="primary" @click="submitForm('ruleForm')">立即创建</el-button>
           </el-form-item>
         </el-form>
@@ -82,7 +82,7 @@ export default {
     this.activeFrom = JSON.parse(JSON.stringify(this.connectorconfigs[0].params))[0].fields
 
     for(let i=0;i<this.activeFrom.length;i++){
-      this.ruleForm.$set(this.activeFrom[i].key,'')
+      this.$set(this.ruleForm,this.activeFrom[i].key,'')
     }
     console.log(this.ruleForm,'this.ruleForm')
   },
@@ -97,11 +97,14 @@ export default {
           this.ruleForm.connecttype = this.connectorconfigs[i].params[0].connecttype
           this.activeFrom = this.connectorconfigs[i].params[0].fields
           for(let j=0;j<this.activeFrom.length;j++){
-            this.ruleForm.$set(this.activeFrom[j].key,'')
+            this.$set(this.ruleForm,this.activeFrom[j].key,'')
           }
         }
       }
       console.log(this.ruleForm,'this.ruleForm')
+    },
+    closeConnector(){
+      this.$emit('closeConnector')
     },
     changeConnecttype(){
       for(let i=0;i<this.currentFroms.length;i++){
@@ -111,7 +114,7 @@ export default {
           }
           this.activeFrom = this.currentFroms[i].fields
           for(let j=0;j<this.activeFrom.length;j++){
-            this.ruleForm.$set(this.activeFrom[j].key,'')
+            this.$set(this.ruleForm,this.activeFrom[j].key,'')
           }
         }
       }

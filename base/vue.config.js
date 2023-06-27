@@ -66,6 +66,14 @@ module.exports = {
           '^/api':'/api'
         }
       },
+      '/icon': {
+        target: 'http://ca.dms.10.86.46.254.nip.io',
+        changeOrigin: true,
+        ws: true,
+        pathRewrite:{
+          '^/icon':'/icon'
+        }
+      },
       // ldp错误详情图片上传接口
       '/upload/': {
         // 接口

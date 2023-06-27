@@ -318,7 +318,6 @@ $sizeToPc:12px;
     color: #313235;
   }
   .el-message-box__btns{
-    height: 70px;
     padding-top: 16px;
     .el-button--primary{
       background-color: #FF7900!important;
