@@ -43,6 +43,7 @@
       @closeShowDetailDialog="closeShowDetailDialog" 
       :showDetailVisible="showDetailVisible"
       :activeRow="activeRow" 
+      :iconsall="iconsall"
       v-if="showDetailVisible"/>
 
   </div>

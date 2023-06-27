@@ -150,7 +150,6 @@ export default {
       console.log(row,'toDataInfo')
     },
     handleClick(e){
-      debugger
       this.activeRow = e
     },
     byteToTB(e){

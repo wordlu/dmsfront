@@ -5,63 +5,38 @@
       title="数据详情"
       v-loading="loading"
       :visible.sync="showDetailVisible"
-      width="60%"
+      width="480px"
       :before-close="() => this.$emit('closeShowDetailDialog')">
       <span>
-        {{ activeRow }}
-        <el-form :model="ruleForm" :rules="rules" ref="ruleForm" size="mini" label-width="100px" class="demo-ruleForm">
-          <el-form-item label="数据集名称" prop="name">
-            <el-input v-model="ruleForm.name"></el-input>
+        <el-form :model="activeRow" ref="ruleForm" size="mini" label-width="100px" class="demo-ruleForm">
+          <el-form-item label="数据集名称:" prop="name">
+            {{ activeRow.name }}
           </el-form-item>
-          <el-form-item label="连接器类型">
-            <el-radio-group v-model="activeConnectorCategory" @change="changeActiveConnectorCategory">
-              <el-radio v-for="(item,index) in connectorconfigs" :key="index" :label="item.category"></el-radio>
-            </el-radio-group>
+          <el-form-item label="连接器类型:">
+            {{ activeConnectorCategory }}
           </el-form-item>
-          <el-form-item label="连接器名称" prop="connector">
-            <el-select v-model="ruleForm.connector" placeholder="请选择连接器名称" @change="changeConnector">
-              <span v-for="(item,index) in connectorconfigs" :key="index">
-                <span v-if="item.category == activeConnectorCategory">
-                  <el-option v-for="(connector_item,connector_idx) in item.connectors" :key="connector_idx" :label="connector_item.name" :value="connector_item.id"></el-option>
-                </span>
-              </span>
-            </el-select>
-            <el-button type="primary" @click="openAddConnector" icon="el-icon-plus" style="margin-left:10px" size="mini" plain>新增连接器</el-button>
+          <el-form-item label="连接器名称:" prop="connector">
+            {{ formatterConnector(activeRow.connector) }}
           </el-form-item>
-          <el-form-item label="数据位置" prop="prefix">
-            <el-input v-model="ruleForm.prefix" @focus="getPrefix" @blur="setPrefix"></el-input>
+          <el-form-item label="数据位置:" prop="prefix">
+            {{ activeRow.prefix }}
           </el-form-item>
-          <el-form-item label="数据类型" prop="category">
-            <el-select v-model="ruleForm.category" placeholder="请选择活动区域">
-              <el-option label="点云" value="pointCloud"></el-option>
-              <el-option label="视频" value="video"></el-option>
-              <el-option label="bag" value="bag"></el-option>
-              <el-option label="二维表" value="2dTable"></el-option>
-            </el-select>
+          <el-form-item label="数据类型:" prop="category">
+            {{ activeRow.category }}
           </el-form-item>
-          <el-form-item label="数据集tag标" prop="tags">
-            <tags :icons="search.icons" @clearTag="clearTag" style="height: 34px;width:100%;padding-bottom:2px;margin-bottom:12px;border-bottom:1px solid #dad5d5"/>
-            <div class="tagsFromBtn">
-              <filterTags 
-              :showFilterContent="showFilterContent" 
-              :oneClearTag="oneClearTag" 
-              :icons="search.icons"
-              :reAllTags="reAllTags"
-              @setAllTags="setAllTags"
-              @reFilter="reFilter"
-              @setShowFilterContent="setShowFilterContent" />
-
-              <el-button type="primary" @click="openAddtags" icon="el-icon-plus" style="margin-left:10px" size="mini" plain>新增标签</el-button>
-            </div>
+          <el-form-item label="数据大小:" prop="size">
+            {{ byteToTB(activeRow.size) }}
+          </el-form-item>
+          <el-form-item label="创建时间:" prop="created">
+            {{formatter(activeRow.created, "yyyy-MM-dd hh:mm:ss")}}
+          </el-form-item>
+          <el-form-item label="数据集tag标:" prop="tags">
+            <tags :icons="filterTags(activeRow.tags)" style="width:240px"/>
           </el-form-item>
         </el-form>
-        <fileManager @setPath="getPath" :fileManagerProps="fileManagerProps" v-if="fileManagerProps.dialogVisible" />
-        <addTagsVue @setAddTagsInnerVisible="setAddTagsInnerVisible" :innerVisible="addTagsInnerVisible" v-if="addTagsInnerVisible"/>
-        <addConnector :connectorconfigs="connectorconfigs" @setAddConnectorInnerVisible="setAddConnectorInnerVisible" :innerVisible="addConnectorInnerVisible" v-if="addConnectorInnerVisible"/>
       </span>
       <span slot="footer" class="dialog-footer">
         <el-button size="mini" @click="() => this.$emit('closeShowDetailDialog')">取 消</el-button>
-        <!-- <el-button size="mini" type="primary" @click="submitForm('ruleForm')">创 建</el-button> -->
       </span>
     </el-dialog>
   </div>
@@ -69,18 +44,18 @@
 
 <script>
 import addTagsVue from '../tags/addTags.vue';
-import filterTags from '../tags/filterTags.vue';
-import tags from '../tags/tags.vue';
 import addConnector from './addConnector.vue';
 import { func_file_tree } from '@/api/dataset'
 import fileManager from '@/components/fileManager/fileManager.vue'
+import tags from '@/components/tags/tags.vue'
 export default {
   components:{
-    filterTags , tags , addTagsVue , addConnector , fileManager
+    tags , addTagsVue , addConnector , fileManager
   },
   props:{
     showDetailVisible:Boolean,
     activeRow: Object,
+    iconsall:Array,
   },
   data() {
     return {
@@ -97,7 +72,6 @@ export default {
       },
       addTagsInnerVisible:false,
       addConnectorInnerVisible:false,
-      iconsall:[],
       showFilterContent:false,
       loading: false,
       ruleForm: {
@@ -132,40 +106,77 @@ export default {
     };
   },
   watch:{
-    'search.icons':{
-      handler(newVal){
-        this.ruleForm.tags = []
-        for(let i=0;i<newVal.length;i++){
-          this.ruleForm.tags.push(newVal[i].id)
-        }
-      },
-      deep: true
-    }
   },
   created(){
+    this.getConnectorConfig()
   },
   methods:{
-    getPath(){
-
-    },
-    getPrefix(){
-      for(let i=0;i<this.connectorconfigs.length;i++){
-        if(this.connectorconfigs[i].category == this.activeConnectorCategory){
-          for(let j=0;j<this.connectorconfigs[i].connectors.length;j++){
-            if(this.connectorconfigs[i].connectors[j].id == this.ruleForm.connector){
-              console.log(this.connectorconfigs[i].connectors[j],'this.connectorconfigs[i].connectors[j]')
-              this.fileManagerProps.dialogVisible = true
-              this.fileManagerProps.path = this.connectorconfigs[i].connectors[j].params.path
-              // func_file_tree(this.connectorconfigs[i].connectors[j].params.path).then(res=>{
-              //   console.log(res,'res')
-              // })
-            }
+    filterTags(tags){
+      let tagsArr = []
+      let iconsall = this.iconsall;
+      for(let i=0;i<tags.length;i++){
+        for(let j=0;j<iconsall.length;j++){
+          if(iconsall[j].id == tags[i]){
+            tagsArr.push(iconsall[j])
           }
         }
       }
+      return tagsArr;
+    },  
+    formatterConnector(value) {
+      const connetData = this.connectorconfigs.filter(item => item.connectors.filter(it => it.id === value)[0])[0]
+      if (connetData) {
+        const data = connetData.connectors.filter(it => it.id === value)[0]
+        this.activeConnectorCategory = connetData.category
+        return data.name
+      }
+      return ''
     },
-    setPrefix(){
-      console.log('监听到了2')
+    formatter(thistime, fmt) {
+      let $this = new Date(thistime)
+      let o = {
+        'M+': $this.getMonth() + 1,
+        'd+': $this.getDate(),
+        'h+': $this.getHours(),
+        'm+': $this.getMinutes(),
+        's+': $this.getSeconds(),
+        'q+': Math.floor(($this.getMonth() + 3) / 3),
+        'S': $this.getMilliseconds()
+      }
+      if (/(y+)/.test(fmt)) {
+        fmt = fmt.replace(RegExp.$1, ($this.getFullYear() + '').substr(4 - RegExp.$1.length))
+      }
+      for (var k in o) {
+        if (new RegExp('(' + k + ')').test(fmt)) {
+          fmt = fmt.replace(RegExp.$1, (RegExp.$1.length === 1) ? (o[k]) : (('00' + o[k]).substr(('' + o[k]).length)))
+        }
+      }
+      return fmt
+    },
+
+    byteToTB(e){
+        let byte = e
+        if(byte > 0){
+            let kb = byte / 1024
+            if(kb >= 1024){
+                let mb = kb / 1024
+                if(mb >= 1024){
+                    let gb = mb / 1024
+                    if(gb >= 1024){
+                      let tb = gb / 1024
+                      return tb.toFixed(1) + 'TB'
+                    }else{
+                      return gb = gb.toFixed(1)+'GB'
+                    }
+                }else{
+                    return mb = mb.toFixed(1)+'MB'
+                }
+            }else{
+                return kb = kb.toFixed(1)+'KB'
+            }
+        }else{
+            return '0KB'
+        }
     },
     getConnectorConfig(){
       this.$api['findAll']('connectors').then(res=>{
@@ -213,30 +224,6 @@ export default {
       }
       return connectors;
     },
-    changeActiveConnectorCategory(){
-      for(let i=0;i<this.connectorconfigs.length;i++){
-        if(this.connectorconfigs[i].category == this.activeConnectorCategory){
-          if(this.connectorconfigs[i].connectors.length == 0){
-            this.ruleForm.connector = ''
-            this.ruleForm.prefix = ''
-          }else{
-            this.ruleForm.connector = this.connectorconfigs[i].connectors[0].id
-            this.ruleForm.prefix = this.connectorconfigs[i].connectors[0].params.path
-          }
-        }
-      }
-    },
-    changeConnector(){
-      for(let i=0;i<this.connectorconfigs.length;i++){
-        if(this.connectorconfigs[i].category == this.activeConnectorCategory){
-          for(let j=0;j<this.connectorconfigs[i].connectors.length;j++){
-            if(this.connectorconfigs[i].connectors[j].id == this.ruleForm.connector){
-              this.ruleForm.prefix = this.connectorconfigs[i].connectors[j].params.path
-            }
-          }
-        }
-      }
-    },
     handleClose(){
       this.$confirm('确认关闭？')
         .then(_ => {
@@ -244,54 +231,6 @@ export default {
         })
         .catch(_ => {});
     },
-    submitForm(formName) {
-      this.$refs[formName].validate((valid) => {
-        if (valid) {
-          console.log(this.ruleForm,'this.ruleForm')
-          this.$api['addItem']('datasets',this.ruleForm).then(res=>{
-            this.$message({
-              message: `名为 ${this.ruleForm.name} 的数据创建成功`,
-              type: 'success'
-            });
-
-            this.$emit('closeAddDataDom');
-          })
-        } else {
-          console.log('error submit!!');
-          return false;
-        }
-      });
-    },
-    resetForm(formName) {
-      this.$refs[formName].resetFields();
-    },
-    setAllTags(tags){
-      this.iconsall = tags
-    },
-    setShowFilterContent(bool){
-      this.showFilterContent = bool
-    },
-    clearTag(item){
-      this.oneClearTag = {}
-      this.oneClearTag = item
-    },
-    reFilter(){
-      this.search.icons = []
-    },
-    openAddtags(){
-      this.addTagsInnerVisible = true
-    },
-    openAddConnector(){
-      this.addConnectorInnerVisible = true
-    },
-    setAddConnectorInnerVisible(){
-      this.addConnectorInnerVisible = false
-      this.getConnectorConfig()
-    },
-    setAddTagsInnerVisible(){
-      this.addTagsInnerVisible = false
-      this.reAllTags++
-    }
   }
 }
 </script>
