@@ -45,7 +45,6 @@
 <script>
 import addTagsVue from '../tags/addTags.vue';
 import addConnector from './addConnector.vue';
-import { func_file_tree } from '@/api/dataset'
 import fileManager from '@/components/fileManager/fileManager.vue'
 import tags from '@/components/tags/tags.vue'
 export default {
@@ -59,21 +58,7 @@ export default {
   },
   data() {
     return {
-      fileManagerProps:{
-        dialogVisible:false,
-        path:'',
-        
-      },
-      reAllTags:0,
-      oneClearTag:{},
-      search:{
-        input:'',
-        icons:[]
-      },
-      addTagsInnerVisible:false,
-      addConnectorInnerVisible:false,
-      showFilterContent:false,
-      loading: false,
+      loading: true,
       ruleForm: {
         name: '',
         project: this.$route.params.id,
@@ -81,23 +66,6 @@ export default {
         tags: [],
         prefix: '',
         category: '',
-      },
-      rules: {
-        name: [
-          { required: true, message: '请输入数据集名称', trigger: 'blur' }
-        ],
-        prefix: [
-          { required: true, message: '请选择数据地址', trigger: 'blur' },
-        ],
-        connector: [
-          { required: true, message: '请选择连接器', trigger: 'change' }
-        ],
-        category: [
-          { required: true, message: '请选择活连接器类型', trigger: 'change' }
-        ],
-        tags:[
-          { type: 'array', required: true, message: '请至少选择一个标签' }
-        ]
       },
       connectorconfigs:[],
       connectors:[],
