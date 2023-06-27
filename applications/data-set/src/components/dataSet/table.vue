@@ -34,12 +34,12 @@
         label="操作"
         width="50">
         <template slot-scope="scope">
-          <el-dropdown @command="handleCommand">
+          <el-dropdown @command="(val) => handleCommand(val, scope.row)">
             <span class="el-dropdown-link">
               <el-button @click="handleClick(scope.row)" type="text" size="small" icon="el-icon-more"></el-button>
             </span>
             <el-dropdown-menu slot="dropdown">
-              <el-dropdown-item command="数据详情" @click="toDataInfo(scope.row)" icon="el-icon-more">数据详情</el-dropdown-item>
+              <el-dropdown-item command="数据详情" icon="el-icon-more">数据详情</el-dropdown-item>
               <el-dropdown-item command="编辑" icon="el-icon-more">编辑</el-dropdown-item>
               <el-dropdown-item command="删除" icon="el-icon-more">删除</el-dropdown-item>
             </el-dropdown-menu>
@@ -132,9 +132,10 @@ export default {
       this.params.offset = this.params.limit * (val - 1)
       console.log(`当前页: ${val}`);
     },
-    handleCommand(command) {
+    handleCommand(command, row) {
       if(command == '数据详情'){
-        this.$router.push(`/dataShow/sceneView/${this.$route.params.id}`)
+        this.$emit('showDetailClick', row);
+        // this.$router.push(`/dataShow/sceneView/${this.$route.params.id}`)
       }else if(command == '删除'){
         this.$api['removeitem']('datasets',this.activeRow.id).then(res=>{
           this.getList()
