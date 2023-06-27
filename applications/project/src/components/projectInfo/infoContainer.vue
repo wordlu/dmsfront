@@ -94,7 +94,31 @@ export default {
   },
   methods: {
     getPie() {
-      let dataList = [30, 10, 43, 55, 13, 100];
+      const res = [
+        {
+          "scenes_name": "kpi0.2",
+          "count_num": 18
+        },
+        {
+          "scenes_name": "李浩东",
+          "count_num": 100
+        },
+        {
+          "scenes_name": "晴天2",
+          "count_num": 40
+        },
+        {
+          "scenes_name": "kpi0.2",
+          "count_num": 15
+        },
+        {
+          "scenes_name": "李浩东",
+          "count_num": 130
+        },
+      ]
+      // let dataList = [30, 10, 43, 55, 13, 100];
+      const dataList = res.map(it => it.count_num)
+      const dataNameList = res.map(it => it.scenes_name)
       // 将源数据转换为可以生成饼图的数据(有起始角度（startAngle）和终止角度（endAngle）)
       let piedata = d3.pie()(dataList);
       // 画布的参数
@@ -116,16 +140,15 @@ export default {
         // 添加分组
         .append("g")
         .attr("transform", "translate(" + (mapWidth / 2) + "," + (mapHeight / 2) + ")")
+
+      let colorScale = d3.scaleOrdinal()
+            .domain(d3.range(piedata.length))
+            .range(d3.schemeSet3);
       // 绘制饼图——添加弧形路径
       groups.append("path")
         // 给路径填充不同的颜色
         .attr("fill", function (d, i) {
           //定义颜色比例尺，让不同的扇形呈现不同的颜色
-          console.log(d3)
-          console.log("d3")
-          let colorScale = d3.scaleOrdinal()
-            .domain(d3.range(piedata.length))
-            .range(d3.schemeSet3);
           return colorScale(i);
         })
         // 根据饼图数据，绘制弧形路径
@@ -138,8 +161,37 @@ export default {
           return "translate(" + arc_generator.centroid(d) + ")";
         })
         .attr("text-anchor", "middle")
-        .text(function (d) {
-          return d.data;
+        .text(function (d, i) {
+          // return `${dataNameList[i]} - ${d.data}`;
+          return d.data
+        })
+      
+      const tooltip=d3.select("body")
+				.append("div")
+				.attr("class","tooltip")
+				.style("opacity",0.0);
+      
+      /*
+        鼠标移入时，
+        （1）通过 selection.html() 来更改提示框的文字
+        （2）通过更改样式 left 和 top 来设定提示框的位置
+        （3）设定提示框的透明度为1.0（完全不透明）
+        */
+      groups.on("mouseover",function(event, d, i){
+        tooltip.html(`${dataNameList[d.index]} - ${d.data}`)
+          .style("left",(event.pageX)+"px")
+          .style("top",(event.pageY+20)+"px")
+          .style("opacity",1.0);
+        // tooltip.style("box-shadow","10px 0px 0px"+colorScale(i));//在提示框后添加阴影
+        })
+        .on("mousemove",function(event, d){
+          /* 鼠标移动时，更改样式 left 和 top 来改变提示框的位置 */
+          tooltip.style("left",(event.pageX)+"px")
+              .style("top",(event.pageY+20)+"px");
+        })
+        .on("mouseout",function(d){
+          //鼠标移除 透明度设为0
+          tooltip.style("opacity",0.0);
         })
     },
     getlist() {
@@ -160,37 +212,22 @@ export default {
           "scenes_name": "李浩东",
           "count_num": 1
         },
-        {
-          "scenes_name": "sunny",
-          "count_num": 6
-        },
-        {
-          "scenes_name": "晴天2",
-          "count_num": 4
-        },
-        {
-          "scenes_name": "kpi0.2",
-          "count_num": 1
-        },
-        {
-          "scenes_name": "李浩东",
-          "count_num": 1
-        }
+        
       ]
-      //制作画布
+      /* 制作画布 */
       let width = 800;//画布宽度
       let height = 280;//画布高度
       let svg = d3.select("#bar")
         .append("svg")
         .attr("width", width)
         .attr("height", height);
-      //画布周边的空白
-      let padding = { left: 30, right: 30, top: 20, bottom: 20 };
+      
+      let padding = { left: 30, right: 30, top: 20, bottom: 20 }; //画布周边的空白
 
       const datas = res.map(it => it.count_num)
       const category = res.map(it => it.scenes_name)
 
-      //定义坐标轴比例尺
+      /* 定义坐标轴比例尺 */
       //x轴比例尺
       let ranges = d3.range(datas.length)//ranges是datas数组下标集合的一个数组
       let xScale = d3.scaleBand()
@@ -204,28 +241,32 @@ export default {
         .domain([0, max])//值域范围，即y轴的最大最小值
         .range([height - padding.top - padding.bottom, 0]);
 
-      //定义坐标轴
+      /* 定义坐标轴 */
       //X轴
       let xAxis = d3.axisBottom(xScale);
       //Y轴
       let yAxis = d3.axisLeft(yScale);
 
+      /* rect */
       //矩形之间的空白
       let rectPadding = 16;
+      const barWidth = 30;
       //添加矩形元素
-      let rects = svg.selectAll(".MyRect")
+      let rects = svg.selectAll(".Rect")
         .data(datas)
         .enter()
         .append("rect")//添加矩形
-        .attr("class", "MyRect")//添加类名
+        .attr("class", "Rect")//添加类名
         .attr("transform", "translate(" + padding.left + "," + padding.top + ")")//矩形的位置
         .attr("x", function (d, i) {//生成的矩形距离画布左侧的距离
-          return xScale(i) + rectPadding / 2;
+          return xScale(i) + rectPadding / 2 + (xScale.bandwidth() - rectPadding - barWidth) / 2;
         })
         .attr("y", function (d) {//生成的矩形距离画布顶部的距离
           return yScale(d);
         })
-        .attr("width", xScale.bandwidth() - rectPadding)//根据比例尺来计算出矩形的宽度
+        // .attr("width", xScale.bandwidth() - rectPadding)//根据比例尺来计算出矩形的宽度
+        
+        .attr("width", barWidth)//根据比例尺来计算出矩形的宽度
         .attr("height", function (d) {
           return height - padding.top - padding.bottom - yScale(d);//画布高度-距离顶部-距离底部-矩形距离顶部的高算出矩形的高度
         })
@@ -310,6 +351,32 @@ export default {
 </script>
 
 <style lang="scss">
+
+.tooltip{
+	position: absolute;
+	width: 120px;
+	height: auto;
+	font-family: simsun;
+	font-size: 14px;
+	text-align: center;
+	color: white;
+	border-width: 2px solid black;
+	background-color: black;
+	border-radius: 5px;
+}
+ 
+.tooltip:after{ 
+	content: '';
+	position: absolute;
+	bottom: 100%;
+	left: 20%;
+	margin-left: -8px;
+	width: 0;
+	height: 0;
+	border-bottom: 12px solid black;
+	border-right: 12px solid transparent;
+	border-left: 12px solid transparent;
+}
 .infoContainer {
   width: 77%;
   padding-right: 24px;
