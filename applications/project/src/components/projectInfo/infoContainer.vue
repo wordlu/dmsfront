@@ -44,11 +44,12 @@
       
       <div class="charts-item">
         <div class="chart-left">
-          <barChartVue />
+          <!-- <barChartVue /> -->
+          <div id="bar"></div>
         </div>
 
         <div class="chart-right">
-
+          <div id="pie" style="display: flex; justify-content: center;"></div>
         </div>
       </div>
     </div>
@@ -58,6 +59,7 @@
 <script>
 import jsCookie from 'js-cookie'
 import barChartVue from './charts/barChart.vue'
+import * as d3 from "d3";
 export default {
   components:{
     barChartVue
@@ -86,7 +88,174 @@ export default {
     this.getScripts()
     this.getConnectors()
   },
+  mounted() {
+    this.getlist()
+    this.getPie()
+  },
   methods:{
+    getPie() {
+      let dataList = [30, 10, 43, 55, 13, 100];
+      // 将源数据转换为可以生成饼图的数据(有起始角度（startAngle）和终止角度（endAngle）)
+      let piedata = d3.pie()(dataList);
+      // 画布的参数
+      let mapWidth = 260;
+      let mapHeight = 260;
+      let mapPadding = 10
+      // 定义画布—— 宽 300 高 300 外边距 10px
+      let svgMap = d3.select("#pie").append('svg').attr("width", mapWidth).attr("height", mapHeight).style("margin", "10px")
+      //定义弧形生成器
+      let innerRadius = 0;//内半径，为0则中间没有空白
+      let outerRadius = mapWidth / 2 - mapPadding; //外半径
+      let arc_generator = d3.arc()
+          .innerRadius(innerRadius)
+          .outerRadius(outerRadius);
+      // 创建分组
+      let groups = svgMap.selectAll("g")
+          .data(piedata)
+          .enter()
+          // 添加分组
+          .append("g")
+          .attr("transform", "translate(" + (mapWidth / 2) + "," + (mapHeight / 2) + ")")
+      // 绘制饼图——添加弧形路径
+      groups.append("path")
+      // 给路径填充不同的颜色
+          .attr("fill", function (d, i) {
+              //定义颜色比例尺，让不同的扇形呈现不同的颜色
+              console.log(d3)
+              console.log("d3")
+              let colorScale = d3.scaleOrdinal()
+                  .domain(d3.range(piedata.length))
+                  .range(d3.schemeSet3);
+              return colorScale(i);
+          })
+          // 根据饼图数据，绘制弧形路径
+          .attr("d", function (d) {
+              return arc_generator(d);   //调用弧生成器，得到路径值
+          })
+      // 添加文字
+      groups.append("text")
+          .attr("transform", function (d) {//位置设在中心处
+              return "translate(" + arc_generator.centroid(d) + ")";
+          })
+          .attr("text-anchor", "middle")
+          .text(function (d) {
+              return d.data;
+          })
+    }, 
+    getlist(){
+      const res =  [
+          {
+              "scenes_name": "sunny",
+              "count_num": 6
+          },
+          {
+              "scenes_name": "晴天2",
+              "count_num": 4
+          },
+          {
+              "scenes_name": "kpi0.2",
+              "count_num": 1
+          },
+          {
+              "scenes_name": "李浩东",
+              "count_num": 1
+          }
+      ]
+      //制作画布
+      let width = 800;//画布宽度
+      let height = 280;//画布高度
+      let svg = d3.select("#bar")
+        .append("svg")
+        .attr("width", width)
+        .attr("height", height);
+      //画布周边的空白
+      let padding = {left:30, right:30, top:20, bottom:20};
+
+      //定义一个数组
+      let datas = [20,10,30,60,33,24,12,5,12, 15, 23, 27, 33,45,60, 11,23,44];
+      // const datas = res.map(it => it.count_num)
+
+      //定义坐标轴比例尺
+      //x轴比例尺
+      let ranges = d3.range(datas.length)//ranges是datas数组下标集合的一个数组
+      // const ranges = res.map(it => it.scenes_name)
+      /*注意:4版本后下面的这种用法好像不可以了
+        var xScale = d3.scale.ordinal()
+                       .domain(d3.range(datas.length))
+                       .rangeRoundBands([0, width - padding.left - padding.right])
+      */
+      let xScale = d3.scaleBand()
+                        .domain(ranges) //这里装的是一个数组
+                        .range([0, width - padding.left - padding.right])
+
+      //y轴比例尺
+      let min = d3.min(datas);
+      let max = d3.max(datas);
+      let yScale = d3.scaleLinear()
+                     .domain([0 , max])//值域范围，即y轴的最大最小值
+                     .range([height-padding.top-padding.bottom , 0]);
+    
+      //定义坐标轴
+      //X轴
+      let xAxis = d3.axisBottom(xScale);
+      //Y轴
+      let yAxis = d3.axisLeft(yScale);    
+
+      //矩形之间的空白
+      let rectPadding = 16;
+      //添加矩形元素
+      let rects = svg.selectAll(".MyRect")
+                     .data(datas)
+                     .enter()
+                     .append("rect")//添加矩形
+                     .attr("class","MyRect")//添加类名
+                     .attr("transform","translate("+padding.left+","+padding.top+")")//矩形的位置
+                     .attr("x",function(d,i){//生成的矩形距离画布左侧的距离
+                        return xScale(i) + rectPadding/2;
+                     })
+                     .attr("y",function(d){//生成的矩形距离画布顶部的距离
+                        return yScale(d);
+                     })
+                     .attr("width",xScale.bandwidth() - rectPadding )//根据比例尺来计算出矩形的宽度
+                     .attr("height",function(d){
+                        return height - padding.top -padding.bottom - yScale(d);//画布高度-距离顶部-距离底部-矩形距离顶部的高算出矩形的高度
+                     })
+                     .attr("fill","#4a92ff");//矩形颜色
+      //添加文字元素
+      let texts = svg.selectAll(".MyText")
+                     .data(datas)
+                     .enter()
+                     .append("text")//添加图形数据
+                     .attr("class","MyText")
+                     .attr("transform","translate("+padding.left+","+padding.top+")")
+                     .attr("x",function(d,i){
+                        return xScale(i) + rectPadding/2;
+                     })
+                     .attr("y",function(d){
+                        return yScale(d);
+                     })
+                     .attr("dx",function(){//文字距离矩形左边的距离
+                        return (xScale.bandwidth() - rectPadding*2)/2;
+                     })
+                     .attr("dy",function(d){//文字距离矩形顶部的距离
+                        return -2;
+                     })
+                     .text(function(d){
+                        return d;
+                     })
+      
+      //添加坐标轴元素
+      //添加X轴
+      svg.append("g")
+         .attr("class","axis")
+         .attr("transform","translate("+padding.left+","+(height-padding.bottom)+")")
+         .call(xAxis)
+      //添加Y轴
+      svg.append("g")
+         .attr("class","axis")
+         .attr("transform","translate("+padding.left+","+padding.top+")")
+         .call(yAxis) 
+    },
     toFlow(){
       this.$router.push({name:'projectFlow',params:{
         id:this.flowId
@@ -301,7 +470,7 @@ export default {
       .chart-left{
         width: 60%;
         height: 283px;
-        background: rgba($color: #000000, $alpha: .1);
+        // background: rgba($color: #000000, $alpha: .1);
         /* 01 Netural/N040 */
 
         border: 1px solid #F3F4F7;
@@ -315,7 +484,7 @@ export default {
       .chart-right{
         width: calc(40% - 24px);
         height: 283px;
-        background: rgba($color: #000000, $alpha: .3);
+        // background: rgba($color: #000000, $alpha: .3);
         /* 01 Netural/N040 */
 
         border: 1px solid #F3F4F7;
