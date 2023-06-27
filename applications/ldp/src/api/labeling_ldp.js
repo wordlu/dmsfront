@@ -255,6 +255,27 @@ export function downLoad_Trips(params){
     params
   })
 }
+// 下载文件
+export function downLoad_Files(params){
+  return request({
+    url: `/api/ld_labeling/file/batches_file/`,
+    method: 'GET',
+    responseType: 'blob',
+    params
+  })
+}
+
+// trip 详情页导出文件
+// ?trip_ids=260,261
+
+export function downLoad_trip_file(params){
+  return request({
+    url: `/api/ld_labeling/file/trip_file/`,
+    method: 'GET',
+    responseType: 'blob',
+    params
+  })
+}
 
 
 

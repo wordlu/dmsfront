@@ -57,7 +57,7 @@
       <el-button type="primary" size="mini" @click="add_databatches()">新建批次</el-button>
       <el-button type="primary" size="mini" @click="ex_patch()">导出批次csv</el-button>
       <el-button type="primary" size="mini" @click="exportTrip()">导出Trips.csv</el-button>
-      <el-button type="primary" size="mini" @click="">导出文件csv</el-button>
+      <el-button type="primary" size="mini" @click="exportFile()">导出文件csv</el-button>
       <div style="margin-bottom:5px"></div>
       <!-- 表格 -->
       <el-table ref="multipleTable" :data="tableData" tooltip-effect="dark" border style="width: 100%" @selection-change="handleSelectionChange">
@@ -210,7 +210,7 @@
 
 <script>
 // import labelingTable from './components/labelingTable.vue'
-import { customers, projects, databatches, post_databatches,projects_update ,get_user,downLoad_batch,downLoad_Trips, statistics_project } from '@/api/labeling_ldp'
+import { customers, projects, databatches, post_databatches,projects_update ,get_user,downLoad_batch,downLoad_Trips, statistics_project,downLoad_Files } from '@/api/labeling_ldp'
 import { saveAs } from 'file-saver';
 
 export default {
@@ -337,7 +337,7 @@ export default {
         });
         return
       }
-      
+
       let params={
         'sort':'-id',
         'format':'xlsx',
@@ -369,6 +369,30 @@ export default {
         }
 
       downLoad_Trips(params)
+      .then((response) => {
+        console.log(response,'blob');
+        const filename = 'trip-'+this.getTimeValue()+'-.xlsx'; // 保存文件的名称
+        saveAs(response, filename); // 使用file-saver库保存文件
+      })
+      .catch((error) => {
+        console.error('下载失败', error);
+      });
+    },
+    exportFile() {
+      if (this.data_batches_id_list.length < 1) {
+        this.$message({
+          message: '请选中批次',
+          type: 'warning'
+        });
+        return
+      }
+      let params={
+          // 'project':this.project_detail.id,
+          'data_batches_ids': this.data_batches_id_list.join(','),
+          // 'format':'xlsx'
+        }
+
+        downLoad_Files(params)
       .then((response) => {
         console.log(response,'blob');
         const filename = 'trip-'+this.getTimeValue()+'-.xlsx'; // 保存文件的名称

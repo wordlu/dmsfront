@@ -185,7 +185,7 @@
       <el-button type="success" size="mini" @click="add_trip()">创建</el-button>
       <el-button type="success" size="mini" @click="BatchDelivery_trip()">批量下发</el-button>
       <el-button type="success" size="mini" @click="BatchDelivery_update_step_status()">批量编辑状态</el-button>
-      <el-button type="primary" size="mini" @click="">导出跨Trip文件进度表</el-button>
+      <el-button type="primary" size="mini" @click="export_trip_file()">导出跨Trip文件进度表</el-button>
         <!-- <br /> -->
       <el-button type="danger" size="mini" @click="RegisterTrip()">注册</el-button>
 
@@ -504,7 +504,8 @@ import {
   statistics_databatches,
   agent_zone_list,
   register_trip,
-  databatches_enums
+  databatches_enums,
+  downLoad_trip_file
 } from '@/api/labeling_ldp.js'
 
 // import { post_databatches } from '@/api/labeling_ldp'
@@ -632,6 +633,41 @@ export default {
 
   },
   methods: {
+    // 当前时间
+    getTimeValue(){
+      const currentDate = new Date();
+      const year = currentDate.getFullYear();
+      const month = currentDate.getMonth() + 1; // 月份从 0 开始，所以要加 1
+      const day = currentDate.getDate();
+      const hours = currentDate.getHours();
+      const minutes = currentDate.getMinutes();
+      const seconds = currentDate.getSeconds();
+
+      const formattedTime = `${year}-${month}-${day} ${hours}_${minutes}_${seconds}`;
+      console.log(formattedTime);
+      return formattedTime
+    },
+    export_trip_file() {
+      if (this.multipleSelection.length<1) {
+        this.$message('请选择Trip');
+        return
+      }
+      let params={
+          // 'project':this.project_detail.id,
+          'trip_ids': this.multipleSelection.join(','),
+          // 'format':'xlsx'
+        }
+
+      downLoad_trip_file(params)
+      .then((response) => {
+        console.log(response,'blob');
+        const filename = '跨trip-'+this.getTimeValue()+'-.xlsx'; // 保存文件的名称
+        saveAs(response, filename); // 使用file-saver库保存文件
+      })
+      .catch((error) => {
+        console.error('下载失败', error);
+      });
+    },
     handleSelectionChange(val) {
         this.multipleSelection = val.map(item => item.id);
         // console.log(this.multipleSelection,'选择');
@@ -660,7 +696,7 @@ export default {
     },
     // 高亮部分字符
     highlight_string(source_text) {
-      if (!source_text) { 
+      if (!source_text) {
         return source_text
       }
       source_text = source_text.replace(/</g, '&lt;'); // 防止xss攻击
