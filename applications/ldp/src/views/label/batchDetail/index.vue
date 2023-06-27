@@ -859,13 +859,14 @@ export default {
                 }, 0); // 延时时间为 1000 毫秒（1秒）
             })
             .catch(err => {
-              this.$message({
-                message: err.error_message,
-                type: 'error'
-              });
-
-              console.log(err);
-              // this.getList()
+              if (err.error_message.filter(item => { return item.type == 'Error' }).length == 0) {
+                console.log('关闭')
+                this.BatchDelivery.dialogVisible = false;
+                this.$refs[formName].resetFields();
+                setTimeout(() => {
+                  this.get_tripList()
+                }, 0); // 延时时间为 1000 毫秒（1秒）
+              }
             });
         } else {
           console.log("error submit!!");
