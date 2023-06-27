@@ -380,7 +380,7 @@
               </el-form-item>
               <el-form-item label="状态" prop="status">
                 <el-select v-model="step_data.status" style="width:480px">
-                  <el-option v-for="item in trip_status_list" :key="item.value" :label="item.display" :value="item.value" > </el-option>
+                  <el-option v-for="(value,key,index) in step_data.status_list" :key="key" :label="value.name" :value="key" > </el-option>
                 </el-select>
               </el-form-item>
               <el-form-item label="下发时间" prop="start_date">
