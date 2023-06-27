@@ -655,18 +655,21 @@ export default {
               // 刷新列表页
               this.createTask.patchEditVisible = false;
               this.getList()
-              this.changeTrip(this.ruleForm.trip)//获取trip详情
+              // this.changeTrip(this.ruleForm.trip)//获取trip详情
               // this.closeDialog('ruleForm')
               // this.getpreject()
             })
             .catch(err => {
+              if (err.error_message.filter(item => { return item.type == 'Error' }).length == 0) {
+                this.createTask.patchEditVisible = false;
+                this.getList();
+              }
               this.$message({
                 message: err.error_message,
                 type: 'error'
               });
-
               console.log(err);
-              this.getList()
+              // this.getList()
             });
         } else {
           console.log("error submit!!");
@@ -768,7 +771,8 @@ export default {
     },
     cxzc(){
       register_file(this.tripStepId).then(res => {
-        this.getFileList();
+        // 重新注册文件是异步任务不用自动刷新文件列表
+        // this.getFileList();
         this.$message({
           message: '重新注册已执行',
           type: 'success'
@@ -949,7 +953,8 @@ export default {
               });
               // 刷新列表页
               this.createTask.jira = false;
-              this.changeTrip(this.ruleForm.trip)//获取trip详情
+              this.getFileList();
+              // this.changeTrip(this.ruleForm.trip)//获取trip详情
 
             })
             .catch(err => {
