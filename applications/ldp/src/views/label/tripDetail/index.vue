@@ -658,18 +658,11 @@ export default {
               // this.changeTrip(this.ruleForm.trip)//获取trip详情
               // this.closeDialog('ruleForm')
               // this.getpreject()
-            })
-            .catch(err => {
+            }).catch(err => {
               if (err.error_message.filter(item => { return item.type == 'Error' }).length == 0) {
                 this.createTask.patchEditVisible = false;
                 this.getList();
               }
-              this.$message({
-                message: err.error_message,
-                type: 'error'
-              });
-              console.log(err);
-              // this.getList()
             });
         } else {
           console.log("error submit!!");
