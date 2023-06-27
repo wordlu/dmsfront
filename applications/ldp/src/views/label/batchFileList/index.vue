@@ -10,7 +10,7 @@
 					<td>
             <el-select filterable v-model="parameterData.data_batches_id"  style="width:160px" @change="parameterData.step_key = ''">
               <!-- <el-option label="全部" value=""></el-option> -->
-            <el-option v-for="item in databatchesData_batches" :label="item.name" :value="item.id" :key="item.id"></el-option>
+            <el-option v-for="item in databatchesData_batches" :label="item.id+'-'+item.name" :value="item.id" :key="item.id"></el-option>
           </el-select>
 					</td>
 					<td>大步骤</td>
@@ -22,8 +22,8 @@
 					</td>
 				</tr>
         <tr>
-          <td>内容显示：</td>
-          <td>
+          <td >内容显示：</td>
+          <td colspan="3">
                 <el-checkbox v-model="content_fiftter.status" >状态</el-checkbox>
                 <el-checkbox v-model="content_fiftter.err" >错误</el-checkbox>
                 <el-checkbox v-model="content_fiftter.other" >其它</el-checkbox>
@@ -31,103 +31,103 @@
         </tr>
         <tr>
           <td>列显示：</td>
-          <td>
-            <el-checkbox v-model="column_filter[item.key+'_'+item.id]" v-for="item in subStepConfigData" :key="item.id" :label="item.name_display"></el-checkbox>
+          <td colspan="3">
+            <el-checkbox v-model="column_filter[item.key+'_'+item.value]" v-for="item in databSubStepList" :key="item.value" :label="item.display" :value="item.value"></el-checkbox>
           </td>
         </tr>
 
       </table>
-      <el-divider class="custom-divider"></el-divider>
+      <!-- <el-divider class="custom-divider"></el-divider> -->
 
 
     </el-card>
-    <el-card class="box-card" style="margin-bottom:5px">
+    <!-- <el-card class="box-card" style="margin-bottom:5px">
       步骤页签：<div style="margin-top: 20px">
       <el-radio-group v-model="tripStepKey" @change="handleRadioChange()" size="small">
 
         <el-radio-button v-for="item in getStepConfigData" :label="item.key"  :key="item.id" >{{item.name}}</el-radio-button>
       </el-radio-group>
     </div>
-    </el-card>
+    </el-card> -->
 
 
     <el-card class="box-card" style="margin-bottom:5px">
       <div slot="header" style="color:#303313;font-size:14px">
         文件列表
       </div>
+      <!-- :expand-row-keys="expands" -->
+      <el-table
+      border
+      lazy
+      :load="load"
+      ref="singleTable"
+      row-key="row_key_id"
+      :tree-props="{children: 'children', hasChildren: 'hasChildren'}"
+      :data="databatchesData_trip"
+      style="width: 100%">
+      <el-table-column
+        label="id"
+        width="180">
 
 
+          <template slot-scope="scope" >
 
-      <!-- <el-button type="success" size="mini" @click="">编辑</el-button>
+            <span  v-if="scope.row.ischildren" @click="goDetail(scope.row.id)"><el-button type="text">文件ID-{{ scope.row.id }} </el-button></span>
+
+            <span v-else @click="goTripDetail(scope.row)"><el-button type="text">tripID-{{ scope.row.id }}{{scope.row.status_display}}</el-button></span>
+          </template>
 
 
-      <el-button type="info" disabled  size="mini" @click="">创建文件</el-button>
-      <el-button type="success" size="mini" @click="cxzc()">重新注册文件</el-button>
-      <el-button type="danger" size="mini" @click="deleteFile()">删除文件</el-button>
-      <el-button type="success" size="mini" @click="recheck_files()">重新检查文件</el-button>
-      <el-button type="success" size="mini" @click="edit_jira()">重读JIRA结果</el-button>
-      <el-button type="success" size="mini" @click="">批量改状态</el-button> -->
-
-      <!-- table -->
-      <el-table ref="stepTable_data" :data="fileListData" tooltip-effect="dark" border style="width: 100%;margin-top:10px" @selection-change="handleSelectionChange" :row-class-name="getRowClassName" :cell-style="getCellStyle">
-        <!-- 是否选中 -->
-        <el-table-column type="selection" width="55" align="center">
-        </el-table-column>
-        <el-table-column prop="project_number" label="文件短名" width="120" align="center">
-          <template slot-scope="scope">
-            <!-- <span @click="goDetail(scope.row)"><el-button type="text">{{ scope.row.id }}</el-button></span> -->
-            <!-- customer_short_name -->
-            <!-- {{ scope.row.name }} -->
-            <!-- <div style="text-align: center;"> -->
+      </el-table-column>
+      <el-table-column prop="project_number" label="文件短名" width="120" align="center">
+          <template slot-scope="scope"  v-if="scope.row.ischildren">
               <span v-for="(item, index) in scope.row.name">
                 <span v-if="item.type == 'h'" style="color: red;">{{ item.word }}</span>
                 <span v-else>{{ item.word }}</span>
               </span>
               <div><span v-if="!scope.row.is_exists" style="color: red;">丢失</span></div>
               <div><span v-if="scope.row.delete_time" style="color: red;">已删除</span></div>
-            <!-- </div> -->
           </template>
         </el-table-column>
-        <el-table-column prop="project_number" label="信息汇总" width="130" header-align="center">
-          <template slot-scope="scope">
 
+        <el-table-column prop="project_number" label="信息汇总" width="130" header-align="center">
+          <template slot-scope="scope"  v-if="scope.row.ischildren">
             时长：{{ scope.row.duration_seconds === null ? '' : formattedTime(scope.row.duration_seconds) }}
             <br />
             帧数：{{ scope.row.frames }}
             <br />
-            下发：{{ step_data.issued_date }}
-
-
+            下发：
+            {{  scope.row.issued_date }}
           </template>
         </el-table-column>
 
-
         <el-table-column :label="tripStepName" header-align="center">
-              <el-table-column v-for="item in subStepConfigData" v-if="column_filter[item.key+'_'+item.id]" :label="item.name_display" :key="item.id" :column-key="item.key" width="150" header-align="center">
-              <template slot-scope="scope">
 
-                姓名：{{ (scope.row.child_step[item.key] || {}).manager_name }} {{ formattedTime((scope.row.child_step[item.key] || {}).total_work_seconds) }}<br>
-                <span v-if="content_fiftter.status">状态：{{ (scope.row.child_step[item.key] || {}).status_display}}<br></span>
-                <span v-if="content_fiftter.err">错误：
-                  <span v-for="(item, index) in (scope.row.child_step[item.key] || {}).label_error">
-                    <el-link  @click="goDetail_ErrorDetai(item)">{{ item.error_type_display ? item.error_type_display : '无' }}</el-link>&nbsp;
+              <el-table-column v-for="item in databSubStepList" v-if="column_filter[item.key+'_'+item.value]"  :label="item.display" :key="item.value" :column-key="item.key" width="150" header-align="center">
+                <template slot-scope="scope" v-if="scope.row.ischildren">
+
+                  姓名：{{ (scope.row.child_step[item.value] || {}).manager_name }} {{ formattedTime((scope.row.child_step[item.value] || {}).total_work_seconds) }}<br>
+                  <span v-if="content_fiftter.status">状态：{{ (scope.row.child_step[item.value] || {}).status_display}}<br></span>
+                  <span v-if="content_fiftter.err">错误：
+                    <span v-for="(item, index) in (scope.row.child_step[item.value] || {}).label_error">
+                      <el-link  @click="goDetail_ErrorDetai(item)">{{ item.error_type_display ? item.error_type_display : '无' }}</el-link>&nbsp;
+                    </span>
+                    <br/>
                   </span>
-                  <br/>
-                </span>
-                <span v-if="content_fiftter.other">
+                  <span v-if="content_fiftter.other">
 
-                  Jira：<span v-if="(scope.row.child_step[item.key] || {}).jira_link">
-                      <el-link :href="scope.row.child_step[item.key].jira_link" target="_blank">{{ scope.row.child_step[item.key].jira_name }}</el-link>
-                    </span><br/>
+                    Jira：<span v-if="(scope.row.child_step[item.value] || {}).jira_link">
+                        <el-link :href="scope.row.child_step[item.value].jira_link" target="_blank">{{ scope.row.child_step[item.value].jira_name }}</el-link>
+                      </span><br/>
 
-                  输出：{{ (scope.row.child_step[item.key] || {}).output_file }}<br>
-                </span>
-                <el-button type="text" icon="el-icon-edit" v-if="(scope.row.child_step[item.key] || {}).id" @click="goDetail((scope.row.child_step[item.key] || {}).id)"></el-button>
-              </template>
+                    输出：{{ (scope.row.child_step[item.value] || {}).output_file }}<br>
+                  </span>
+                  <el-button type="text" icon="el-icon-edit" v-if="(scope.row.child_step[item.value] || {}).id" @click="goDetail((scope.row.child_step[item.value] || {}).id)"></el-button>
+                </template>
             </el-table-column>
         </el-table-column>
-      </el-table>
 
+    </el-table>
     </el-card>
 
 
@@ -138,24 +138,25 @@
 <script>
 // import labelingTable from './components/labelingTable.vue'
 import {
-  customers,
-  projects,
-  tripList,
+  // customers,
+  // projects,
+  tripList,//1
   tripDetail,
-  get_one_databatches_detail,
+  // get_one_databatches_detail,
   stepDetail ,
   tripDetail_get_step_config,
   substepDetail,
+
   trip_page_fileList,
   get_user,
-  edit_tripDetail,
+  // edit_tripDetail,
   register_file,
   delete_file,
   statistics_trip,
   check_files,
   getCompanys,
   get_trip_status_list,
-  read_jira,
+  // read_jira,
 
   patchGetStep,
   my_tasks,
@@ -173,6 +174,7 @@ export default {
   },
   data() {
     return {
+      expands: [],//当前展开子任务的父任务
       //筛选
       parameterData:{
         data_batches_id:'',//批次ID
@@ -184,11 +186,10 @@ export default {
         // status_type:"",//状态性质
         // sort:'start_time'
       },
-      databSubStepList:[],
+      databSubStepList:[],//小步骤列表
       databStepList:[],
       databatchesData_batches:[],
       databatchesData_trip:[],
-
 
 
 
@@ -203,11 +204,11 @@ export default {
         customer: '',
         issued_company: []
       },
-      ruleFormJira:{
-        id:'',
-        jira_link:'',
-        // "jira_link": "https://liangdao.atlassian.net/jira/software/projects/DLMC/boards/45?selectedIssue=DLMC-12906&text=LJ19537_20230421_013555_76-85"
-      },
+      // ruleFormJira:{
+      //   id:'',
+      //   jira_link:'',
+      //   // "jira_link": "https://liangdao.atlassian.net/jira/software/projects/DLMC/boards/45?selectedIssue=DLMC-12906&text=LJ19537_20230421_013555_76-85"
+      // },
       user_options:[],
 
 
@@ -227,7 +228,7 @@ export default {
         step_key:''
 
       },
-      step_data:{},
+
       stepTable_data:{},
       content_fiftter:{
         status:true,
@@ -240,12 +241,10 @@ export default {
       },
       column_filter: {},
       tripStepKey:'',
-      tripStepName:'',//大步骤名
+      tripStepName:'预处理',//大步骤名
       tripStepId:'',//大步骤ID
       getStepConfigData:[],//大步骤配置
       subStepConfigData:[],//小步骤配置
-      fileListData: [],
-      multipleSelection: [],
       companyListData: [],
       trip_status_list: [],
 
@@ -288,7 +287,7 @@ export default {
           return
         }
         this.get_substepList()
-        this.getList()
+        // this.getList()
       }
     },
   },
@@ -309,69 +308,134 @@ export default {
     this.getList()
   },
   methods: {
+    // 跳转到trip详情页
+    goTripDetail(row) {
+      if (row.id) {
+        this.$router.push({ name: 'tripDetail', query: { id: JSON.stringify(row.id) } })
+      }else{
+        this.$message('id不存在无法进入详情页');
+      }
+      // alert('详情')
+      // return
+      // this.$router.push({ path: '/batchDetail/'+row.id })
+    },
+
+    // 懒加载 针对打开子任务
+    load(tree, treeNode, resolve) {
+      console.log(tree,'zzz');
+
+      // getFileList
+
+      // api/ld_labeling/file/?step_id=2106&trip_id=318
+      // let param = {
+      //   'step_id':2106,
+      //   'trip_id':318
+      // }
+
+      let param = {
+        'step_key':this.parameterData.step_key,
+        'trip_id':tree.id
+      }
+      trip_page_fileList(param).then(res => {
+        this.fileListData = res.results || []
+        console.log(res,'trip_page_fileList///');
+
+        res.results.forEach((item)=>{
+          item.ischildren = true
+          item.row_key_id = 'fileList'+ item.id
+        })
+
+        resolve(res.results)
+
+      }).catch(err => {
+        console.log(err)
+      })
+
+      return
+
+
+
+
+      perception_set_tasks_sub_tasks(tree.id).then(res=>{
+        console.log(res,'111');
+        res.sub_tasks.forEach((item)=>{
+          item.ischildren = true
+        })
+
+        resolve(res.sub_tasks)
+      }).catch(err=>{
+        console.log(err)
+      })
+    },
     get_stepList(){
       patchGetStep({
         'id':this.parameterData.data_batches_id
       }).then(res => {
         this.databStepList = res.results
 
-        console.log(this.databStepList,'step')
+        if (res.results.length>0) {
+          this.parameterData.step_key = res.results[0].value
+        }
 
       }).catch(err => {
         console.log(err)
       })
     },
     getList(){
-      my_tasks(this.parameterData).then(res=>{
-        console.log( this.tableData,'my_tasks');
+      this.get_tripList()
 
-        this.tableData = JSON.parse(JSON.stringify(res.results?res.results.task_list:[]));
-        this.statistics_infoData = res.results.statistics_info
-      })
+
+
+      // my_tasks(this.parameterData).then(res=>{
+      //   console.log( this.tableData,'my_tasks');
+
+      //   this.tableData = JSON.parse(JSON.stringify(res.results?res.results.task_list:[]));
+      //   this.statistics_infoData = res.results.statistics_info
+      // })
     },
+    //批次获取小步骤-------------databSubStepList
     get_substepList(){
       patchGetSubStep({
         'id':this.parameterData.data_batches_id,
         'step_key':this.parameterData.step_key
       }).then(res => {
         this.databSubStepList = res.results
+        this.subStepConfigData = this.databSubStepList
 
-        console.log(this.databStepList,'substep')
+
+        console.log(res.results,'get_substepList')
+
+
+        this.databSubStepList.forEach(item => {
+          this.$set(this.column_filter,item.key+'_'+item.value,true)
+        })
+
+        console.log(this.databStepList,'get_substepList')
 
       }).catch(err => {
         console.log(err)
       })
     },
-
-
-
-
-
-
-
-
-
-
 
 
     //重读jira 获取小步骤
-    jira_sub(){
-      // this.tripStepId  1549
-      substepDetail({'step_id':this.tripStepId,'categories':'background'}).then(res => {
-        this.ruleFormJiraSubstepDetail =JSON.parse(JSON.stringify(res.results));
+    // jira_sub(){
+    //   // this.tripStepId  1549
+    //   substepDetail({'step_id':this.tripStepId,'categories':'background'}).then(res => {
+    //     this.ruleFormJiraSubstepDetail =JSON.parse(JSON.stringify(res.results));
 
 
-        this.ruleFormJira.id= this.ruleFormJiraSubstepDetail[0].id||'';
-        // console.log( this.ruleFormJira.id,' this.ruleFormJira.id');
+    //     this.ruleFormJira.id= this.ruleFormJiraSubstepDetail[0].id||'';
+    //     // console.log( this.ruleFormJira.id,' this.ruleFormJira.id');
 
 
 
-        console.log(res,'jira_sub');
-      }).catch(err => {
-        console.log(err)
-      })
+    //     console.log(res,'jira_sub');
+    //   }).catch(err => {
+    //     console.log(err)
+    //   })
 
-    },
+    // },
     getRowClassName({ row }) {
       return row.delete_time ? 'deleted-row' : '';
     },
@@ -402,11 +466,7 @@ export default {
         return ` CW${weekNumber}`;
       }
     },
-    handleSelectionChange(val) {
-      this.multipleSelection = val;
-      // this.filtersData[0].value = this.multipleSelection
-      console.log(this.multipleSelection);
-    },
+
     // 获取公司信息列表
     getCompanyList() {
       getCompanys().then(res => {
@@ -436,43 +496,8 @@ export default {
         console.log(err)
       })
     },
-    cxzc(){
-      register_file(this.tripStepId).then(res => {
-        this.getFileList();
-        this.$message({
-          message: '重新注册已执行',
-          type: 'success'
-        });
 
-      }).catch(err => {
-        console.log(err)
-      })
-    },
-    deleteFile(){
-      if (this.multipleSelection.length < 1) {
-        this.$message({
-          message: '请选中文件',
-          type: 'warning'
-        });
-        return
-      }
-      let idList = []
-      this.multipleSelection.forEach(item => {
-        if (item.id) {
-          idList.push(item.id)
-        }
-      });
-      delete_file(idList.join(',')).then(res => {
-        this.getFileList();
-        this.$message({
-                message: '已经删除',
-                type: 'success'
-              });
 
-      }).catch(err => {
-        console.log(err)
-      })
-    },
     // 重新检查文件
     recheck_files() {
       check_files(this.tripStepId).then(res => {
@@ -596,72 +621,82 @@ export default {
       // this.$router.push({ path: '/batchDetail/'+row.id })
     },
     handleRadioChange() {
-      this.step_data = {};
-      this.fileListData = [];
-      // this.$refs.stepTable_data.data = [];
-      this.tripStepName = '';
+
       this.subStepConfigData = [];
-      // console.log('页签变化', this.tripStepKey, val)
-      if (!this.tripStepKey) {
-        return
-      }
+      this.tripStepName = this.parameterData.step_key;
       this.setStep()
-      this.getSubStepConfig()
+      this.get_substepList()// 获取小步骤列表
+
+
+      this.$nextTick(() => {
+        this.$refs.singleTable.doLayout();// 解决表格错位
+      });
     },
 
     setStep() {
-      if (!this.tripStepKey) {
-        return
-      }
-      this.step_data= this.tripDetail_data[this.tripStepKey]; //大步骤信息
-      console.log('大步骤页签改变了，当前选中的值为：', this.tripStepKey,this.tripDetail_data[this.tripStepKey]);
       // 修改步骤名字
       this.getKeyObject()
-      // this.tripStepName = obj.name
-      // console.log(obj,'obj');
-      // this.tripStepId = obj.id
+      return
 
-       // 获取小步骤列表
-      // this.getSubStepConfig()
+
+
+
+      this.step_data= this.tripDetail_data[this.tripStepKey]; //大步骤信息
+
+
+
       this.getFileList()
 
     },
 
 
     getKeyObject(){
-      let value = this.tripStepKey;
-      const targetObj = this.getStepConfigData.find(obj => obj.key === value);
+      // let value = this.tripStepKey;
+      let value = this.parameterData.step_key
+      // const targetObj = this.getStepConfigData.find(obj => obj.key === value);
+      const targetObj = this.databStepList.find(obj => obj.value === value);
 
       if (targetObj) {
-        const { name, id } = targetObj;
+        const { value, display } = targetObj;
         // console.log(`Name: ${name}, Age: ${id}`);
-        this.tripStepId = id
-        this.tripStepName = name
+        // this.tripStepId = id
+        this.tripStepName = display
       }
+
+
+
+      this.$nextTick(() => {
+        this.$refs.singleTable.doLayout();// 解决表格错位
+      });
       // return targetObj
     },
 
-    getFileList(){
+    // getFileList(trip_id){
 
-      let param = {
-        'step_id':this.tripStepId,
-        'trip_id':this.ruleForm.trip
-      }
-      trip_page_fileList(param).then(res => {
-        this.fileListData = res.results || []
-        // this.fileListData = res
-        // const clonedData = JSON.parse(JSON.stringify(res.results));
-        // // let data = res.results
-        // this.subStepConfigData = []
-        // this.subStepConfigData= [...res.results];
-        console.log(res,'getSubStepConfig///');
-      }).catch(err => {
-        console.log(err)
-      })
-    },
+
+    //   let param = {
+    //     'step_id':this.parameterData.step_key,
+    //     'trip_id':trip_id
+    //   }
+    //   trip_page_fileList(param).then(res => {
+    //     this.fileListData = res.results || []
+    //     // this.fileListData = res
+    //     // const clonedData = JSON.parse(JSON.stringify(res.results));
+    //     // // let data = res.results
+    //     // this.subStepConfigData = []
+    //     // this.subStepConfigData= [...res.results];
+    //     console.log(res,'trip_page_fileList///');
+    //   }).catch(err => {
+    //     console.log(err)
+    //   })
+    // },
     getSubStepConfig() {
+      this.get_substepList()
+      return
+
       this.column_filter = {};
       substepDetail({'step_id':this.tripStepId}).then(res => {
+        // console.log('step_id',this.tripStepId,);
         this.subStepConfigData = res.results
         this.subStepConfigData.forEach(item => {
           this.$set(this.column_filter,item.key+'_'+item.id,true)
@@ -718,15 +753,22 @@ export default {
 
     // trip列表
     get_tripList() {
-      if (!this.ruleForm.batches) {
-        return
-      }
+      // alert('trip列表')
+
       this.databatchesData_trip = []
       // this.ruleForm.trip = ''
-      tripList({'data_batches':this.ruleForm.batches}).then(res => {
+      tripList({'data_batches':this.parameterData.data_batches_id}).then(res => {
+        res.results.forEach(item => {
+          item.hasChildren = true
+          item.children = []
+          item.node = 1
+          item.row_key_id = 'tripList'+ item.id
+        });
         // console.log(res, '111');
-        this.databatchesData_trip = res.results
-        console.log(res, 'get_tripList');
+        this.databatchesData_trip = JSON.parse(JSON.stringify(res.results))
+
+
+        console.log(this.databatchesData_trip, 'get_tripList');
 
       }).catch(err => {
         console.log(err)
@@ -736,11 +778,15 @@ export default {
 
     // 获取批次
     get_databatches() {
-      this.databatchesData_batches = []
-      this.databatchesData_trip = []
+      this.databatchesData_batches = [] //patchList
+      this.databatchesData_trip = [] //tripList
+
       databatches({'sort':'-id'}).then(res => {
         // console.log(res, '111');
         this.databatchesData_batches = res.results
+        if (res.results.length>0) {
+          this.parameterData.data_batches_id = res.results[0].id
+        }
 
       }).catch(err => {
         console.log(err)
@@ -763,7 +809,6 @@ export default {
       this.tripStepKey = '';
       this.tripStepName = '';
       this.getStepConfigData = [];
-      this.step_data = {};
       this.subStepConfigData = [];
       this.fileListData = [];
       console.log('this.tripStepKey-stepConfig', this.tripStepKey)
