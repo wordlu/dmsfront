@@ -49,7 +49,9 @@
         </div>
 
         <div class="chart-right">
-          <div id="pie" style="display: flex; justify-content: center;"></div>
+          <div id="pie" style="display: flex; justify-content: center;">
+            <div id="pieLegend"></div>
+          </div>
         </div>
       </div>
     </div>
@@ -94,10 +96,13 @@ export default {
   },
   methods: {
     getPie() {
+      this.$api['findAll']('func_project_scene_statistics', { project: this.$route.params.id }).then(res => {
+        this.statisticsList[1].Count = res.count
+      })
       const res = [
         {
           "scenes_name": "kpi0.2",
-          "count_num": 18
+          "count_num": 180
         },
         {
           "scenes_name": "李浩东",
@@ -108,15 +113,16 @@ export default {
           "count_num": 40
         },
         {
-          "scenes_name": "kpi0.2",
+          "scenes_name": "kpi0.1",
           "count_num": 15
         },
         {
-          "scenes_name": "李浩东",
-          "count_num": 130
+          "scenes_name": "wodelu",
+          "count_num": 13
         },
       ]
       // let dataList = [30, 10, 43, 55, 13, 100];
+      const colors = d3.scaleOrdinal(['#4992ff', '#7cffb2', '#fddd60', '#ff6e76', '#58d9f9', '#05c091', '#ff8a45', '#8d48e3', '#dd79ff'])
       const dataList = res.map(it => it.count_num)
       const dataNameList = res.map(it => it.scenes_name)
       // 将源数据转换为可以生成饼图的数据(有起始角度（startAngle）和终止角度（endAngle）)
@@ -127,6 +133,7 @@ export default {
       let mapPadding = 10
       // 定义画布—— 宽 300 高 300 外边距 10px
       let svgMap = d3.select("#pie").append('svg').attr("width", mapWidth).attr("height", mapHeight).style("margin", "10px")
+      let svgLegend = d3.select("#pieLegend").append('svg').attr("width", 140).attr("height", 260).style("margin", "10px")
       //定义弧形生成器
       let innerRadius = 0;//内半径，为0则中间没有空白
       let outerRadius = mapWidth / 2 - mapPadding; //外半径
@@ -140,6 +147,8 @@ export default {
         // 添加分组
         .append("g")
         .attr("transform", "translate(" + (mapWidth / 2) + "," + (mapHeight / 2) + ")")
+        // .attr('stroke', 'white')
+        // .attr('stroke-width', 1) //分割线
 
       let colorScale = d3.scaleOrdinal()
             .domain(d3.range(piedata.length))
@@ -151,6 +160,7 @@ export default {
           //定义颜色比例尺，让不同的扇形呈现不同的颜色
           return colorScale(i);
         })
+        // .attr('fill', colors)
         // 根据饼图数据，绘制弧形路径
         .attr("d", function (d) {
           return arc_generator(d);   //调用弧生成器，得到路径值
@@ -177,7 +187,12 @@ export default {
         （2）通过更改样式 left 和 top 来设定提示框的位置
         （3）设定提示框的透明度为1.0（完全不透明）
         */
-      groups.on("mouseover",function(event, d, i){
+      groups.on("mouseover",function(event, d){
+        d3.select(this)
+            .transition()
+            .duration(10)
+            // .attr("fill","#5070cd")
+            .style("opacity",0.8);
         tooltip.html(`${dataNameList[d.index]} - ${d.data}`)
           .style("left",(event.pageX)+"px")
           .style("top",(event.pageY+20)+"px")
@@ -190,27 +205,51 @@ export default {
               .style("top",(event.pageY+20)+"px");
         })
         .on("mouseout",function(d){
+          d3.select(this)
+            .transition()
+            .duration(10)
+            // .attr("fill","#5070cd")
+            .style("opacity",1);
           //鼠标移除 透明度设为0
           tooltip.style("opacity",0.0);
         })
+
+      const legend = svgLegend.append('g').attr('transform', 'translate(40, 50)')
+
+      legend.selectAll('rect').data(dataNameList).enter()
+          .append('circle')
+          .attr('r', 7)
+          .attr('cy', (v, i) => { return i*20+5 })
+          // .attr('fill', colors)
+          .attr("fill", function (d, i) {
+            //定义颜色比例尺，让不同的扇形呈现不同的颜色
+            return colorScale(i);
+          })
+
+      legend.selectAll('text').data(dataNameList).enter()
+          .append('text')
+          .text((v, i) => { return v })
+          .attr('x', 15)
+          .attr('y', (v, i) => { return i*20+10 })
+          .attr('font-size', '0.8em')
     },
     getlist() {
       const res = [
         {
           "scenes_name": "sunny",
-          "count_num": 6
+          "count_num": 60
         },
         {
           "scenes_name": "晴天2",
-          "count_num": 4
+          "count_num": 40
         },
         {
           "scenes_name": "kpi0.2",
-          "count_num": 1
+          "count_num": 16
         },
         {
           "scenes_name": "李浩东",
-          "count_num": 1
+          "count_num": 13
         },
         
       ]
@@ -261,7 +300,7 @@ export default {
         .attr("x", function (d, i) {//生成的矩形距离画布左侧的距离
           return xScale(i) + rectPadding / 2 + (xScale.bandwidth() - rectPadding - barWidth) / 2;
         })
-        .attr("y", function (d) {//生成的矩形距离画布顶部的距离
+        .attr("y", function (d, i) {//生成的矩形距离画布顶部的距离
           return yScale(d);
         })
         // .attr("width", xScale.bandwidth() - rectPadding)//根据比例尺来计算出矩形的宽度
@@ -308,6 +347,45 @@ export default {
         .attr("class", "axis")
         .attr("transform", "translate(" + padding.left + "," + padding.top + ")")
         .call(yAxis)
+
+      const tooltip=d3.select("body")
+				.append("div")
+				.attr("class","tooltip")
+				.style("opacity",0.0);
+      
+      /*
+        鼠标移入时，
+        （1）通过 selection.html() 来更改提示框的文字
+        （2）通过更改样式 left 和 top 来设定提示框的位置
+        （3）设定提示框的透明度为1.0（完全不透明）
+        */
+      svg.selectAll(".Rect")
+        .on("mouseover",function(event, d){
+          d3.select(this)
+            .transition()
+            .duration(10)
+            // .attr("fill","#5070cd")
+            .style("opacity",0.8);
+          tooltip.html(`${d}`)
+            .style("left",(event.pageX)+"px")
+            .style("top",(event.pageY+20)+"px")
+            .style("opacity",1.0);
+        // tooltip.style("box-shadow","10px 0px 0px"+colorScale(i));//在提示框后添加阴影
+        })
+        .on("mousemove",function(event, d){
+          /* 鼠标移动时，更改样式 left 和 top 来改变提示框的位置 */
+          tooltip.style("left",(event.pageX)+"px")
+              .style("top",(event.pageY+20)+"px");
+        })
+        .on("mouseout",function(d){
+          d3.select(this)
+            .transition()
+            .duration(10)
+            // .attr("fill","#4a92ff")
+            .style("opacity",1);
+          //鼠标移除 透明度设为0
+          tooltip.style("opacity",0.0);
+        })
     },
     toFlow() {
       this.$router.push({
@@ -356,27 +434,31 @@ export default {
 	position: absolute;
 	width: 120px;
 	height: auto;
+  padding: 10px;
 	font-family: simsun;
 	font-size: 14px;
 	text-align: center;
-	color: white;
-	border-width: 2px solid black;
-	background-color: black;
+	color: #fff;
+  // border: 2px solid #FF7900;
+	// background-color: #fff;
 	border-radius: 5px;
+
+  box-shadow: 0px 8px 16px 0px #00000014;
+  background: #0B0C0EBF;
 }
  
-.tooltip:after{ 
-	content: '';
-	position: absolute;
-	bottom: 100%;
-	left: 20%;
-	margin-left: -8px;
-	width: 0;
-	height: 0;
-	border-bottom: 12px solid black;
-	border-right: 12px solid transparent;
-	border-left: 12px solid transparent;
-}
+// .tooltip:after{ 
+// 	content: '';
+// 	position: absolute;
+// 	bottom: 100%;
+// 	left: 20%;
+// 	margin-left: -8px;
+// 	width: 0;
+// 	height: 0;
+// 	border-bottom: 12px solid #fff;
+// 	border-right: 12px solid transparent;
+// 	border-left: 12px solid transparent;
+// }
 .infoContainer {
   width: 77%;
   padding-right: 24px;
