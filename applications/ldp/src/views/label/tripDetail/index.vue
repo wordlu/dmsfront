@@ -257,9 +257,8 @@
 
 
         <el-table-column :label="tripStepName" header-align="center">
-              <el-table-column v-for="item in subStepConfigData" v-if="column_filter[item.key+'_'+item.id]" :label="item.name_display" :key="item.id" :column-key="item.key" width="150" header-align="center">
-              <template slot-scope="scope">
-
+            <el-table-column v-for="item in subStepConfigData" v-if="column_filter[item.key+'_'+item.id]" :label="item.name_display" :key="item.id" :column-key="item.key" width="150" header-align="center">
+              <template slot-scope="scope" v-if="(scope.row.child_step[item.key] || {}).id">
                 姓名：{{ (scope.row.child_step[item.key] || {}).manager_name }} {{ formattedTime((scope.row.child_step[item.key] || {}).total_work_seconds) }}<br>
                 <span v-if="content_fiftter.status">状态：{{ (scope.row.child_step[item.key] || {}).status_display}}<br></span>
                 <span v-if="content_fiftter.err">错误：
@@ -276,7 +275,7 @@
 
                   输出：{{ (scope.row.child_step[item.key] || {}).output_file }}<br>
                 </span>
-                <el-button type="text" icon="el-icon-edit" v-if="(scope.row.child_step[item.key] || {}).id" @click="goDetail((scope.row.child_step[item.key] || {}).id)"></el-button>
+                <el-button type="text" icon="el-icon-edit" @click="goDetail((scope.row.child_step[item.key] || {}).id)"></el-button>
               </template>
             </el-table-column>
         </el-table-column>
