@@ -890,8 +890,8 @@ export default {
                   this.get_tripList()
                 }, 0); // 延时时间为 1000 毫秒（1秒）
             })
-            .catch((err, hasError) => {
-              if (!hasError) {
+            .catch(err => {
+              if (!err.hasError) {
                 this.BatchDelivery.dialogVisible = false;
                 this.$refs[formName].resetFields();
                 setTimeout(() => {

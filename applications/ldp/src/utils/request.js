@@ -118,7 +118,8 @@ service.interceptors.response.use(
         return item.type == 'Error';
       })
     }
-    return Promise.reject(res, hasError)
+    res.hasError = hasError;
+    return Promise.reject(res)
   }
 );
 
