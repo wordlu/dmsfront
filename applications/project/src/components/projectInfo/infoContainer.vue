@@ -88,17 +88,19 @@ export default {
       flowId: null
     }
   },
-  created() {
+  async created() {
     this.getprojectInfo()
     this.getDataSet()
     this.getScripts()
     this.getConnectors()
-    this.getlist()
-    this.getPie()
+    const pieData = await fetchProjectSceneStatistics({ project: this.$route.params.id, statistics_name: 'scene_durations' })
+    const barData = await fetchProjectSceneStatistics({ project: this.$route.params.id, statistics_name: 'scene_count' })
+    this.clearChart()
+    this.getlist(barData)
+    this.getPie(pieData)
   },
   methods: {
-    async getPie() {
-      const listData = await fetchProjectSceneStatistics({ project: this.$route.params.id, statistics_name: 'scene_durations' })
+    getPie(listData) {
       const res = listData.data.stat_data
       // const colors = d3.scaleOrdinal(['#4992ff', '#7cffb2', '#fddd60', '#ff6e76', '#58d9f9', '#05c091', '#ff8a45', '#8d48e3', '#dd79ff'])
       const list = res.filter(it => it.duration_s && it.duration_s > 0)
@@ -160,23 +162,15 @@ export default {
 				.attr("class","tooltip")
 				.style("opacity",0.0);
       
-      /*
-        鼠标移入时，
-        （1）通过 selection.html() 来更改提示框的文字
-        （2）通过更改样式 left 和 top 来设定提示框的位置
-        （3）设定提示框的透明度为1.0（完全不透明）
-        */
       groups.on("mouseover",function(event, d){
         d3.select(this)
             .transition()
             .duration(10)
-            // .attr("fill","#5070cd")
             .style("opacity",0.8);
         tooltip.html(`${dataNameList[d.index]} - ${d.data}`)
           .style("left",(event.pageX)+"px")
           .style("top",(event.pageY+20)+"px")
           .style("opacity",1.0);
-        // tooltip.style("box-shadow","10px 0px 0px"+colorScale(i));//在提示框后添加阴影
         })
         .on("mousemove",function(event, d){
           /* 鼠标移动时，更改样式 left 和 top 来改变提示框的位置 */
@@ -187,7 +181,6 @@ export default {
           d3.select(this)
             .transition()
             .duration(10)
-            // .attr("fill","#5070cd")
             .style("opacity",1);
           //鼠标移除 透明度设为0
           tooltip.style("opacity",0.0);
@@ -212,8 +205,7 @@ export default {
           .attr('y', (v, i) => { return i*20+10 })
           .attr('font-size', '0.8em')
     },
-    async getlist() {
-      const listData = await fetchProjectSceneStatistics({ project: this.$route.params.id, statistics_name: 'scene_count' })
+    async getlist(listData) {
       const res = listData.data.stat_data
       /* 制作画布 */
       let width = 800;//画布宽度
@@ -348,6 +340,10 @@ export default {
           //鼠标移除 透明度设为0
           tooltip.style("opacity",0.0);
         })
+    },
+    clearChart() {
+      d3.select("#pie").selectAll('svg').remove()
+      d3.select("#bar").selectAll('svg').remove()
     },
     toFlow() {
       this.$router.push({
