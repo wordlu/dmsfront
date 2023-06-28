@@ -47,10 +47,8 @@
         <tr>
           <td>批次</td>
           <td class="gray-cell">{{ tripDetail_data.data_batches_name }}</td>
-          <td>总时长-小时</td>
-          <td class="gray-cell">{{ tripDetail_data.total_seconds?(tripDetail_data.total_seconds/3600).toFixed(1): tripDetail_data.total_seconds }}</td>
-          <!-- <td>数据时长</td>
-          <td class="gray-cell">{{ tripDetail_data.total_seconds }}</td> -->
+          <td>总时长-分钟</td>
+          <td class="gray-cell">{{ tripDetail_data.total_seconds?(tripDetail_data.total_seconds/60).toFixed(1): tripDetail_data.total_seconds }}</td>
         </tr>
 
         <tr>
