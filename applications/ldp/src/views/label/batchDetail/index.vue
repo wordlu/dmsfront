@@ -95,24 +95,28 @@
               <td></td>
             </tr>
           </table>
-          <table class="customers">
+          <table id="path-info" class="customers">
             <tr>
               <td>流程文件地址</td>
+              <td class="gray-cell">-</td>
               <td class="gray-cell align-left">{{ databatches_detail.config_file_path }}</td>
 
             </tr>
             <tr>
               <td>原始数据原始根目录</td>
+              <td>{{ databatches_detail.raw_data_init_zone_name }}</td>
               <td class="align-left">{{ databatches_detail.raw_data_init_dir }}</td>
 
             </tr>
             <tr>
               <td>原始数据下载根目录</td>
+              <td>{{ databatches_detail.raw_data_download_zone_name }}</td>
               <td class="align-left">{{ databatches_detail.raw_data_download_dir }}</td>
 
             </tr>
             <tr>
               <td>交付数据根目录</td>
+              <td>{{ databatches_detail.delivery_data_zone_name }}</td>
               <td class="align-left">{{ databatches_detail.delivery_data_dir }}</td>
 
             </tr>
@@ -330,18 +334,46 @@
                 </el-date-picker>
               </el-form-item>
 
-
-
               <el-form-item label="原始数据原始根目录" >
-                <el-input v-model=" ruleForm.raw_data_init_dir "></el-input>
+                <el-col :span="8">
+                  <el-select v-model="ruleForm.raw_data_init_zone" placeholder="请选择域">
+                    <el-option
+                      v-for="item in agent_zones"
+                      :key="item.id"
+                      :label="item.name"
+                      :value="item.id">
+                    </el-option>
+                  </el-select>
+                </el-col>
+                <el-col :span="16"><el-input v-model="ruleForm.raw_data_init_dir" placeholder="请输入文件路径"></el-input></el-col>
               </el-form-item>
 
               <el-form-item label="原始数据下载根目录" >
-                <el-input v-model=" ruleForm.raw_data_download_dir "></el-input>
+                <el-col :span="8">
+                  <el-select v-model="ruleForm.raw_data_download_zone" placeholder="请选择域">
+                    <el-option
+                      v-for="item in agent_zones"
+                      :key="item.id"
+                      :label="item.name"
+                      :value="item.id">
+                    </el-option>
+                  </el-select>
+                </el-col>
+                <el-col :span="16"><el-input v-model="ruleForm.raw_data_download_dir" placeholder="请输入文件路径"></el-input></el-col>
               </el-form-item>
 
               <el-form-item label="交付数据根目录" >
-                <el-input v-model=" ruleForm.delivery_data_dir "></el-input>
+                <el-col :span="8">
+                  <el-select v-model="ruleForm.delivery_data_zone" placeholder="请选择域">
+                    <el-option
+                      v-for="item in agent_zones"
+                      :key="item.id"
+                      :label="item.name"
+                      :value="item.id">
+                    </el-option>
+                  </el-select>
+                </el-col>
+                <el-col :span="16"><el-input v-model="ruleForm.delivery_data_dir" placeholder="请输入文件路径"></el-input></el-col>
               </el-form-item>
 
               <el-form-item v-for="(item, key) in ruleForm.jira_keys" :key="key" :label="item.name+'-Jira.project'" >
@@ -1246,6 +1278,15 @@ td:nth-child(odd) {
 
 }
 
+#path-info tr td:nth-child(1) {
+	background: rgba(137, 207, 240, 0.6);
+	text-align: center;
+}
+#path-info tr td:nth-child(n+2) {
+	background: #FFF;
+	text-align: center;
+}
+
 .customers {
   margin-bottom: 10px;
 }
@@ -1259,7 +1300,7 @@ td:nth-child(odd) {
   border-top: 2px solid blue;
 }
 .gray-cell {
-  background-color: #ccc; /* 灰色背景颜色 */
+  background-color: #ccc !important; /* 灰色背景颜色 */
 }
 
 .align-left {
