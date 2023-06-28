@@ -998,7 +998,7 @@ export default {
           register_trip(this.regist_trip_ruleForm)
             .then(res => {
               this.$message({
-                message: '后台正在注册',
+                message: '后台正在注册,大约5分钟后刷新查看',
                 type: 'success'
               });
               this.RegistTrip_edit.dialogVisible = false;
@@ -1009,10 +1009,10 @@ export default {
               }
             })
             .catch(err => {
-              this.$message({
-                message: err.error_message,
-                type: 'error'
-              });
+              // this.$message({
+              //   message: err.error_message,
+              //   type: 'error'
+              // });
               console.log(err);
             });
         } else {
