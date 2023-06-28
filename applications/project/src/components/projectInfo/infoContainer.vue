@@ -42,7 +42,7 @@
         <svg-icon icon-class="projectHomeSet" class="projectHomeSet" style="width:18px;height:18px" />
       </div>
 
-      <div class="charts-item">
+      <div class="charts-item" id="d3Chart">
         <div class="chart-left">
           <span>按场景类型统计个数（个）</span>
           <!-- <barChartVue /> -->
@@ -52,7 +52,7 @@
         <div class="chart-right">
           <span>按场景类型统计持续时间（s）</span>
           <div id="pie" style="display: flex; justify-content: center;">
-            <div id="pieLegend"></div>
+            <div id="pieLegend" style="height: 260px;overflow-y: scroll;margin-top: 20px;"></div>
           </div>
         </div>
       </div>
@@ -106,6 +106,7 @@ export default {
       const list = res.filter(it => it.duration_s && it.duration_s > 0)
       const dataList = list.map(it => it.duration_s)
       const dataNameList = list.map(it => it.scenes_name)
+      const legendHeight = list.length * 20
       // 将源数据转换为可以生成饼图的数据(有起始角度（startAngle）和终止角度（endAngle）)
       let piedata = d3.pie()(dataList);
       // 画布的参数
@@ -114,7 +115,7 @@ export default {
       let mapPadding = 10
       // 定义画布—— 宽 300 高 300 外边距 10px
       let svgMap = d3.select("#pie").append('svg').attr("width", mapWidth).attr("height", mapHeight).style("margin", "10px")
-      let svgLegend = d3.select("#pieLegend").append('svg').attr("width", 140).attr("height", 260).style("margin", "10px")
+      let svgLegend = d3.select("#pieLegend").append('svg').attr("width", 180).attr("height", legendHeight).style("margin", "10px").style("overflow", "unset")
       //定义弧形生成器
       let innerRadius = 0;//内半径，为0则中间没有空白
       let outerRadius = mapWidth / 2 - mapPadding; //外半径
@@ -157,7 +158,7 @@ export default {
           return d.data
         })
       
-      const tooltip=d3.select("body")
+      const tooltip = d3.select("#d3Chart")
 				.append("div")
 				.attr("class","tooltip")
 				.style("opacity",0.0);
@@ -167,7 +168,7 @@ export default {
             .transition()
             .duration(10)
             .style("opacity",0.8);
-        tooltip.html(`${dataNameList[d.index]} - ${d.data}`)
+        tooltip.html(`${dataNameList[d.index]} - ${d.data}s`)
           .style("left",(event.pageX)+"px")
           .style("top",(event.pageY+20)+"px")
           .style("opacity",1.0);
@@ -186,7 +187,7 @@ export default {
           tooltip.style("opacity",0.0);
         })
 
-      const legend = svgLegend.append('g').attr('transform', 'translate(40, 50)')
+      const legend = svgLegend.append('g').attr('transform', 'translate(10, 0)')
 
       legend.selectAll('rect').data(dataNameList).enter()
           .append('circle')
@@ -220,6 +221,15 @@ export default {
       const datas = list.map(it => it.count_num)
       const category = list.map(it => it.scenes_name)
 
+            
+      var key=function(d){
+          return d.scenes_name;
+      };
+      //值函数 
+      var value=function(d){
+          return d.count_num;
+      };
+
       /* 定义坐标轴比例尺 */
       //x轴比例尺
       let ranges = d3.range(datas.length)//ranges是datas数组下标集合的一个数组
@@ -245,8 +255,8 @@ export default {
       let rectPadding = 16;
       const barWidth = 30;
       //添加矩形元素
-      let rects = svg.selectAll(".Rect")
-        .data(datas)
+      svg.selectAll(".Rect")
+        .data(list, key)
         .enter()
         .append("rect")//添加矩形
         .attr("class", "Rect")//添加类名
@@ -255,13 +265,13 @@ export default {
           return xScale(i) + rectPadding / 2 + (xScale.bandwidth() - rectPadding - barWidth) / 2;
         })
         .attr("y", function (d, i) {//生成的矩形距离画布顶部的距离
-          return yScale(d);
+          return yScale(d.count_num);
         })
         // .attr("width", xScale.bandwidth() - rectPadding)//根据比例尺来计算出矩形的宽度
         
         .attr("width", barWidth)//根据比例尺来计算出矩形的宽度
         .attr("height", function (d) {
-          return height - padding.top - padding.bottom - yScale(d);//画布高度-距离顶部-距离底部-矩形距离顶部的高算出矩形的高度
+          return height - padding.top - padding.bottom - yScale(d.count_num);//画布高度-距离顶部-距离底部-矩形距离顶部的高算出矩形的高度
         })
         .attr("fill", "#4a92ff");//矩形颜色
       //添加文字元素
@@ -295,32 +305,25 @@ export default {
         .call(xAxis)
         .selectAll('text')
         .text((d, i) => category[i])
-        .style('font-size', '12px')//默认字体大小为10px
+        .style('font-size', '8px')//默认字体大小为10px
       //添加Y轴
       svg.append("g")
         .attr("class", "axis")
         .attr("transform", "translate(" + padding.left + "," + padding.top + ")")
         .call(yAxis)
 
-      const tooltip=d3.select("body")
+      const tooltip=d3.select("#d3Chart")
 				.append("div")
 				.attr("class","tooltip")
 				.style("opacity",0.0);
       
-      /*
-        鼠标移入时，
-        （1）通过 selection.html() 来更改提示框的文字
-        （2）通过更改样式 left 和 top 来设定提示框的位置
-        （3）设定提示框的透明度为1.0（完全不透明）
-        */
       svg.selectAll(".Rect")
         .on("mouseover",function(event, d){
           d3.select(this)
             .transition()
             .duration(10)
-            // .attr("fill","#5070cd")
             .style("opacity",0.8);
-          tooltip.html(`${d}`)
+          tooltip.html(`${d.scenes_name} - ${d.count_num}个`)
             .style("left",(event.pageX)+"px")
             .style("top",(event.pageY+20)+"px")
             .style("opacity",1.0);
