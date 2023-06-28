@@ -303,7 +303,7 @@
       </span>
     </el-dialog>
     <!-- 批量编辑dialog -->
-    <el-dialog title="批量修改" :visible.sync="createTask.edit" width="650px">
+    <el-dialog title="批量修改状态" :visible.sync="createTask.edit" width="650px">
       <el-form :model="batchEditing" ref="batchEditing" label-width="140px" class="demo-ruleForm" style="width: 600px">
         <el-form-item label="任务数:">
           {{ batchEditing.ids.length }}
@@ -322,7 +322,7 @@
               </el-select> -->
         </el-form-item>
 
-        <el-form-item label="认领类型:">
+        <el-form-item label="状态:">
           <el-select filterable v-model="batchEditing.status">
             <el-option v-for="item in batchEditData.child_step_key_status" :label="item.display"
               :value="item.value"></el-option>
