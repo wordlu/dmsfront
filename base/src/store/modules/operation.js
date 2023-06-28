@@ -133,6 +133,13 @@ const state = {
       activeRule: [],
       props:{}
     },
+    {
+      name: "connector",
+      entry: "http://localhost:8085/apps/connector",
+      container: "#Appmicro",
+      activeRule: [],
+      props:{}
+    },
   ],
   localeData_route_zh:{
     route:{}
