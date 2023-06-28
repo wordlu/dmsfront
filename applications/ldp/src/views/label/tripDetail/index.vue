@@ -826,12 +826,16 @@ export default {
     },
     cancelsub(){
         this.createTask.dialogVisible = false
+
+        this.step_data= this.ruleFormEdit[this.tripStepKey]; //大步骤信息
+
     },
 
     edit() {
       // 编辑  写入数据
       this.createTask.dialogVisible = true
       this.ruleFormEdit =JSON.parse(JSON.stringify(this.tripDetail_data));
+
     },
     //批量改状态
     patch_edit() {
@@ -869,7 +873,7 @@ export default {
         if (valid) {
 
 
-          //
+          //大步骤编辑
           if (!this.istop) {
             // this.ruleFormEdit[this.tripStepKey] =  this.step_data
 
