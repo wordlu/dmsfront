@@ -105,8 +105,8 @@
 
               <el-table-column v-for="item in databSubStepList" v-if="column_filter[item.key+'_'+item.value]"  :label="item.display" :key="item.value" :column-key="item.key" width="150" header-align="center">
                 <template slot-scope="scope" v-if="scope.row.ischildren">
-
-                  姓名：{{ (scope.row.child_step[item.value] || {}).manager_name }} {{ formattedTime((scope.row.child_step[item.value] || {}).total_work_seconds) }}<br>
+                  <span  v-if="(scope.row.child_step[item.value] || {}).id">
+                    姓名：{{ (scope.row.child_step[item.value] || {}).manager_name }} {{ formattedTime((scope.row.child_step[item.value] || {}).total_work_seconds) }}<br>
                   <span v-if="content_fiftter.status">状态：{{ (scope.row.child_step[item.value] || {}).status_display}}<br></span>
                   <span v-if="content_fiftter.err">错误：
                     <span v-for="(item, index) in (scope.row.child_step[item.value] || {}).label_error">
@@ -122,7 +122,10 @@
 
                     输出：{{ (scope.row.child_step[item.value] || {}).output_file }}<br>
                   </span>
-                  <el-button type="text" icon="el-icon-edit" v-if="(scope.row.child_step[item.value] || {}).id" @click="goDetail((scope.row.child_step[item.value] || {}).id)"></el-button>
+                  <el-button type="text" icon="el-icon-edit" @click="goDetail((scope.row.child_step[item.value] || {}).id)"></el-button>
+                  </span>
+
+
                 </template>
             </el-table-column>
         </el-table-column>
@@ -521,92 +524,6 @@ export default {
     cancelsub(){
         this.createTask.dialogVisible = false
       },
-
-    // edit() {
-    //   // 编辑  写入数据
-    //   this.createTask.dialogVisible = true
-    //   this.ruleFormEdit =JSON.parse(JSON.stringify(this.tripDetail_data));
-    // },
-
-    // 编辑模块
-    // submitForm(formName) {
-    //   this.$refs[formName].validate(valid => {
-    //     if (valid) {
-    //       edit_tripDetail(this.ruleFormEdit)
-    //         .then(res => {
-    //           this.$message({
-    //             message: '编辑成功',
-    //             type: 'success'
-    //           });
-    //           // 刷新列表页
-    //           this.createTask.dialogVisible = false;
-    //           this.changeTrip(this.ruleForm.trip)//获取trip详情
-
-    //         })
-    //         .catch(err => {
-    //           this.$message({
-    //             message: err.message_cn,
-    //             type: 'error'
-    //           });
-
-    //           console.log(err);
-    //           // this.getList()
-    //         });
-    //     } else {
-    //       console.log("error submit!!");
-    //       return false;
-    //     }
-    //   });
-    // },
-    // edit_jira() {
-    //   // 重读jira
-    //   this.createTask.jira = true
-    //   this.jira_sub()
-
-    // },
-    // cancelsubJira(){
-    //   this.createTask.jira = false
-    // },
-    // 重读jira
-    // submitFormJira(formName) {
-    //   this.$refs[formName].validate(valid => {
-    //     if (valid) {
-    //       read_jira(this.ruleFormJira)
-    //         .then(res => {
-    //           this.$message({
-    //             message: '正在重读jira',
-    //             type: 'success'
-    //           });
-    //           // 刷新列表页
-    //           this.createTask.jira = false;
-    //           this.changeTrip(this.ruleForm.trip)//获取trip详情
-
-    //         })
-    //         .catch(err => {
-    //           this.$message({
-    //             message: err.message,
-    //             type: 'error'
-    //           });
-
-    //           console.log(err);
-    //           // this.getList()
-    //         });
-    //     } else {
-    //       console.log("error submit!!");
-    //       return false;
-    //     }
-    //   });
-    // },
-    // get_child_step(){
-    //   substepDetail().then(res => {
-    //     console.log(res,'user');
-    //     // this.user_options = res.data
-    //     // todo
-
-    //   }).catch(err => {
-    //     console.log(err)
-    //   })
-    // },
     // 跳转到详情页
     goDetail(id) {
       if (id) {
