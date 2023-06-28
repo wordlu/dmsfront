@@ -39,7 +39,6 @@ export default {
     // 获取参数模板
     getParams() {
       this.flowId = this.$route.params.id
-      // this.flowId = 'LD2224a288'
       fetchFlowExecute({ flow: this.flowId, get_parameters: 1 }).then(res=> {
         this.execParams = res.data
       })

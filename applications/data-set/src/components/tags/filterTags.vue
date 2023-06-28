@@ -28,12 +28,8 @@
       <div class="filter-icons">
         <el-tooltip class="item" v-for="(item,index) in restaurants" :key="index" effect="dark" :content="item.name" placement="bottom">
           <el-badge :value="item.hasItem?'已选':''" class="item" type="primary">
-            <span @click="seticons(item)" :key="index" class="icon-item" :style="{'background':item.color}" >
-              <svg-icon
-                icon-class="dataSetListClear_day" 
-                class="dataSetListClear_day" 
-                style="width:20px;height:20px"
-                />
+            <span @click="seticons(item)" :key="index" class="icon-item" >
+              <img :src="'/'+item.pattern" alt="" style="width:32px;height:32px">
             </span>
           </el-badge>
         </el-tooltip>

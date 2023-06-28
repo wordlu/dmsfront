@@ -3,7 +3,11 @@
     <router-view/>
   </div>
 </template>
+<script setup>
 
+console.log('App vue 执行了')
+
+</script>
 <style lang="scss">
 *{
   padding: 0;

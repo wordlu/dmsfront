@@ -6,6 +6,7 @@
       style="width: 100%;height: calc(100% - 70px);overflow: auto;">
       <el-table-column
         prop="name"
+        width="100px"
         label="数据集名称">
       </el-table-column>
       <el-table-column
@@ -53,7 +54,7 @@
         @size-change="handleSizeChange"
         @current-change="handleCurrentChange"
         :current-page.sync="currentPage"
-        :page-size="100"
+        :page-size="10"
         layout="prev, pager, next, jumper"
         :total="total">
       </el-pagination>
@@ -131,6 +132,7 @@ export default {
     handleCurrentChange(val) {
       this.params.offset = this.params.limit * (val - 1)
       console.log(`当前页: ${val}`);
+      this.getList()
     },
     handleCommand(command, row) {
       if(command == '数据详情'){

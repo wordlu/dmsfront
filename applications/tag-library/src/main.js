@@ -10,12 +10,18 @@ import ElementPlus from 'element-plus'
 import '@/styles/element.scss'
 import zhCn from 'element-plus/dist/locale/zh-cn.mjs'
 
+import * as ElementPlusIconsVue from '@element-plus/icons-vue'
+
+
 let instance = null
 let router = null
 function render(props) {
   const { dmsApi } = props
   router = routers
   instance = createApp(App).component('svg-icon', SvgIcon).use(store).use(router).use(ElementPlus, { locale: zhCn })
+  for (const [key, component] of Object.entries(ElementPlusIconsVue)) {
+    instance.component(key, component)
+  }
   instance.config.globalProperties.$api = dmsApi
   instance.mount('#project')
 }

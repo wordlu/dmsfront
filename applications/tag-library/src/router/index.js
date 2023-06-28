@@ -1,6 +1,7 @@
 import Vue from 'vue'
 import { createRouter, createWebHistory } from 'vue-router'
 import layout from '../layout'
+import tagLibList from '@/views/tagLibrary/taglist'
 
 const routerHistory = createWebHistory()
 
@@ -10,9 +11,9 @@ const routes = [
     component: layout,
     children:[
       {
-        path: 'taglist',
-        name: 'taglist',
-        component: projectlist
+        path: 'tagLibList/:id',
+        name: 'tagLibList/:id',
+        component: tagLibList
       }
     ]
   },
@@ -20,7 +21,6 @@ const routes = [
 
 const router = new createRouter({
   history: routerHistory,
-  // base: process.env.BASE_URL,
   routes
 })
 

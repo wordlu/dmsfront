@@ -101,7 +101,6 @@ export default {
     },
     getprojectInfo(){
       this.$api['findItem']('projects',this.$route.params.id).then(res=>{
-        console.log(res,'res')
         this.projectInfo = res.attributes
         this.flowId = res.relationships.flow.data.id
         jsCookie.set('flowId',res.relationships.flow.data.id)

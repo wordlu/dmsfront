@@ -1,4 +1,3 @@
-import Vue from 'vue'
 import { createRouter, createWebHistory } from 'vue-router'
 import layout from '../layout'
 import projectlist from '../views/project/projectlist'
@@ -39,8 +38,7 @@ const routes = [
 
 const router = new createRouter({
   history: routerHistory,
-  // base: process.env.BASE_URL,
   routes
 })
 
-export default router
+export default router;

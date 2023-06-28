@@ -1,9 +1,7 @@
 <template>
   <div class="Dropdown" @mouseenter="mousemoveDropdown" @mouseleave="mouseleaveDropdown">
     <svg-icon icon-class="Dropdown" style="width: 24px;height: 24px;" />
-
     <svg-icon :icon-class="!isShow?'Arrow_drop_down':'Arrow_drop_move'" style="width: 12px;height: 12px;margin-left: 4px;" />
-
     <div class="list" v-if="isShow">
       <span class="list-item" v-for="(item,index) in dropdownList" :key="index" @click.stop="toPath(item)" @mouseenter="mousemoveDropdownItem(item)" @mouseleave="mouseleaveDropdownItem(item)">
         <div class="list-item-info">
@@ -12,9 +10,7 @@
           </div>
           {{ item.name }}
         </div>
-
         <svg-icon class="openlevel" icon-class="openlevel" style="width: 12px;height: 12px;" v-if="item.openlevel" />
-
         <div class="list-item-l2" v-if="item.openlevel && item.isShow">
           <div class="list-item-l2-list">
             <div class="list-item-l2-item" v-for="(l2_item,l2_index) in item.children" :key="l2_index" @click.stop="toPath(l2_item)">
@@ -36,13 +32,13 @@ export default {
       dropdownList:[
         {
           name:"数据集",
-          path:`/dataSet/dataSetList/${this.$route.params.id}`,
+          path:`/dataSet/dataSetList/${jsCookie.get('projectId')}`,
           iconClass:'dataset',
           openlevel:false,
           isShow:false
         },{
           name:"算法",
-          path:`/script/scriptList/${this.$route.params.id}`,
+          path:`/script/scriptList/${jsCookie.get('projectId')}`,
           iconClass:'',
           openlevel:false,
           isShow:false
@@ -63,7 +59,13 @@ export default {
           ]
         },{
           name:"App（场景库）",
-          path:`/sceneLibrary/sceneLibList/${this.$route.params.id}`,
+          path:`/sceneLibrary/sceneLibList/${jsCookie.get('projectId')}`,
+          iconClass:'',
+          openlevel:false,
+          isShow:false
+        },{
+          name:"标签库",
+          path:`/tagLibrary/tagLibList/${jsCookie.get('projectId')}`,
           iconClass:'',
           openlevel:false,
           isShow:false
