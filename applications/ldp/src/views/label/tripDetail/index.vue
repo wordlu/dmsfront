@@ -639,10 +639,8 @@ export default {
   methods: {
     //批量改状态
     submitFormEdit(formName) {
-
       this.$refs[formName].validate(valid => {
         if (valid) {
-          //认领任务
           trip_patch_statuses(this.patchEdit)
             .then(res => {
               this.$message({
@@ -851,9 +849,10 @@ export default {
       });
       this.patchEdit.ids = idList
 
-      this.patchEdit.trip = this.$route.query.id?this.$route.query.id:''
+      this.patchEdit.trip = this.$route.query.id ? this.$route.query.id : ''
+      this.patchEdit.child_step = '';
+      this.patchEdit.status = '';
 
-      // 批量
       this.createTask.patchEditVisible = true
 
       // this.ruleFormEdit =JSON.parse(JSON.stringify(this.tripDetail_data));
