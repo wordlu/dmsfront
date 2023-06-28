@@ -930,6 +930,10 @@ export default {
       this.createTask.jira = true
       this.jira_sub()
 
+      if (this.step_data.jira_link) {
+        this.ruleFormJira.jira_link = this.step_data.jira_link
+      }
+
     },
     cancelsubJira(){
       this.createTask.jira = false
@@ -1011,6 +1015,7 @@ export default {
         return
       }
       this.step_data= this.tripDetail_data[this.tripStepKey]; //大步骤信息
+
       console.log('大步骤页签改变了，当前选中的值为：', this.tripStepKey,this.tripDetail_data[this.tripStepKey]);
       // 修改步骤名字
       this.getKeyObject()
