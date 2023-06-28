@@ -446,8 +446,24 @@
                 </el-date-picker>
                 {{ getWeekNumber(BatchDelivery_ruleForm.expect_delivery_date) }}
               </el-form-item>
-              <el-form-item label="下发根目录" prop="issued_dir" :rules="[{ required: true, message: '请输入下发根目录', trigger: 'change' }]">
-                <el-input v-model=" BatchDelivery_ruleForm.issued_dir "></el-input>
+              <el-form-item label="下发根目录" required>
+                <el-col :span="6">
+                  <el-form-item prop="zone" :rules="[{ required: true, message: '请选择区域', trigger: 'change' }]">
+                    <el-select v-model="BatchDelivery_ruleForm.zone" placeholder="请选择区域">
+                      <el-option
+                        v-for="item in agent_zones"
+                        :key="item.id"
+                        :label="item.name"
+                        :value="item.id">
+                      </el-option>
+                    </el-select>
+                  </el-form-item>
+                </el-col>
+                <el-col :span="18">
+                  <el-form-item prop="issued_dir" :rules="[{ required: true, message: '请输入下发根目录', trigger: 'blur' }]">
+                    <el-input v-model="BatchDelivery_ruleForm.issued_dir" placeholder="请输出文件路径"></el-input>
+                  </el-form-item>
+                </el-col>
               </el-form-item>
               <el-checkbox v-model="BatchDelivery_ruleForm.overwrite">强制覆盖已有的下发信息</el-checkbox>
 
