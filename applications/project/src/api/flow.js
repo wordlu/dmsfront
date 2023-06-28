@@ -1,5 +1,13 @@
 import request from '@/utils/request'
 
+export function fetchProjectSceneStatistics(query) {
+  return request({
+    url: '/api/func_project_scene_statistics',
+    method: 'get',
+    params: query
+  })
+}
+
 export function fetchFlowHistory(query) {
   return request({
     url: '/api/func_list_execution',

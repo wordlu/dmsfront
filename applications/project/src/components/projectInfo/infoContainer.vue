@@ -44,11 +44,13 @@
 
       <div class="charts-item">
         <div class="chart-left">
+          <span>按场景类型统计个数（个）</span>
           <!-- <barChartVue /> -->
           <div id="bar"></div>
         </div>
 
         <div class="chart-right">
+          <span>按场景类型统计持续时间（s）</span>
           <div id="pie" style="display: flex; justify-content: center;">
             <div id="pieLegend"></div>
           </div>
@@ -62,6 +64,8 @@
 import jsCookie from 'js-cookie'
 import barChartVue from './charts/barChart.vue'
 import * as d3 from "d3";
+import { fetchProjectSceneStatistics } from '@/api/flow';
+
 export default {
   components: {
     barChartVue
@@ -89,42 +93,17 @@ export default {
     this.getDataSet()
     this.getScripts()
     this.getConnectors()
-  },
-  mounted() {
     this.getlist()
     this.getPie()
   },
   methods: {
-    getPie() {
-      this.$api['findAll']('func_project_scene_statistics', { project: this.$route.params.id }).then(res => {
-        this.statisticsList[1].Count = res.count
-      })
-      const res = [
-        {
-          "scenes_name": "kpi0.2",
-          "count_num": 180
-        },
-        {
-          "scenes_name": "李浩东",
-          "count_num": 100
-        },
-        {
-          "scenes_name": "晴天2",
-          "count_num": 40
-        },
-        {
-          "scenes_name": "kpi0.1",
-          "count_num": 15
-        },
-        {
-          "scenes_name": "wodelu",
-          "count_num": 13
-        },
-      ]
-      // let dataList = [30, 10, 43, 55, 13, 100];
-      const colors = d3.scaleOrdinal(['#4992ff', '#7cffb2', '#fddd60', '#ff6e76', '#58d9f9', '#05c091', '#ff8a45', '#8d48e3', '#dd79ff'])
-      const dataList = res.map(it => it.count_num)
-      const dataNameList = res.map(it => it.scenes_name)
+    async getPie() {
+      const listData = await fetchProjectSceneStatistics({ project: this.$route.params.id, statistics_name: 'scene_durations' })
+      const res = listData.data.stat_data
+      // const colors = d3.scaleOrdinal(['#4992ff', '#7cffb2', '#fddd60', '#ff6e76', '#58d9f9', '#05c091', '#ff8a45', '#8d48e3', '#dd79ff'])
+      const list = res.filter(it => it.duration_s && it.duration_s > 0)
+      const dataList = list.map(it => it.duration_s)
+      const dataNameList = list.map(it => it.scenes_name)
       // 将源数据转换为可以生成饼图的数据(有起始角度（startAngle）和终止角度（endAngle）)
       let piedata = d3.pie()(dataList);
       // 画布的参数
@@ -233,26 +212,9 @@ export default {
           .attr('y', (v, i) => { return i*20+10 })
           .attr('font-size', '0.8em')
     },
-    getlist() {
-      const res = [
-        {
-          "scenes_name": "sunny",
-          "count_num": 60
-        },
-        {
-          "scenes_name": "晴天2",
-          "count_num": 40
-        },
-        {
-          "scenes_name": "kpi0.2",
-          "count_num": 16
-        },
-        {
-          "scenes_name": "李浩东",
-          "count_num": 13
-        },
-        
-      ]
+    async getlist() {
+      const listData = await fetchProjectSceneStatistics({ project: this.$route.params.id, statistics_name: 'scene_count' })
+      const res = listData.data.stat_data
       /* 制作画布 */
       let width = 800;//画布宽度
       let height = 280;//画布高度
@@ -262,9 +224,9 @@ export default {
         .attr("height", height);
       
       let padding = { left: 30, right: 30, top: 20, bottom: 20 }; //画布周边的空白
-
-      const datas = res.map(it => it.count_num)
-      const category = res.map(it => it.scenes_name)
+      const list = res.filter(it => it.count_num && it.count_num > 0)
+      const datas = list.map(it => it.count_num)
+      const category = list.map(it => it.scenes_name)
 
       /* 定义坐标轴比例尺 */
       //x轴比例尺
@@ -644,7 +606,12 @@ export default {
 
       .chart-left {
         width: 60%;
-        height: 283px;
+        height: 330px;
+        padding-top: 10px;
+        text-align: center;
+        font-weight: 400;
+        font-size: 16px;
+        color: #2D2F39;
         // background: rgba($color: #000000, $alpha: .1);
         /* 01 Netural/N040 */
 
@@ -659,7 +626,12 @@ export default {
 
       .chart-right {
         width: calc(40% - 24px);
-        height: 283px;
+        padding-top: 10px;
+        height: 330px;
+        font-weight: 400;
+        font-size: 16px;
+        color: #2D2F39;
+        text-align: center;
         // background: rgba($color: #000000, $alpha: .3);
         /* 01 Netural/N040 */
 
