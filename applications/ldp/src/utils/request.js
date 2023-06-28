@@ -110,11 +110,15 @@ service.interceptors.response.use(
         });
       }
     }
+    let hasError = true;
     if (error.config.autoHandleError && res.error_message instanceof Array) {
       // console.log('error_message', error_message)
-      messagebox_error(res.error_message)
+      messagebox_error(res.error_message);
+      hasError = res.error_message.some(item => {
+        return item.type == 'Error';
+      })
     }
-    return Promise.reject(res)
+    return Promise.reject(res, hasError)
   }
 );
 

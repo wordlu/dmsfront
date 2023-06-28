@@ -658,8 +658,8 @@ export default {
               // this.changeTrip(this.ruleForm.trip)//获取trip详情
               // this.closeDialog('ruleForm')
               // this.getpreject()
-            }).catch(err => {
-              if (err.error_message.filter(item => { return item.type == 'Error' }).length == 0) {
+            }).catch((err, hasError) => {
+              if (!hasError) {
                 this.createTask.patchEditVisible = false;
                 this.getList();
               }
