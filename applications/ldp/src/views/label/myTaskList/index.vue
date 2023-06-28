@@ -92,7 +92,8 @@
           </td>
           <td>总时长-小时</td>
           <td>
-            {{ (statistics_infoData.total_seconds / 3600).toFixed(1) }}
+            <span v-if="statistics_infoData.total_seconds">{{ (statistics_infoData.total_seconds / 3600).toFixed(1) }}</span>
+
           </td>
           <td>总帧数</td>
           <td>
