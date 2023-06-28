@@ -99,7 +99,7 @@
         </thead>
 				<tr>
 					<td>原始文件短名</td>
-          <td class="gray-cell">{{ subData.raw_file_zone_name }}</td>
+          <td>{{ subData.raw_file_zone_name }}</td>
 					<td>
             <span v-for="(item, index) in subData.raw_file_name">
               <span v-if="item.type == 'h'" style="color: red;">{{ item.word }}</span>
