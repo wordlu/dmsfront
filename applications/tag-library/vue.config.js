@@ -1,7 +1,7 @@
 const { defineConfig } = require('@vue/cli-service')
 const path = require('path')
 const packageName = require('./package.json').name;
-const port = process.env.port || process.env.npm_config_port || 8081 // dev port
+const port = process.env.port || process.env.npm_config_port || 8085 // dev port
 
 function resolve(dir) {
   return path.join(__dirname, dir)

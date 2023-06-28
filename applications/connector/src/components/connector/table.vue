@@ -1,26 +1,16 @@
 <template>
-  <div class="dataSet_table">
+  <div class="connector_table">
     <el-table
       :data="tableData"
       stripe
       style="width: 100%;height: calc(100% - 70px);overflow: auto;">
       <el-table-column
         prop="name"
-        label="数据集名称">
+        label="连接器名称">
       </el-table-column>
       <el-table-column
-        label="标签">
-        <template slot-scope="scope">
-          <tags :icons="filterTags(scope.row.tags)" style="width:240px" />
-        </template>
-      </el-table-column>
-      <el-table-column
-        prop="size"
-        align="center"
-        label="数据大小">
-        <template slot-scope="scope">
-          {{ byteToTB(scope.row.size) }}
-        </template>
+        prop="connecttype"
+        label="连接器类型">
       </el-table-column>
       <el-table-column
         prop="updated"
@@ -34,14 +24,14 @@
         label="操作"
         width="50">
         <template slot-scope="scope">
-          <el-dropdown @command="handleCommand">
+          <el-dropdown @command="val => handleCommand(val, scope.row)">
             <span class="el-dropdown-link">
-              <el-button @click="handleClick(scope.row)" type="text" size="small" icon="el-icon-more"></el-button>
+              <el-button type="text" size="small" icon="el-icon-more"></el-button>
             </span>
             <el-dropdown-menu slot="dropdown">
-              <el-dropdown-item command="数据详情" @click="toDataInfo(scope.row)" icon="el-icon-more">数据详情</el-dropdown-item>
-              <el-dropdown-item command="编辑" icon="el-icon-more">编辑</el-dropdown-item>
-              <el-dropdown-item command="删除" icon="el-icon-more">删除</el-dropdown-item>
+              <el-dropdown-item command="detail" @click="toDataInfo(scope.row)" icon="el-icon-more">连接器详情</el-dropdown-item>
+              <el-dropdown-item command="edit" icon="el-icon-more">编辑</el-dropdown-item>
+              <el-dropdown-item command="delete" icon="el-icon-more">删除</el-dropdown-item>
             </el-dropdown-menu>
           </el-dropdown>
         </template>
@@ -50,10 +40,10 @@
 
     <div class="paging">
       <el-pagination
-        @size-change="handleSizeChange"
-        @current-change="handleCurrentChange"
+        @size-change="getList"
+        @current-change="getList"
         :current-page.sync="currentPage"
-        :page-size="100"
+        :page-size="pageSize"
         layout="prev, pager, next, jumper"
         :total="total">
       </el-pagination>
@@ -62,28 +52,19 @@
 </template>
 
 <script>
-import tags from '@/components/tags/tags.vue'
 export default {
-  components:{
-    tags
-  },
   props:{
-    search:Object,
+    search: String,
     iconsall:Array,
     reList:Number
   },
   data(){
     return{
       tableData:[],
-      currentPage:0,
+      currentPage:1,
+      pageSize: 10,
       total:0,
-      activeRow:{},
-      params:{
-        offset:0,
-        limit:10,
-        project:this.$route.params.id,
-        sort:'-created'
-      }
+      searchName:''
     }
   },
   watch:{
@@ -92,12 +73,7 @@ export default {
     },
     search:{
       handler(newVal){
-        let tags = []
-        newVal.icons.forEach(item => {
-          tags.push(item.id)
-        });
-        this.params.name = newVal.input
-        this.params.tags = tags.toString()
+        this.searchName = newVal
         this.getList()
       },
       deep: true
@@ -107,20 +83,16 @@ export default {
     this.getList()
   },
   methods: {
-    filterTags(tags){
-      let tagsArr = []
-      let iconsall = this.iconsall;
-      for(let i=0;i<tags.length;i++){
-        for(let j=0;j<iconsall.length;j++){
-          if(iconsall[j].id == tags[i]){
-            tagsArr.push(iconsall[j])
-          }
-        }
-      }
-      return tagsArr;
-    },  
     getList(){
-      this.$api['findAll']('datasets',this.params).then(res=>{
+      // this.params.offset = (this.currentPage - 1) * this.pageSize
+      // this.params.limit = this.pageSize
+      this.$api['findAll']('connectors',{
+        offset: (this.currentPage - 1) * this.pageSize,
+        limit: this.pageSize,
+        name: this.searchName,
+        sort:'-created',
+        project:this.$route.params.id
+      }).then(res=>{
         this.total = res.count
         this.tableData = res.data
       })
@@ -129,27 +101,33 @@ export default {
       console.log(`每页 ${val} 条`);
     },
     handleCurrentChange(val) {
-      this.params.offset = this.params.limit * (val - 1)
       console.log(`当前页: ${val}`);
     },
-    handleCommand(command) {
-      if(command == '数据详情'){
-        this.$router.push(`/dataShow/sceneView/${this.$route.params.id}`)
-      }else if(command == '删除'){
-        this.$api['removeitem']('datasets',this.activeRow.id).then(res=>{
-          this.getList()
-          this.$message({
-            message: `名称为 ${this.activeRow.name} 的数据集已被删除`,
-            type: 'success'
-          });
-        })
+    handleCommand(command, row) {
+      if(command === 'detail'){
+        this.$emit('showDetail', row)
+        // this.$router.push(`/dataShow/sceneView/${this.$route.params.id}`)
+      }else if(command === 'delete' || command === 'edit'){
+        this.$alert('请联系亮道商务！', {
+          confirmButtonText: '确定',
+          callback: action => {
+            // this.$message({
+            //   type: 'info',
+            //   message: `action: ${ action }`
+            // });
+          }
+        });
+        // this.$api['removeitem']('connectors',this.activeRow.id).then(res=>{
+        //   this.getList()
+        //   this.$message({
+        //     message: `名称为 ${this.activeRow.name} 的数据集已被删除`,
+        //     type: 'success'
+        //   });
+        // })
       }
     },
     toDataInfo(row){
       console.log(row,'toDataInfo')
-    },
-    handleClick(e){
-      this.activeRow = e
     },
     byteToTB(e){
         let byte = e
@@ -176,6 +154,7 @@ export default {
         }
     },
     formatter(thistime, fmt) {
+      if (!thistime) return '--'
       let $this = new Date(thistime)
       let o = {
         'M+': $this.getMonth() + 1,
@@ -201,7 +180,7 @@ export default {
 </script>
 
 <style lang="scss">
-.dataSet_table{
+.connector_table{
   height: 100%;
   padding-top: 15px;
   .el-table__header-wrapper{

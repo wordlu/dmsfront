@@ -15,7 +15,7 @@ export default {
     infoContainer , logsContainer
   },
   created(){
-    
+    console.log(' 进入 info')
   }
 }
 </script>

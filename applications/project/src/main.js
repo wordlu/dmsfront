@@ -5,7 +5,6 @@ import store from '@/store'
 import '@/icons'  // 导入图标资源
 import SvgIcon from '@/components/SvgIcon/index.vue'// svg component
 
-
 import ElementPlus from 'element-plus'
 import '@/styles/element.scss'
 import zhCn from 'element-plus/dist/locale/zh-cn.mjs'
@@ -30,15 +29,18 @@ export async function bootstrap(props) {
 
 // to do
 export async function mount(props) {
+  console.log('加载了')
   render(props)
 }
 
 export async function unmount(props) {
   instance.unmount()
+  instance._container.innerHTML = '';
   instance=null;
   router=null;
 }
 
 export async function update(props) {
   render(props);
+  console.log('执行了 update')
 }

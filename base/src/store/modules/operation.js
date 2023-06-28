@@ -10,6 +10,7 @@ import $dmsApi from '@/jsonapi/dms'
 import Layout1 from '@/layout'
 import Layout2 from '@/layouts/layout2'
 import i18n from '@/lang'
+import Vue from 'vue'
 import { error } from 'jquery';
 
 const state = {
@@ -129,6 +130,19 @@ const state = {
     {
       name: "sceneLibrary",
       entry: "http://localhost:8084/apps/sceneLibrary",
+      container: "#Appmicro",
+      activeRule: [],
+      props:{}
+    },
+    {
+      name: "connector",
+      entry: "http://localhost:8085/apps/connector",
+      container: "#Appmicro",
+      activeRule: [],
+      props:{}
+    },{
+      name: "tagLibrary",
+      entry: "http://localhost:8086/apps/tagLibrary",
       container: "#Appmicro",
       activeRule: [],
       props:{}
@@ -299,7 +313,7 @@ const actions = {
     })
   },
   //获取前端配置
-  getConfigure({ commit, dispatch }){
+    getConfigure({ commit, dispatch }){
     return new Promise(async (resolve,reject) => {
       axios('/front_end_configure/').then(res=>{
         commit('SET_WEB_CONFIGURE', res.data)
@@ -350,7 +364,8 @@ const actions = {
           setApps[i].props.router = await setMicroRouter(micro_app[i].menu,client.layout[0].layout_name);
           setApps[i].props.api = $api;
           setApps[i].props.dailyReport = $dailyReport;
-          setApps[i].props.dmsApi = $dmsApi
+          setApps[i].props.dmsApi = $dmsApi;
+          setApps[i].props.icons = Vue.prototype.$icons;
           // 增加显示隐藏设置的config
           setApps[i].props.setting = state.communicationInfo; // 显示隐藏相关communicationInfo-》setting
         }
@@ -458,7 +473,7 @@ const actions = {
         Cookies.remove('refresh_token')
         Cookies.remove('systemId')
         Cookies.remove('roles')
-        location.href = this.$keycloak.logout
+        // location.href = this.$keycloak.logout
       })
     })
   },

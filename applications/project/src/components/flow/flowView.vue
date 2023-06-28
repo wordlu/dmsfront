@@ -13,7 +13,7 @@ import outputNode from './customNodes/output.vue'
 
 import jsCookie from 'js-cookie'
 
-import { reactive , getCurrentInstance , ref} from 'vue'
+import { ref} from 'vue'
 
 const emit = defineEmits(["setClickNode"])
 

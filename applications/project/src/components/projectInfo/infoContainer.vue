@@ -362,9 +362,8 @@ export default {
         this.$router.push(`/script/scriptList/${this.$route.params.id}`)
       }
     },
-    getprojectInfo() {
-      this.$api['findItem']('projects', this.$route.params.id).then(res => {
-        console.log(res, 'res')
+    getprojectInfo(){
+      this.$api['findItem']('projects',this.$route.params.id).then(res=>{
         this.projectInfo = res.attributes
         this.flowId = res.relationships.flow.data.id
         jsCookie.set('flowId', res.relationships.flow.data.id)

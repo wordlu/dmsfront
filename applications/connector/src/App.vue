@@ -1,5 +1,5 @@
 <template>
-  <div id="dataSet">
+  <div id="connector">
     <router-view/>
   </div>
 </template>
@@ -14,7 +14,7 @@ html,body{
   width: 100%;
   height: 100%;
 }
-#dataSet {
+#connector {
   width: 100%;
   height: 100%;
   overflow: auto;

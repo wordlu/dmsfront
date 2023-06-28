@@ -31,7 +31,7 @@
             <el-input ref="input" v-model="ruleForm.prefix" @focus="getPrefix" @blur="setPrefix"></el-input>
           </el-form-item>
           <el-form-item label="数据类型" prop="category">
-            <el-select v-model="ruleForm.category" placeholder="请选择活动区域">
+            <el-select v-model="ruleForm.category" placeholder="请选择数据类型">
               <el-option label="点云" value="pointCloud"></el-option>
               <el-option label="视频" value="video"></el-option>
               <el-option label="bag" value="bag"></el-option>
@@ -39,7 +39,7 @@
             </el-select>
           </el-form-item>
           <el-form-item label="数据集tag标" prop="tags">
-            <tags :icons="search.icons" @clearTag="clearTag" style="height: 34px;width:100%;padding-bottom:2px;margin-bottom:12px;border-bottom:1px solid #dad5d5"/>
+            <tags :icons="search.icons" :hasClear="true" @clearTag="clearTag" style="height: 34px;width:100%;padding-bottom:2px;margin-bottom:12px;border-bottom:1px solid #dad5d5"/>
             <div class="tagsFromBtn">
               <filterTags 
               :showFilterContent="showFilterContent" 

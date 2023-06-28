@@ -1,24 +1,23 @@
 import Vue from 'vue'
 import VueRouter from 'vue-router'
 import layout from '../layout'
-import dataSetList from '../views/dataSet/list'
+import connectorList from '../views/connectorList'
 Vue.use(VueRouter)
 
 const routes = [
   {
     path: '/',
-    name: 'home',
     component: layout,
-    redirect: '/dataSet/dataSetList/',
-  },{
-    path: '/dataSet',
+    redirect: '/connector/connectorList/',
+  }, {
+    path: '/connector',
     component: layout,
-    redirect: '/dataSet/dataSetList/',
+    redirect: '/connector/connectortList/',
     children:[
       {
-        path: 'dataSetList/:id',
-        name: 'dataSetList',
-        component: dataSetList
+        path: 'connectorList/:id',
+        name: 'connector',
+        component: connectorList
       },
     ]
   },

@@ -2,6 +2,7 @@ import Vue from 'vue'
 import VueRouter from 'vue-router'
 import layout from '../layout'
 import scriptList from '../views/script/list'
+import scriptInfo from '../views/script/scriptInfo.vue'
 Vue.use(VueRouter)
 
 const routes = [
@@ -20,13 +21,18 @@ const routes = [
         name: 'scriptList',
         component: scriptList
       },
+      {
+        path: 'scriptInfo/:id',
+        name: 'scriptInfo',
+        component: scriptInfo
+      },
     ]
   },
 ]
 
 const router = new VueRouter({
   mode: 'history',
-  base: process.env.BASE_URL,
+  // base: process.env.BASE_URL,
   routes
 })
 

@@ -1,0 +1,103 @@
+<template>
+  <div class="connector-detail">
+  <el-dialog
+    title="连接器详情"
+    width="30%"
+    :visible.sync="show"
+    :before-close="handleClose">
+    <div class="detail">
+      <el-row class="detail-item">
+        <el-col :span="6" class="detail-label">连接器名称</el-col>
+        <el-col :span="18" class="detail-val">{{ detail.name }}</el-col>
+      </el-row>
+      <el-row class="detail-item">
+        <el-col :span="6" class="detail-label">连接器类型</el-col>
+        <el-col :span="18" class="detail-val">{{ detail.connecttype }}</el-col>
+      </el-row>
+      <el-row v-for="(val, key) in detail.params" :key="key" class="detail-item">
+        <el-col :span="6" class="detail-label">{{ key }}</el-col>
+        <el-col :span="18" class="detail-val">{{ val }}</el-col>
+      </el-row>
+      <el-row class="detail-item">
+        <el-col :span="6" class="detail-label">项目标识</el-col>
+        <el-col :span="18" class="detail-val">{{ detail.category }}</el-col>
+      </el-row>
+      <el-row class="detail-item">
+        <el-col :span="6" class="detail-label">创建时间</el-col>
+        <el-col :span="18" class="detail-val">{{ formatter(detail.updated, 'yyyy-MM-dd hh:mm:ss') }}</el-col>
+      </el-row>
+    </div>
+  </el-dialog>
+  </div>
+</template>
+
+<script>
+export default {
+  props: {
+    detail: Object,
+    show: Boolean
+  },
+
+  methods: {
+    handleClose() {
+      this.$emit('hide')
+    },
+    formatter(thistime, fmt) {
+      if (!thistime) return '--'
+      let $this = new Date(thistime)
+      let o = {
+        'M+': $this.getMonth() + 1,
+        'd+': $this.getDate(),
+        'h+': $this.getHours(),
+        'm+': $this.getMinutes(),
+        's+': $this.getSeconds(),
+        'q+': Math.floor(($this.getMonth() + 3) / 3),
+        'S': $this.getMilliseconds()
+      }
+      if (/(y+)/.test(fmt)) {
+        fmt = fmt.replace(RegExp.$1, ($this.getFullYear() + '').substr(4 - RegExp.$1.length))
+      }
+      for (var k in o) {
+        if (new RegExp('(' + k + ')').test(fmt)) {
+          fmt = fmt.replace(RegExp.$1, (RegExp.$1.length === 1) ? (o[k]) : (('00' + o[k]).substr(('' + o[k]).length)))
+        }
+      }
+      return fmt
+    }
+  }
+}
+</script>
+
+<style scoped lang="scss">
+.detail {
+  // padding: 24px;
+  max-height: 300px;
+  overflow: auto;
+  &-item {
+    margin-bottom: 18px;
+  }
+  &-label {
+    text-align: right;
+    font-size: 14px;
+    color: #606266;
+    padding: 0 12px 0 0;
+    line-height: 28px;
+  }
+  &-val {
+    color:#2D2F39;
+    font-size:14px;
+    line-height: 28px;
+    font-weight: 600;
+  }
+}
+</style>
+
+<style lang="scss">
+.connector-detail .el-dialog__title{
+  font-family: 'PingFang SC';
+  font-style: normal;
+  font-weight: 600;
+  font-size: 18px;
+  color: #313235;
+}
+</style>

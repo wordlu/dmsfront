@@ -62,8 +62,17 @@
     </div>
   </div>
 </template>
+<script setup>
+import { useRouter , useRoute } from 'vue-router'
+const router = useRouter()
 
+function toProjectInfo(row){
+  jsCookie.set('projectId',row.id);
+  window.history.pushState(null,'',`/project/projectInfo/${row.id}`)
+}
+</script>
 <script>
+import jsCookie from 'js-cookie';
 export default {
   data(){
     return{
@@ -71,6 +80,7 @@ export default {
     }
   },
   created(){
+    console.log('首页执行了')
     this.getList()
   },
   methods:{
@@ -111,11 +121,6 @@ export default {
       }).catch(()=>{
         
       })
-    },
-    toProjectInfo(row){
-      this.$router.push({name:"projectInfo",params:{
-        id:row.id
-      }})
     }
   }
 }
