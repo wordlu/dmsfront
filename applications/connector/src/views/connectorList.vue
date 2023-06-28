@@ -1,72 +1,67 @@
 <template>
-  <div id="dataSetList">
+  <div id="connectorList">
     <!-- 头部 -->
     <div class="header">
       <div class="title">
         <div class="Grey-Background-box"></div>
-        <span>数据集</span>
+        <span>连接器</span>
       </div>
       <div class="btn-add">
-        <el-button type="primary" @click="openAddDataDom" icon="el-icon-plus">新增数据</el-button>
+        <el-button type="primary" @click="openAddDataDom" icon="el-icon-plus">新增连接器</el-button>
       </div>
     </div>
     <!-- 筛选 -->
     <div class="search">
       <div class="search-input">
         <el-input
-          placeholder="搜索数据集"
+          placeholder="搜索连接器名称"
           prefix-icon="el-icon-search"
           style="height:40px;width:320px"
           clearable
-          v-model="search.input">
+          v-model="searchInput">
         </el-input>
-        <div class="vertical"></div>
       </div>
-      <!-- 筛选按钮 -->
-      <filterTagsVue 
-        :showFilterContent="showFilterContent" 
-        :oneClearTag="oneClearTag" 
-        :icons="search.icons"
-        @setAllTags="setAllTags"
-        @reFilter="reFilter"
-        @setShowFilterContent="setShowFilterContent" />
-      <tagsVue :icons="search.icons" @clearTag="clearTag"/>
     </div>
 
     <!-- 列表 -->
     <div class="table_list">
-      <dataSetTable :reList="reList" :iconsall="iconsall" :search="search" />
+      <connectorTable :reList="reList" :iconsall="iconsall" :search="searchInput" @showDetail="showDetail" />
     </div>
 
-    <addDataVue @closeAddDataDom="closeAddDataDom" :addDataProps="addDataProps" v-if="addDataProps.dialogVisible"/>
+    <addDataVue 
+      v-if="addDataProps.dialogVisible" 
+      :connectorconfigs="connectType" 
+      :visibleShow="addDataProps.dialogVisible"  
+      @closeAddDataDom="closeAddDataDom" />
+
+    <dataDetail v-if="detailShow" :detail="currentDetail" :show="detailShow" @hide="detailShow = false" />
 
   </div>
 </template>
 
 <script>
-import tagsVue from '@/components/tags/tags.vue'
-import filterTagsVue from '@/components/tags/filterTags.vue'
-import dataSetTable from '@/components/dataSet/table.vue'
-import addDataVue from '@/components/dataSet/addData.vue'
+import connectorTable from '@/components/connector/table.vue'
+import addDataVue from '@/components/connector/addData.vue'
+import dataDetail from '@/components/connector/dataDetail.vue'
 
 export default {
-  components:{
-    tagsVue , filterTagsVue , dataSetTable , addDataVue
-  },
+  components:{ connectorTable , addDataVue, dataDetail },
   data(){
     return{
-      search:{
-        input:'',
-        icons:[]
-      },
+      searchInput:'',
       iconsall:[],
       showFilterContent:false,
-      oneClearTag:{},
       addDataProps:{
         dialogVisible:false
       },
-      reList:0
+      reList:0,
+      connectType: [],
+      detailShow: false, // 是否展示连接器详情
+      currentDetail: {}, // 当前选中连接器得详情
     }
+  },
+  created() {
+    this.getConnectorConfig()
   },
   methods:{
     openAddDataDom(){
@@ -82,19 +77,34 @@ export default {
     setShowFilterContent(bool){
       this.showFilterContent = bool
     },
-    clearTag(item){
-      this.oneClearTag = {}
-      this.oneClearTag = item
+    getConnectorConfig(){
+      this.$api['findAll']('connectorconfigs').then(conf_res => {
+        const configs = []
+        conf_res.data.forEach(conf => {
+          const _index = configs.findIndex(i => i.category === conf.category)
+          if (_index < 0) {
+            configs.push({
+              category: conf.category,
+              params: conf.params
+            })
+          } else {
+            configs[_index].params = configs[_index].params.concat(conf.params)
+          }
+        })
+        this.connectType = configs
+      })
     },
-    reFilter(){
-      this.search.icons = []
+    showDetail(row) {
+      this.currentDetail = row
+      this.detailShow = true
+      console.log(row)
     }
   }
 }
 </script>
 
 <style lang="scss">
-#dataSetList{
+#connectorList{
   width: 100%;
   height: 100%;
   overflow: auto;
@@ -147,16 +157,6 @@ export default {
       width: 332px;
       padding-right: 12px;
       position: relative;
-      .vertical{
-        width: 2px;
-        height: 28px;
-        background: #E1E3EB;
-        border-radius: 99px;
-        position: absolute;
-        top: 50%;
-        margin-top: -14px;
-        right: -1px;
-      }
     }
   }
   .tags{

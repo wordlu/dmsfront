@@ -31,6 +31,13 @@ export default {
     return{
       dropdownList:[
         {
+          name:"连接器",
+          path:`/connector/connectorList/${this.$route.params.id}`,
+          iconClass:'connector',
+          openlevel:false,
+          isShow:false
+        },
+        {
           name:"数据集",
           path:`/dataSet/dataSetList/${jsCookie.get('projectId')}`,
           iconClass:'dataset',

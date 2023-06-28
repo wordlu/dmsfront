@@ -28,7 +28,7 @@ function render(props) {
     router,
     store,
     render: h => h(App)
-  }).$mount('#dataSet'); // 这里是挂载到自己的html中  基座会拿到这个挂载后的html 将其插入进去
+  }).$mount('#connector'); // 这里是挂载到自己的html中  基座会拿到这个挂载后的html 将其插入进去
   
 }
 

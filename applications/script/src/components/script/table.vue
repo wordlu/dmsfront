@@ -31,7 +31,14 @@
         label="操作"
         width="50">
         <template slot-scope="scope">
-          <el-button @click="handleClick(scope.row)" type="text" size="small" icon="el-icon-more"></el-button>
+          <el-dropdown @command="(val) => handleCommand(val, scope.row)">
+            <span class="el-dropdown-link">
+              <el-button type="text" size="small" icon="el-icon-more"></el-button>
+            </span>
+            <el-dropdown-menu slot="dropdown">
+              <el-dropdown-item command="detail" icon="el-icon-more">算法详情</el-dropdown-item>
+            </el-dropdown-menu>
+          </el-dropdown>
         </template>
       </el-table-column>
     </el-table>
@@ -140,6 +147,12 @@ export default {
         }else{
             return '0KB'
         }
+    },
+    handleCommand(command, row) {
+      console.log(command, row)
+      if (command === 'detail') {
+        this.$router.push(`/script/scriptInfo/${row.id}`)
+      }
     },
   },
 }

@@ -135,8 +135,14 @@ const state = {
       props:{}
     },
     {
+      name: "connector",
+      entry: "http://localhost:8085/apps/connector",
+      container: "#Appmicro",
+      activeRule: [],
+      props:{}
+    },{
       name: "tagLibrary",
-      entry: "http://localhost:8085/apps/tagLibrary",
+      entry: "http://localhost:8086/apps/tagLibrary",
       container: "#Appmicro",
       activeRule: [],
       props:{}
