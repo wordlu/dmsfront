@@ -888,13 +888,16 @@ export default {
         this.$message('请选择Trip');
         return
       }
+      this.update_step_status_ruleForm = {
+        status: '',
+        overwrite: false,
+        ignore_child_step: false,
+        status_update: currentDate.format('YYYY-MM-DD'), // 格式化日期为 "YYYY-MM-DD
+        patches_id: this.patches_id || this.ruleForm.id,
+        trip_ids: this.multipleSelection
+      }
 
-      // 批量
       this.BatchDelivery_edit.dialogVisible = true
-
-      this.update_step_status_ruleForm.patches_id = this.patches_id||this.ruleForm.id
-      this.update_step_status_ruleForm.trip_ids = this.multipleSelection
-
     },
     // 注册trip 按钮
     RegisterTrip() {
@@ -983,7 +986,7 @@ export default {
       });
     },
 
-        // 批量编辑大步骤
+    // 批量编辑大步骤
     update_step_status_submitForm(formName) {
       this.$refs[formName].validate(valid => {
         if (valid) {
@@ -995,12 +998,7 @@ export default {
               });
 
               this.BatchDelivery_edit.dialogVisible = false;
-              this.update_step_status_ruleForm = {
-                status: '',
-                overwrite: false,
-                ignore_child_step: false,
-                status_update: currentDate.format('YYYY-MM-DD'), // 格式化日期为 "YYYY-MM-DD
-              }
+
               // this.init_handle(this.ruleForm.id)
               // 延时执行某个函数
                 setTimeout(() => {
@@ -1009,12 +1007,18 @@ export default {
               // 刷新列表页
             })
             .catch(err => {
-              this.$message({
-                message: err.error_message,
-                type: 'error'
-              });
+              if (!hasError) {
+                this.BatchDelivery_edit.dialogVisible = false;
+                setTimeout(() => {
+                  this.get_tripList()
+                }, 0);
+              }
+              // this.$message({
+              //   message: err.error_message,
+              //   type: 'error'
+              // });
 
-              console.log(err);
+              // console.log(err);
               // this.getList()
             });
         } else {
