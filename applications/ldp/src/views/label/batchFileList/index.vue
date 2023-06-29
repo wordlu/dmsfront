@@ -10,7 +10,7 @@
 					<td>
             <el-select filterable v-model="parameterData.data_batches_id"  style="width:160px" @change="parameterData.step_key = ''">
               <!-- <el-option label="全部" value=""></el-option> -->
-            <el-option v-for="item in databatchesData_batches" :label="item.id+'-'+item.name" :value="item.id" :key="item.id"></el-option>
+            <el-option v-for="item in databatchesData_batches" :label="item.id+(item.name?('-'+item.name):'')" :value="item.id" :key="item.id"></el-option>
           </el-select>
 					</td>
 					<td>大步骤</td>
