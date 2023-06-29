@@ -24,7 +24,7 @@
         label="备注">
         <template #default="scope">
           <!-- {{ scope.row.notes }} -->
-          {{ scope.row.categorycn }}
+          {{ scope.row.category }}
         </template>
       </el-table-column>
       <el-table-column
