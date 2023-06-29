@@ -476,7 +476,12 @@
 
 <script>
 // import labelingTable from './components/labelingTable.vue'
-import { customers,databatches,projects,tripList,tripDetail,get_one_databatches_detail,stepDetail ,tripDetail_get_step_config,
+import {
+  customers,
+  databatches,
+  tripList,
+  tripDetail,
+  tripDetail_get_step_config,
   substepDetail,
   trip_page_fileList,
   get_user,
@@ -689,7 +694,7 @@ export default {
         // this.subStepConfigData= [...res.results];
         // console.log(this.subStepConfigData,'getSubStepConfigthis');
       }).catch(err => {
-        console.log(err)
+        // console.log(err)
       })
 
     },
@@ -955,13 +960,16 @@ export default {
 
             })
             .catch(err => {
-              this.$message({
-                message: err.message,
-                type: 'error'
-              });
+              if (!err.hasError) {
+                this.createTask.jira = false;
+                this.getFileList();
+              }
+              // this.$message({
+              //   message: err.message,
+              //   type: 'error'
+              // });
 
-              console.log(err);
-              // this.getList()
+              // console.log(err);
             });
         } else {
           console.log("error submit!!");
