@@ -168,6 +168,9 @@
           <td>{{ step_data.issued_date }}
             {{ getWeekNumber(step_data.issued_date) }}
           </td>
+          <td>总人数</td>
+          <td class="gray-cell">{{ step_data.total_work_count }}
+          </td>
         </tr>
         <tr>
           <td>分包负责人</td>
@@ -176,6 +179,10 @@
           <td>{{ step_data.expect_delivery_date }}
             {{ getWeekNumber(step_data.expect_delivery_date) }}
           </td>
+          <td>总工时</td>
+          <td class="gray-cell">{{ step_data.total_work_seconds }}
+            <!-- {{ getWeekNumber(step_data.issued_date) }} -->
+          </td>
         </tr>
         <tr>
           <td>状态</td>
@@ -183,6 +190,10 @@
           <td>实际完成日期</td>
           <td>{{ step_data.actual_delivery_date }}
             {{ getWeekNumber(step_data.actual_delivery_date) }}
+          </td>
+          <td>统计执行时间</td>
+          <td class="gray-cell">{{ step_data.statistics_update_time }}
+            {{ getWeekNumber(step_data.issued_date) }}
           </td>
         </tr>
       </table>
