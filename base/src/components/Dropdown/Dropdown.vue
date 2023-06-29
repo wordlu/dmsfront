@@ -74,7 +74,7 @@ export default {
         },{
           name:"标签库",
           path:`/tagLibrary/tagLibList/${jsCookie.get('projectId')}`,
-          iconClass:'/icon/default/script/生成场景标签并入库.svg',
+          iconClass:'/icon/default/script/标签库图标.svg',
           openlevel:false,
           isShow:false
         }

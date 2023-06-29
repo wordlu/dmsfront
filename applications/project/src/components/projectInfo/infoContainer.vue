@@ -356,6 +356,8 @@ export default {
         this.$router.push(`/dataSet/dataSetList/${this.$route.params.id}`)
       } else if (item.label == "算法") {
         this.$router.push(`/script/scriptList/${this.$route.params.id}`)
+      } else if (item.label == "连接器") {
+        this.$router.push(`/connector/connectorList/${this.$route.params.id}`)
       }
     },
     getprojectInfo(){
@@ -648,5 +650,6 @@ export default {
 @media (max-width:1439px) {
   .statistics-item {
     margin-bottom: 10px;
+    // width: 50px;
   }
 }</style>

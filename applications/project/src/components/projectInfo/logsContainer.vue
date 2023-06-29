@@ -82,7 +82,7 @@ export default {
   },
   methods:{
     getActions(){
-      this.$api['findAll']('actions',{project:this.$route.params.id}).then(res=>{
+      this.$api['findAll']('actions',{project:this.$route.params.id,sort:'-created'}).then(res=>{
         this.logsList = res.data
       })
     },

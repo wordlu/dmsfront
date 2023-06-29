@@ -85,7 +85,13 @@ export default {
         newVal.icons.forEach(item => {
           tags.push(item.id)
         });
-        this.params.name = newVal.input
+        if(newVal.input !== '' || newVal.input){
+          this.params.fuzzyMatch = [
+            'name',newVal.input
+          ]
+        }else{
+          delete this.params.fuzzyMatch
+        }
         this.params.tags = tags.toString()
         this.getList()
       },
