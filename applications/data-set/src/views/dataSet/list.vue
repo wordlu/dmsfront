@@ -37,10 +37,11 @@
 
     <!-- 列表 -->
     <div class="table_list">
-      <dataSetTable :reList="reList" :iconsall="iconsall" :search="search" @showDetailClick="showDetailClick" />
+      <dataSetTable :reList="reList" :iconsall="iconsall" :search="search" @openEditDataDom="openEditDataDom" @showDetailClick="showDetailClick" />
     </div>
 
     <addDataVue @closeAddDataDom="closeAddDataDom" :addDataProps="addDataProps" v-if="addDataProps.dialogVisible"/>
+    <editData @closeEditDataDom="closeEditDataDom" :editDataProps="editDataProps" v-if="editDataProps.dialogVisible"/>
     <showConnectorDetail 
       @closeShowDetailDialog="closeShowDetailDialog" 
       :showDetailVisible="showDetailVisible"
@@ -57,9 +58,10 @@ import filterTagsVue from '@/components/tags/filterTags.vue'
 import dataSetTable from '@/components/dataSet/table.vue'
 import addDataVue from '@/components/dataSet/addData.vue'
 import showConnectorDetail from '@/components/dataSet/showConnectorDetail.vue'
+import editData from '@/components/dataSet/editData.vue'
 export default {
   components:{
-    tagsVue , filterTagsVue , dataSetTable , addDataVue, showConnectorDetail
+    tagsVue , filterTagsVue , dataSetTable , addDataVue, showConnectorDetail , editData
   },
   data(){
     return{
@@ -73,12 +75,24 @@ export default {
       addDataProps:{
         dialogVisible:false
       },
+      editDataProps:{
+        dialogVisible:false,
+        row:{}
+      },
       reList:0,
       showDetailVisible: false,
       activeRow: null
     }
   },
   methods:{
+    openEditDataDom(row){
+      this.editDataProps.dialogVisible = true
+      this.editDataProps.row = row
+    },
+    closeEditDataDom(){
+      this.reList ++;
+      this.editDataProps.dialogVisible = false
+    },
     openAddDataDom(){
       this.addDataProps.dialogVisible = true
     },

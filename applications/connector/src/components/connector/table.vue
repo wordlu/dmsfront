@@ -86,13 +86,27 @@ export default {
     getList(){
       // this.params.offset = (this.currentPage - 1) * this.pageSize
       // this.params.limit = this.pageSize
-      this.$api['findAll']('connectors',{
-        offset: (this.currentPage - 1) * this.pageSize,
-        limit: this.pageSize,
-        name: this.searchName,
-        sort:'-created',
-        project:this.$route.params.id
-      }).then(res=>{
+      let option;
+      if(this.searchName !== ''){
+        option = {
+          offset: (this.currentPage - 1) * this.pageSize,
+          limit: this.pageSize,
+          fuzzyMatch:[
+            'name',this.searchName
+          ],
+          sort:'-created',
+          project:this.$route.params.id
+        }
+      }else{
+        option = {
+          offset: (this.currentPage - 1) * this.pageSize,
+          limit: this.pageSize,
+          sort:'-created',
+          project:this.$route.params.id
+        }
+      }
+      
+      this.$api['findAll']('connectors',option).then(res=>{
         this.total = res.count
         this.tableData = res.data
       })

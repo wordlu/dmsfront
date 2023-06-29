@@ -83,7 +83,8 @@ export default {
         offset:0,
         limit:10,
         project:this.$route.params.id,
-        sort:'-created'
+        sort:'-created',
+        "filter[created][min]":'2000-01-01 00:00:00'
       }
     }
   },
@@ -97,7 +98,14 @@ export default {
         newVal.icons.forEach(item => {
           tags.push(item.id)
         });
-        this.params.name = newVal.input
+        if(newVal.input !== '' || newVal.input){
+          this.params.fuzzyMatch = [
+            'name',newVal.input
+          ]
+        }else{
+          delete this.params.fuzzyMatch
+        }
+        // this.params.name = newVal.input
         this.params.tags = tags.toString()
         this.getList()
       },
@@ -146,6 +154,8 @@ export default {
             type: 'success'
           });
         })
+      }else if(command == '编辑'){
+        this.$emit('openEditDataDom',row)
       }
     },
     toDataInfo(row){

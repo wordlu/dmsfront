@@ -38,7 +38,7 @@
               </div>
               <!-- 时间 -->
               <div class="project-item-info-date">
-                {{ item.created }}
+                {{ formatter(item.created,"yyyy-MM-dd hh:mm:ss") }}
               </div>
               <!-- 所有者 -->
               <div class="project-item-info-owner">
@@ -72,6 +72,8 @@ function toProjectInfo(row){
 }
 </script>
 <script>
+import { h, ref } from 'vue'
+import { ElMessageBox, ElSwitch } from 'element-plus'
 import jsCookie from 'js-cookie';
 export default {
   data(){
@@ -84,6 +86,27 @@ export default {
     this.getList()
   },
   methods:{
+    formatter(thistime, fmt) {
+      let $this = new Date(thistime)
+      let o = {
+        'M+': $this.getMonth() + 1,
+        'd+': $this.getDate(),
+        'h+': $this.getHours(),
+        'm+': $this.getMinutes(),
+        's+': $this.getSeconds(),
+        'q+': Math.floor(($this.getMonth() + 3) / 3),
+        'S': $this.getMilliseconds()
+      }
+      if (/(y+)/.test(fmt)) {
+        fmt = fmt.replace(RegExp.$1, ($this.getFullYear() + '').substr(4 - RegExp.$1.length))
+      }
+      for (var k in o) {
+        if (new RegExp('(' + k + ')').test(fmt)) {
+          fmt = fmt.replace(RegExp.$1, (RegExp.$1.length === 1) ? (o[k]) : (('00' + o[k]).substr(('' + o[k]).length)))
+        }
+      }
+      return fmt
+    },
     getList(){
       this.$api['findAll']('projects',{}).then(res=>{
         this.projectList = res.data
@@ -92,8 +115,7 @@ export default {
       })
     },
     addProject(){
-      const h = this.$createElement;
-      this.$msgbox({
+      ElMessageBox({
         title: '联系客服',
         message: h('p', null, [
           h('span', { style: 'color: #5A5E72;fontSize: 14px' }, 'The human experience is far larger and richer than just running around and busy to the limit  '),
@@ -104,14 +126,7 @@ export default {
         cancelButtonText: '取消',
         beforeClose: (action, instance, done) => {
           if (action === 'confirm') {
-            instance.confirmButtonLoading = true;
-            instance.confirmButtonText = '执行中...';
-            setTimeout(() => {
-              done();
-              setTimeout(() => {
-                instance.confirmButtonLoading = false;
-              }, 300);
-            }, 3000);
+            done();
           } else {
             done();
           }

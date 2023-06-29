@@ -2,7 +2,7 @@
   <div id="addData">
     <el-dialog
       v-dialogDrag
-      title="新增数据"
+      title="新增数据集"
       v-loading="loading"
       :visible.sync="addDataProps.dialogVisible"
       width="480px"
