@@ -57,6 +57,7 @@
       </div>
       <!-- :expand-row-keys="expands" -->
       <el-table
+      :row-style="getRowStyle"
       border
       lazy
       :load="load"
@@ -117,7 +118,7 @@
                   <span v-if="content_fiftter.other">
 
                     Jira：<span v-if="(scope.row.child_step[item.value] || {}).jira_link">
-                        <el-link :href="scope.row.child_step[item.value].jira_link" target="_blank">{{ scope.row.child_step[item.value].jira_name }}</el-link>
+                        <el-link style="text-decoration: underline; color: blue;" :href="scope.row.child_step[item.value].jira_link" target="_blank">{{ scope.row.child_step[item.value].jira_name }}</el-link>
                       </span><br/>
 
                     输出：{{ (scope.row.child_step[item.value] || {}).output_file }}<br>
@@ -278,6 +279,7 @@ export default {
         }
         // this.get_databatches()
         this.get_stepList()
+
         this.getList()
 
 
@@ -308,9 +310,17 @@ export default {
   },
   mounted() {
 
-    this.getList()
+    // this.getList()
   },
   methods: {
+    getRowStyle(row) {
+     console.log(row,'getRowStyle');
+    // 根据行数据判断是否应用特定样式
+    if (row.row.hasChildren) {
+      return { background: 'yellow'};
+    }
+    return {}; // 如果不需要修改样式，则返回空对象
+  },
     // 跳转到trip详情页
     goTripDetail(row) {
       if (row.id) {
