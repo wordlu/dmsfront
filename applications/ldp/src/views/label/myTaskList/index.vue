@@ -618,7 +618,7 @@ export default {
       if (!(this.multipleSelection.length > 0)) {
         this.$message({
           message: '请选择任务',
-          type: 'info'
+          type: 'error'
         });
         return
       }
@@ -634,24 +634,21 @@ export default {
       if (!step_key) {
         this.$message({
           message: '大步骤不一致',
-          type: 'info'
+          type: 'error'
         });
         return
       }
       if (!child_step_key) {
         this.$message({
           message: '小步骤不一致',
-          type: 'info'
+          type: 'error'
         });
         return
       }
-
-
+      this.batchEditData.status = '';
 
 
       this.createTask.edit = true
-
-
 
       child_step_statuses({
         'ids': this.batchEditing.ids.join(','),
@@ -685,13 +682,11 @@ export default {
               // this.getpreject()
             })
             .catch(err => {
-              this.$message({
-                message: err.error_message,
-                type: 'error'
-              });
-
-              console.log(err);
-              // this.getList()
+              if (!err.hasError) {
+                this.createTask.edit = false;
+                this.getList()
+              }
+              // console.log(err);
             });
         } else {
           console.log("error submit!!");
