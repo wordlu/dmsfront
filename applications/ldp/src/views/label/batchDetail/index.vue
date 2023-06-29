@@ -615,6 +615,14 @@ export default {
         ignore_child_step:false,
         status_update:currentDate.format('YYYY-MM-DD'), // 格式化日期为 "YYYY-MM-DD
       },
+      //批量编辑大步骤
+      update_step_status_ruleForm_back: {
+        // customer:'',
+        status:'',
+        overwrite:false,
+        ignore_child_step:false,
+        status_update:currentDate.format('YYYY-MM-DD'), // 格式化日期为 "YYYY-MM-DD
+      },
       //注册trip
       regist_trip_ruleForm: {
         zone_id: null,
@@ -892,6 +900,16 @@ export default {
       // 批量
       this.BatchDelivery_edit.dialogVisible = true
 
+      this.update_step_status_ruleForm = JSON.parse(JSON.stringify(this.update_step_status_ruleForm_back));
+
+        // {
+        //   status: '',
+        //   overwrite: false,
+        //   ignore_child_step: false,
+        //   status_update: currentDate.format('YYYY-MM-DD'), // 格式化日期为 "YYYY-MM-DD
+        // }
+
+
       this.update_step_status_ruleForm.patches_id = this.patches_id||this.ruleForm.id
       this.update_step_status_ruleForm.trip_ids = this.multipleSelection
 
@@ -995,12 +1013,13 @@ export default {
               });
 
               this.BatchDelivery_edit.dialogVisible = false;
-              this.update_step_status_ruleForm = {
-                status: '',
-                overwrite: false,
-                ignore_child_step: false,
-                status_update: currentDate.format('YYYY-MM-DD'), // 格式化日期为 "YYYY-MM-DD
-              }
+
+              // this.update_step_status_ruleForm = {
+              //   status: '',
+              //   overwrite: false,
+              //   ignore_child_step: false,
+              //   status_update: currentDate.format('YYYY-MM-DD'), // 格式化日期为 "YYYY-MM-DD
+              // }
               // this.init_handle(this.ruleForm.id)
               // 延时执行某个函数
                 setTimeout(() => {
@@ -1009,10 +1028,10 @@ export default {
               // 刷新列表页
             })
             .catch(err => {
-              this.$message({
-                message: err.error_message,
-                type: 'error'
-              });
+              // this.$message({
+              //   message: err.error_message,
+              //   type: 'error'
+              // });
 
               console.log(err);
               // this.getList()
