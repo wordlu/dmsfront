@@ -1019,7 +1019,7 @@ export default {
               // 刷新列表页
             })
             .catch(err => {
-              if (!hasError) {
+              if (!err.hasError) {
                 this.BatchDelivery_edit.dialogVisible = false;
                 setTimeout(() => {
                   this.get_tripList()
