@@ -82,7 +82,7 @@ export default {
   },
   methods:{
     getIcons(){
-      this.$api['findAll']('tags',{project:this.$route.params.id}).then(res=>{
+      this.$api['findAll']('tags',{project:this.$route.params.id, category: 'action,environment,road,vehicle'}).then(res=>{
         this.icons_all = res.data
         this.$emit('setAllTags',this.icons_all)
         this.setIconsAllStatus()

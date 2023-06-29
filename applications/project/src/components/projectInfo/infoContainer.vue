@@ -56,7 +56,7 @@
         <div class="chart-right">
           <span>按场景类型统计持续时间（s）</span>
           <div id="pie" style="display: flex; justify-content: center;">
-            <div id="pieLegend" style="height: 260px;overflow-y: scroll;margin-top: 20px;"></div>
+            <div id="pieLegend" style="height: 260px;overflow-y:auto;overflow-x:hidden;margin-top: 20px;"></div>
           </div>
         </div>
       </div>
@@ -120,8 +120,17 @@ export default {
       let mapHeight = 260;
       let mapPadding = 10
       // 定义画布
-      let svgMap = d3.select("#pie").append('svg').attr("width", mapWidth).attr("height", mapHeight).style("margin", "10px")
-      let svgLegend = d3.select("#pieLegend").append('svg').attr("width", 180).attr("height", legendHeight).style("margin", "10px").style("overflow", "unset")
+      let svgMap = d3.select("#pie")
+        .append('svg')
+        .attr("width", mapWidth)
+        .attr("height", mapHeight)
+        .style("margin", "10px")
+      let svgLegend = d3.select("#pieLegend")
+        .append('svg')
+        .attr("width", 140)
+        .attr("height", legendHeight)
+        .style("margin", "10px")
+        // .style("overflow", "unset")
       //定义弧形生成器
       let innerRadius = 0;
       let outerRadius = mapWidth / 2 - mapPadding;
@@ -216,7 +225,7 @@ export default {
         .attr("width", width)
         .attr("height", height);
       
-      let padding = { left: 30, right: 30, top: 20, bottom: 20 };
+      let padding = { left: 30, right: 30, top: 20, bottom: 60 };
       const list = res.filter(it => it.count_num && it.count_num > 0)
       const datas = list.map(it => it.count_num)
       const category = list.map(it => it.scenes_name)
@@ -293,7 +302,10 @@ export default {
         .call(xAxis)
         .selectAll('text')
         .text((d, i) => category[i])
-        .style('font-size', '8px')
+        .style('font-size', '11px')
+        .style('transform', 'rotate(24deg)')
+        .style('text-align', 'right')
+        .style("text-anchor", "start")
       //添加Y轴
       svg.append("g")
         .attr("class", "axis")
@@ -373,7 +385,11 @@ export default {
 </script>
 
 <style lang="scss">
-
+@media screen and (max-width: 1800px) {
+  .chart-left, .chart-right {
+    overflow: auto;
+  }
+}
 .tooltip{
 	position: absolute;
 	width: 120px;
@@ -608,6 +624,7 @@ export default {
 
       .chart-right {
         width: calc(40% - 24px);
+        min-width: 430px;
         padding-top: 10px;
         height: 330px;
         font-weight: 400;

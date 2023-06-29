@@ -23,7 +23,8 @@
         prop="updated"
         label="备注">
         <template #default="scope">
-          {{ scope.row.notes }}
+          <!-- {{ scope.row.notes }} -->
+          {{ scope.row.categorycn }}
         </template>
       </el-table-column>
       <el-table-column
