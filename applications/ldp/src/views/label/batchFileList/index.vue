@@ -371,6 +371,9 @@ export default {
       })
     },
     get_stepList(){
+      if (!this.parameterData.data_batches_id) {
+        return
+      }
       patchGetStep({
         'id':this.parameterData.data_batches_id
       }).then(res => {
