@@ -139,13 +139,17 @@ export default {
         this.$emit('showDetailClick', row);
         // this.$router.push(`/dataShow/sceneView/${this.$route.params.id}`)
       }else if(command == '删除'){
-        this.$api['removeitem']('datasets',this.activeRow.id).then(res=>{
-          this.getList()
-          this.$message({
-            message: `名称为 ${this.activeRow.name} 的数据集已被删除`,
-            type: 'success'
-          });
+        this.$confirm('确认删除？')
+        .then(_ => {
+          this.$api['removeitem']('datasets',this.activeRow.id).then(res=>{
+            this.getList()
+            this.$message({
+              message: `名称为 ${this.activeRow.name} 的数据集已被删除`,
+              type: 'success'
+            });
+          })
         })
+        .catch(_ => {});
       }
     },
     toDataInfo(row){

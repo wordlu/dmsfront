@@ -209,7 +209,7 @@ export default {
         .attr("width", width)
         .attr("height", height);
       
-      let padding = { left: 30, right: 30, top: 20, bottom: 20 };
+      let padding = { left: 30, right: 30, top: 20, bottom: 60 };
       const list = res.filter(it => it.count_num && it.count_num > 0)
       const datas = list.map(it => it.count_num)
       const category = list.map(it => it.scenes_name)
@@ -286,7 +286,10 @@ export default {
         .call(xAxis)
         .selectAll('text')
         .text((d, i) => category[i])
-        .style('font-size', '8px')
+        .style('font-size', '11px')
+        .style('transform', 'rotate(24deg)')
+        .style('text-align', 'right')
+        .style("text-anchor", "start")
       //添加Y轴
       svg.append("g")
         .attr("class", "axis")
