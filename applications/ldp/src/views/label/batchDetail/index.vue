@@ -994,7 +994,7 @@ export default {
                 status: '',
                 overwrite: false,
                 ignore_child_step: false,
-                status_update: moment().add(1, 'day').format('YYYY-MM-DD'), // 格式化日期为 "YYYY-MM-DD
+                status_update: currentDate.format('YYYY-MM-DD'), // 格式化日期为 "YYYY-MM-DD
               }
               // this.init_handle(this.ruleForm.id)
               // 延时执行某个函数
