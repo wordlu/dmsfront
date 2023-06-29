@@ -102,31 +102,29 @@ export default {
   methods: {
     getPie(listData) {
       const res = listData.data.stat_data
-      // const colors = d3.scaleOrdinal(['#4992ff', '#7cffb2', '#fddd60', '#ff6e76', '#58d9f9', '#05c091', '#ff8a45', '#8d48e3', '#dd79ff'])
       const list = res.filter(it => it.duration_s && it.duration_s > 0)
       const dataList = list.map(it => it.duration_s)
       const dataNameList = list.map(it => it.scenes_name)
       const legendHeight = list.length * 20
-      // 将源数据转换为可以生成饼图的数据(有起始角度（startAngle）和终止角度（endAngle）)
+      // 将源数据转换为可以生成饼图的数据
       let piedata = d3.pie()(dataList);
-      // 画布的参数
+      // 画布参数
       let mapWidth = 260;
       let mapHeight = 260;
       let mapPadding = 10
-      // 定义画布—— 宽 300 高 300 外边距 10px
+      // 定义画布
       let svgMap = d3.select("#pie").append('svg').attr("width", mapWidth).attr("height", mapHeight).style("margin", "10px")
       let svgLegend = d3.select("#pieLegend").append('svg').attr("width", 180).attr("height", legendHeight).style("margin", "10px").style("overflow", "unset")
       //定义弧形生成器
-      let innerRadius = 0;//内半径，为0则中间没有空白
-      let outerRadius = mapWidth / 2 - mapPadding; //外半径
+      let innerRadius = 0;
+      let outerRadius = mapWidth / 2 - mapPadding;
       let arc_generator = d3.arc()
         .innerRadius(innerRadius)
         .outerRadius(outerRadius);
-      // 创建分组
+      
       let groups = svgMap.selectAll("g")
         .data(piedata)
         .enter()
-        // 添加分组
         .append("g")
         .attr("transform", "translate(" + (mapWidth / 2) + "," + (mapHeight / 2) + ")")
         // .attr('stroke', 'white')
@@ -135,26 +133,24 @@ export default {
       let colorScale = d3.scaleOrdinal()
             .domain(d3.range(piedata.length))
             .range(d3.schemeSet3);
-      // 绘制饼图——添加弧形路径
+      
+      // 绘制饼图
       groups.append("path")
-        // 给路径填充不同的颜色
         .attr("fill", function (d, i) {
-          //定义颜色比例尺，让不同的扇形呈现不同的颜色
           return colorScale(i);
         })
-        // .attr('fill', colors)
-        // 根据饼图数据，绘制弧形路径
         .attr("d", function (d) {
-          return arc_generator(d);   //调用弧生成器，得到路径值
+          return arc_generator(d);
         })
+      
       // 添加文字
       groups.append("text")
-        .attr("transform", function (d) {//位置设在中心处
+        .attr("transform", function (d) {
+          //位置设在中心处
           return "translate(" + arc_generator.centroid(d) + ")";
         })
         .attr("text-anchor", "middle")
         .text(function (d, i) {
-          // return `${dataNameList[i]} - ${d.data}`;
           return d.data
         })
       
@@ -174,9 +170,8 @@ export default {
           .style("opacity",1.0);
         })
         .on("mousemove",function(event, d){
-          /* 鼠标移动时，更改样式 left 和 top 来改变提示框的位置 */
           tooltip.style("left",(event.pageX)+"px")
-              .style("top",(event.pageY+20)+"px");
+                 .style("top",(event.pageY+20)+"px");
         })
         .on("mouseout",function(d){
           d3.select(this)
@@ -193,9 +188,7 @@ export default {
           .append('circle')
           .attr('r', 7)
           .attr('cy', (v, i) => { return i*20+5 })
-          // .attr('fill', colors)
           .attr("fill", function (d, i) {
-            //定义颜色比例尺，让不同的扇形呈现不同的颜色
             return colorScale(i);
           })
 
@@ -206,48 +199,38 @@ export default {
           .attr('y', (v, i) => { return i*20+10 })
           .attr('font-size', '0.8em')
     },
-    async getlist(listData) {
+    getlist(listData) {
       const res = listData.data.stat_data
       /* 制作画布 */
-      let width = 800;//画布宽度
-      let height = 280;//画布高度
+      let width = 800;
+      let height = 280;
       let svg = d3.select("#bar")
         .append("svg")
         .attr("width", width)
         .attr("height", height);
       
-      let padding = { left: 30, right: 30, top: 20, bottom: 20 }; //画布周边的空白
+      let padding = { left: 30, right: 30, top: 20, bottom: 20 };
       const list = res.filter(it => it.count_num && it.count_num > 0)
       const datas = list.map(it => it.count_num)
       const category = list.map(it => it.scenes_name)
 
             
-      var key=function(d){
+      const key=function(d){
           return d.scenes_name;
-      };
-      //值函数 
-      var value=function(d){
-          return d.count_num;
       };
 
       /* 定义坐标轴比例尺 */
-      //x轴比例尺
-      let ranges = d3.range(datas.length)//ranges是datas数组下标集合的一个数组
+      const ranges = d3.range(datas.length)
+      const max = d3.max(datas);
       let xScale = d3.scaleBand()
-        .domain(ranges) //这里装的是一个数组
+        .domain(ranges)
         .range([0, width - padding.left - padding.right])
-
-      //y轴比例尺
-      // let min = d3.min(datas);
-      let max = d3.max(datas);
       let yScale = d3.scaleLinear()
-        .domain([0, max])//值域范围，即y轴的最大最小值
+        .domain([0, max])//值域范围
         .range([height - padding.top - padding.bottom, 0]);
 
       /* 定义坐标轴 */
-      //X轴
       let xAxis = d3.axisBottom(xScale);
-      //Y轴
       let yAxis = d3.axisLeft(yScale);
 
       /* rect */
@@ -258,27 +241,25 @@ export default {
       svg.selectAll(".Rect")
         .data(list, key)
         .enter()
-        .append("rect")//添加矩形
-        .attr("class", "Rect")//添加类名
-        .attr("transform", "translate(" + padding.left + "," + padding.top + ")")//矩形的位置
-        .attr("x", function (d, i) {//生成的矩形距离画布左侧的距离
+        .append("rect")
+        .attr("class", "Rect")
+        .attr("transform", "translate(" + padding.left + "," + padding.top + ")")
+        .attr("x", function (d, i) {
           return xScale(i) + rectPadding / 2 + (xScale.bandwidth() - rectPadding - barWidth) / 2;
         })
-        .attr("y", function (d, i) {//生成的矩形距离画布顶部的距离
+        .attr("y", function (d, i) {
           return yScale(d.count_num);
-        })
-        // .attr("width", xScale.bandwidth() - rectPadding)//根据比例尺来计算出矩形的宽度
-        
-        .attr("width", barWidth)//根据比例尺来计算出矩形的宽度
+        })        
+        .attr("width", barWidth)
         .attr("height", function (d) {
-          return height - padding.top - padding.bottom - yScale(d.count_num);//画布高度-距离顶部-距离底部-矩形距离顶部的高算出矩形的高度
+          return height - padding.top - padding.bottom - yScale(d.count_num);
         })
-        .attr("fill", "#4a92ff");//矩形颜色
+        .attr("fill", "#4a92ff");
       //添加文字元素
       let texts = svg.selectAll(".MyText")
         .data(datas)
         .enter()
-        .append("text")//添加图形数据
+        .append("text")
         .attr("class", "MyText")
         .attr("transform", "translate(" + padding.left + "," + padding.top + ")")
         .attr("x", function (d, i) {
@@ -287,17 +268,17 @@ export default {
         .attr("y", function (d) {
           return yScale(d);
         })
-        .attr("dx", function () {//文字距离矩形左边的距离
+        .attr("dx", function () {
           return (xScale.bandwidth() - rectPadding * 2) / 2;
         })
-        .attr("dy", function (d) {//文字距离矩形顶部的距离
+        .attr("dy", function (d) {
           return -2;
         })
         .text(function (d) {
           return d;
         })
 
-      //添加坐标轴元素
+      /* 添加坐标轴元素 */
       //添加X轴
       svg.append("g")
         .attr("class", "axis")
@@ -305,7 +286,7 @@ export default {
         .call(xAxis)
         .selectAll('text')
         .text((d, i) => category[i])
-        .style('font-size', '8px')//默认字体大小为10px
+        .style('font-size', '8px')
       //添加Y轴
       svg.append("g")
         .attr("class", "axis")
@@ -327,20 +308,16 @@ export default {
             .style("left",(event.pageX)+"px")
             .style("top",(event.pageY+20)+"px")
             .style("opacity",1.0);
-        // tooltip.style("box-shadow","10px 0px 0px"+colorScale(i));//在提示框后添加阴影
         })
         .on("mousemove",function(event, d){
-          /* 鼠标移动时，更改样式 left 和 top 来改变提示框的位置 */
           tooltip.style("left",(event.pageX)+"px")
-              .style("top",(event.pageY+20)+"px");
+                 .style("top",(event.pageY+20)+"px");
         })
         .on("mouseout",function(d){
           d3.select(this)
             .transition()
             .duration(10)
-            // .attr("fill","#4a92ff")
             .style("opacity",1);
-          //鼠标移除 透明度设为0
           tooltip.style("opacity",0.0);
         })
     },
