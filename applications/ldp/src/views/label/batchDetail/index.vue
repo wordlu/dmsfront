@@ -901,14 +901,6 @@ export default {
 
       this.update_step_status_ruleForm = JSON.parse(JSON.stringify(this.update_step_status_ruleForm_back));
 
-        // {
-        //   status: '',
-        //   overwrite: false,
-        //   ignore_child_step: false,
-        //   status_update: currentDate.format('YYYY-MM-DD'), // 格式化日期为 "YYYY-MM-DD
-        // }
-
-
       this.update_step_status_ruleForm.patches_id = this.patches_id||this.ruleForm.id
       this.update_step_status_ruleForm.trip_ids = this.multipleSelection
 

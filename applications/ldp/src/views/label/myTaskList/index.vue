@@ -363,9 +363,6 @@ import {
 export default {
   components: {
     // videoConent,
-    // labelingTable,
-    // labelingChart,
-    // labelingDialog
   },
   data() {
     const currentDate = new Date();
@@ -461,46 +458,6 @@ export default {
       // }
     },
 
-    // 'ruleForm.data_batches': {//可认领批次
-    //   handler(new_val, old_val) {
-    //     console.log(new_val, old_val,'data_batches');
-    //     if (new_val == old_val) {
-    //       return
-    //     }
-    //     // this.ruleForm.step_key = ''
-    //     // this.ruleForm.step_key = "111";
-    //     this.pageData={}
-    //     this.claimable_stepslist()//获取大步骤
-
-
-    //   }
-    // },
-    // //大步骤
-    // 'ruleForm.step_key': {
-    //   handler(new_val, old_val) {
-    //     console.log(new_val, old_val,'step_key');
-    //     if (new_val == old_val) {
-    //       return
-    //     }
-    //     this.pageData={}
-
-    //     // this.ruleForm.child_step_key = ''
-    //     this.claimable_substepList()//获取小步骤
-    //   }
-    // },
-    // 'ruleForm.child_step_key': {
-    //   handler(new_val, old_val) {
-    //     console.log(new_val, old_val,'child_step_key');
-    //     if (new_val == old_val) {
-    //       return
-    //     }
-    //     this.claimable_TaskDetail()//获取task
-
-    //     // this.get_substepListStatus()
-    //     // this.getList()
-    //   }
-    // },
-
     'parameterData.claim_time_after': {
       handler(new_val, old_val) {
         if (new_val == old_val) {
@@ -522,10 +479,6 @@ export default {
       }
     },
 
-
-
-
-
     'parameterData.data_batches_id': {
       handler(new_val, old_val) {
         if (new_val == old_val) {
@@ -534,8 +487,6 @@ export default {
         // this.get_databatches()
         this.get_stepList()
         this.getList()
-
-
       }
     },
     //大步骤
@@ -586,8 +537,6 @@ export default {
       }
     },
 
-
-
   },
   created() {
     this.get_databatches()
@@ -595,8 +544,6 @@ export default {
 
     this.get_status_type()
     // this.setTime()
-
-
     // this.get_statistics_info()
 
     this.user = this.getCookie('account')

@@ -675,24 +675,9 @@ export default {
       // this.tripStepId  1549
       substepDetail({'step_id':this.tripStepId,'categories':'background'}).then(res => {
         this.ruleFormJiraSubstepDetail =JSON.parse(JSON.stringify(res.results));
-
-
         this.ruleFormJira.id= this.ruleFormJiraSubstepDetail[0].id||'';
         // console.log( this.ruleFormJira.id,' this.ruleFormJira.id');
-
-
-
         console.log(res,'jira_sub');
-        // this.subStepConfigData = res.results
-        // this.subStepConfigData.forEach(item => {
-        //   this.$set(this.column_filter,item.key+'_'+item.id,true)
-        // })
-        // console.log('this.column_filter', this.column_filter)
-        // const clonedData = JSON.parse(JSON.stringify(res.results));
-        // // let data = res.results
-        // this.subStepConfigData = []
-        // this.subStepConfigData= [...res.results];
-        // console.log(this.subStepConfigData,'getSubStepConfigthis');
       }).catch(err => {
         // console.log(err)
       })
