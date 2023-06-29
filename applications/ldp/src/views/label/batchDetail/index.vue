@@ -896,8 +896,15 @@ export default {
         this.$message('请选择Trip');
         return
       }
+      this.update_step_status_ruleForm = {
+        status: '',
+        overwrite: false,
+        ignore_child_step: false,
+        status_update: currentDate.format('YYYY-MM-DD'), // 格式化日期为 "YYYY-MM-DD
+        patches_id: this.patches_id || this.ruleForm.id,
+        trip_ids: this.multipleSelection
+      }
 
-      // 批量
       this.BatchDelivery_edit.dialogVisible = true
 
       this.update_step_status_ruleForm = JSON.parse(JSON.stringify(this.update_step_status_ruleForm_back));
@@ -1001,7 +1008,7 @@ export default {
       });
     },
 
-        // 批量编辑大步骤
+    // 批量编辑大步骤
     update_step_status_submitForm(formName) {
       this.$refs[formName].validate(valid => {
         if (valid) {
@@ -1028,12 +1035,18 @@ export default {
               // 刷新列表页
             })
             .catch(err => {
+              if (!hasError) {
+                this.BatchDelivery_edit.dialogVisible = false;
+                setTimeout(() => {
+                  this.get_tripList()
+                }, 0);
+              }
               // this.$message({
               //   message: err.error_message,
               //   type: 'error'
               // });
 
-              console.log(err);
+              // console.log(err);
               // this.getList()
             });
         } else {
