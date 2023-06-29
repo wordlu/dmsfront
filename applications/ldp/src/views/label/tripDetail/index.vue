@@ -268,7 +268,12 @@
                 <span v-if="content_fiftter.other">
 
                   Jira：<span v-if="(scope.row.child_step[item.key] || {}).jira_link">
-                      <el-link :href="scope.row.child_step[item.key].jira_link" target="_blank">{{ scope.row.child_step[item.key].jira_name }}</el-link>
+                      <el-link style="text-decoration: underline; color: blue;"  :href="scope.row.child_step[item.key].jira_link" target="_blank">
+                        <span >
+                          {{ scope.row.child_step[item.key].jira_name }}
+                        </span>
+
+                      </el-link>
                     </span><br/>
 
                   输出：{{ (scope.row.child_step[item.key] || {}).output_file }}<br>
