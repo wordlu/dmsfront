@@ -39,7 +39,7 @@
             </el-select>
           </el-form-item>
           <el-form-item label="数据集tag标" prop="tags">
-            <tags :icons="search.icons" :hasClear="true" @clearTag="clearTag" style="height: 34px;width:100%;padding-bottom:2px;margin-bottom:12px;border-bottom:1px solid #dad5d5"/>
+            <tags :icons="search.icons" :hasClear="true" @clearTag="clearTag" style="min-height: 34px;width:100%;padding-bottom:2px;margin-bottom:12px;border-bottom:1px solid #dad5d5"/>
             <div class="tagsFromBtn">
               <filterTags 
               :showFilterContent="showFilterContent" 
@@ -273,13 +273,57 @@ export default {
       this.search.icons = []
     },
     openAddtags(){
-      this.addTagsInnerVisible = true
+      // this.addTagsInnerVisible = true
+      const h = this.$createElement;
+      this.$msgbox({
+        title: '联系客服',
+        message: h('p', null, [
+          h('span', { style: 'color: #5A5E72;fontSize: 14px' }, 'The human experience is far larger and richer than just running around and busy to the limit  '),
+          h('span', { style: 'color: #FF7900' }, '000-000 0000')
+        ]),
+        showCancelButton: true,
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        beforeClose: (action, instance, done) => {
+          if (action === 'confirm') {
+            done();
+          } else {
+            done();
+          }
+        }
+      }).then(action => {
+        
+      }).catch(()=>{
+        
+      })
     },
     closeConnector(){
       this.addConnectorInnerVisible = false
     },
     openAddConnector(){
-      this.addConnectorInnerVisible = true
+      // this.addConnectorInnerVisible = true
+      const h = this.$createElement;
+      this.$msgbox({
+        title: '联系客服',
+        message: h('p', null, [
+          h('span', { style: 'color: #5A5E72;fontSize: 14px' }, 'The human experience is far larger and richer than just running around and busy to the limit  '),
+          h('span', { style: 'color: #FF7900' }, '000-000 0000')
+        ]),
+        showCancelButton: true,
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        beforeClose: (action, instance, done) => {
+          if (action === 'confirm') {
+            done();
+          } else {
+            done();
+          }
+        }
+      }).then(action => {
+        
+      }).catch(()=>{
+        
+      })
     },
     setAddConnectorInnerVisible(){
       this.addConnectorInnerVisible = false
@@ -294,15 +338,50 @@ export default {
 </script>
 
 <style lang="scss">
+.el-message-box{
+  width: 480px;
+  height: 192px;
+  font-size: 14px;
+  box-shadow: 0px 0px 1px rgba(0, 0, 0, 0.04), 0px 4px 8px rgba(0, 0, 0, 0.08);
+  border-radius: 12px!important;
+  .el-message-box__title{
+    font-family: 'Noto Sans SC';
+    font-style: normal;
+    font-weight: 600;
+    font-size: 18px;
+    line-height: 28px;
+    color: #313235;
+  }
+  .el-message-box__btns{
+    padding-top: 16px;
+    .el-button--primary{
+      background-color: #FF7900!important;
+      border-color: #FF7900!important;
+      color: #ffffff!important;
+    }
+    .el-button{
+      background: #F3F4F7;
+      color: #2D2F39;
+    }
+    .el-button:hover{
+      color: #2D2F39;
+      border-color: #DCDFE6;
+    }
+    .el-button--primary:hover{
+      color: #ffffff;
+    }
+  }
+}
+
 .tagsFromBtn{
   display: flex;
 }
 .el-message-box{
-    .el-button--primary{
-      background-color:#FF7900!important;
-      border-color: #FF7900!important;
-    }
+  .el-button--primary{
+    background-color:#FF7900!important;
+    border-color: #FF7900!important;
   }
+}
 #addData{
   .el-dialog__body{
     .el-button--primary{

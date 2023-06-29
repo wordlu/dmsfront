@@ -39,7 +39,7 @@
             </el-select>
           </el-form-item>
           <el-form-item label="数据集tag标" prop="tags">
-            <tags :icons="search.icons" :hasClear="true" @clearTag="clearTag" style="height: 34px;width:100%;padding-bottom:2px;margin-bottom:12px;border-bottom:1px solid #dad5d5"/>
+            <tags :icons="search.icons" :hasClear="true" @clearTag="clearTag" style="min-height: 34px;width:100%;padding-bottom:2px;margin-bottom:12px;border-bottom:1px solid #dad5d5"/>
             <div class="tagsFromBtn">
               <filterTags 
               :showFilterContent="showFilterContent" 
@@ -259,7 +259,7 @@ export default {
       this.$refs[formName].validate((valid) => {
         if (valid) {
           console.log(this.ruleForm,'this.ruleForm')
-          this.$api['addItem']('datasets',this.ruleForm).then(res=>{
+          this.$api['updateItem']('datasets',this.editDataProps.row.id,this.ruleForm).then(res=>{
             this.$message({
               message: `名为 ${this.ruleForm.name} 的数据编辑成功`,
               type: 'success'
