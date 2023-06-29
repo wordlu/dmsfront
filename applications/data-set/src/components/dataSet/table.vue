@@ -6,13 +6,13 @@
       style="width: 100%;height: calc(100% - 70px);overflow: auto;">
       <el-table-column
         prop="name"
-        width="100px"
+        
         label="数据集名称">
       </el-table-column>
       <el-table-column
         label="标签">
         <template slot-scope="scope">
-          <tags :icons="filterTags(scope.row.tags)" style="width:240px" :hasClear="false" />
+          <tags :icons="filterTags(scope.row.tags)" :hasClear="false" />
         </template>
       </el-table-column>
       <el-table-column
@@ -217,7 +217,7 @@ export default {
     padding-top: 20px;
   }
   .cell{
-    width: 240px;
+    // width: 240px;
     font-family: 'Noto Sans SC';
     font-style: normal;
     font-weight: 400;

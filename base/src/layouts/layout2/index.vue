@@ -50,6 +50,7 @@ export default {
   created(){
     this.activeRouter = this.$route.path;
     this.account = Cookies.get('account')
+    console.log(this.$icons,'this.$icons')
   },
   methods:{
     clickAccount(){

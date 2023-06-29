@@ -1,7 +1,9 @@
 <template>
   <div class="infoContainer">
     <div class="header">
-      <div class="projectSVG"></div>
+      <div class="projectSVG">
+        <img src="/icon/default/场景挖掘项目.svg" alt="" style="width:96px;height:96px">
+      </div>
 
       <div class="project-desc">
         <span class="project-name">
@@ -20,7 +22,8 @@
         <div class="White-background"></div>
         <!-- 通过定位升级层级 -->
         <div class="statistics-item-up">
-          <svg-icon icon-class="projectInfoStatistics" class="projectInfoStatistics" style="width:60px;height:60px"/>
+          <img class="projectInfoStatistics" :src="item.icon" alt="" style="width:60px;height:60px">
+          <!-- <svg-icon icon-class="projectInfoStatistics" class="projectInfoStatistics" style="width:60px;height:60px"/> -->
           <div class="statistics-project-info">
             <div class="statistics-item-label">
               {{ item.label }}
@@ -31,6 +34,7 @@
           </div>
         </div>
         <svg-icon icon-class="projectInfoRight" class="projectInfoRight" style="width:40px;height:40px"/>
+        <!-- <img :src="item.icon" alt="" style="width:40px;height:40px"> -->
       </div>
     </div>
 
@@ -68,13 +72,16 @@ export default {
       statisticsList:[
         {
           label:"数据集",
-          Count:0
+          Count:0,
+          icon:'/icon/default/数据集首页图标.svg'
         },{
           label:"算法",
-          Count:0
+          Count:0,
+          icon:'/icon/default/算法首页小图标.svg'
         },{
           label:"连接器",
-          Count:0
+          Count:0,
+          icon:'/icon/default/连接器.svg'
         }
       ],
       flowId:null
