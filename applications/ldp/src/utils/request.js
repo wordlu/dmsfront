@@ -34,12 +34,12 @@ const error_types = {
   Error: { color: 'red', 'text': '错误' }
 }
 
-export function messagebox_error(error_message) { 
+export function messagebox_error(error_message) {
   var error_tbody = error_message.map(item => `<tr>
       <td style="color: ${error_types[item.type].color}">${error_types[item.type].text}</td>
-      <td>${item.text}</td>
+      <td style="word-break: break-all;">${item.text}</td>
     </tr>`).join('');
-  const messages = `<table style="margin: auto; text-align: center;" >
+  const messages = `<table style="text-align: center;" >
         <thead style="background-color: #7dafdd">
           <tr><td width="50px">类型</td><td width="300px">内容</td></tr>
         </thead>
@@ -92,13 +92,13 @@ service.interceptors.response.use(
     const res = (error.response || {}).data || {};
     // const message = res.code ? res.message : error.message;
     console.log(res, 'res')
-    if(error == `Error: Request failed with status code 401`){
-      if(Cookies.get('refresh_token')){
-        store.dispatch('user/resetToken',Cookies.get('refresh_token')).then(() => {
+    if (error == `Error: Request failed with status code 401`) {
+      if (Cookies.get('refresh_token')) {
+        store.dispatch('user/resetToken', Cookies.get('refresh_token')).then(() => {
           console.log('kpi 刷新')
           location.reload()
         })
-      }else{
+      } else {
         MessageBox.alert('登录过期请重新登录', '登录过期', {
           confirmButtonText: '确定',
           callback: action => {
