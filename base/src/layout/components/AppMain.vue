@@ -4,7 +4,6 @@
     <transition name="fade-transform" mode="out-in">
       <keep-alive :include="cachedViews">
         <router-view :key="key" />
-        
       </keep-alive>
     </transition>
   </section>
@@ -36,6 +35,11 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+#Appmicro{
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+}
 .app-main {
   /* 50= navbar  50  */
   min-height: calc(100vh - 50px);

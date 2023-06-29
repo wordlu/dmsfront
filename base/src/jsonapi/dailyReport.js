@@ -36,6 +36,7 @@ class api extends ResultModel{
         let result = this.setFindAllResult(res);
         resolve(result)
       }).catch(error=>{
+        console.log(error,'error')
         errors(error)
       })
     })
@@ -71,7 +72,6 @@ class api extends ResultModel{
       }
       await store.dispatch(option,Related?`${module}/${id}${RelatedUrl}`:`${module}/${id}`)
       .then(res=>{
-        console.log(res._jv.json.data,'res._jv.json.data')
         resolve(res._jv.json.data)
       }).catch(error=>{
         errors(error)
@@ -86,6 +86,26 @@ class api extends ResultModel{
   async removeitems(module,params){
     return new Promise(async (resolve,rejecet)=>{
       await store.dispatch(`dailyReport/delete`,[module,{params:params}])
+      .then(res=>{
+        resolve('delete')
+      }).catch(error=>{
+        if(error.includes('deleteRecord: Missing')){
+          resolve('delete')
+        }else{
+          errors(error)
+        }
+      })
+    })
+  }
+  async removeitem(module,id){
+    return new Promise(async (resolve,rejecet)=>{
+      const url = {
+        _jv: {
+          type: module,
+          id:id
+        }
+      }
+      await store.dispatch(`dailyReport/delete`,url)
       .then(res=>{
         resolve('delete')
       }).catch(error=>{

@@ -4,52 +4,56 @@
       <span class="from-item">
         <b>日期：</b>
         <el-date-picker
-          v-model="value2"
+          v-model="searchs.date"
+          type="daterange"
           align="right"
-          type="date"
           size="mini"
-          placeholder="选择日期"
+          unlink-panels
+          range-separator="至"
+          start-placeholder="开始日期"
+          end-placeholder="结束日期"
+          value-format="yyyy-MM-dd"
           :picker-options="pickerOptions">
         </el-date-picker>
       </span>
       <span class="from-item">
         <b>项目：</b>
-        <el-select v-model="value" placeholder="请选择" size="mini">
+        <el-select v-model="searchs.projects" filterable placeholder="请选择" size="mini">
           <el-option
-            v-for="item in options"
-            :key="item.value"
-            :label="item.label"
-            :value="item.value">
+            v-for="item in projects"
+            :key="item.projectkey"
+            :label="item.projectkey"
+            :value="item.projectkey">
           </el-option>
         </el-select>
       </span>
       <span class="from-item">
-        <b>组：</b>
-        <el-select v-model="value" placeholder="请选择" size="mini">
+        <b>部门：</b>
+        <el-select v-model="searchs.department" filterable placeholder="请选择" size="mini">
           <el-option
-            v-for="item in options"
-            :key="item.value"
-            :label="item.label"
-            :value="item.value">
+            v-for="item in departments"
+            :key="item"
+            :label="item"
+            :value="item">
           </el-option>
         </el-select>
       </span>
       <span class="from-item">
         <b>用户名称：</b>
-        <el-select v-model="value" placeholder="请选择" size="mini">
+        <el-select v-model="searchs.account" filterable placeholder="请选择" size="mini">
           <el-option
-            v-for="item in options"
-            :key="item.value"
-            :label="item.label"
-            :value="item.value">
+            v-for="item in members"
+            :key="item"
+            :label="item"
+            :value="item">
           </el-option>
         </el-select>
       </span>
       <span class="from-item">
         <b>审核状态：</b>
-        <el-select v-model="value" placeholder="请选择" size="mini">
+        <el-select v-model="searchs.status" placeholder="请选择" size="mini">
           <el-option
-            v-for="item in options"
+            v-for="item in auditStatus"
             :key="item.value"
             :label="item.label"
             :value="item.value">
@@ -57,24 +61,27 @@
         </el-select>
       </span>
       <span class="from-item">
-        <el-button type="primary" size="mini" icon="el-icon-search">
+        <el-button @click="searchList" type="primary" size="mini" icon="el-icon-search">
           搜索
         </el-button>
       </span>
       <span class="from-item">
-        <el-button size="mini" icon="el-icon-refresh">重置</el-button>
+        <el-button size="mini" @click="searchRefresh" icon="el-icon-refresh">重置</el-button>
       </span>
-      
-      <span class="from-item">
+      <span class="from-item" v-if="listType.name == 'dailyList'">
         <el-button type="primary" size="mini" icon="el-icon-plus" @click="openEditerDaily" plain>新 增</el-button>
       </span>
-      
     </div>
   </div>
 </template>
 
 <script>
+import Cookies from 'js-cookie'
+
 export default {
+  props:{
+    listType:Object
+  },
   data(){
     return {
       pickerOptions: {
@@ -102,30 +109,152 @@ export default {
           }
         }]
       },
-      options: [{
-        value: '选项1',
-        label: '黄金糕'
-      }, {
-        value: '选项2',
-        label: '双皮奶'
-      }, {
-        value: '选项3',
-        label: '蚵仔煎'
-      }, {
-        value: '选项4',
-        label: '龙须面'
-      }, {
-        value: '选项5',
-        label: '北京烤鸭'
-      }],
+      date:{
+        startDate:'',
+        endDate:''
+      },
+      options: [],
       value: '',
-      value2:''
+      value2:'',
+      auditState:"全部",
+      auditStatus:[
+        {
+          value:"全部",
+          label:"全部"
+        },{
+          value:"未审核",
+          label:"待审核"
+        },{
+          value:"审核中",
+          label:"审核中"
+        },{
+          value:"已审核",
+          label:"审核通过"
+        },{
+          value:"审核不通过",
+          label:"审核不通过"
+        }
+      ],
+      searchs:{
+        date:[],
+        department:"",
+        status:"",
+        account:"",
+        projects:""
+      },
+      searchs_bak:{
+        date:[],
+        department:"",
+        status:"",
+        account:""
+      },
+      departments:[],
+      accounts:[],
+      projects:[],
+      members:[]
     }
   },
+  computed: {
+    func_reviewers_info() {
+      return this.$store.getters.func_reviewers_info
+    }
+  },
+  watch:{
+    func_reviewers_info: {
+      handler: function () {
+        
+      },
+      deep: true
+    }
+  },
+  created() {
+    this.getNowTime()
+  },
+  mounted() {
+    this.$nextTick(()=>{
+      this.searchs.status = this.auditStatus[0].value
+      if(this.listType.name == 'dailyReview'){
+        this.searchs.account = '全部'
+      }else{
+        this.searchs.account = Cookies.get("account")
+        this.accounts.push(this.searchs.account)
+      }
+
+      this.getDepartments()
+      if(this.func_reviewers_info){
+        this.searchs.department = this.departments[0];
+        if(this.listType.name == 'dailyReview'){
+          this.members = JSON.parse(JSON.stringify(this.func_reviewers_info.departments[this.departments[0]].members))
+          this.members.unshift('全部')
+        }else{
+          this.members = [Cookies.get("account")]
+        }
+        
+        this.projects = JSON.parse(JSON.stringify(this.func_reviewers_info.projects));
+      }
+      this.projects.unshift({projectkey: "全部",projectlead: ""})
+      this.searchs.projects = "全部"
+      this.searchs_bak = JSON.parse(JSON.stringify(this.searchs))
+      this.$emit('setSearchInfo',JSON.parse(JSON.stringify(this.searchs)))
+    })
+  },
   methods:{
+    searchList(){
+      this.$emit('setSearchInfo',JSON.parse(JSON.stringify(this.searchs)))
+    },
+    getDepartments(){
+      if(this.func_reviewers_info.user_department.department == "rdvp"){
+        for(let key in this.func_reviewers_info.departments){
+          this.departments.push(key)
+        }
+      }else{
+        this.departments.push(this.func_reviewers_info.user_department.department)
+      }
+    },
+    searchRefresh(){
+      this.searchs = JSON.parse(JSON.stringify(this.searchs_bak))
+    },
     openEditerDaily(){
       this.$emit('openEditerDaily',true)
-    }
+    },
+    getNowTime() {
+      let now = new Date();
+      let year = now.getFullYear(); //得到年份
+      let month = now.getMonth(); //得到月份
+      let date = now.getDate(); //得到日期
+      month = month + 1;
+      month = month.toString().padStart(2, "0");
+      date = date.toString().padStart(2, "0");
+
+      let endDate = now.setTime(now.getTime() - 3600 * 1000 * 24 * 30);
+      
+      let defaultDate = `${year}-${month}-${date}`;
+      this.defaultDate = defaultDate
+
+      this.searchs.date = [this.dateFormat('YYYY-mm-dd',endDate),defaultDate]
+    },
+    dateFormat(fmt, date) {
+      let ret="";
+      date = new Date(date);
+      const opt = {
+        'Y+': date.getFullYear().toString(),
+        'm+': (date.getMonth() + 1).toString(),
+        'd+': date.getDate().toString(),
+        'H+': date.getHours().toString(),
+        'M+': date.getMinutes().toString(),
+        'S+': date.getSeconds().toString()
+      }
+      for (let k in opt) {
+        ret = new RegExp('(' + k + ')').exec(fmt)
+        if (ret) {
+          fmt = fmt.replace(
+            ret[1],
+            ret[1].length == 1 ? opt[k] : opt[k].padStart(ret[1].length, '0')
+          )
+        }
+      }
+      return fmt
+    },
   }
 }
 </script>

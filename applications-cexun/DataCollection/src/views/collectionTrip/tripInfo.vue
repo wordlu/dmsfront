@@ -576,6 +576,11 @@
             <!-- 删除文件 -->
             {{$t('new.delete')}}
           </el-button>
+
+          <el-button type="danger" :loading="loading" v-if="tabPosition == 'PRE_PROCESS'" size="mini" @click="deletePoorQualityData" plain>
+            <!-- 删除文件 -->
+            {{$t('new.Delete_data_with_poor_quality')}}
+          </el-button>
         </div>
         <div class="sensor" style="padding:10px 0">
           <el-radio-group v-model="sensortabPosition" style="margin-bottom: 30px;">
@@ -730,7 +735,8 @@
 <script>
 import { getParticipant , getVehicle , getArea , inPlanSelectRoute } from '@/api/tagging'
 import { getDeviceCombinationList } from '@/api/resources'
-import { trip_info , trip_delete , data_source_type , trip_update } from '@/api/trip'
+import { trip_info , trip_delete , data_source_type , trip_update , re_register_file} from '@/api/trip'
+
 import { collection_file , delete_files , sensor_type } from '@/api/file'
 import Registration from './Registration.vue'
 import topicInfo from './topicInfo.vue'
@@ -741,6 +747,7 @@ export default {
   components:{ Registration , topicInfo , importLogsVue , dataQualit},
   data(){
     return{
+      loading:false,
       dataQualityProps:{
         dialogVisible:false,
         data_id:null
@@ -836,7 +843,7 @@ export default {
     }
   },
   created(){
-    let WEB_CONFIGURE = JSON.parse(Cookies.get('WEB_CONFIGURE'))
+    let WEB_CONFIGURE = JSON.parse(sessionStorage.getItem('WEB_CONFIGURE'))
     this.isShow = WEB_CONFIGURE.configurePermissions.functions[0].visible?WEB_CONFIGURE.configurePermissions.functions[0].visible:false
     trip_info(parseInt(this.$route.params.id)).then(res=>{
       this.labelData = res
@@ -1079,6 +1086,31 @@ export default {
         })
       }
     },
+    //删除质量差的数据
+    deletePoorQualityData(){
+      if(!this.loading){
+        this.loading = true
+        let options = {
+          file_path:this.labelData.path_preprocess,
+          data_source_system:"PRE_PROCESS",
+          trip_id:this.$route.params.id,
+          is_delete_poor_data:1
+        }
+        this.$confirm('删除无用的数据需要一定的时间,清耐心等待?', '提示', {
+          confirmButtonText: '确定',
+          showCancelButton:false,
+          type: 'warning'
+        }).then(()=>{
+          re_register_file(options).then(res=>{
+            
+          }).catch(err=>{
+            this.loading = false
+            this.$message.error('删除失败,请联系额管理员查看具体信息');
+          })
+        })
+        
+      }
+    },
     deleteFileList(){
       if(this.multipleSelection.length > 0){
         this.dialogVisible = true
@@ -1123,7 +1155,6 @@ export default {
     editTripInfoOk(){
       this.editName='编辑 Trip'
       this.editType='primary'
-
       trip_update(this.ruleForm,parseInt(this.$route.params.id)).then(res=>{
         this.$notify({
           title: this.$t('sceanrioBank.success'),
@@ -1214,13 +1245,13 @@ export default {
       });
     },
     handleSizeChange(val) {
-      this.formInline.limit = val
-      this.tableHeight = 67 * (val+1)
+      this.formInline.limit = val;
+      this.tableHeight = 67 * (val+1);
       this.getFIleList()
     },
     handleCurrentChange(val) {
-      this.currentPage = val
-      this.formInline.offset = (val-1)*this.formInline.limit
+      this.currentPage = val;
+      this.formInline.offset = (val-1)*this.formInline.limit;
       this.getFIleList()
     },
     gettopicInfo(row){

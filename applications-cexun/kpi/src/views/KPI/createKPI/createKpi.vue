@@ -1,7 +1,11 @@
 <template>
   <div id="createKpi">
     <!-- 新增KPI任务 -->
-    <el-dialog :title="$t('KPI_management.addTask')" :visible.sync="createKpi.dialogVisible" width="900px" :close-on-click-modal="false"  
+    <el-dialog :title="$t('KPI_management.addTask')" 
+      :visible.sync="createKpi.dialogVisible" width="900px"
+      :close-on-click-modal="false" 
+      v-dialogDrag
+      top="50px"
       :before-close="handleClose">
       <span>
         <!-- 新建KPI任务form表单 -->
@@ -113,8 +117,28 @@
             </div>
             <!-- 增加时间段 -->
             <!-- <el-button circle icon="el-icon-plus" v-if="(ruleForm.time_interval.length == 1) && createKpi.type == 'file'" @click="addList()"> -->
-            </el-button>
+            <!-- </el-button> -->
           </el-form-item>
+
+          <div style="margin: 0 0 15px 50px">
+            <el-radio-group v-model="radio2screening" size="medium">
+              <el-radio-button label="all">全部</el-radio-button>
+              <el-radio-button label="rectangle">{{$store.getters.language === 'zh'?'矩形':'Rectangle'}}</el-radio-button>
+            </el-radio-group>
+          </div>
+
+          <div v-if="radio2screening == 'rectangle'">
+            <!-- 矩形 -->
+            <el-form-item :label="$store.getters.language === 'zh'?'中心点坐标':'Center point coordinates'" prop="rectangle.center"   >
+              <el-input :placeholder="$store.getters.language === 'zh'?'0,0(只支持数字、英文符号)':'0,0(Only digits and English symbols)'" style="width:300px" v-model="ruleForm.rectangle.center" size="mini"></el-input>
+            </el-form-item>
+            <el-form-item :label="$store.getters.language === 'zh'?'长（米）':'Length (m)'" prop="rectangle.length" >
+              <el-input placeholder="0" style="width:300px" v-model="ruleForm.rectangle.length" size="mini"></el-input>
+            </el-form-item>
+            <el-form-item :label="$store.getters.language === 'zh'?'宽（米）':'width (m)'" prop="rectangle.width" >
+              <el-input placeholder="0" style="width:300px" v-model="ruleForm.rectangle.width" size="mini"></el-input>
+            </el-form-item>
+          </div>
         </el-form>
       </span>
       <span slot="footer" class="dialog-footer">
@@ -127,7 +151,6 @@
 
 <script>
 import { bagPatgTime, createdKpiTask } from "@/api/kpi.js";
-import { message } from "statuses";
 const AssessmentTypeOptions = [
   { name: "轿车", value: "Car" },
   { name: "箱货", value: "Van" },
@@ -144,7 +167,6 @@ const ROIOptions = [
   { name: 150, value: 150 },
   { name: 200, value: 200 }
 ];
-
 
 export default {
   props: {
@@ -180,7 +202,15 @@ export default {
       callback();
     };
 
+    var valueCheck = (rule, value, callback) => {
+      if (!value || value == undefined || !value.length || value.length <= 0||value <= 0) {
+        callback(new Error(this.$store.getters.language === 'zh'?'值需要为大于零的数字':'Value needs to be a number greater than zero'));
+      }
+      callback();
+    };
+
     return {
+      radio2screening:'all',
       // 可选时间 交集
       startTime: "",
       endTime: "",
@@ -200,7 +230,12 @@ export default {
         ],
         time_interval: [["", ""]],//时间段
         roi_area: [200],
-        evaluated_version: ""
+        evaluated_version: "",
+        rectangle: { // 矩形
+          center: "",
+          length: '',
+          width: ''
+        },
       },
       rules: {
         // 请输入真值文件地址
@@ -228,6 +263,9 @@ export default {
         roi_area: [
           { type: 'array', required: true, message: '请至少选择一个类型', trigger: 'change' }
         ],
+        'rectangle.center': [{required:true, message: this.$store.getters.language === 'zh'?'必填字段请填写':'Please fill in the required fields', trigger: "blur" }],//矩形
+        'rectangle.length':[{required:true, message: this.$store.getters.language === 'zh'?'必填字段请填写':'Please fill in the required fields', trigger: "blur" },{validator: valueCheck,trigger: ["blur", "change"]}],//矩形
+        'rectangle.width':[{required:true, message: this.$store.getters.language === 'zh'?'必填字段请填写':'Please fill in the required fields', trigger: "blur" },{validator: valueCheck,trigger: ["blur", "change"]}],//矩形
       },
       mcp_classify: [
         { type: 'array', required: true, message: '请至少选择一个mcp测评类型', trigger: 'change' },
@@ -419,8 +457,13 @@ export default {
               this.ruleForm.roi_area = arr;
             })
           }
+
           this.ruleForm.type = this.createKpi.type;
-          createdKpiTask(this.ruleForm)
+          let ruleForm = JSON.parse(JSON.stringify(this.ruleForm))
+          if(this.radio2screening == 'all'){
+            delete ruleForm.rectangle;
+          }
+          createdKpiTask(ruleForm)
             .then(res => {
               // 刷新列表页
               this.$emit("getListRefresh");

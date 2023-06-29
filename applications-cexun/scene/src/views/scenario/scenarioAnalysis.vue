@@ -195,10 +195,6 @@ export default {
           label:'状态',
           label_en:'status',
         }
-        // ,{
-        //   label:'事件',
-        //   disabled: true
-        // }
       ],
       paramsX:[
 
@@ -277,6 +273,30 @@ export default {
     })
     param_list_drop_down().then(res=>{
       this.paramsY = res.message
+      let addParam = [
+        {
+          code_name:'sigma',
+          display_name_cn:'求和'
+        },{
+          display_name_cn:'方差',
+          code_name:'s^2'
+        },{
+          code_name:'StandardDeviation',
+          display_name_cn:'标准差'
+        },{
+          code_name:'median',
+          display_name_cn:'中位数'
+        },{
+          code_name:'integrals',
+          display_name_cn:'积分'
+        },{
+          code_name:'range',
+          display_name_cn:'极差'
+        }
+      ]
+      for(let i=0;i<addParam.length;i++){
+        this.paramsY.push(addParam[i])
+      }
       scepara(this.searchFrom.grounpId).then(res=>{
         for(let i=0;i<3;i++){
           this.paramsX.push(res.message[i])

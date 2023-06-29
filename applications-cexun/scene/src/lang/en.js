@@ -25,6 +25,13 @@ export default {
     download:'download ',
     Review_the_status:'Review_the_status',
     Update_the_status:'Update_the_status',
+    Please_select_date_and_time:"Please select date and time",
+    Time_search:"Time search",
+    EndTime: "End time",
+    startTime: "Start time",
+    today:'today',
+    yesterday:'yesterday',
+    A_week_ago:'A week ago'
   },
   route: {
     dashboard: "Dashboard",
@@ -862,10 +869,10 @@ export default {
     begin: "Begin",
     completed: "Completed",
     processing: "Processing",
-    viewLog: "View log",
+    viewLog: "Download log",
     reset: "Reset",
     exit: "force stop",
-    Viewerrorlog: "View error logs",
+    Viewerrorlog: "Download error logs",
     value: "value",
     duration: "Duration(s)",
 

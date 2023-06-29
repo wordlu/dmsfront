@@ -34,8 +34,6 @@
         if(res.status_code === 401){
           if(res.error_message == 'Token expired'){
             Cookies.set('Token', Cookies.get('refresh_token'))
-          }else if(res.error_message == '未检索到数据'){
-            
           }
         }
         return Promise.reject(new Error(res.error_message || 'Error'))
@@ -50,11 +48,20 @@
   error => {
     const res = (error.response || {}).data || {};
     const message = res.code ? res.message : error.message;
-    console.log(res.code,'res.code')
     if(error == `Error: Request failed with status code 401`){
       if(Cookies.get('refresh_token')){
-        store.dispatch('user/resetToken',Cookies.get('refresh_token')).then(() => {
+        store.dispatch('user/resetToken',Cookies.get('refresh_token')).then((res) => {
           location.reload()
+        }).catch(error=>{
+          MessageBox.alert('登录过期请重新登录', '登录过期', {
+            confirmButtonText: '确定',
+            callback: action => {
+              store.dispatch('user/logout').then(() => {
+                location.reload()
+                resetTokenExpire = 0
+              })
+            }
+          });
         })
       }else{
         MessageBox.alert('登录过期请重新登录', '登录过期', {

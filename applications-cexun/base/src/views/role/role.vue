@@ -194,5 +194,6 @@ export default {
   max-height: calc(100vh - 84px);
   overflow: auto;
   padding: 10px;
+  
 }
 </style>

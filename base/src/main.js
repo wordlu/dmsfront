@@ -10,7 +10,7 @@ import Vue from 'vue'
 import Cookies from 'js-cookie'
 import axios from 'axios';
 
-import start from '@/micros'
+// import start from '@/micros'
 
 import 'normalize.css/normalize.css' // a modern alternative to CSS resets
 
@@ -46,6 +46,10 @@ import api from '@/jsonapi/api'
 import systemApi from '@/jsonapi/system'
 // import Keycloak from '@dsb-norge/vue-keycloak-js';
 
+import keycloak from '@/utils/setKeycloak'
+
+Vue.prototype.$keycloak = keycloak;
+
 // 视频播放组件
 import VideoPlayer from 'vue-video-player'
 require('video.js/dist/video-js.css')
@@ -77,7 +81,7 @@ Object.keys(filters).forEach(key => {
   Vue.filter(key, filters[key])
 })
 
-start()
+// start()
 
 Vue.config.productionTip = false
 

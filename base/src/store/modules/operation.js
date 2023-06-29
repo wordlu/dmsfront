@@ -6,8 +6,11 @@ import axios from 'axios';
 import $api from '@/jsonapi/api'
 import $dailyReport from '@/jsonapi/dailyReport'
 import $systemApi from '@/jsonapi/system'
+import $dmsApi from '@/jsonapi/dms'
 import Layout1 from '@/layout'
+import Layout2 from '@/layouts/layout2'
 import i18n from '@/lang'
+import { error } from 'jquery';
 
 const state = {
   token: getToken(),
@@ -22,68 +25,48 @@ const state = {
   webConfigure:{},
   communication:'',
   microApp:[],
-  registerMicroApps:[
+  registerMicroApps:[ //修改子框架
     {
       name: "dm",
       entry: "http://localhost:9527/DataCollection_FrontEnd/",
       container: "#Appmicro",
       activeRule: "/DataCollection_FrontEnd",
-      props:{
-
-      }
+      props:{}
     },
     {
       name: "ps",
-      entry:"http://localhost:9533",
+      entry: "http://localhost:9533",
       container: "#Appmicro",
-      activeRule: "/ps",
-      props:{
-
-      }
+      activeRule: [],
+      props:{}
     },
     {
       name: "sm",
       entry: "/Scene_FrontEnd/",
       container: "#Appmicro",
-      activeRule: [
-        '/sm/pipelineManage/Pipeline',
-        '/sm/pipelineManage/scenarioTaskPipeline',
-        '/sm/scenarioManage',
-        '/sm/objectLibraryManage/',
-        '/sm/sceneAnnotationReview',
-        '/sm/sceneReview'
-      ],
-      props:{
-
-      }
+      activeRule: [],
+      props:{}
     },
     {
       name: "kpi",
-      entry: "http://localhost:9528",
-      // entry: "/Kpi_FrontEnd/",
+      entry: "http://localhost:9566/Kpi_FrontEnd/",
       container: "#Appmicro",
       activeRule: ["/kpi"],
-      props:{
-
-      }
+      props:{}
     },
     {
       name: "pt",
       entry: "/Perception_training_management/",
       container: "#Appmicro",
       activeRule: ["/pt"],
-      props:{
-
-      }
+      props:{}
     },
     {
       name: "pm_cexun",
       entry: "/cexun_pipeline_front_end/",
       container: "#Appmicro",
-      activeRule: "/sm/pipelineManage/cexunPipelineList",
-      props:{
-
-      }
+      activeRule: [],
+      props:{}
     },
     {
       name: "pm_common",
@@ -91,20 +74,65 @@ const state = {
       container: "#Appmicro",
       type:'pipeline',
       defaultRule:'/sm/pipelineManage',
-      activeRule: ["/sm/pipelineManage/roadList","/sm/pipelineManage/InnovizList","/sm/pipelineManage/h7List"],
-      props:{
-
-      }
+      activeRule: [],
+      props:{}
     },
     {
       name: "version",
       entry: "/Version_FrontEnd/",
       container: "#Appmicro",
       activeRule: ["/project/versionManage"],
-      props:{
-
-      }
-    }
+      props:{}
+    },
+    {
+      name: "dailyReport",
+      entry: "http://localhost:9333/DailyReport_FrontEnd/",
+      container: "#Appmicro",
+      activeRule: [],
+      props:{}
+    },
+    {
+      name: "lable",//标注
+      entry: "http://localhost:9985/Labeling_Platform/",
+      container: "#Appmicro",
+      activeRule: [],
+      props:{}
+    },
+    {
+      name: "project",
+      entry: "http://localhost:8081/apps/project",
+      container: "#Appmicro",
+      activeRule: [],
+      props:{}
+    },
+    {
+      name: "dataSet",
+      entry: "http://localhost:8080/apps/dataSet",
+      container: "#Appmicro",
+      activeRule: [],
+      props:{}
+    },
+    {
+      name: "script",
+      entry: "http://localhost:8082/apps/script",
+      container: "#Appmicro",
+      activeRule: [],
+      props:{}
+    },
+    {
+      name: "dataShow",
+      entry: "http://localhost:8083/apps/dataShow",
+      container: "#Appmicro",
+      activeRule: [],
+      props:{}
+    },
+    {
+      name: "sceneLibrary",
+      entry: "http://localhost:8084/apps/sceneLibrary",
+      container: "#Appmicro",
+      activeRule: [],
+      props:{}
+    },
   ],
   localeData_route_zh:{
     route:{}
@@ -112,7 +140,11 @@ const state = {
   localeData_route_en:{
     route:{}
   },
-  communicationInfo:[]//显示隐藏相关
+  communicationInfo:[],//显示隐藏相关
+  Layouts:{
+    layout1:Layout1,
+    layout2:Layout2
+  }
 }
 
 const mutations = {
@@ -165,6 +197,7 @@ const actions = {
       login({ account: account,password:password,department:department
       }).then(response => {
         const data = response
+        Cookies.set('account',data.account)
         Cookies.set('Token',data.token)
         Cookies.set('refresh_token',data.refresh_token)
         Cookies.set('systemId',systemId)
@@ -184,6 +217,7 @@ const actions = {
         Cookies.set('Token',data.token)
         Cookies.set('refresh_token',data.refresh_token)
         Cookies.set('systemId',systemId)
+        Cookies.set('account',data.account)
         Cookies.set('roles',data.role_ids.join(','))
         resolve(data)
       }).catch(error => {
@@ -217,11 +251,10 @@ const actions = {
     resolve('logout')
     })
   },
-
   // 重置登录状态
-  resetToken({ commit,dispatch },refresh_token) {
+  resetToken({ commit },refresh_token) {
     return new Promise((resolve, reject) => {
-      login({ refresh_token: refresh_token }).then(async response => {
+      login({ refresh_token: refresh_token }).then(response => {
         const data = response
         //获取权限信息存入本地
         localStorage.setItem('roles',JSON.stringify({roles:data.functions}))
@@ -235,8 +268,11 @@ const actions = {
         //同步到全局变量
         commit('SET_ROLES', JSON.parse(roles))
         commit('SET_TOKEN', data.token)
-        resolve(JSON.parse(roles))
+        console.log(JSON.parse(roles),'JSON.parse(roles)')
+        location.reload()
+        resolve(JSON.parse())
       }).catch(error => {
+        console.log('咋回事 catch')
         reject(error)
       })
     })
@@ -283,6 +319,14 @@ const actions = {
         const micro_app = res.client.micro_app;
         let setApps=[]
         let special=[]
+        let layout;
+
+        for(let key in state.Layouts){
+          if(key == client.layout[0].layout_name){
+            layout = state.Layouts[key]
+          }
+        }
+
         for(let i=0;i<micro_app.length;i++){
           let development;
           let isfind = false;
@@ -293,7 +337,7 @@ const actions = {
               if(item.name == micro_app[i].app_name){
                 setApps[i].entry = item.entry;
                 development = item;
-                isfind = true
+                isfind = true;
               }
             })
           }else{
@@ -306,7 +350,9 @@ const actions = {
           setApps[i].props.router = await setMicroRouter(micro_app[i].menu,client.layout[0].layout_name);
           setApps[i].props.api = $api;
           setApps[i].props.dailyReport = $dailyReport;
-          setApps[i].props.setting = state.communicationInfo;
+          setApps[i].props.dmsApi = $dmsApi
+          // 增加显示隐藏设置的config
+          setApps[i].props.setting = state.communicationInfo; // 显示隐藏相关communicationInfo-》setting
         }
 
         for(let i=0;i<setApps.length;i++){
@@ -355,7 +401,7 @@ const actions = {
           return router;
         }
         function setAccessRoutes(tmp){
-          tmp.component=Layout1
+          tmp.component = layout
           for(let i=0;i<tmp.children.length;i++){
             delete tmp.children[i].component;
           }
@@ -379,16 +425,56 @@ const actions = {
           return pageRouter;
         }
 
+        if(client.client_name == 'daily-report'){
+          accessRoutes[0].redirect = accessRoutes[0].children[2].path
+          accessRoutes[0].children[2].meta.affix = true
+          accessRoutes.push(
+            {
+              path: '/',
+              component: layout,
+              redirect: accessRoutes[0].children[2].path,
+              hidden:true,
+              name:'Dashboard'
+            }
+          )
+        }
+        // else if(client.client_name == 'daily-report'){
+        //   accessRoutes[0].redirect = accessRoutes[0].children[2].path
+        //   accessRoutes[0].children[2].meta.affix = true
+        //   accessRoutes.push(
+        //     {
+        //       path: '/',
+        //       component: layout,
+        //       redirect: accessRoutes[0].children[2].path,
+        //       hidden:true,
+        //       name:'Dashboard'
+        //     }
+        //   )
+        // }
+        else{
+          console.log(client.client_name,'client_name');
+          console.log(accessRoutes[0].children[0].path,'patch1234');
+          accessRoutes.push(
+            {
+              path: '/',
+              component: layout,
+              redirect: accessRoutes[0].children[0].path,
+              hidden:true,
+              name:'Dashboard'
+            }
+          )
+        }
+
         await i18n.mergeLocaleMessage('zh', state.localeData_route_zh)
         await i18n.mergeLocaleMessage('en', state.localeData_route_en)
-
+        console.log(accessRoutes,'accessRoutes')
         resolve(accessRoutes)
       }).catch((err)=>{
         Cookies.remove('Token')
         Cookies.remove('refresh_token')
         Cookies.remove('systemId')
         Cookies.remove('roles')
-        location.href = `http://keycloak.liangdao.ai.10.86.14.200.nip.io/auth/realms/ld-user/protocol/openid-connect/logout?redirect_uri=http://${location.host.split('.')[0]}.dms.liangdao.ai.10.86.14.200.nip.io`
+        location.href = this.$keycloak.logout
       })
     })
   },
@@ -396,8 +482,9 @@ const actions = {
     return new Promise(async (resolve,reject) => {
       $systemApi.getComponent('component',{client_id:Cookies.get('systemId')}).then(res=>{
         commit('SET_COMMUNICATIONINFO',res.data)
-        console.log(res.data,'res.data')
         resolve(res.data)
+      }).catch((error)=>{
+        reject(error)
       })
     })
   },

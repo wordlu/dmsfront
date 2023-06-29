@@ -7,6 +7,8 @@
 <script>
 import $ from 'jquery'
 import store from './store'
+import Cookies from 'js-cookie'
+
 export default {
   name: 'App',
   created(){
@@ -19,8 +21,24 @@ export default {
     }else if(this.$i18n.locale == 'zh'){
       $('.html').css('font-family','Deng')
       $('body').css('font-family','Deng')
+    }    
+    this.getPipelineStatus(30000,true)
+  },
+  watch:{
+    $route(route) {
+      if(route.name == 'home'){
+        store.dispatch('pipeline/PollingPipeline')
+        store.dispatch('pipeline/PollingPipeline')
+      }
     }
-    store.dispatch('operation/getConfigure')
+  },
+  methods:{
+    getPipelineStatus(time,isPolling){
+      setTimeout(()=>{
+        store.dispatch('pipeline/PollingPipeline')
+        this.getPipelineStatus(time)
+      },time)
+    }
   }
 }
 </script>
