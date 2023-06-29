@@ -127,7 +127,7 @@
             </span>
           </td>
 				</tr>
-				<tr v-for="(file_item, file_index) in subData.input_files_list" :key="file_item.id">
+				<tr v-for="(file_item, file_index) in subData.input_files_list" :key="'输入文件' + file_item.id">
 					<td>输入文件{{ file_index +1 }}-路径</td>
           <td>{{ file_item.zone__name }}</td>
 					<td>
@@ -146,7 +146,7 @@
           </td>
 				</tr>
 
-        <tr v-for="(file_item, file_index) in subData.output_files_list" :key="file_item.id">
+        <tr v-for="(file_item, file_index) in subData.output_files_list" :key="'输出文件' + file_item.id">
           <td>输出文件{{ file_index + 1 }}-路径</td>
           <td>{{ file_item.zone__name }}</td>
           <td>
@@ -238,22 +238,21 @@
         <el-form :model=" ruleForm "  ref="ruleForm" label-width="140px" class="demo-ruleForm"
             style="width: 600px">
 
-            <el-form-item label="认领日期" >
+            <el-form-item label="认领时间" >
               <el-date-picker
-              v-model="ruleForm.claim_time"
-              type="date"
-              placeholder="认领日期"
-              value-format="yyyy-MM-dd">
-            </el-date-picker>
+                v-model="ruleForm.claim_time"
+                type="datetime"
+                placeholder="认领时间"
+                value-format="yyyy-MM-dd HH:mm:ss">
+              </el-date-picker>
             </el-form-item>
-            <!-- end_time -->
-            <el-form-item label="结束日期" >
+            <el-form-item label="结束时间" >
               <el-date-picker
-              v-model="ruleForm.current_end_time"
-              type="date"
-              placeholder="结束日期"
-              value-format="yyyy-MM-dd">
-            </el-date-picker>
+                v-model="ruleForm.current_end_time"
+                type="datetime"
+                placeholder="结束时间"
+                value-format="yyyy-MM-dd HH:mm:ss">
+              </el-date-picker>
             </el-form-item>
             <el-form-item label="负责人">
                 <el-select
@@ -305,7 +304,7 @@
             <el-form-item label="下发目录" >
               <el-input v-model=" ruleForm.issued_dir "></el-input>
             </el-form-item>
-            <el-form-item v-for="(file_item, file_index) in ruleForm.input_files_list" :key="file_item.id" :label="'输入文件' + (file_index+1) + '-路径'" >
+            <el-form-item v-for="(file_item, file_index) in ruleForm.input_files_list" :key="'输入文件' + file_item.id" :label="'输入文件' + (file_index+1) + '-路径'" >
               <el-col :span="6">
                 <el-select v-model="file_item.zone_id" placeholder="请选择域">
                   <el-option
@@ -319,7 +318,7 @@
               </el-col>
               <el-col :span="18"><el-input v-model="file_item.path" placeholder="请输入文件路径"></el-input></el-col>
             </el-form-item>
-            <el-form-item v-for="(file_item, file_index) in ruleForm.output_files_list" :key="file_item.id" :label="'输出文件' + (file_index + 1) + '-路径'" >
+            <el-form-item v-for="(file_item, file_index) in ruleForm.output_files_list" :key="'输出文件' + file_item.id" :label="'输出文件' + (file_index + 1) + '-路径'" >
               <el-col :span="6">
                 <el-select v-model="file_item.zone_id" placeholder="请选择域">
                   <el-option
