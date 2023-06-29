@@ -898,6 +898,11 @@ export default {
     },
     // 注册trip 按钮
     RegisterTrip() {
+      this.regist_trip_ruleForm = {
+        zone_id: null,
+        data_batches: null,
+        batches_root_path: null
+      }
       this.RegistTrip_edit.dialogVisible = true
     },
     // 批量下发 提交
@@ -1031,11 +1036,6 @@ export default {
                 type: 'success'
               });
               this.RegistTrip_edit.dialogVisible = false;
-              this.regist_trip_ruleForm = {
-                zone_id: null,
-                data_batches: null,
-                batches_root_path: null
-              }
             })
             .catch(err => {
               // this.$message({
