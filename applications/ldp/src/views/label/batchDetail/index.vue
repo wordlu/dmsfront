@@ -896,14 +896,6 @@ export default {
         this.$message('请选择Trip');
         return
       }
-      this.update_step_status_ruleForm = {
-        status: '',
-        overwrite: false,
-        ignore_child_step: false,
-        status_update: currentDate.format('YYYY-MM-DD'), // 格式化日期为 "YYYY-MM-DD
-        patches_id: this.patches_id || this.ruleForm.id,
-        trip_ids: this.multipleSelection
-      }
 
       this.BatchDelivery_edit.dialogVisible = true
 

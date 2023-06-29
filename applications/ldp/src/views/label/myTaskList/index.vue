@@ -645,8 +645,8 @@ export default {
         });
         return
       }
-      this.batchEditData.status = '';
-
+      // this.batchEditData.status = '';
+      this.batchEditing.status = '';
 
       this.createTask.edit = true
 
