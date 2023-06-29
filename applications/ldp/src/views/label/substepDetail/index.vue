@@ -415,15 +415,15 @@ export default {
     statistics() {
       statistics_child_step(this.$route.params.id).then(res => {
         this.$message({
-          message: '后台正在重新统计',
+          message: '后台正在重新统计,大约1分钟后刷新查看',
           type: 'success'
         });
       }).catch(err => {
-        console.log(err)
-        this.$message({
-          message: err.error_message,
-          type: 'error'
-        });
+        // console.log(err)
+        // this.$message({
+        //   message: err.error_message,
+        //   type: 'error'
+        // });
       })
     },
     // modification_child_step(){

@@ -489,16 +489,16 @@ export default {
       })
     },
     // 重新统计
-    statistics() {
-      statistics_trip(this.ruleForm.trip).then(res => {
-        this.$message({
-          message: '后台正在重新统计',
-          type: 'success'
-        });
-      }).catch(err => {
-        console.log(err)
-      })
-    },
+    // statistics() {
+    //   statistics_trip(this.ruleForm.trip).then(res => {
+    //     this.$message({
+    //       message: '后台正在重新统计',
+    //       type: 'success'
+    //     });
+    //   }).catch(err => {
+    //     console.log(err)
+    //   })
+    // },
 
 
     // 重新检查文件

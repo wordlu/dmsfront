@@ -307,15 +307,15 @@ export default {
     statistics() {
       statistics_project(this.project_detail.id).then(res => {
         this.$message({
-          message: '后台正在重新统计',
+          message: '后台正在重新统计,大约10分钟后刷新查看',
           type: 'success'
         });
       }).catch(err => {
-        console.log(err)
-        this.$message({
-          message: err.error_message,
-          type: 'error'
-        });
+        // console.log(err)
+        // this.$message({
+        //   message: err.error_message,
+        //   type: 'error'
+        // });
       })
     },
     handleSelectionChange(val) {

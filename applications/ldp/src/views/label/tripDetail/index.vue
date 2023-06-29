@@ -750,11 +750,11 @@ export default {
     statistics() {
       statistics_trip(this.ruleForm.trip).then(res => {
         this.$message({
-          message: '后台正在重新统计',
+          message: '后台正在重新统计,大约5分钟后刷新查看',
           type: 'success'
         });
       }).catch(err => {
-        console.log(err)
+        // console.log(err)
       })
     },
     cxzc(){
