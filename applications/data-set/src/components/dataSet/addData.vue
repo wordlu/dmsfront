@@ -128,11 +128,22 @@ export default {
     };
   },
   watch:{
-    'search.icons':{
+    'search.icons': {
       handler(newVal){
+        if (newVal && newVal.length > 0) {
+          this.$refs.ruleForm.clearValidate(['tags']);
+        }
         this.ruleForm.tags = []
         for(let i=0;i<newVal.length;i++){
           this.ruleForm.tags.push(newVal[i].id)
+        }
+      },
+      deep: true
+    },
+    'ruleForm.prefix': {
+      handler(newVal){
+        if (newVal && newVal !== "") {
+          this.$refs.ruleForm.clearValidate(['prefix']);
         }
       },
       deep: true
@@ -276,12 +287,11 @@ export default {
       // this.addTagsInnerVisible = true
       const h = this.$createElement;
       this.$msgbox({
-        title: '联系客服',
+        title: '联系商务',
         message: h('p', null, [
-          h('span', { style: 'color: #5A5E72;fontSize: 14px' }, 'The human experience is far larger and richer than just running around and busy to the limit  '),
-          h('span', { style: 'color: #FF7900' }, '000-000 0000')
+          h('span', { style: 'color: #5A5E72;fontSize: 14px' }, '请联系亮道商务！')
         ]),
-        showCancelButton: true,
+        showCancelButton: false,
         confirmButtonText: '确定',
         cancelButtonText: '取消',
         beforeClose: (action, instance, done) => {
@@ -304,12 +314,11 @@ export default {
       // this.addConnectorInnerVisible = true
       const h = this.$createElement;
       this.$msgbox({
-        title: '联系客服',
+        title: '联系商务',
         message: h('p', null, [
-          h('span', { style: 'color: #5A5E72;fontSize: 14px' }, 'The human experience is far larger and richer than just running around and busy to the limit  '),
-          h('span', { style: 'color: #FF7900' }, '000-000 0000')
+          h('span', { style: 'color: #5A5E72;fontSize: 14px' }, '请联系亮道商务！')
         ]),
-        showCancelButton: true,
+        showCancelButton: false,
         confirmButtonText: '确定',
         cancelButtonText: '取消',
         beforeClose: (action, instance, done) => {

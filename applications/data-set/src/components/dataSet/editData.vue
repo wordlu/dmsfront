@@ -130,6 +130,9 @@ export default {
   watch:{
     'search.icons':{
       handler(newVal){
+        if (newVal && newVal.length > 0) {
+          this.$refs.ruleForm.clearValidate(['tags']);
+        }
         this.ruleForm.tags = []
         for(let i=0;i<newVal.length;i++){
           this.ruleForm.tags.push(newVal[i].id)
