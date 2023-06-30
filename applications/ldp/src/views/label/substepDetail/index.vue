@@ -100,7 +100,7 @@
 				<tr>
 					<td>原始文件短名</td>
           <td>{{ subData.raw_file_zone_name }}</td>
-					<td>
+					<td class="align-left">
             <span v-for="(item, index) in subData.raw_file_name">
               <span v-if="item.type == 'h'" style="color: red;">{{ item.word }}</span>
               <span v-else>{{ item.word }}</span>
@@ -118,7 +118,7 @@
 				<tr>
 					<td>下发目录</td>
           <td>{{ subData.issued_dir_zone_name }}</td>
-					<td>
+					<td class="align-left">
 						{{subData.issued_dir }}
 					</td>
           <td class="gray-cell">
@@ -130,7 +130,7 @@
 				<tr v-for="(file_item, file_index) in subData.input_files_list" :key="'输入文件' + file_item.id">
 					<td>输入文件{{ file_index +1 }}-路径</td>
           <td>{{ file_item.zone__name }}</td>
-					<td>
+					<td class="align-left">
             <span v-for="(item, index) in file_item.short_name">
               <span v-if="item.type == 'h'" style="color: red;">{{ item.word }}</span>
               <span v-else>{{ item.word }}</span>
@@ -149,7 +149,7 @@
         <tr v-for="(file_item, file_index) in subData.output_files_list" :key="'输出文件' + file_item.id">
           <td>输出文件{{ file_index + 1 }}-路径</td>
           <td>{{ file_item.zone__name }}</td>
-          <td>
+          <td class="align-left">
             <span v-for="(item, index) in file_item.short_name">
               <span v-if="item.type == 'h'" style="color: red;">{{ item.word }}</span>
               <span v-else>{{ item.word }}</span>
@@ -167,7 +167,7 @@
 				<tr>
 					<td>Jira链接</td>
           <td class="gray-cell">-</td>
-					<td>
+					<td class="align-left">
 						{{subData.jira_link}}
 					</td>
           <td class="gray-cell">-</td>
@@ -541,7 +541,7 @@ export default {
     },
 
     // 获取可选的原始文件下拉列表
-    get_trip_raw_file_list(child_step_file_id) { 
+    get_trip_raw_file_list(child_step_file_id) {
       trip_raw_file_list({'child_step_file_id': child_step_file_id }).then(res => {
         console.log(res, 'trip_raw_file_list');
         this.trip_raw_files = res.results.map(item => {

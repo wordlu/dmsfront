@@ -1360,4 +1360,9 @@ td:nth-child(odd) {
 .align-left {
   text-align: left; /* 左对齐 */
 }
+html body #batchDetail .align-left {
+  text-align: left; /* 左对齐 */
+}
+
+
 </style>
