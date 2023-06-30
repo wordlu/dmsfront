@@ -62,12 +62,13 @@
 						<!-- {{subData.trip_name}} -->
 					</td>
 					<td>状态</td>
-  					<td :style="subData.status_font_color ? ('color: ' + subData.status_font_color) : ''">
+  				<td :style="subData.status_font_color ? ('color: ' + subData.status_font_color) : ''">
 						{{subData.status_display}}
 					</td>
-					<td>时长-小时</td>
+					<td>时长</td>
 					<td class="gray-cell">
-            {{(subData.total_seconds/3600).toFixed(1)}}
+            {{ subData.total_seconds === null ? '' : formattedTime(subData.total_seconds) }}
+            <!-- {{(subData.total_seconds/3600).toFixed(1)}} -->
 					</td>
 				</tr>
         <tr>
@@ -402,6 +403,23 @@ export default {
 
   },
   methods: {
+    // 秒转化时间
+    formattedTime(seconds) {
+      if (!seconds) {
+        return seconds
+      }
+      seconds = Math.floor(seconds)
+
+      const days = Math.floor(seconds / (24 * 60 * 60));
+      const hours = Math.floor((seconds % (24 * 60 * 60)) / (60 * 60));
+      const minutes = Math.floor((seconds % (60 * 60)) / 60);
+      const remainingSeconds = seconds % 60;
+      if (days >= 1) {
+        return `${days}天 ${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${remainingSeconds.toString().padStart(2, '0')}`;
+      } else {
+        return `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${remainingSeconds.toString().padStart(2, '0')}`;
+      }
+    },
     // 自适应文件大小单位
     formatBytes(file_size, float_len = 2) {
       // file_size单位为kb
