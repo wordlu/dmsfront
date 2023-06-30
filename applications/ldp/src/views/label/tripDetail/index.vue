@@ -889,16 +889,14 @@ export default {
               });
               // 刷新列表页
               this.createTask.dialogVisible = false;
-              this.changeTrip(this.ruleForm.trip)//获取trip详情
-
+              this.changeTrip(this.ruleForm.trip)
             })
             .catch(err => {
-              this.$message({
-                message: err.message_cn,
-                type: 'error'
-              });
-
-              console.log(err);
+              if (!err.hasError) {
+                this.createTask.dialogVisible = false;
+                this.changeTrip(this.ruleForm.trip)
+              }
+              // console.log(err);
               // this.getList()
             });
 
@@ -914,14 +912,14 @@ export default {
               this.changeTrip(this.ruleForm.trip)//获取trip详情
 
             })
-            .catch(err => {
-              this.$message({
-                message: err.message_cn,
-                type: 'error'
-              });
-
-              console.log(err);
-              // this.getList()
+              .catch(err => {
+                if (!err.hasError) {
+                  // 刷新列表页
+                  this.createTask.dialogVisible = false;
+                  this.changeTrip(this.ruleForm.trip)//获取trip详情
+                }
+                // console.log(err);
+                // this.getList()
             });
           }
           //
