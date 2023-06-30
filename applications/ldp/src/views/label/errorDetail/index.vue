@@ -52,7 +52,7 @@
             {{ errData.child_step_name_display }}
           </td>
           <td>错误状态</td>
-          <td>
+          <td :style="'color: ' + status_color[errData.status]">
             {{ errData.status_display }}
           </td>
         </tr>
@@ -232,6 +232,15 @@ export default {
   data() {
 
     return {
+      // 状态颜色
+      status_color: {
+        Created: 'blue',
+        Processing: 'orange',
+        Finished: 'green',
+        Error: 'red',
+        Canceled: 'gray',
+        Refuse: 'gray',
+      },
       headerObj: {
         Authorization: Cookies.get("Token")
       },
