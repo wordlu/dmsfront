@@ -195,7 +195,7 @@
         </el-table-column> -->
         <el-table-column prop="project_number" label="错误类型" width="120" align="center">
           <template slot-scope="scope">
-            <span @click="goDetail(scope.row)"><el-button type="text">{{ scope.row.error_type_display?scope.row.error_type_display:'无' }}</el-button></span>
+            <span style="text-decoration: underline; color: blue;"   @click="goDetail(scope.row)"><span type="text">{{ scope.row.error_type_display?scope.row.error_type_display:'无' }}</span></span>
           </template>
         </el-table-column>
         <el-table-column label="错误状态" align="center">
@@ -210,7 +210,7 @@
         </el-table-column>
         <el-table-column label="错误截图" align="center">
           <template slot-scope="scope">
-            <el-link v-if="scope.row.access_url" type="primary" :href="scope.row.access_url" target="_blank">URL</el-link>
+            <el-link  style="text-decoration: underline"   v-if="scope.row.access_url" type="primary" :href="scope.row.access_url" target="_blank">URL</el-link>
             <span v-if="!scope.row.access_url" style="color: red;">无</span>
           </template>
         </el-table-column>
