@@ -33,7 +33,7 @@
               <td>批次名称</td>
               <td>{{ databatches_detail.name }}</td>
               <td>批次状态</td>
-              <td>{{ databatches_detail.status_display }}</td>
+              <td :style="'color: ' + status_color[databatches_detail.status]">{{ databatches_detail.status_display }}</td>
               <td>数据帧数</td>
               <td class="gray-cell align-left">{{ databatches_detail.total_frames }}</td>
             </tr>
@@ -572,6 +572,15 @@ export default {
     const currentDate = moment(); // 使用moment获取当前日期
     const nextDay = moment(currentDate).add(1, 'day'); // 使用moment增加一天
     return {
+      // 状态颜色
+      status_color: {
+        Created: 'blue',
+        Processing: 'orange',
+        Finished: 'green',
+        Error: 'red',
+        Canceled: 'gray',
+        Refuse: 'gray',
+      },
        // 编辑模块
       createTask: {
         dialogVisible: false,

@@ -37,8 +37,7 @@
           <td>英文目录名</td>
           <td>{{ project_detail.dir_name_en }}</td>
           <td>项目状态</td>
-          <td>{{ project_detail.status_display }}
-            <!-- {{project_detail.status}}/ -->
+          <td :style="'color: ' + status_color[project_detail.status]">{{ project_detail.status_display }}
           </td>
           <td>统计-时间</td>
           <td class="gray-cell">{{ project_detail.statistics_update_time }}</td>
@@ -84,14 +83,7 @@
         </el-table-column>
         <el-table-column label="批次状态" align="center">
           <template slot-scope="scope">
-
-            <span v-if="scope.row.status == 'Created'" style="color: blue;"> {{ scope.row.status_display }}</span>
-            <span v-if="scope.row.status == 'Processing'" style="color: orange;"> {{ scope.row.status_display }}</span>
-            <span v-if="scope.row.status == 'Finished'" style="color: green"> {{ scope.row.status_display }}</span>
-            <span v-if="scope.row.status == 'Error'" style="color: red;"> {{ scope.row.status_display }}</span>
-            <span v-if="scope.row.status == 'Canceled'" style="color: gray;"> {{ scope.row.status_display }}</span>
-            <span v-if="scope.row.status == 'Refuse'" style="color: gray;"> {{ scope.row.status_display }}</span>
-
+            <span :style="'color: ' + status_color[scope.row.status]"> {{ scope.row.status_display }}</span>
           </template>
         </el-table-column>
         <el-table-column label="接收日期" align="center">
@@ -222,6 +214,15 @@ export default {
   },
   data() {
     return {
+      // 状态颜色
+      status_color: {
+        Created: 'blue',
+        Processing: 'orange',
+        Finished: 'green',
+        Error: 'red',
+        Canceled: 'gray',
+        Refuse: 'gray',
+      },
       // 编辑模块
       createTask: {
         dialogVisible: false,//新建
@@ -285,6 +286,9 @@ export default {
     },
     // 高亮部分字符
     highlight_string(source_text) {
+      if (!source_text) {
+        return source_text
+      }
       source_text = source_text.replace(/</g, '&lt;'); // 防止xss攻击
       source_text = source_text.replace(/\{h\}/g, `<span style='color:red;'>{h}</span>`);
       source_text = source_text.replace(/\{d\}/g, `<span style='color:#000;'>{d}</span>`);

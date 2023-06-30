@@ -62,7 +62,7 @@
 						<!-- {{subData.trip_name}} -->
 					</td>
 					<td>状态</td>
-					<td>
+  					<td :style="subData.status_font_color ? ('color: ' + subData.status_font_color) : ''">
 						{{subData.status_display}}
 					</td>
 					<td>时长-小时</td>
