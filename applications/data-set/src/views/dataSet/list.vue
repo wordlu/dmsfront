@@ -3,7 +3,9 @@
     <!-- 头部 -->
     <div class="header">
       <div class="title">
-        <div class="Grey-Background-box"></div>
+        <div class="Grey-Background-box">
+          <img src="/icon/default/数据集首页图标.svg" style="width: 40px;height: 40px;" alt="">
+        </div>
         <span>数据集</span>
       </div>
       <div class="btn-add">
@@ -30,15 +32,16 @@
         @setAllTags="setAllTags"
         @reFilter="reFilter"
         @setShowFilterContent="setShowFilterContent" />
-      <tagsVue :icons="search.icons" @clearTag="clearTag" :hasClear="true"/>
+      <tagsVue style="height: 32px;margin-top: 4px;" :icons="search.icons" @clearTag="clearTag" :hasClear="true"/>
     </div>
 
     <!-- 列表 -->
     <div class="table_list">
-      <dataSetTable :reList="reList" :iconsall="iconsall" :search="search" @showDetailClick="showDetailClick" />
+      <dataSetTable :reList="reList" :iconsall="iconsall" :search="search" @openEditDataDom="openEditDataDom" @showDetailClick="showDetailClick" />
     </div>
 
     <addDataVue @closeAddDataDom="closeAddDataDom" :addDataProps="addDataProps" v-if="addDataProps.dialogVisible"/>
+    <editData @closeEditDataDom="closeEditDataDom" :editDataProps="editDataProps" v-if="editDataProps.dialogVisible"/>
     <showConnectorDetail 
       @closeShowDetailDialog="closeShowDetailDialog" 
       :showDetailVisible="showDetailVisible"
@@ -55,9 +58,10 @@ import filterTagsVue from '@/components/tags/filterTags.vue'
 import dataSetTable from '@/components/dataSet/table.vue'
 import addDataVue from '@/components/dataSet/addData.vue'
 import showConnectorDetail from '@/components/dataSet/showConnectorDetail.vue'
+import editData from '@/components/dataSet/editData.vue'
 export default {
   components:{
-    tagsVue , filterTagsVue , dataSetTable , addDataVue, showConnectorDetail
+    tagsVue , filterTagsVue , dataSetTable , addDataVue, showConnectorDetail , editData
   },
   data(){
     return{
@@ -71,12 +75,24 @@ export default {
       addDataProps:{
         dialogVisible:false
       },
+      editDataProps:{
+        dialogVisible:false,
+        row:{}
+      },
       reList:0,
       showDetailVisible: false,
       activeRow: null
     }
   },
   methods:{
+    openEditDataDom(row){
+      this.editDataProps.dialogVisible = true
+      this.editDataProps.row = row
+    },
+    closeEditDataDom(){
+      this.reList ++;
+      this.editDataProps.dialogVisible = false
+    },
     openAddDataDom(){
       this.addDataProps.dialogVisible = true
     },

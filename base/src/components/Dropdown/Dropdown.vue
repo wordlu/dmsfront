@@ -6,7 +6,8 @@
       <span class="list-item" v-for="(item,index) in dropdownList" :key="index" @click.stop="toPath(item)" @mouseenter="mousemoveDropdownItem(item)" @mouseleave="mouseleaveDropdownItem(item)">
         <div class="list-item-info">
           <div class="list-item-icon">
-            <svg-icon :icon-class="item.iconClass" style="width: 20px;height: 20px;" />
+            <!-- <svg-icon :icon-class="item.iconClass" style="width: 20px;height: 20px;" /> -->
+            <img :src="item.iconClass" alt="" style="width: 20px;height: 20px;">
           </div>
           {{ item.name }}
         </div>
@@ -33,25 +34,25 @@ export default {
         {
           name:"连接器",
           path:`/connector/connectorList/${this.$route.params.id}`,
-          iconClass:'connector',
+          iconClass:'/icon/default/连接器.svg',
           openlevel:false,
           isShow:false
         },
         {
           name:"数据集",
           path:`/dataSet/dataSetList/${jsCookie.get('projectId')}`,
-          iconClass:'dataset',
+          iconClass:'/icon/default/数据集首页图标.svg',
           openlevel:false,
           isShow:false
         },{
           name:"算法",
           path:`/script/scriptList/${jsCookie.get('projectId')}`,
-          iconClass:'',
+          iconClass:'/icon/default/算法首页小图标.svg',
           openlevel:false,
           isShow:false
         },{
           name:"流程",
-          iconClass:'',
+          iconClass:'/icon/default/场景挖掘项目.svg',
           openlevel:true,
           isShow:false,
           children:[
@@ -67,13 +68,13 @@ export default {
         },{
           name:"App（场景库）",
           path:`/sceneLibrary/sceneLibList/${jsCookie.get('projectId')}`,
-          iconClass:'',
+          iconClass:'/icon/default/场景库首页.svg',
           openlevel:false,
           isShow:false
         },{
           name:"标签库",
           path:`/tagLibrary/tagLibList/${jsCookie.get('projectId')}`,
-          iconClass:'',
+          iconClass:'/icon/default/标签库图标.svg',
           openlevel:false,
           isShow:false
         }

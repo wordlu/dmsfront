@@ -49,7 +49,9 @@ export default {
   },
   created(){
     this.activeRouter = this.$route.path;
-    this.account = Cookies.get('account')
+    this.account = Cookies.get('account');
+
+    console.log(this.$keycloak.logout,'this.$keycloak.logout');
   },
   methods:{
     clickAccount(){

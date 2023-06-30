@@ -366,6 +366,7 @@ const actions = {
           setApps[i].props.dailyReport = $dailyReport;
           setApps[i].props.dmsApi = $dmsApi;
           setApps[i].props.icons = Vue.prototype.$icons;
+          setApps[i].props.filter = Vue.prototype.$filter;
           // 增加显示隐藏设置的config
           setApps[i].props.setting = state.communicationInfo; // 显示隐藏相关communicationInfo-》setting
         }

@@ -3,10 +3,7 @@
     <el-tooltip class="item" v-for="(item,index) in icons" :key="index" effect="dark" :content="item.name" placement="top">
       <span :class="`icon-item ${item.id === selTagId ? 'icon-item-show' : ''}`" :style="{ 'background' : item.color }">
         <span class="icon-item-Clearday" @click="clickTag(item.id)" >
-          <svg-icon
-            icon-class="dataSetListClear_day" 
-            class="dataSetListClear_day" 
-            style="width:20px;height:20px"/>
+          <img :src="'/' +item.pattern" alt="" style="width:32px;height:32px">
         </span>
         <div class="clearTag" v-if="item.id === selTagId" @click="clearTag(item.id)">
           <svg-icon icon-class="dataSetListClear" class="dataSetListClear" style="width:16px;height:16px"/>

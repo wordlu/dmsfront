@@ -32,13 +32,7 @@
       <div class="filter-icons">
         <el-tooltip class="item" v-for="(item,index) in restaurants" :key="index" effect="dark" :content="item.name" placement="bottom">
           <el-badge :value="icons.findIndex(i=>i.name === item.name) > -1 ? '已选' : '' " class="item" type="primary">
-            <span @click="seticons(item)" :key="index" class="icon-item" :style="{'background':item.color}" >
-              <svg-icon
-                icon-class="dataSetListClear_day" 
-                class="dataSetListClear_day" 
-                style="width:20px;height:20px"
-                />
-            </span>
+            <img :key="index" class="icon-item" :src="'/' +item.pattern" @click="seticons(item)" alt="">
           </el-badge>
         </el-tooltip>
       </div>
@@ -69,11 +63,9 @@ export default {
   },
   methods:{
     getIcons(){
-      this.$api['findAll']('tags').then(res=>{
-        this.icons_all = res.data
-        this.$emit('setAllTags',this.icons_all)
-        this.restaurants = JSON.parse(JSON.stringify(this.icons_all))
-      })
+      this.icons_all = this.$filter.tags
+      this.$emit('setAllTags',this.icons_all)
+      this.restaurants = JSON.parse(JSON.stringify(this.icons_all))
     },
     
     reFilter(){

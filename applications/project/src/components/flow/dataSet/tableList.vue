@@ -4,6 +4,8 @@
     <el-table-column prop="name" />
     <el-table-column prop="tags">
       <template #default="scope">
+        <!-- {{ scope.row }} -->
+        <!-- {{ filterTags(scope.row.tags) }} -->
         <tags :icons="filterTags(scope.row.tags)" :clickDisable="true" />
       </template>
     </el-table-column>
@@ -19,6 +21,11 @@
 
 <script setup>
 import tags from './tags.vue';
+import { getCurrentInstance } from 'vue';
+
+const { proxy } = getCurrentInstance()
+const $filter = proxy.$filter
+console.log(proxy.$filter)
 
 const props = defineProps({
   dataList: {
@@ -41,16 +48,10 @@ function rowClick(row, col, event) {
   emits('select', row.id)
 }
 
-function filterTags(tags) {
-  let tagsArr = []
-  let iconsall = props.allTags;
-  for(let i=0;i<tags.length;i++){
-    for(let j=0;j<iconsall.length;j++){
-      if(iconsall[j].id == tags[i]){
-        tagsArr.push(iconsall[j])
-      }
-    }
-  }
-  return tagsArr;
+function filterTags(ids) {
+  // console.log(proxy)
+  if (!ids) return
+  return $filter.filterTag(ids) || []
 }
+
 </script>

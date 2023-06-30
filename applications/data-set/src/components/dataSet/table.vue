@@ -6,13 +6,13 @@
       style="width: 100%;height: calc(100% - 70px);overflow: auto;">
       <el-table-column
         prop="name"
-        width="100px"
+        
         label="数据集名称">
       </el-table-column>
       <el-table-column
         label="标签">
         <template slot-scope="scope">
-          <tags :icons="filterTags(scope.row.tags)" style="width:240px" :hasClear="false" />
+          <tags :icons="filterTags(scope.row.tags)" :hasClear="false" />
         </template>
       </el-table-column>
       <el-table-column
@@ -83,7 +83,8 @@ export default {
         offset:0,
         limit:10,
         project:this.$route.params.id,
-        sort:'-created'
+        sort:'-created',
+        "filter[created][min]":'2000-01-01 00:00:00'
       }
     }
   },
@@ -97,7 +98,14 @@ export default {
         newVal.icons.forEach(item => {
           tags.push(item.id)
         });
-        this.params.name = newVal.input
+        if(newVal.input !== '' || newVal.input){
+          this.params.fuzzyMatch = [
+            'name',newVal.input
+          ]
+        }else{
+          delete this.params.fuzzyMatch
+        }
+        // this.params.name = newVal.input
         this.params.tags = tags.toString()
         this.getList()
       },
@@ -150,6 +158,8 @@ export default {
           })
         })
         .catch(_ => {});
+      }else if(command == '编辑'){
+        this.$emit('openEditDataDom',row)
       }
     },
     toDataInfo(row){
@@ -221,7 +231,7 @@ export default {
     padding-top: 20px;
   }
   .cell{
-    width: 240px;
+    // width: 240px;
     font-family: 'Noto Sans SC';
     font-style: normal;
     font-weight: 400;

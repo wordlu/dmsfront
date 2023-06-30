@@ -3,7 +3,9 @@
     <!-- 头部 -->
     <div class="header">
       <div class="title">
-        <div class="Grey-Background-box"></div>
+        <div class="Grey-Background-box">
+          <img src="/icon/default/标签库图标.svg" style="width: 40px;height: 40px;" alt="">
+        </div>
         <span>标签库</span>
       </div>
       <div class="btn-add">
