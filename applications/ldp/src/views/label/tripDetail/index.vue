@@ -193,7 +193,7 @@
           </td>
           <td>统计执行时间</td>
           <td class="gray-cell">{{ step_data.statistics_update_time }}
-            {{ getWeekNumber(step_data.issued_date) }}
+            {{ getWeekNumber(step_data.statistics_update_time) }}
           </td>
         </tr>
       </table>
