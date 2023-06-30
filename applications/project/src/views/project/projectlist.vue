@@ -22,7 +22,7 @@
           </div>
           <!-- 操作按钮 -->
           <div class="right">
-            <svg-icon icon-class="projectHomeSet" class="projectListSvg"/>
+            <svg-icon icon-class="projectHomeSet" class="projectListSvg" @click="clickProjectHomeSet"/>
           </div>
         </div>
         <!-- 列表 -->
@@ -86,6 +86,29 @@ export default {
     this.getList()
   },
   methods:{
+    clickProjectHomeSet() {
+      ElMessageBox({
+        title: '联系商务',
+        message: h('p', null, [
+          h('span', { style: 'color: #5A5E72;fontSize: 14px' }, '请联系亮道商务！')
+        ]),
+        showCancelButton: false,
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        customStyle: 'height: 172px !important;',
+        beforeClose: (action, instance, done) => {
+          if (action === 'confirm') {
+            done();
+          } else {
+            done();
+          }
+        }
+      }).then(action => {
+        
+      }).catch(()=>{
+        
+      })
+    },
     formatter(thistime, fmt) {
       let $this = new Date(thistime)
       let o = {
@@ -116,14 +139,14 @@ export default {
     },
     addProject(){
       ElMessageBox({
-        title: '联系客服',
+        title: '联系商务',
         message: h('p', null, [
-          h('span', { style: 'color: #5A5E72;fontSize: 14px' }, 'The human experience is far larger and richer than just running around and busy to the limit  '),
-          h('span', { style: 'color: #FF7900' }, '000-000 0000')
+          h('span', { style: 'color: #5A5E72;fontSize: 14px' }, '请联系亮道商务！')
         ]),
-        showCancelButton: true,
+        showCancelButton: false,
         confirmButtonText: '确定',
         cancelButtonText: '取消',
+        customStyle: 'height: 172px !important;',
         beforeClose: (action, instance, done) => {
           if (action === 'confirm') {
             done();
@@ -136,6 +159,28 @@ export default {
       }).catch(()=>{
         
       })
+      // ElMessageBox({
+      //   title: '联系客服',
+      //   message: h('p', null, [
+      //     h('span', { style: 'color: #5A5E72;fontSize: 14px' }, 'The human experience is far larger and richer than just running around and busy to the limit  '),
+      //     h('span', { style: 'color: #FF7900' }, '000-000 0000')
+      //   ]),
+      //   showCancelButton: true,
+      //   confirmButtonText: '确定',
+      //   cancelButtonText: '取消',
+      //   customClass: 'contactBusi',
+      //   beforeClose: (action, instance, done) => {
+      //     if (action === 'confirm') {
+      //       done();
+      //     } else {
+      //       done();
+      //     }
+      //   }
+      // }).then(action => {
+        
+      // }).catch(()=>{
+        
+      // })
     }
   }
 }
