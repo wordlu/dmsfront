@@ -9,7 +9,8 @@
         <span>算法</span>
       </div>
       <div class="btn-add">
-        <el-button @click="addScript" type="primary" icon="el-icon-plus">新增算法</el-button>
+        <el-button @click="addScript" type="primary" icon="el-icon-plus">新增算法</el-button>、
+        <!-- <el-button type="info" icon="el-icon-plus" @click="clickAdd">新增算法</el-button> -->
       </div>
     </div>
 
@@ -91,6 +92,14 @@ export default {
         beforeClose: (action, instance, done) => {
           if (action === 'confirm') {
             done();
+            instance.confirmButtonLoading = true;
+            instance.confirmButtonText = '执行中...';
+            setTimeout(() => {
+              done();
+              setTimeout(() => {
+                instance.confirmButtonLoading = false;
+              });
+            });
           } else {
             done();
           }
@@ -212,4 +221,23 @@ export default {
     height: calc(100% - 144px);
   }
 }
+.el-message-box__btns{
+    padding-top: 16px;
+    .el-button--primary{
+      background-color: #FF7900!important;
+      border-color: #FF7900!important;
+      color: #ffffff!important;
+    }
+    .el-button{
+      background: #F3F4F7;
+      color: #2D2F39;
+    }
+    .el-button:hover{
+      color: #2D2F39;
+      border-color: #DCDFE6;
+    }
+    .el-button--primary:hover{
+      color: #ffffff;
+    }
+  }
 </style>
