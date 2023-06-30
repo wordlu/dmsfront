@@ -64,6 +64,7 @@ Vue.use(systemApi)
 
 Vue.prototype.$api = api;
 Vue.prototype.$systemApi = systemApi;
+Vue.prototype.$icons = []
 
 Vue.prototype.$Base64 = Base64;
 Vue.prototype.$moment = moment;

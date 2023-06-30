@@ -1,6 +1,7 @@
 <template>
-  <div id="addTags">
+  <div >
     <el-dialog
+      id="addTags"
       width="30%"
       title="新增标签"
       v-dialogDrag
@@ -131,6 +132,16 @@ export default {
 }
 </script>
 
-<style>
-
+<style lang="scss">
+#addTags{
+  .el-form-item__content{
+    .el-button--primary{
+      background-color:#FF7900;
+      border-color: #FF7900;
+    }
+  }
+  .el-dialog{
+    border-radius: 12px;
+  }
+}
 </style>

@@ -1,8 +1,9 @@
 <template>
-  <div id="addConnector">
+  <div>
     <el-dialog
+      id="addConnector"
       width="30%"
-      title="新增标签"
+      title="新增连接器"
       v-dialogDrag
       :visible.sync="innerVisible"
       :before-close="handleClose"
@@ -18,7 +19,7 @@
             </el-radio-group>
           </el-form-item>
           <el-form-item label="连接参数:">
-
+            
           </el-form-item>
 
           <el-form-item label="类型" prop="connecttype">
@@ -31,8 +32,8 @@
             <el-input v-model="ruleForm[item.key]"></el-input>
           </el-form-item>
           
-
           <el-form-item>
+            <el-button size="mini" @click="closeConnector">取消创建</el-button>
             <el-button type="primary" @click="submitForm('ruleForm')">立即创建</el-button>
           </el-form-item>
         </el-form>
@@ -81,7 +82,7 @@ export default {
     this.activeFrom = JSON.parse(JSON.stringify(this.connectorconfigs[0].params))[0].fields
 
     for(let i=0;i<this.activeFrom.length;i++){
-      this.ruleForm.$set(this.activeFrom[i].key,'')
+      this.$set(this.ruleForm,this.activeFrom[i].key,'')
     }
     console.log(this.ruleForm,'this.ruleForm')
   },
@@ -96,11 +97,14 @@ export default {
           this.ruleForm.connecttype = this.connectorconfigs[i].params[0].connecttype
           this.activeFrom = this.connectorconfigs[i].params[0].fields
           for(let j=0;j<this.activeFrom.length;j++){
-            this.ruleForm.$set(this.activeFrom[j].key,'')
+            this.$set(this.ruleForm,this.activeFrom[j].key,'')
           }
         }
       }
       console.log(this.ruleForm,'this.ruleForm')
+    },
+    closeConnector(){
+      this.$emit('closeConnector')
     },
     changeConnecttype(){
       for(let i=0;i<this.currentFroms.length;i++){
@@ -110,7 +114,7 @@ export default {
           }
           this.activeFrom = this.currentFroms[i].fields
           for(let j=0;j<this.activeFrom.length;j++){
-            this.ruleForm.$set(this.activeFrom[j].key,'')
+            this.$set(this.ruleForm,this.activeFrom[j].key,'')
           }
         }
       }
@@ -145,6 +149,35 @@ export default {
 }
 </script>
 
-<style>
+<style lang="scss">
+#addConnector{
+  .el-dialog__body{
+    .el-button--primary{
+      color:#FF7900;
+      border-color: #FF7900;
+      background: #ffffff;
+    }
+    .el-button--primary:hover{
+      background-color: rgba($color: #FF7900, $alpha: .1);
+    }
+  }
+  .el-dialog__title{
+    font-family: 'PingFang SC';
+    font-style: normal;
+    font-weight: 600;
+    font-size: 18px;
+    color: #313235;
+  }
+  .el-radio__input.is-checked .el-radio__inner{
+    border-color: #884DFF;
+    background: #884DFF;
+  }
+  .el-radio__input.is-checked+.el-radio__label{
+    color:#2D2F39
+  }
+  .el-dialog{
+    border-radius: 12px;
+  }
+}
 
 </style>

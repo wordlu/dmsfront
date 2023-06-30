@@ -13,7 +13,7 @@ import outputNode from './customNodes/output.vue'
 
 import jsCookie from 'js-cookie'
 
-import { reactive , getCurrentInstance , ref} from 'vue'
+import { ref} from 'vue'
 
 const emit = defineEmits(["setClickNode"])
 
@@ -43,6 +43,9 @@ func_flow_adapter({
     }
     if(data[i].hasOwnProperty('targetPosition')){
       data[i].targetPosition = LineType[data[i].targetPosition]
+    }
+    if(!data[i].hasOwnProperty('type')){
+      data[i].type = ''
     }
     if(data[i].hasOwnProperty('markerEnd')){
       data[i].markerEnd = LineType[data[i].markerEnd]

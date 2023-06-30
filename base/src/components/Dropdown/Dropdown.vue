@@ -1,21 +1,17 @@
 <template>
   <div class="Dropdown" @mouseenter="mousemoveDropdown" @mouseleave="mouseleaveDropdown">
     <svg-icon icon-class="Dropdown" style="width: 24px;height: 24px;" />
-
     <svg-icon :icon-class="!isShow?'Arrow_drop_down':'Arrow_drop_move'" style="width: 12px;height: 12px;margin-left: 4px;" />
-
     <div class="list" v-if="isShow">
       <span class="list-item" v-for="(item,index) in dropdownList" :key="index" @click.stop="toPath(item)" @mouseenter="mousemoveDropdownItem(item)" @mouseleave="mouseleaveDropdownItem(item)">
         <div class="list-item-info">
           <div class="list-item-icon">
-            <svg-icon :icon-class="item.iconClass" style="width: 20px;height: 20px;" />
+            <!-- <svg-icon :icon-class="item.iconClass" style="width: 20px;height: 20px;" /> -->
+            <img :src="item.iconClass" alt="" style="width: 20px;height: 20px;">
           </div>
           {{ item.name }}
         </div>
-
         <svg-icon class="openlevel" icon-class="openlevel" style="width: 12px;height: 12px;" v-if="item.openlevel" />
-
-
         <div class="list-item-l2" v-if="item.openlevel && item.isShow">
           <div class="list-item-l2-list">
             <div class="list-item-l2-item" v-for="(l2_item,l2_index) in item.children" :key="l2_index" @click.stop="toPath(l2_item)">
@@ -36,26 +32,33 @@ export default {
     return{
       dropdownList:[
         {
+          name:"连接器",
+          path:`/connector/connectorList/${this.$route.params.id}`,
+          iconClass:'/icon/default/连接器.svg',
+          openlevel:false,
+          isShow:false
+        },
+        {
           name:"数据集",
-          path:`/dataSet/dataSetList/${this.$route.params.id}`,
-          iconClass:'dataset',
+          path:`/dataSet/dataSetList/${jsCookie.get('projectId')}`,
+          iconClass:'/icon/default/数据集首页图标.svg',
           openlevel:false,
           isShow:false
         },{
           name:"算法",
-          path:`/script/scriptList/${this.$route.params.id}`,
-          iconClass:'',
+          path:`/script/scriptList/${jsCookie.get('projectId')}`,
+          iconClass:'/icon/default/算法首页小图标.svg',
           openlevel:false,
           isShow:false
         },{
           name:"流程",
-          iconClass:'',
+          iconClass:'/icon/default/场景挖掘项目.svg',
           openlevel:true,
           isShow:false,
           children:[
             {
               name:"当前流程",
-              path:`/project/projectFlow/${this.$route.params.id}`
+              path:`/project/projectFlow/${jsCookie.get('flowId')}`
             },
             {
               name:"历史记录",
@@ -64,8 +67,14 @@ export default {
           ]
         },{
           name:"App（场景库）",
-          path:`/sceneLibrary/sceneLibList/${this.$route.params.id}`,
-          iconClass:'',
+          path:`/sceneLibrary/sceneLibList/${jsCookie.get('projectId')}`,
+          iconClass:'/icon/default/场景库首页.svg',
+          openlevel:false,
+          isShow:false
+        },{
+          name:"标签库",
+          path:`/tagLibrary/tagLibList/${jsCookie.get('projectId')}`,
+          iconClass:'/icon/default/标签库图标.svg',
           openlevel:false,
           isShow:false
         }
@@ -96,7 +105,6 @@ export default {
       }
     },
     toPath(item){
-      console.log(item,'item')
       if(!item.openlevel){
         if(this.$route.fullPath !== item.path){
           this.$router.push(item.path)

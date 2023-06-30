@@ -50,7 +50,7 @@ export default {
           simpleData: {
             enable: true,
             removeTitle: "删除节点",
-            renameTitle: "编辑节点名称",
+            renameTitle: "编辑节点名称"
           },
           key:{
             name:'name'

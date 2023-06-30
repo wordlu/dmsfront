@@ -5,15 +5,18 @@
       stripe>
       <el-table-column
         prop="id"
-        label="场景库ID">
+        label="场景库ID"
+        width="240">
       </el-table-column>
       <el-table-column
         prop="tag"
+        width="100px"
         label="标签">
         <template #default="scope">
-          <span>{{ scope.row.tag }}</span>
-          <!-- <tags style="width:240px" /> -->
-          <!-- <tags :icons="scope.row.tag" style="width:240px" /> -->
+          <img 
+            class="tag-icon" 
+            :src="`/${$filter.filterTag(scope.row.tag)?.pattern}`" 
+            alt="">
         </template>
       </el-table-column>
       <el-table-column
@@ -38,6 +41,7 @@
         v-model:current-page.sync="currentPage"
         v-model:page-size="pageSize"
         layout="prev, pager, next, jumper"
+        size="small"
         :total="total"
         @size-change="getList"
         @current-change="getList">
@@ -96,7 +100,7 @@ export default {
         limit: this.pageSize,
       }
       if (tags) {
-        query.tags= tags
+        query.tag= tags
       }
       this.$api['findAll']('scenes', query).then(res=>{
         this.total = res.count
@@ -123,7 +127,9 @@ export default {
 <style lang="scss">
 .dataSet_table{
   height: 100%;
-  padding-top: 15px;
+  padding: 15px 0;
+  display: flex;
+  flex-direction: column;
   .el-table__header-wrapper{
     display: none;
   }
@@ -131,28 +137,31 @@ export default {
     display: flex;
     justify-content: center;
     align-items: center;
-    padding-top: 20px;
   }
-  .cell{
-    width: 240px;
-    font-family: 'Noto Sans SC';
-    font-style: normal;
-    font-weight: 400;
-    font-size: 14px;
-    line-height: 22px;
-    /* or 157% */
-
-    /* 01 Netural/N700 */
-
-    color: #2D2F39;
-
-
-    /* Inside auto layout */
-
-    flex: none;
-    order: 0;
-    flex-grow: 0;
+  .tag {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    background-color: green;
+  }
+  .tag-icon {
+    width: 40px;
+    height: 40px;
+    display: block;
   }
 }
+</style>
 
+<style>
+
+.dataSet_table .el-table .cell{
+  font-family: 'Noto Sans SC';
+  font-size: 14px;
+  line-height: 44px;
+  color: #2D2F39;
+}
 </style>

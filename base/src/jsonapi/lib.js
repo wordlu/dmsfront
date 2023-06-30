@@ -7,9 +7,9 @@ function setQuery(module,params){
     //设置url
     matrix.forEach((item,index)=>{
       if(index == 0){
-        module+=`?${filterQuery(item[0])}=${item[1]}`
+        module+=`?${filterQuery(item[0],item[1])}=${typeof item[1] == 'object'?item[1][1]:item[1]}`
       }else{
-        module+=`&${filterQuery(item[0])}=${item[1]}`
+        module+=`&${filterQuery(item[0],item[1])}=${typeof item[1] == 'object'?item[1][1]:item[1]}`
       }
     })
   }
@@ -17,7 +17,7 @@ function setQuery(module,params){
 }
 
 //筛选查询类型 分页 or 搜索
-function filterQuery(arg){
+function filterQuery(arg,value){
   if(arg.includes('limit') || arg.includes('page[limit]')){
     return 'page[limit]';
   }else if(arg.includes('offset') || arg.includes('page[offset]')){
@@ -29,6 +29,8 @@ function filterQuery(arg){
     return `filter[date][max]`;
   }else if(arg.includes('date_min')){
     return `filter[date][min]`;
+  }else if(arg.includes('fuzzyMatch')){
+    return `filter[${value[0]}][fuzzy-match]`
   }else{
     if(arg.includes('filter')){
       return arg;

@@ -1,12 +1,9 @@
 <template>
   <div class="tags">
     <el-tooltip class="item" v-for="(item,index) in selIcons" :key="index" effect="dark" :content="item.name" placement="top">
-      <span :class="`icon-item ${item.show?'icon-item-show':''}`" :style="{'background':item.color}">
+      <span :class="`icon-item ${item.show?'icon-item-show':''}`" :style="{'background':'#F56C6C'}">
         <span class="icon-item-Clearday" @click="clickTag(item,index)" >
-          <svg-icon
-            icon-class="dataSetListClear_day" 
-            class="dataSetListClear_day" 
-            style="width:20px;height:20px"/>
+          <img :src="'/' +item.pattern" alt="" style="width:32px;height:32px">
         </span>
         <div class="clearTag" v-if="item.show" @click="clearTag(item.name)">
           <svg-icon icon-class="dataSetListClear" class="dataSetListClear" style="width:16px;height:16px"/>
@@ -31,7 +28,7 @@ export default {
   watch: {
     icons: {
       handler(newVal) {
-        this.selIcons = newVal
+        this.selIcons = JSON.parse(JSON.stringify(newVal))
       },
       deep: true
     }
@@ -59,8 +56,8 @@ export default {
     margin-left: 4px;
     cursor:pointer;
     height: 32px;
+    margin-top: 4px;
     .icon-item-Clearday{
-      padding: 0px 6px;
       height: 32px;
       display: flex;
       align-items: center;

@@ -5,7 +5,7 @@
       <span>
         筛选
       </span>
-      <svg-icon icon-class="dataSetlistRight" class="dataSetlistRight" style="width:12px;height:12px"/>
+      <svg-icon icon-class="dataSetlistRight" class="dataSetlistRight"  style="width:12px;height:12px"/>
     </div>
     <div class="filter-btn-content" v-if="showFilterContent">
       <div class="filter-bar">
@@ -28,12 +28,8 @@
       <div class="filter-icons">
         <el-tooltip class="item" v-for="(item,index) in restaurants" :key="index" effect="dark" :content="item.name" placement="bottom">
           <el-badge :value="item.hasItem?'已选':''" class="item" type="primary">
-            <span @click="seticons(item)" :key="index" class="icon-item" :style="{'background':item.color}" >
-              <svg-icon
-                icon-class="dataSetListClear_day" 
-                class="dataSetListClear_day" 
-                style="width:20px;height:20px"
-                />
+            <span @click="seticons(item)" :key="index" class="icon-item" >
+              <img :src="'/'+item.pattern" alt="" style="width:32px;height:32px">
             </span>
           </el-badge>
         </el-tooltip>
@@ -86,7 +82,7 @@ export default {
   },
   methods:{
     getIcons(){
-      this.$api['findAll']('tags',{project:this.$route.params.id}).then(res=>{
+      this.$api['findAll']('tags',{project:this.$route.params.id, category: '行为交互,环境,道路,车辆'}).then(res=>{
         this.icons_all = res.data
         this.$emit('setAllTags',this.icons_all)
         this.setIconsAllStatus()

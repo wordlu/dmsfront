@@ -45,10 +45,11 @@ export async function bootstrap(props) {
 
 // to do
 export async function mount(props) {
-  const { dmsApi,setting } = props
-  Vue.prototype.$CommandInfoIsVisible = setting //显示隐藏方法共享
-  Vue.prototype.$api = dmsApi //api方法共享
-  render(props)
+  const { dmsApi,setting,icons } = props;
+  Vue.prototype.$icons = icons;
+  Vue.prototype.$CommandInfoIsVisible = setting; //显示隐藏方法共享
+  Vue.prototype.$api = dmsApi; //api方法共享
+  render(props);
 }
 
 export async function unmount(props) {

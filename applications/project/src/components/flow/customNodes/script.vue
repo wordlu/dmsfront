@@ -4,11 +4,11 @@ import { Handle, Position } from '@vue-flow/core'
 const props = defineProps({
   data: {
     type: Object,
-    required: true,
+    required: true
   },
   sourcePosition:{
     type: String,
-    required: true,
+    required: true
   },
 })
 

@@ -22,6 +22,11 @@ module.exports = defineConfig({
         ws: true,
         changeOrigin: true,
       },
+      '/icon': {
+        target: 'http://ca.dms.10.86.46.254.nip.io',
+        ws: true,
+        changeOrigin: true,
+      },
     }
   },
   configureWebpack:{

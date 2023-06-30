@@ -3,16 +3,19 @@ import './public-path';
 import { createApp } from 'vue'
 import App from './App.vue'
 import routers from './router'
+import './icons' // icon
+import SvgIcon from '@/components/SvgIcon/index.vue'// svg component
 import ElementPlus from 'element-plus'
 import 'element-plus/theme-chalk/index.css'
 
 let instance = null
 let router = null
 function render(props) {
-  const { dmsApi = {} } = props || {}
+  const { dmsApi = {}, filter = {} } = props || {}
   router = routers
-  instance = createApp(App).use(router).use(ElementPlus)
+  instance = createApp(App).component('svg-icon', SvgIcon).use(router).use(ElementPlus)
   instance.config.globalProperties.$api = dmsApi
+  instance.config.globalProperties.$filter = filter
   instance.mount('#scene-library')
 }
 
