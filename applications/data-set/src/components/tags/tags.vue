@@ -72,6 +72,7 @@ export default {
     margin-left: 4px;
     cursor:pointer;
     height: 32px;
+    margin-bottom: 1.5px;
     .icon-item-Clearday{
       // padding: 0px 6px;
       height: 32px;
