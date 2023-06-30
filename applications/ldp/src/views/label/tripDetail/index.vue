@@ -272,7 +272,7 @@
                 <span v-if="content_fiftter.status">状态：{{ (scope.row.child_step[item.key] || {}).status_display}}<br></span>
                 <span v-if="content_fiftter.err">错误：
                   <span v-for="(item, index) in (scope.row.child_step[item.key] || {}).label_error">
-                    <el-link  @click="goDetail_ErrorDetai(item)">{{ item.error_type_display ? item.error_type_display : '无' }}</el-link>&nbsp;
+                    <el-link  style="text-decoration: underline; color: blue;"   @click="goDetail_ErrorDetai(item)">{{ item.error_type_display ? item.error_type_display : '无' }}</el-link>&nbsp;
                   </span>
                   <br/>
                 </span>
