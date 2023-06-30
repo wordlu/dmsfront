@@ -25,7 +25,6 @@ const whiteList = ['/login', '/auth-redirect','/SystemSelection'] // no redirect
 const otherList = ['/forget/password','/forget/emil']
 
 router.beforeEach(async(to, from, next) => {
-  console.log(to,'to')
   actions.setGlobalState({url:to.path});
   NProgress.start()
   document.title = getPageTitle(to.meta.title)
@@ -69,6 +68,8 @@ router.beforeEach(async(to, from, next) => {
         });
       } else {
         try {
+          await store.dispatch('icons/getIcons')
+          await store.dispatch('icons/getTags')
           await store.dispatch('operation/getInfo')
           const systemId = Cookies.get('systemId')
           //获取组件信息

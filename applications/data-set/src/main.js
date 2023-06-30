@@ -29,6 +29,7 @@ function render(props) {
     store,
     render: h => h(App)
   }).$mount('#dataSet'); // 这里是挂载到自己的html中  基座会拿到这个挂载后的html 将其插入进去
+  
 }
 
 if (window.__POWERED_BY_QIANKUN__) { // 动态添加publicPath
@@ -44,10 +45,11 @@ export async function bootstrap(props) {
 
 // to do
 export async function mount(props) {
-  const { dmsApi,setting } = props
-  Vue.prototype.$CommandInfoIsVisible = setting //显示隐藏方法共享
-  Vue.prototype.$api = dmsApi //api方法共享
-  render(props)
+  const { dmsApi,setting,icons } = props;
+  Vue.prototype.$icons = icons;
+  Vue.prototype.$CommandInfoIsVisible = setting; //显示隐藏方法共享
+  Vue.prototype.$api = dmsApi; //api方法共享
+  render(props);
 }
 
 export async function unmount(props) {

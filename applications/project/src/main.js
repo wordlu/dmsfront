@@ -1,33 +1,27 @@
-import './public-path';
-import Vue from 'vue'
+import { createApp } from 'vue'
 import App from './App.vue'
 import routers from './router'
-import store from './store'
-import './icons' // icon
+import store from '@/store'
+import '@/icons'  // 导入图标资源
+import SvgIcon from '@/components/SvgIcon/index.vue'// svg component
 
-import ElementUI from 'element-ui';
-import 'element-ui/lib/theme-chalk/index.css';
-Vue.use(ElementUI);
-
-Vue.config.productionTip = false
+import ElementPlus from 'element-plus'
+import '@/styles/element.scss'
+import zhCn from 'element-plus/dist/locale/zh-cn.mjs'
 
 let instance = null
 let router = null
 function render(props) {
+  const { dmsApi, filter } = props
   router = routers
-
-  instance = new Vue({
-    router,
-    store,
-    render: h => h(App)
-  }).$mount('#project'); // 这里是挂载到自己的html中  基座会拿到这个挂载后的html 将其插入进去
+  instance = createApp(App).component('svg-icon', SvgIcon).use(store).use(router).use(ElementPlus, { locale: zhCn })
+  instance.config.globalProperties.$api = dmsApi
+  instance.config.globalProperties.$filter = filter
+  instance.mount('#project')
 }
 
 if (window.__POWERED_BY_QIANKUN__) { // 动态添加publicPath
   __webpack_public_path__ = window.__INJECTED_PUBLIC_PATH_BY_QIANKUN__;
-}
-if (!window.__POWERED_BY_QIANKUN__) { // 默认独立运行
-  render();
 }
 
 export async function bootstrap(props) {
@@ -36,19 +30,18 @@ export async function bootstrap(props) {
 
 // to do
 export async function mount(props) {
-  const { dmsApi,setting } = props
-  Vue.prototype.$CommandInfoIsVisible = setting //显示隐藏方法共享
-  Vue.prototype.$api = dmsApi //api方法共享
+  console.log('加载了')
   render(props)
 }
 
 export async function unmount(props) {
-  instance.$destroy();
-  instance.$el.innerHTML = '';
+  instance.unmount()
+  instance._container.innerHTML = '';
   instance=null;
-  router=null
+  router=null;
 }
 
 export async function update(props) {
   render(props);
+  console.log('执行了 update')
 }

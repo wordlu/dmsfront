@@ -158,10 +158,27 @@ export default {
       }
     },
     openChangePasswordPage(){
-      let routeUrl = this.$router.resolve({
-        path: '/forget/emil'
+      const h = this.$createElement;
+      this.$msgbox({
+        title: '联系商务',
+        message: h('p', null, [
+          h('span', { style: 'color: #5A5E72;fontSize: 14px' }, '请联系亮道商务！')
+        ]),
+        showCancelButton: false,
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        beforeClose: (action, instance, done) => {
+          if (action === 'confirm') {
+            done();
+          } else {
+            done();
+          }
+        }
       })
-      window.open(routeUrl.href, '_blank')
+      // let routeUrl = this.$router.resolve({
+      //   path: '/forget/emil'
+      // })
+      // window.open(routeUrl.href, '_blank')
     },
     async submitForm(formName) {
       let ruleForm = {
@@ -214,6 +231,40 @@ export default {
 </script>
 
 <style lang="scss">
+.el-message-box{
+  width: 480px;
+  // height: 192px;
+  font-size: 14px;
+  box-shadow: 0px 0px 1px rgba(0, 0, 0, 0.04), 0px 4px 8px rgba(0, 0, 0, 0.08);
+  border-radius: 12px!important;
+  .el-message-box__title{
+    font-family: 'Noto Sans SC';
+    font-style: normal;
+    font-weight: 600;
+    font-size: 18px;
+    line-height: 28px;
+    color: #313235;
+  }
+  .el-message-box__btns{
+    padding-top: 16px;
+    .el-button--primary{
+      background-color: #FF7900!important;
+      border-color: #FF7900!important;
+      color: #ffffff!important;
+    }
+    .el-button{
+      background: #F3F4F7;
+      color: #2D2F39;
+    }
+    .el-button:hover{
+      color: #2D2F39;
+      border-color: #DCDFE6;
+    }
+    .el-button--primary:hover{
+      color: #ffffff;
+    }
+  }
+}
 #common{
   width: 100%;
   height: 100%;

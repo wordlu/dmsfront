@@ -9,7 +9,8 @@ let resetTokenExpire = 0
 // create an axios instance
 const service = axios.create({
   withCredentials: true, // send cookies when cross-domain requests
-  timeout: 50000 // request timeout
+  timeout: 50000, // request timeout
+  autoHandleError: true  // 是否自动处理错误弹窗
 });
 
 service.interceptors.request.use(
@@ -27,6 +28,31 @@ service.interceptors.request.use(
   }
 );
 
+const error_types = {
+  Info: { color: 'black', 'text': '信息' },
+  Warning: { color: 'blue', 'text': '警告' },
+  Error: { color: 'red', 'text': '错误' }
+}
+
+export function messagebox_error(error_message) {
+  var error_tbody = error_message.map(item => `<tr>
+      <td style="color: ${error_types[item.type].color}">${error_types[item.type].text}</td>
+      <td style="word-break: break-all;">${item.text}</td>
+    </tr>`).join('');
+  const messages = `<table style="text-align: center;" >
+        <thead style="background-color: #7dafdd">
+          <tr><td width="50px">类型</td><td width="300px">内容</td></tr>
+        </thead>
+        <tbody>${error_tbody}</tbody>
+      </table>`;
+  MessageBox({
+    title: '非常抱歉, 系统发生了错误',
+    message: messages,
+    center: true,
+    dangerouslyUseHTMLString: true,
+    confirmButtonText: '确认',
+  })
+}
 // response interceptor
 service.interceptors.response.use(
   /**
@@ -64,15 +90,15 @@ service.interceptors.response.use(
   },
   error => {
     const res = (error.response || {}).data || {};
-    const message = res.code ? res.message : error.message;
-    console.log(res.code,'res.code')
-    if(error == `Error: Request failed with status code 401`){
-      if(Cookies.get('refresh_token')){
-        store.dispatch('user/resetToken',Cookies.get('refresh_token')).then(() => {
+    // const message = res.code ? res.message : error.message;
+    console.log(res, 'res')
+    if (error == `Error: Request failed with status code 401`) {
+      if (Cookies.get('refresh_token')) {
+        store.dispatch('user/resetToken', Cookies.get('refresh_token')).then(() => {
           console.log('kpi 刷新')
           location.reload()
         })
-      }else{
+      } else {
         MessageBox.alert('登录过期请重新登录', '登录过期', {
           confirmButtonText: '确定',
           callback: action => {
@@ -84,7 +110,16 @@ service.interceptors.response.use(
         });
       }
     }
-    return Promise.reject(res, message)
+    let hasError = true;
+    if (error.config.autoHandleError && res.error_message instanceof Array) {
+      // console.log('error_message', error_message)
+      messagebox_error(res.error_message);
+      hasError = res.error_message.some(item => {
+        return item.type == 'Error';
+      })
+    }
+    res.hasError = hasError;
+    return Promise.reject(res)
   }
 );
 

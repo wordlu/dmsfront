@@ -12,13 +12,13 @@
           <td>开始时间</td>
           <td>{{ project_detail.start_date }}</td>
           <td>统计-总时长</td>
-          <td class="gray-cell">{{ project_detail.total_seconds }}</td>
+          <td class="gray-cell">{{ formattedTime(project_detail.total_seconds) }}</td>
         </tr>
 
         <tr>
           <td>项目ID</td>
-          <td>{{ project_detail.id }}</td>
-          <td>结束</td>
+          <td class="gray-cell">{{ project_detail.id }}</td>
+          <td>结束时间</td>
           <td>{{ project_detail.end_date }}</td>
           <td>统计-总帧数</td>
           <td class="gray-cell">{{ project_detail.total_frames }}</td>
@@ -30,15 +30,14 @@
           <td>负责人</td>
           <td>{{ project_detail.manager_name }}</td>
           <td>统计-总人时</td>
-          <td class="gray-cell">{{ project_detail.total_work_seconds }}</td>
+          <td class="gray-cell">{{ (project_detail.total_work_seconds/3600).toFixed(1) }}</td>
         </tr>
 
         <tr>
           <td>英文目录名</td>
           <td>{{ project_detail.dir_name_en }}</td>
           <td>项目状态</td>
-          <td>{{ project_detail.status_display }}
-            <!-- {{project_detail.status}}/ -->
+          <td :style="'color: ' + status_color[project_detail.status]">{{ project_detail.status_display }}
           </td>
           <td>统计-时间</td>
           <td class="gray-cell">{{ project_detail.statistics_update_time }}</td>
@@ -47,33 +46,33 @@
       <table class="customers">
         <tr>
           <td>批次掩码</td>
-          <td>{{ project_detail.mask }}</td>
+          <td style="color: #ccc" v-html="highlight_string(project_detail.mask)"></td>
         </tr>
       </table>
       <el-button type="success" size="mini" @click="edit()">编辑</el-button>
-      <el-button type="success" size="mini" @click="">重新统计</el-button>
+      <el-button type="success" size="mini" @click="statistics()">重新统计</el-button>
     </el-card>
     <el-card class="box-card" style="margin-bottom:5px">
       <el-button type="primary" size="mini" @click="add_databatches()">新建批次</el-button>
       <el-button type="primary" size="mini" @click="ex_patch()">导出批次csv</el-button>
-      <el-button type="primary" size="mini" @click="exportTrip()">重新统计Trips.csv</el-button>
-      <el-button type="primary" size="mini" @click="">导出文件csv</el-button>
+      <el-button type="primary" size="mini" @click="exportTrip()">导出Trips.csv</el-button>
+      <el-button type="primary" size="mini" @click="exportFile()">导出文件csv</el-button>
       <div style="margin-bottom:5px"></div>
       <!-- 表格 -->
-      <el-table ref="multipleTable" :data="tableData" tooltip-effect="dark" border style="width: 100%">
+      <el-table ref="multipleTable" :data="tableData" tooltip-effect="dark" border style="width: 100%" @selection-change="handleSelectionChange">
         <!-- 是否选中 -->
-        <!-- <el-table-column type="selection" width="55">
-        </el-table-column> -->
+        <el-table-column type="selection" width="55">
+        </el-table-column>
 
         <!-- <el-table-column label="项目编号" width="120">
           <template slot-scope="scope">{{ scope.row.project_number }}</template>
         </el-table-column> -->
-        <el-table-column prop="project_number" label="ID" width="120">
+        <el-table-column prop="project_number" label="ID" width="120" align="center">
           <template slot-scope="scope">
             <span @click="goDetail(scope.row)"><el-button type="text">{{ scope.row.id }}</el-button></span>
           </template>
         </el-table-column>
-        <el-table-column label="批次短名">
+        <el-table-column label="批次短名" header-align="center">
           <template slot-scope="scope">
             <!-- {{ scope.row.mask_short_name }} -->
             <span v-for="(item, index) in scope.row.mask_short_name">
@@ -82,48 +81,41 @@
             </span>
           </template>
         </el-table-column>
-        <el-table-column label="批次状态">
+        <el-table-column label="批次状态" align="center">
           <template slot-scope="scope">
-
-            <span v-if="scope.row.status == 'Created'" style="color: blue;"> {{ scope.row.status_display }}</span>
-            <span v-if="scope.row.status == 'Processing'" style="color: orange;"> {{ scope.row.status_display }}</span>
-            <span v-if="scope.row.status == 'Finished'" style="color: green"> {{ scope.row.status_display }}</span>
-            <span v-if="scope.row.status == 'Error'" style="color: red;"> {{ scope.row.status_display }}</span>
-            <span v-if="scope.row.status == 'Canceled'" style="color: gary;"> {{ scope.row.status_display }}</span>
-            <span v-if="scope.row.status == 'Refuse'" style="color: gary;"> {{ scope.row.status_display }}</span>
-
+            <span :style="'color: ' + status_color[scope.row.status]"> {{ scope.row.status_display }}</span>
           </template>
         </el-table-column>
-        <el-table-column label="接收日期">
+        <el-table-column label="接收日期" align="center">
           <template slot-scope="scope">
             {{ scope.row.contracted_receive_date }}
 
           </template>
         </el-table-column>
-        <el-table-column label="交付日期">
+        <el-table-column label="交付日期" align="center">
           <template slot-scope="scope">
             {{ scope.row.contracted_delivery_date }}
           </template>
         </el-table-column>
-        <el-table-column label="数据时长">
+        <el-table-column label="数据时长" header-align="center" align="right">
           <template slot-scope="scope">
-            {{ scope.row.total_seconds }}
+            {{ formattedTime(scope.row.total_seconds) }}
           </template>
         </el-table-column>
-        <el-table-column label="数据帧数">
+        <el-table-column label="数据帧数" align="center">
           <template slot-scope="scope">
             {{ scope.row.total_frames }}
           </template>
         </el-table-column>
-        <el-table-column label="总人数">
+        <el-table-column label="总人数" align="center">
           <template slot-scope="scope">
             {{ scope.row.total_work_count }}
 
           </template>
         </el-table-column>
-        <el-table-column label="总人时">
+        <el-table-column label="总人时" align="center">
           <template slot-scope="scope">
-            {{ scope.row.total_work_seconds }}
+            {{ (scope.row.total_work_seconds/3600).toFixed(1) }}
           </template>
         </el-table-column>
 
@@ -137,7 +129,7 @@
 
           <el-form-item label="客户" prop="customer">
             <el-select v-model="ruleForm.customer" style="width:480px">
-              <el-option v-for="item in customersData" :label="item.short_name" :value="item.id"> </el-option>
+              <el-option v-for="item in customersData" :label="item.name" :value="item.id"> </el-option>
             </el-select>
           </el-form-item>
 
@@ -192,7 +184,7 @@
             <el-input v-model="ruleForm.dir_name_en"></el-input>
           </el-form-item>
           <el-form-item label="批次掩码" prop="mask">
-            <el-input v-model="ruleForm.mask"></el-input>
+            <el-input v-model="ruleForm.mask" placeholder="{}/{}_{}={d}_{d}_{h}_{h}"></el-input>
           </el-form-item>
 
         </el-form>
@@ -210,7 +202,7 @@
 
 <script>
 // import labelingTable from './components/labelingTable.vue'
-import { customers, projects, databatches, post_databatches,projects_update ,get_user,downLoad_batch,downLoad_Trips} from '@/api/labeling_ldp'
+import { customers, projects, databatches, post_databatches,projects_update ,get_user,downLoad_batch,downLoad_Trips, statistics_project,downLoad_Files } from '@/api/labeling_ldp'
 import { saveAs } from 'file-saver';
 
 export default {
@@ -222,6 +214,15 @@ export default {
   },
   data() {
     return {
+      // 状态颜色
+      status_color: {
+        Created: 'blue',
+        Processing: 'orange',
+        Finished: 'green',
+        Error: 'red',
+        Canceled: 'gray',
+        Refuse: 'gray',
+      },
       // 编辑模块
       createTask: {
         dialogVisible: false,//新建
@@ -233,7 +234,9 @@ export default {
       project_detail: {},
       tableData: [],
       customersData:[],
-      user_options:[]
+      user_options: [],
+      multipleSelection: [],
+      data_batches_id_list: []
     }
   },
   computed: {
@@ -265,9 +268,6 @@ export default {
 
     this.searchUser()
 
-
-
-
   },
   methods: {
     // 当前时间
@@ -284,13 +284,69 @@ export default {
       console.log(formattedTime);
       return formattedTime
     },
+    // 高亮部分字符
+    highlight_string(source_text) {
+      if (!source_text) {
+        return source_text
+      }
+      source_text = source_text.replace(/</g, '&lt;'); // 防止xss攻击
+      source_text = source_text.replace(/\{h\}/g, `<span style='color:red;'>{h}</span>`);
+      source_text = source_text.replace(/\{d\}/g, `<span style='color:#000;'>{d}</span>`);
+      // console.log('source_text', source_text)
+      return source_text;
+    },
+    // 秒转化时间
+    formattedTime(seconds) {
+      const days = Math.floor(seconds / (24 * 60 * 60));
+      const hours = Math.floor((seconds % (24 * 60 * 60)) / (60 * 60));
+      const minutes = Math.floor((seconds % (60 * 60)) / 60);
+      const remainingSeconds = seconds % 60;
+      if (days >= 1) {
+        return `${days}天 ${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${remainingSeconds.toString().padStart(2, '0')}`;
+      } else {
+        return `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${remainingSeconds.toString().padStart(2, '0')}`;
+      }
+    },
+    //重新统计
+    statistics() {
+      statistics_project(this.project_detail.id).then(res => {
+        this.$message({
+          message: '后台正在重新统计,大约10分钟后刷新查看',
+          type: 'success'
+        });
+      }).catch(err => {
+        // console.log(err)
+        // this.$message({
+        //   message: err.error_message,
+        //   type: 'error'
+        // });
+      })
+    },
+    handleSelectionChange(val) {
+      this.multipleSelection = val;
+      this.data_batches_id_list = [];
+      this.multipleSelection.forEach(item => {
+        if (item.id) {
+          this.data_batches_id_list.push(item.id)
+        }
+      });
+      // console.log(this.multipleSelection);
+    },
     // 导出批次
-    ex_patch(){
+    ex_patch() {
+      if (this.data_batches_id_list.length < 1) {
+        this.$message({
+          message: '请选中批次',
+          type: 'warning'
+        });
+        return
+      }
+
       let params={
         'sort':'-id',
         'format':'xlsx',
-        'project':this.project_detail.id,
-
+        'project': this.project_detail.id,
+        'id_in': this.data_batches_id_list.join(',')
       }
       downLoad_batch(params)
       .then((response) => {
@@ -302,16 +358,45 @@ export default {
 
     },
     //导出trip
-    exportTrip(){
-
+    exportTrip() {
+      if (this.data_batches_id_list.length < 1) {
+        this.$message({
+          message: '请选中批次',
+          type: 'warning'
+        });
+        return
+      }
       let params={
           'project':this.project_detail.id,
-          // 'step':this.change_buzou,
-          // 'step_status':this.change_status
+          'data_batches_in': this.data_batches_id_list.join(','),
           'format':'xlsx'
         }
 
       downLoad_Trips(params)
+      .then((response) => {
+        console.log(response,'blob');
+        const filename = 'trip-'+this.getTimeValue()+'-.xlsx'; // 保存文件的名称
+        saveAs(response, filename); // 使用file-saver库保存文件
+      })
+      .catch((error) => {
+        console.error('下载失败', error);
+      });
+    },
+    exportFile() {
+      if (this.data_batches_id_list.length < 1) {
+        this.$message({
+          message: '请选中批次',
+          type: 'warning'
+        });
+        return
+      }
+      let params={
+          // 'project':this.project_detail.id,
+          'data_batches_ids': this.data_batches_id_list.join(','),
+          // 'format':'xlsx'
+        }
+
+        downLoad_Files(params)
       .then((response) => {
         console.log(response,'blob');
         const filename = 'trip-'+this.getTimeValue()+'-.xlsx'; // 保存文件的名称
@@ -345,7 +430,7 @@ export default {
     edit() {
       // 编辑  写入数据
       this.createTask.dialogVisible = true
-      this.ruleForm = this.project_detail
+      this.ruleForm = JSON.parse(JSON.stringify(this.project_detail))
     },
     // 编辑模块
     submitForm(formName) {

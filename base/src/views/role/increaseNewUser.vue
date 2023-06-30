@@ -7,7 +7,7 @@
       :before-close="handleClose">
       <span>
         <div class="search_from">
-          <span>
+          <span class="search_item">
               <!-- <label>{{$t('company')}}：</label> -->
               <label>公司：</label>
               <el-select v-model="searchFrom.company_id" size="mini" @change="searchList_company_id" clearable @clear="delete searchFrom.company_id; searchList()" placeholder="全部">
@@ -25,7 +25,7 @@
               clearable>
             </el-input>
           </span>
-          <span>
+          <span class="search_item">
             <label>用户组：</label>
             <el-select v-model="searchFrom.group" size="mini" @change="getRoleItemList" clearable @clear="delete searchFrom.group;getusersList()" placeholder="全部">
               <el-option

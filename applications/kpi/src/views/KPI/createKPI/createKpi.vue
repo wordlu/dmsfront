@@ -78,13 +78,6 @@
             </el-input>
           </el-form-item>
           </div>
-          <div v-if="radio2screening == 'pole_range'">
-            <el-form-item :label="$store.getters.language === 'zh'?'灯杆x':'Pole x'" prop="pole_range"  :required="radio2screening == 'pole_range'?true:false">
-              <el-checkbox-group v-model="ruleForm.pole_range"  :min="1">
-                <el-checkbox v-for='item in pole_range_pole_ranges' :label="item" :key="item">{{item.name}}</el-checkbox>
-              </el-checkbox-group>
-            </el-form-item>
-          </div>
           <div v-if="radio2screening == 'rectangle'">
             <!-- 矩形 -->
             <el-form-item :label="$store.getters.language === 'zh'?'中心点坐标':'Center point coordinates'" prop="rectangle.center"   >
@@ -95,6 +88,13 @@
             </el-form-item>
             <el-form-item :label="$store.getters.language === 'zh'?'宽（米）':'width (m)'" prop="rectangle.width" >
               <el-input placeholder="0" style="width:300px" v-model="ruleForm.rectangle.width" size="mini"></el-input>
+            </el-form-item>
+          </div>
+          <div v-if="radio2screening == 'pole_range'">
+            <el-form-item :label="$store.getters.language === 'zh'?'灯杆x':'Pole x'" prop="pole_range"  :required="radio2screening == 'pole_range'?true:false">
+              <el-checkbox-group v-model="ruleForm.pole_range"  :min="1">
+                <el-checkbox v-for='item in pole_range_pole_ranges' :label="item" :key="item">{{item.name}}</el-checkbox>
+              </el-checkbox-group>
             </el-form-item>
           </div>
           <div v-if="radio2screening == 'circle'">

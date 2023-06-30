@@ -1,0 +1,231 @@
+<template>
+  <div id="dataSetList">
+    <!-- 头部 -->
+    <div class="header">
+      <div class="title">
+        <div class="Grey-Background-box">
+          <img src="/icon/default/标签库图标.svg" style="width: 40px;height: 40px;" alt="">
+        </div>
+        <span>标签库</span>
+      </div>
+      <div class="btn-add">
+        <el-button type="primary" @click="openAddDataDom">
+          <el-icon style="margin-right: 4px;"><Plus /></el-icon>
+          新增标签
+        </el-button>
+      </div>
+    </div>
+    <!-- 筛选 -->
+    <div class="search">
+      <div class="search-input">
+        <el-input
+          placeholder="搜索标签名称"
+          style="height:40px;width:320px"
+          clearable
+          v-model="search.input">
+        </el-input>
+        <!-- <div class="vertical"></div> -->
+      </div>
+    </div>
+
+    <!-- 列表 -->
+    <div class="table_list">
+      <tagTable :reList="reList" :search="search" @showDetailClick="showDetailClick" />
+    </div>
+  </div>
+</template>
+
+<script>
+
+import tagTable from '@/components/tagTable/index.vue'
+import { h, ref } from 'vue'
+import { ElMessageBox, ElSwitch } from 'element-plus'
+
+export default {
+  components:{
+    tagTable
+  },
+  data(){
+    return{
+      search:{
+        input:''
+      },
+      showFilterContent:false,
+      oneClearTag:{},
+      addDataProps:{
+        dialogVisible:false
+      },
+      reList:0,
+      showDetailVisible: false,
+      activeRow: null
+    }
+  },
+  methods:{
+    openAddDataDom(){
+      ElMessageBox({
+        title: '联系客服',
+        message: h('p', null, [
+          h('span', { style: 'color: #5A5E72;fontSize: 14px' }, 'The human experience is far larger and richer than just running around and busy to the limit  '),
+          h('span', { style: 'color: #FF7900' }, '000-000 0000')
+        ]),
+        showCancelButton: true,
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        beforeClose: (action, instance, done) => {
+          if (action === 'confirm') {
+            // instance.confirmButtonLoading = true;
+            // instance.confirmButtonText = '执行中...';
+            // setTimeout(() => {
+              done();
+            //   setTimeout(() => {
+            //     instance.confirmButtonLoading = false;
+            //   }, 300);
+            // }, 300);
+          } else {
+            done();
+          }
+        }
+      }).then(action => {
+        
+      }).catch(()=>{
+        
+      })
+    },
+    closeAddDataDom(){
+      this.reList ++;
+      this.addDataProps.dialogVisible = false
+    },
+    setAllTags(tags){
+      this.iconsall = tags
+    },
+    setShowFilterContent(bool){
+      this.showFilterContent = bool
+    },
+    clearTag(item){
+      this.oneClearTag = {}
+      this.oneClearTag = item
+    },
+    reFilter(){
+      this.search.icons = []
+    },
+    showDetailClick(row) {
+      this.showDetailVisible = true
+      this.activeRow = row
+    },
+    closeShowDetailDialog() {
+      this.showDetailVisible = false
+    }
+  }
+}
+</script>
+
+<style lang="scss">
+.el-message-box{
+  width: 480px;
+  height: 192px;
+  font-size: 14px;
+  box-shadow: 0px 0px 1px rgba(0, 0, 0, 0.04), 0px 4px 8px rgba(0, 0, 0, 0.08);
+  border-radius: 12px!important;
+  .el-message-box__title{
+    font-family: 'Noto Sans SC';
+    font-style: normal;
+    font-weight: 600;
+    font-size: 18px;
+    line-height: 28px;
+    color: #313235;
+  }
+  .el-message-box__btns{
+    padding-top: 16px;
+    .el-button--primary{
+      background-color: #FF7900!important;
+      border-color: #FF7900!important;
+      color: #ffffff!important;
+    }
+    .el-button{
+      background: #F3F4F7;
+      color: #2D2F39;
+    }
+    .el-button:hover{
+      color: #2D2F39;
+      border-color: #DCDFE6;
+    }
+    .el-button--primary:hover{
+      color: #ffffff;
+    }
+  }
+}
+
+
+#dataSetList{
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  padding: 0 24px;
+  // 头部
+  .header{
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    .btn-add{
+      .el-button--primary{
+        background: #FF7900;
+        border-color: #FF7900;
+        border-radius: 8px;
+      }
+    }
+    .title{
+      display: flex;
+      align-items: center;
+      .Grey-Background-box{
+        width: 40px;
+        height: 40px;
+        background: #F3F4F7;
+        border-radius: 8px;
+      }
+      span{
+        /* Header/text-3xl/I-EL-Medium */
+        font-family: 'Poppins';
+        font-style: normal;
+        font-weight: 600;
+        font-size: 28px;
+        line-height: 40px;
+        /* identical to box height, or 143% */
+        /* 01 Netural/N700 */
+        color: #2D2F39;
+        margin-left: 12px;
+      }
+    }
+  }
+  // 搜索
+  .search{
+    width: 100%;
+    padding: 12px;
+    margin-top: 40px;
+    background: #F9F9FB;
+    border-radius: 12px;
+    display: flex;
+    .search-input{
+      width: 332px;
+      padding-right: 12px;
+      position: relative;
+      .vertical{
+        width: 2px;
+        height: 28px;
+        background: #E1E3EB;
+        border-radius: 99px;
+        position: absolute;
+        top: 50%;
+        margin-top: -14px;
+        right: -1px;
+      }
+    }
+  }
+  .tags{
+    margin-left: 8px;
+  }
+  .table_list{
+    height: calc(100% - 144px);
+  }
+}
+</style>

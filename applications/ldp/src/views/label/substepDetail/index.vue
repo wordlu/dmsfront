@@ -6,30 +6,30 @@
 			</div>
 
 			<!-- <el-divider class="custom-divider"></el-divider> -->
-			<table class="customers">
+			<table id="base-info" class="customers">
 
 				<tr>
 					<td>客户</td>
-					<td>
-						{{subData.customer_short_name}}
+					<td class="gray-cell">
+						{{subData.customer_name}}
 					</td>
 					<td>步骤ID</td>
-					<td>
+					<td class="gray-cell">
 						{{subData.id}}
 					</td>
-					<td>下发时间</td>
-					<td>
-            {{subData.create_time}}
+					<td>下发日期</td>
+					<td class="gray-cell">
+            {{subData.issued_date }}
 					</td>
 				</tr>
 
         <tr>
 					<td>项目</td>
-					<td>
+					<td class="gray-cell">
 						{{subData.project_name}}
 					</td>
 					<td>小步骤</td>
-					<td>
+					<td class="gray-cell">
 						{{subData.child_step_name_display}}
 					</td>
 					<td>认领日期</td>
@@ -39,12 +39,12 @@
 				</tr>
         <tr>
 					<td>批次</td>
-					<td>
+					<td class="gray-cell">
 						{{subData.data_batches}}
 					</td>
-					<td>编辑人</td>
+					<td>负责人</td>
 					<td>
-						{{subData.creator_name}}
+						{{subData.manager_name}}
 					</td>
 					<td>结束日期</td>
 					<td>
@@ -53,7 +53,7 @@
 				</tr>
         <tr>
 					<td>Trip</td>
-					<td>
+					<td class="gray-cell">
 
             <span v-for="(item, index) in subData.trip_name">
               <span v-if="item.type == 'h'" style="color: red;">{{ item.word }}</span>
@@ -62,17 +62,17 @@
 						<!-- {{subData.trip_name}} -->
 					</td>
 					<td>状态</td>
-					<td>
-						{{subData.status}}
+  					<td :style="subData.status_font_color ? ('color: ' + subData.status_font_color) : ''">
+						{{subData.status_display}}
 					</td>
 					<td>时长-小时</td>
-					<td>
-            {{subData.total_seconds}}
+					<td class="gray-cell">
+            {{(subData.total_seconds/3600).toFixed(1)}}
 					</td>
 				</tr>
         <tr>
 					<td>大步骤</td>
-					<td>
+					<td class="gray-cell">
 						{{subData.step_name_display}}
 					</td>
 					<td>返工次数</td>
@@ -88,54 +88,102 @@
 
 			</table>
 
-			<table class="customers">
-
+			<table id="path-info" class="customers">
+        <thead>
+          <tr>
+            <td></td>
+            <td>区域</td>
+            <td>地址</td>
+            <td>状态</td>
+          </tr>
+        </thead>
 				<tr>
 					<td>原始文件短名</td>
-					<td>
-						<!-- {{subData.raw_file_name}} -->
+          <td>{{ subData.raw_file_zone_name }}</td>
+					<td class="align-left">
             <span v-for="(item, index) in subData.raw_file_name">
               <span v-if="item.type == 'h'" style="color: red;">{{ item.word }}</span>
               <span v-else>{{ item.word }}</span>
             </span>
 					</td>
+          <td class="gray-cell">
+            <span :style="subData.raw_file_exists ? '' : 'color: red;'">
+              {{ subData.raw_file_exists ? '存在' : '不存在' }}
+            </span>
+            <span v-if="subData.raw_file_exists">
+              {{ formatBytes(subData.raw_file_size_kb, 1) }}
+            </span>
+          </td>
 				</tr>
 				<tr>
 					<td>下发目录</td>
-					<td>
-						{{subData.customer_short_name}}
+          <td>{{ subData.issued_dir_zone_name }}</td>
+					<td class="align-left">
+						{{subData.issued_dir }}
 					</td>
+          <td class="gray-cell">
+            <span :style="subData.issued_dir_exists ? '' : 'color: red;'">
+              {{ subData.issued_dir_exists ? '存在' : '不存在' }}
+            </span>
+          </td>
 				</tr>
-				<tr>
-					<td>输入文件-路径</td>
-					<td>
-						{{subData.input_file}}
+				<tr v-for="(file_item, file_index) in subData.input_files_list" :key="'输入文件' + file_item.id">
+					<td>输入文件{{ file_index +1 }}-路径</td>
+          <td>{{ file_item.zone__name }}</td>
+					<td class="align-left">
+            <span v-for="(item, index) in file_item.short_name">
+              <span v-if="item.type == 'h'" style="color: red;">{{ item.word }}</span>
+              <span v-else>{{ item.word }}</span>
+            </span>
 					</td>
+          <td class="gray-cell">
+            <span :style="file_item.is_exists ? '' : 'color: red;'">
+              {{ file_item.is_exists? '存在':'不存在' }}
+            </span>
+            <span v-if="file_item.is_exists">
+              {{ formatBytes(file_item.size_kb, 1) }}
+            </span>
+          </td>
 				</tr>
-				<tr>
-					<td>输出文件-路径</td>
-					<td>
-						{{subData.output_file}}
-					</td>
-				</tr>
+
+        <tr v-for="(file_item, file_index) in subData.output_files_list" :key="'输出文件' + file_item.id">
+          <td>输出文件{{ file_index + 1 }}-路径</td>
+          <td>{{ file_item.zone__name }}</td>
+          <td class="align-left">
+            <span v-for="(item, index) in file_item.short_name">
+              <span v-if="item.type == 'h'" style="color: red;">{{ item.word }}</span>
+              <span v-else>{{ item.word }}</span>
+            </span>
+          </td>
+          <td class="gray-cell">
+            <span :style="file_item.is_exists ? '' : 'color: red;'">
+              {{ file_item.is_exists ? '存在' : '不存在' }}
+            </span>
+            <span v-if="file_item.is_exists">
+              {{ formatBytes(file_item.size_kb, 1) }}
+            </span>
+          </td>
+        </tr>
 				<tr>
 					<td>Jira链接</td>
-					<td>
+          <td class="gray-cell">-</td>
+					<td class="align-left">
 						{{subData.jira_link}}
 					</td>
+          <td class="gray-cell">-</td>
 				</tr>
 
 			</table>
 
 			<el-button type="success" size="mini" @click="edit()">编辑</el-button>
-			<el-button type="success" size="mini" @click="">重新统计</el-button>
+			<el-button type="success" size="mini" @click="statistics()">重新统计</el-button>
 		</el-card>
 
     <el-card class="box-card" style="margin-bottom:5px">
 			<div slot="header" style="color:#303313;font-size:14px">
         小步骤错误列表
 			</div>
-      <el-button type="success" size="mini" @click="">新建错误</el-button>
+      <el-button type="success" size="mini" @click="addErr()">新建错误</el-button>
         <!-- 表格 -->
         <el-table ref="multipleTable" :data="errListData" tooltip-effect="dark" border style="width: 100%">
         <!-- 是否选中 -->
@@ -145,41 +193,39 @@
         <!-- <el-table-column label="项目编号" width="120">
           <template slot-scope="scope">{{ scope.row.project_number }}</template>
         </el-table-column> -->
-        <el-table-column prop="project_number" label="错误类型" width="120">
+        <el-table-column prop="project_number" label="错误类型" width="120" align="center">
           <template slot-scope="scope">
-            <span @click="goDetail(scope.row)"><el-button type="text">{{ scope.row.error_type }}</el-button></span>
+            <span style="text-decoration: underline; color: blue;"   @click="goDetail(scope.row)"><span type="text">{{ scope.row.error_type_display?scope.row.error_type_display:'无' }}</span></span>
           </template>
         </el-table-column>
-        <el-table-column label="错误状态">
+        <el-table-column label="错误状态" align="center">
           <template slot-scope="scope">
-            {{ scope.row.status_display }}
-            <!-- {{ scope.row.status }} -->
-
-            <!-- <span v-for="(item, index) in scope.row.mask_short_name">
-              <span v-if="item.type == 'h'" style="color: red;">{{ item.word }}</span>
-              <span v-else>{{ item.word }}</span>
-            </span> -->
+            <span v-if="scope.row.status == 'Created'" style="color: blue;"> {{ scope.row.status_display }}</span>
+            <span v-if="scope.row.status == 'Processing'" style="color: orange;"> {{ scope.row.status_display }}</span>
+            <span v-if="scope.row.status == 'Finished'" style="color: green"> {{ scope.row.status_display }}</span>
+            <span v-if="scope.row.status == 'Error'" style="color: red;"> {{ scope.row.status_display }}</span>
+            <span v-if="scope.row.status == 'Canceled'" style="color: gray;"> {{ scope.row.status_display }}</span>
+            <span v-if="scope.row.status == 'Refuse'" style="color: gray;"> {{ scope.row.status_display }}</span>
           </template>
         </el-table-column>
-        <el-table-column label="错误截图">
+        <el-table-column label="错误截图" align="center">
           <template slot-scope="scope">
-
-            <a :href="scope.row.error_img_url" target="_blank">{{ scope.row.error_img_url }}</a>
-
+            <el-link  style="text-decoration: underline"   v-if="scope.row.access_url" type="primary" :href="scope.row.access_url" target="_blank">URL</el-link>
+            <span v-if="!scope.row.access_url" style="color: red;">无</span>
           </template>
         </el-table-column>
-        <el-table-column label="报错人">
+        <el-table-column label="报错人" align="center">
           <template slot-scope="scope">
             {{ scope.row.creater_name }}
 
           </template>
         </el-table-column>
-        <el-table-column label="修改次数">
+        <el-table-column label="修改次数" align="center">
           <template slot-scope="scope">
             {{ scope.row.modify_count }}
           </template>
         </el-table-column>
-        <el-table-column label="描述">
+        <el-table-column label="描述" align="center">
           <template slot-scope="scope">
             {{ scope.row.remark }}
           </template>
@@ -192,19 +238,25 @@
         <el-form :model=" ruleForm "  ref="ruleForm" label-width="140px" class="demo-ruleForm"
             style="width: 600px">
 
-            <!-- <el-form-item label="小步骤" >
-              <el-input v-model=" ruleForm.trip_mask "></el-input>
-            </el-form-item> -->
-
-            <el-form-item label="认领日期" >
-              <el-input v-model=" ruleForm.claim_time "></el-input>
+            <el-form-item label="认领时间" >
+              <el-date-picker
+                v-model="ruleForm.claim_time"
+                type="datetime"
+                placeholder="认领时间"
+                value-format="yyyy-MM-dd HH:mm:ss">
+              </el-date-picker>
             </el-form-item>
-            <el-form-item label="结束日期" >
-              <el-input v-model=" ruleForm.current_end_time "></el-input>
+            <el-form-item label="结束时间" >
+              <el-date-picker
+                v-model="ruleForm.current_end_time"
+                type="datetime"
+                placeholder="结束时间"
+                value-format="yyyy-MM-dd HH:mm:ss">
+              </el-date-picker>
             </el-form-item>
-            <el-form-item label="编辑人">
+            <el-form-item label="负责人">
                 <el-select
-                  v-model=" ruleForm.creater_id "
+                  v-model=" ruleForm.manager_id "
                   filterable
                   remote
                   placeholder="请输入邮箱"
@@ -218,7 +270,18 @@
                 </el-select>
               </el-form-item>
             <el-form-item label="状态" >
-              <el-input v-model=" ruleForm.status "></el-input>
+              <!-- <el-input v-model=" ruleForm.status "></el-input> -->
+
+              <el-select
+                  v-model=" ruleForm.status "
+                  >
+                  <el-option
+                    v-for="  item   in   ruleForm.status_list "
+                    :key=" item.value "
+                    :label=" item.display "
+                    :value=" item.value ">
+                  </el-option>
+                </el-select>
             </el-form-item>
             <el-form-item label="返工次数" >
               <el-input v-model=" ruleForm.rework_nums "></el-input>
@@ -228,22 +291,50 @@
             </el-form-item>
             <!-- 下部 -->
             <el-form-item label="原始文件短名" >
-              <el-input v-model=" ruleForm.raw_file_name "></el-input>
+              <el-select v-model="ruleForm.file_id">
+                  <el-option
+                    v-for="item in trip_raw_files"
+                    :key="item.id"
+                    :label="item.short_name"
+                    :value="item.id">
+                  </el-option>
+                </el-select>
             </el-form-item>
+
             <el-form-item label="下发目录" >
-              <el-input v-model=" ruleForm.customer_short_name "></el-input>
+              <el-input v-model=" ruleForm.issued_dir "></el-input>
             </el-form-item>
-            <el-form-item label="输入文件-路径" >
-              <el-input v-model=" ruleForm.input_file "></el-input>
+            <el-form-item v-for="(file_item, file_index) in ruleForm.input_files_list" :key="'输入文件' + file_item.id" :label="'输入文件' + (file_index+1) + '-路径'" >
+              <el-col :span="6">
+                <el-select v-model="file_item.zone_id" placeholder="请选择域">
+                  <el-option
+                    v-for="item in agent_zones"
+                    :key="item.id"
+                    :label="item.name"
+                    :value="item.id">
+                  </el-option>
+                </el-select>
+                <!-- <el-input v-model="file_item.zone__name"></el-input> -->
+              </el-col>
+              <el-col :span="18"><el-input v-model="file_item.path" placeholder="请输入文件路径"></el-input></el-col>
             </el-form-item>
-            <el-form-item label="输出文件-路径" >
-              <el-input v-model=" ruleForm.output_file "></el-input>
+            <el-form-item v-for="(file_item, file_index) in ruleForm.output_files_list" :key="'输出文件' + file_item.id" :label="'输出文件' + (file_index + 1) + '-路径'" >
+              <el-col :span="6">
+                <el-select v-model="file_item.zone_id" placeholder="请选择域">
+                  <el-option
+                    v-for="item in agent_zones"
+                    :key="item.id"
+                    :label="item.name"
+                    :value="item.id">
+                  </el-option>
+                </el-select>
+                <!-- <el-input v-model="file_item.zone__name"></el-input> -->
+              </el-col>
+              <el-col :span="18"><el-input v-model="file_item.path" placeholder="请输出文件路径"></el-input></el-col>
             </el-form-item>
             <el-form-item label="Jira链接" >
               <el-input v-model=" ruleForm.jira_link "></el-input>
             </el-form-item>
-
-
 
         </el-form>
         <!-- 表单结束 -->
@@ -262,7 +353,11 @@ import {
 	child_step_file,
   label_error_List,
   get_user,
-  put_child_step
+  put_child_step,
+  add_label_error,
+  statistics_child_step,
+  trip_raw_file_list,
+  agent_zone_list
 } from "@/api/labeling_ldp.js";
 
 export default {
@@ -282,8 +377,10 @@ export default {
       ruleForm: {
         // customer:'',
       },
-      user_options:[],
-
+      user_options: [],
+      // 原始文件列表
+      trip_raw_files: [],
+      agent_zones: []
 
     };
 	},
@@ -297,13 +394,37 @@ export default {
 			console.log(val, "val");
 		},
 	},
-	created() {
+  created() {
     this.getChildStepFile()
+    this.get_agent_zone_list()
 
     this.searchUser()
 
   },
-	methods: {
+  methods: {
+    // 自适应文件大小单位
+    formatBytes(file_size, float_len = 2) {
+      // file_size单位为kb
+      if (!file_size) return "0KB";
+      const size_list = ["KB", "MB", "GB", "TB", "PB", "EB", "ZB", "YB"];
+      let size_pos = Math.floor(Math.log(file_size) / Math.log(1024));
+      return parseFloat((file_size / Math.pow(1024, size_pos)).toFixed(float_len)) + size_list[size_pos];
+    },
+    //重新统计
+    statistics() {
+      statistics_child_step(this.$route.params.id).then(res => {
+        this.$message({
+          message: '后台正在重新统计,大约1分钟后刷新查看',
+          type: 'success'
+        });
+      }).catch(err => {
+        // console.log(err)
+        // this.$message({
+        //   message: err.error_message,
+        //   type: 'error'
+        // });
+      })
+    },
     // modification_child_step(){
     //   // this.ruleForm.
 
@@ -314,6 +435,16 @@ export default {
     //     console.log(err)
     //   })
     // },
+
+    addErr(){
+      add_label_error({'child_step_file':this.subData.id}).then(res => {
+        console.log(res,'user');
+        this.goDetail(res)
+
+      }).catch(err => {
+        console.log(err)
+      })
+    },
     searchUser(email){
       get_user({'email':email}).then(res => {
         console.log(res,'user');
@@ -326,11 +457,7 @@ export default {
     edit() {
       // 编辑  写入数据
       this.createTask.dialogVisible = true
-      this.ruleForm = this.subData;
-
-
-
-
+      this.ruleForm = JSON.parse(JSON.stringify(this.subData));
     },
     cancelsub(){
       this.createTask.dialogVisible = false
@@ -371,13 +498,25 @@ export default {
     },
     getChildStepFile(){
       // 当前写死 todo 需要从trip详情获取id--------------
-      child_step_file({id:this.$route.params.id}).then(res=>{
+      let child_step_file_id = this.$route.params.id;
+      this.get_trip_raw_file_list(child_step_file_id);
+      child_step_file({id: child_step_file_id }).then(res=>{
         console.log(res);
         this.subData = res
         if (this.subData.id) {
           this.getErrList(this.subData.id)
         }
 
+      }).catch(err=>{
+        console.log();
+        if (err.detail =="list index out of range") {
+          this.$message('当前id无数据');
+          // setTimeout(() => {
+
+          //   history.back();
+          // }, 3000);
+
+        }
       })
     },
     getErrList(id){
@@ -401,6 +540,30 @@ export default {
       // this.$router.push({ path: '/batchDetail/'+row.id })
     },
 
+    // 获取可选的原始文件下拉列表
+    get_trip_raw_file_list(child_step_file_id) {
+      trip_raw_file_list({'child_step_file_id': child_step_file_id }).then(res => {
+        console.log(res, 'trip_raw_file_list');
+        this.trip_raw_files = res.results.map(item => {
+          return {
+            'id': item.id, 'short_name': item.short_name.map(c => {
+              return c.word
+            }).join('')
+          }
+        })
+      }).catch(err => {
+        console.log(err)
+      })
+    },
+    // 获取所有空间域下拉列表
+    get_agent_zone_list() {
+      agent_zone_list().then(res => {
+        console.log(res, 'agent_zone_list');
+        this.agent_zones = res.results;
+      }).catch(err => {
+        console.log(err)
+      })
+    }
   },
 };
 </script>
@@ -510,7 +673,16 @@ td {
 	font-size: 13px;
 }
 
-td:nth-child(odd) {
+#base-info td:nth-child(odd) {
+	background: rgba(137, 207, 240, 0.6);
+	text-align: center;
+}
+
+#path-info td:nth-child(1) {
+	background: rgba(137, 207, 240, 0.6);
+	text-align: center;
+}
+#path-info thead td:nth-child(n+1) {
 	background: rgba(137, 207, 240, 0.6);
 	text-align: center;
 }

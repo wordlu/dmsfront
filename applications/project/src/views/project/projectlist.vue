@@ -22,7 +22,7 @@
           </div>
           <!-- 操作按钮 -->
           <div class="right">
-            <svg-icon icon-class="projectHomeSet" class="projectListSvg"/>
+            <svg-icon icon-class="projectHomeSet" class="projectListSvg" @click="clickProjectHomeSet"/>
           </div>
         </div>
         <!-- 列表 -->
@@ -38,7 +38,7 @@
               </div>
               <!-- 时间 -->
               <div class="project-item-info-date">
-                {{ item.created }}
+                {{ formatter(item.created,"yyyy-MM-dd hh:mm:ss") }}
               </div>
               <!-- 所有者 -->
               <div class="project-item-info-owner">
@@ -62,49 +62,43 @@
     </div>
   </div>
 </template>
+<script setup>
+import { useRouter , useRoute } from 'vue-router'
+const router = useRouter()
 
+function toProjectInfo(row){
+  jsCookie.set('projectId',row.id);
+  window.history.pushState(null,'',`/project/projectInfo/${row.id}`)
+}
+</script>
 <script>
+import { h, ref } from 'vue'
+import { ElMessageBox, ElSwitch } from 'element-plus'
+import jsCookie from 'js-cookie';
 export default {
   data(){
     return{
-      projectList:[
-        
-      ]
+      projectList:[]
     }
   },
   created(){
+    console.log('首页执行了')
     this.getList()
   },
   methods:{
-    getList(){
-      this.$api['findAll']('projects',{}).then(res=>{
-        console.log(res,'res')
-        this.projectList = res.data
-      }).catch(error=>{
-        console.log(error)
-      })
-    },
-    addProject(){
-      const h = this.$createElement;
-      this.$msgbox({
-        title: '联系客服',
+    clickProjectHomeSet() {
+      ElMessageBox({
+        title: '联系商务',
         message: h('p', null, [
-          h('span', { style: 'color: #5A5E72;fontSize: 14px' }, 'The human experience is far larger and richer than just running around and busy to the limit  '),
-          h('span', { style: 'color: #FF7900' }, '000-000 0000')
+          h('span', { style: 'color: #5A5E72;fontSize: 14px' }, '请联系亮道商务！')
         ]),
-        showCancelButton: true,
+        showCancelButton: false,
         confirmButtonText: '确定',
         cancelButtonText: '取消',
+        customStyle: 'height: 172px !important;',
         beforeClose: (action, instance, done) => {
           if (action === 'confirm') {
-            instance.confirmButtonLoading = true;
-            instance.confirmButtonText = '执行中...';
-            setTimeout(() => {
-              done();
-              setTimeout(() => {
-                instance.confirmButtonLoading = false;
-              }, 300);
-            }, 3000);
+            done();
           } else {
             done();
           }
@@ -115,10 +109,78 @@ export default {
         
       })
     },
-    toProjectInfo(row){
-      this.$router.push({name:"projectInfo",params:{
-        id:row.id
-      }})
+    formatter(thistime, fmt) {
+      let $this = new Date(thistime)
+      let o = {
+        'M+': $this.getMonth() + 1,
+        'd+': $this.getDate(),
+        'h+': $this.getHours(),
+        'm+': $this.getMinutes(),
+        's+': $this.getSeconds(),
+        'q+': Math.floor(($this.getMonth() + 3) / 3),
+        'S': $this.getMilliseconds()
+      }
+      if (/(y+)/.test(fmt)) {
+        fmt = fmt.replace(RegExp.$1, ($this.getFullYear() + '').substr(4 - RegExp.$1.length))
+      }
+      for (var k in o) {
+        if (new RegExp('(' + k + ')').test(fmt)) {
+          fmt = fmt.replace(RegExp.$1, (RegExp.$1.length === 1) ? (o[k]) : (('00' + o[k]).substr(('' + o[k]).length)))
+        }
+      }
+      return fmt
+    },
+    getList(){
+      this.$api['findAll']('projects',{}).then(res=>{
+        this.projectList = res.data
+      }).catch(error=>{
+        console.log(error)
+      })
+    },
+    addProject(){
+      ElMessageBox({
+        title: '联系商务',
+        message: h('p', null, [
+          h('span', { style: 'color: #5A5E72;fontSize: 14px' }, '请联系亮道商务！')
+        ]),
+        showCancelButton: false,
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        customStyle: 'height: 172px !important;',
+        beforeClose: (action, instance, done) => {
+          if (action === 'confirm') {
+            done();
+          } else {
+            done();
+          }
+        }
+      }).then(action => {
+        
+      }).catch(()=>{
+        
+      })
+      // ElMessageBox({
+      //   title: '联系客服',
+      //   message: h('p', null, [
+      //     h('span', { style: 'color: #5A5E72;fontSize: 14px' }, 'The human experience is far larger and richer than just running around and busy to the limit  '),
+      //     h('span', { style: 'color: #FF7900' }, '000-000 0000')
+      //   ]),
+      //   showCancelButton: true,
+      //   confirmButtonText: '确定',
+      //   cancelButtonText: '取消',
+      //   customClass: 'contactBusi',
+      //   beforeClose: (action, instance, done) => {
+      //     if (action === 'confirm') {
+      //       done();
+      //     } else {
+      //       done();
+      //     }
+      //   }
+      // }).then(action => {
+        
+      // }).catch(()=>{
+        
+      // })
     }
   }
 }
@@ -321,7 +383,6 @@ $sizeToPc:12px;
     color: #313235;
   }
   .el-message-box__btns{
-    height: 70px;
     padding-top: 16px;
     .el-button--primary{
       background-color: #FF7900!important;

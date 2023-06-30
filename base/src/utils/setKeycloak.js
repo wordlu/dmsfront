@@ -8,7 +8,7 @@ let keycloakInfo = {
 };
 
 setKeycloak();
-
+console.log(keycloakInfo.logout);
 function setKeycloak(){
   // set IP
   let First_point = location.host.substring(location.host.indexOf('.')+1);
@@ -21,4 +21,4 @@ function setKeycloak(){
   keycloakInfo.logout = `${keycloakInfo.ip}/auth/realms/ld-user/protocol/openid-connect/logout?redirect_uri=${keycloakInfo.logout_redirect_uri}`;
 }
 
-export default keycloakInfo; 
+export default keycloakInfo;
