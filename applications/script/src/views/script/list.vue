@@ -7,7 +7,7 @@
         <span>算法</span>
       </div>
       <div class="btn-add">
-        <el-button type="primary" icon="el-icon-plus">新增数据</el-button>
+          <el-button type="info" icon="el-icon-plus" @click="clickAdd">新增算法</el-button>
       </div>
     </div>
 
@@ -74,6 +74,37 @@ export default {
     },
     reFilter(){
       this.search.icons = []
+    },
+    clickAdd() {
+      const h = this.$createElement;
+      this.$msgbox({
+        title: '联系客服',
+        message: h('p', null, [
+          h('span', { style: 'color: #5A5E72;fontSize: 14px' }, 'The human experience is far larger and richer than just running around and busy to the limit  '),
+          h('span', { style: 'color: #FF7900' }, '000-000 0000')
+        ]),
+        showCancelButton: true,
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        beforeClose: (action, instance, done) => {
+          if (action === 'confirm') {
+            instance.confirmButtonLoading = true;
+            instance.confirmButtonText = '执行中...';
+            setTimeout(() => {
+              done();
+              setTimeout(() => {
+                instance.confirmButtonLoading = false;
+              }, 300);
+            }, 3000);
+          } else {
+            done();
+          }
+        }
+      }).then(action => {
+        
+      }).catch(()=>{
+        
+      })
     }
   }
 }
@@ -152,4 +183,23 @@ export default {
     height: calc(100% - 144px);
   }
 }
+.el-message-box__btns{
+    padding-top: 16px;
+    .el-button--primary{
+      background-color: #FF7900!important;
+      border-color: #FF7900!important;
+      color: #ffffff!important;
+    }
+    .el-button{
+      background: #F3F4F7;
+      color: #2D2F39;
+    }
+    .el-button:hover{
+      color: #2D2F39;
+      border-color: #DCDFE6;
+    }
+    .el-button--primary:hover{
+      color: #ffffff;
+    }
+  }
 </style>

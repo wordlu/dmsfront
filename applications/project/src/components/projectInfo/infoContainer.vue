@@ -335,7 +335,7 @@ export default {
     toFlow() {
       this.$router.push({
         name: 'projectFlow', params: {
-          id: this.flowId
+          id: this.$route.params.id
         }
       })
     },

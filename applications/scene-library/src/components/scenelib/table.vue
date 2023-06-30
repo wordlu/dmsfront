@@ -10,11 +10,13 @@
       </el-table-column>
       <el-table-column
         prop="tag"
+        width="100px"
         label="标签">
         <template #default="scope">
-          <span class="tag">{{ scope.row.tag }}</span>
-          <!-- <tags style="width:240px" /> -->
-          <!-- <tags :icons="scope.row.tag" style="width:240px" /> -->
+          <img 
+            class="tag-icon" 
+            :src="`/${$filter.filterTag(scope.row.tag)?.pattern}`" 
+            alt="">
         </template>
       </el-table-column>
       <el-table-column
@@ -98,7 +100,7 @@ export default {
         limit: this.pageSize,
       }
       if (tags) {
-        query.tags= tags
+        query.tag= tags
       }
       this.$api['findAll']('scenes', query).then(res=>{
         this.total = res.count
@@ -145,6 +147,11 @@ export default {
     align-items: center;
     cursor: pointer;
     background-color: green;
+  }
+  .tag-icon {
+    width: 40px;
+    height: 40px;
+    display: block;
   }
 }
 </style>
