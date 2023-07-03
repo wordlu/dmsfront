@@ -58,6 +58,10 @@ func_flow_adapter({
 }).then(res=>{
   data = res.data.node_adapter
   for(let i=0;i<data.length;i++){
+    if(data[i].type == 'task'){
+      data[i].data.pattern = '/'+data[i].pattern
+    }
+
     if(data[i].type == 'input'){
       data[i].type = 'inputCustom'
       data[i].data.text = '数据集名称'

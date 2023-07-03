@@ -26,7 +26,7 @@
         prop="updated"
         label="时间">
       </el-table-column>
-      <!-- <el-table-column
+      <el-table-column
         prop="name"
         label="操作"
         width="50">
@@ -40,7 +40,7 @@
             </el-dropdown-menu>
           </el-dropdown>
         </template>
-      </el-table-column> -->
+      </el-table-column>
     </el-table>
 
     <div class="paging">

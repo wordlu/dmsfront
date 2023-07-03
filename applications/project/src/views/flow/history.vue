@@ -24,6 +24,7 @@
 </template>
 
 <script setup>
+
 import { nextTick , onUpdated } from 'vue'
 
 onUpdated(()=>{
@@ -91,7 +92,7 @@ export default {
   created() {
     this.flowId = this.$route.params.id
   },
-  methods: {
+  methods: {  
     async getClickNode(info,node){
       if(node.type == 'outputCustom'){
         this.$router.push('/dataShow/sceneView/LD77e243fe')
