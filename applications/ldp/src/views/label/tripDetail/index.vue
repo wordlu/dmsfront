@@ -880,6 +880,7 @@ export default {
           //大步骤编辑
           if (!this.istop) {
             // this.ruleFormEdit[this.tripStepKey] =  this.step_data
+            let tripStepKeyNow =  this.tripStepKey
 
             trip_step_edit(this.step_data)
             .then(res => {
@@ -889,7 +890,24 @@ export default {
               });
               // 刷新列表页
               this.createTask.dialogVisible = false;
-              this.changeTrip(this.ruleForm.trip)
+              // this.changeTrip(this.ruleForm.trip)
+
+              tripDetail({'id':this.ruleForm.trip}).then(res => {
+                console.log(res, '111');
+                this.tripDetail_data = res
+                this.step_data=  JSON.parse(JSON.stringify(this.tripDetail_data[this.tripStepKey])); ; //大步骤信息
+              }).catch(err => {
+                console.log(err)
+              })
+
+
+
+              // setTimeout(() => {
+              //   this.tripStepKey =  tripStepKeyNow
+              //   this.setStep(tripStepKeyNow)// 恢复当前大步骤
+              //   console.log(tripStepKeyNow,'后续');
+              // }, 1100)
+
             })
             .catch(err => {
               if (!err.hasError) {
@@ -1006,6 +1024,9 @@ export default {
       // this.$router.push({ path: '/batchDetail/'+row.id })
     },
     handleRadioChange() {
+      console.log('handleRadioChange');
+
+
       this.step_data = {};
       this.fileListData = [];
       // this.$refs.stepTable_data.data = [];
@@ -1019,7 +1040,11 @@ export default {
       this.getSubStepConfig()
     },
 
-    setStep() {
+    setStep(isEdited) {
+      console.log('setStep',isEdited);
+      if (isEdited) {
+        this.tripStepKey = isEdited
+      }
       if (!this.tripStepKey) {
         return
       }
@@ -1120,7 +1145,6 @@ export default {
       this.databatchesData_trip = []
       // this.ruleForm.trip = ''
       tripList({'data_batches':this.ruleForm.batches}).then(res => {
-        // console.log(res, '111');
         this.databatchesData_trip = res.results
         console.log(res, 'get_tripList');
 
@@ -1138,7 +1162,6 @@ export default {
       this.databatchesData_batches = []
       this.databatchesData_trip = []
       databatches({'sort':'-id','customer':this.ruleForm.customer}).then(res => {
-        // console.log(res, '111');
         this.databatchesData_batches = res.results
 
       }).catch(err => {

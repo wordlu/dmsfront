@@ -242,34 +242,6 @@
           <el-input style="width:200px" disabled v-model="user"></el-input>
         </el-form-item>
 
-        <!-- <el-form-item label="认领数量" id="rlsl">
-                <el-input style="width:200px"  v-model="ruleForm.dir_name_en"></el-input>
-                剩余：
-                <span v-if="ruleForm.claim_type=='file'"> {{pageData.file_nums}}</span>
-                <span v-if="ruleForm.claim_type=='trip'"> {{pageData.trip_nums}}</span>
-              </el-form-item>
-
-              <el-form-item label="交接人" id="jjr">
-                <el-select
-                  v-model=" ruleForm.manager_id "
-                  filterable
-                  remote
-                  placeholder="请输入邮箱"
-                  :remote-method=" searchUser ">
-                  <el-option
-                    v-for="  item   in   user_options  "
-                    :key=" item.id "
-                    :label=" item.name "
-                    :value=" item.id ">
-                  </el-option>
-                </el-select>
-              </el-form-item> -->
-
-
-
-
-
-
         <el-form-item label="认领数量">
           <el-input :disabled="ruleForm.claim_method == 'handover'" style="width:200px"
             v-model="ruleForm.claim_number"></el-input>
