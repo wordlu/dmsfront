@@ -1,6 +1,6 @@
 <template>
   <div id="flow">
-    <flowView  @setClickNode="getClickNode"/>
+    <flowView  @setClickNode="getClickNode" :clickNodeId="clickNodeId" :clickDataSetName="clickDataSetName"/>
     <params :execParams="execParams" :isRuning="isRuning" @run="updateParams" @stop="stopRuning" />
     <dataSet v-if="showDataSet" @handler="setDataSet" />
   </div>
@@ -24,6 +24,9 @@ export default {
       execParams: {},
       isRuning: false, // 是否在运行中
       showDataSet: false, // 是否显示选择数据集组件
+      clickNodeId: null,
+      clickDataSetName: null,
+      clickDataSetId: null
     }
   },
   created() {
@@ -31,14 +34,15 @@ export default {
   },
   methods: {
     async getClickNode(info,node){
-      console.log('点击数据',info,node)
       if (node.type === 'inputCustom') {
+        console.log(node.id,'node-id')
+        this.clickNodeId = node.id
         this.showDataSet = true
       }
     },
     // 获取参数模板
     getParams() {
-      this.flowId = this.$route.params.id
+      this.flowId = jsCookie.get('flowId')
       fetchFlowExecute({ flow: this.flowId, get_parameters: 1 }).then(res=> {
         this.execParams = res.data
       })
@@ -46,26 +50,35 @@ export default {
     // 选择数据集弹窗点击取消/确定
     setDataSet(isSave, dataSet) {
       if (!isSave) { // 取消
-        this.showDataSet = false
+        this.showDataSet = false;
       } else {
-        console.log(dataSet)
-        this.showDataSet = false
+        this.clickDataSetName = dataSet.name;
+        this.clickDataSetId = dataSet.id;
+        this.showDataSet = false;
       }
     },
     // 点击运行,更新算法参数
     updateParams(params) {
-      const postData = {
-        flow: this.flowId,
-        owner: jsCookie.get('account'),
-        parameters: params,
-        input_node_datasets: [{'node': 'xxxx', 'dataset': 'awe'}]
-      }
-      updateFlowExecute(postData).then(res => {
-        this.runResult = res.data.attributes || {}
-        if (this.runResult.runid) {
-          this.isRuning = true
+      if(this.clickDataSetId){
+        const postData = {
+          flow: this.flowId,
+          owner: jsCookie.get('account'),
+          parameters: params,
+          input_node_datasets: [{'node': this.clickNodeId, 'dataset': this.clickDataSetId}],
         }
-      })
+        updateFlowExecute(postData).then(res => {
+          this.runResult = res.data.attributes || {}
+          if (this.runResult.runid) {
+            this.isRuning = true
+          }
+        })
+      }else{
+        this.showDataSet = true
+        this.$message({
+          message: '未指定数据集',
+          type: 'warning'
+        });
+      }
     },
     // 点击停止运行
     stopRuning() {
@@ -83,6 +96,5 @@ export default {
   position: relative;
   background-color: #f3f4f7;
   height: 100%;
-  
 }
 </style>

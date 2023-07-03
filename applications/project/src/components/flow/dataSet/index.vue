@@ -54,6 +54,7 @@ import filterTags from '@/components/flow/dataSet/filterTags.vue'
 import tags from './tags.vue'
 import tableList from './tableList.vue'
 import { ElMessage } from 'element-plus'
+import jsCookie from 'js-cookie'
 
 const { proxy } = getCurrentInstance()
 const route = useRoute()
@@ -84,7 +85,7 @@ function getList() {
   const query = {
     limit: 10,
     offset: (curPage.value - 1) * 10,
-    project: route.params.id
+    project: jsCookie.get('projectId')
   }
   if (selIcons.value.length > 0) {
     query.tags = selIcons.value.join(',')

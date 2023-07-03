@@ -43,8 +43,8 @@
         layout="prev, pager, next, jumper"
         size="small"
         :total="total"
-        @size-change="getList"
-        @current-change="getList">
+        @size-change="handleSizeChange"
+        @current-change="handleCurrentChange">
       </el-pagination>
     </div>
   </div>
@@ -68,6 +68,11 @@ export default {
       pageSize: 10,
       total:0,
       params:{
+        offset:0,
+        limit:10,
+        project:this.$route.params.id,
+        sort:'-created',
+        "filter[created][min]":'2000-01-01 00:00:00'
       }
     }
   },
@@ -94,15 +99,16 @@ export default {
         }
       }
     },
-    getList(tags){
-      const query = {
-        offset: (this.currentPage - 1) * this.pageSize,
-        limit: this.pageSize,
-      }
-      if (tags) {
-        query.tag= tags
-      }
-      this.$api['findAll']('scenes', query).then(res=>{
+    handleSizeChange(val) {
+      console.log(`每页 ${val} 条`);
+    },
+    handleCurrentChange(val) {
+      this.params.offset = this.params.limit * (val - 1)
+      console.log(`当前页: ${val}`);
+      this.getList()
+    },
+    getList(){
+      this.$api['findAll']('scenes', this.params).then(res=>{
         this.total = res.count
         this.tableData = res.data
       })

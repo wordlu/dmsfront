@@ -124,20 +124,22 @@ export default {
         const list = (res.data || []).map(i => i.attributes)
         this.historyData = this.historyData.concat(list)
         this.historyloading = false
-
-        this.execution = this.historyData[0]['_id']
-        if (!res.data?.length) {
+        if(this.historyData.length !== 0){
+          this.execution = this.historyData[0]['_id']
+          if (!res.data?.length) {
+            this.historyNomore = true
+          }
+          for(let i=0;i<this.historyData.length;i++){
+            if(this.historyData[i].status == 'running'){
+              this.runids.push(this.historyData[i].runid)
+            }
+          }
+          this.activeDag = this.historyData[0]
+          this.selectedId = this.activeDag._id
+          this.polling()
+        }else{
           this.historyNomore = true
         }
-        for(let i=0;i<this.historyData.length;i++){
-          if(this.historyData[i].status == 'running'){
-            this.runids.push(this.historyData[i].runid)
-          }
-        }
-
-        this.activeDag = this.historyData[0]
-        this.selectedId = this.activeDag._id
-        this.polling()
         this.showFlow = true
       })
     },

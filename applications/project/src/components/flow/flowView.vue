@@ -13,26 +13,54 @@ import outputNode from './customNodes/output.vue'
 
 import jsCookie from 'js-cookie'
 
-import { ref} from 'vue'
+import { ref , watch} from 'vue'
 
 const emit = defineEmits(["setClickNode"])
 
 const { onConnect, addEdges } = useVueFlow()
 let elements = ref();
-
+let data;
 const LineType = {
   marker_type_arrow:MarkerType.Arrow,
   position_right:Position.Right,
   position_left:Position.Left
 }
 
+const props = defineProps({
+  clickNodeId: {
+    type: String,
+    required: true,
+  },
+  clickDataSetName: {
+    type: String,
+    required: true,
+  },
+})
+
+console.log(props.clickDataSetName,'clickDataSetName')
+watch(() => props.clickDataSetName, (newValue, oldValue) => {
+  console.log(props.clickNodeId,'props.clickNodeId')
+  data.forEach((item,index) => {
+    if(item.id == props.clickNodeId){
+      data[index].data.text = newValue;
+      console.log(item,'item')
+    }
+  });
+
+  elements.value = data
+  onConnect((params) => addEdges(params))
+  console.log(data,'data')
+  console.log(elements,'elements')
+},{ deep: true })
+
 func_flow_adapter({
   flow:jsCookie.get('flowId')
 }).then(res=>{
-  let data = res.data.node_adapter
+  data = res.data.node_adapter
   for(let i=0;i<data.length;i++){
     if(data[i].type == 'input'){
       data[i].type = 'inputCustom'
+      data[i].data.text = '数据集名称'
     }
     if(data[i].type == 'output'){
       data[i].type = 'outputCustom'
@@ -59,7 +87,6 @@ func_flow_adapter({
   }
 
   elements.value = data
-
   onConnect((params) => addEdges(params))
 })
 
@@ -78,15 +105,19 @@ function nodeClick({connectedEdges,event,node}) {
       :min-zoom="0.2"
       :max-zoom="4"
       @node-click="nodeClick"
+      fit-view-on-init
     >
-    <!-- fit-view-on-init -->
       <Background pattern-color="#aaa" gap="8" />
     
       <template #node-task="{ data }">
         <taskNode :data="data"/>
       </template>
 
-      <template #node-inputCustom="{ data , sourcePosition }">
+      <template #node-inputCustom="{ data , sourcePosition  }">
+        <div class="node-text">
+          {{ data.text }}
+        </div>
+
         <inputNode :sourcePosition="sourcePosition" :data="data"/>
       </template>
 
@@ -111,5 +142,21 @@ function nodeClick({connectedEdges,event,node}) {
       transform-origin: bottom right;
     }
 
+    .node-text{
+      width: 120px;
+      position: absolute;
+      bottom: -55px;
+      left: 50%;
+      z-index: 999;
+      text-align: center;
+      margin-left: -60px;
+
+      font-family: 'Noto Sans SC';
+      font-style: normal;
+      font-weight: 500;
+      font-size: 12px;
+      line-height: 28px;
+      color: #FF7900;
+    }
   }
 </style>

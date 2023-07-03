@@ -7,9 +7,9 @@ function setQuery(module,params){
     //设置url
     matrix.forEach((item,index)=>{
       if(index == 0){
-        module+=`?${filterQuery(item[0],item[1])}=${typeof item[1] == 'object'?item[1][1]:item[1]}`
+        module+=`?${filterQuery(item[0],item[1])}=${Array.isArray(item[1])?item[1][1]:item[1]}`
       }else{
-        module+=`&${filterQuery(item[0],item[1])}=${typeof item[1] == 'object'?item[1][1]:item[1]}`
+        module+=`&${filterQuery(item[0],item[1])}=${Array.isArray(item[1])?item[1][1]:item[1]}`
       }
     })
   }
@@ -31,6 +31,8 @@ function filterQuery(arg,value){
     return `filter[date][min]`;
   }else if(arg.includes('fuzzyMatch')){
     return `filter[${value[0]}][fuzzy-match]`
+  }else if(arg.includes('str_slice')){
+    return 
   }else{
     if(arg.includes('filter')){
       return arg;
