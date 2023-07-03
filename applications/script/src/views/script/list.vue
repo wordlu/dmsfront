@@ -39,7 +39,7 @@
 
     <!-- 列表 -->
     <div class="table_list">
-      <scriptTable :iconsall="iconsall" :search="search" />
+      <scriptTable :iconsall="iconsall" :search="search" @contactDialog="addScript"/>
     </div>
   </div>
 </template>

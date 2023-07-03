@@ -179,9 +179,9 @@ export default {
       if (command === 'detail') {
         this.$router.push(`/script/scriptInfo/${row.id}`)
       } else if(command == '删除'){
-        
+        this.$emit('contactDialog')
       }else if(command == '编辑'){
-        
+        this.$emit('contactDialog')
       }
     },
   },
