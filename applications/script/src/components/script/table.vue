@@ -15,18 +15,13 @@
         </template>
       </el-table-column>
       <el-table-column
-        prop="size"
-        align="center"
-        label="数据大小">
+        prop="updated"
+        label="时间">
         <template slot-scope="scope">
-          {{ byteToTB(scope.row.size) }}
+          {{ formatter(scope.row.updated,"yyyy-MM-dd hh:mm:ss") }}
         </template>
       </el-table-column>
       <el-table-column
-        prop="updated"
-        label="时间">
-      </el-table-column>
-      <!-- <el-table-column
         prop="name"
         label="操作"
         width="50">
@@ -37,10 +32,12 @@
             </span>
             <el-dropdown-menu slot="dropdown">
               <el-dropdown-item command="detail" icon="el-icon-more">算法详情</el-dropdown-item>
+              <el-dropdown-item command="编辑" icon="el-icon-more">编辑</el-dropdown-item>
+              <el-dropdown-item command="删除" icon="el-icon-more">删除</el-dropdown-item>
             </el-dropdown-menu>
           </el-dropdown>
         </template>
-      </el-table-column> -->
+      </el-table-column>
     </el-table>
 
     <div class="paging">
@@ -102,6 +99,30 @@ export default {
     this.getList()
   },
   methods: {
+    formatter(thistime, fmt) {
+      if (!thistime) return '--'
+      const isUTC = thistime.indexOf('Z') > -1 ? 'UTC' : ''
+      let $this = new Date(thistime)
+      let o = {
+        'M+': $this[`get${isUTC}Month`]() + 1,
+        'd+': $this[`get${isUTC}Date`](),
+        'h+': $this[`get${isUTC}Hours`](),
+        'm+': $this[`get${isUTC}Minutes`](),
+        's+': $this[`get${isUTC}Seconds`](),
+        'q+': Math.floor(($this[`get${isUTC}Month`]() + 3) / 3),
+        'S': $this[`get${isUTC}Milliseconds`]()
+      }
+      if (/(y+)/.test(fmt)) {
+        fmt = fmt.replace(RegExp.$1, ($this[`get${isUTC}FullYear`]() + '').substr(4 - RegExp.$1.length))
+      }
+      for (var k in o) {
+        if (new RegExp('(' + k + ')').test(fmt)) {
+          fmt = fmt.replace(RegExp.$1, (RegExp.$1.length === 1) ? (o[k]) : (('00' + o[k]).substr(('' + o[k]).length)))
+        }
+      }
+      console.log(fmt)
+      return fmt
+    },
     filterTags(tags){
       let tagsArr = []
       let iconsall = this.iconsall;
@@ -155,9 +176,12 @@ export default {
         }
     },
     handleCommand(command, row) {
-      console.log(command, row)
       if (command === 'detail') {
         this.$router.push(`/script/scriptInfo/${row.id}`)
+      } else if(command == '删除'){
+        
+      }else if(command == '编辑'){
+        
       }
     },
   },
