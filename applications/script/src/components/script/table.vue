@@ -11,7 +11,7 @@
       <el-table-column
         label="标签">
         <template slot-scope="scope">
-          <tags :icons="filterTags(scope.row.tags)"/>
+          <tags :icons="filterTags(scope.row.tags)" :hasClear="false"/>
         </template>
       </el-table-column>
       <el-table-column
@@ -179,9 +179,9 @@ export default {
       if (command === 'detail') {
         this.$router.push(`/script/scriptInfo/${row.id}`)
       } else if(command == '删除'){
-        
+        this.$emit('contactDialog')
       }else if(command == '编辑'){
-        
+        this.$emit('contactDialog')
       }
     },
   },

@@ -34,12 +34,12 @@
         @setAllTags="setAllTags"
         @reFilter="reFilter"
         @setShowFilterContent="setShowFilterContent" />
-      <tagsVue :icons="search.icons" @clearTag="clearTag"/>
+      <tagsVue style="height: 32px;margin-top: 4px;" :icons="search.icons" @clearTag="clearTag"/>
     </div>
 
     <!-- 列表 -->
     <div class="table_list">
-      <scriptTable :iconsall="iconsall" :search="search" />
+      <scriptTable :iconsall="iconsall" :search="search" @contactDialog="addScript"/>
     </div>
   </div>
 </template>
