@@ -5,7 +5,6 @@
       <b class="welcome">
         欢迎进入亮道在线数据闭环解决方案平台
       </b>
-
       <span class="welcome-list">
         The human experience is far larger and richer than just running around and busy to the limit <span class="phone-number">000-000 0000</span>
       </span>
@@ -64,6 +63,7 @@
 </template>
 <script setup>
 import { useRouter , useRoute } from 'vue-router'
+import { Iphone } from '@element-plus/icons-vue'
 const router = useRouter()
 
 function toProjectInfo(row){
@@ -82,20 +82,20 @@ export default {
     }
   },
   created(){
-    console.log('首页执行了')
     this.getList()
   },
   methods:{
     clickProjectHomeSet() {
       ElMessageBox({
-        title: '联系商务',
-        message: h('p', null, [
-          h('span', { style: 'color: #5A5E72;fontSize: 14px' }, '请联系亮道商务！')
+        title: '请联系亮道商务',
+        message: h('div', null, [
+          h('div', { style: 'color: #5A5E72;fontSize: 14px; margin: 0px 0px 16px 10px;' }, '邮箱:  rongrong.chen@liangdao.ai'),
+          h('div', { style: 'color: #5A5E72;fontSize: 14px; margin-left: 10px;' }, '电话:  15921809074'),
         ]),
         showCancelButton: false,
         confirmButtonText: '确定',
         cancelButtonText: '取消',
-        customStyle: 'height: 172px !important;',
+        customStyle: 'height: 190px !important;',
         beforeClose: (action, instance, done) => {
           if (action === 'confirm') {
             done();
@@ -370,7 +370,7 @@ $sizeToPc:12px;
 
 .el-message-box{
   width: 480px;
-  height: 192px;
+  height: 200px;
   font-size: 14px;
   box-shadow: 0px 0px 1px rgba(0, 0, 0, 0.04), 0px 4px 8px rgba(0, 0, 0, 0.08);
   border-radius: 12px!important;
