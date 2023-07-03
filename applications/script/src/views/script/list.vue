@@ -34,7 +34,7 @@
         @setAllTags="setAllTags"
         @reFilter="reFilter"
         @setShowFilterContent="setShowFilterContent" />
-      <tagsVue :icons="search.icons" @clearTag="clearTag"/>
+      <tagsVue style="height: 32px;margin-top: 4px;" :icons="search.icons" @clearTag="clearTag"/>
     </div>
 
     <!-- 列表 -->
