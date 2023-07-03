@@ -23,7 +23,7 @@
         prop="time"
         label="时间">
         <template #default="scope">
-          <span>{{ scope.row.startdate }} - {{ scope.row.enddate }}</span>
+          <span>{{ formatter(scope.row.startdate, "yyyy-MM-dd hh:mm:ss") }} - {{ formatter(scope.row.enddate, "yyyy-MM-dd hh:mm:ss") }}</span>
         </template>
       </el-table-column>
       <el-table-column
@@ -117,6 +117,9 @@ export default {
       const tags = icons.map(item => item.id).join(',')
       this.getList(tags)
     },
+    pageChange() {
+      this.getList()
+    },
     toDataInfo(row){
       console.log(row,'toDataInfo')
     },
@@ -125,6 +128,29 @@ export default {
       const start_s = new Date(start).getTime()
       const end_s = new Date(end).getTime()
       return Math.floor((end_s - start_s) / 1000)
+    },
+    formatter(thistime, fmt) {
+      if (!thistime) return '--'
+      const isUTC = thistime.indexOf('Z') > -1 ? 'UTC' : ''
+      let $this = new Date(thistime)
+      let o = {
+        'M+': $this[`get${isUTC}Month`]() + 1,
+        'd+': $this[`get${isUTC}Date`](),
+        'h+': $this[`get${isUTC}Hours`](),
+        'm+': $this[`get${isUTC}Minutes`](),
+        's+': $this[`get${isUTC}Seconds`](),
+        'q+': Math.floor(($this[`get${isUTC}Month`]() + 3) / 3),
+        'S': $this[`get${isUTC}Milliseconds`]()
+      }
+      if (/(y+)/.test(fmt)) {
+        fmt = fmt.replace(RegExp.$1, ($this[`get${isUTC}FullYear`]() + '').substr(4 - RegExp.$1.length))
+      }
+      for (var k in o) {
+        if (new RegExp('(' + k + ')').test(fmt)) {
+          fmt = fmt.replace(RegExp.$1, (RegExp.$1.length === 1) ? (o[k]) : (('00' + o[k]).substr(('' + o[k]).length)))
+        }
+      }
+      return fmt
     },
   },
 }
@@ -163,7 +189,6 @@ export default {
 </style>
 
 <style>
-
 .dataSet_table .el-table .cell{
   font-family: 'Noto Sans SC';
   font-size: 14px;
