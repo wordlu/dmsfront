@@ -45,7 +45,6 @@ function setValue(value,item){
   if(Array.isArray(value)){
     return value[1]
   }else{
-    console.log(value,'value')
     if(isNaN(value) && value.indexOf(',') !== -1){
       let params = value.split(',')
       let str;
