@@ -49,8 +49,6 @@
   color: red;
 }
 
-
-
 .vue-flow__node-task{
   border-radius: 50%;
 }
@@ -62,7 +60,7 @@
 .flow-icon-script{
   width: 56px;
   height: 56px;
-  background: #0094FF;
+  background: #01B0B7;
   border-radius: 4px;
   display: flex;
   justify-content: center;

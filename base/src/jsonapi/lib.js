@@ -1,15 +1,16 @@
 //设置查询参数
 function setQuery(module,params){
   if(params){
+    console.log(params,'params')
     let matrix = Object.entries(params)
     //清除空属性
     matrix = filterArrayNull(matrix)
     //设置url
     matrix.forEach((item,index)=>{
       if(index == 0){
-        module+=`?${filterQuery(item[0],item[1])}=${Array.isArray(item[1])?item[1][1]:item[1]}`
+        module+=`?${filterQuery(item[0],item[1])}=${setValue(item[1],item[0])}`
       }else{
-        module+=`&${filterQuery(item[0],item[1])}=${Array.isArray(item[1])?item[1][1]:item[1]}`
+        module+=`&${filterQuery(item[0],item[1])}=${setValue(item[1],item[0])}`
       }
     })
   }
@@ -31,13 +32,32 @@ function filterQuery(arg,value){
     return `filter[date][min]`;
   }else if(arg.includes('fuzzyMatch')){
     return `filter[${value[0]}][fuzzy-match]`
-  }else if(arg.includes('str_slice')){
-    return 
   }else{
     if(arg.includes('filter')){
       return arg;
     }else{
       return `filter[${arg}]`;
+    }
+  }
+}
+
+function setValue(value,item){
+  if(Array.isArray(value)){
+    return value[1]
+  }else{
+    if(isNaN(value) && value.indexOf(',') !== -1){
+      let params = value.split(',')
+      let str;
+      for(let i=0;i<params.length;i++){
+        if(i==0){
+          str=params[i]
+        }else{
+          str+=`&filter[${item}]=${params[i]}`
+        }
+      }
+      return str;
+    }else{
+      return value;
     }
   }
 }

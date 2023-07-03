@@ -5,13 +5,10 @@
       <Dropdown v-if="activeRouter !== '/project/projectlist'"/>
       <div class="userSet" @click="clickAccount">
         <img class="userImg" :src="require('@/assets/images/Ellipse 1.png')" alt="">
-
         <span class="account">
           {{ account }}
         </span>
-
         <svg-icon icon-class="down" class="down" style="width:16px;height:16px;margin-left:8px;"/>
-
         <div class="dropdown" v-if="showDropdown">
           <div class="dropdown-item" @click="logout">
             退出登录
@@ -50,8 +47,6 @@ export default {
   created(){
     this.activeRouter = this.$route.path;
     this.account = Cookies.get('account');
-
-    console.log(this.$keycloak.logout,'this.$keycloak.logout');
   },
   methods:{
     clickAccount(){
