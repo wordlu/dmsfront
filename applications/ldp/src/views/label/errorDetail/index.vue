@@ -223,7 +223,8 @@ import {
   error_detail,
   get_user,
   edit_error_detail,
-  error_status_list
+  error_status_list,
+  upload_error_image
 } from "@/api/labeling_ldp.js";
 export default {
   components: {
@@ -294,26 +295,47 @@ export default {
 
     // 使用 id 进行相应的操作
     this.islocal()
-
-    // document.addEventListener('paste', this.handlePaste);
+    document.addEventListener('paste', this.handlePaste);
   },
   beforeDestroy() {
-    // document.removeEventListener('paste', this.handlePaste);
+    document.removeEventListener('paste', this.handlePaste);
   },
   methods: {
     // 处理粘贴事件
-    // handlePaste(event) {
-    //   alert(111)
-    //   var items = (event.clipboardData || event.originalEvent.clipboardData).items;
-    //   for (var i = 0; i < items.length; i++) {
-    //     if (items[i].type.indexOf('image') !== -1) {
-    //       var file = items[i].getAsFile();
-    //       // 将图片文件添加到文件列表
-    //       this.fileList.push(file);
-    //     }
-    //   }
-    //   console.log(this.fileList);
-    // },
+    handlePaste(event) {
+      var items = (event.clipboardData || event.originalEvent.clipboardData).items;
+      if (!items || items.length === 0) {
+        this.$message({
+          message: '当前浏览器不支持此操作',
+          type: 'error'
+        });
+        return;
+      }
+      let file = null;
+      for (var i = 0; i < items.length; i++) {
+        if (items[i].type.indexOf('image') !== -1) {
+          file = items[i].getAsFile();
+          break
+        }
+      }
+      console.log(file);
+      if (!file) {
+        this.$message({
+          message: '粘贴内容非图片',
+          type: 'error'
+        });
+        return;
+      }
+      upload_error_image(this.$route.params.id, file)
+        .then(res => {
+          console.log('上传成功', res)
+          this.handleUploadSuccess();
+          this.$message({
+            message: '上传成功',
+            type: 'success'
+          });
+        })
+    },
     islocal() {
       this.islocalhost = window.location.hostname == 'localhost' ? 'http://zhulu.dms.liangdao.ai.10.86.14.200.nip.io' : window.location.origin
       // this.islocalhost =window.location.origin
