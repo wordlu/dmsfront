@@ -117,14 +117,17 @@
             <el-upload class="upload-demo" drag :headers="headerObj" :on-success="handleUploadSuccess"
               :action='`/upload/ld_labeling/img/${this.$route.params.id}/label_error/`' :show-file-list="false">
               <i class="el-icon-upload"></i>
-              <div class="el-upload__text">将文件拖到此处，或<em>点击上传</em></div>
+              <div class="el-upload__text">
+                将图片拖到此处，或<em>点击上传</em>
+                <br>
+                在页面任意位置粘贴可上传剪切板图片
+              </div>
               <!-- <div class="el-upload__tip" slot="tip">只能上传jpg/png文件，且不超过500kb</div> -->
             </el-upload>
           </td>
-          <td>
-            <!-- 点击此处进行剪切板上传 -->
-            <span>copy</span>
-          </td>
+          <!-- <td>
+            <span>在页面任意位置粘贴可上传剪切板图片</span>
+          </td> -->
         </tr>
 
         <tr>
@@ -326,7 +329,14 @@ export default {
         });
         return;
       }
-      upload_error_image(this.$route.params.id, file)
+
+      this.$confirm('此操作将上传剪切板图片, 是否继续?', '提示', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning'
+      }).then(() => {
+
+        upload_error_image(this.$route.params.id, file)
         .then(res => {
           console.log('上传成功', res)
           this.handleUploadSuccess();
@@ -335,6 +345,16 @@ export default {
             type: 'success'
           });
         })
+
+      }).catch(() => {
+        this.$message({
+          type: 'info',
+          message: '上传已取消'
+        });
+
+        return
+      });
+
     },
     islocal() {
       this.islocalhost = window.location.hostname == 'localhost' ? 'http://zhulu.dms.liangdao.ai.10.86.14.200.nip.io' : window.location.origin
