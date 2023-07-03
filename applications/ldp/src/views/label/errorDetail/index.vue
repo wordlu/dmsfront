@@ -412,10 +412,10 @@ export default {
 
             })
             .catch(err => {
-              this.$message({
-                message: err.error_message,
-                type: 'error'
-              });
+              // this.$message({
+              //   message: err.error_message,
+              //   type: 'error'
+              // });
 
               console.log(err);
               // this.getList()

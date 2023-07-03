@@ -661,10 +661,10 @@ export default {
               // this.getpreject()
             })
             .catch(err => {
-              this.$message({
-                message: err.error_message,
-                type: 'error'
-              });
+              // this.$message({
+              //   message: err.error_message,
+              //   type: 'error'
+              // });
 
               console.log(err);
               // this.getList()
@@ -692,18 +692,7 @@ export default {
       this.createTask.dialogVisible = true
       this.claimable_databatches()
     },
-    // get_statistics_info(){
 
-    //   statistics_info({
-    //   }).then(res => {
-    //     // this.databStepList = res.results
-    //     this.statistics_infoData = res
-    //     console.log(res,'statistics_info')
-
-    //   }).catch(err => {
-    //     console.log(err)
-    //   })
-    // },
     // patchGetSubStepStatus
 
     // 认领

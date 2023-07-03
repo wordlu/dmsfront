@@ -443,16 +443,7 @@ export default {
         // });
       })
     },
-    // modification_child_step(){
-    //   // this.ruleForm.
 
-    //   put_child_step(this.ruleForm).then(res => {
-    //     this.getChildStepFile()
-
-    //   }).catch(err => {
-    //     console.log(err)
-    //   })
-    // },
 
     addErr(){
       add_label_error({'child_step_file':this.subData.id}).then(res => {
@@ -500,10 +491,10 @@ export default {
               this.getChildStepFile()
             })
             .catch(err => {
-              this.$message({
-                message: err.error_message,
-                type: 'error'
-              });
+              // this.$message({
+              //   message: err.error_message,
+              //   type: 'error'
+              // });
 
               console.log(err);
               // this.getList()

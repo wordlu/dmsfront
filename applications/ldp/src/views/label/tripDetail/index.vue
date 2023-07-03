@@ -1110,25 +1110,7 @@ export default {
       })
 
     },
-    //trip详情
-    // getTripDetail(trip_id){
-    //   tripDetail({'id':trip_id}).then(res => {
 
-    //     this.tripDetail_data = res //获取Trip详情
-    //     console.log(this.tripDetail_data,'获取Trip详情');
-
-    //     this.ruleForm.customer = res.customer*1
-    //     this.ruleForm.batches = res.data_batches*1
-    //     // this.ruleForm.trip = res.id*1
-
-    //     // this.init_trip_ihandle()
-    //     this.ruleForm.trip = res.id * 1
-
-
-    //   }).catch(err => {
-    //     console.log(err)
-    //   })
-    // },
 
     // trip列表
     get_tripList() {

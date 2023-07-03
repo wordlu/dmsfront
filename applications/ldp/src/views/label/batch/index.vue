@@ -449,10 +449,10 @@ export default {
               this.getpreject()
             })
             .catch(err => {
-              this.$message({
-                message: err.message_cn,
-                type: 'error'
-              });
+              // this.$message({
+              //   message: err.message_cn,
+              //   type: 'error'
+              // });
 
               console.log(err);
               // this.getList()
