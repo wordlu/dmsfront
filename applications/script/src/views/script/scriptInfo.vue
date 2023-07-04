@@ -148,13 +148,13 @@ export default {
           })
         }
 
-        if (this.scriptInfo.description && this.scriptInfo.description !== '') {
+        if (this.scriptInfo.description && this.scriptInfo.description.indexOf('.md') > 0) {
           getMdData({ path: this.scriptInfo.description}).then(data => {
             this.descriptionMData = this.mdToHtml(data)
           })
         }
 
-        if (this.scriptInfo.introduction && this.scriptInfo.introduction !== '') {
+        if (this.scriptInfo.introduction && this.scriptInfo.introduction.indexOf('.md') > 0) {
           getMdData({ path: this.scriptInfo.introduction}).then(data => {
             this.introductionMData = this.mdToHtml(data)
           })
