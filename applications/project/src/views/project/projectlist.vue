@@ -6,7 +6,7 @@
         欢迎进入亮道在线数据闭环解决方案平台
       </b>
       <span class="welcome-list">
-        The human experience is far larger and richer than just running around and busy to the limit <span class="phone-number">000-000 0000</span>
+        {{ jsonData.projectIntroduction }}
       </span>
     </div>
     <!-- 项目列表 -->
@@ -56,14 +56,14 @@
       </div>
       <!-- 右边部分 日志栏 -->
       <div class="project-list-right">
-
+        <div>{{ jsonData.companyIntroduction }}</div>
+        <div>{{ jsonData.moreInfo }}{{ jsonData.email }}, {{ jsonData.phone }}.</div>
       </div>
     </div>
   </div>
 </template>
 <script setup>
 import { useRouter , useRoute } from 'vue-router'
-import { Iphone } from '@element-plus/icons-vue'
 const router = useRouter()
 
 function toProjectInfo(row){
@@ -74,7 +74,9 @@ function toProjectInfo(row){
 <script>
 import { h, ref } from 'vue'
 import { ElMessageBox, ElSwitch } from 'element-plus'
+import jsonData from '@/assets/pageConfig'
 import jsCookie from 'js-cookie';
+import { contactMessageBox } from "@/utils/messageBox"
 export default {
   data(){
     return{
@@ -83,31 +85,11 @@ export default {
   },
   created(){
     this.getList()
+    console.log(jsonData)
   },
   methods:{
     clickProjectHomeSet() {
-      ElMessageBox({
-        title: '请联系亮道商务',
-        message: h('div', null, [
-          h('div', { style: 'color: #5A5E72;fontSize: 14px; margin: 0px 0px 16px 10px;' }, '邮箱:  rongrong.chen@liangdao.ai'),
-          h('div', { style: 'color: #5A5E72;fontSize: 14px; margin-left: 10px;' }, '电话:  15921809074'),
-        ]),
-        showCancelButton: false,
-        confirmButtonText: '确定',
-        cancelButtonText: '取消',
-        customStyle: 'height: 190px !important;',
-        beforeClose: (action, instance, done) => {
-          if (action === 'confirm') {
-            done();
-          } else {
-            done();
-          }
-        }
-      }).then(action => {
-        
-      }).catch(()=>{
-        
-      })
+      contactMessageBox((err)=>{console.log(err)})
     },
     formatter(thistime, fmt) {
       if (!thistime) return '--'
@@ -140,49 +122,7 @@ export default {
       })
     },
     addProject(){
-      ElMessageBox({
-        title: '联系商务',
-        message: h('p', null, [
-          h('span', { style: 'color: #5A5E72;fontSize: 14px' }, '请联系亮道商务！')
-        ]),
-        showCancelButton: false,
-        confirmButtonText: '确定',
-        cancelButtonText: '取消',
-        customStyle: 'height: 172px !important;',
-        beforeClose: (action, instance, done) => {
-          if (action === 'confirm') {
-            done();
-          } else {
-            done();
-          }
-        }
-      }).then(action => {
-        
-      }).catch(()=>{
-        
-      })
-      // ElMessageBox({
-      //   title: '联系客服',
-      //   message: h('p', null, [
-      //     h('span', { style: 'color: #5A5E72;fontSize: 14px' }, 'The human experience is far larger and richer than just running around and busy to the limit  '),
-      //     h('span', { style: 'color: #FF7900' }, '000-000 0000')
-      //   ]),
-      //   showCancelButton: true,
-      //   confirmButtonText: '确定',
-      //   cancelButtonText: '取消',
-      //   customClass: 'contactBusi',
-      //   beforeClose: (action, instance, done) => {
-      //     if (action === 'confirm') {
-      //       done();
-      //     } else {
-      //       done();
-      //     }
-      //   }
-      // }).then(action => {
-        
-      // }).catch(()=>{
-        
-      // })
+      contactMessageBox((err)=>{console.log(err)})
     }
   }
 }
@@ -214,8 +154,8 @@ $sizeToPc:12px;
       text-align: left;
     }
     .welcome-list{
-      height: 44px;
-      width: 480px;
+      height: auto;
+      // width: 480px;
       border-radius: nullpx;
       display: block;
       margin-top: 12px;
@@ -362,10 +302,16 @@ $sizeToPc:12px;
     }
 
     .project-list-right{
+      padding: 24px;
       width: calc(25% - 24px);
       background: #F9F9FB;
       border-radius: 12px;
       margin-left: 24px;
+      color: #5A5E72;
+      font-family: Roboto;
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 22px;
     }
   }
 }
