@@ -2,34 +2,35 @@
   <div class="algo-detail">
     <!-- 侧边栏基础信息 -->
     <div class="side">
-      <div class="title">{{ detail.title }}</div>
-      <div class="time">{{ detail.time }}</div>
-      <div class="label">
+      <div class="title">{{ scriptInfo.title }}</div>
+      <div class="time">{{ formatter(scriptInfo.updated,"yyyy-MM-dd hh:mm:ss") }}</div>
+      <!-- <div class="label">
         <span>{{ detail.label }}</span>
         <span>{{ detail.size }}</span>
-      </div>
+      </div> -->
       <div class="tags-wrap">
-        <tags :icons="detail.tags" />
+        <!-- <tags :icons="detail.tags" /> -->
+        <tags :icons="filterTags(scriptInfo.tags)" :hasClear="false"/>
       </div>
     </div>
     <!-- 算法详情 -->
     <div class="content">
-      <div class="top">
-        <div class="top-l">
-          <div class="icon"></div>
-          <div class="md-content" v-html="mdHtml"></div>
-        </div>
-        <div class="top-r">
-          <img src="../../assets/logo.png" alt="算法图片">
-        </div>
-      </div>
       <div class="bot">
         
         <div class="bot-l">
-          <div class="title">参数展示</div>
-          <div class="main">
-            <div class="algo-name">{{ algoInfo.title }}</div>
-            <div class="algo-content">{{ algoInfo.info }}</div>
+          <div class="top">
+            <div class="title">算法MD</div>
+            <div class="top-l">
+              <div class="md-content" v-html="mdHtml"></div>
+            </div>
+          </div>
+          <div class="bottom">
+            <div class="title">参数展示</div>
+            <div class="main">
+              <!-- <div class="algo-name">{{ algoInfo.title }}</div> -->
+              <json-viewer :value="scriptInfoParams" :expanded="true" :expand-depth="5" ></json-viewer>
+              <!-- <div class="algo-content">{{ algoInfo.info }}</div> -->
+            </div>
           </div>
         </div>
         
@@ -47,10 +48,14 @@
 <script>
 import tags from '@/components/tags/tags.vue'
 import showdown from 'showdown'
+import JsonViewer from 'vue-json-viewer'
 // import * as readme from '../../../README.md'
 
 export default {
-  components: { tags },
+  components: { tags, JsonViewer },
+  props:{
+    iconsall:Array
+  },
   data() {
     return {
       detail: {
@@ -68,6 +73,8 @@ export default {
       },
       mdHtml: '',
       scriptInfo: null, 
+      iconsall: [],
+      scriptInfoParams: {},
       algoInfo: {
         title: '识别车辆算法',
         info: `INFO -- 2023-05-28 16:45:04 AlfredYangMac /Users/alfredyang/Desktop/sinponet/dist/services/oauthServiceModel.js:124 {
@@ -202,24 +209,84 @@ INFO -- 2023-05-28 16:45:13 AlfredYangMac /Users/alfredyang/Desktop/sinponet/dis
     }
   },
   created() {
-    // console.log(readme)
-    const str = `## 算法MD
-    君不见，黄河之水天上来，奔流到海不复回。君不见，高堂明镜悲白发，朝如青丝暮成雪。人生得意须尽欢，莫使金樽空对月。
-### Compiles and hot-reloads for development`
+    const str = `<p align="center">
+<img src="https://i.imgur.com/LnPvZvO.png" alt="ADPlayer" width="100">
+</p>
+<h1 align="center">APlayer</h1>
+
+> Wow, such a lovely HTML5 music player
+
+[![npm](https://img.shields.io/npm/v/aplayer.svg?style=flat-square)](https://www.npmjs.com/package/aplayer)
+[![npm](https://img.shields.io/npm/l/aplayer.svg?style=flat-square)](https://github.com/MoePlayer/APlayer/blob/master/LICENSE)
+[![npm](https://img.shields.io/npm/dt/aplayer.svg?style=flat-square)](https://www.npmjs.com/package/aplayer)
+[![size](https://badge-size.herokuapp.com/MoePlayer/APlayer/master/dist/APlayer.min.js?compression=gzip&style=flat-square)](https://github.com/MoePlayer/APlayer/tree/master/dist)
+[![Travis](https://img.shields.io/travis/MoePlayer/APlayer.svg?style=flat-square)](https://travis-ci.org/MoePlayer/APlayer)
+[![devDependency Status](https://img.shields.io/david/dev/MoePlayer/aplayer.svg?style=flat-square)](https://david-dm.org/MoePlayer/APlayer#info=devDependencies)
+[![donate](https://img.shields.io/badge/$-donate-ff69b4.svg?style=flat-square)](https://github.com/MoePlayer/APlayer#donate)
+
+## Introduction
+
+![image](https://i.imgur.com/JDrJXCr.png)`
 
 
     this.mdHtml = this.mdToHtml(str)
+    this.getIcons()
     this.getScriptInfo()
   },
   methods: {
+    getIcons(){
+      this.$api['findAll']('tags',{project:this.$route.query.projectId, category: '算法'}).then(res=>{
+        this.iconsall = res.data
+      })
+    },
+    filterTags(tags){
+      let tagsArr = []
+      let iconsall = this.iconsall;
+      for(let i=0;i<tags.length;i++){
+        for(let j=0;j<iconsall.length;j++){
+          if(iconsall[j].id == tags[i]){
+            tagsArr.push(iconsall[j])
+          }
+        }
+      }
+      return tagsArr;
+    },  
+    formatter(thistime, fmt) {
+      if (!thistime) return '--'
+      const isUTC = thistime.indexOf('Z') > -1 ? 'UTC' : ''
+      let $this = new Date(thistime)
+      let o = {
+        'M+': $this[`get${isUTC}Month`]() + 1,
+        'd+': $this[`get${isUTC}Date`](),
+        'h+': $this[`get${isUTC}Hours`](),
+        'm+': $this[`get${isUTC}Minutes`](),
+        's+': $this[`get${isUTC}Seconds`](),
+        'q+': Math.floor(($this[`get${isUTC}Month`]() + 3) / 3),
+        'S': $this[`get${isUTC}Milliseconds`]()
+      }
+      if (/(y+)/.test(fmt)) {
+        fmt = fmt.replace(RegExp.$1, ($this[`get${isUTC}FullYear`]() + '').substr(4 - RegExp.$1.length))
+      }
+      for (var k in o) {
+        if (new RegExp('(' + k + ')').test(fmt)) {
+          fmt = fmt.replace(RegExp.$1, (RegExp.$1.length === 1) ? (o[k]) : (('00' + o[k]).substr(('' + o[k]).length)))
+        }
+      }
+      console.log(fmt)
+      return fmt
+    },
     mdToHtml(text) {
       const converter = new showdown.Converter()
       return converter.makeHtml(text);
     },
     getScriptInfo(){
       this.$api['findItem']('scripts',this.$route.params.id).then(res=>{
-        debugger
         this.scriptInfo = res.attributes
+        if (this.scriptInfo.parameter) {
+          this.$api['findItem']('parameter-templates', this.scriptInfo.parameter).then(data=>{
+            this.scriptInfoParams = data.attributes.params
+          })
+        }
       })
     },
   }
@@ -270,15 +337,16 @@ INFO -- 2023-05-28 16:45:13 AlfredYangMac /Users/alfredyang/Desktop/sinponet/dis
   .content {
     flex: 1;
     .top {
+      display: flex;
+      flex-direction: column;
       height: 260px;
       border-radius: 16px;
-      background: #F9F9FB;
       margin-bottom: 24px;
       display: flex;
-      padding: 8px;
       &-l {
         flex: 1;
-        padding: 16px;
+        background: #F9F9FB;
+        // padding: 12px;
         .icon {
           width: 40px;
           height: 40px;
@@ -300,7 +368,7 @@ INFO -- 2023-05-28 16:45:13 AlfredYangMac /Users/alfredyang/Desktop/sinponet/dis
       }
     }
     .bot {
-      height: calc(100% - 284px);
+      height: calc(100% - 24px);
       display: flex;
       .main {
         height: calc(100% - 60px);
@@ -314,7 +382,7 @@ INFO -- 2023-05-28 16:45:13 AlfredYangMac /Users/alfredyang/Desktop/sinponet/dis
           margin-bottom: 8px;
         }
         .algo-content {
-          height: calc(100% - 36px);
+          height: calc(100vh - 584px);
           overflow: auto;
           line-height: 32px;
         }
@@ -355,7 +423,7 @@ INFO -- 2023-05-28 16:45:13 AlfredYangMac /Users/alfredyang/Desktop/sinponet/dis
 .md-content {
     color: #5A5E72;
     overflow: auto;
-    height: calc(100% - 48px);
+    height: 200px;
     line-height: 22px;
     h1, h2, h3, h4 {
       color: #2D2F39;

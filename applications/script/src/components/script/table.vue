@@ -45,7 +45,7 @@
         @size-change="handleSizeChange"
         @current-change="handleCurrentChange"
         :current-page.sync="currentPage"
-        :page-size="100"
+        :page-size="10"
         layout="prev, pager, next, jumper"
         :total="total">
       </el-pagination>
@@ -147,6 +147,7 @@ export default {
     handleCurrentChange(val) {
       this.params.offset = this.params.limit * (val - 1)
       console.log(`当前页: ${val}`);
+      this.getList()
     },
     handleClick(){
       
@@ -177,7 +178,8 @@ export default {
     },
     handleCommand(command, row) {
       if (command === 'detail') {
-        this.$router.push(`/script/scriptInfo/${row.id}`)
+        // this.$router.push(`/script/scriptInfo/${row.id}`)
+        this.$router.push({path:`/script/scriptInfo/${row.id}`, query: {projectId: this.$route.params.id} });
       } else if(command == '删除'){
         this.$emit('contactDialog')
       }else if(command == '编辑'){
