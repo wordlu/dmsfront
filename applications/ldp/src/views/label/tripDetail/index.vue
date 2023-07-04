@@ -192,8 +192,7 @@
             {{ getWeekNumber(step_data.expect_delivery_date) }}
           </td>
           <td>总工时</td>
-          <td class="gray-cell">{{ step_data.total_work_seconds }}
-            <!-- {{ getWeekNumber(step_data.issued_date) }} -->
+          <td class="gray-cell">{{ formattedTime(step_data.total_work_seconds) }}
           </td>
         </tr>
         <tr>
