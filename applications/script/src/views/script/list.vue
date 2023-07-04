@@ -18,7 +18,7 @@
     <div class="search">
       <div class="search-input">
         <el-input
-          placeholder="搜索数据集"
+          placeholder="搜索算法名称"
           prefix-icon="el-icon-search"
           style="height:40px;width:320px"
           clearable

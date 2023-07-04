@@ -67,6 +67,7 @@ export default {
         }]
       },
       mdHtml: '',
+      scriptInfo: null, 
       algoInfo: {
         title: '识别车辆算法',
         info: `INFO -- 2023-05-28 16:45:04 AlfredYangMac /Users/alfredyang/Desktop/sinponet/dist/services/oauthServiceModel.js:124 {
@@ -208,12 +209,19 @@ INFO -- 2023-05-28 16:45:13 AlfredYangMac /Users/alfredyang/Desktop/sinponet/dis
 
 
     this.mdHtml = this.mdToHtml(str)
+    this.getScriptInfo()
   },
   methods: {
     mdToHtml(text) {
       const converter = new showdown.Converter()
       return converter.makeHtml(text);
-    }
+    },
+    getScriptInfo(){
+      this.$api['findItem']('scripts',this.$route.params.id).then(res=>{
+        debugger
+        this.scriptInfo = res.attributes
+      })
+    },
   }
 
 
