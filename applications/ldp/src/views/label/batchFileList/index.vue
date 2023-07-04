@@ -8,7 +8,7 @@
         <tr>
 					<td>批次</td>
 					<td>
-            <el-select filterable v-model="parameterData.data_batches_id"  style="width:160px" @change="parameterData.step_key = ''">
+            <el-select filterable v-model="parameterData.data_batches_id"  style="width:160px" @change="parameterData.step_key = '';expands = []">
               <!-- <el-option label="全部" value=""></el-option> -->
             <el-option v-for="item in databatchesData_batches" :label="item.id+(item.name?('-'+item.name):'')" :value="item.id" :key="item.id"></el-option>
           </el-select>
@@ -179,6 +179,7 @@ export default {
   data() {
     return {
       expands: [],//当前展开子任务的父任务
+      maps: new Map(),  // 用来记录每个层级懒加载函数的参数
       //筛选
       parameterData:{
         data_batches_id:'',//批次ID
@@ -194,10 +195,6 @@ export default {
       databStepList:[],
       databatchesData_batches:[],
       databatchesData_trip:[],
-
-
-
-
       // 编辑模块
       createTask: {
         dialogVisible: false,//新建
@@ -214,25 +211,18 @@ export default {
       //   // "jira_link": "https://liangdao.atlassian.net/jira/software/projects/DLMC/boards/45?selectedIssue=DLMC-12906&text=LJ19537_20230421_013555_76-85"
       // },
       user_options:[],
-
-
       // timer: null,
       // counter: 0,
       // set_trip_id: '',
       data: [],
       databatches_detail: {},
       customersData:[],
-
-
       tripDetail_data:{},
-
       ruleForm:{
         customer:'',
         batches:'',
         step_key:''
-
       },
-
       stepTable_data:{},
       content_fiftter:{
         status:true,
@@ -314,7 +304,7 @@ export default {
   },
   methods: {
     getRowStyle(row) {
-     console.log(row,'getRowStyle');
+    // console.log(row,'getRowStyle');
     // 根据行数据判断是否应用特定样式
     if (row.row.hasChildren) {
       return { background: 'yellow'};
@@ -334,7 +324,21 @@ export default {
     },
 
     // 懒加载 针对打开子任务
+
+    //
+
+    //
     load(tree, treeNode, resolve) {
+
+      console.log(tree.row_key_id,this.expands,'----id');
+      if (tree.row_key_id) {
+        this.maps.set(tree.row_key_id, { tree, treeNode, resolve }) //存储
+        this.expands.push(tree.row_key_id)
+        this.expands = [...new Set(this.expands)];
+
+
+      }
+
       console.log(tree,'zzz');
 
       // getFileList
@@ -551,7 +555,6 @@ export default {
       // this.$router.push({ path: '/batchDetail/'+row.id })
     },
     handleRadioChange() {
-
       this.subStepConfigData = [];
       this.tripStepName = this.parameterData.step_key;
       this.setStep()
@@ -559,6 +562,23 @@ export default {
 
 
       this.$nextTick(() => {
+        for (var i = 0; i < this.expands.length; i++) {
+          // console.log(this.expands[i]);
+          let row_key_id = this.expands[i]
+          const { tree, treeNode, resolve } = this.maps.get(row_key_id)//取出对应的节点数据
+
+          this.$set(this.$refs.singleTable.store.states.lazyTreeNodeMap, row_key_id, []); //将对应节点下的数据清空，从而实现数据的重新加载
+          this.load( tree, treeNode, resolve ) //重新加载子任务数据
+
+        }
+
+
+        // this.expands.forEach(function(row_key_id) {
+        //   console.log(row_key_id);
+        //    // 处理子任务
+        // });
+
+
         this.$refs.singleTable.doLayout();// 解决表格错位
       });
     },
@@ -567,16 +587,6 @@ export default {
       // 修改步骤名字
       this.getKeyObject()
       return
-
-
-
-
-      this.step_data= this.tripDetail_data[this.tripStepKey]; //大步骤信息
-
-
-
-      this.getFileList()
-
     },
 
 
