@@ -81,12 +81,12 @@ export default {
     addScript(){
       const h = this.$createElement;
       this.$msgbox({
-        title: '联系客服',
+        title: '请联系亮道商务',
         message: h('p', null, [
-          h('span', { style: 'color: #5A5E72;fontSize: 14px' }, 'The human experience is far larger and richer than just running around and busy to the limit  '),
-          h('span', { style: 'color: #FF7900' }, '000-000 0000')
+          h('div', { style: 'color: #5A5E72;fontSize: 14px; margin: 0px 0px 16px 10px;' }, '邮箱:  rongrong.chen@liangdao.ai'),
+          h('div', { style: 'color: #5A5E72;fontSize: 14px; margin-left: 10px;' }, '电话:  15921809074'),
         ]),
-        showCancelButton: true,
+        showCancelButton: false,
         confirmButtonText: '确定',
         cancelButtonText: '取消',
         beforeClose: (action, instance, done) => {
