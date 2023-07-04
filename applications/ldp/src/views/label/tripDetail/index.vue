@@ -120,25 +120,37 @@
           <td>{{ tripDetail_data.dir_name_en }}</td>
         </tr>
       </table>
-      <table class="customers">
+      <table class="customers path-info">
+        <thead>
+          <tr>
+            <td></td>
+            <td>区域</td>
+            <td>地址</td>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>源数据根目录</td>
+            <td class="gray-cell">{{ tripDetail_data.raw_data_init_zone_name }}</td>
+            <td class="gray-cell align-left">{{ tripDetail_data.raw_data_init_dir }}</td>
 
-        <tr>
-          <td>源数据根目录</td>
-          <td class="gray-cell align-left">{{ tripDetail_data.raw_data_init_dir }}</td>
-
-        </tr>
-        <tr>
-          <td>下载后根目录</td>
-          <td class="gray-cell align-left">{{ tripDetail_data.raw_data_download_dir }}</td>
-        </tr>
-        <tr>
-          <td>下发根目录</td>
-          <td class="align-left">{{ tripDetail_data.issued_dir }}</td>
-        </tr>
-        <tr>
-          <td>交付根目录</td>
-          <td class="align-left">{{ tripDetail_data.delivery_data_dir }}</td>
-        </tr>
+          </tr>
+          <tr>
+            <td>下载后根目录</td>
+            <td class="gray-cell">{{ tripDetail_data.raw_data_download_zone_name }}</td>
+            <td class="gray-cell align-left">{{ tripDetail_data.raw_data_download_dir }}</td>
+          </tr>
+          <tr>
+            <td>下发根目录</td>
+            <td>{{ tripDetail_data.issued_zone_name }}</td>
+            <td class="align-left">{{ tripDetail_data.issued_dir }}</td>
+          </tr>
+          <tr>
+            <td>交付根目录</td>
+            <td>{{ tripDetail_data.delivery_data_zone_name }}</td>
+            <td class="align-left">{{ tripDetail_data.delivery_data_dir }}</td>
+          </tr>
+        </tbody>
 
 
       </table>
@@ -363,10 +375,31 @@
               <el-input v-model="ruleFormEdit.dir_name_en"></el-input>
             </el-form-item>
             <el-form-item label="下发根目录" >
-              <el-input v-model="ruleFormEdit.issued_dir"></el-input>
+              <el-col :span="8">
+                <el-select v-model="ruleFormEdit.issued_zone" placeholder="请选择域">
+                  <el-option
+                    v-for="item in agent_zones"
+                    :key="item.id"
+                    :label="item.name"
+                    :value="item.id">
+                  </el-option>
+                </el-select>
+              </el-col>
+              <el-col :span="16"><el-input v-model="ruleFormEdit.issued_dir" placeholder="请输入文件路径"></el-input></el-col>
             </el-form-item>
+
             <el-form-item label="交付根目录" >
-              <el-input v-model=" ruleFormEdit.delivery_data_dir "></el-input>
+              <el-col :span="8">
+                <el-select v-model="ruleFormEdit.delivery_data_zone" placeholder="请选择域">
+                  <el-option
+                    v-for="item in agent_zones"
+                    :key="item.id"
+                    :label="item.name"
+                    :value="item.id">
+                  </el-option>
+                </el-select>
+              </el-col>
+              <el-col :span="16"><el-input v-model="ruleFormEdit.delivery_data_dir" placeholder="请输入文件路径"></el-input></el-col>
             </el-form-item>
           </span>
           <!-- 大步骤信息 编辑 -->
@@ -511,7 +544,8 @@ import {
   read_jira,
   substepDetailForOne,
   trip_patch_statuses,
-  trip_step_edit
+  trip_step_edit,
+  agent_zone_list,
 } from '@/api/labeling_ldp.js'
 
 import moment from 'moment';
@@ -589,7 +623,8 @@ export default {
       multipleSelection: [],
       companyListData: [],
       trip_status_list: [],
-      get_child_step_status_list:[]
+      get_child_step_status_list: [],
+      agent_zones: [],
 
     }
   },
@@ -640,7 +675,7 @@ export default {
     }
   },
   created() {
-
+    this.get_agent_zone_list()
     this.getCompanyList()
     this.init_trip_id()//处理初始化值
     this.getTripStatusList()
@@ -658,6 +693,15 @@ export default {
   //   }, 1000);
   // },
   methods: {
+    // 获取所有空间域下拉列表
+    get_agent_zone_list() {
+      agent_zone_list().then(res => {
+        console.log(res, 'agent_zone_list');
+        this.agent_zones = res.results;
+      }).catch(err => {
+        console.log(err)
+      })
+    },
     //批量改状态
     submitFormEdit(formName) {
       this.$refs[formName].validate(valid => {
@@ -1356,6 +1400,20 @@ td:nth-child(odd) {
   margin-bottom: 10px;
 }
 
+.path-info thead td:nth-child(n+1) {
+	background: rgba(137, 207, 240, 0.6);
+	text-align: center;
+}
+
+.path-info tr td:nth-child(1) {
+	background: rgba(137, 207, 240, 0.6);
+	text-align: center;
+}
+.path-info tbody tr td:nth-child(n+2) {
+	background: #FFF;
+	text-align: center;
+}
+
 #moduledtail button {
   margin-right: 20px;
 }
@@ -1365,11 +1423,11 @@ td:nth-child(odd) {
   border-top: 2px solid blue;
 }
 .gray-cell {
-  background-color: #ccc; /* 灰色背景颜色 */
+  background-color: #ccc !important; /* 灰色背景颜色 */
 }
 
 .align-left {
-  text-align: left; /* 左对齐 */
+  text-align: left !important; /* 左对齐 */
 }
 html #tripDetail .el-table >>> .deleted-row {
   background-color: #ccc;
