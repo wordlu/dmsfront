@@ -9,14 +9,14 @@
         <span>数据集</span>
       </div>
       <div class="btn-add">
-        <el-button type="primary" @click="openAddDataDom" icon="el-icon-plus">新增数据</el-button>
+        <el-button type="primary" @click="openAddDataDom" icon="el-icon-plus">新增数据集</el-button>
       </div>
     </div>
     <!-- 筛选 -->
     <div class="search">
       <div class="search-input">
         <el-input
-          placeholder="按数据名称搜索"
+          placeholder="搜索数据集名称"
           prefix-icon="el-icon-search"
           style="height:40px;width:320px"
           clearable

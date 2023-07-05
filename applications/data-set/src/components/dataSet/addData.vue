@@ -71,6 +71,9 @@ import filterTags from '../tags/filterTags.vue';
 import tags from '../tags/tags.vue';
 import addConnector from './addConnector.vue';
 import fileManager from '@/components/fileManager/fileManager.vue';
+import { contactMessageBox } from "@/utils/messageBox"
+import jsonData from '@/assets/pageConfig'
+
 export default {
   components:{
     filterTags , tags , addTagsVue , addConnector , fileManager
@@ -284,28 +287,13 @@ export default {
       this.search.icons = []
     },
     openAddtags(){
-      // this.addTagsInnerVisible = true
+      // // this.addTagsInnerVisible = true
       const h = this.$createElement;
-      this.$msgbox({
-        title: '联系商务',
-        message: h('p', null, [
-          h('span', { style: 'color: #5A5E72;fontSize: 14px' }, '请联系亮道商务！')
-        ]),
-        showCancelButton: false,
-        confirmButtonText: '确定',
-        cancelButtonText: '取消',
-        beforeClose: (action, instance, done) => {
-          if (action === 'confirm') {
-            done();
-          } else {
-            done();
-          }
-        }
-      }).then(action => {
-        
-      }).catch(()=>{
-        
-      })
+      const content = h('div', null, [
+        h('div', { style: 'color: #5A5E72;fontSize: 14px; margin: 0px 0px 16px 10px;' }, `邮箱:  ${jsonData.email}`),
+        h('div', { style: 'color: #5A5E72;fontSize: 14px; margin-left: 10px;' }, `电话:  ${jsonData.phone}`),
+      ])
+      contactMessageBox(content, (err) => console.log(err))
     },
     closeConnector(){
       this.addConnectorInnerVisible = false
