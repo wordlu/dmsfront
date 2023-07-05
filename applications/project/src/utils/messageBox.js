@@ -9,7 +9,7 @@ export const contactMessageBox = function ( callback ) {
       h('div', { style: 'color: #5A5E72;fontSize: 14px; margin: 0px 0px 16px 10px;' }, `邮箱:  ${jsonData.email}`),
       h('div', { style: 'color: #5A5E72;fontSize: 14px; margin-left: 10px;' }, `电话:  ${jsonData.phone}`),
     ]),
-    showCancelButton: false,
+    showCancelButton: true,
     confirmButtonText: '确定',
     cancelButtonText: '取消',
     customStyle: 'height: 190px !important;',

@@ -79,7 +79,7 @@ export default {
           isShow:false
         },{
           name:"标签库",
-          path:`/tagLibrary/tagLibList/$`,
+          path:`/tagLibrary/tagLibList/`,
           iconClass:'/icon/default/标签库图标.svg',
           idType:'projectId',
           openlevel:false,

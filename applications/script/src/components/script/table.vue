@@ -5,7 +5,7 @@
       stripe
       style="width: 100%;height: calc(100% - 70px);overflow: auto;">
       <el-table-column
-        prop="name"
+        prop="title"
         label="数据集名称">
       </el-table-column>
       <el-table-column
