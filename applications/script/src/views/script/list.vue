@@ -48,6 +48,8 @@
 import tagsVue from '@/components/tags/tags.vue'
 import filterTagsVue from '@/components/tags/filterTags.vue'
 import scriptTable from '@/components/script/table.vue'
+import { contactMessageBox } from "@/utils/messageBox"
+import jsonData from '@/assets/pageConfig'
 
 export default {
   components:{
@@ -80,35 +82,11 @@ export default {
     },
     addScript(){
       const h = this.$createElement;
-      this.$msgbox({
-        title: '请联系亮道商务',
-        message: h('p', null, [
-          h('div', { style: 'color: #5A5E72;fontSize: 14px; margin: 0px 0px 16px 10px;' }, '邮箱:  rongrong.chen@liangdao.ai'),
-          h('div', { style: 'color: #5A5E72;fontSize: 14px; margin-left: 10px;' }, '电话:  15921809074'),
-        ]),
-        showCancelButton: false,
-        confirmButtonText: '确定',
-        cancelButtonText: '取消',
-        beforeClose: (action, instance, done) => {
-          if (action === 'confirm') {
-            done();
-            instance.confirmButtonLoading = true;
-            instance.confirmButtonText = '执行中...';
-            setTimeout(() => {
-              done();
-              setTimeout(() => {
-                instance.confirmButtonLoading = false;
-              });
-            });
-          } else {
-            done();
-          }
-        }
-      }).then(action => {
-        
-      }).catch(()=>{
-        
-      })
+      const content = h('div', null, [
+        h('div', { style: 'color: #5A5E72;fontSize: 14px; margin: 0px 0px 16px 10px;' }, `邮箱:  ${jsonData.email}`),
+        h('div', { style: 'color: #5A5E72;fontSize: 14px; margin-left: 10px;' }, `电话:  ${jsonData.phone}`),
+      ])
+      contactMessageBox(content, (err) => console.log(err))
     }
   }
 }
