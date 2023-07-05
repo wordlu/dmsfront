@@ -243,7 +243,7 @@
       <el-button type="success" size="mini" @click="patch_edit()">批量改状态</el-button>
 
       <!-- table -->
-      <el-table ref="stepTable_data" :data="fileListData" tooltip-effect="dark" border style="width: 100%;margin-top:10px" @selection-change="handleSelectionChange" :row-class-name="getRowClassName" :cell-style="getCellStyle">
+      <el-table ref="stepTable_data" :data="fileListData" tooltip-effect="dark" border style="margin-top:10px" @selection-change="handleSelectionChange" :row-class-name="getRowClassName" :cell-style="getCellStyle">
         <!-- 是否选中 -->
         <el-table-column type="selection" width="55" align="center">
         </el-table-column>

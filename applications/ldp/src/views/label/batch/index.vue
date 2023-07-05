@@ -59,20 +59,20 @@
       <el-button type="primary" size="mini" @click="exportFile()">导出文件csv</el-button>
       <div style="margin-bottom:5px"></div>
       <!-- 表格 -->
-      <el-table ref="multipleTable" :data="tableData" tooltip-effect="dark" border style="width: 100%" @selection-change="handleSelectionChange">
+      <el-table ref="multipleTable" :data="tableData" tooltip-effect="dark" border  @selection-change="handleSelectionChange">
         <!-- 是否选中 -->
-        <el-table-column type="selection" width="55">
+        <el-table-column  type="selection" width="55">
         </el-table-column>
 
         <!-- <el-table-column label="项目编号" width="120">
           <template slot-scope="scope">{{ scope.row.project_number }}</template>
         </el-table-column> -->
-        <el-table-column prop="project_number" label="ID" width="120" align="center">
+        <el-table-column width="120"  prop="project_number" label="ID" align="center">
           <template slot-scope="scope">
             <span @click="goDetail(scope.row)"><el-button type="text">{{ scope.row.id }}</el-button></span>
           </template>
         </el-table-column>
-        <el-table-column label="批次短名" header-align="center">
+        <el-table-column width="180" label="批次短名" header-align="center">
           <template slot-scope="scope">
             <!-- {{ scope.row.mask_short_name }} -->
             <span v-for="(item, index) in scope.row.mask_short_name">
@@ -81,39 +81,39 @@
             </span>
           </template>
         </el-table-column>
-        <el-table-column label="批次状态" align="center">
+        <el-table-column width="120" label="批次状态" align="center">
           <template slot-scope="scope">
             <span :style="'color: ' + status_color[scope.row.status]"> {{ scope.row.status_display }}</span>
           </template>
         </el-table-column>
-        <el-table-column label="接收日期" align="center">
+        <el-table-column width="120" label="接收日期" align="center">
           <template slot-scope="scope">
             {{ scope.row.contracted_receive_date }}
 
           </template>
         </el-table-column>
-        <el-table-column label="交付日期" align="center">
+        <el-table-column width="120" label="交付日期" align="center">
           <template slot-scope="scope">
             {{ scope.row.contracted_delivery_date }}
           </template>
         </el-table-column>
-        <el-table-column label="数据时长" header-align="center" align="right">
+        <el-table-column width="120" label="数据时长" header-align="center" align="right">
           <template slot-scope="scope">
             {{ formattedTime(scope.row.total_seconds) }}
           </template>
         </el-table-column>
-        <el-table-column label="数据帧数" align="center">
+        <el-table-column width="120" label="数据帧数" align="center">
           <template slot-scope="scope">
             {{ scope.row.total_frames }}
           </template>
         </el-table-column>
-        <el-table-column label="总人数" align="center">
+        <el-table-column width="120" label="总人数" align="center">
           <template slot-scope="scope">
             {{ scope.row.total_work_count }}
 
           </template>
         </el-table-column>
-        <el-table-column label="总人时" align="center">
+        <el-table-column width="120" label="总人时" align="center">
           <template slot-scope="scope">
             {{ (scope.row.total_work_seconds/3600).toFixed(1) }}
           </template>
