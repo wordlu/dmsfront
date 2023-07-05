@@ -281,10 +281,12 @@ export default {
       .icon-item{
         width: 32px;
         height: 32px;
-        display: inline-block;
         border-radius: 8px;
         margin-left: 12px;
-        padding: 6px;
+        // padding: 6px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
         cursor:pointer;
         margin-bottom: 12px;
       }

@@ -25,12 +25,27 @@
             </div>
           </div>
           <div class="bottom">
-            <div class="title">参数展示</div>
+            <div class="title">算法参数</div>
             <div class="main">
+              <el-form :model="ruleForm" ref="ruleForm" size="mini" label-width="200px" class="script-params-form">
+                <div v-for="(item, index) in formData" :key="item.key+index">
+                  <el-form-item label="数据集名称" prop="name">
+                    <el-input
+                      type="input"
+                      :rows="2"
+                      placeholder="请输入内容"
+                      v-model="item.key">
+                    </el-input>
+                  </el-form-item>
+                </div>
+              </el-form> 
               <!-- <div class="algo-name">{{ algoInfo.title }}</div> -->
-              <json-viewer :value="scriptInfoParams" :expanded="true" :expand-depth="5" ></json-viewer>
               <!-- <div class="algo-content">{{ algoInfo.info }}</div> -->
+              <!-- <json-viewer :value="scriptInfoParams" :expanded="true" :expand-depth="5" ></json-viewer> -->
             </div>
+          </div>
+          <div class="save-btn">
+            <el-button size="mini" type="primary">保存</el-button>
           </div>
         </div>
         
@@ -59,12 +74,60 @@ export default {
   },
   data() {
     return {
+      ruleForm: {},
       mdHtml: '',
       introductionMData: '',
       descriptionMData: '',
       scriptInfo: {}, 
       iconsall: [],
       scriptInfoParams: {},
+      formData: [
+        {
+          type: "Input",
+          label: "资产名称(代码):",
+          key: "assetName",
+        },{
+          type: "Input",
+          label: "资产名称(代码):",
+          key: "assetName",
+        },
+        {
+          type: "Input",
+          label: "资产名称(代码):",
+          key: "assetName",
+        },{
+          type: "Input",
+          label: "资产名称(代码):",
+          key: "assetName",
+        },
+        {
+          type: "Input",
+          label: "资产名称(代码):",
+          key: "assetName",
+        },{
+          type: "Input",
+          label: "资产名称(代码):",
+          key: "assetName",
+        },
+        {
+          type: "Input",
+          label: "资产名称(代码):",
+          key: "assetName",
+        },{
+          type: "Input",
+          label: "资产名称(代码):",
+          key: "assetName",
+        },
+        {
+          type: "Input",
+          label: "资产名称(代码):",
+          key: "assetName",
+        },{
+          type: "Input",
+          label: "资产名称(代码):",
+          key: "assetName",
+        }
+      ]
     }
   },
   created() {
@@ -237,13 +300,35 @@ export default {
        }
       }
     }
+
+    .bottom {
+      flex: 1;
+      height: 0;
+    }
+
     .bot {
       height: calc(100% - 24px);
       display: flex;
+
+      .save-btn{
+        text-align: right;
+        height: 80px;
+        line-height: 80px;
+        .el-button--primary{
+          background: #FF7900;
+          border-color: #FF7900;
+          border-radius: 8px;
+        }
+      }
       .main {
         height: calc(100% - 60px);
         overflow: auto;
         padding: 12px 0;
+        .script-params-form {
+          .el-input--mini {
+            width: 60%;
+          }
+        }
         .algo-name {
           font-size: 18px;
           font-weight: 600;
@@ -259,6 +344,8 @@ export default {
       }
       &-l {
         flex: 1;
+        display: flex;
+        flex-direction: column;
       }
       &-r {
         width: 452px;
