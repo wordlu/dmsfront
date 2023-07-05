@@ -3,12 +3,29 @@
     <!-- 头部 -->
     <div class="header">
       <div class="title">
-        <div class="Grey-Background-box"></div>
+        <div class="Grey-Background-box">
+          <img src="/icon/default/场景库首页.svg" style="width: 40px;height: 40px;" alt="">
+        </div>
         <span>场景库</span>
       </div>
     </div>
     <!-- 筛选 -->
     <div class="search">
+      <div class="search-input">
+        <el-autocomplete
+          v-model="state"
+          :fetch-suggestions="querySearch"
+          :trigger-on-focus="false"
+          clearable
+          style="width:320px"
+          class="inline-input w-50"
+          placeholder="搜索数据集名称"
+          @select="handleSelect"
+          @clear="clearInput"
+        />
+
+        <div class="vertical"></div>
+      </div>
       <!-- 筛选按钮 -->
       <filterTagsVue 
         :showFilterContent="showFilterContent" 
@@ -22,23 +39,65 @@
 
     <!-- 列表 -->
     <div class="table_list">
-      <dataSetTable :reList="reList" :iconsall="iconsall" :search="searchIcons" />
+      <dataSetTable :reList="reList" :iconsall="iconsall" :search="search" />
     </div>
-
 
   </div>
 </template>
 
 <script setup>
-import { ref } from 'vue';
+import { ref , onMounted , getCurrentInstance } from 'vue';
 import tagsVue from '@/components/tags/tags.vue'
 import filterTagsVue from '@/components/tags/filterTags.vue'
 import dataSetTable from '@/components/scenelib/table.vue'
+const { proxy } = getCurrentInstance()
 
+const search = ref({
+  input:null,
+  icons:[]
+})
+
+const state = ref('')
 const searchIcons = ref([])
 const iconsall = ref([])
 const showFilterContent = ref(false)
 const reList = ref(0)
+
+const restaurants = ref([])
+
+const querySearch = (queryString, cb) => {
+  let params = {
+    offset:0,
+    limit:200,
+    fuzzyMatch:[
+      'name',queryString
+    ]
+  };
+
+  proxy.$api['findAll']('datasets',params).then(res=>{
+    let data = []
+    for(let i=0;i<res.data.length;i++){
+      data.push({
+        value:res.data[i].name,
+        label:res.data[i].name,
+        id:res.data[i].id
+      })
+    }
+    restaurants.value = data
+    const results = restaurants.value
+    cb(results)
+  })
+}
+
+const handleSelect = (item) => {
+  console.log(item,'选择')
+  search.value.input = item.id
+}
+
+const clearInput = ()=>{
+  console.log('被清理了')
+  search.value.input = null
+}
 
 function setIcons(tag) {
   const icons = searchIcons.value
@@ -49,7 +108,9 @@ function setIcons(tag) {
     icons.push(tag)
   }
   searchIcons.value = icons
+  search.value.icons = icons
 }
+
 function setAllTags(tags) {
   iconsall.value = tags
 }
@@ -58,16 +119,17 @@ function setShowFilterContent(bool) {
   showFilterContent.value = bool
 }
 
-
 function clearTag(name) {
   const icons = searchIcons.value
   const _index = icons.findIndex(i => i.name === name)
   icons.splice(_index, 1)
   searchIcons.value = icons
+  search.value.icons = icons
 }
 
 function reFilter() {
   searchIcons.value = []
+  search.value.icons = []
   // this.reList++
 }
 </script>
@@ -122,6 +184,12 @@ function reFilter() {
     background: #F9F9FB;
     border-radius: 12px;
     display: flex;
+    align-items: center;
+
+    .el-input__inner{
+      height: 35px;
+    }
+
     .search-input{
       width: 332px;
       padding-right: 12px;

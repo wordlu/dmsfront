@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg width="64px" height="64px" viewBox="0 0 64 64" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-    <title>主车急刹车</title>
+    <title>急刹车</title>
     <g id="主车急刹车" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
         <g id="编组" transform="translate(26.225475, 48.068894)" fill="#FFFFFF" fill-rule="nonzero">
             <path d="M1.76385223,0 L28.1597258,0 C29.6230365,0 30.2201542,0 30.2201542,2 C30.2201542,4 29.6230365,4 28.1597258,4 L1.76385223,4 C0.300541539,4 0,4 0,2 C0,0 0.300541534,0 1.76385223,0 Z" id="路径"></path>

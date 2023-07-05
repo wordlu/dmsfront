@@ -58,6 +58,7 @@ export default {
     },
     logout(){
       location.href = this.$keycloak.logout;
+      this.$store.dispatch('operation/logout')
     }
   }
 }

@@ -165,7 +165,7 @@ export default {
         if(this.connectorconfigs[i].category == this.activeConnectorCategory){
           for(let j=0;j<this.connectorconfigs[i].connectors.length;j++){
             if(this.connectorconfigs[i].connectors[j].id == this.ruleForm.connector){
-              this.fileManagerProps.dialogVisible = true
+              this.fileManagerProps.dialogVisible = true;
               this.fileManagerProps.path = this.connectorconfigs[i].connectors[j].params.path;
               this.fileManagerProps.connector = this.ruleForm.connector;
             }
