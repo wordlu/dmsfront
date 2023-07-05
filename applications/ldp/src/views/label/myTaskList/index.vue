@@ -151,6 +151,10 @@
               <span v-if="item.type == 'h'" style="color: red;">{{ item.word }}</span>
               <span v-else>{{ item.word }}</span>
             </span>
+
+            <!-- <a v-clipboard:copy="getcopy(item)" v-clipboard:success="onCopy" v-clipboard:error="onError" ><i id="copy" class="el-icon-document-copy"></i></a> <br /> -->
+            <!-- <button @click="getDataAndCopy">复制</button> -->
+            <i  @click="getDataAndCopy(scope.row)" id="copy" class="el-icon-document-copy"></i>
           </template>
         </el-table-column>
         <el-table-column prop="step_name_display" label="步骤" width="120" align="center">
@@ -329,7 +333,8 @@ import {
   claimable_tasks,
   claim_task,
   child_step_statuses,
-  my_tasks_child_step_statuses
+  my_tasks_child_step_statuses,
+  child_step_file
 
 } from "@/api/labeling_ldp.js";
 export default {
@@ -532,6 +537,125 @@ export default {
 
   },
   methods: {
+    getcopy(){
+
+
+    },
+    getDataAndCopy(row) {
+      let id = row.id
+      let raw_file_short_name = row.raw_file_short_name
+      let step_name_display = row.step_name_display
+      let child_step_name_display = row.child_step_name_display
+
+
+
+      if(!id){
+        this.$message({
+          message: '复制失败',
+          type: 'error'
+        })
+        return
+      }
+      let file_short_name = ''
+
+      // 在这里发起请求获取数据
+      // 假设使用 axios 进行异步请求
+      let params = {
+        'id':id
+      }
+      child_step_file(params)
+      .then(res => {
+
+        for (var element of raw_file_short_name) {
+
+          // console.log(element);
+          file_short_name+=element.word
+        }
+
+
+
+
+
+        let data =
+        `【${step_name_display}】-【${child_step_name_display}】
+        \n原始文件短名：${file_short_name}
+        `
+
+        for (var [index, element] of res.input_files_list.entries()) {
+          data+=` \n输入${index+1}：${element.path}`
+          console.log('Index:', index);
+          console.log('Element:', element);
+        }
+console.log(res,'1');
+                  // '【】:'+(scope.row.pantent_computing_task_id==null?'':scope.row.pantent_computing_task_id)+
+                  // '\n文件任务ID:'+(scope.row.computing_task_id==null?'':scope.row.computing_task_id)+
+                  // '\n场景类型:'+(scope.row.data_file_tags_cn==null?'':scope.row.data_file_tags_cn)+
+                  // '\n点云文件:'+(scope.row.data_file_name==null?'':scope.row.data_file_name)+
+                  // '\n标注文件:'+(scope.row.true_value_file_name==null?'':scope.row.true_value_file_name)+
+                  // '\n感知文件:'+(scope.row.algo_task_out_path==null?'':scope.row.algo_task_out_path)+
+                  // '\nKPI统计目录:'+(scope.row.kpi_task_out_path==null?'':scope.row.kpi_task_out_path)+
+                  // '\nDUT结果视频:'+(scope.row.dut_point_cloud_video_path==null?'':scope.row.dut_point_cloud_video_path)
+
+
+
+
+        console.log(data);
+        // return
+
+        // 获取到数据后将其赋值给 apiResponse
+        // this.apiResponse = res.data;
+
+        // 将 apiResponse 的值复制到剪贴板
+
+        navigator.clipboard.writeText(data)
+          .then(() => {
+            console.log('数据已成功写入剪贴板');
+            this.$message({
+              message: '复制成功',
+              type: 'success'
+            })
+          })
+          .catch((error) => {
+            this.$message({
+              message: '复制失败',
+              type: 'error'
+            })
+            console.error('写入剪贴板时发生错误:', error);
+          });
+          return
+
+
+
+        this.$clipboard(data)
+          .then(() => {
+            console.log('复制成功');
+            this.$message({
+              message: '复制成功',
+              type: 'success'
+            })
+          })
+          .catch(() => {
+            console.log('复制失败');
+            this.$message({
+              message: '复制失败',
+              type: 'error'
+            })
+          });
+      });
+    },
+    onCopy(e) {  // 复制成功
+      this.$message({
+        message: '复制成功',
+        type: 'success'
+      })
+    },
+    onError(e) { // 复制失败
+      this.$message({
+        message: '复制失败',
+        type: 'error'
+      })
+    },
+
     // 批量修改状态
     edit() {
       if (!(this.multipleSelection.length > 0)) {
