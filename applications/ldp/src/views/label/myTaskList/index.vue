@@ -996,7 +996,7 @@ console.log(res,'1');
     goDetail_substepDetail(row) {
       if (row.id) {
         // this.$router.push({ name: 'substepDetail', params: { id: row.id } })
-        this.$router.push({ path: '/labelingPlatform/substepDetail/' + row.id });
+        this.$router.push({ path: '/labelingPlatform/substepDetail/' + row.id,query: { form: 'myList' } });
 
       } else {
         this.$message('id不存在无法进入详情页');

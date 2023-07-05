@@ -239,7 +239,7 @@
         <el-form :model=" ruleForm "  ref="ruleForm" label-width="140px" class="demo-ruleForm"
             style="width: 600px">
 
-            <el-form-item label="认领时间" >
+            <el-form-item label="认领时间"  v-if="fromList()">
               <el-date-picker
                 v-model="ruleForm.claim_time"
                 type="datetime"
@@ -247,7 +247,7 @@
                 value-format="yyyy-MM-dd HH:mm:ss">
               </el-date-picker>
             </el-form-item>
-            <el-form-item label="结束时间" >
+            <el-form-item label="结束时间"  v-if="fromList()">
               <el-date-picker
                 v-model="ruleForm.current_end_time"
                 type="datetime"
@@ -255,7 +255,7 @@
                 value-format="yyyy-MM-dd HH:mm:ss">
               </el-date-picker>
             </el-form-item>
-            <el-form-item label="负责人">
+            <el-form-item label="负责人"  v-if="fromList()">
                 <el-select
                   v-model=" ruleForm.manager_id "
                   filterable
@@ -284,14 +284,14 @@
                   </el-option>
                 </el-select>
             </el-form-item>
-            <el-form-item label="返工次数" >
+            <el-form-item label="返工次数"  v-if="fromList()">
               <el-input v-model=" ruleForm.rework_nums "></el-input>
             </el-form-item>
-            <el-form-item label="框数" >
+            <el-form-item label="框数"  v-if="fromList()">
               <el-input v-model=" ruleForm.boxes_count "></el-input>
             </el-form-item>
             <!-- 下部 -->
-            <el-form-item label="原始文件短名" >
+            <el-form-item label="原始文件短名"  v-if="fromList()">
               <el-select v-model="ruleForm.file_id">
                   <el-option
                     v-for="item in trip_raw_files"
@@ -302,10 +302,10 @@
                 </el-select>
             </el-form-item>
 
-            <el-form-item label="下发目录" >
+            <el-form-item label="下发目录"  v-if="fromList()">
               <el-input v-model=" ruleForm.issued_dir "></el-input>
             </el-form-item>
-            <el-form-item v-for="(file_item, file_index) in ruleForm.input_files_list" :key="'输入文件' + file_item.id" :label="'输入文件' + (file_index+1) + '-路径'" >
+            <el-form-item v-for="(file_item, file_index) in ruleForm.input_files_list" :key="'输入文件' + file_item.id" :label="'输入文件' + (file_index+1) + '-路径'"   v-if="fromList()">
               <el-col :span="6">
                 <el-select v-model="file_item.zone_id" placeholder="请选择域">
                   <el-option
@@ -319,7 +319,7 @@
               </el-col>
               <el-col :span="18"><el-input v-model="file_item.path" placeholder="请输入文件路径"></el-input></el-col>
             </el-form-item>
-            <el-form-item v-for="(file_item, file_index) in ruleForm.output_files_list" :key="'输出文件' + file_item.id" :label="'输出文件' + (file_index + 1) + '-路径'" >
+            <el-form-item v-for="(file_item, file_index) in ruleForm.output_files_list" :key="'输出文件' + file_item.id" :label="'输出文件' + (file_index + 1) + '-路径'"   v-if="fromList()">
               <el-col :span="6">
                 <el-select v-model="file_item.zone_id" placeholder="请选择域">
                   <el-option
@@ -333,7 +333,7 @@
               </el-col>
               <el-col :span="18"><el-input v-model="file_item.path" placeholder="请输出文件路径"></el-input></el-col>
             </el-form-item>
-            <el-form-item label="Jira链接" >
+            <el-form-item label="Jira链接"  v-if="fromList()">
               <el-input v-model=" ruleForm.jira_link "></el-input>
             </el-form-item>
 
@@ -401,8 +401,14 @@ export default {
 
     this.searchUser()
 
+    this.fromList() //来源
+
+
   },
   methods: {
+    fromList(){
+      return this.$route.query.form=='myList'?false :true
+    },
     // 秒转化时间
     formattedTime(seconds) {
       if (!seconds) {
