@@ -611,7 +611,7 @@ console.log(res,'1');
           .then(() => {
             console.log('数据已成功写入剪贴板');
             this.$message({
-              message: '复制成功',
+              message: '文件路径已经复制到剪贴板',
               type: 'success'
             })
           })
