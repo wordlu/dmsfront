@@ -33,20 +33,23 @@ export default {
       dropdownList:[
         {
           name:"连接器",
-          path:`/connector/connectorList/${this.$route.params.id}`,
+          path:`/connector/connectorList/`,
+          idType:'projectId',
           iconClass:'/icon/default/连接器.svg',
           openlevel:false,
           isShow:false
         },
         {
           name:"数据集",
-          path:`/dataSet/dataSetList/${jsCookie.get('projectId')}`,
+          path:`/dataSet/dataSetList/`,
+          idType:'projectId',
           iconClass:'/icon/default/数据集首页图标.svg',
           openlevel:false,
           isShow:false
         },{
           name:"算法",
-          path:`/script/scriptList/${jsCookie.get('projectId')}`,
+          path:`/script/scriptList/`,
+          idType:'projectId',
           iconClass:'/icon/default/算法首页小图标.svg',
           openlevel:false,
           isShow:false
@@ -58,29 +61,38 @@ export default {
           children:[
             {
               name:"当前流程",
-              path:`/project/projectFlow/${jsCookie.get('flowId')}`
+              path:`/project/projectFlow/`,
+              idType:'flowId',
             },
             {
               name:"历史记录",
-              path:`/project/projectFlowHistory/${jsCookie.get('flowId')}`
+              path:`/project/projectFlowHistory/`,
+              idType:'flowId',
             }
           ]
         },{
           name:"App（场景库）",
-          path:`/sceneLibrary/sceneLibList/${jsCookie.get('projectId')}`,
+          path:`/sceneLibrary/sceneLibList/`,
           iconClass:'/icon/default/场景库首页.svg',
+          idType:'projectId',
           openlevel:false,
           isShow:false
         },{
           name:"标签库",
-          path:`/tagLibrary/tagLibList/${jsCookie.get('projectId')}`,
+          path:`/tagLibrary/tagLibList/$`,
           iconClass:'/icon/default/标签库图标.svg',
+          idType:'projectId',
           openlevel:false,
           isShow:false
         }
       ],
       isShow:false,
       l2Hsow:false
+    }
+  },
+  watch:{
+    $route(route) {
+      console.log(this.$route,'routerouterouterouteroute')
     }
   },
   methods:{
@@ -107,7 +119,12 @@ export default {
     toPath(item){
       if(!item.openlevel){
         if(this.$route.fullPath !== item.path){
-          this.$router.push(item.path)
+          if(item.idType){
+            this.$router.push(`${item.path}${jsCookie.get(item.idType)}` )
+          }else{
+            this.$router.push(item.path)
+          }
+          
         }
       }
     }

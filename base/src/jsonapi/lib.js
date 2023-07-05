@@ -1,7 +1,6 @@
 //设置查询参数
 function setQuery(module,params){
   if(params){
-    console.log(params,'params')
     let matrix = Object.entries(params)
     //清除空属性
     matrix = filterArrayNull(matrix)

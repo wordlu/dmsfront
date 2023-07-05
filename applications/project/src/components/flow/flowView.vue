@@ -34,23 +34,17 @@ const props = defineProps({
   clickDataSetName: {
     type: String,
     required: true,
-  },
+  }
 })
 
-console.log(props.clickDataSetName,'clickDataSetName')
 watch(() => props.clickDataSetName, (newValue, oldValue) => {
-  console.log(props.clickNodeId,'props.clickNodeId')
   data.forEach((item,index) => {
     if(item.id == props.clickNodeId){
       data[index].data.text = newValue;
-      console.log(item,'item')
     }
   });
-
-  elements.value = data
-  onConnect((params) => addEdges(params))
-  console.log(data,'data')
-  console.log(elements,'elements')
+  elements.value = data;
+  onConnect((params) => addEdges(params));
 },{ deep: true })
 
 func_flow_adapter({
@@ -59,34 +53,39 @@ func_flow_adapter({
   data = res.data.node_adapter
   for(let i=0;i<data.length;i++){
     if(data[i].type == 'task'){
-      data[i].data.pattern = '/'+data[i].pattern
+      if(!data[i].data){
+        data[i].data = {};
+      }
+      data[i].data.pattern = '/'+data[i].pattern;
+      data[i].data.title = data[i].title;
     }
-
     if(data[i].type == 'input'){
-      data[i].type = 'inputCustom'
-      data[i].data.text = '数据集名称'
+      if(!data[i].data){
+        data[i].data = {};
+      }
+      data[i].type = 'inputCustom';
+      data[i].data.text = '数据集名称';
     }
     if(data[i].type == 'output'){
-      data[i].type = 'outputCustom'
+      data[i].type = 'outputCustom';
     }
-
     if(data[i].hasOwnProperty('sourcePosition')){
-      data[i].sourcePosition = LineType[data[i].sourcePosition]
+      data[i].sourcePosition = LineType[data[i].sourcePosition];
     }
     if(data[i].hasOwnProperty('targetPosition')){
-      data[i].targetPosition = LineType[data[i].targetPosition]
+      data[i].targetPosition = LineType[data[i].targetPosition];
     }
     if(!data[i].hasOwnProperty('type')){
-      data[i].type = ''
+      data[i].type = '';
     }
     if(data[i].hasOwnProperty('markerEnd')){
-      data[i].markerEnd = LineType[data[i].markerEnd]
+      data[i].markerEnd = LineType[data[i].markerEnd];
     }
     if(data[i].data && data[i].data.hasOwnProperty('left')){
-      data[i].data.position_left = data[i].data.left
+      data[i].data.position_left = data[i].data.left;
     }
     if(data[i].data && data[i].data.hasOwnProperty('right')){
-      data[i].data.position_right = data[i].data.right
+      data[i].data.position_right = data[i].data.right;
     }
   }
 
@@ -114,6 +113,13 @@ function nodeClick({connectedEdges,event,node}) {
       <Background pattern-color="#aaa" gap="8" />
     
       <template #node-task="{ data }">
+        <div class="node-text">
+          {{ data.title }}
+        </div>
+        <div class="flowScript-task script-def">
+          <svg-icon :icon-class="data.title == '主车停车'?'急刹车':data.title" :class="`flowScript script-def`" style="width:44px;height:44px;"/>
+        </div>
+        
         <taskNode :data="data"/>
       </template>
 

@@ -94,6 +94,7 @@ export default {
   },
   methods: {  
     async getClickNode(info,node){
+      console.log(info.execution_params,'info')
       if(node.type == 'outputCustom'){
         this.$router.push('/dataShow/sceneView/LD77e243fe')
         return;
@@ -105,8 +106,10 @@ export default {
       }).then(res=>{
         for(let i=0;i<res.data.length;i++){
           if(res.data[i].attributes.taskname == info.taskname){
+            if(!info.execution_params){
+              info.execution_params = {}
+            }
             info.execution_params.status = res.data[i].attributes.status;
-            console.log(info.execution_params,'info.execution_params')
           }
         }
       })
@@ -127,6 +130,9 @@ export default {
         this.historyloading = false
         if(this.historyData.length !== 0){
           this.execution = this.historyData[0]['_id']
+          if(this.historyData.length < 10){
+            this.historyNomore = true
+          }
           if (!res.data?.length) {
             this.historyNomore = true
           }

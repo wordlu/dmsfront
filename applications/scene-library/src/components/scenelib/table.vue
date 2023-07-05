@@ -4,20 +4,30 @@
       :data="tableData"
       stripe>
       <el-table-column
-        prop="id"
-        label="场景库ID"
-        width="240">
-      </el-table-column>
-      <el-table-column
+        width="200"
         prop="tag"
-        width="100px"
         label="标签">
         <template #default="scope">
-          <img 
-            class="tag-icon" 
-            :src="`/${$filter.filterTag(scope.row.tag)?.pattern}`" 
-            alt="">
+          {{ filterTags(scope.row.tag).name?filterTags(scope.row.tag).name:'' }}
         </template>
+      </el-table-column>
+      <el-table-column
+        width="200"
+        prop="tag"
+        label="标签">
+        <template #default="scope">
+          <el-tooltip class="item"  :key="index" effect="dark" :content="filterTags(scope.row.tag).name?filterTags(scope.row.tag).name:''" placement="top">
+            <img 
+              class="tag-icon" 
+              :src="`/${$filter.filterTag(scope.row.tag)?.pattern}`" 
+              alt="">
+          </el-tooltip>
+        </template>
+      </el-table-column>
+      <el-table-column
+        width="250"
+        prop="datasetname"
+        label="数据集名称">
       </el-table-column>
       <el-table-column
         prop="time"
@@ -31,7 +41,7 @@
         label="持续时间"
         width="100">
         <template #default="scope">
-          <span>持续{{ getDuration(scope.row.startdate, scope.row.enddate) }}s</span>
+          <span>持续{{ scope.row.durations }}s</span>
         </template>
       </el-table-column>
     </el-table>
@@ -52,6 +62,8 @@
 
 <script>
 import tags from '@/components/tags/tags.vue'
+import { func_scenes } from '@/api/scene'
+
 export default {
   components:{
     tags
@@ -67,6 +79,12 @@ export default {
       currentPage: 1,
       pageSize: 10,
       total:0,
+      findAll_result:{
+        data:new Array(),
+        count:Number,
+        limit:Number,
+        offset:Number
+      },
       params:{
         offset:0,
         limit:10,
@@ -108,14 +126,60 @@ export default {
       this.getList()
     },
     getList(){
-      this.$api['findAll']('scenes', this.params).then(res=>{
+      let params = {
+        'page[offset]':this.params.offset,
+        'page[limit]':this.params.limit,
+        'filter[project]':this.$route.params.id,
+        'sort':'-created',
+        "filter[created][min]":'2000-01-01 00:00:00'
+      }
+      // console.log(this.params.tags,'this.params.tags')
+      if(this.params.input){
+        params['filter[dataset]'] = this.params.input
+      }
+      if(this.params.tags){
+        params['filter[tag]'] = this.params.tags
+      }
+
+      func_scenes(params).then(res=>{
         this.total = res.count
-        this.tableData = res.data
+        this.findAll_result.data = []
+        for(let i=0;i<res.data.length;i++){
+          if(res.data[i].id){
+            res.data[i].attributes.id = res.data[i].id
+          }
+          if(res.data[i].relationships){
+            res.data[i].attributes.relationships = res.data[i].relationships
+          }
+          this.findAll_result.data.push(res.data[i].attributes)
+        }
+        this.findAll_result["count"] = res.meta.pagination?res.meta.pagination.count:res.meta.count?res.meta.count:0;
+        this.findAll_result["limit"] = res.meta.pagination?res.meta.pagination.limit:res.meta.limit?res.meta.limit:0;
+        this.findAll_result["offset"] = res.meta.pagination?res.meta.pagination.offset:res.meta.offset?res.meta.offset:0;
+        this.tableData = this.findAll_result.data
+        this.total = res.meta.count
+      }).catch(err=>{
+        console.log(err)
       })
     },
-    getFilterTags(icons) {
-      const tags = icons.map(item => item.id).join(',')
-      this.getList(tags)
+    getFilterTags(props) {
+      let tags;
+      if(props.icons.length > 0){
+        console.log(props.icons,'props.icons')
+        tags = props.icons.map(item => item.id).join(',')
+        console.log(tags,'tags')
+        this.params.tags = tags
+      }else{
+        delete this.params.tags;
+      }
+      
+      if(props.input){
+        this.params.input = props.input
+      }else{
+        delete this.params.input;
+      }
+      
+      this.getList()
     },
     pageChange() {
       this.getList()

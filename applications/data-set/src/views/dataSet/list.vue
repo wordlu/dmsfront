@@ -16,7 +16,7 @@
     <div class="search">
       <div class="search-input">
         <el-input
-          placeholder="搜索数据集"
+          placeholder="按数据名称搜索"
           prefix-icon="el-icon-search"
           style="height:40px;width:320px"
           clearable
@@ -39,7 +39,7 @@
     <div class="table_list">
       <dataSetTable :reList="reList" :iconsall="iconsall" :search="search" @openEditDataDom="openEditDataDom" @showDetailClick="showDetailClick" />
     </div>
-
+    
     <addDataVue @closeAddDataDom="closeAddDataDom" :addDataProps="addDataProps" v-if="addDataProps.dialogVisible"/>
     <editData @closeEditDataDom="closeEditDataDom" :editDataProps="editDataProps" v-if="editDataProps.dialogVisible"/>
     <showConnectorDetail 

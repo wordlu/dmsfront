@@ -124,7 +124,8 @@ export default {
       connectorconfigs:[],
       connectors:[],
       activeConnectorCategory:'',
-      activeConnectorConnecttype:''
+      activeConnectorConnecttype:'',
+      initTags:false
     };
   },
   watch:{
@@ -142,12 +143,16 @@ export default {
     },
     iconsall:{
       handler(newVal){
-        for(let i=0;i<newVal.length;i++){
-          for(let j=0;j<this.editDataProps.row.tags.length;j++){
-            if(newVal[i].id == this.editDataProps.row.tags[j]){
-              this.search.icons.push(newVal[i])
+        if(!this.initTags){
+          for(let i=0;i<newVal.length;i++){
+            for(let j=0;j<this.editDataProps.row.tags.length;j++){
+              if(newVal[i].id == this.editDataProps.row.tags[j]){
+                newVal[i].hasItem = true
+                this.search.icons.push(newVal[i])
+              }
             }
           }
+          this.initTags = true
         }
       },
       deep: true

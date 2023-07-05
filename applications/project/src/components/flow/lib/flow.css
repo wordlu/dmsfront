@@ -29,7 +29,6 @@
 .vue-flow__node-output:focus, 
 .vue-flow__node-output:focus-visible{
   border: none;
-
 }
 
 /* .vue-flow__node-output{
@@ -53,11 +52,15 @@
   border-radius: 50%;
 }
 
+.vue-flow__node-task>div:not(.vue-flow__handle,.flowScript-task){
+  display: none;
+}
+
 .vue-flow__node-task>div:not(.vue-flow__handle){
   border-radius: 50%;
 }
 
-.flow-icon-script{
+.flowScript-task{
   width: 56px;
   height: 56px;
   background: #01B0B7;
@@ -66,6 +69,10 @@
   justify-content: center;
   align-items: center;
   overflow: hidden;
+}
+
+.flow-icon-script{
+  display: none;
 }
 
 .flow-icon-input,.flow-icon-output{
@@ -78,4 +85,42 @@
   align-items: center;
   overflow: hidden;
   /* position: relative; */
+}
+
+/* flow status */
+/* 进行中 */
+.script-running{
+  background-color: #1392ED;
+}
+/* 失败 */
+.script-fail{
+  background-color: #FF3535;
+}
+/* 等待 */
+.script-queuing{
+  background-color: #FFDE00;
+}
+/* 完成 */
+.script-Finished{
+  background-color: #75D410;
+}
+.script-def{
+  background-color: #504f4f;
+}
+.click-node{
+  box-shadow:1px 1px 10px 1px #504f4f;
+}
+.click-node-svg{
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+}
+
+.vue-flow__node:hover{
+  box-sizing: border-box;
+  box-shadow:1px 1px 10px 1px #504f4f;
+}
+
+.vue-flow__node:hover .click-node{
+  display: block;
 }
