@@ -3,12 +3,13 @@
     <el-tooltip class="item" v-for="(item,index) in icons" :key="index" effect="dark" :content="item.name" placement="top">
       <span :class="`icon-item ${item.show?'icon-item-show':''}`" :style="{'background':item.color}">
         <span class="icon-item-Clearday" @click="clickTag(item,index)" >
-          <svg-icon
+          <!-- <svg-icon
             icon-class="scriptListClear_day" 
             class="scriptListClear_day" 
-            style="width:20px;height:20px"/>
+            style="width:20px;height:20px"/> -->
+            <img :src="'/'+item.pattern" alt="" style="width:32px;height:32px">
         </span>
-        <div class="clearTag" v-if="item.show" @click="clearTag(index,item)">
+        <div class="clearTag" v-if="item.show  && hasClear" @click="clearTag(index,item)">
           <svg-icon icon-class="scriptListClear" class="scriptListClear" style="width:16px;height:16px"/>
         </div>
       </span>
@@ -21,18 +22,22 @@ import $ from 'jquery'
 
 export default {
   props:{
-    icons:Array
+    icons:Array,
+    hasClear:Boolean
+
   },
   mounted(){
     
   },
   methods:{
     clickTag(row,index){
-      if(row.show){
-        this.$set(row,'show',false)
-      }else{
-        this.$set(row,'show',true)
-        this.hideClearTag(index)
+      if(this.hasClear) {
+        if(row.show){
+          this.$set(row,'show',false)
+        }else{
+          this.$set(row,'show',true)
+          this.hideClearTag(index)
+        }
       }
     },
     hideClearTag(idx){
