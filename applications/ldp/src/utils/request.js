@@ -41,7 +41,7 @@ export function messagebox_error(error_message) {
     </tr>`).join('');
   const messages = `<table style="text-align: center;" >
         <thead style="background-color: #7dafdd">
-          <tr><td width="50px">类型</td><td width="300px">内容</td></tr>
+          <tr><td width="50px">类型</td><td width="700px">内容</td></tr>
         </thead>
         <tbody>${error_tbody}</tbody>
       </table>`;
@@ -51,6 +51,7 @@ export function messagebox_error(error_message) {
     center: true,
     dangerouslyUseHTMLString: true,
     confirmButtonText: '确认',
+    customClass: 'my-custom-message-box' // 添加自定义类名
   })
 }
 // response interceptor

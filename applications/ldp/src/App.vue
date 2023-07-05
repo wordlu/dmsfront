@@ -48,6 +48,12 @@ export default {
   }
 }
 </script>
+<style>
+html  .my-custom-message-box{
+  width: 800px !important;
+  /* background: red; */
+}
+</style>
 <style lang="scss">
 //英文
 @font-face {
