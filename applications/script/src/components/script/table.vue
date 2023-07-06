@@ -84,7 +84,7 @@ export default {
         });
         if(newVal.input !== '' || newVal.input){
           this.params.fuzzyMatch = [
-            'name',newVal.input
+            'title',newVal.input
           ]
         }else{
           delete this.params.fuzzyMatch

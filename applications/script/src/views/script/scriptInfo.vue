@@ -25,12 +25,32 @@
             </div>
           </div>
           <div class="bottom">
-            <div class="title">参数展示</div>
+            <div class="title">算法参数</div>
             <div class="main">
-              <!-- <div class="algo-name">{{ algoInfo.title }}</div> -->
-              <json-viewer :value="scriptInfoParams" :expanded="true" :expand-depth="5" ></json-viewer>
-              <!-- <div class="algo-content">{{ algoInfo.info }}</div> -->
+              <el-form :model="scriptInfoParamsKeyValue" ref="ruleForm" size="mini" label-width="0px">
+                <el-collapse>
+                    <el-collapse-item :name="item.key"  v-for="(item, index) in scriptInfoParamsKeys" :key="item.key+index">
+                      <template slot="title">
+                        {{item.title}} ({{ item.key }}): 
+                        <el-form-item label="">
+                          <el-input
+                            class="script-param-input"
+                            type="input"
+                            size="mini"
+                            placeholder="请输入内容"
+                            v-model="scriptInfoParamsKeyValue[item.key]">
+                          </el-input>
+                        </el-form-item>
+                        
+                      </template>
+                      <div style="margin-left: 8px;">{{ item.comment }}</div> 
+                    </el-collapse-item>
+                </el-collapse>
+              </el-form>
             </div>
+          </div>
+          <div class="save-btn">
+            <el-button size="mini" type="primary" @click="saveScriptParams">保存</el-button>
           </div>
         </div>
         
@@ -60,39 +80,39 @@ export default {
   data() {
     return {
       mdHtml: '',
+      scriptInfoParamsKeyValue: {},
       introductionMData: '',
       descriptionMData: '',
       scriptInfo: {}, 
       iconsall: [],
-      scriptInfoParams: {},
+      scriptInfoParamsKeys: [],
+      parameterId: ''
     }
   },
   created() {
-    const str = `<p align="center">
-<img src="https://i.imgur.com/LnPvZvO.png" alt="ADPlayer" width="100">
-</p>
-<h1 align="center">APlayer</h1>
-
-> Wow, such a lovely HTML5 music player
-
-[![npm](https://img.shields.io/npm/v/aplayer.svg?style=flat-square)](https://www.npmjs.com/package/aplayer)
-[![npm](https://img.shields.io/npm/l/aplayer.svg?style=flat-square)](https://github.com/MoePlayer/APlayer/blob/master/LICENSE)
-[![npm](https://img.shields.io/npm/dt/aplayer.svg?style=flat-square)](https://www.npmjs.com/package/aplayer)
-[![size](https://badge-size.herokuapp.com/MoePlayer/APlayer/master/dist/APlayer.min.js?compression=gzip&style=flat-square)](https://github.com/MoePlayer/APlayer/tree/master/dist)
-[![Travis](https://img.shields.io/travis/MoePlayer/APlayer.svg?style=flat-square)](https://travis-ci.org/MoePlayer/APlayer)
-[![devDependency Status](https://img.shields.io/david/dev/MoePlayer/aplayer.svg?style=flat-square)](https://david-dm.org/MoePlayer/APlayer#info=devDependencies)
-[![donate](https://img.shields.io/badge/$-donate-ff69b4.svg?style=flat-square)](https://github.com/MoePlayer/APlayer#donate)
-
-## Introduction
-
-![image](https://i.imgur.com/JDrJXCr.png)`
-
-
-    this.mdHtml = this.mdToHtml(str)
     this.getIcons()
     this.getScriptInfo()
   },
   methods: {
+    saveScriptParams() {
+      this.scriptInfoParamsKeys.forEach(item => {
+        if (this.scriptInfoParamsKeyValue[item.key]) {
+          item.value = this.scriptInfoParamsKeyValue[item.key]
+        }
+      })
+      this.scriptInfoParamsData.keys =  this.scriptInfoParamsKeys
+      this.$api['updateItem']('parameter-templates',this.parameterId,this.scriptInfoParamsData).then(res=>{
+        this.$message({
+          message: `保存成功`,
+          type: 'success'
+        });
+
+        this.$emit('closeEditDataDom');
+      })
+    },
+    inputBlur(e) {
+      console.log(e)
+    },
     getIcons(){
       this.$api['findAll']('tags',{project:this.$route.query.projectId, category: '算法'}).then(res=>{
         this.iconsall = res.data
@@ -138,12 +158,24 @@ export default {
       const converter = new showdown.Converter()
       return converter.makeHtml(text);
     },
+    initData(ary) {
+      const data = {};
+      ary.forEach((element) => {
+        if (element.key) {
+          data[element.key] = element.value || "";
+        }
+      });
+      return data;
+    },
     getScriptInfo(){
       this.$api['findItem']('scripts',this.$route.params.id).then(res=>{
         this.scriptInfo = res.attributes
+        this.parameterId = this.scriptInfo.parameter
         if (this.scriptInfo.parameter) {
           this.$api['findItem']('parameter-templates', this.scriptInfo.parameter).then(data=>{
-            this.scriptInfoParams = data.attributes.params
+            this.scriptInfoParamsData = data.attributes
+            this.scriptInfoParamsKeys = data.attributes.keys
+            this.scriptInfoParamsKeyValue = this.initData(this.scriptInfoParamsKeys)
           })
         }
 
@@ -237,13 +269,39 @@ export default {
        }
       }
     }
+
+    .bottom {
+      flex: 1;
+      height: 0;
+    }
+
     .bot {
       height: calc(100% - 24px);
       display: flex;
+
+      .save-btn{
+        text-align: right;
+        height: 80px;
+        line-height: 80px;
+        .el-button--primary{
+          background: #FF7900;
+          border-color: #FF7900;
+          border-radius: 8px;
+        }
+      }
       .main {
         height: calc(100% - 60px);
         overflow: auto;
         padding: 12px 0;
+
+        // style="width: 200px; margin-left: 10px; height: 30px;"
+        .el-form-item--mini.el-form-item {
+          margin-bottom: 0;
+        }
+        .script-param-input {
+          width: 200px;
+          margin-left: 20px;
+        }
         .algo-name {
           font-size: 18px;
           font-weight: 600;
@@ -259,6 +317,8 @@ export default {
       }
       &-l {
         flex: 1;
+        display: flex;
+        flex-direction: column;
       }
       &-r {
         width: 452px;
