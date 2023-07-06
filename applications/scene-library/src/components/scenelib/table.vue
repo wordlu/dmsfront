@@ -44,6 +44,26 @@
           <span>持续{{ scope.row.durations }}s</span>
         </template>
       </el-table-column>
+      <el-table-column
+        label="操作"
+        width="50">
+        <template #default="scope">
+          <div class="dropdown">
+            <el-dropdown trigger="click"  @command="handleCommand">
+              <span class="el-dropdown-link">
+                <el-icon class="el-icon--right"><MoreFilled /></el-icon>
+              </span>
+              <template #dropdown>
+                <el-dropdown-menu>
+                  <el-dropdown-item :command="{label:'场景详情',id:scope.row.id}" :icon="MoreFilled">场景详情</el-dropdown-item>
+                  <el-dropdown-item command="编辑" :icon="MoreFilled">编辑</el-dropdown-item>
+                  <el-dropdown-item command="删除" :icon="MoreFilled">删除</el-dropdown-item>
+                </el-dropdown-menu>
+              </template>
+            </el-dropdown>
+          </div>
+        </template>
+      </el-table-column>
     </el-table>
 
     <div class="paging">
@@ -59,7 +79,26 @@
     </div>
   </div>
 </template>
+<script setup>
+import {
+  MoreFilled,
+  Plus,
+} from '@element-plus/icons-vue'
+import { useRouter , useRoute } from 'vue-router'
+import { contactMessageBox } from "@/utils/messageBox"
+import jsCookie from 'js-cookie';
+const router = useRouter()
 
+const handleCommand = (command) => {
+  if(command.label){
+    // router.push({name:'sceneLibInfo',params:{id:command.id}})
+    window.history.pushState(null,'',`/sceneLibrary/sceneLibInfo/${command.id}`)
+  }else{
+    contactMessageBox((err)=>{console.log(err)})
+  }
+  
+}
+</script>
 <script>
 import tags from '@/components/tags/tags.vue'
 import { func_scenes } from '@/api/scene'
@@ -226,6 +265,11 @@ export default {
   padding: 15px 0;
   display: flex;
   flex-direction: column;
+  .dropdown{
+    height: 100%;
+    display: flex;
+    align-items: center;
+  }
   .el-table__header-wrapper{
     display: none;
   }
@@ -248,6 +292,41 @@ export default {
     width: 40px;
     height: 40px;
     display: block;
+  }
+}
+
+.el-message-box{
+  width: 480px;
+  height: 200px;
+  font-size: 14px;
+  box-shadow: 0px 0px 1px rgba(0, 0, 0, 0.04), 0px 4px 8px rgba(0, 0, 0, 0.08);
+  border-radius: 12px!important;
+  .el-message-box__title{
+    font-family: 'Noto Sans SC';
+    font-style: normal;
+    font-weight: 600;
+    font-size: 18px;
+    line-height: 28px;
+    color: #313235;
+  }
+  .el-message-box__btns{
+    padding-top: 16px;
+    .el-button--primary{
+      background-color: #FF7900!important;
+      border-color: #FF7900!important;
+      color: #ffffff!important;
+    }
+    .el-button{
+      background: #F3F4F7;
+      color: #2D2F39;
+    }
+    .el-button:hover{
+      color: #2D2F39;
+      border-color: #DCDFE6;
+    }
+    .el-button--primary:hover{
+      color: #ffffff;
+    }
   }
 }
 </style>

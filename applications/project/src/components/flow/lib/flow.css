@@ -122,5 +122,5 @@
 }
 
 .vue-flow__node:hover .click-node{
-  display: block;
+  /* display: block; */
 }

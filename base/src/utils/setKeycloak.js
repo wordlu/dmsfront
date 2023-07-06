@@ -8,7 +8,7 @@ let keycloakInfo = {
 };
 
 setKeycloak();
-console.log(keycloakInfo.logout);
+
 function setKeycloak(){
   // set IP
   let First_point = location.host.substring(location.host.indexOf('.')+1);
