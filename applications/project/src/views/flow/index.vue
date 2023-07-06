@@ -8,10 +8,12 @@
 
 <script>
 import params from '@/components/flow/params.vue'
-import { fetchFlowExecute, updateFlowExecute, stopFlowExecute } from '@/api/flow'
+import { fetchFlowExecute , updateFlowExecute , stopFlowExecute , fetchFlowHistory } from '@/api/flow'
 import flowView from '@/components/flow/flowView.vue';
 import jsCookie from 'js-cookie';
 import dataSet from '@/components/flow/dataSet/index.vue'
+
+import { ElMessageBox } from 'element-plus'
 
 export default {
   components: {
@@ -26,7 +28,8 @@ export default {
       showDataSet: false, // 是否显示选择数据集组件
       clickNodeId: null,
       clickDataSetName: null,
-      clickDataSetId: null
+      clickDataSetId: null,
+      activeRunId:null
     }
   },
   created() {
@@ -69,15 +72,14 @@ export default {
         updateFlowExecute(postData).then(res => {
           this.runResult = res.data.attributes || {}
           if (this.runResult.runid) {
+
             this.isRuning = true
+            this.activeRunId = res.data.attributes.runid
+            this.polling()
           }
         })
       }else{
-        this.showDataSet = true
-        this.$message({
-          message: '未指定数据集',
-          type: 'warning'
-        });
+        ElMessageBox.alert('未指定数据集', '操作提示', { confirmButtonText: 'OK' })
       }
     },
     // 点击停止运行
@@ -86,6 +88,30 @@ export default {
       stopFlowExecute({ runid, dagname, state: "failed"}).then(res => {
         this.isRuning = false
       })
+    },
+    polling(){
+      if(this.activeRunId){
+        this.timer = setTimeout(()=>{
+          fetchFlowHistory({runids:this.activeRunId}).then(res=>{
+            let data = (res.data || []).map(i => i.attributes)
+            console.log(data,'data')
+            if(data[0].status == 'failed'){
+              ElMessageBox.confirm('运行失败，请前往历史界面查看具体详情', 'Warning', { confirmButtonText: '前往历史记录',cancelButtonText: '取消',type: 'warning' }).then(() => {
+                this.$router.push(`/project/projectFlowHistory/${jsCookie.get('flowId')}`)
+              })
+            }else{
+              this.polling()
+            }
+            // for(let i=0;i<this.historyData.length;i++){
+            //   for(let j=0;j<data.length;j++){
+            //     if(this.historyData[i].runid == data[j].runid){
+            //       this.historyData[i].status = data[j].status
+            //     }
+            //   }
+            // }
+          })
+        },3000)
+      }
     }
   }
 }

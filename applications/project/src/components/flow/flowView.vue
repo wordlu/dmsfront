@@ -64,7 +64,7 @@ func_flow_adapter({
         data[i].data = {};
       }
       data[i].type = 'inputCustom';
-      data[i].data.text = '数据集名称';
+      data[i].data.text = '点击选择数据集';
     }
     if(data[i].type == 'output'){
       data[i].type = 'outputCustom';
@@ -119,7 +119,6 @@ function nodeClick({connectedEdges,event,node}) {
         <div class="flowScript-task script-def">
           <svg-icon :icon-class="data.title == '主车停车'?'急刹车':data.title" :class="`flowScript script-def`" style="width:44px;height:44px;"/>
         </div>
-        
         <taskNode :data="data"/>
       </template>
 
@@ -127,7 +126,6 @@ function nodeClick({connectedEdges,event,node}) {
         <div class="node-text">
           {{ data.text }}
         </div>
-
         <inputNode :sourcePosition="sourcePosition" :data="data"/>
       </template>
 

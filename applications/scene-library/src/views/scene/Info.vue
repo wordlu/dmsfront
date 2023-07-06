@@ -19,7 +19,6 @@ const isRender = ref(false)
 getSceneInfo()
 
 function getSceneInfo(){
-  console.log('执行了一次')
   func_scenes({id:route.params.id}).then(res=>{
     let data = res.data.attributes
     data.id = res.data.id

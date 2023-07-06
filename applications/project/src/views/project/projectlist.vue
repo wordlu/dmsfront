@@ -318,7 +318,7 @@ $sizeToPc:12px;
 
 .el-message-box{
   width: 480px;
-  height: 200px;
+  // height: 200px;
   font-size: 14px;
   box-shadow: 0px 0px 1px rgba(0, 0, 0, 0.04), 0px 4px 8px rgba(0, 0, 0, 0.08);
   border-radius: 12px!important;

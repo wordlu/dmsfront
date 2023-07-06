@@ -6,6 +6,7 @@
       <!-- <div class="Time-Line-Set">
         <svg-icon icon-class="projectInfoLogsSet" class="projectInfoLogsSet" style="width:16px;height:4px"/>
       </div> -->
+      
     </div>
     <div class="logs-list">
       <div class="logs-item" v-for="(item,index) in logsList" :key="index"> 
