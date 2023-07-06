@@ -57,81 +57,96 @@
       </div>
       <!-- :expand-row-keys="expands" -->
       <el-table
-      :row-style="getRowStyle"
-      border
-      lazy
-      :load="load"
-      ref="singleTable"
-      row-key="row_key_id"
-      :tree-props="{children: 'children', hasChildren: 'hasChildren'}"
-      :data="databatchesData_trip"
-      style="width: 100%">
-      <el-table-column
-        label="id"
-        width="180">
+        :row-style="getRowStyle"
+        border
+        lazy
+        :load="load"
+        ref="singleTable"
+        row-key="row_key_id"
+        :tree-props="{children: 'children', hasChildren: 'hasChildren'}"
+        :data="databatchesData_trip"
+        style="width: 100%"
 
 
-          <template slot-scope="scope" >
 
-            <span  v-if="scope.row.ischildren" @click="goDetail(scope.row.id)"><el-button type="text">文件ID-{{ scope.row.id }} </el-button></span>
+        >
+        <el-table-column
+          label="文件ID"
+          width="180">
 
-            <span v-else @click="goTripDetail(scope.row)"><el-button type="text">tripID-{{ scope.row.id }}{{scope.row.status_display}}</el-button></span>
-          </template>
 
+            <template slot-scope="scope" >
 
-      </el-table-column>
-      <el-table-column prop="project_number" label="文件短名" width="120" align="center">
-          <template slot-scope="scope"  v-if="scope.row.ischildren">
-              <span v-for="(item, index) in scope.row.name">
-                <span v-if="item.type == 'h'" style="color: red;">{{ item.word }}</span>
-                <span v-else>{{ item.word }}</span>
+              <span  v-if="scope.row.ischildren" @click="goDetail(scope.row.id)"><el-button type="text">{{ scope.row.id }} </el-button></span>
+
+              <span v-else @click="goTripDetail(scope.row)"><el-button type="text">tripID-{{ scope.row.id }}</el-button>{{`     `}}
+                <!-- <span :style="`color:${(scope.row || {}).status_font_color};`"> {{scope.row.status_display}}</span> -->
+
+                <span v-if="scope.row.status == 'Created'" style="color: blue;">{{scope.row.status_display}}</span>
+                <span v-if="scope.row.status == 'Processing'" style="color: orange;">{{scope.row.status_display}}</span>
+                <span v-if="scope.row.status == 'Finished'" style="color: green">{{scope.row.status_display}}</span>
+                <span v-if="scope.row.status == 'Error'" style="color: red;">{{scope.row.status_display}}</span>
+                <span v-if="scope.row.status == 'Canceled'" style="color: gray;">{{scope.row.status_display}}</span>
+                <span v-if="scope.row.statuss == 'Refuse'" style="color: gray;">{{scope.row.status_display}}</span>
+
               </span>
-              <div><span v-if="!scope.row.is_exists" style="color: red;">丢失</span></div>
-              <div><span v-if="scope.row.delete_time" style="color: red;">已删除</span></div>
-          </template>
+
+            </template>
+
+
         </el-table-column>
+        <el-table-column prop="project_number" label="文件短名" width="120" align="center">
+            <template slot-scope="scope"  v-if="scope.row.ischildren">
+                <span v-for="(item, index) in scope.row.name">
+                  <span v-if="item.type == 'h'" style="color: red;">{{ item.word }}</span>
+                  <span v-else>{{ item.word }}</span>
+                </span>
+                <div><span v-if="!scope.row.is_exists" style="color: red;">丢失</span></div>
+                <div><span v-if="scope.row.delete_time" style="color: red;">已删除</span></div>
+            </template>
+          </el-table-column>
 
-        <el-table-column prop="project_number" label="信息汇总" width="130" header-align="center">
-          <template slot-scope="scope"  v-if="scope.row.ischildren">
-            时长：{{ scope.row.duration_seconds === null ? '' : formattedTime(scope.row.duration_seconds) }}
-            <br />
-            帧数：{{ scope.row.frames }}
-            <br />
-            下发：
-            {{  scope.row.issued_date }}
-          </template>
-        </el-table-column>
+          <el-table-column prop="project_number" label="信息汇总" width="130" header-align="center">
+            <template slot-scope="scope"  v-if="scope.row.ischildren">
+              时长：{{ scope.row.duration_seconds === null ? '' : formattedTime(scope.row.duration_seconds) }}
+              <br />
+              帧数：{{ scope.row.frames }}
+              <br />
+              下发：
+              {{  scope.row.issued_date }}
+            </template>
+          </el-table-column>
 
-        <el-table-column :label="tripStepName" header-align="center">
+          <el-table-column :label="tripStepName" header-align="center">
 
-              <el-table-column v-for="item in databSubStepList" v-if="column_filter[item.key+'_'+item.value]"  :label="item.display" :key="item.value" :column-key="item.key" width="150" header-align="center">
-                <template slot-scope="scope" v-if="scope.row.ischildren">
-                  <span  v-if="(scope.row.child_step[item.value] || {}).id">
-                    姓名：{{ (scope.row.child_step[item.value] || {}).manager_name }} {{ formattedTime((scope.row.child_step[item.value] || {}).total_work_seconds) }}<br>
-                  <span v-if="content_fiftter.status">状态：{{ (scope.row.child_step[item.value] || {}).status_display}}<br></span>
-                  <span v-if="content_fiftter.err">错误：
-                    <span v-for="(item, index) in (scope.row.child_step[item.value] || {}).label_error">
-                      <el-link  @click="goDetail_ErrorDetai(item)">{{ item.error_type_display ? item.error_type_display : '无' }}</el-link>&nbsp;
+                <el-table-column v-for="item in databSubStepList" v-if="column_filter[item.key+'_'+item.value]"  :label="item.display" :key="item.value" :column-key="item.key" width="150" header-align="center">
+                  <template slot-scope="scope" v-if="scope.row.ischildren">
+                    <span  v-if="(scope.row.child_step[item.value] || {}).id">
+                      姓名：{{ (scope.row.child_step[item.value] || {}).manager_name }} {{ formattedTime((scope.row.child_step[item.value] || {}).total_work_seconds) }}<br>
+                    <span v-if="content_fiftter.status" >状态：<span :style="`color:${(scope.row.child_step[item.value] || {}).status_font_color};`">{{ (scope.row.child_step[item.value] || {}).status_display}}</span><br></span>
+                    <span v-if="content_fiftter.err">错误：
+                      <span v-for="(item, index) in (scope.row.child_step[item.value] || {}).label_error">
+                        <el-link  style="text-decoration: underline; color: blue;" @click="goDetail_ErrorDetai(item)">{{ item.error_type_display ? item.error_type_display : '无' }}</el-link>&nbsp;
+                      </span>
+                      <br/>
                     </span>
-                    <br/>
-                  </span>
-                  <span v-if="content_fiftter.other">
+                    <span v-if="content_fiftter.other">
 
-                    Jira：<span v-if="(scope.row.child_step[item.value] || {}).jira_link">
-                        <el-link style="text-decoration: underline; color: blue;" :href="scope.row.child_step[item.value].jira_link" target="_blank">{{ scope.row.child_step[item.value].jira_name }}</el-link>
-                      </span><br/>
+                      Jira：<span v-if="(scope.row.child_step[item.value] || {}).jira_link">
+                          <el-link  style="text-decoration: underline; color: blue;" :href="scope.row.child_step[item.value].jira_link" target="_blank">{{ scope.row.child_step[item.value].jira_name }}</el-link>
+                        </span><br/>
 
-                    输出：{{ (scope.row.child_step[item.value] || {}).output_file }}<br>
-                  </span>
-                  <el-button type="text" icon="el-icon-edit" @click="goDetail((scope.row.child_step[item.value] || {}).id)"></el-button>
-                  </span>
+                      输出：{{ (scope.row.child_step[item.value] || {}).output_file }}<br>
+                    </span>
+                    <el-button type="text" icon="el-icon-edit" @click="goDetail((scope.row.child_step[item.value] || {}).id)"></el-button>
+                    </span>
 
 
-                </template>
-            </el-table-column>
-        </el-table-column>
+                  </template>
+              </el-table-column>
+          </el-table-column>
 
-    </el-table>
+      </el-table>
     </el-card>
 
 
@@ -303,6 +318,11 @@ export default {
     // this.getList()
   },
   methods: {
+    getCellStyle({ row, column, rowIndex, columnIndex }) {
+      console.log('row,column', row, column, rowIndex, columnIndex);
+      return
+      return row.child_step[column.columnKey]? `color: ${row.child_step[column.columnKey].status_font_color};` : ''
+    },
     getRowStyle(row) {
     // console.log(row,'getRowStyle');
     // 根据行数据判断是否应用特定样式
