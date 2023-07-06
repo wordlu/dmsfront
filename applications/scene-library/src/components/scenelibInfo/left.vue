@@ -38,12 +38,17 @@
       
       <tagsVue :icons="icons" style="margin:29px 0px"/>
     </div>
+    <el-dialog v-model="dialogTableVisible" title="title" :before-close="handleClose">
+      <d3MosaicChart />
+    </el-dialog>
   </div>
 </template>
-
 <script setup>
 import { ref } from 'vue'
 import tagsVue from '../tags/tags.vue'
+import d3MosaicChart from "@/components/d3MosaicChart/index.vue"
+
+const dialogTableVisible = ref(true)
 
 const props = defineProps({
   sceneInfo: {
@@ -51,6 +56,11 @@ const props = defineProps({
     required: true
   }
 })
+
+const handleClose = () => {
+  opentimeLine.value = false
+  dialogTableVisible.value = false
+}
 
 const sceneInfo = ref(props.sceneInfo)
 const opentimeLine = ref(false)
@@ -88,15 +98,17 @@ function format(seconds) {
   return hour + ':' + min + ':' + sec;
 }
 
-function opentimeLineModalBox(){
-  if(opentimeLine.value){
+
+
+function opentimeLineModalBox() {
+  if (opentimeLine.value){
     opentimeLine.value = false
-  }else{
+    dialogTableVisible.value = false
+  } else{
     opentimeLine.value = true
+    dialogTableVisible.value = true
   }
 }
-
-
 </script>
 
 <style lang="scss">
