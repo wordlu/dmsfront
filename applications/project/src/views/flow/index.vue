@@ -109,6 +109,9 @@ export default {
                 this.$router.push(`/project/projectFlowHistory/${jsCookie.get('flowId')}`)
               }).catch(() => {})
               this.isRuning = false
+              this.activeRunId = null
+              this.dagName = null
+              this.execution = ''
             }else{
               this.updateStatus()
             }

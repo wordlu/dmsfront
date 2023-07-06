@@ -94,7 +94,12 @@ function getFlowAdapter(){
           data[i].data = {};
         }
         data[i].type = 'inputCustom';
-        data[i].data.text = '点击选择数据集';
+        if(props.isRuning){
+          const { dataSetName } = getDataSetname(res.data.nodes_info,data[i].id)
+          data[i].data.text = dataSetName
+        }else{
+          data[i].data.text = '点击选择数据集';
+        }
       }
       if(data[i].type == 'output'){
         data[i].type = 'outputCustom';

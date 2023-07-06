@@ -85,7 +85,8 @@ function getList() {
   const query = {
     limit: 10,
     offset: (curPage.value - 1) * 10,
-    project: jsCookie.get('projectId')
+    project: jsCookie.get('projectId'),
+    sort:'-created'
   }
   if (selIcons.value.length > 0) {
     query.tags = selIcons.value.join(',')
