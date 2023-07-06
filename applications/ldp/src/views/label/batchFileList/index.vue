@@ -318,11 +318,7 @@ export default {
     // this.getList()
   },
   methods: {
-    getCellStyle({ row, column, rowIndex, columnIndex }) {
-      console.log('row,column', row, column, rowIndex, columnIndex);
-      return
-      return row.child_step[column.columnKey]? `color: ${row.child_step[column.columnKey].status_font_color};` : ''
-    },
+
     getRowStyle(row) {
     // console.log(row,'getRowStyle');
     // 根据行数据判断是否应用特定样式
@@ -478,10 +474,6 @@ export default {
     // },
     getRowClassName({ row }) {
       return row.delete_time ? 'deleted-row' : '';
-    },
-    getCellStyle({ row, column, rowIndex, columnIndex }) {
-      // console.log('row,column', row, column, rowIndex, columnIndex);
-      return row.child_step[column.columnKey]? `color: ${row.child_step[column.columnKey].status_font_color};` : ''
     },
     // 秒转化时间
     formattedTime(seconds) {

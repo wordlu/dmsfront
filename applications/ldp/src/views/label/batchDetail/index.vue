@@ -239,11 +239,21 @@
               </span>
               <span v-if="checked2jira">
                 Jira:
-                <el-link :href="scope.row[item.value].jira_link">{{scope.row[item.value].jira_name}}</el-link><br />
+                <el-link style="text-decoration: underline; color: blue;"  :href="scope.row[item.value].jira_link">{{scope.row[item.value].jira_name}}</el-link><br />
                 Error:
                 <span v-for="(Erroritem, index) in (scope.row[item.value].error_list||[])">
-                  {{ Erroritem.error_type ? Erroritem.error_type : '无'}}{{scope.row[item.value].error_list.length > 1 && index < scope.row[item.value].error_list.length-1 ?',':''}}
+                  <el-link  style="text-decoration: underline; color: blue;" @click="goDetail_ErrorDetai(Erroritem)"> {{ Erroritem.error_type ? Erroritem.error_type_display : '无'}}{{scope.row[item.value].error_list.length > 1 && index < scope.row[item.value].error_list.length-1 ?',':''}}</el-link>&nbsp;
+
+
                 </span><br />
+                <!--  -->
+                <!-- <span v-if="content_fiftter.err">错误：
+                      <span v-for="(item, index) in (scope.row.child_step[item.value] || {}).label_error">
+                        <el-link  style="text-decoration: underline; color: blue;" @click="goDetail_ErrorDetai(item)">{{ item.error_type_display ? item.error_type_display : '无' }}</el-link>&nbsp;
+                      </span>
+                      <br/>
+                    </span> -->
+                <!--  -->
               </span>
               <span v-if="checked2status">
                 <el-tag style="color:#FFF" :color="scope.row[item.value].status_backgroud_color||''">
@@ -706,6 +716,16 @@ export default {
 
   },
   methods: {
+    // 跳转到错误详情页
+    goDetail_ErrorDetai(row) {
+      if (row.id) {
+        // this.$router.push({ name: 'substepDetail', params: { id: row.id } })
+        this.$router.push({ path: '/labelingPlatform/errorDetail/' + row.id });
+      } else {
+        this.$message('id不存在无法进入详情页');
+      }
+
+    },
     // 当前时间
     getTimeValue(){
       const currentDate = new Date();
