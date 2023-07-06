@@ -19,6 +19,7 @@ const emit = defineEmits(["setClickNode"])
 
 const { onConnect, addEdges } = useVueFlow()
 let elements = ref();
+let nodes_info=ref({});
 let data;
 const LineType = {
   marker_type_arrow:MarkerType.Arrow,
@@ -34,6 +35,18 @@ const props = defineProps({
   clickDataSetName: {
     type: String,
     required: true,
+  },
+  isRuning:{
+    type: Boolean,
+    required: true,
+  },
+  pollingNum:{
+    type: Number,
+    required: true,
+  },
+  execution:{
+    type: String,
+    required: true,
   }
 })
 
@@ -47,54 +60,105 @@ watch(() => props.clickDataSetName, (newValue, oldValue) => {
   onConnect((params) => addEdges(params));
 },{ deep: true })
 
-func_flow_adapter({
-  flow:jsCookie.get('flowId')
-}).then(res=>{
-  data = res.data.node_adapter
-  for(let i=0;i<data.length;i++){
-    if(data[i].type == 'task'){
-      if(!data[i].data){
-        data[i].data = {};
-      }
-      data[i].data.pattern = '/'+data[i].pattern;
-      data[i].data.title = data[i].title;
-    }
-    if(data[i].type == 'input'){
-      if(!data[i].data){
-        data[i].data = {};
-      }
-      data[i].type = 'inputCustom';
-      data[i].data.text = '点击选择数据集';
-    }
-    if(data[i].type == 'output'){
-      data[i].type = 'outputCustom';
-    }
-    if(data[i].hasOwnProperty('sourcePosition')){
-      data[i].sourcePosition = LineType[data[i].sourcePosition];
-    }
-    if(data[i].hasOwnProperty('targetPosition')){
-      data[i].targetPosition = LineType[data[i].targetPosition];
-    }
-    if(!data[i].hasOwnProperty('type')){
-      data[i].type = '';
-    }
-    if(data[i].hasOwnProperty('markerEnd')){
-      data[i].markerEnd = LineType[data[i].markerEnd];
-    }
-    if(data[i].data && data[i].data.hasOwnProperty('left')){
-      data[i].data.position_left = data[i].data.left;
-    }
-    if(data[i].data && data[i].data.hasOwnProperty('right')){
-      data[i].data.position_right = data[i].data.right;
-    }
-  }
+watch(() => props.pollingNum,(newValue, oldValue)=>{
+  console.log(newValue,'newValue')
+  getFlowAdapter()
+},{ deep: true })
 
-  elements.value = data
-  onConnect((params) => addEdges(params))
-})
+getFlowAdapter()
+
+function getFlowAdapter(){
+  func_flow_adapter({
+    flow:jsCookie.get('flowId'),
+    execution:props.execution
+  }).then(res=>{
+    data = res.data.node_adapter
+    nodes_info.value = res.data.nodes_info;
+    for(let i=0;i<data.length;i++){
+      if(data[i].type == 'task'){
+        if(!data[i].data){
+          data[i].data = {};
+        }
+        data[i].data.pattern = '/'+data[i].pattern;
+        data[i].data.title = data[i].title;
+
+        if(props.isRuning){
+          const { status,status_class } = setStatus(res.data.nodes_info,data[i].id)
+          data[i].data.status = status
+          data[i].data.status_class = status_class
+        }
+        
+      }
+      if(data[i].type == 'input'){
+        if(!data[i].data){
+          data[i].data = {};
+        }
+        data[i].type = 'inputCustom';
+        data[i].data.text = '点击选择数据集';
+      }
+      if(data[i].type == 'output'){
+        data[i].type = 'outputCustom';
+      }
+      if(data[i].hasOwnProperty('sourcePosition')){
+        data[i].sourcePosition = LineType[data[i].sourcePosition];
+      }
+      if(data[i].hasOwnProperty('targetPosition')){
+        data[i].targetPosition = LineType[data[i].targetPosition];
+      }
+      if(!data[i].hasOwnProperty('type')){
+        data[i].type = '';
+      }
+      if(data[i].hasOwnProperty('markerEnd')){
+        data[i].markerEnd = LineType[data[i].markerEnd];
+      }
+      if(data[i].data && data[i].data.hasOwnProperty('left')){
+        data[i].data.position_left = data[i].data.left;
+      }
+      if(data[i].data && data[i].data.hasOwnProperty('right')){
+        data[i].data.position_right = data[i].data.right;
+      }
+    }
+
+    elements.value = data
+    onConnect((params) => addEdges(params))
+  })
+}
+
+
 
 function nodeClick({connectedEdges,event,node}) {
   emit("setClickNode",{},node)
+}
+
+function setStatus(info,id){
+  for(let key in info){
+    if(key == id){
+      let status_class;
+      if(info[key].task.status == 'no_status'){
+        status_class = 'script-queuing'
+      }else if(info[key].task.status == 'success'){
+        status_class = 'script-Finished'
+      }else if(info[key].task.status == 'failed'){
+        status_class = 'script-fail'
+      }else if(info[key].task.status == 'running'){
+        status_class = 'script-running'
+      }
+      return {
+        status:info[key].task.status,
+        status_class:status_class
+      }
+    }
+  }
+}
+
+function getDataSetname(info,id){
+  for(let key in info){
+    if(key == id){
+      return {
+        dataSetName:info[key].execution_params?info[key].execution_params.name:''
+      }
+    }
+  }
 }
 
 </script>
@@ -116,9 +180,14 @@ function nodeClick({connectedEdges,event,node}) {
         <div class="node-text">
           {{ data.title }}
         </div>
-        <div class="flowScript-task script-def">
+        <div :class="`flowScript-task script-def`" v-if="!isRuning">
           <svg-icon :icon-class="data.title == '主车停车'?'急刹车':data.title" :class="`flowScript script-def`" style="width:44px;height:44px;"/>
         </div>
+
+        <div :class="`flowScript-task ${data.status_class}`" v-else>
+          <svg-icon :icon-class="data.title == '主车停车'?'急刹车':data.title" :class="`flowScript ${data.status_class}`" style="width:44px;height:44px;"/>
+        </div>
+
         <taskNode :data="data"/>
       </template>
 

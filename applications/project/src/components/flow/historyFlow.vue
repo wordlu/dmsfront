@@ -19,6 +19,10 @@ const props = defineProps({
   execution: {
     type: String,
     required: true,
+  },
+  pollingNum:{
+    type: Number,
+    required: true,
   }
 })
 
@@ -35,63 +39,72 @@ const LineType = {
 
 watch(()=>props.execution,(newValue)=>{
   if(newValue){
-    func_flow_adapter({
-      flow:jsCookie.get('flowId'),
-      execution:props.execution
-    }).then(res=>{
-      let data = res.data.node_adapter;
-      nodes_info.value = res.data.nodes_info;
-      for(let i=0;i<data.length;i++){
-        if(data[i].type == 'task'){
-          data[i].data.pattern = '/'+data[i].pattern
-          data[i].data.title = data[i].title
-          const {status,status_class } = setStatus(res.data.nodes_info,data[i].id)
-          data[i].data.status = status
-          data[i].data.status_class = status_class
-          
-        }
-        if(data[i].id){
-          if(data[i].data){
-            data[i].data.id = data[i].id
-          }
-        }
-
-        if(data[i].type == 'input'){
-          const { dataSetName } = getDataSetname(res.data.nodes_info,data[i].id)
-          data[i].type = 'inputCustom'
-          data[i].data.text = dataSetName
-        }
-
-        if(data[i].type == 'output'){
-          data[i].type = 'outputCustom'
-        }
-        // data[i].style = {}
-        // data[i].style.stroke = 'red'
-        // style: { stroke: 'red' }
-        if(data[i].hasOwnProperty('sourcePosition')){
-          data[i].sourcePosition = LineType[data[i].sourcePosition]
-        }
-        if(data[i].hasOwnProperty('targetPosition')){
-          data[i].targetPosition = LineType[data[i].targetPosition]
-        }
-        if(!data[i].hasOwnProperty('type')){
-          data[i].type = ''
-        }
-        if(data[i].hasOwnProperty('markerEnd')){
-          data[i].markerEnd = LineType[data[i].markerEnd]
-        }
-        if(data[i].data && data[i].data.hasOwnProperty('left')){
-          data[i].data.position_left = data[i].data.left
-        }
-        if(data[i].data && data[i].data.hasOwnProperty('right')){
-          data[i].data.position_right = data[i].data.right
-        }
-      }
-      elements.value = data 
-      onConnect((params) => addEdges(params))
-    })
+    getFlowAdapter()
   }
 })
+
+
+watch(()=>props.pollingNum,(newValue)=>{
+  getFlowAdapter()
+})
+
+function getFlowAdapter(){
+  func_flow_adapter({
+    flow:jsCookie.get('flowId'),
+    execution:props.execution
+  }).then(res=>{
+    let data = res.data.node_adapter;
+    nodes_info.value = res.data.nodes_info;
+    for(let i=0;i<data.length;i++){
+      if(data[i].type == 'task'){
+        data[i].data.pattern = '/'+data[i].pattern
+        data[i].data.title = data[i].title
+        const {status,status_class } = setStatus(res.data.nodes_info,data[i].id)
+        data[i].data.status = status
+        data[i].data.status_class = status_class
+        
+      }
+      if(data[i].id){
+        if(data[i].data){
+          data[i].data.id = data[i].id
+        }
+      }
+
+      if(data[i].type == 'input'){
+        const { dataSetName } = getDataSetname(res.data.nodes_info,data[i].id)
+        data[i].type = 'inputCustom'
+        data[i].data.text = dataSetName
+      }
+
+      if(data[i].type == 'output'){
+        data[i].type = 'outputCustom'
+      }
+      // data[i].style = {}
+      // data[i].style.stroke = 'red'
+      // style: { stroke: 'red' }
+      if(data[i].hasOwnProperty('sourcePosition')){
+        data[i].sourcePosition = LineType[data[i].sourcePosition]
+      }
+      if(data[i].hasOwnProperty('targetPosition')){
+        data[i].targetPosition = LineType[data[i].targetPosition]
+      }
+      if(!data[i].hasOwnProperty('type')){
+        data[i].type = ''
+      }
+      if(data[i].hasOwnProperty('markerEnd')){
+        data[i].markerEnd = LineType[data[i].markerEnd]
+      }
+      if(data[i].data && data[i].data.hasOwnProperty('left')){
+        data[i].data.position_left = data[i].data.left
+      }
+      if(data[i].data && data[i].data.hasOwnProperty('right')){
+        data[i].data.position_right = data[i].data.right
+      }
+    }
+    elements.value = data 
+    onConnect((params) => addEdges(params))
+  })
+}
 
 function nodeClick({connectedEdges,event,node}) {
   console.log(elements,'elements')

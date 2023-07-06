@@ -12,7 +12,7 @@ const props = defineProps({
 
 watch(() => props.data, (newValue, oldValue) => {
   console.log(newValue,'props.text')
-  data.value = newValue
+  // data.value = newValue
 },{ deep: true })
 
 </script>

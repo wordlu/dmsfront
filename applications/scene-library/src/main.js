@@ -37,8 +37,10 @@ export async function mount(props) {
 }
 
 export async function unmount(props) {
+  instance.unmount()
+  instance._container.innerHTML = '';
   instance=null;
-  router=null
+  router=null;
 }
 
 export async function update(props) {

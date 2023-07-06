@@ -2,7 +2,7 @@
   <div id="flowHistory">
     <div class="left">
       <div class="left-top">
-        <historyFlow :execution="execution" @setClickNode="getClickNode" />
+        <historyFlow :pollingNum="pollingNum" :execution="execution" @setClickNode="getClickNode" />
       </div>
       <div class="resize" id="resize"></div>
       <div class="left-bot" id="bot-div">
@@ -86,7 +86,8 @@ export default {
       execution:'',
       clickNode:{},
       activeDag:{},
-      selectedId:''
+      selectedId:'',
+      pollingNum:0,
     }
   },
   created() {
@@ -143,7 +144,8 @@ export default {
           }
           this.activeDag = this.historyData[0]
           this.selectedId = this.activeDag._id
-          this.polling()
+          this.updateStatus()
+          
         }else{
           this.historyNomore = true
         }
@@ -199,21 +201,35 @@ export default {
     },
     polling(){
       if(this.runids.length>0){
+        this.pollingNum++
         this.timer = setTimeout(()=>{
           fetchFlowHistory({runids:this.runids.toString()}).then(res=>{
             let data = (res.data || []).map(i => i.attributes)
+            let hasRunning = false
             for(let i=0;i<this.historyData.length;i++){
+              if(this.historyData[i].status == 'running'){
+                hasRunning = true
+              }
               for(let j=0;j<data.length;j++){
                 if(this.historyData[i].runid == data[j].runid){
                   this.historyData[i].status = data[j].status
                 }
               }
             }
-            
-            this.polling()
+            if(hasRunning){
+              this.updateStatus()
+            }
           })
-        },30000)
+        },3000)
       }
+    },
+    updateStatus(){
+      fetchFlowstatus({
+        dagname:this.activeDag.dagname,
+        runid:this.activeDag.runid
+      }).then(res=>{
+        this.polling()
+      })
     }
   },
   beforeDestrioy(){

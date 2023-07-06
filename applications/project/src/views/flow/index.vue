@@ -1,6 +1,6 @@
 <template>
   <div id="flow">
-    <flowView  @setClickNode="getClickNode" :clickNodeId="clickNodeId" :clickDataSetName="clickDataSetName"/>
+    <flowView :execution="execution" :isRuning="isRuning" :pollingNum="pollingNum" @setClickNode="getClickNode" :clickNodeId="clickNodeId" :clickDataSetName="clickDataSetName"/>
     <params :execParams="execParams" :isRuning="isRuning" @run="updateParams" @stop="stopRuning" />
     <dataSet v-if="showDataSet" @handler="setDataSet" />
   </div>
@@ -8,7 +8,7 @@
 
 <script>
 import params from '@/components/flow/params.vue'
-import { fetchFlowExecute , updateFlowExecute , stopFlowExecute , fetchFlowHistory } from '@/api/flow'
+import { fetchFlowExecute , updateFlowExecute , stopFlowExecute , fetchFlowHistory , fetchFlowstatus } from '@/api/flow'
 import flowView from '@/components/flow/flowView.vue';
 import jsCookie from 'js-cookie';
 import dataSet from '@/components/flow/dataSet/index.vue'
@@ -29,7 +29,10 @@ export default {
       clickNodeId: null,
       clickDataSetName: null,
       clickDataSetId: null,
-      activeRunId:null
+      activeRunId:null,
+      pollingNum:0,
+      dagName:null,
+      execution:''
     }
   },
   created() {
@@ -72,10 +75,11 @@ export default {
         updateFlowExecute(postData).then(res => {
           this.runResult = res.data.attributes || {}
           if (this.runResult.runid) {
-
             this.isRuning = true
             this.activeRunId = res.data.attributes.runid
-            this.polling()
+            this.dagName = res.data.attributes.dagname
+            this.execution = res.data.id
+            this.updateStatus()
           }
         })
       }else{
@@ -91,27 +95,34 @@ export default {
     },
     polling(){
       if(this.activeRunId){
+        this.pollingNum++;
         this.timer = setTimeout(()=>{
           fetchFlowHistory({runids:this.activeRunId}).then(res=>{
             let data = (res.data || []).map(i => i.attributes)
-            console.log(data,'data')
             if(data[0].status == 'failed'){
               ElMessageBox.confirm('运行失败，请前往历史界面查看具体详情', 'Warning', { confirmButtonText: '前往历史记录',cancelButtonText: '取消',type: 'warning' }).then(() => {
                 this.$router.push(`/project/projectFlowHistory/${jsCookie.get('flowId')}`)
-              })
+              }).catch(() => {})
+              this.isRuning = false
+            }else if(data[0].status == 'success'){
+              ElMessageBox.confirm('运行成功，请前往历史界面查看具体详情', 'Success', { confirmButtonText: '前往历史记录',cancelButtonText: '取消',type: 'success' }).then(() => {
+                this.$router.push(`/project/projectFlowHistory/${jsCookie.get('flowId')}`)
+              }).catch(() => {})
+              this.isRuning = false
             }else{
-              this.polling()
+              this.updateStatus()
             }
-            // for(let i=0;i<this.historyData.length;i++){
-            //   for(let j=0;j<data.length;j++){
-            //     if(this.historyData[i].runid == data[j].runid){
-            //       this.historyData[i].status = data[j].status
-            //     }
-            //   }
-            // }
           })
         },3000)
       }
+    },
+    updateStatus(){
+      fetchFlowstatus({
+        dagname:this.dagName,
+        runid:this.activeRunId
+      }).then(res=>{
+        this.polling()
+      })
     }
   }
 }
