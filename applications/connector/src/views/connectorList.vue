@@ -27,7 +27,7 @@
 
     <!-- 列表 -->
     <div class="table_list">
-      <connectorTable :reList="reList" :iconsall="iconsall" :search="searchInput" @showDetail="showDetail" />
+      <connectorTable :reList="reList" :iconsall="iconsall" :search="searchInput" @showDetail="showDetail"  @contactDialog="contactDialog"/>
     </div>
 
     <addDataVue 
@@ -45,6 +45,7 @@
 import connectorTable from '@/components/connector/table.vue'
 import addDataVue from '@/components/connector/addData.vue'
 import dataDetail from '@/components/connector/dataDetail.vue'
+import { contactMessageBox } from "@/utils/messageBox"
 
 export default {
   components:{ connectorTable , addDataVue, dataDetail },
@@ -66,32 +67,12 @@ export default {
     this.getConnectorConfig()
   },
   methods:{
-    openAddDataDom(){
-      // this.addDataProps.dialogVisible = true
-
+    contactDialog() {
       const h = this.$createElement;
-      
-      this.$msgbox({
-        title: '联系客服',
-        message: h('p', null, [
-          h('span', { style: 'color: #5A5E72;fontSize: 14px' }, 'The human experience is far larger and richer than just running around and busy to the limit  '),
-          h('span', { style: 'color: #FF7900' }, '000-000 0000')
-        ]),
-        showCancelButton: true,
-        confirmButtonText: '确定',
-        cancelButtonText: '取消',
-        beforeClose: (action, instance, done) => {
-          if (action === 'confirm') {
-            done();
-          } else {
-            done();
-          }
-        }
-      }).then(action => {
-        
-      }).catch(()=>{
-        
-      })
+      contactMessageBox(h, (err) => console.log(err))
+    },
+    openAddDataDom(){
+      this.contactDialog()
     },
     closeAddDataDom(){
       this.reList ++;

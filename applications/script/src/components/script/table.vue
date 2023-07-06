@@ -5,7 +5,7 @@
       stripe
       style="width: 100%;height: calc(100% - 70px);overflow: auto;">
       <el-table-column
-        prop="name"
+        prop="title"
         label="数据集名称">
       </el-table-column>
       <el-table-column
@@ -120,7 +120,6 @@ export default {
           fmt = fmt.replace(RegExp.$1, (RegExp.$1.length === 1) ? (o[k]) : (('00' + o[k]).substr(('' + o[k]).length)))
         }
       }
-      console.log(fmt)
       return fmt
     },
     filterTags(tags){
