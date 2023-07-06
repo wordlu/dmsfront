@@ -152,7 +152,10 @@
               <span v-else>{{ item.word }}</span>
             </span>
 
-            <!-- <a v-clipboard:copy="getcopy(item)" v-clipboard:success="onCopy" v-clipboard:error="onError" ><i id="copy" class="el-icon-document-copy"></i></a> <br /> -->
+            <a v-clipboard:copy="this" v-clipboard:success="onCopy" v-clipboard:error="onError" >
+              <i id="copy" ></i>
+              <!-- class="el-icon-document-copy" -->
+            </a> <br />
             <!-- <button @click="getDataAndCopy">复制</button> -->
             <i  @click="getDataAndCopy(scope.row)" id="copy" class="el-icon-document-copy"></i>
           </template>
@@ -337,6 +340,8 @@ import {
   child_step_file
 
 } from "@/api/labeling_ldp.js";
+
+import VueClipboard from 'vue-clipboard2';
 export default {
   components: {
     // videoConent,
@@ -536,7 +541,39 @@ export default {
     // this.ruleForm.claim_method = 'number'
 
   },
+  directives: {
+    clipboard: VueClipboard
+  },
   methods: {
+    fallbackCopyTextToClipboard(text) {
+
+      try {
+
+        var textArea = document.createElement('textarea');
+      textArea.value = text;
+      document.body.appendChild(textArea);
+      textArea.select();
+      document.execCommand('copy');
+      console.log('文件路径已经复制');
+      this.$message({
+        message: '文件路径已经复制到剪贴板',
+        type: 'success'
+      })
+      document.body.removeChild(textArea);
+
+      } catch (exceptionVar) {
+        this.$message({
+              message: '复制失败',
+              type: 'error'
+            })
+      } finally {
+
+      }
+
+
+
+
+    },
     getcopy(){
 
 
@@ -573,9 +610,6 @@ export default {
         }
 
 
-
-
-
         let data =
         `【${step_name_display}】-【${child_step_name_display}】
         \n原始文件短名：${file_short_name}
@@ -586,28 +620,26 @@ export default {
           console.log('Index:', index);
           console.log('Element:', element);
         }
-console.log(res,'1');
-                  // '【】:'+(scope.row.pantent_computing_task_id==null?'':scope.row.pantent_computing_task_id)+
-                  // '\n文件任务ID:'+(scope.row.computing_task_id==null?'':scope.row.computing_task_id)+
-                  // '\n场景类型:'+(scope.row.data_file_tags_cn==null?'':scope.row.data_file_tags_cn)+
-                  // '\n点云文件:'+(scope.row.data_file_name==null?'':scope.row.data_file_name)+
-                  // '\n标注文件:'+(scope.row.true_value_file_name==null?'':scope.row.true_value_file_name)+
-                  // '\n感知文件:'+(scope.row.algo_task_out_path==null?'':scope.row.algo_task_out_path)+
-                  // '\nKPI统计目录:'+(scope.row.kpi_task_out_path==null?'':scope.row.kpi_task_out_path)+
-                  // '\nDUT结果视频:'+(scope.row.dut_point_cloud_video_path==null?'':scope.row.dut_point_cloud_video_path)
-
-
-
-
         console.log(data);
         // return
 
-        // 获取到数据后将其赋值给 apiResponse
-        // this.apiResponse = res.data;
+        // this.handleData(val)
+        //   this.$copyText(this.message).then(function (e) {
+        //     alert('Copied')
+        //   }, function (e) {
+        //     alert('Can not copy')
+        //   })
 
-        // 将 apiResponse 的值复制到剪贴板
 
-        navigator.clipboard.writeText(data)
+
+        // if (!navigator.clipboard.writeText) {
+        //   console.log('非HTTPS情况下复制');
+        // }
+
+        //
+        try {
+
+          navigator.clipboard.writeText(data)
           .then(() => {
             console.log('数据已成功写入剪贴板');
             this.$message({
@@ -622,6 +654,19 @@ console.log(res,'1');
             })
             console.error('写入剪贴板时发生错误:', error);
           });
+        } catch (exceptionVar) {
+          // this.$message({
+          //     message: '非HTTPS情况下复制',
+          //     type: 'info'
+          //   })
+          console.log('复制失败,可能非HTTPS情况下复制');
+          this.fallbackCopyTextToClipboard(data); //输入框复制模式
+        } finally {
+
+        }
+        //
+
+
           return
 
 
