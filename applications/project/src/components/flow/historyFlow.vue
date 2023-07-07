@@ -54,7 +54,9 @@ function getFlowAdapter(){
     execution:props.execution
   }).then(res=>{
     let data = res.data.node_adapter;
+    
     nodes_info.value = res.data.nodes_info;
+    console.log(data,nodes_info.value,'data')
     for(let i=0;i<data.length;i++){
       if(data[i].type == 'task'){
         data[i].data.pattern = '/'+data[i].pattern
@@ -62,13 +64,13 @@ function getFlowAdapter(){
         const {status,status_class } = setStatus(res.data.nodes_info,data[i].id)
         data[i].data.status = status
         data[i].data.status_class = status_class
-        
       }
       if(data[i].id){
         if(data[i].data){
           data[i].data.id = data[i].id
         }
       }
+      
 
       if(data[i].type == 'input'){
         const { dataSetName } = getDataSetname(res.data.nodes_info,data[i].id)
@@ -90,6 +92,9 @@ function getFlowAdapter(){
       }
       if(!data[i].hasOwnProperty('type')){
         data[i].type = ''
+        const { color,animated } = setLineStroke(data[i].id,nodes_info.value);
+        data[i].animated=animated
+        data[i].style={ stroke: color }
       }
       if(data[i].hasOwnProperty('markerEnd')){
         data[i].markerEnd = LineType[data[i].markerEnd]
@@ -112,6 +117,33 @@ function nodeClick({connectedEdges,event,node}) {
   for(let key in nodes_info.value){
     if(key == node.id){
       emit("setClickNode", nodes_info.value[key],node)
+    }
+  }
+}
+
+function setLineStroke(id,info){
+  let arr = id.split('-')
+  if(info[arr[1]]){
+    if(info[arr[1]].task.status == 'success'){
+      return {
+        color:'green',
+        animated:false
+      }
+    }else if(info[arr[1]].task.status == 'failed'){
+      return {
+        color:'red',
+        animated:false
+      }
+    }else if(info[arr[1]].task.status == 'running'){
+      return {
+        color:'orange',
+        animated:true
+      }
+    }else{
+      return {
+        color:"black",
+        animated:false
+      }
     }
   }
 }
@@ -167,7 +199,10 @@ function getDataSetname(info,id){
           {{ data.title }}
         </div>
         <div :class="`flowScript-task ${data.status_class} ${data.id == click_node?'click-node':''}`">
-          <svg-icon :icon-class="data.title == '主车停车'?'急刹车':data.title" :class="`flowScript ${data.status_class}`" style="width:44px;height:44px;"/>
+          <el-tooltip :content="data.title" effect="customized">
+            <svg-icon :icon-class="data.title" :class="`flowScript ${data.status_class}`" style="width:44px;height:44px;"/>
+          </el-tooltip>
+          
           <img :src="'/icon/default/task/选中状态.svg'" alt="" v-if="data.id == click_node" style="width:18px;height:18px;" :class="`click-node-svg`">
         </div>
         <taskNode :data="data"/>
