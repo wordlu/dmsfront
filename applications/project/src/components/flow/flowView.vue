@@ -20,6 +20,24 @@ const emit = defineEmits(["setClickNode"])
 const { onConnect, addEdges } = useVueFlow()
 let elements = ref();
 let nodes_info=ref({});
+let statusLegend = ref([
+  {
+    lable:'已完成',
+    color:'#75D410'
+  },
+  {
+    lable:'失败',
+    color:'#FF3535'
+  },
+  {
+    lable:'运行中',
+    color:'#1392ED'
+  },
+  {
+    lable:'等待',
+    color:'#01B0B7'
+  }
+])
 let data;
 const LineType = {
   marker_type_arrow:MarkerType.Arrow,
@@ -61,7 +79,6 @@ watch(() => props.clickDataSetName, (newValue, oldValue) => {
 },{ deep: true })
 
 watch(() => props.pollingNum,(newValue, oldValue)=>{
-  console.log(newValue,'newValue')
   getFlowAdapter()
 },{ deep: true })
 
@@ -112,6 +129,11 @@ function getFlowAdapter(){
       }
       if(!data[i].hasOwnProperty('type')){
         data[i].type = '';
+        if(props.isRuning){
+          const { color,animated } = setLineStroke(data[i].id,nodes_info.value);
+          data[i].animated=animated
+          data[i].style={ stroke: color }
+        }
       }
       if(data[i].hasOwnProperty('markerEnd')){
         data[i].markerEnd = LineType[data[i].markerEnd];
@@ -166,6 +188,33 @@ function getDataSetname(info,id){
   }
 }
 
+function setLineStroke(id,info){
+  let arr = id.split('-')
+  if(info[arr[1]]){
+    if(info[arr[1]].task.status == 'success'){
+      return {
+        color:'green',
+        animated:false
+      }
+    }else if(info[arr[1]].task.status == 'failed'){
+      return {
+        color:'red',
+        animated:false
+      }
+    }else if(info[arr[1]].task.status == 'running'){
+      return {
+        color:'orange',
+        animated:true
+      }
+    }else{
+      return {
+        color:null,
+        animated:false
+      }
+    }
+  }
+}
+
 </script>
 <template>
   <div id="flowView">
@@ -186,11 +235,15 @@ function getDataSetname(info,id){
           {{ data.title }}
         </div>
         <div :class="`flowScript-task script-def`" v-if="!isRuning">
-          <svg-icon :icon-class="data.title == '主车停车'?'急刹车':data.title" :class="`flowScript script-def`" style="width:44px;height:44px;"/>
+          <el-tooltip :content="data.title" effect="customized">
+            <svg-icon :icon-class="data.title" :class="`flowScript script-def`" style="width:44px;height:44px;"/>
+          </el-tooltip>
         </div>
 
         <div :class="`flowScript-task ${data.status_class}`" v-else>
-          <svg-icon :icon-class="data.title == '主车停车'?'急刹车':data.title" :class="`flowScript ${data.status_class}`" style="width:44px;height:44px;"/>
+          <el-tooltip :content="data.title" effect="customized">
+            <svg-icon :icon-class="data.title" :class="`flowScript ${data.status_class}`" style="width:44px;height:44px;"/>
+          </el-tooltip>
         </div>
 
         <taskNode :data="data"/>
@@ -210,6 +263,13 @@ function getDataSetname(info,id){
 
       <Controls />
     </VueFlow>
+
+    <div class="legend">
+      <div class="legend-item" v-for="(item,index) in statusLegend" :key="index">
+        <div class="legend-item-color" :style="{background:item.color}"></div>
+        {{ item.lable }}
+      </div>
+    </div>
   </div>
 </template>
 
@@ -219,6 +279,7 @@ function getDataSetname(info,id){
     height: 100%;
     overflow: hidden;
     text-transform: uppercase;
+    position: relative;
     .vue-flow__minimap {
       transform: scale(75%);
       transform-origin: bottom right;
@@ -240,5 +301,41 @@ function getDataSetname(info,id){
       line-height: 28px;
       color: #FF7900;
     }
+  }
+
+  .legend{
+    position: absolute;
+    padding: 8px;
+    border-radius: 12px;
+    overflow: hidden;
+    width: 155px;
+    background: rgba($color: #ece9e9, $alpha: .7);
+    right: 350px;
+    bottom: 15px;
+    .legend-item{
+      display: flex;
+      padding: 2px 25px;
+      font-size: 12px;
+      align-items: center;
+      .legend-item-color{
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        margin-right: 8px;
+      }
+    }
+  }
+
+  .el-popper.is-customized {
+    /* Set padding to ensure the height is 32px */
+    padding: 6px 12px;
+    background: linear-gradient(90deg, rgba(243, 134, 9, 0.8), rgba(243, 134, 9,.8));
+    color: aliceblue;
+  }
+
+  .el-popper.is-customized .el-popper__arrow::before {
+    background: linear-gradient(45deg, rgba(243, 134, 9, 0.8), rgba(243, 134, 9, 0.8));
+    right: 0;
+    color: aliceblue;
   }
 </style>

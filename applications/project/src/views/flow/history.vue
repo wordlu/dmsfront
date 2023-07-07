@@ -3,6 +3,12 @@
     <div class="left">
       <div class="left-top">
         <historyFlow :pollingNum="pollingNum" :execution="execution" @setClickNode="getClickNode" />
+        <div class="legend">
+          <div class="legend-item" v-for="(item,index) in statusLegend" :key="index">
+            <div class="legend-item-color" :style="{background:item.color}"></div>
+            {{ item.lable }}
+          </div>
+        </div>
       </div>
       <div class="resize" id="resize"></div>
       <div class="left-bot" id="bot-div">
@@ -19,6 +25,7 @@
         :selectedId="selectedId"
         @setSelectedId="getSelectedId"
         @loadMore="getHistory" />
+
     </div>
   </div>
 </template>
@@ -62,6 +69,7 @@ import historyList from '@/components/flow/historyList.vue';
 import algoDetail from '@/components/flow/algoDetail.vue';
 import historyLog from '@/components/flow/historyLog.vue';
 import historyFlow from '@/components/flow/historyFlow.vue';
+import jsCookie from 'js-cookie'
 
 import { fetchFlowHistory, fetchFlowLog , fetchFlowstatus } from '@/api/flow';
 
@@ -88,6 +96,24 @@ export default {
       activeDag:{},
       selectedId:'',
       pollingNum:0,
+      statusLegend:[
+        {
+          lable:'已完成',
+          color:'#75D410'
+        },
+        {
+          lable:'失败',
+          color:'#FF3535'
+        },
+        {
+          lable:'运行中',
+          color:'#1392ED'
+        },
+        {
+          lable:'等待',
+          color:'#01B0B7'
+        }
+      ]
     }
   },
   created() {
@@ -95,9 +121,12 @@ export default {
   },
   methods: {  
     async getClickNode(info,node){
-      console.log(info.execution_params,'info')
       if(node.type == 'outputCustom'){
-        this.$router.push('/dataShow/sceneView/LD77e243fe')
+        if(this.activeDag.status == 'success'){
+          this.$router.push(`/sceneLibrary/sceneLibList/${jsCookie.get('projectId')}`)
+        }else if(this.activeDag.status == 'failed'){
+
+        }
         return;
       }
       await fetchFlowstatus({
@@ -124,7 +153,6 @@ export default {
         offset: (this.historyPage - 1) * 10,
         limit: 10
       }
-
       fetchFlowHistory({ page: query, flow: this.flowId }).then(res=>{
         const list = (res.data || []).map(i => i.attributes)
         this.historyData = this.historyData.concat(list)
@@ -145,7 +173,6 @@ export default {
           this.activeDag = this.historyData[0]
           this.selectedId = this.activeDag._id
           this.updateStatus()
-          
         }else{
           this.historyNomore = true
         }
@@ -269,6 +296,32 @@ export default {
   }
   .right {
     width: 320px;
+  }
+
+  .left-top{
+    position: relative;
+    .legend{
+      position: absolute;
+      padding: 8px;
+      border-radius: 12px;
+      overflow: hidden;
+      width: 155px;
+      background: rgba($color: #ece9e9, $alpha: .7);
+      right: 15px;
+      bottom: 150px;
+      .legend-item{
+        display: flex;
+        padding: 2px 25px;
+        font-size: 12px;
+        align-items: center;
+        .legend-item-color{
+          width: 18px;
+          height: 18px;
+          border-radius: 50%;
+          margin-right: 8px;
+        }
+      }
+    }
   }
 }
 </style>

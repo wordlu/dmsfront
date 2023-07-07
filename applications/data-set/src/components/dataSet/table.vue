@@ -105,7 +105,6 @@ export default {
         }else{
           delete this.params.fuzzyMatch
         }
-        // this.params.name = newVal.input
         this.params.tags = tags.toString()
         this.getList()
       },
