@@ -25,7 +25,7 @@ import { getCurrentInstance } from 'vue';
 
 const { proxy } = getCurrentInstance()
 const $filter = proxy.$filter
-console.log(proxy.$filter)
+console.log(proxy.$filter,'$filter')
 
 const props = defineProps({
   dataList: {
@@ -45,7 +45,7 @@ const props = defineProps({
 const emits = defineEmits(['select'])
 
 function rowClick(row, col, event) {
-  emits('select', row.id)
+  emits('select', row.id,row)
 }
 
 function filterTags(ids) {

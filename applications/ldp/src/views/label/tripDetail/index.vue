@@ -120,25 +120,37 @@
           <td>{{ tripDetail_data.dir_name_en }}</td>
         </tr>
       </table>
-      <table class="customers">
+      <table class="customers path-info">
+        <thead>
+          <tr>
+            <td></td>
+            <td>区域</td>
+            <td>地址</td>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>源数据根目录</td>
+            <td class="gray-cell">{{ tripDetail_data.raw_data_init_zone_name }}</td>
+            <td class="gray-cell align-left">{{ tripDetail_data.raw_data_init_dir }}</td>
 
-        <tr>
-          <td>源数据根目录</td>
-          <td class="gray-cell align-left">{{ tripDetail_data.raw_data_init_dir }}</td>
-
-        </tr>
-        <tr>
-          <td>下载后根目录</td>
-          <td class="gray-cell align-left">{{ tripDetail_data.raw_data_download_dir }}</td>
-        </tr>
-        <tr>
-          <td>下发根目录</td>
-          <td class="align-left">{{ tripDetail_data.issued_dir }}</td>
-        </tr>
-        <tr>
-          <td>交付根目录</td>
-          <td class="align-left">{{ tripDetail_data.delivery_data_dir }}</td>
-        </tr>
+          </tr>
+          <tr>
+            <td>下载后根目录</td>
+            <td class="gray-cell">{{ tripDetail_data.raw_data_download_zone_name }}</td>
+            <td class="gray-cell align-left">{{ tripDetail_data.raw_data_download_dir }}</td>
+          </tr>
+          <tr>
+            <td>下发根目录</td>
+            <td>{{ tripDetail_data.issued_zone_name }}</td>
+            <td class="align-left">{{ tripDetail_data.issued_dir }}</td>
+          </tr>
+          <tr>
+            <td>交付根目录</td>
+            <td>{{ tripDetail_data.delivery_data_zone_name }}</td>
+            <td class="align-left">{{ tripDetail_data.delivery_data_dir }}</td>
+          </tr>
+        </tbody>
 
 
       </table>
@@ -180,8 +192,7 @@
             {{ getWeekNumber(step_data.expect_delivery_date) }}
           </td>
           <td>总工时</td>
-          <td class="gray-cell">{{ step_data.total_work_seconds }}
-            <!-- {{ getWeekNumber(step_data.issued_date) }} -->
+          <td class="gray-cell">{{ formattedTime(step_data.total_work_seconds) }}
           </td>
         </tr>
         <tr>
@@ -232,7 +243,7 @@
       <el-button type="success" size="mini" @click="patch_edit()">批量改状态</el-button>
 
       <!-- table -->
-      <el-table ref="stepTable_data" :data="fileListData" tooltip-effect="dark" border style="width: 100%;margin-top:10px" @selection-change="handleSelectionChange" :row-class-name="getRowClassName" :cell-style="getCellStyle">
+      <el-table ref="stepTable_data" :data="fileListData" tooltip-effect="dark" border style="margin-top:10px" @selection-change="handleSelectionChange" :row-class-name="getRowClassName" :cell-style="getCellStyle">
         <!-- 是否选中 -->
         <el-table-column type="selection" width="55" align="center">
         </el-table-column>
@@ -363,10 +374,31 @@
               <el-input v-model="ruleFormEdit.dir_name_en"></el-input>
             </el-form-item>
             <el-form-item label="下发根目录" >
-              <el-input v-model="ruleFormEdit.issued_dir"></el-input>
+              <el-col :span="8">
+                <el-select v-model="ruleFormEdit.issued_zone" placeholder="请选择域">
+                  <el-option
+                    v-for="item in agent_zones"
+                    :key="item.id"
+                    :label="item.name"
+                    :value="item.id">
+                  </el-option>
+                </el-select>
+              </el-col>
+              <el-col :span="16"><el-input v-model="ruleFormEdit.issued_dir" placeholder="请输入文件路径"></el-input></el-col>
             </el-form-item>
+
             <el-form-item label="交付根目录" >
-              <el-input v-model=" ruleFormEdit.delivery_data_dir "></el-input>
+              <el-col :span="8">
+                <el-select v-model="ruleFormEdit.delivery_data_zone" placeholder="请选择域">
+                  <el-option
+                    v-for="item in agent_zones"
+                    :key="item.id"
+                    :label="item.name"
+                    :value="item.id">
+                  </el-option>
+                </el-select>
+              </el-col>
+              <el-col :span="16"><el-input v-model="ruleFormEdit.delivery_data_dir" placeholder="请输入文件路径"></el-input></el-col>
             </el-form-item>
           </span>
           <!-- 大步骤信息 编辑 -->
@@ -423,7 +455,7 @@
               </el-date-picker>
               {{ getWeekNumber(step_data.actual_delivery_date) }}
             </el-form-item>
-            <el-form-item label="下发根目录" >
+            <el-form-item label="下发根目录" prop="issued_dir"  :rules="[{ required: true, message: '请选择下发根目录', trigger: 'change' }]">
               <el-input v-model="step_data.issued_dir"></el-input>
             </el-form-item>
 
@@ -442,12 +474,12 @@
       <el-dialog title="重读jira" :visible.sync=" createTask.jira " width="650px">
         <el-form :model=" ruleFormJira "  ref="ruleFormJira" label-width="140px" class="demo-ruleForm"
             style="width: 600px">
-            <el-form-item label="子任务" >
+            <el-form-item label="子任务" :rules="[{ required: true, message: '请选择子任务', trigger: 'change' }]">
               <el-select filterable  v-model="ruleFormJira.id">
                 <el-option v-for="item in ruleFormJiraSubstepDetail" :label="item.name_display" :value="item.id"></el-option>
               </el-select>
             </el-form-item>
-            <el-form-item label="Trip总任务URL" >
+            <el-form-item label="Trip总任务URL" :rules="[{ required: true, message: '请输入Trip总任务UR', trigger: 'change' }]">
               <el-input v-model=" ruleFormJira.jira_link "></el-input>
             </el-form-item>
 
@@ -466,13 +498,13 @@
         <el-form-item label="文件数:">
           {{ patchEdit.ids.length }}
         </el-form-item>
-        <el-form-item label="子任务:">
+        <el-form-item label="子任务:"  :rules="[{ required: true, message: '请选择子任务', trigger: 'change' }]">
           <el-select filterable v-model="patchEdit.child_step" @change="get_child_step_status();patchEdit.status = ''">
             <el-option v-for="item in subStepConfigData" :label="item.name_display"
               :value="item.id"></el-option>
           </el-select>
         </el-form-item>
-        <el-form-item label="新状态:">
+        <el-form-item label="新状态:"  :rules="[{ required: true, message: '请选择状态', trigger: 'change' }]">
           <el-select filterable v-model="patchEdit.status">
             <el-option v-for="(value, key) in get_child_step_status_list" :label="value.name"
               :value="key"></el-option>
@@ -511,7 +543,8 @@ import {
   read_jira,
   substepDetailForOne,
   trip_patch_statuses,
-  trip_step_edit
+  trip_step_edit,
+  agent_zone_list,
 } from '@/api/labeling_ldp.js'
 
 import moment from 'moment';
@@ -589,7 +622,8 @@ export default {
       multipleSelection: [],
       companyListData: [],
       trip_status_list: [],
-      get_child_step_status_list:[]
+      get_child_step_status_list: [],
+      agent_zones: [],
 
     }
   },
@@ -640,7 +674,7 @@ export default {
     }
   },
   created() {
-
+    this.get_agent_zone_list()
     this.getCompanyList()
     this.init_trip_id()//处理初始化值
     this.getTripStatusList()
@@ -658,6 +692,15 @@ export default {
   //   }, 1000);
   // },
   methods: {
+    // 获取所有空间域下拉列表
+    get_agent_zone_list() {
+      agent_zone_list().then(res => {
+        console.log(res, 'agent_zone_list');
+        this.agent_zones = res.results;
+      }).catch(err => {
+        console.log(err)
+      })
+    },
     //批量改状态
     submitFormEdit(formName) {
       this.$refs[formName].validate(valid => {
@@ -880,6 +923,7 @@ export default {
           //大步骤编辑
           if (!this.istop) {
             // this.ruleFormEdit[this.tripStepKey] =  this.step_data
+            let tripStepKeyNow =  this.tripStepKey
 
             trip_step_edit(this.step_data)
             .then(res => {
@@ -889,16 +933,31 @@ export default {
               });
               // 刷新列表页
               this.createTask.dialogVisible = false;
-              this.changeTrip(this.ruleForm.trip)//获取trip详情
+              // this.changeTrip(this.ruleForm.trip)
+
+              tripDetail({'id':this.ruleForm.trip}).then(res => {
+                console.log(res, '111');
+                this.tripDetail_data = res
+                this.step_data=  JSON.parse(JSON.stringify(this.tripDetail_data[this.tripStepKey])); ; //大步骤信息
+              }).catch(err => {
+                console.log(err)
+              })
+
+
+
+              // setTimeout(() => {
+              //   this.tripStepKey =  tripStepKeyNow
+              //   this.setStep(tripStepKeyNow)// 恢复当前大步骤
+              //   console.log(tripStepKeyNow,'后续');
+              // }, 1100)
 
             })
             .catch(err => {
-              this.$message({
-                message: err.message_cn,
-                type: 'error'
-              });
-
-              console.log(err);
+              if (!err.hasError) {
+                this.createTask.dialogVisible = false;
+                this.changeTrip(this.ruleForm.trip)
+              }
+              // console.log(err);
               // this.getList()
             });
 
@@ -914,14 +973,14 @@ export default {
               this.changeTrip(this.ruleForm.trip)//获取trip详情
 
             })
-            .catch(err => {
-              this.$message({
-                message: err.message_cn,
-                type: 'error'
-              });
-
-              console.log(err);
-              // this.getList()
+              .catch(err => {
+                if (!err.hasError) {
+                  // 刷新列表页
+                  this.createTask.dialogVisible = false;
+                  this.changeTrip(this.ruleForm.trip)//获取trip详情
+                }
+                // console.log(err);
+                // this.getList()
             });
           }
           //
@@ -1008,6 +1067,9 @@ export default {
       // this.$router.push({ path: '/batchDetail/'+row.id })
     },
     handleRadioChange() {
+      console.log('handleRadioChange');
+
+
       this.step_data = {};
       this.fileListData = [];
       // this.$refs.stepTable_data.data = [];
@@ -1021,7 +1083,11 @@ export default {
       this.getSubStepConfig()
     },
 
-    setStep() {
+    setStep(isEdited) {
+      console.log('setStep',isEdited);
+      if (isEdited) {
+        this.tripStepKey = isEdited
+      }
       if (!this.tripStepKey) {
         return
       }
@@ -1112,25 +1178,7 @@ export default {
       })
 
     },
-    //trip详情
-    // getTripDetail(trip_id){
-    //   tripDetail({'id':trip_id}).then(res => {
 
-    //     this.tripDetail_data = res //获取Trip详情
-    //     console.log(this.tripDetail_data,'获取Trip详情');
-
-    //     this.ruleForm.customer = res.customer*1
-    //     this.ruleForm.batches = res.data_batches*1
-    //     // this.ruleForm.trip = res.id*1
-
-    //     // this.init_trip_ihandle()
-    //     this.ruleForm.trip = res.id * 1
-
-
-    //   }).catch(err => {
-    //     console.log(err)
-    //   })
-    // },
 
     // trip列表
     get_tripList() {
@@ -1140,7 +1188,6 @@ export default {
       this.databatchesData_trip = []
       // this.ruleForm.trip = ''
       tripList({'data_batches':this.ruleForm.batches}).then(res => {
-        // console.log(res, '111');
         this.databatchesData_trip = res.results
         console.log(res, 'get_tripList');
 
@@ -1158,7 +1205,6 @@ export default {
       this.databatchesData_batches = []
       this.databatchesData_trip = []
       databatches({'sort':'-id','customer':this.ruleForm.customer}).then(res => {
-        // console.log(res, '111');
         this.databatchesData_batches = res.results
 
       }).catch(err => {
@@ -1353,6 +1399,20 @@ td:nth-child(odd) {
   margin-bottom: 10px;
 }
 
+.path-info thead td:nth-child(n+1) {
+	background: rgba(137, 207, 240, 0.6);
+	text-align: center;
+}
+
+.path-info tr td:nth-child(1) {
+	background: rgba(137, 207, 240, 0.6);
+	text-align: center;
+}
+.path-info tbody tr td:nth-child(n+2) {
+	background: #FFF;
+	text-align: center;
+}
+
 #moduledtail button {
   margin-right: 20px;
 }
@@ -1362,11 +1422,11 @@ td:nth-child(odd) {
   border-top: 2px solid blue;
 }
 .gray-cell {
-  background-color: #ccc; /* 灰色背景颜色 */
+  background-color: #ccc !important; /* 灰色背景颜色 */
 }
 
 .align-left {
-  text-align: left; /* 左对齐 */
+  text-align: left !important; /* 左对齐 */
 }
 html #tripDetail .el-table >>> .deleted-row {
   background-color: #ccc;

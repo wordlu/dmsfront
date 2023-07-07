@@ -2,7 +2,13 @@
   <div id="flowHistory">
     <div class="left">
       <div class="left-top">
-        <historyFlow :execution="execution" @setClickNode="getClickNode" />
+        <historyFlow :pollingNum="pollingNum" :execution="execution" @setClickNode="getClickNode" />
+        <div class="legend">
+          <div class="legend-item" v-for="(item,index) in statusLegend" :key="index">
+            <div class="legend-item-color" :style="{background:item.color}"></div>
+            {{ item.lable }}
+          </div>
+        </div>
       </div>
       <div class="resize" id="resize"></div>
       <div class="left-bot" id="bot-div">
@@ -19,11 +25,13 @@
         :selectedId="selectedId"
         @setSelectedId="getSelectedId"
         @loadMore="getHistory" />
+
     </div>
   </div>
 </template>
 
 <script setup>
+
 import { nextTick , onUpdated } from 'vue'
 
 onUpdated(()=>{
@@ -61,6 +69,7 @@ import historyList from '@/components/flow/historyList.vue';
 import algoDetail from '@/components/flow/algoDetail.vue';
 import historyLog from '@/components/flow/historyLog.vue';
 import historyFlow from '@/components/flow/historyFlow.vue';
+import jsCookie from 'js-cookie'
 
 import { fetchFlowHistory, fetchFlowLog , fetchFlowstatus } from '@/api/flow';
 
@@ -85,16 +94,39 @@ export default {
       execution:'',
       clickNode:{},
       activeDag:{},
-      selectedId:''
+      selectedId:'',
+      pollingNum:0,
+      statusLegend:[
+        {
+          lable:'已完成',
+          color:'#75D410'
+        },
+        {
+          lable:'失败',
+          color:'#FF3535'
+        },
+        {
+          lable:'运行中',
+          color:'#1392ED'
+        },
+        {
+          lable:'等待',
+          color:'#01B0B7'
+        }
+      ]
     }
   },
   created() {
     this.flowId = this.$route.params.id
   },
-  methods: {
+  methods: {  
     async getClickNode(info,node){
       if(node.type == 'outputCustom'){
-        this.$router.push('/dataShow/sceneView/LD77e243fe')
+        if(this.activeDag.status == 'success'){
+          this.$router.push(`/sceneLibrary/sceneLibList/${jsCookie.get('projectId')}`)
+        }else if(this.activeDag.status == 'failed'){
+
+        }
         return;
       }
       await fetchFlowstatus({
@@ -104,8 +136,10 @@ export default {
       }).then(res=>{
         for(let i=0;i<res.data.length;i++){
           if(res.data[i].attributes.taskname == info.taskname){
+            if(!info.execution_params){
+              info.execution_params = {}
+            }
             info.execution_params.status = res.data[i].attributes.status;
-            console.log(info.execution_params,'info.execution_params')
           }
         }
       })
@@ -119,25 +153,29 @@ export default {
         offset: (this.historyPage - 1) * 10,
         limit: 10
       }
-
       fetchFlowHistory({ page: query, flow: this.flowId }).then(res=>{
         const list = (res.data || []).map(i => i.attributes)
         this.historyData = this.historyData.concat(list)
         this.historyloading = false
-
-        this.execution = this.historyData[0]['_id']
-        if (!res.data?.length) {
+        if(this.historyData.length !== 0){
+          this.execution = this.historyData[0]['_id']
+          if(this.historyData.length < 10){
+            this.historyNomore = true
+          }
+          if (!res.data?.length) {
+            this.historyNomore = true
+          }
+          for(let i=0;i<this.historyData.length;i++){
+            if(this.historyData[i].status == 'running'){
+              this.runids.push(this.historyData[i].runid)
+            }
+          }
+          this.activeDag = this.historyData[0]
+          this.selectedId = this.activeDag._id
+          this.updateStatus()
+        }else{
           this.historyNomore = true
         }
-        for(let i=0;i<this.historyData.length;i++){
-          if(this.historyData[i].status == 'running'){
-            this.runids.push(this.historyData[i].runid)
-          }
-        }
-
-        this.activeDag = this.historyData[0]
-        this.selectedId = this.activeDag._id
-        this.polling()
         this.showFlow = true
       })
     },
@@ -190,21 +228,35 @@ export default {
     },
     polling(){
       if(this.runids.length>0){
+        this.pollingNum++
         this.timer = setTimeout(()=>{
           fetchFlowHistory({runids:this.runids.toString()}).then(res=>{
             let data = (res.data || []).map(i => i.attributes)
+            let hasRunning = false
             for(let i=0;i<this.historyData.length;i++){
+              if(this.historyData[i].status == 'running'){
+                hasRunning = true
+              }
               for(let j=0;j<data.length;j++){
                 if(this.historyData[i].runid == data[j].runid){
                   this.historyData[i].status = data[j].status
                 }
               }
             }
-            
-            this.polling()
+            if(hasRunning){
+              this.updateStatus()
+            }
           })
-        },30000)
+        },3000)
       }
+    },
+    updateStatus(){
+      fetchFlowstatus({
+        dagname:this.activeDag.dagname,
+        runid:this.activeDag.runid
+      }).then(res=>{
+        this.polling()
+      })
     }
   },
   beforeDestrioy(){
@@ -244,6 +296,32 @@ export default {
   }
   .right {
     width: 320px;
+  }
+
+  .left-top{
+    position: relative;
+    .legend{
+      position: absolute;
+      padding: 8px;
+      border-radius: 12px;
+      overflow: hidden;
+      width: 155px;
+      background: rgba($color: #ece9e9, $alpha: .7);
+      right: 15px;
+      bottom: 150px;
+      .legend-item{
+        display: flex;
+        padding: 2px 25px;
+        font-size: 12px;
+        align-items: center;
+        .legend-item-color{
+          width: 18px;
+          height: 18px;
+          border-radius: 50%;
+          margin-right: 8px;
+        }
+      }
+    }
   }
 }
 </style>

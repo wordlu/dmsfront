@@ -28,12 +28,15 @@
       <div class="filter-icons">
         <el-tooltip class="item" v-for="(item,index) in restaurants" :key="index" effect="dark" :content="item.name" placement="bottom">
           <el-badge :value="item.hasItem?'已选':''" class="item" type="primary">
-            <span @click="seticons(item)" :key="index" class="icon-item" :style="{'background':item.color}" >
+            <!-- <span @click="seticons(item)" :key="index" class="icon-item" :style="{'background':item.color}" >
               <svg-icon
                 icon-class="scriptListClear_day" 
                 class="scriptListClear_day" 
                 style="width:20px;height:20px"
                 />
+            </span> -->
+            <span @click="seticons(item)" :key="index" class="icon-item" >
+              <img :src="'/'+item.pattern" alt="" style="width:32px;height:32px">
             </span>
           </el-badge>
         </el-tooltip>
@@ -47,7 +50,8 @@ export default {
   props:{
     showFilterContent:Boolean,
     icons:Array,
-    oneClearTag:Object
+    oneClearTag:Object,
+    reAllTags:Number
   },
   data(){
     return{
@@ -57,6 +61,9 @@ export default {
     }
   }, 
   watch:{
+    reAllTags(newVal){
+      this.getIcons()
+    },
     oneClearTag:{
       handler(newVal){
         for(let i=0;i<this.restaurants.length;i++){
@@ -82,7 +89,7 @@ export default {
   },
   methods:{
     getIcons(){
-      this.$api['findAll']('tags',{project:this.$route.params.id}).then(res=>{
+      this.$api['findAll']('tags',{project:this.$route.params.id, category: '算法'}).then(res=>{
         this.icons_all = res.data
         this.$emit('setAllTags',this.icons_all)
         this.setIconsAllStatus()
@@ -274,10 +281,12 @@ export default {
       .icon-item{
         width: 32px;
         height: 32px;
-        display: inline-block;
         border-radius: 8px;
         margin-left: 12px;
-        padding: 6px;
+        // padding: 6px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
         cursor:pointer;
         margin-bottom: 12px;
       }

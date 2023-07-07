@@ -122,35 +122,7 @@ export default {
         this.$emit('showDetail', row)
         // this.$router.push(`/dataShow/sceneView/${this.$route.params.id}`)
       }else if(command === 'delete' || command === 'edit'){
-        const h = this.$createElement;
-      this.$msgbox({
-        title: '联系客服',
-        message: h('p', null, [
-          h('span', { style: 'color: #5A5E72;fontSize: 14px' }, 'The human experience is far larger and richer than just running around and busy to the limit  '),
-          h('span', { style: 'color: #FF7900' }, '000-000 0000')
-        ]),
-        showCancelButton: true,
-        confirmButtonText: '确定',
-        cancelButtonText: '取消',
-        beforeClose: (action, instance, done) => {
-          if (action === 'confirm') {
-            instance.confirmButtonLoading = true;
-            instance.confirmButtonText = '执行中...';
-            setTimeout(() => {
-              done();
-              setTimeout(() => {
-                instance.confirmButtonLoading = false;
-              }, 300);
-            }, 3000);
-          } else {
-            done();
-          }
-        }
-      }).then(action => {
-        
-      }).catch(()=>{
-        
-      })
+        this.$emit("contactDialog")
       }
     },
     toDataInfo(row){
@@ -182,18 +154,19 @@ export default {
     },
     formatter(thistime, fmt) {
       if (!thistime) return '--'
+      const isUTC = thistime.indexOf('Z') > -1 ? 'UTC' : ''
       let $this = new Date(thistime)
       let o = {
-        'M+': $this.getMonth() + 1,
-        'd+': $this.getDate(),
-        'h+': $this.getHours(),
-        'm+': $this.getMinutes(),
-        's+': $this.getSeconds(),
-        'q+': Math.floor(($this.getMonth() + 3) / 3),
-        'S': $this.getMilliseconds()
+        'M+': $this[`get${isUTC}Month`]() + 1,
+        'd+': $this[`get${isUTC}Date`](),
+        'h+': $this[`get${isUTC}Hours`](),
+        'm+': $this[`get${isUTC}Minutes`](),
+        's+': $this[`get${isUTC}Seconds`](),
+        'q+': Math.floor(($this[`get${isUTC}Month`]() + 3) / 3),
+        'S': $this[`get${isUTC}Milliseconds`]()
       }
       if (/(y+)/.test(fmt)) {
-        fmt = fmt.replace(RegExp.$1, ($this.getFullYear() + '').substr(4 - RegExp.$1.length))
+        fmt = fmt.replace(RegExp.$1, ($this[`get${isUTC}FullYear`]() + '').substr(4 - RegExp.$1.length))
       }
       for (var k in o) {
         if (new RegExp('(' + k + ')').test(fmt)) {

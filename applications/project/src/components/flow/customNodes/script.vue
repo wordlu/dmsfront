@@ -16,7 +16,14 @@ const props = defineProps({
 
 <template>
   <div class="flow-icon-script">
-    <svg-icon icon-class="flowScript" class="flowScript" style="width:44px;height:44px"/>
+    
+    <!-- <img :src="data.pattern" alt="" style="width:44px;height:44px" v-if="data.pattern"> -->
+    <!-- <object
+      v-if="data.pattern"
+      :data="data.pattern" 
+      width="44" 
+      height="44"
+    /> -->
   </div>
   <div>
     {{ sourcePosition }}

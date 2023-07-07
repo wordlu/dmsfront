@@ -68,8 +68,8 @@
               </span>
             </li>
 
-            <p v-if="listLoading">加载中...</p>
-            <p v-if="noMore">没有更多了</p>
+            <!-- <p v-if="listLoading">加载中...</p>
+            <p v-if="noMore">没有更多了</p> -->
           </ul>
         </div>
       </span>
@@ -125,7 +125,6 @@ export default {
   },
   methods: {
     load () {
-      console.log('1232121')
       this.loading = true
       this.searchFile()
       // setTimeout(() => {
@@ -149,8 +148,9 @@ export default {
           this.noMore = false
           this.next_token = res.data.next_token
         }
-        
-        this.fileList = res.data.children;
+        for(let i=0;i<res.data.children.length;i++){
+          this.fileList.push(res.data.children[i])
+        }
         this.fileInfo = res.data;
         this.filePath = res.data.path;
       })
@@ -173,6 +173,7 @@ export default {
     },
     toDir(item){
       if(item.type == 'dir'){
+        this.fileList = []
         this.input2 = ''
         let options = {
           dir_path:item.path,
@@ -187,7 +188,9 @@ export default {
             this.next_token = res.data.next_token
           }
 
-          this.fileList = res.data.children;
+          for(let i=0;i<res.data.children.length;i++){
+            this.fileList.push(res.data.children[i])
+          }
           this.fileInfo = res.data;
           this.filePath = res.data.path;
         })
@@ -208,6 +211,7 @@ export default {
       }
 
       if(clcikPath !== this.filePath){
+        this.fileList = []
         this.input2 = ''
         let options = {
           dir_path:clcikPath,
@@ -221,7 +225,9 @@ export default {
             this.next_token = res.data.next_token
           }
 
-          this.fileList = res.data.children;
+          for(let i=0;i<res.data.children.length;i++){
+            this.fileList.push(res.data.children[i])
+          }
           this.fileInfo = res.data;
           this.filePath = res.data.path == ''?"/":res.data.path;
         })
@@ -229,6 +235,7 @@ export default {
       
     },
     changeFilePath(){
+      this.fileList = []
       this.input2 = ''
       let options = {
         dir_path:this.filePath,
@@ -243,7 +250,9 @@ export default {
           this.next_token = res.data.next_token
         }
 
-        this.fileList = res.data.children;
+        for(let i=0;i<res.data.children.length;i++){
+          this.fileList.push(res.data.children[i])
+        }
         this.fileInfo = res.data;
         this.filePath = res.data.path == ''?"/":res.data.path;
       })
@@ -260,7 +269,9 @@ export default {
           this.next_token = res.data.next_token
         }
 
-        this.fileList = res.data.children;
+        for(let i=0;i<res.data.children.length;i++){
+          this.fileList.push(res.data.children[i])
+        }
         this.fileInfo = res.data;
         this.filePath = res.data.path == ''?"/":res.data.path;
         this.loading = false;

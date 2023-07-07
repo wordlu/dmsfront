@@ -62,12 +62,13 @@
 						<!-- {{subData.trip_name}} -->
 					</td>
 					<td>状态</td>
-  					<td :style="subData.status_font_color ? ('color: ' + subData.status_font_color) : ''">
+  				<td :style="subData.status_font_color ? ('color: ' + subData.status_font_color) : ''">
 						{{subData.status_display}}
 					</td>
-					<td>时长-小时</td>
+					<td>时长</td>
 					<td class="gray-cell">
-            {{(subData.total_seconds/3600).toFixed(1)}}
+            {{ subData.total_seconds === null ? '' : formattedTime(subData.total_seconds) }}
+            <!-- {{(subData.total_seconds/3600).toFixed(1)}} -->
 					</td>
 				</tr>
         <tr>
@@ -238,7 +239,7 @@
         <el-form :model=" ruleForm "  ref="ruleForm" label-width="140px" class="demo-ruleForm"
             style="width: 600px">
 
-            <el-form-item label="认领时间" >
+            <el-form-item label="认领时间"  v-if="fromList()">
               <el-date-picker
                 v-model="ruleForm.claim_time"
                 type="datetime"
@@ -246,7 +247,7 @@
                 value-format="yyyy-MM-dd HH:mm:ss">
               </el-date-picker>
             </el-form-item>
-            <el-form-item label="结束时间" >
+            <el-form-item label="结束时间"  v-if="fromList()">
               <el-date-picker
                 v-model="ruleForm.current_end_time"
                 type="datetime"
@@ -254,7 +255,7 @@
                 value-format="yyyy-MM-dd HH:mm:ss">
               </el-date-picker>
             </el-form-item>
-            <el-form-item label="负责人">
+            <el-form-item label="负责人"  v-if="fromList()">
                 <el-select
                   v-model=" ruleForm.manager_id "
                   filterable
@@ -283,14 +284,14 @@
                   </el-option>
                 </el-select>
             </el-form-item>
-            <el-form-item label="返工次数" >
+            <el-form-item label="返工次数"  v-if="fromList()">
               <el-input v-model=" ruleForm.rework_nums "></el-input>
             </el-form-item>
-            <el-form-item label="框数" >
+            <el-form-item label="框数"  v-if="fromList()">
               <el-input v-model=" ruleForm.boxes_count "></el-input>
             </el-form-item>
             <!-- 下部 -->
-            <el-form-item label="原始文件短名" >
+            <el-form-item label="原始文件短名"  v-if="fromList()">
               <el-select v-model="ruleForm.file_id">
                   <el-option
                     v-for="item in trip_raw_files"
@@ -301,10 +302,10 @@
                 </el-select>
             </el-form-item>
 
-            <el-form-item label="下发目录" >
+            <el-form-item label="下发目录"  v-if="fromList()">
               <el-input v-model=" ruleForm.issued_dir "></el-input>
             </el-form-item>
-            <el-form-item v-for="(file_item, file_index) in ruleForm.input_files_list" :key="'输入文件' + file_item.id" :label="'输入文件' + (file_index+1) + '-路径'" >
+            <el-form-item v-for="(file_item, file_index) in ruleForm.input_files_list" :key="'输入文件' + file_item.id" :label="'输入文件' + (file_index+1) + '-路径'"   v-if="fromList()">
               <el-col :span="6">
                 <el-select v-model="file_item.zone_id" placeholder="请选择域">
                   <el-option
@@ -318,7 +319,7 @@
               </el-col>
               <el-col :span="18"><el-input v-model="file_item.path" placeholder="请输入文件路径"></el-input></el-col>
             </el-form-item>
-            <el-form-item v-for="(file_item, file_index) in ruleForm.output_files_list" :key="'输出文件' + file_item.id" :label="'输出文件' + (file_index + 1) + '-路径'" >
+            <el-form-item v-for="(file_item, file_index) in ruleForm.output_files_list" :key="'输出文件' + file_item.id" :label="'输出文件' + (file_index + 1) + '-路径'"   v-if="fromList()">
               <el-col :span="6">
                 <el-select v-model="file_item.zone_id" placeholder="请选择域">
                   <el-option
@@ -332,7 +333,7 @@
               </el-col>
               <el-col :span="18"><el-input v-model="file_item.path" placeholder="请输出文件路径"></el-input></el-col>
             </el-form-item>
-            <el-form-item label="Jira链接" >
+            <el-form-item label="Jira链接"  v-if="fromList()">
               <el-input v-model=" ruleForm.jira_link "></el-input>
             </el-form-item>
 
@@ -400,8 +401,31 @@ export default {
 
     this.searchUser()
 
+    this.fromList() //来源
+
+
   },
   methods: {
+    fromList(){
+      return this.$route.query.form=='myList'?false :true
+    },
+    // 秒转化时间
+    formattedTime(seconds) {
+      if (!seconds) {
+        return seconds
+      }
+      seconds = Math.floor(seconds)
+
+      const days = Math.floor(seconds / (24 * 60 * 60));
+      const hours = Math.floor((seconds % (24 * 60 * 60)) / (60 * 60));
+      const minutes = Math.floor((seconds % (60 * 60)) / 60);
+      const remainingSeconds = seconds % 60;
+      if (days >= 1) {
+        return `${days}天 ${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${remainingSeconds.toString().padStart(2, '0')}`;
+      } else {
+        return `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${remainingSeconds.toString().padStart(2, '0')}`;
+      }
+    },
     // 自适应文件大小单位
     formatBytes(file_size, float_len = 2) {
       // file_size单位为kb
@@ -425,16 +449,7 @@ export default {
         // });
       })
     },
-    // modification_child_step(){
-    //   // this.ruleForm.
 
-    //   put_child_step(this.ruleForm).then(res => {
-    //     this.getChildStepFile()
-
-    //   }).catch(err => {
-    //     console.log(err)
-    //   })
-    // },
 
     addErr(){
       add_label_error({'child_step_file':this.subData.id}).then(res => {
@@ -482,10 +497,10 @@ export default {
               this.getChildStepFile()
             })
             .catch(err => {
-              this.$message({
-                message: err.error_message,
-                type: 'error'
-              });
+              // this.$message({
+              //   message: err.error_message,
+              //   type: 'error'
+              // });
 
               console.log(err);
               // this.getList()

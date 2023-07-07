@@ -3,7 +3,9 @@
     <!-- 头部 -->
     <div class="header">
       <div class="title">
-        <div class="Grey-Background-box"></div>
+        <div class="Grey-Background-box">
+          <img src="/icon/default/数据集首页图标.svg" style="width: 40px;height: 40px;" alt="">
+        </div>
         <span class="title-name">数据集</span>
         <span class="title-num">共计{{ totalNum }}项</span>
       </div>
@@ -54,6 +56,7 @@ import filterTags from '@/components/flow/dataSet/filterTags.vue'
 import tags from './tags.vue'
 import tableList from './tableList.vue'
 import { ElMessage } from 'element-plus'
+import jsCookie from 'js-cookie'
 
 const { proxy } = getCurrentInstance()
 const route = useRoute()
@@ -84,14 +87,21 @@ function getList() {
   const query = {
     limit: 10,
     offset: (curPage.value - 1) * 10,
-    project: route.params.id
+    project: jsCookie.get('projectId'),
+    sort:'-created'
   }
   if (selIcons.value.length > 0) {
     query.tags = selIcons.value.join(',')
   }
   if (searchText.value) {
-    query.name = searchText.value
+    // query.name = searchText.value
+
+    query.fuzzyMatch = [
+      'name',searchText.value
+    ]
   }
+
+  
   proxy.$api['findAll']('datasets', query).then(res=>{
     dataList.value = dataList.value.concat(res.data)
     curPage.value++

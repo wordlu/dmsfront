@@ -8,7 +8,7 @@
         <tr>
 					<td>批次</td>
 					<td>
-            <el-select filterable v-model="parameterData.data_batches_id"  style="width:160px" @change="parameterData.step_key = ''">
+            <el-select filterable v-model="parameterData.data_batches_id"  style="width:160px" @change="parameterData.step_key = '';expands = []">
               <!-- <el-option label="全部" value=""></el-option> -->
             <el-option v-for="item in databatchesData_batches" :label="item.id+(item.name?('-'+item.name):'')" :value="item.id" :key="item.id"></el-option>
           </el-select>
@@ -57,81 +57,96 @@
       </div>
       <!-- :expand-row-keys="expands" -->
       <el-table
-      :row-style="getRowStyle"
-      border
-      lazy
-      :load="load"
-      ref="singleTable"
-      row-key="row_key_id"
-      :tree-props="{children: 'children', hasChildren: 'hasChildren'}"
-      :data="databatchesData_trip"
-      style="width: 100%">
-      <el-table-column
-        label="id"
-        width="180">
+        :row-style="getRowStyle"
+        border
+        lazy
+        :load="load"
+        ref="singleTable"
+        row-key="row_key_id"
+        :tree-props="{children: 'children', hasChildren: 'hasChildren'}"
+        :data="databatchesData_trip"
+        style="width: 100%"
 
 
-          <template slot-scope="scope" >
 
-            <span  v-if="scope.row.ischildren" @click="goDetail(scope.row.id)"><el-button type="text">文件ID-{{ scope.row.id }} </el-button></span>
+        >
+        <el-table-column
+          label="文件ID"
+          width="180">
 
-            <span v-else @click="goTripDetail(scope.row)"><el-button type="text">tripID-{{ scope.row.id }}{{scope.row.status_display}}</el-button></span>
-          </template>
 
+            <template slot-scope="scope" >
 
-      </el-table-column>
-      <el-table-column prop="project_number" label="文件短名" width="120" align="center">
-          <template slot-scope="scope"  v-if="scope.row.ischildren">
-              <span v-for="(item, index) in scope.row.name">
-                <span v-if="item.type == 'h'" style="color: red;">{{ item.word }}</span>
-                <span v-else>{{ item.word }}</span>
+              <span  v-if="scope.row.ischildren" @click="goDetail(scope.row.id)"><el-button type="text">{{ scope.row.id }} </el-button></span>
+
+              <span v-else @click="goTripDetail(scope.row)"><el-button type="text">tripID-{{ scope.row.id }}</el-button>{{`     `}}
+                <!-- <span :style="`color:${(scope.row || {}).status_font_color};`"> {{scope.row.status_display}}</span> -->
+
+                <span v-if="scope.row.status == 'Created'" style="color: blue;">{{scope.row.status_display}}</span>
+                <span v-if="scope.row.status == 'Processing'" style="color: orange;">{{scope.row.status_display}}</span>
+                <span v-if="scope.row.status == 'Finished'" style="color: green">{{scope.row.status_display}}</span>
+                <span v-if="scope.row.status == 'Error'" style="color: red;">{{scope.row.status_display}}</span>
+                <span v-if="scope.row.status == 'Canceled'" style="color: gray;">{{scope.row.status_display}}</span>
+                <span v-if="scope.row.statuss == 'Refuse'" style="color: gray;">{{scope.row.status_display}}</span>
+
               </span>
-              <div><span v-if="!scope.row.is_exists" style="color: red;">丢失</span></div>
-              <div><span v-if="scope.row.delete_time" style="color: red;">已删除</span></div>
-          </template>
+
+            </template>
+
+
         </el-table-column>
+        <el-table-column prop="project_number" label="文件短名" width="120" align="center">
+            <template slot-scope="scope"  v-if="scope.row.ischildren">
+                <span v-for="(item, index) in scope.row.name">
+                  <span v-if="item.type == 'h'" style="color: red;">{{ item.word }}</span>
+                  <span v-else>{{ item.word }}</span>
+                </span>
+                <div><span v-if="!scope.row.is_exists" style="color: red;">丢失</span></div>
+                <div><span v-if="scope.row.delete_time" style="color: red;">已删除</span></div>
+            </template>
+          </el-table-column>
 
-        <el-table-column prop="project_number" label="信息汇总" width="130" header-align="center">
-          <template slot-scope="scope"  v-if="scope.row.ischildren">
-            时长：{{ scope.row.duration_seconds === null ? '' : formattedTime(scope.row.duration_seconds) }}
-            <br />
-            帧数：{{ scope.row.frames }}
-            <br />
-            下发：
-            {{  scope.row.issued_date }}
-          </template>
-        </el-table-column>
+          <el-table-column prop="project_number" label="信息汇总" width="130" header-align="center">
+            <template slot-scope="scope"  v-if="scope.row.ischildren">
+              时长：{{ scope.row.duration_seconds === null ? '' : formattedTime(scope.row.duration_seconds) }}
+              <br />
+              帧数：{{ scope.row.frames }}
+              <br />
+              下发：
+              {{  scope.row.issued_date }}
+            </template>
+          </el-table-column>
 
-        <el-table-column :label="tripStepName" header-align="center">
+          <el-table-column :label="tripStepName" header-align="center">
 
-              <el-table-column v-for="item in databSubStepList" v-if="column_filter[item.key+'_'+item.value]"  :label="item.display" :key="item.value" :column-key="item.key" width="150" header-align="center">
-                <template slot-scope="scope" v-if="scope.row.ischildren">
-                  <span  v-if="(scope.row.child_step[item.value] || {}).id">
-                    姓名：{{ (scope.row.child_step[item.value] || {}).manager_name }} {{ formattedTime((scope.row.child_step[item.value] || {}).total_work_seconds) }}<br>
-                  <span v-if="content_fiftter.status">状态：{{ (scope.row.child_step[item.value] || {}).status_display}}<br></span>
-                  <span v-if="content_fiftter.err">错误：
-                    <span v-for="(item, index) in (scope.row.child_step[item.value] || {}).label_error">
-                      <el-link  @click="goDetail_ErrorDetai(item)">{{ item.error_type_display ? item.error_type_display : '无' }}</el-link>&nbsp;
+                <el-table-column v-for="item in databSubStepList" v-if="column_filter[item.key+'_'+item.value]"  :label="item.display" :key="item.value" :column-key="item.key" width="150" header-align="center">
+                  <template slot-scope="scope" v-if="scope.row.ischildren">
+                    <span  v-if="(scope.row.child_step[item.value] || {}).id">
+                      姓名：{{ (scope.row.child_step[item.value] || {}).manager_name }} {{ formattedTime((scope.row.child_step[item.value] || {}).total_work_seconds) }}<br>
+                    <span v-if="content_fiftter.status" >状态：<span :style="`color:${(scope.row.child_step[item.value] || {}).status_font_color};`">{{ (scope.row.child_step[item.value] || {}).status_display}}</span><br></span>
+                    <span v-if="content_fiftter.err">错误：
+                      <span v-for="(item, index) in (scope.row.child_step[item.value] || {}).label_error">
+                        <el-link  style="text-decoration: underline; color: blue;" @click="goDetail_ErrorDetai(item)">{{ item.error_type_display ? item.error_type_display : '无' }}</el-link>&nbsp;
+                      </span>
+                      <br/>
                     </span>
-                    <br/>
-                  </span>
-                  <span v-if="content_fiftter.other">
+                    <span v-if="content_fiftter.other">
 
-                    Jira：<span v-if="(scope.row.child_step[item.value] || {}).jira_link">
-                        <el-link style="text-decoration: underline; color: blue;" :href="scope.row.child_step[item.value].jira_link" target="_blank">{{ scope.row.child_step[item.value].jira_name }}</el-link>
-                      </span><br/>
+                      Jira：<span v-if="(scope.row.child_step[item.value] || {}).jira_link">
+                          <el-link  style="text-decoration: underline; color: blue;" :href="scope.row.child_step[item.value].jira_link" target="_blank">{{ scope.row.child_step[item.value].jira_name }}</el-link>
+                        </span><br/>
 
-                    输出：{{ (scope.row.child_step[item.value] || {}).output_file }}<br>
-                  </span>
-                  <el-button type="text" icon="el-icon-edit" @click="goDetail((scope.row.child_step[item.value] || {}).id)"></el-button>
-                  </span>
+                      输出：{{ (scope.row.child_step[item.value] || {}).output_file }}<br>
+                    </span>
+                    <el-button type="text" icon="el-icon-edit" @click="goDetail((scope.row.child_step[item.value] || {}).id)"></el-button>
+                    </span>
 
 
-                </template>
-            </el-table-column>
-        </el-table-column>
+                  </template>
+              </el-table-column>
+          </el-table-column>
 
-    </el-table>
+      </el-table>
     </el-card>
 
 
@@ -179,6 +194,7 @@ export default {
   data() {
     return {
       expands: [],//当前展开子任务的父任务
+      maps: new Map(),  // 用来记录每个层级懒加载函数的参数
       //筛选
       parameterData:{
         data_batches_id:'',//批次ID
@@ -194,10 +210,6 @@ export default {
       databStepList:[],
       databatchesData_batches:[],
       databatchesData_trip:[],
-
-
-
-
       // 编辑模块
       createTask: {
         dialogVisible: false,//新建
@@ -214,25 +226,18 @@ export default {
       //   // "jira_link": "https://liangdao.atlassian.net/jira/software/projects/DLMC/boards/45?selectedIssue=DLMC-12906&text=LJ19537_20230421_013555_76-85"
       // },
       user_options:[],
-
-
       // timer: null,
       // counter: 0,
       // set_trip_id: '',
       data: [],
       databatches_detail: {},
       customersData:[],
-
-
       tripDetail_data:{},
-
       ruleForm:{
         customer:'',
         batches:'',
         step_key:''
-
       },
-
       stepTable_data:{},
       content_fiftter:{
         status:true,
@@ -313,8 +318,9 @@ export default {
     // this.getList()
   },
   methods: {
+
     getRowStyle(row) {
-     console.log(row,'getRowStyle');
+    // console.log(row,'getRowStyle');
     // 根据行数据判断是否应用特定样式
     if (row.row.hasChildren) {
       return { background: 'yellow'};
@@ -334,7 +340,21 @@ export default {
     },
 
     // 懒加载 针对打开子任务
+
+    //
+
+    //
     load(tree, treeNode, resolve) {
+
+      console.log(tree.row_key_id,this.expands,'----id');
+      if (tree.row_key_id) {
+        this.maps.set(tree.row_key_id, { tree, treeNode, resolve }) //存储
+        this.expands.push(tree.row_key_id)
+        this.expands = [...new Set(this.expands)];
+
+
+      }
+
       console.log(tree,'zzz');
 
       // getFileList
@@ -455,10 +475,6 @@ export default {
     getRowClassName({ row }) {
       return row.delete_time ? 'deleted-row' : '';
     },
-    getCellStyle({ row, column, rowIndex, columnIndex }) {
-      // console.log('row,column', row, column, rowIndex, columnIndex);
-      return row.child_step[column.columnKey]? `color: ${row.child_step[column.columnKey].status_font_color};` : ''
-    },
     // 秒转化时间
     formattedTime(seconds) {
       if (!seconds) {
@@ -551,7 +567,6 @@ export default {
       // this.$router.push({ path: '/batchDetail/'+row.id })
     },
     handleRadioChange() {
-
       this.subStepConfigData = [];
       this.tripStepName = this.parameterData.step_key;
       this.setStep()
@@ -559,6 +574,23 @@ export default {
 
 
       this.$nextTick(() => {
+        for (var i = 0; i < this.expands.length; i++) {
+          // console.log(this.expands[i]);
+          let row_key_id = this.expands[i]
+          const { tree, treeNode, resolve } = this.maps.get(row_key_id)//取出对应的节点数据
+
+          this.$set(this.$refs.singleTable.store.states.lazyTreeNodeMap, row_key_id, []); //将对应节点下的数据清空，从而实现数据的重新加载
+          this.load( tree, treeNode, resolve ) //重新加载子任务数据
+
+        }
+
+
+        // this.expands.forEach(function(row_key_id) {
+        //   console.log(row_key_id);
+        //    // 处理子任务
+        // });
+
+
         this.$refs.singleTable.doLayout();// 解决表格错位
       });
     },
@@ -567,16 +599,6 @@ export default {
       // 修改步骤名字
       this.getKeyObject()
       return
-
-
-
-
-      this.step_data= this.tripDetail_data[this.tripStepKey]; //大步骤信息
-
-
-
-      this.getFileList()
-
     },
 
 

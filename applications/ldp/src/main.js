@@ -49,6 +49,9 @@ import actions from './actions/actions'
 import VueClipboard from 'vue-clipboard2'
 Vue.use(VueClipboard)
 
+// import VueClipboards from 'vue-clipboard2'
+// Vue.use(VueClipboards);
+
 
 // import singleSpaVue from "single-spa-vue";
 

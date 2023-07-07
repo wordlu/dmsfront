@@ -5,7 +5,6 @@
         <div class='sk-child sk-double-bounce-1'></div>
         <div class='sk-child sk-double-bounce-2'></div>
       </div>
-      123
     </section>
     
   </div>

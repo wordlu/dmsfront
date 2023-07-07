@@ -9,7 +9,7 @@
         <span>算法</span>
       </div>
       <div class="btn-add">
-        <el-button @click="addScript" type="primary" icon="el-icon-plus">新增算法</el-button>、
+        <el-button @click="addScript" type="primary" icon="el-icon-plus">新增算法</el-button>
         <!-- <el-button type="info" icon="el-icon-plus" @click="clickAdd">新增算法</el-button> -->
       </div>
     </div>
@@ -18,7 +18,7 @@
     <div class="search">
       <div class="search-input">
         <el-input
-          placeholder="搜索数据集"
+          placeholder="搜索算法名称"
           prefix-icon="el-icon-search"
           style="height:40px;width:320px"
           clearable
@@ -34,12 +34,12 @@
         @setAllTags="setAllTags"
         @reFilter="reFilter"
         @setShowFilterContent="setShowFilterContent" />
-      <tagsVue :icons="search.icons" @clearTag="clearTag"/>
+      <tagsVue style="height: 32px;margin-top: 4px;" :icons="search.icons" @clearTag="clearTag"/>
     </div>
 
     <!-- 列表 -->
     <div class="table_list">
-      <scriptTable :iconsall="iconsall" :search="search" />
+      <scriptTable :iconsall="iconsall" :search="search" @contactDialog="addScript"/>
     </div>
   </div>
 </template>
@@ -48,6 +48,7 @@
 import tagsVue from '@/components/tags/tags.vue'
 import filterTagsVue from '@/components/tags/filterTags.vue'
 import scriptTable from '@/components/script/table.vue'
+import { contactMessageBox } from "@/utils/messageBox"
 
 export default {
   components:{
@@ -80,35 +81,7 @@ export default {
     },
     addScript(){
       const h = this.$createElement;
-      this.$msgbox({
-        title: '联系客服',
-        message: h('p', null, [
-          h('span', { style: 'color: #5A5E72;fontSize: 14px' }, 'The human experience is far larger and richer than just running around and busy to the limit  '),
-          h('span', { style: 'color: #FF7900' }, '000-000 0000')
-        ]),
-        showCancelButton: true,
-        confirmButtonText: '确定',
-        cancelButtonText: '取消',
-        beforeClose: (action, instance, done) => {
-          if (action === 'confirm') {
-            done();
-            instance.confirmButtonLoading = true;
-            instance.confirmButtonText = '执行中...';
-            setTimeout(() => {
-              done();
-              setTimeout(() => {
-                instance.confirmButtonLoading = false;
-              });
-            });
-          } else {
-            done();
-          }
-        }
-      }).then(action => {
-        
-      }).catch(()=>{
-        
-      })
+      contactMessageBox(h, (err) => console.log(err))
     }
   }
 }

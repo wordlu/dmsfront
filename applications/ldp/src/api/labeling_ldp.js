@@ -598,3 +598,14 @@ export function trip_step_edit(data){
   })
 }
 
+// 上传错误图片
+export function upload_error_image(error_id, img_file) {
+  const formData = new FormData();
+  formData.append('file', img_file);
+  return request({
+    url: `/upload/ld_labeling/img/${error_id}/label_error/`,
+    method: 'POST',
+    data: formData,
+    headers: { 'Content-type': 'multipart/form-data'}
+  })
+}
