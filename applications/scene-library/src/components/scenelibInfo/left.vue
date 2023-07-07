@@ -38,7 +38,8 @@
       
       <tagsVue :icons="icons" style="margin:29px 0px"/>
     </div>
-    <el-dialog v-model="dialogTableVisible" title="title" :before-close="handleClose">
+    <el-dialog v-model="dialogTableVisible" :title="$route.params.id" 
+      :before-close="handleClose" :width="1000" :height="484" :modal="false">
       <d3MosaicChart />
     </el-dialog>
   </div>
@@ -116,6 +117,22 @@ function opentimeLineModalBox() {
   width: 280px;
   padding: 24px 0px;
   margin-right: 24px;
+  .el-dialog {
+    --el-dialog-bg-color: rgba(29,29,31,0.52);
+    backdrop-filter: saturate(180%) blur(20px);
+    .el-dialog__title {
+      color: #fff;
+    }
+    .el-dialog__headerbtn {
+      .el-icon svg {
+        color: #fff;
+      }
+    }
+    .el-dialog__body {
+      padding-top: 0;
+      padding-bottom: 10px;
+    }
+  }
   .dataInfo{
     .dataName{
       /* Header/text-2xl/CN-Medium */
