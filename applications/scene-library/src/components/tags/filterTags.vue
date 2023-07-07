@@ -63,11 +63,25 @@ export default {
   },
   methods:{
     getIcons(){
-      this.icons_all = this.$filter.tags
-      this.$emit('setAllTags',this.icons_all)
-      this.restaurants = JSON.parse(JSON.stringify(this.icons_all))
+      this.$api['findAll']('tags',{project:this.$route.params.id, category: '算法'}).then(res=>{
+        this.icons_all = res.data
+        this.$emit('setAllTags',this.icons_all)
+        this.setIconsAllStatus()
+        this.restaurants = JSON.parse(JSON.stringify(this.icons_all))
+      })
     },
-    
+    setIconsAllStatus(){
+      let arr = this.icons.filter((item)=>{
+        return item.hasItem == true
+      })
+      for(let i=0;i<arr.length;i++){
+        for(let j=0;j<this.icons_all.length;j++){
+          if(arr[i].hasItem && this.icons_all[j].name == arr[i].name ){
+            this.$set(this.icons_all[j],'hasItem',true)
+          }
+        }
+      }
+    },
     reFilter(){
       this.input=''
       this.$emit('reFilter')

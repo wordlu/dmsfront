@@ -9,8 +9,8 @@
       <div class="params-list">
         <div class="params-item" v-for="( val , key, index) in data.params" :key="index">
           <div>
-            <p class="params-item-key">{{ key }}</p>
-            <p class="params-item-val">{{ data.params[key] == ''?'无':data.params[key] }}</p>
+            <p class="params-item-key">{{ val.title }}</p>
+            <p class="params-item-val">{{ val.value == ''?'无':val.value }}</p>
           </div>
         </div>
       </div>

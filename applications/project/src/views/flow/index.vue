@@ -1,6 +1,6 @@
 <template>
   <div id="flow">
-    <flowView  @setClickNode="getClickNode"/>
+    <flowView :execution="execution" :isRuning="isRuning" :pollingNum="pollingNum" @setClickNode="getClickNode" :clickNodeId="clickNodeId" :clickDataSetName="clickDataSetName"/>
     <params :execParams="execParams" :isRuning="isRuning" @run="updateParams" @stop="stopRuning" />
     <dataSet v-if="showDataSet" @handler="setDataSet" />
   </div>
@@ -8,10 +8,12 @@
 
 <script>
 import params from '@/components/flow/params.vue'
-import { fetchFlowExecute, updateFlowExecute, stopFlowExecute } from '@/api/flow'
+import { fetchFlowExecute , updateFlowExecute , stopFlowExecute , fetchFlowHistory , fetchFlowstatus } from '@/api/flow'
 import flowView from '@/components/flow/flowView.vue';
 import jsCookie from 'js-cookie';
 import dataSet from '@/components/flow/dataSet/index.vue'
+
+import { ElMessageBox } from 'element-plus'
 
 export default {
   components: {
@@ -24,6 +26,13 @@ export default {
       execParams: {},
       isRuning: false, // 是否在运行中
       showDataSet: false, // 是否显示选择数据集组件
+      clickNodeId: null,
+      clickDataSetName: null,
+      clickDataSetId: null,
+      activeRunId:null,
+      pollingNum:0,
+      dagName:null,
+      execution:''
     }
   },
   created() {
@@ -31,14 +40,15 @@ export default {
   },
   methods: {
     async getClickNode(info,node){
-      console.log('点击数据',info,node)
       if (node.type === 'inputCustom') {
+        console.log(node.id,'node-id')
+        this.clickNodeId = node.id
         this.showDataSet = true
       }
     },
     // 获取参数模板
     getParams() {
-      this.flowId = this.$route.params.id
+      this.flowId = jsCookie.get('flowId')
       fetchFlowExecute({ flow: this.flowId, get_parameters: 1 }).then(res=> {
         this.execParams = res.data
       })
@@ -46,32 +56,75 @@ export default {
     // 选择数据集弹窗点击取消/确定
     setDataSet(isSave, dataSet) {
       if (!isSave) { // 取消
-        this.showDataSet = false
+        this.showDataSet = false;
       } else {
-        console.log(dataSet)
-        this.showDataSet = false
+        this.clickDataSetName = dataSet.name;
+        this.clickDataSetId = dataSet.id;
+        this.showDataSet = false;
       }
     },
     // 点击运行,更新算法参数
     updateParams(params) {
-      const postData = {
-        flow: this.flowId,
-        owner: jsCookie.get('account'),
-        parameters: params,
-        input_node_datasets: [{'node': 'xxxx', 'dataset': 'awe'}]
-      }
-      updateFlowExecute(postData).then(res => {
-        this.runResult = res.data.attributes || {}
-        if (this.runResult.runid) {
-          this.isRuning = true
+      if(this.clickDataSetId){
+        const postData = {
+          flow: this.flowId,
+          owner: jsCookie.get('account'),
+          parameters: params,
+          input_node_datasets: [{'node': this.clickNodeId, 'dataset': this.clickDataSetId}],
         }
-      })
+        updateFlowExecute(postData).then(res => {
+          this.runResult = res.data.attributes || {}
+          if (this.runResult.runid) {
+            this.isRuning = true
+            this.activeRunId = res.data.attributes.runid
+            this.dagName = res.data.attributes.dagname
+            this.execution = res.data.id
+            this.updateStatus()
+          }
+        })
+      }else{
+        ElMessageBox.alert('未指定数据集', '操作提示', { confirmButtonText: 'OK' })
+      }
     },
     // 点击停止运行
     stopRuning() {
       const { runid, dagname } = this.runResult
       stopFlowExecute({ runid, dagname, state: "failed"}).then(res => {
         this.isRuning = false
+      })
+    },
+    polling(){
+      if(this.activeRunId){
+        this.pollingNum++;
+        this.timer = setTimeout(()=>{
+          fetchFlowHistory({runids:this.activeRunId}).then(res=>{
+            let data = (res.data || []).map(i => i.attributes)
+            if(data[0].status == 'failed'){
+              ElMessageBox.confirm('运行失败，请前往历史界面查看具体详情', 'Warning', { confirmButtonText: '前往历史记录',cancelButtonText: '取消',type: 'warning' }).then(() => {
+                this.$router.push(`/project/projectFlowHistory/${jsCookie.get('flowId')}`)
+              }).catch(() => {})
+              this.isRuning = false
+            }else if(data[0].status == 'success'){
+              ElMessageBox.confirm('运行成功，请前往历史界面查看具体详情', 'Success', { confirmButtonText: '前往历史记录',cancelButtonText: '取消',type: 'success' }).then(() => {
+                this.$router.push(`/project/projectFlowHistory/${jsCookie.get('flowId')}`)
+              }).catch(() => {})
+              this.isRuning = false
+              this.activeRunId = null
+              this.dagName = null
+              this.execution = ''
+            }else{
+              this.updateStatus()
+            }
+          })
+        },3000)
+      }
+    },
+    updateStatus(){
+      fetchFlowstatus({
+        dagname:this.dagName,
+        runid:this.activeRunId
+      }).then(res=>{
+        this.polling()
       })
     }
   }
@@ -83,6 +136,5 @@ export default {
   position: relative;
   background-color: #f3f4f7;
   height: 100%;
-  
 }
 </style>

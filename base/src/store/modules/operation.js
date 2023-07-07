@@ -313,7 +313,7 @@ const actions = {
     })
   },
   //获取前端配置
-    getConfigure({ commit, dispatch }){
+  getConfigure({ commit, dispatch }){
     return new Promise(async (resolve,reject) => {
       axios('/front_end_configure/').then(res=>{
         commit('SET_WEB_CONFIGURE', res.data)

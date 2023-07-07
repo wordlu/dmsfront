@@ -39,7 +39,7 @@
 
 import tagTable from '@/components/tagTable/index.vue'
 import { h, ref } from 'vue'
-import { ElMessageBox, ElSwitch } from 'element-plus'
+import { contactMessageBox } from "@/utils/messageBox"
 
 export default {
   components:{
@@ -62,34 +62,7 @@ export default {
   },
   methods:{
     openAddDataDom(){
-      ElMessageBox({
-        title: '联系客服',
-        message: h('p', null, [
-          h('span', { style: 'color: #5A5E72;fontSize: 14px' }, 'The human experience is far larger and richer than just running around and busy to the limit  '),
-          h('span', { style: 'color: #FF7900' }, '000-000 0000')
-        ]),
-        showCancelButton: true,
-        confirmButtonText: '确定',
-        cancelButtonText: '取消',
-        beforeClose: (action, instance, done) => {
-          if (action === 'confirm') {
-            // instance.confirmButtonLoading = true;
-            // instance.confirmButtonText = '执行中...';
-            // setTimeout(() => {
-              done();
-            //   setTimeout(() => {
-            //     instance.confirmButtonLoading = false;
-            //   }, 300);
-            // }, 300);
-          } else {
-            done();
-          }
-        }
-      }).then(action => {
-        
-      }).catch(()=>{
-        
-      })
+      contactMessageBox((err)=>{console.log(err)})
     },
     closeAddDataDom(){
       this.reList ++;

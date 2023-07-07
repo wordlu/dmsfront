@@ -54,6 +54,26 @@ export default {
     }
   }, 
   watch:{
+    icons:{
+      handler(newVal){
+        for(let i=0;i<this.restaurants.length;i++){
+          for(let j=0;j<newVal.length;j++){
+            if(this.restaurants[i].name == newVal[j].name){
+              this.$set(this.restaurants[i],'hasItem',true)
+            }
+          }
+        }
+
+        for(let i=0;i<this.icons_all.length;i++){
+          for(let j=0;j<newVal.length;j++){
+            if(this.icons_all[i].name == newVal[j].name){
+              this.$set(this.icons_all[i],'hasItem',true)
+            }
+          }
+        }
+      },
+      deep: true
+    },
     reAllTags(newVal){
       this.getIcons()
     },
@@ -82,7 +102,7 @@ export default {
   },
   methods:{
     getIcons(){
-      this.$api['findAll']('tags',{project:this.$route.params.id, category: '行为交互,环境,道路,车辆'}).then(res=>{
+      this.$api['findAll']('tags',{project:this.$route.params.id, category: '环境,道路,车辆,trip'}).then(res=>{
         this.icons_all = res.data
         this.$emit('setAllTags',this.icons_all)
         this.setIconsAllStatus()
@@ -150,7 +170,6 @@ export default {
     },
     querySearchAsync(queryString, cb) {
       var restaurants = JSON.parse(JSON.stringify(this.icons_all));
-
       restaurants.forEach(item => {
         item.value = item.name
       });
@@ -161,7 +180,7 @@ export default {
     },
     createStateFilter(queryString) {
       return (state) => {
-        return (state.name.toLowerCase().indexOf(queryString.toLowerCase()) === 0);
+        return (state.name.toLowerCase().indexOf(queryString.toLowerCase()) >= 0);
       };
     },
     handleSelect(item) {

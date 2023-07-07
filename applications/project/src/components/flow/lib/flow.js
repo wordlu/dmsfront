@@ -1,7 +1,5 @@
 import { MarkerType, Position } from '@vue-flow/core'
 
-
-
 const LineType = {
   marker_type_arrow:MarkerType.Arrow,
   position_right:Position.Right,

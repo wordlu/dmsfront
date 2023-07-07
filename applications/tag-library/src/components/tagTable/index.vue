@@ -35,7 +35,6 @@
         </template>
       </el-table-column>
       <el-table-column
-        prop="name"
         label="操作"
         width="50px">
         <template>

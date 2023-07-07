@@ -100,19 +100,22 @@ export default {
       }
       return ''
     },
+    
     formatter(thistime, fmt) {
+      if (!thistime) return '--'
+      const isUTC = thistime.indexOf('Z') > -1 ? 'UTC' : ''
       let $this = new Date(thistime)
       let o = {
-        'M+': $this.getMonth() + 1,
-        'd+': $this.getDate(),
-        'h+': $this.getHours(),
-        'm+': $this.getMinutes(),
-        's+': $this.getSeconds(),
-        'q+': Math.floor(($this.getMonth() + 3) / 3),
-        'S': $this.getMilliseconds()
+        'M+': $this[`get${isUTC}Month`]() + 1,
+        'd+': $this[`get${isUTC}Date`](),
+        'h+': $this[`get${isUTC}Hours`](),
+        'm+': $this[`get${isUTC}Minutes`](),
+        's+': $this[`get${isUTC}Seconds`](),
+        'q+': Math.floor(($this[`get${isUTC}Month`]() + 3) / 3),
+        'S': $this[`get${isUTC}Milliseconds`]()
       }
       if (/(y+)/.test(fmt)) {
-        fmt = fmt.replace(RegExp.$1, ($this.getFullYear() + '').substr(4 - RegExp.$1.length))
+        fmt = fmt.replace(RegExp.$1, ($this[`get${isUTC}FullYear`]() + '').substr(4 - RegExp.$1.length))
       }
       for (var k in o) {
         if (new RegExp('(' + k + ')').test(fmt)) {

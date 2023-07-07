@@ -7,9 +7,9 @@ function setQuery(module,params){
     //设置url
     matrix.forEach((item,index)=>{
       if(index == 0){
-        module+=`?${filterQuery(item[0],item[1])}=${typeof item[1] == 'object'?item[1][1]:item[1]}`
+        module+=`?${filterQuery(item[0],item[1])}=${setValue(item[1],item[0])}`
       }else{
-        module+=`&${filterQuery(item[0],item[1])}=${typeof item[1] == 'object'?item[1][1]:item[1]}`
+        module+=`&${filterQuery(item[0],item[1])}=${setValue(item[1],item[0])}`
       }
     })
   }
@@ -36,6 +36,27 @@ function filterQuery(arg,value){
       return arg;
     }else{
       return `filter[${arg}]`;
+    }
+  }
+}
+
+function setValue(value,item){
+  if(Array.isArray(value)){
+    return value[1]
+  }else{
+    if(isNaN(value) && value.indexOf(',') !== -1){
+      let params = value.split(',')
+      let str;
+      for(let i=0;i<params.length;i++){
+        if(i==0){
+          str=params[i]
+        }else{
+          str+=`&filter[${item}]=${params[i]}`
+        }
+      }
+      return str;
+    }else{
+      return value;
     }
   }
 }

@@ -22,7 +22,6 @@ class ResultModel {
     this.findAll_result["count"] = res._jv.json.meta.pagination?res._jv.json.meta.pagination.count:res._jv.json.meta.count?res._jv.json.meta.count:0;
     this.findAll_result["limit"] = res._jv.json.meta.pagination?res._jv.json.meta.pagination.limit:res._jv.json.meta.limit?res._jv.json.meta.limit:0;
     this.findAll_result["offset"] = res._jv.json.meta.pagination?res._jv.json.meta.pagination.offset:res._jv.json.meta.offset?res._jv.json.meta.offset:0;
-    this.findAll_result["count"]
     return this.findAll_result;
   }
 }

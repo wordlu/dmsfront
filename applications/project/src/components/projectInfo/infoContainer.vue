@@ -408,19 +408,7 @@ export default {
   box-shadow: 0px 8px 16px 0px #00000014;
   background: #0B0C0EBF;
 }
- 
-// .tooltip:after{ 
-// 	content: '';
-// 	position: absolute;
-// 	bottom: 100%;
-// 	left: 20%;
-// 	margin-left: -8px;
-// 	width: 0;
-// 	height: 0;
-// 	border-bottom: 12px solid #fff;
-// 	border-right: 12px solid transparent;
-// 	border-left: 12px solid transparent;
-// }
+
 .infoContainer {
   width: 77%;
   padding-right: 24px;
@@ -485,93 +473,6 @@ export default {
     margin-top: 40px;
     display: flex;
     flex-wrap: wrap;
-
-    .statistics-item {
-      cursor: pointer;
-      position: relative;
-      display: flex;
-      align-items: center;
-      width: 330px;
-      height: 128px;
-      padding: 32px 24px;
-      margin-left: 24px;
-      /* 01 Netural/N020 */
-
-      background: #F9F9FB;
-      /* 01 Netural/N040 */
-
-      border: 1px solid #F3F4F7;
-      /* Light/Depth-Z200 */
-
-      box-shadow: 0px 0px 1px rgba(0, 0, 0, 0.04), 0px 4px 8px rgba(0, 0, 0, 0.08);
-      border-radius: 16px;
-
-      .White-background {
-        position: absolute;
-        left: 64px;
-        top: 8px;
-        width: 258px;
-        height: 112px;
-        /* 01 Netural/N000 */
-
-        background: #FFFFFF;
-        /* Light/Depth-Z100 */
-
-        box-shadow: 0px 0px 1px rgba(0, 0, 0, 0.04), 0px 2px 4px rgba(0, 0, 0, 0.04);
-        border-radius: 12px;
-      }
-
-      // 升级层级
-      .statistics-item-up {
-        position: absolute;
-        left: 24px;
-        top: 32px;
-        display: flex;
-        align-items: center;
-
-        .statistics-project-info {
-          height: 60px;
-          margin-left: 24px;
-
-          .statistics-item-label {
-            text-align: center;
-            font-family: 'Noto Sans SC';
-            font-style: normal;
-            font-weight: 400;
-            font-size: 16px;
-            line-height: 24px;
-            /* identical to box height, or 150% */
-
-
-            /* 01 Netural/N700 */
-
-            color: #2D2F39;
-          }
-
-          .statistics-item-number {
-            /* Header/text-4xl/I-EL-Medium */
-
-            font-family: 'Poppins';
-            font-style: normal;
-            font-weight: 600;
-            font-size: 32px;
-            line-height: 48px;
-            /* identical to box height, or 150% */
-
-
-            /* 01 Netural/N700 */
-
-            color: #2D2F39;
-          }
-        }
-      }
-
-      .projectInfoRight {
-        position: absolute;
-        right: 24px;
-        top: 44px;
-      }
-    }
   }
 
   .charts {
@@ -647,9 +548,185 @@ export default {
   }
 }
 
-@media (max-width:1439px) {
+@media (min-width:1439px) {
   .statistics-item {
-    margin-bottom: 10px;
-    // width: 50px;
+    cursor: pointer;
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 330px;
+    height: 128px;
+    padding: 32px 24px;
+    margin-left: 24px;
+    /* 01 Netural/N020 */
+
+    background: #F9F9FB;
+    /* 01 Netural/N040 */
+
+    border: 1px solid #F3F4F7;
+    /* Light/Depth-Z200 */
+
+    box-shadow: 0px 0px 1px rgba(0, 0, 0, 0.04), 0px 4px 8px rgba(0, 0, 0, 0.08);
+    border-radius: 16px;
+
+    .White-background {
+      position: absolute;
+      left: 64px;
+      top: 8px;
+      width: 258px;
+      height: 112px;
+      /* 01 Netural/N000 */
+
+      background: #FFFFFF;
+      /* Light/Depth-Z100 */
+
+      box-shadow: 0px 0px 1px rgba(0, 0, 0, 0.04), 0px 2px 4px rgba(0, 0, 0, 0.04);
+      border-radius: 12px;
+    }
+
+    // 升级层级
+    .statistics-item-up {
+      position: absolute;
+      left: 24px;
+      top: 32px;
+      display: flex;
+      align-items: center;
+
+      .statistics-project-info {
+        height: 60px;
+        margin-left: 24px;
+
+        .statistics-item-label {
+          text-align: center;
+          font-family: 'Noto Sans SC';
+          font-style: normal;
+          font-weight: 400;
+          font-size: 16px;
+          line-height: 24px;
+          /* identical to box height, or 150% */
+
+
+          /* 01 Netural/N700 */
+
+          color: #2D2F39;
+        }
+
+        .statistics-item-number {
+          /* Header/text-4xl/I-EL-Medium */
+
+          font-family: 'Poppins';
+          font-style: normal;
+          font-weight: 600;
+          font-size: 32px;
+          line-height: 48px;
+          /* identical to box height, or 150% */
+
+
+          /* 01 Netural/N700 */
+
+          color: #2D2F39;
+        }
+      }
+    }
+
+    .projectInfoRight {
+      position: absolute;
+      right: 24px;
+      top: 44px;
+    }
   }
-}</style>
+}
+
+@media (max-width:1439px) {
+  .statistics{
+    justify-content: space-between;
+    margin-left: 24px;
+  }
+  .statistics-item {
+    cursor: pointer;
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: calc((100% - 48px) / 3);
+    height: 128px;
+    padding: 32px 24px;
+    // margin-left: 24px;
+    /* 01 Netural/N020 */
+
+    background: #F9F9FB;
+    /* 01 Netural/N040 */
+
+    border: 1px solid #F3F4F7;
+    /* Light/Depth-Z200 */
+
+    box-shadow: 0px 0px 1px rgba(0, 0, 0, 0.04), 0px 4px 8px rgba(0, 0, 0, 0.08);
+    border-radius: 16px;
+
+    .White-background {
+      position: absolute;
+      left: 64px;
+      top: 8px;
+      width: calc(100% - 74px);
+      height: 112px;
+      /* 01 Netural/N000 */
+
+      background: #FFFFFF;
+      /* Light/Depth-Z100 */
+
+      box-shadow: 0px 0px 1px rgba(0, 0, 0, 0.04), 0px 2px 4px rgba(0, 0, 0, 0.04);
+      border-radius: 12px;
+    }
+
+    // 升级层级
+    .statistics-item-up {
+      position: absolute;
+      left: 24px;
+      top: 32px;
+      display: flex;
+      align-items: center;
+
+      .statistics-project-info {
+        height: 60px;
+        margin-left: 24px;
+
+        .statistics-item-label {
+          text-align: center;
+          font-family: 'Noto Sans SC';
+          font-style: normal;
+          font-weight: 400;
+          font-size: 16px;
+          line-height: 24px;
+          /* identical to box height, or 150% */
+
+
+          /* 01 Netural/N700 */
+
+          color: #2D2F39;
+        }
+
+        .statistics-item-number {
+          /* Header/text-4xl/I-EL-Medium */
+
+          font-family: 'Poppins';
+          font-style: normal;
+          font-weight: 600;
+          font-size: 32px;
+          line-height: 48px;
+          /* identical to box height, or 150% */
+
+
+          /* 01 Netural/N700 */
+
+          color: #2D2F39;
+        }
+      }
+    }
+
+    .projectInfoRight {
+      position: absolute;
+      right: 24px;
+      top: 44px;
+    }
+  }
+}
+</style>

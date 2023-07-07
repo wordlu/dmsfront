@@ -71,6 +71,8 @@ import filterTags from '../tags/filterTags.vue';
 import tags from '../tags/tags.vue';
 import addConnector from './addConnector.vue';
 import fileManager from '@/components/fileManager/fileManager.vue';
+import { contactMessageBox } from "@/utils/messageBox"
+
 export default {
   components:{
     filterTags , tags , addTagsVue , addConnector , fileManager
@@ -162,7 +164,7 @@ export default {
         if(this.connectorconfigs[i].category == this.activeConnectorCategory){
           for(let j=0;j<this.connectorconfigs[i].connectors.length;j++){
             if(this.connectorconfigs[i].connectors[j].id == this.ruleForm.connector){
-              this.fileManagerProps.dialogVisible = true
+              this.fileManagerProps.dialogVisible = true;
               this.fileManagerProps.path = this.connectorconfigs[i].connectors[j].params.path;
               this.fileManagerProps.connector = this.ruleForm.connector;
             }
@@ -284,55 +286,15 @@ export default {
       this.search.icons = []
     },
     openAddtags(){
-      // this.addTagsInnerVisible = true
       const h = this.$createElement;
-      this.$msgbox({
-        title: '联系商务',
-        message: h('p', null, [
-          h('span', { style: 'color: #5A5E72;fontSize: 14px' }, '请联系亮道商务！')
-        ]),
-        showCancelButton: false,
-        confirmButtonText: '确定',
-        cancelButtonText: '取消',
-        beforeClose: (action, instance, done) => {
-          if (action === 'confirm') {
-            done();
-          } else {
-            done();
-          }
-        }
-      }).then(action => {
-        
-      }).catch(()=>{
-        
-      })
+      contactMessageBox(h, (err) => console.log(err))
     },
     closeConnector(){
       this.addConnectorInnerVisible = false
     },
     openAddConnector(){
-      // this.addConnectorInnerVisible = true
       const h = this.$createElement;
-      this.$msgbox({
-        title: '联系商务',
-        message: h('p', null, [
-          h('span', { style: 'color: #5A5E72;fontSize: 14px' }, '请联系亮道商务！')
-        ]),
-        showCancelButton: false,
-        confirmButtonText: '确定',
-        cancelButtonText: '取消',
-        beforeClose: (action, instance, done) => {
-          if (action === 'confirm') {
-            done();
-          } else {
-            done();
-          }
-        }
-      }).then(action => {
-        
-      }).catch(()=>{
-        
-      })
+      contactMessageBox(h, (err) => console.log(err))
     },
     setAddConnectorInnerVisible(){
       this.addConnectorInnerVisible = false
