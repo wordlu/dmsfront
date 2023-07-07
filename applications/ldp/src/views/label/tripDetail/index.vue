@@ -455,7 +455,7 @@
               </el-date-picker>
               {{ getWeekNumber(step_data.actual_delivery_date) }}
             </el-form-item>
-            <el-form-item label="下发根目录" >
+            <el-form-item label="下发根目录"  :rules="[{ required: true, message: '请选择下发根目录', trigger: 'change' }]">
               <el-input v-model="step_data.issued_dir"></el-input>
             </el-form-item>
 
