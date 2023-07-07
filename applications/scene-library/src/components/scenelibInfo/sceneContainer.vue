@@ -12,7 +12,7 @@
 #sceneContainer{
   width: 100%;
   height: calc(100% - 24px);
-  background: #000000;
+  background: #393a34;
   border-radius: 15px;
   position: relative;
   overflow: hidden;
