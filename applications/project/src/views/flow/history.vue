@@ -121,12 +121,11 @@ export default {
   },
   methods: {  
     async getClickNode(info,node){
-      console.log(info.execution_params,this.activeDag.status,'info')
       if(node.type == 'outputCustom'){
         if(this.activeDag.status == 'success'){
           this.$router.push(`/sceneLibrary/sceneLibList/${jsCookie.get('projectId')}`)
         }else if(this.activeDag.status == 'failed'){
-          
+
         }
         return;
       }
