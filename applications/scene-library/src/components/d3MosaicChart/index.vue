@@ -41,6 +41,14 @@ export default {
           }
           return []
         },
+        format(seconds) {
+          let hour = Math.floor(seconds / 3600) >= 10 ? Math.floor(seconds / 3600) : '0' + Math.floor(seconds / 3600);
+          seconds -= 3600 * hour;
+          let min = Math.floor(seconds / 60) >= 10 ? Math.floor(seconds / 60) : '0' + Math.floor(seconds / 60);
+          seconds -= 60 * min;
+          let sec = seconds >= 10 ? seconds : '0' + seconds;
+          return hour + ':' + min + ':' + sec;
+        },
         getData() {
             const data1 = this.dealData()
             const w = 960;
@@ -63,10 +71,6 @@ export default {
             const g_width= w - config.margins.left - config.margins.right //g元素(图表的宽度)
             const g_height= h - config.margins.top - config.margins.bottom //g 元素的高
 
-            // var scaleY = d3.scaleLinear()
-            //     .domain([0, Math.ceil(d3.max(config.ShowGridY, (d) => d)/10)*10])
-            //     .range([g_height, 0])
-
             // y轴
             const scaleY = d3.scaleBand()
                 .domain(data1.map((d) => d.x))
@@ -85,7 +89,6 @@ export default {
             
             const nameArr = data1.map(it => it.x)
             const yArr = Array.from(new Set(nameArr))
-            // const left = g_width/(data1.length/2)
             const top = g_height/(yArr.length*2)
             //画点
             // let points = svg.selectAll('.point')
@@ -115,6 +118,7 @@ export default {
                    .ticks(15) //控制坐标轴上的刻度个数
                   //  .tickSize(10) //控制刻度的大小
                    .tickPadding(5) //设置标签数字与坐标轴的距离
+                   .tickFormat((d) => this.format(d)) 
             //画坐标轴
             svg.append("g")
                 .attr('transform', 'translate('+ config.margins.left +',' + (parseFloat(config.margins.top) + parseFloat(g_height)) + ')')
