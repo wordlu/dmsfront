@@ -455,7 +455,7 @@
               </el-date-picker>
               {{ getWeekNumber(step_data.actual_delivery_date) }}
             </el-form-item>
-            <el-form-item label="下发根目录"  :rules="[{ required: true, message: '请选择下发根目录', trigger: 'change' }]">
+            <el-form-item label="下发根目录" prop="issued_dir"  :rules="[{ required: true, message: '请选择下发根目录', trigger: 'change' }]">
               <el-input v-model="step_data.issued_dir"></el-input>
             </el-form-item>
 
@@ -474,12 +474,12 @@
       <el-dialog title="重读jira" :visible.sync=" createTask.jira " width="650px">
         <el-form :model=" ruleFormJira "  ref="ruleFormJira" label-width="140px" class="demo-ruleForm"
             style="width: 600px">
-            <el-form-item label="子任务" >
+            <el-form-item label="子任务" :rules="[{ required: true, message: '请选择子任务', trigger: 'change' }]">
               <el-select filterable  v-model="ruleFormJira.id">
                 <el-option v-for="item in ruleFormJiraSubstepDetail" :label="item.name_display" :value="item.id"></el-option>
               </el-select>
             </el-form-item>
-            <el-form-item label="Trip总任务URL" >
+            <el-form-item label="Trip总任务URL" :rules="[{ required: true, message: '请输入Trip总任务UR', trigger: 'change' }]">
               <el-input v-model=" ruleFormJira.jira_link "></el-input>
             </el-form-item>
 
@@ -498,13 +498,13 @@
         <el-form-item label="文件数:">
           {{ patchEdit.ids.length }}
         </el-form-item>
-        <el-form-item label="子任务:">
+        <el-form-item label="子任务:"  :rules="[{ required: true, message: '请选择子任务', trigger: 'change' }]">
           <el-select filterable v-model="patchEdit.child_step" @change="get_child_step_status();patchEdit.status = ''">
             <el-option v-for="item in subStepConfigData" :label="item.name_display"
               :value="item.id"></el-option>
           </el-select>
         </el-form-item>
-        <el-form-item label="新状态:">
+        <el-form-item label="新状态:"  :rules="[{ required: true, message: '请选择状态', trigger: 'change' }]">
           <el-select filterable v-model="patchEdit.status">
             <el-option v-for="(value, key) in get_child_step_status_list" :label="value.name"
               :value="key"></el-option>

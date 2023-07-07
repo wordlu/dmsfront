@@ -219,27 +219,27 @@
     <!-- 认领 dialog -->
     <el-dialog title="认领新任务" :visible.sync="createTask.dialogVisible" width="650px">
       <el-form :model="ruleForm" ref="ruleForm" label-width="140px" class="demo-ruleForm" style="width: 600px">
-        <el-form-item label="批次">
+        <el-form-item label="批次"  :rules="[{ required: true, message: '请选择分包公司', trigger: 'change' }]">
           <el-select style="width:400px" filterable v-model="ruleForm.data_batches"
             @change="ruleForm.step_key = ''; ruleForm.child_step_key = ''; claimable_stepslist()">
             <el-option v-for="item in claimableData.batchesList" :label="item.name ? item.id + '-' + item.name : item.id"
               :key="item.id" :value="item.id"> </el-option>
           </el-select>
         </el-form-item>
-        <el-form-item label="大步骤">
+        <el-form-item label="大步骤"  :rules="[{ required: true, message: '请选择分包公司', trigger: 'change' }]">
           <el-select filterable v-model="ruleForm.step_key"
             @change="ruleForm.child_step_key = ''; claimable_substepList()">
             <el-option v-for="item in claimableData.stepList" :label="item.display" :value="item.value"
               :key="item.value"></el-option>
           </el-select>
         </el-form-item>
-        <el-form-item label="小步骤">
+        <el-form-item label="小步骤"  :rules="[{ required: true, message: '请选择分包公司', trigger: 'change' }]">
           <el-select filterable v-model="ruleForm.child_step_key" @change="claimable_TaskDetail()">
             <el-option v-for="item in claimableData.subStepList" :label="item.display" :value="item.value"
               :key="item.value"></el-option>
           </el-select>
         </el-form-item>
-        <el-form-item label="认领类型">
+        <el-form-item label="认领类型" >
           <el-select filterable v-model="ruleForm.claim_type">
             <el-option label="文件" value="file"></el-option>
             <el-option label="trip" value="trip"></el-option>
@@ -301,7 +301,7 @@
               </el-select> -->
         </el-form-item>
 
-        <el-form-item label="状态:">
+        <el-form-item label="状态:"  :rules="[{ required: true, message: '请选择状态', trigger: 'change' }]">
           <el-select filterable v-model="batchEditing.status">
             <el-option v-for="item in batchEditData.child_step_key_status" :label="item.display"
               :value="item.value"></el-option>
