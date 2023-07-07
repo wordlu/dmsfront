@@ -38,9 +38,9 @@
       
       <tagsVue :icons="icons" style="margin:29px 0px"/>
     </div>
-    <el-dialog v-model="dialogTableVisible" :title="$route.params.id" 
+    <el-dialog v-model="dialogTableVisible" :title="sceneInfo.dataset" 
       :before-close="handleClose" :width="1000" :height="484" :modal="false">
-      <d3MosaicChart />
+      <d3MosaicChart :sceneInfo="sceneInfo"/>
     </el-dialog>
   </div>
 </template>
