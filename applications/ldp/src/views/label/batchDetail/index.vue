@@ -239,11 +239,21 @@
               </span>
               <span v-if="checked2jira">
                 Jira:
-                <el-link :href="scope.row[item.value].jira_link">{{scope.row[item.value].jira_name}}</el-link><br />
+                <el-link style="text-decoration: underline; color: blue;"  :href="scope.row[item.value].jira_link">{{scope.row[item.value].jira_name}}</el-link><br />
                 Error:
                 <span v-for="(Erroritem, index) in (scope.row[item.value].error_list||[])">
-                  {{ Erroritem.error_type ? Erroritem.error_type : '无'}}{{scope.row[item.value].error_list.length > 1 && index < scope.row[item.value].error_list.length-1 ?',':''}}
+                  <el-link  style="text-decoration: underline; color: blue;" @click="goDetail_ErrorDetai(Erroritem)"> {{ Erroritem.error_type ? Erroritem.error_type_display : '无'}}{{scope.row[item.value].error_list.length > 1 && index < scope.row[item.value].error_list.length-1 ?',':''}}</el-link>&nbsp;
+
+
                 </span><br />
+                <!--  -->
+                <!-- <span v-if="content_fiftter.err">错误：
+                      <span v-for="(item, index) in (scope.row.child_step[item.value] || {}).label_error">
+                        <el-link  style="text-decoration: underline; color: blue;" @click="goDetail_ErrorDetai(item)">{{ item.error_type_display ? item.error_type_display : '无' }}</el-link>&nbsp;
+                      </span>
+                      <br/>
+                    </span> -->
+                <!--  -->
               </span>
               <span v-if="checked2status">
                 <el-tag style="color:#FFF" :color="scope.row[item.value].status_backgroud_color||''">
@@ -479,18 +489,18 @@
     <el-dialog title="批量编辑大步骤状态" :visible.sync=" BatchDelivery_edit.dialogVisible " width="650px">
         <el-form :model="update_step_status_ruleForm "  ref="update_step_status_ruleForm" label-width="120px" class="demo-ruleForm"
             style="width: 600px">
-              <el-form-item label="大步骤" >
+              <el-form-item label="大步骤"  :rules="[{ required: true, message: '请选择大步骤', trigger: 'change' }]">
                 <el-select filterable v-model="update_step_status_ruleForm.key" style="width:160px" @change="update_step_status_ruleForm.status='';getStatus(update_step_status_ruleForm.key, step_status_list_for_dialog)">
                   <el-option  v-for="item in batch_trip_configData"  :label="item.display" :value="item.value"></el-option>
                 </el-select>
               </el-form-item>
-              <el-form-item label="状态" >
+              <el-form-item label="状态"  :rules="[{ required: true, message: '请选择状态', trigger: 'change' }]">
                 <el-select filterable v-model="update_step_status_ruleForm.status" style="width:160px" >
                   <el-option  v-for="item in step_status_list_for_dialog"  :label="item.display" :value="item.value"></el-option>
                 </el-select>
               </el-form-item>
 
-              <el-form-item label="状态日期" >
+              <el-form-item label="状态日期"  :rules="[{ required: true, message: '请选择日期', trigger: 'change' }]">
                 <el-date-picker
                   v-model=" update_step_status_ruleForm.status_update "
                   type="date"
@@ -515,13 +525,14 @@
     <el-dialog title="注册Trip" :visible.sync="RegistTrip_edit.dialogVisible" width="650px">
         <el-form :model="regist_trip_ruleForm"  ref="regist_trip_ruleForm" label-width="120px" class="demo-ruleForm"
             style="width: 600px">
-              <el-form-item label="区域" >
+              <el-form-item label="区域"  :rules="[{ required: true, message: '请选择区域', trigger: 'change' }]">
                 <el-select filterable v-model="regist_trip_ruleForm.zone_id" placeholder="请选择区域" style="width:160px">
                   <el-option v-for="item in agent_zones"  :label="item.name" :value="item.id" :key="item.id"></el-option>
                 </el-select>
               </el-form-item>
 
-              <el-form-item label="批次根目录" prop="batches_root_path">
+              <el-form-item label="批次根目录" prop="batches_root_path"  :rules="[{ required: true, message: '请输入批次根目录', trigger: 'change' }]"
+>
                 <el-input v-model="regist_trip_ruleForm.batches_root_path"></el-input>
               </el-form-item>
         </el-form>
@@ -634,9 +645,9 @@ export default {
       },
       //注册trip
       regist_trip_ruleForm: {
-        zone_id: null,
-        data_batches: null,
-        batches_root_path: null
+        zone_id: '',
+        data_batches: '',
+        batches_root_path: ''
       },
 
       istop:true,//上半部分编辑
@@ -706,6 +717,16 @@ export default {
 
   },
   methods: {
+    // 跳转到错误详情页
+    goDetail_ErrorDetai(row) {
+      if (row.id) {
+        // this.$router.push({ name: 'substepDetail', params: { id: row.id } })
+        this.$router.push({ path: '/labelingPlatform/errorDetail/' + row.id });
+      } else {
+        this.$message('id不存在无法进入详情页');
+      }
+
+    },
     // 当前时间
     getTimeValue(){
       const currentDate = new Date();
@@ -763,6 +784,7 @@ export default {
       agent_zone_list().then(res => {
         console.log(res, 'agent_zone_list');
         this.agent_zones = res.results;
+
       }).catch(err => {
         console.log(err)
       })
@@ -917,11 +939,12 @@ export default {
     // 注册trip 按钮
     RegisterTrip() {
       this.regist_trip_ruleForm = {
-        zone_id: null,
-        data_batches: null,
-        batches_root_path: null
+        zone_id: '',
+        data_batches: '',
+        batches_root_path: ''
       }
       this.RegistTrip_edit.dialogVisible = true
+      this.regist_trip_ruleForm.zone_id = this.agent_zones.length>=1?this.agent_zones[0].id:''
     },
     // 批量下发 提交
     BatchDelivery_submitForm(formName) {

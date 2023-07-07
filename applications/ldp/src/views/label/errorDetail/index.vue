@@ -117,14 +117,17 @@
             <el-upload class="upload-demo" drag :headers="headerObj" :on-success="handleUploadSuccess"
               :action='`/upload/ld_labeling/img/${this.$route.params.id}/label_error/`' :show-file-list="false">
               <i class="el-icon-upload"></i>
-              <div class="el-upload__text">将文件拖到此处，或<em>点击上传</em></div>
+              <div class="el-upload__text">
+                将图片拖到此处，或<em>点击上传</em>
+                <br>
+                在页面任意位置粘贴可上传剪切板图片
+              </div>
               <!-- <div class="el-upload__tip" slot="tip">只能上传jpg/png文件，且不超过500kb</div> -->
             </el-upload>
           </td>
-          <td>
-            <!-- 点击此处进行剪切板上传 -->
-            <span>copy</span>
-          </td>
+          <!-- <td>
+            <span>在页面任意位置粘贴可上传剪切板图片</span>
+          </td> -->
         </tr>
 
         <tr>
@@ -223,7 +226,8 @@ import {
   error_detail,
   get_user,
   edit_error_detail,
-  error_status_list
+  error_status_list,
+  upload_error_image
 } from "@/api/labeling_ldp.js";
 export default {
   components: {
@@ -294,26 +298,64 @@ export default {
 
     // 使用 id 进行相应的操作
     this.islocal()
-
-    // document.addEventListener('paste', this.handlePaste);
+    document.addEventListener('paste', this.handlePaste);
   },
   beforeDestroy() {
-    // document.removeEventListener('paste', this.handlePaste);
+    document.removeEventListener('paste', this.handlePaste);
   },
   methods: {
     // 处理粘贴事件
-    // handlePaste(event) {
-    //   alert(111)
-    //   var items = (event.clipboardData || event.originalEvent.clipboardData).items;
-    //   for (var i = 0; i < items.length; i++) {
-    //     if (items[i].type.indexOf('image') !== -1) {
-    //       var file = items[i].getAsFile();
-    //       // 将图片文件添加到文件列表
-    //       this.fileList.push(file);
-    //     }
-    //   }
-    //   console.log(this.fileList);
-    // },
+    handlePaste(event) {
+      var items = (event.clipboardData || event.originalEvent.clipboardData).items;
+      if (!items || items.length === 0) {
+        this.$message({
+          message: '当前浏览器不支持此操作',
+          type: 'error'
+        });
+        return;
+      }
+      let file = null;
+      for (var i = 0; i < items.length; i++) {
+        if (items[i].type.indexOf('image') !== -1) {
+          file = items[i].getAsFile();
+          break
+        }
+      }
+      console.log(file);
+      if (!file) {
+        this.$message({
+          message: '粘贴内容非图片',
+          type: 'error'
+        });
+        return;
+      }
+
+      this.$confirm('此操作将上传剪切板图片, 是否继续?', '提示', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning'
+      }).then(() => {
+
+        upload_error_image(this.$route.params.id, file)
+        .then(res => {
+          console.log('上传成功', res)
+          this.handleUploadSuccess();
+          this.$message({
+            message: '上传成功',
+            type: 'success'
+          });
+        })
+
+      }).catch(() => {
+        this.$message({
+          type: 'info',
+          message: '上传已取消'
+        });
+
+        return
+      });
+
+    },
     islocal() {
       this.islocalhost = window.location.hostname == 'localhost' ? 'http://zhulu.dms.liangdao.ai.10.86.14.200.nip.io' : window.location.origin
       // this.islocalhost =window.location.origin
@@ -370,10 +412,10 @@ export default {
 
             })
             .catch(err => {
-              this.$message({
-                message: err.error_message,
-                type: 'error'
-              });
+              // this.$message({
+              //   message: err.error_message,
+              //   type: 'error'
+              // });
 
               console.log(err);
               // this.getList()
