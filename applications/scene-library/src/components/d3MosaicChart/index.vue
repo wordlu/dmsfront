@@ -11,7 +11,6 @@ export default {
     name: 'HelloWorld',
     data () {
         return {
-            // arr: [1,2,3,4,5]
         }
     },
     props: {
@@ -90,30 +89,7 @@ export default {
             const nameArr = data1.map(it => it.x)
             const yArr = Array.from(new Set(nameArr))
             const top = g_height/(yArr.length*2)
-            //画点
-            // let points = svg.selectAll('.point')
-            //     .data(data);
-            // points.enter()
-            //     .append('circle')
-            //     .classed('point', true)
-            //     .merge(points)
-            //     .attr('transform', 'translate('+ (config.margins.left+left-12.5) +',' + config.margins.top + ')')
-            //     .attr('cx', (d) => scaleX(d.y))
-            //     .attr('cy', (d) => scaleY(d.x))
-            //     .attr('r', 0)
-            //     .attr('fill', (d, i) => {
-            //         if (colorData[d.x]) {
-            //             return colorData[d.x]
-            //         } else {
-            //             const len = Object.keys(colorData);
-            //             const colorVal =  _colors(len.length)
-            //             colorData[d.x] = colorVal
-            //             return colorVal
-            //         }
-            //     })
-            //     .transition().duration(config.animateDuration)
-            //     .attr('r', config.pointSize)
-						
+           
             const axis = d3.axisBottom(scaleX)
                    .ticks(15) //控制坐标轴上的刻度个数
                   //  .tickSize(10) //控制刻度的大小
@@ -131,41 +107,7 @@ export default {
                 .attr('class', 'yAxis')
                 .call(d3.axisLeft(scaleY))
                 .style("color", '#fff')
-            // svg.append("g")
-            //     .attr('transform', 'translate('+ config.margins.left +',' + (parseFloat(config.margins.top) + parseFloat(g_height)) + ')')
-            //     .attr('class', 'xAxis')
-            //     .call(d3.axisBottom(scaleX));
-            // svg.append("g")
-            //     .attr('transform', 'translate('+ config.margins.left +',' + config.margins.top + ')')
-            //     .attr('class', 'yAxis')
-            //     .call(d3.axisLeft(scaleY));
-            //画线
-            // d3.selectAll('.yAxis .tick')
-            //     .each(function(d, i){
-            //         if (config.ShowGridY.indexOf(d) > -1){
-            //             d3.select(this).append('line')
-            //                 .attr('class','grid')
-            //                 .attr('stroke', config.gridColor)
-            //                 .attr('x1', 0)
-            //                 .attr('y1', 0)
-            //                 .attr('x2', g_width)
-            //                 .attr('y2', 0);
-            //         }
-            //     });
-          
-            // d3.selectAll('.xAxis .tick')
-            //     .each(function(d, i){
-            //         if (config.ShowGridX.indexOf(d) > -1){
-            //             d3.select(this).append('line')
-            //                 .attr('class','grid')
-            //                 .attr('stroke', config.gridColor)
-            //                 .attr('x1', 0)
-            //                 .attr('y1', 0)
-            //                 .attr('x2', 0)
-            //                 .attr('y2', -g_height);
-            //         }
-            //     });
-            // parseFloat(top)
+            
             //画柱状图
             let bars = svg.selectAll('.bar')
                 .data(data1);
@@ -192,14 +134,6 @@ export default {
                         return colorVal
                     }
                 })
-                // .attr('fill', (d) => {
-                //     return colorData[d.x]
-                // })
-                // .transition().duration(config.animateDuration)
-                // .attr('width', (d) => {
-                //     debugger
-                //     return g_height - scaleX(d.h)
-                // })
                 .attr('x', (d) => scaleX(d.y))
         }
     }

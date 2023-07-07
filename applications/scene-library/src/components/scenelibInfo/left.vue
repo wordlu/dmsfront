@@ -49,7 +49,7 @@ import { ref } from 'vue'
 import tagsVue from '../tags/tags.vue'
 import d3MosaicChart from "@/components/d3MosaicChart/index.vue"
 
-const dialogTableVisible = ref(true)
+const dialogTableVisible = ref(false)
 
 const props = defineProps({
   sceneInfo: {
@@ -99,8 +99,6 @@ function format(seconds) {
   return hour + ':' + min + ':' + sec;
 }
 
-
-
 function opentimeLineModalBox() {
   if (opentimeLine.value){
     opentimeLine.value = false
@@ -135,15 +133,12 @@ function opentimeLineModalBox() {
   }
   .dataInfo{
     .dataName{
-      /* Header/text-2xl/CN-Medium */
 
       font-family: 'PingFang SC';
       font-style: normal;
       font-weight: 600;
       font-size: 24px;
       line-height: 32px;
-      /* identical to box height, or 133% */
-
 
       /* 01 Netural/N700 */
 
@@ -158,7 +153,6 @@ function opentimeLineModalBox() {
       font-weight: 400;
       font-size: 14px;
       line-height: 22px;
-      /* identical to box height, or 157% */
 
 
       /* 01 Netural/N300 */
@@ -177,7 +171,8 @@ function opentimeLineModalBox() {
       .box{
         position: absolute;
         left: 22px;
-        top: 0;
+        top: -25px;
+        opacity: 0.6;
       }
       .timeLine-backgorund{
         width: 100%;
