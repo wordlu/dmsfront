@@ -118,6 +118,7 @@ function opentimeLineModalBox() {
   .el-dialog {
     --el-dialog-bg-color: rgba(29,29,31,0.52);
     backdrop-filter: saturate(180%) blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
     .el-dialog__title {
       color: #fff;
     }

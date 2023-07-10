@@ -52,6 +52,7 @@ export default {
             const data1 = this.dealData()
             const w = 960;
             const h = 484;
+            const x_scale_num = 15
             const colorData = {}
             const colorsArr = ['#8f00ff', '#00c2ff', '#ced138', '#50bbae', '#ffe380', '#ced138', '#ffbb80', '#ff7900', '#a05412']
             const _colors = d3.scaleOrdinal(colorsArr)
@@ -75,8 +76,10 @@ export default {
                 .domain(data1.map((d) => d.x))
                 .range([g_height, 0])
             // x轴
+            const xMax = d3.max(data1.map((d) => d.y))
+            const ava_xMax = xMax / x_scale_num
             const scaleX = d3.scaleLinear()
-                .domain([0, Math.ceil(d3.max(data1.map((d) => d.y))+40)])
+                .domain([0, Math.ceil(d3.max(data1.map((d) => d.y)) + ava_xMax)])
                 .range([0, g_width])
 
             const svg = d3.select(".svg")
@@ -91,7 +94,7 @@ export default {
             const top = g_height/(yArr.length*2)
            
             const axis = d3.axisBottom(scaleX)
-                   .ticks(15) //控制坐标轴上的刻度个数
+                   .ticks(x_scale_num) //控制坐标轴上的刻度个数
                   //  .tickSize(10) //控制刻度的大小
                    .tickPadding(5) //设置标签数字与坐标轴的距离
                    .tickFormat((d) => this.format(d)) 
@@ -107,6 +110,20 @@ export default {
                 .attr('class', 'yAxis')
                 .call(d3.axisLeft(scaleY))
                 .style("color", '#fff')
+            
+            d3.selectAll('.xAxis .tick')
+                .each(function(d, i){
+                        console.log(d)
+                    // if (config.ShowGridX.indexOf(d) > -1){
+                        d3.select(this).append('line')
+                            .attr('class','grid')
+                            .attr('stroke', config.gridColor)
+                            .attr('x1', 0)
+                            .attr('y1', 0)
+                            .attr('x2', 0)
+                            .attr('y2', -g_height);
+                    // }
+                });
             
             //画柱状图
             let bars = svg.selectAll('.bar')

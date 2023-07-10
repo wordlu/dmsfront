@@ -4,21 +4,29 @@
       :data="tableData"
       stripe>
       <el-table-column
-        width="200"
+        width="300"
         prop="tag"
-        label="标签">
+        label="场景库名称">
         <template #default="scope">
-          {{ filterTags(scope.row.tag).name?filterTags(scope.row.tag).name:'' }}
+          <div class="scene-name">
+            <el-tooltip class="item"  :key="index" effect="dark" :content="filterTags(scope.row.tag) ? filterTags(scope.row.tag).name : '--'" placement="top">
+              <img 
+                class="tag-icon scene-name-tag-icon"
+                :src="`/${$filter.filterTag(scope.row.tag)?.pattern}`" 
+                alt="">
+            </el-tooltip>
+            <span>{{ filterTags(scope.row.tag) ? filterTags(scope.row.tag).name : '--' }}</span>
+          </div>
         </template>
       </el-table-column>
       <el-table-column
         width="200"
         prop="tag"
-        label="标签">
+        label="数据集标签">
         <template #default="scope">
-          <el-tooltip class="item"  :key="index" effect="dark" :content="filterTags(scope.row.tag).name?filterTags(scope.row.tag).name:''" placement="top">
+          <el-tooltip class="item"  :key="index" effect="dark" :content="filterTags(scope.row.tag) ? filterTags(scope.row.tag).name : '--'" placement="top">
             <img 
-              class="tag-icon" 
+              class="tag-icon"
               :src="`/${$filter.filterTag(scope.row.tag)?.pattern}`" 
               alt="">
           </el-tooltip>
@@ -68,8 +76,8 @@
 
     <div class="paging">
       <el-pagination
-        v-model:current-page.sync="currentPage"
-        v-model:page-size="pageSize"
+        :current-page.sync="currentPage"
+        :page-size="pageSize"
         layout="prev, pager, next, jumper"
         size="small"
         :total="total"
@@ -260,11 +268,22 @@ export default {
 </script>
 
 <style lang="scss">
-.dataSet_table{
+.dataSet_table {
   height: 100%;
   padding: 15px 0;
   display: flex;
   flex-direction: column;
+
+  .scene-name {
+    display: flex; 
+    align-items: center;
+
+    .scene-name-tag-icon {
+      width: 24px; 
+      height: 24px; 
+      margin-right: 10px;
+    }
+  }
   .dropdown{
     height: 100%;
     display: flex;
