@@ -151,6 +151,13 @@
               <span v-if="item.type == 'h'" style="color: red;">{{ item.word }}</span>
               <span v-else>{{ item.word }}</span>
             </span>
+
+            <a v-clipboard:copy="this" v-clipboard:success="onCopy" v-clipboard:error="onError" >
+              <i id="copy" ></i>
+              <!-- class="el-icon-document-copy" -->
+            </a> <br />
+            <!-- <button @click="getDataAndCopy">复制</button> -->
+            <i  @click="getDataAndCopy(scope.row)" id="copy" class="el-icon-document-copy"></i>
           </template>
         </el-table-column>
         <el-table-column prop="step_name_display" label="步骤" width="120" align="center">
@@ -212,27 +219,27 @@
     <!-- 认领 dialog -->
     <el-dialog title="认领新任务" :visible.sync="createTask.dialogVisible" width="650px">
       <el-form :model="ruleForm" ref="ruleForm" label-width="140px" class="demo-ruleForm" style="width: 600px">
-        <el-form-item label="批次">
+        <el-form-item label="批次"  :rules="[{ required: true, message: '请选择分包公司', trigger: 'change' }]">
           <el-select style="width:400px" filterable v-model="ruleForm.data_batches"
             @change="ruleForm.step_key = ''; ruleForm.child_step_key = ''; claimable_stepslist()">
             <el-option v-for="item in claimableData.batchesList" :label="item.name ? item.id + '-' + item.name : item.id"
               :key="item.id" :value="item.id"> </el-option>
           </el-select>
         </el-form-item>
-        <el-form-item label="大步骤">
+        <el-form-item label="大步骤"  :rules="[{ required: true, message: '请选择分包公司', trigger: 'change' }]">
           <el-select filterable v-model="ruleForm.step_key"
             @change="ruleForm.child_step_key = ''; claimable_substepList()">
             <el-option v-for="item in claimableData.stepList" :label="item.display" :value="item.value"
               :key="item.value"></el-option>
           </el-select>
         </el-form-item>
-        <el-form-item label="小步骤">
+        <el-form-item label="小步骤"  :rules="[{ required: true, message: '请选择分包公司', trigger: 'change' }]">
           <el-select filterable v-model="ruleForm.child_step_key" @change="claimable_TaskDetail()">
             <el-option v-for="item in claimableData.subStepList" :label="item.display" :value="item.value"
               :key="item.value"></el-option>
           </el-select>
         </el-form-item>
-        <el-form-item label="认领类型">
+        <el-form-item label="认领类型" >
           <el-select filterable v-model="ruleForm.claim_type">
             <el-option label="文件" value="file"></el-option>
             <el-option label="trip" value="trip"></el-option>
@@ -241,34 +248,6 @@
         <el-form-item label="认领人">
           <el-input style="width:200px" disabled v-model="user"></el-input>
         </el-form-item>
-
-        <!-- <el-form-item label="认领数量" id="rlsl">
-                <el-input style="width:200px"  v-model="ruleForm.dir_name_en"></el-input>
-                剩余：
-                <span v-if="ruleForm.claim_type=='file'"> {{pageData.file_nums}}</span>
-                <span v-if="ruleForm.claim_type=='trip'"> {{pageData.trip_nums}}</span>
-              </el-form-item>
-
-              <el-form-item label="交接人" id="jjr">
-                <el-select
-                  v-model=" ruleForm.manager_id "
-                  filterable
-                  remote
-                  placeholder="请输入邮箱"
-                  :remote-method=" searchUser ">
-                  <el-option
-                    v-for="  item   in   user_options  "
-                    :key=" item.id "
-                    :label=" item.name "
-                    :value=" item.id ">
-                  </el-option>
-                </el-select>
-              </el-form-item> -->
-
-
-
-
-
 
         <el-form-item label="认领数量">
           <el-input :disabled="ruleForm.claim_method == 'handover'" style="width:200px"
@@ -322,7 +301,7 @@
               </el-select> -->
         </el-form-item>
 
-        <el-form-item label="状态:">
+        <el-form-item label="状态:"  :rules="[{ required: true, message: '请选择状态', trigger: 'change' }]">
           <el-select filterable v-model="batchEditing.status">
             <el-option v-for="item in batchEditData.child_step_key_status" :label="item.display"
               :value="item.value"></el-option>
@@ -357,9 +336,12 @@ import {
   claimable_tasks,
   claim_task,
   child_step_statuses,
-  my_tasks_child_step_statuses
+  my_tasks_child_step_statuses,
+  child_step_file
 
 } from "@/api/labeling_ldp.js";
+
+import VueClipboard from 'vue-clipboard2';
 export default {
   components: {
     // videoConent,
@@ -559,7 +541,166 @@ export default {
     // this.ruleForm.claim_method = 'number'
 
   },
+  directives: {
+    clipboard: VueClipboard
+  },
   methods: {
+    fallbackCopyTextToClipboard(text) {
+
+      try {
+
+        var textArea = document.createElement('textarea');
+      textArea.value = text;
+      document.body.appendChild(textArea);
+      textArea.select();
+      document.execCommand('copy');
+      console.log('文件路径已经复制');
+      this.$message({
+        message: '文件路径已经复制到剪贴板',
+        type: 'success'
+      })
+      document.body.removeChild(textArea);
+
+      } catch (exceptionVar) {
+        this.$message({
+              message: '复制失败',
+              type: 'error'
+            })
+      } finally {
+
+      }
+
+
+
+
+    },
+    getcopy(){
+
+
+    },
+    getDataAndCopy(row) {
+      let id = row.id
+      let raw_file_short_name = row.raw_file_short_name
+      let step_name_display = row.step_name_display
+      let child_step_name_display = row.child_step_name_display
+
+
+
+      if(!id){
+        this.$message({
+          message: '复制失败',
+          type: 'error'
+        })
+        return
+      }
+      let file_short_name = ''
+
+      // 在这里发起请求获取数据
+      // 假设使用 axios 进行异步请求
+      let params = {
+        'id':id
+      }
+      child_step_file(params)
+      .then(res => {
+
+        for (var element of raw_file_short_name) {
+
+          // console.log(element);
+          file_short_name+=element.word
+        }
+
+
+        let data =
+        `【${step_name_display}】-【${child_step_name_display}】
+        \n原始文件短名：${file_short_name}
+        `
+
+        for (var [index, element] of res.input_files_list.entries()) {
+          data+=` \n输入${index+1}：${element.path}`
+          console.log('Index:', index);
+          console.log('Element:', element);
+        }
+        console.log(data);
+        // return
+
+        // this.handleData(val)
+        //   this.$copyText(this.message).then(function (e) {
+        //     alert('Copied')
+        //   }, function (e) {
+        //     alert('Can not copy')
+        //   })
+
+
+
+        // if (!navigator.clipboard.writeText) {
+        //   console.log('非HTTPS情况下复制');
+        // }
+
+        //
+        try {
+
+          navigator.clipboard.writeText(data)
+          .then(() => {
+            console.log('数据已成功写入剪贴板');
+            this.$message({
+              message: '文件路径已经复制到剪贴板',
+              type: 'success'
+            })
+          })
+          .catch((error) => {
+            this.$message({
+              message: '复制失败',
+              type: 'error'
+            })
+            console.error('写入剪贴板时发生错误:', error);
+          });
+        } catch (exceptionVar) {
+          // this.$message({
+          //     message: '非HTTPS情况下复制',
+          //     type: 'info'
+          //   })
+          console.log('复制失败,可能非HTTPS情况下复制');
+          this.fallbackCopyTextToClipboard(data); //输入框复制模式
+        } finally {
+
+        }
+        //
+
+
+          return
+
+
+
+        this.$clipboard(data)
+          .then(() => {
+            console.log('复制成功');
+            this.$message({
+              message: '复制成功',
+              type: 'success'
+            })
+          })
+          .catch(() => {
+            console.log('复制失败');
+            this.$message({
+              message: '复制失败',
+              type: 'error'
+            })
+          });
+      });
+    },
+    onCopy(e) {  // 复制成功
+      this.$message({
+        message: '复制成功',
+        type: 'success'
+      })
+    },
+    onError(e) { // 复制失败
+      this.$message({
+        message: '复制失败',
+        type: 'error'
+      })
+    },
+
     // 批量修改状态
     edit() {
       if (!(this.multipleSelection.length > 0)) {
@@ -661,10 +802,10 @@ export default {
               // this.getpreject()
             })
             .catch(err => {
-              this.$message({
-                message: err.error_message,
-                type: 'error'
-              });
+              // this.$message({
+              //   message: err.error_message,
+              //   type: 'error'
+              // });
 
               console.log(err);
               // this.getList()
@@ -692,18 +833,7 @@ export default {
       this.createTask.dialogVisible = true
       this.claimable_databatches()
     },
-    // get_statistics_info(){
 
-    //   statistics_info({
-    //   }).then(res => {
-    //     // this.databStepList = res.results
-    //     this.statistics_infoData = res
-    //     console.log(res,'statistics_info')
-
-    //   }).catch(err => {
-    //     console.log(err)
-    //   })
-    // },
     // patchGetSubStepStatus
 
     // 认领
@@ -911,7 +1041,7 @@ export default {
     goDetail_substepDetail(row) {
       if (row.id) {
         // this.$router.push({ name: 'substepDetail', params: { id: row.id } })
-        this.$router.push({ path: '/labelingPlatform/substepDetail/' + row.id });
+        this.$router.push({ path: '/labelingPlatform/substepDetail/' + row.id,query: { form: 'myList' } });
 
       } else {
         this.$message('id不存在无法进入详情页');

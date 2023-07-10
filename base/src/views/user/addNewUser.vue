@@ -121,7 +121,8 @@ export default {
 
               }
 
-                addUsers(this.ruleForm).then(res=>{
+                addUsers(this.ruleForm)
+                .then(res=>{
                     this.addNewUserProps.dialogVisible = false
                     this.$notify({
                         title:  this.$store.getters.language === 'zh'?'成功':'successfully',
@@ -130,26 +131,28 @@ export default {
                     });
                     this.$emit('updateNewList',true)
                 }).catch(err=>{
+                    // 移除重复的提示
                     console.log(err)
-                    if(err.error_message.indexOf(`for key 'account'`) !== -1){
-                        this.$notify({
-                        title: this.$store.getters.language === 'zh'?'警告':'Warning',
-                        message: '登录ID重复',
-                        type: 'warning'
-                        });
-                    }else if(err.error_message.indexOf(`Duplicate entry`) !== -1){
-                        this.$notify({
-                        title: this.$store.getters.language === 'zh'?'警告':'Warning',
-                        message: '该邮箱账户已被注册，可前往列表页查看',
-                        type: 'warning'
-                        });
-                    }else{
-                        this.$notify({
-                        title: this.$store.getters.language === 'zh'?'警告':'Warning',
-                        message: err.error_message,
-                        type: 'warning'
-                        });
-                    }
+                    // if(err.error_message.indexOf(`for key 'account'`) !== -1){
+                    //     this.$notify({
+                    //     title: this.$store.getters.language === 'zh'?'警告':'Warning',
+                    //     message: '登录ID重复',
+                    //     type: 'warning'
+                    //     });
+                    // }else if(err.error_message.indexOf(`Duplicate entry`) !== -1){
+                    //     this.$notify({
+                    //     title: this.$store.getters.language === 'zh'?'警告':'Warning',
+                    //     message: '该邮箱账户已被注册，可前往列表页查看',
+                    //     type: 'warning'
+                    //     });
+                    // }else{
+
+                    //     // this.$notify({
+                    //     //   title: this.$store.getters.language === 'zh'?'警告':'Warning',
+                    //     //   message: err.error_message,
+                    //     //   type: 'warning'
+                    //     // });
+                    // }
 
                 })
             } else {
