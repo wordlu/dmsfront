@@ -20,25 +20,22 @@
         </template>
       </el-table-column>
       <el-table-column
-        width="200"
         prop="tag"
         label="数据集标签">
         <template #default="scope">
-          <el-tooltip class="item"  :key="index" effect="dark" :content="filterTags(scope.row.tag) ? filterTags(scope.row.tag).name : '--'" placement="top">
-            <img 
-              class="tag-icon"
-              :src="`/${$filter.filterTag(scope.row.tag)?.pattern}`" 
-              alt="">
-          </el-tooltip>
+          <div class="tags">
+            <tagsNew :icons="filterTagsArray(scope.row.datasettags)" :hasClear="false" />
+          </div>
         </template>
       </el-table-column>
       <el-table-column
-        width="250"
+        width="300"
         prop="datasetname"
         label="数据集名称">
       </el-table-column>
       <el-table-column
         prop="time"
+        width="400"
         label="时间">
         <template #default="scope">
           <span>{{ formatter(scope.row.startdate, "yyyy-MM-dd hh:mm:ss") }} - {{ formatter(scope.row.enddate, "yyyy-MM-dd hh:mm:ss") }}</span>
@@ -108,12 +105,14 @@ const handleCommand = (command) => {
 }
 </script>
 <script>
-import tags from '@/components/tags/tags.vue'
+// import tags from '@/components/tags/tags.vue'
+import tagsNew from '@/components/tags/tagsNew.vue'
 import { func_scenes } from '@/api/scene'
 
 export default {
   components:{
-    tags
+    // tags,
+    tagsNew
   },
   props:{
     search:Object,
@@ -156,6 +155,18 @@ export default {
     this.getList()
   },
   methods: {
+    filterTagsArray(tags){
+      let tagsArr = []
+      let iconsall = this.iconsall;
+      for(let i=0;i<tags.length;i++){
+        for(let j=0;j<iconsall.length;j++){
+          if(iconsall[j].id == tags[i]){
+            tagsArr.push(iconsall[j])
+          }
+        }
+      }
+      return tagsArr;
+    },  
     filterTags(tag){
       let iconsall = this.iconsall;
       for(let j=0;j<iconsall.length;j++){
@@ -268,6 +279,41 @@ export default {
 </script>
 
 <style lang="scss">
+.tags{
+  display: flex;
+  // justify-content: center;
+  // align-items: center;
+  flex-wrap: wrap;
+  .icon-item{
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-left: 4px;
+    cursor:pointer;
+    height: 32px;
+    margin-bottom: 1.5px;
+    .icon-item-Clearday{
+      // padding: 0px 6px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+    }
+    .clearTag{
+      width: 24px;
+      position: relative;
+      .dataSetListClear{
+        position: absolute;
+        right: 6px;
+        top: 50%;
+        margin-top: -8px;
+      }
+    }
+  }
+  .icon-item-show{
+    border-radius: 8px 24px 24px 8px;
+  }
+}
 .dataSet_table {
   height: 100%;
   padding: 15px 0;
