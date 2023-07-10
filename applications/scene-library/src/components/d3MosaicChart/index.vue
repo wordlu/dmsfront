@@ -59,7 +59,7 @@ export default {
             const config = {
                 margins: {top: 80, left: 80, bottom: 50, right: 80},
                 textColor: 'black',
-                gridColor: 'gray',
+                gridColor: 'rgba(255, 255, 255, 0.8)',
                 ShowGridX: [1, 2, 3, 4, 5, 6, 7 ,8, 9, 10],
                 ShowGridY: [20, 40, 60, 80, 100, 120, 140 ,160, 180, 200],
                 title: '图表',
@@ -110,20 +110,36 @@ export default {
                 .attr('class', 'yAxis')
                 .call(d3.axisLeft(scaleY))
                 .style("color", '#fff')
-            
-            d3.selectAll('.xAxis .tick')
-                .each(function(d, i){
-                        console.log(d)
-                    // if (config.ShowGridX.indexOf(d) > -1){
-                        d3.select(this).append('line')
-                            .attr('class','grid')
-                            .attr('stroke', config.gridColor)
-                            .attr('x1', 0)
-                            .attr('y1', 0)
-                            .attr('x2', 0)
-                            .attr('y2', -g_height);
-                    // }
-                });
+
+            svg.append('line')
+                .attr('class','grid')
+                .attr('stroke', config.gridColor)
+                .attr('x1', scaleX(this.sceneInfo.scene_play_starttime) + config.margins.left)
+                .attr('y1', config.margins.top)
+                .attr('x2', scaleX(this.sceneInfo.scene_play_starttime) + config.margins.left)
+                .attr('y2', g_height + Number(config.margins.top));
+
+            svg.append('line')
+                .attr('class','grid')
+                .attr('stroke', config.gridColor)
+                .attr('x1', scaleX(this.sceneInfo.dataset_play_endtime) + config.margins.left)
+                .attr('y1', config.margins.top)
+                .attr('x2', scaleX(this.sceneInfo.dataset_play_endtime) + config.margins.left)
+                .attr('y2', g_height + Number(config.margins.top));
+
+            // d3.selectAll('.xAxis .tick')
+            //     .each(function(d, i){
+            //             console.log(d)
+            //         // if (config.ShowGridX.indexOf(d) > -1){
+            //             d3.select(this).append('line')
+            //                 .attr('class','grid')
+            //                 .attr('stroke', config.gridColor)
+            //                 .attr('x1', 0)
+            //                 .attr('y1', 0)
+            //                 .attr('x2', 0)
+            //                 .attr('y2', -g_height);
+            //         // }
+            //     });
             
             //画柱状图
             let bars = svg.selectAll('.bar')
