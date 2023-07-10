@@ -353,11 +353,11 @@ export default {
     },
     toPath(item) {
       if (item.label == "数据集") {
-        this.$router.push(`/dataSet/dataSetList/${this.$route.params.id}`)
+        this.$router.push(`/project/dataSetList/${this.$route.params.id}`)
       } else if (item.label == "算法") {
-        this.$router.push(`/script/scriptList/${this.$route.params.id}`)
+        this.$router.push(`/project/scriptList/${this.$route.params.id}`)
       } else if (item.label == "连接器") {
-        this.$router.push(`/connector/connectorList/${this.$route.params.id}`)
+        this.$router.push(`/project/connectorList/${this.$route.params.id}`)
       }
     },
     getprojectInfo(){
