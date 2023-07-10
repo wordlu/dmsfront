@@ -92,7 +92,7 @@ const router = useRouter()
 const handleCommand = (command) => {
   if(command.label){
     // router.push({name:'sceneLibInfo',params:{id:command.id}})
-    window.history.pushState(null,'',`/sceneLibrary/sceneLibInfo/${command.id}`)
+    window.history.pushState(null,'',`/project/sceneLibInfo/${command.id}`)
   }else{
     contactMessageBox((err)=>{console.log(err)})
   }
