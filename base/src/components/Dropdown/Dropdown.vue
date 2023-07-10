@@ -71,7 +71,7 @@ export default {
             }
           ]
         },{
-          name:"App（场景库）",
+          name:"场景库",
           path:`/sceneLibrary/sceneLibList/`,
           iconClass:'/icon/default/场景库首页.svg',
           idType:'projectId',
