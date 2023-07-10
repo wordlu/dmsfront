@@ -25,15 +25,12 @@
         :selectedId="selectedId"
         @setSelectedId="getSelectedId"
         @loadMore="getHistory" />
-
     </div>
   </div>
 </template>
 
 <script setup>
-
 import { nextTick , onUpdated } from 'vue'
-
 onUpdated(()=>{
   nextTick(()=>{
     const resize = document.querySelector('#resize');

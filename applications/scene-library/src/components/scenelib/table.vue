@@ -49,7 +49,7 @@
         width="50">
         <template #default="scope">
           <div class="dropdown">
-            <el-dropdown trigger="click"  @command="handleCommand">
+            <el-dropdown trigger="click" @command="handleCommand">
               <span class="el-dropdown-link">
                 <el-icon class="el-icon--right"><MoreFilled /></el-icon>
               </span>

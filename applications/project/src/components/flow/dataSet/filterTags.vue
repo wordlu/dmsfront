@@ -29,11 +29,12 @@
         <el-tooltip class="item" v-for="(item,index) in icons_all" :key="index" effect="dark" :content="item.name" placement="bottom">
           <el-badge :value="icons.includes(item.id) ? '已选' : '' " class="item" type="primary">
             <span @click="seticons(item)" :key="index" class="icon-item" :style="{'background':item.color}" >
-              <svg-icon
+              <!-- <svg-icon
                 icon-class="dataSetListClear_day" 
                 class="dataSetListClear_day" 
                 style="width:20px;height:20px"
-                />
+                /> -->
+              <img :src="'/'+item.pattern" alt="" style="width:32px;height:32px">
             </span>
           </el-badge>
         </el-tooltip>
@@ -47,6 +48,7 @@ import { ref, getCurrentInstance, onMounted } from 'vue';
 import { Search } from '@element-plus/icons-vue'
 
 import { useRoute } from 'vue-router'
+import jsCookie from 'js-cookie'
 
 const { proxy } = getCurrentInstance()
 const route = useRoute()
@@ -72,7 +74,7 @@ onMounted(() => {
 })
 
 function getIcons(){
-  proxy.$api['findAll']('tags', { project: route.params.id }).then(res=>{
+  proxy.$api['findAll']('tags', { project: jsCookie.get('projectId'), category: '环境,道路,车辆,trip' }).then(res=>{
     emits('setAllTags', res.data)
     icons_all.value = res.data
     // this.$emit('setAllTags',this.icons_all)
