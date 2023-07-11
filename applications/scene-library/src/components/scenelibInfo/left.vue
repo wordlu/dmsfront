@@ -175,11 +175,6 @@ function opentimeLineModalBox() {
 </script>
 
 <style lang="scss">
-.el-icon-devops {
-  background: url('../../icons/svg/download.svg') center no-repeat;
-  font-size: 12px;
-  background-size: cover;
-}
 .el-popper__arrow::before {
   width: 0 !important;
 }

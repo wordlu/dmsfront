@@ -7,7 +7,7 @@
         <div class="params-item" v-for="(val, key, index) in params" :key="key">
           <!-- 分割线 -->
           <p class="split-line"  :class="{'hide': index === 0}"></p>
-          <p class="params-item-name">{{ val.name }}</p>
+          <p class="params-item-name">{{ val.title }}</p>
           <div v-for="(p_val, p_key, p_index) in val.params" :key="p_key" :class="{'pt-4': p_index !== 0}">
             <p class="params-item-key">{{ p_val.title }}</p>
             <el-input class="params-item-key-val" v-model="p_val.value" />
