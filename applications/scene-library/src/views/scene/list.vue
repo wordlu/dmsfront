@@ -24,12 +24,13 @@
           @clear="clearInput"
         />
         <el-date-picker
-          v-model="value1"
+          v-model="startEndDate"
           type="datetimerange"
-          style="width:320px; height: 37px; margin-left: 10px;"
-          range-separator="To"
-          start-placeholder="Start date"
-          end-placeholder="End date"
+          style="width:373px; height: 37px; margin-left: 10px;"
+          range-separator="-"
+          start-placeholder="开始时间"
+          end-placeholder="结束时间"
+          @change="startEndDateChange"
         />
         <div class="vertical"></div>
       </div>
@@ -61,16 +62,27 @@ const { proxy } = getCurrentInstance()
 
 const search = ref({
   input:null,
-  icons:[]
+  icons:[],
+  startEndDate: null
 })
 
 const state = ref('')
+const startEndDate = ref([])
 const searchIcons = ref([])
 const iconsall = ref([])
 const showFilterContent = ref(false)
 const reList = ref(0)
 
 const restaurants = ref([])
+
+const startEndDateChange = (value) => {
+  startEndDate.value = value
+  if (startEndDate.value) {
+    search.value.startEndDate = [Number(value[0].getTime() + '000000'), Number(value[1].getTime() + '000000')]
+  } else {
+    search.value.startEndDate = null
+  }
+}
 
 const querySearch = (queryString, cb) => {
   let params = {

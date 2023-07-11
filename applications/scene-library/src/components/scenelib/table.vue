@@ -192,11 +192,15 @@ export default {
         "filter[created][min]":'2000-01-01 00:00:00'
       }
       // console.log(this.params.tags,'this.params.tags')
-      if(this.params.input){
+      if (this.params.input){
         params['filter[dataset]'] = this.params.input
       }
-      if(this.params.tags){
+      if (this.params.tags){
         params['filter[tag]'] = this.params.tags
+      }
+      if (this.params.startEndDate){
+        params['filter[starttime][min]'] = this.params.startEndDate[0]
+        params['filter[starttime][max]'] = this.params.startEndDate[1]
       }
 
       func_scenes(params).then(res=>{
@@ -222,29 +226,46 @@ export default {
     },
     async getFilterTags(props) {
       let tags;
-      if(props.icons.length > 0){
+      if (props.icons.length > 0){
         tags = props.icons.filter(it => it.category === '行为交互').map(item => item.id).join(',')
         this.params.tags = tags
-      }else{
+      } else{
         delete this.params.tags;
       }
       
-      if(props.input){
+      if (props.input){
         this.params.input = props.input
-      }else{
+      } else{
         delete this.params.input;
       }
 
-      const datasetTags = props.icons.filter(it => it.category !== '行为交互').map(item => item.id).join(',')
-      const dsData = await this.$api['findAll']('datasets',{
-        "offset": 0,
-        "limit": 100,
-        "project": this.$route.params.id,
-        "filter[created][min]": "2000-01-01 00:00:00",
-        "tags": datasetTags
-      })
+      if (props.startEndDate) {
+        this.params.startEndDate = props.startEndDate
+      } else {
+        delete this.params.startEndDate
+      }
 
-      const dsIds = dsData ? dsData.data.map(it => it.id).join(',') : ''
+      const datasetTags = props.icons.filter(it => it.category !== '行为交互').map(item => item.id).join(',')
+
+      let dsIds = '';
+      if (datasetTags) {
+        const dsData = await this.$api['findAll']('datasets',{
+          "offset": 0,
+          "limit": 100,
+          "project": this.$route.params.id,
+          "filter[created][min]": "2000-01-01 00:00:00",
+          "tags": datasetTags
+        })
+        dsIds = dsData ? dsData.data.map(it => it.id).join(',') : ''
+      }
+      if (!dsIds && !this.params.tags) {
+        this.findAll_result["count"] = 0;
+        this.findAll_result["limit"] = 0;
+        this.findAll_result["offset"] = 0;
+        this.tableData = []
+        this.total = 0
+      }
+      //有ds并且有tag
       if (dsIds) {
         if (this.params.input && dsIds.indexOf(this.params.input) === -1) {
           this.params.input = dsIds + ',' + this.params.input
