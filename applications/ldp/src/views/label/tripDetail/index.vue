@@ -373,18 +373,26 @@
             <el-form-item label="目录英文名" >
               <el-input v-model="ruleFormEdit.dir_name_en"></el-input>
             </el-form-item>
-            <el-form-item label="下发根目录" >
+            <el-form-item label="下发根目录" required>
               <el-col :span="8">
-                <el-select v-model="ruleFormEdit.issued_zone" placeholder="请选择域">
-                  <el-option
-                    v-for="item in agent_zones"
-                    :key="item.id"
-                    :label="item.name"
-                    :value="item.id">
-                  </el-option>
-                </el-select>
+                <el-form-item >
+                  <el-select v-model="ruleFormEdit.issued_zone" placeholder="请选择域">
+                    <el-option
+                      v-for="item in agent_zones"
+                      :key="item.id"
+                      :label="item.name"
+                      :value="item.id">
+                    </el-option>
+                  </el-select>
+                </el-form-item>
               </el-col>
-              <el-col :span="16"><el-input v-model="ruleFormEdit.issued_dir" placeholder="请输入文件路径"></el-input></el-col>
+
+              <el-col :span="16">
+                <el-form-item prop="issued_dir" :rules="[{ required: true, message: '请输入下发根目录', trigger: 'blur' }]">
+                  <el-input v-model="ruleFormEdit.issued_dir" placeholder="请输入文件路径"></el-input>
+                </el-form-item>
+
+              </el-col>
             </el-form-item>
 
             <el-form-item label="交付根目录" >
