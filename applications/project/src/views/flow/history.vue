@@ -120,7 +120,7 @@ export default {
     async getClickNode(info,node){
       if(node.type == 'outputCustom'){
         if(this.activeDag.status == 'success'){
-          this.$router.push(`/sceneLibrary/sceneLibList/${jsCookie.get('projectId')}`)
+          this.$router.push(`/project/sceneLibList/${jsCookie.get('projectId')}`)
         }else if(this.activeDag.status == 'failed'){
 
         }
