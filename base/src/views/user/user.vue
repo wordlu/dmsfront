@@ -11,6 +11,7 @@
               <el-col :span="6" :offset="4">
                 <el-form-item :label="'公司名'">
                   <el-select v-model="formInline.company_id" placeholder="" >
+                    <el-option :label="'全部'" value="all"></el-option>
                     <el-option v-for="item in companyListData" :label="item.short_name" :value="item.id"></el-option>
                   </el-select>
                 </el-form-item>
@@ -170,7 +171,8 @@ export default {
       formInline:{
         limit: 100,
         offset: 0,
-        sort:'id-'
+        sort:'id-',
+        company_id:'all'
       },
       total:0,
       multipleSelection: [],
@@ -210,7 +212,14 @@ export default {
       })
     },
     getusersList(){
-      getusers(this.formInline).then(res=>{
+
+      let data = JSON.parse(JSON.stringify(this.formInline))
+      if(this.formInline.company_id =='all'){
+        // data.company_id = undefined
+        delete data.company_id
+      }
+
+      getusers(data).then(res=>{
         console.log(res)
         this.tableData = res.data
         this.total = res.total
