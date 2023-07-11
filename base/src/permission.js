@@ -68,8 +68,8 @@ router.beforeEach(async(to, from, next) => {
         });
       } else {
         try {
-          // await store.dispatch('icons/getIcons')
-          // await store.dispatch('icons/getTags')
+          await store.dispatch('icons/getIcons')
+          await store.dispatch('icons/getTags')
           await store.dispatch('operation/getInfo')
           const systemId = Cookies.get('systemId')
           //获取组件信息
