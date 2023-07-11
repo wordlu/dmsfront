@@ -220,12 +220,10 @@ export default {
         console.log(err)
       })
     },
-    getFilterTags(props) {
-      debugger
+    async getFilterTags(props) {
       let tags;
       if(props.icons.length > 0){
-        tags = props.icons.filter(it => it.category === '算法').map(item => item.id).join(',')
-        console.log(tags,'tags')
+        tags = props.icons.filter(it => it.category === '行为交互').map(item => item.id).join(',')
         this.params.tags = tags
       }else{
         delete this.params.tags;
@@ -236,7 +234,24 @@ export default {
       }else{
         delete this.params.input;
       }
-      
+
+      const datasetTags = props.icons.filter(it => it.category !== '行为交互').map(item => item.id).join(',')
+      const dsData = await this.$api['findAll']('datasets',{
+        "offset": 0,
+        "limit": 100,
+        "project": this.$route.params.id,
+        "filter[created][min]": "2000-01-01 00:00:00",
+        "tags": datasetTags
+      })
+
+      const dsIds = dsData ? dsData.data.map(it => it.id).join(',') : ''
+      if (dsIds) {
+        if (this.params.input && dsIds.indexOf(this.params.input) === -1) {
+          this.params.input = dsIds + ',' + this.params.input
+        } else if (!this.params.input || (this.params.input && dsIds.indexOf(this.params.input) !== -1)) {
+          this.params.input = dsIds
+        }
+      }
       this.getList()
     },
     pageChange() {

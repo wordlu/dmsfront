@@ -107,7 +107,6 @@ const clearInput = ()=>{
 }
 
 function setIcons(tag) {
-  debugger
   const icons = searchIcons.value
   const _index = icons.findIndex(i => i.name === tag.name)
   if (_index > -1) {
