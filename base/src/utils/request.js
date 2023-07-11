@@ -44,17 +44,9 @@ service.interceptors.response.use(
   async(error) => {
     const res = (error.response || {}).data || {};
     const message = res.code ? res.message : error.message;
-    if(res.error_code == 400){
-      MessageBox.alert(res.error_message.indexOf("for key 'email'")!=-1?'该账户邮箱存在重复注册，请联系管理员解决':res.error_message, '登录提示', {
-        confirmButtonText: '确定'
-      });
-    }else if(res.error_code == 409){
-      MessageBox.alert(res.errorMessage == "User exists with same username"?'该用户名已存在':res.error_message, '冲突提示', {
-        confirmButtonText: '确定'
-      });
-    }else{
-      Message.error(res.errorMessage?res.errorMessage:res.error_message)
-    }
+
+
+
 
     if(error == 'Error: Request failed with status code 401'){
       if(Cookies.get('refresh_token')){
@@ -101,7 +93,7 @@ service.interceptors.response.use(
         confirmButtonText: '确定',
         callback: action => {
           store.dispatch('operation/logout').then(() => {
-            
+
             // location.reload()
             // resetTokenExpire = 0
           })
@@ -110,6 +102,16 @@ service.interceptors.response.use(
           }
         }
       });
+    }else if(res.error_code == 400){
+      MessageBox.alert(res.error_message.indexOf("for key 'email'")!=-1?'该账户邮箱存在重复注册，请联系管理员解决':res.error_message, '登录提示', {
+        confirmButtonText: '确定'
+      });
+    }else if(res.error_code == 409){
+      MessageBox.alert(res.errorMessage == "User exists with same username"?'该用户名已存在':res.error_message, '冲突提示', {
+        confirmButtonText: '确定'
+      });
+    }else{
+      // Message.error(res.errorMessage?res.errorMessage:res.error_message)
     }
     // return handleResponseError(res, message);
     return Promise.reject(res,message)
