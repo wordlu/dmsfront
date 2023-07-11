@@ -90,11 +90,6 @@ export default {
       l2Hsow:false
     }
   },
-  watch:{
-    $route(route) {
-      console.log(this.$route,'routerouterouterouteroute')
-    }
-  },
   methods:{
     mousemoveDropdown(e){
       this.isShow = true
