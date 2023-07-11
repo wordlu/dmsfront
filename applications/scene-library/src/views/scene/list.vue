@@ -23,7 +23,14 @@
           @select="handleSelect"
           @clear="clearInput"
         />
-
+        <el-date-picker
+          v-model="value1"
+          type="datetimerange"
+          style="width:320px; height: 37px; margin-left: 10px;"
+          range-separator="To"
+          start-placeholder="Start date"
+          end-placeholder="End date"
+        />
         <div class="vertical"></div>
       </div>
       <!-- 筛选按钮 -->
@@ -100,6 +107,7 @@ const clearInput = ()=>{
 }
 
 function setIcons(tag) {
+  debugger
   const icons = searchIcons.value
   const _index = icons.findIndex(i => i.name === tag.name)
   if (_index > -1) {
@@ -191,9 +199,11 @@ function reFilter() {
     }
 
     .search-input{
-      width: 332px;
+      // width: 332px;
       padding-right: 12px;
       position: relative;
+      display: flex;
+      align-items: center;
       .vertical{
         width: 2px;
         height: 28px;

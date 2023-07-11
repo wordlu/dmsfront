@@ -221,10 +221,10 @@ export default {
       })
     },
     getFilterTags(props) {
+      debugger
       let tags;
       if(props.icons.length > 0){
-        console.log(props.icons,'props.icons')
-        tags = props.icons.map(item => item.id).join(',')
+        tags = props.icons.filter(it => it.category === '算法').map(item => item.id).join(',')
         console.log(tags,'tags')
         this.params.tags = tags
       }else{
