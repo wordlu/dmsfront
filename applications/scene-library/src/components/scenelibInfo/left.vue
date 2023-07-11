@@ -2,7 +2,13 @@
   <div id="scenelibInfo-left">
     <div class="dataInfo">
       <div class="dataName">
-        {{sceneInfo.id}}
+        <el-tooltip class="item"  :key="index" effect="dark" :content="filterTags(sceneInfo.tag) ? filterTags(sceneInfo.tag).name : '--'" placement="top">
+          <img 
+            class="tag-icon scene-name-tag-icon"
+            :src="`/${filterTags(sceneInfo.tag).pattern}`" 
+            alt="">
+        </el-tooltip>
+        <span>{{ filterTags(sceneInfo.tag) ? filterTags(sceneInfo.tag).name : '--' }}</span>
       </div>
       <div class="dataTime">
         <svg-icon icon-class="dateTime" class="dateTime" style="width:15px;height:15px"/>
@@ -36,27 +42,85 @@
 
       </div>
       
-      <tagsVue :icons="icons" style="margin:29px 0px"/>
+      <tagsVue :icons="filterTagsArray(sceneInfo.datasettags)" style="margin:29px 0px"/>
+
+      <div class="chart-imgs"></div>
+
+      <div class="btns">
+        <el-popover :visible="visible" placement="top" :width="224">
+          <div class="btns-popover">
+            <div class="popover-export-btn" @click="OpenDrive_click">
+              <div>OpenDrive</div>
+              <el-icon style="width: 24px; height: 24px;"><Download /></el-icon>
+            </div>
+            <div class="popover-export-btn" @click="Openscenario_click">
+              <div>Openscenario</div>
+              <el-icon style="width: 24px; height: 24px;"><Download /></el-icon>
+            </div>
+          </div>
+          
+          <template #reference>
+            <el-button @click="visible = !visible">导出<el-icon style="width: 24px; height: 24px;"><Download /></el-icon></el-button>
+          </template>
+        </el-popover>
+      </div>
+      
+
     </div>
-    <el-dialog v-model="dialogTableVisible" :title="sceneInfo.dataset" 
+    <el-dialog v-model="dialogTableVisible" :title="sceneInfo.datasetname" 
       :before-close="handleClose" :width="1000" :height="484" :modal="false">
       <d3MosaicChart :sceneInfo="sceneInfo"/>
     </el-dialog>
   </div>
 </template>
 <script setup>
-import { ref } from 'vue'
-import tagsVue from '../tags/tags.vue'
+import { ref, } from 'vue'
+import tagsVue from '../tags/tagsNew.vue'
 import d3MosaicChart from "@/components/d3MosaicChart/index.vue"
+import { Download } from '@element-plus/icons-vue'
+import { contactMessageBox } from "@/utils/messageBox"
+
 
 const dialogTableVisible = ref(false)
+const visible = ref(false)
 
 const props = defineProps({
   sceneInfo: {
     type: Object,
     required: true
-  }
+  },
+  iconsall: Array,
 })
+
+const filterTags = (tag) => {
+  let iconsall = props.iconsall
+  for(let j=0;j<iconsall.length;j++){
+    if(iconsall[j].id == tag){
+      return iconsall[j]
+    }
+  }
+}
+
+const filterTagsArray = (tags) => {
+  let tagsArr = []
+  let iconsall = props.iconsall
+  for(let i=0;i<tags.length;i++){
+    for(let j=0;j<iconsall.length;j++){
+      if(iconsall[j].id == tags[i]){
+        tagsArr.push(iconsall[j])
+      }
+    }
+  }
+  return tagsArr;
+}
+
+const OpenDrive_click = () => {
+  contactMessageBox((err)=>{console.log(err)})
+}
+
+const Openscenario_click = () => {
+  contactMessageBox((err)=>{console.log(err)})
+}
 
 const handleClose = () => {
   opentimeLine.value = false
@@ -111,6 +175,27 @@ function opentimeLineModalBox() {
 </script>
 
 <style lang="scss">
+.el-icon-devops {
+  background: url('../../icons/svg/download.svg') center no-repeat;
+  font-size: 12px;
+  background-size: cover;
+}
+.el-popper__arrow::before {
+  width: 0 !important;
+}
+.btns-popover {
+  display: flex;
+  flex-direction: column;
+  
+  .popover-export-btn {
+    height: 48px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    justify-content: space-between;
+    color: #FF7900;
+  }
+}
 #scenelibInfo-left{
   width: 280px;
   padding: 24px 0px;
@@ -133,17 +218,34 @@ function opentimeLineModalBox() {
     }
   }
   .dataInfo{
-    .dataName{
+    
+    .btns {
+      position: absolute;
+      bottom: 20px;
+      .el-tooltip__trigger {
+        width: 224px;
+        height: 40px;
+        background: #FFF1E5;
+        color: #FF7900;
+        border: none;
+      }
+    }
 
+    .dataName{
       font-family: 'PingFang SC';
       font-style: normal;
       font-weight: 600;
       font-size: 24px;
       line-height: 32px;
-
-      /* 01 Netural/N700 */
-
+      display: flex;
+      align-items: center;
       color: #2D2F39;
+      
+      .scene-name-tag-icon {
+        width: 24px; 
+        height: 24px; 
+        margin-right: 10px;
+      }
     }
     .dataTime{
       margin-top: 4px;
