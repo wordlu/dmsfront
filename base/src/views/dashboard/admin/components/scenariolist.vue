@@ -338,17 +338,17 @@ export default {
         statusVal:'',
       }
       parent_task_param().then(res=>{
-          res.message.forEach(item => {
-            item.hasChildren = true
-            item.children = []
-            item.node = 1
-          });
-          this.tableData = res.message
-          this.total = res.count
-          this.$set(this.tableData)
-        }).catch(err=>{
-          console.log(err)
-        })
+        res.message.forEach(item => {
+          item.hasChildren = true
+          item.children = []
+          item.node = 1
+        });
+        this.tableData = res.message
+        this.total = res.count
+        this.$set(this.tableData)
+      }).catch(err=>{
+        console.log(err)
+      })
     },
     formatter(thistime, fmt) {
       let test = new Date()

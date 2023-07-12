@@ -52,7 +52,8 @@
           <span v-else>{{ scope.row.status }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="任务详情">
+      <el-table-column 
+        label="任务详情">
         <el-table-column
           prop="projectkey"
           label="项目"
@@ -82,7 +83,7 @@
         align="center"
         width="150">
         <template slot-scope="scope">
-          {{ scope.row.date?dateFormat('YYYY-mm-dd',scope.row.date):'' }}
+          {{ scope.row.date?dateFormat('YYYY-mm-dd hh:mm:ss',scope.row.date):'' }}
         </template>
       </el-table-column>
       <el-table-column
@@ -117,7 +118,6 @@
           </span>
           <span v-if="scope.row.hasChildren && listType.name == 'dailyReview'">
             <el-button @click="handleClick(scope.row)" type="text" size="small">查看</el-button>
-
             <!-- 判断是不是审核人 -->
             <span v-if="isEgo(scope.row).isReviewers">
               <!-- 如果是审核人 -->
@@ -126,7 +126,6 @@
                 <!-- 未审核过 -->
                 <el-link type="primary" @click="pass(scope.row)">通过</el-link>
                 <el-link type="primary" @click="noPass(scope.row)">不通过</el-link>
-                
                 <el-tooltip v-if="isEgo(scope.row).isNoPass" class="item" effect="dark" :content="`已被审核员 ${isEgo(scope.row).noPassName.toString()} 置为不通过`" placement="left">
                   <i class="el-icon-warning" style="color:#E6A23C"></i>
                 </el-tooltip>
@@ -337,7 +336,7 @@ export default {
           });
         }
       }).catch(() => {
-               
+        
       });
     },
     noPass(row){

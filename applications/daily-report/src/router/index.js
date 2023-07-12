@@ -12,6 +12,8 @@ import pageerror from '@/views/error-page/401'
 import dailyReview from '@/views/daily/review'
 import dailyList from '@/views/daily/list'
 import dailyStatistics from '@/views/daily/statistics'
+import porjectList from '@/views/projectManage/list'
+import personneList from '@/views/projectManage/personne'
 
 export const constantRoutes = [
   {
@@ -76,6 +78,27 @@ export const constantRoutes = [
         meta: { title: 'dailyReportReview', icon: 'dailyReportReview' }
       }
     ]
+  },
+  {
+    path: '/projectPersonnelManage',
+    component: window.__POWERED_BY_QIANKUN__ ? mainApp : layout,
+    redirect: '/projectPersonnelManage/table',
+    name: 'projectPersonnelManage',
+    meta: { title: 'projectPersonnelManage', icon: 'el-icon-s-help' },
+    children: [
+      {
+        path: 'porjectList',
+        name: 'porjectList',
+        component: porjectList,
+        meta: { title: 'porjectList', icon: 'porjectList' }
+      },
+      {
+        path: 'personneList',
+        name: 'personneList',
+        component: personneList,
+        meta: { title: 'personneList', icon: 'personneList' }
+      }
+    ]
   }
 ]
 
@@ -84,7 +107,6 @@ export const constantRoutes = [
  * the routes that need to be dynamically loaded based on user roles
  */
 export const asyncRoutes = [
-
   // 404 page must be placed at the end !!!
   { path: '*',  redirect: '/404', hidden: true }
 ]
