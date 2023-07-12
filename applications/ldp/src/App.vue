@@ -51,6 +51,8 @@ export default {
 <style>
 html  .my-custom-message-box{
   width: 850px !important;
+  max-height:100vh;
+  overflow:auto;
   /* height: 100vh; */
   /* background: red; */
 }
