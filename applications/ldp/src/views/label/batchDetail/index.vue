@@ -489,18 +489,18 @@
     <el-dialog title="批量编辑大步骤状态" :visible.sync=" BatchDelivery_edit.dialogVisible " width="650px">
         <el-form :model="update_step_status_ruleForm "  ref="update_step_status_ruleForm" label-width="120px" class="demo-ruleForm"
             style="width: 600px">
-              <el-form-item label="大步骤"  :rules="[{ required: true, message: '请选择大步骤', trigger: 'change' }]">
+              <el-form-item label="大步骤"  prop="key" :rules="[{ required: true, message: '请选择大步骤', trigger: 'change' }]">
                 <el-select filterable v-model="update_step_status_ruleForm.key" style="width:160px" @change="update_step_status_ruleForm.status='';getStatus(update_step_status_ruleForm.key, step_status_list_for_dialog)">
                   <el-option  v-for="item in batch_trip_configData"  :label="item.display" :value="item.value"></el-option>
                 </el-select>
               </el-form-item>
-              <el-form-item label="状态"  :rules="[{ required: true, message: '请选择状态', trigger: 'change' }]">
+              <el-form-item label="状态" prop="status" :rules="[{ required: true, message: '请选择状态', trigger: 'change' }]">
                 <el-select filterable v-model="update_step_status_ruleForm.status" style="width:160px" >
                   <el-option  v-for="item in step_status_list_for_dialog"  :label="item.display" :value="item.value"></el-option>
                 </el-select>
               </el-form-item>
 
-              <el-form-item label="状态日期"  :rules="[{ required: true, message: '请选择日期', trigger: 'change' }]">
+              <el-form-item label="状态日期" prop="status_update" :rules="[{ required: true, message: '请选择日期', trigger: 'change' }]">
                 <el-date-picker
                   v-model=" update_step_status_ruleForm.status_update "
                   type="date"
@@ -511,8 +511,6 @@
               </el-form-item>
               <el-checkbox v-model="update_step_status_ruleForm.overwrite">强制覆盖已有的信息</el-checkbox>
               <el-checkbox v-model="update_step_status_ruleForm.ignore_child_step">强制忽略子步骤完成情况检查</el-checkbox>
-
-
         </el-form>
         <!-- 表单结束 -->
         <span slot="footer" class="dialog-footer">
