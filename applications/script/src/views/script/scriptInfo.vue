@@ -21,7 +21,7 @@
           <div class="top">
             <div class="title">算法MD</div>
             <div class="top-l">
-              <div class="md-content" style="height: 200px;" v-html="descriptionMData"></div>
+              <div class="md-content" style="height: 100px;" v-html="descriptionMData"></div>
             </div>
           </div>
           <div class="bottom">
@@ -241,7 +241,7 @@ export default {
     .top {
       display: flex;
       flex-direction: column;
-      height: 260px;
+      height: 160px;
       border-radius: 16px;
       margin-bottom: 24px;
       display: flex;
@@ -293,7 +293,7 @@ export default {
         height: calc(100% - 60px);
         overflow: auto;
         padding: 12px 0;
-
+        min-height: 120px;
         // style="width: 200px; margin-left: 10px; height: 30px;"
         .el-form-item--mini.el-form-item {
           margin-bottom: 0;
