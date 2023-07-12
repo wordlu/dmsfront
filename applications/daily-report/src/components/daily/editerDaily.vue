@@ -1,7 +1,7 @@
 <template>
   <div id="editerDaily">
     <el-dialog
-    title="填写日报"
+      :title="editerDailyProps.title"
       :visible.sync="editerDailyProps.dialogVisible"
       width="70%"
       top="50px"
@@ -32,6 +32,7 @@
               value-format="yyyy-MM-dd"
               placeholder="选择日期"
               @change="changeDate"
+              :readonly="editerDailyProps.type !== 'writeUp'"
               :picker-options="pickerOptions">
             </el-date-picker>
           </el-form-item>
@@ -45,8 +46,7 @@
               :data="tableData"
               style="width: 100%"
               height="600px"
-              :default-sort = "{prop: 'date', order: 'descending'}"
-              >
+              :default-sort = "{prop: 'date', order: 'descending'}">
               <el-table-column
                 type="index"
                 label="序号"
@@ -172,7 +172,7 @@
 
 import { getJiraTasks } from '@/api/dailyReport'
 import Cookies from 'js-cookie'
-
+var monthInfo = []
 export default {
   props:{
     editerDailyProps:Object
@@ -181,14 +181,9 @@ export default {
     return{
       pickerOptions: {
         disabledDate(time) {
-          return time.getTime() > Date.now();
+          return time.getTime() > (Date.now() - 3600 * 1000 * 24);
         },
         shortcuts: [{
-          text: '今天',
-          onClick(picker) {
-            picker.$emit('pick', new Date());
-          }
-        }, {
           text: '昨天',
           onClick(picker) {
             const date = new Date();
@@ -202,7 +197,30 @@ export default {
             date.setTime(date.getTime() - 3600 * 1000 * 24 * 7);
             picker.$emit('pick', date);
           }
-        }]
+        }],
+        // cellClassName:function(time){
+        //   const date = new Date(time.getTime())
+        //   var y = date.getFullYear() // 年份
+        //   var m = date.getMonth() + 1 // 月份，注意：js里的月要加1
+        //   var d = date.getDate() // 日
+
+        //   if(m < 10){
+        //     m = '0'+m
+        //   }
+        //   if(d < 10){
+        //     d = '0'+d
+        //   }
+
+        //   let c_time = y + '-' + m + '-' + d;
+          
+        //   for(let i=0;i<monthInfo.length;i++){
+        //     if(monthInfo[i].date){
+        //       if(monthInfo[i].date.split('T')[0] == c_time){
+        //         return 'complete'
+        //       }
+        //     }
+        //   }
+        // }
       },
       options:{
         limit:10,
@@ -245,13 +263,18 @@ export default {
       this.defaultDate = this.dateFormat('YYYY-mm-dd',this.editerDailyProps.row.date)
       this.ruleForm.date1 = this.dateFormat('YYYY-mm-dd',this.editerDailyProps.row.date)
     }else{
-      this.getNowTime()
+      if(this.editerDailyProps.type == 'write'){
+        this.getNowTime()
+      }else if(this.editerDailyProps.type == 'writeUp'){
+        this.getYesterDayTime()
+      }
     }
     
     this.getList()
     this.ruleForm.region = Cookies.get('account')
     this.ruleForm.department = this.func_reviewers_info.user_department.department
     this.hastodayTask()
+    // this.hasMonthTask()
   },
   methods:{
     dateFormat(fmt, date) {
@@ -278,6 +301,33 @@ export default {
     },
     changeDate(){
       this.hastodayTask()
+    },
+    async hasMonthTask(){
+      let options={
+        'page[limit]':30,
+        'page[offset]':0,
+        "sort":"-updated",
+        "include":"tasks",
+        account:Cookies.get('account')
+      }
+
+      var now = new Date();
+      var year = now.getFullYear(); //得到年份
+      var month = now.getMonth(); //得到月份
+      var date = now.getDate(); //得到日期
+      month = month;
+      month = month.toString().padStart(2, "0");
+      date = date.toString().padStart(2, "0");
+      let defaultDate = `${year}-${month}-${date}`;
+      
+      
+      options['date_min'] = defaultDate
+      options['date_max'] = this.ruleForm.date1
+
+      await this.$api['findAll']('reports',options).then(res=>{
+        console.log(res,'res reports')
+        monthInfo = res.data
+      })
     },
     async hastodayTask(){
       let options={
@@ -311,6 +361,12 @@ export default {
       var defaultDate = `${year}-${month}-${date}`;
       this.defaultDate = defaultDate
       this.ruleForm.date1 = defaultDate
+    },
+    getYesterDayTime() {
+      const date = new Date();
+      date.setTime(date.getTime() - 3600 * 1000 * 24);
+      this.defaultDate = date
+      this.ruleForm.date1 = date
     },
     async submitForm(){
       if(this.tableData.length == 1){
@@ -433,7 +489,7 @@ export default {
         for(let i=0;i<Array.from(new Set(reviewers)).length;i++){
           reviewstatus.push(0)
         }
-        console.log(normaltime,'normaltime')
+        
         if(normaltime <= 8){
           this.$confirm(`正常工时为 ${normaltime} 小时，加班工时为 ${overtime} 小时 是否提交?`, '提示', {
             confirmButtonText: '确定',
@@ -570,7 +626,6 @@ export default {
         this.$api['findAll'](`tasks`,{
           report:this.editerDailyProps.row.id
         }).then(res=>{
-          console.log(res,'需要编辑的数据')
           for(let i=0;i<res.data.length;i++){
             this.tableData.unshift(res.data[i])
           }
@@ -615,6 +670,10 @@ export default {
 </script>
 
 <style lang="scss">
+.complete{
+  background: rgba($color: #67C23A, $alpha: 1);
+  color: azure!important;;
+}
 #editerDaily{
   
   .el-form-item__label{

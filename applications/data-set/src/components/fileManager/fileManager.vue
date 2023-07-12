@@ -106,7 +106,7 @@ export default {
         connector:this.fileManagerProps.connector,
         next_token:''
       },
-      next_token:null,
+      next_token:'',
       noMore:false
     };
   },
