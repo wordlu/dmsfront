@@ -34,7 +34,8 @@ export default {
     isRuning: {
       type: Boolean,
       default: false
-    }
+    },
+    switchClick: Boolean
   },
   data() {
     return {
@@ -45,7 +46,12 @@ export default {
   },
   methods: {
     runClick() {
-      this.$emit('run', this.params)
+      if (this.switchClick) {
+        console.log('可以点击')
+        this.$emit('run', this.params)
+      } else {
+        console.log('不可多次点击')
+      }
     },
     stopClick() {
       this.$emit('stop')

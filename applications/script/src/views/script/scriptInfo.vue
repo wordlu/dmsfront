@@ -27,7 +27,7 @@
           <div class="bottom">
             <div class="title">算法参数</div>
             <div class="main">
-              <el-form :model="scriptInfoParamsKeyValue" ref="ruleForm" size="mini" label-width="0px">
+              <el-form :model="scriptInfoParamsKeyValue" ref="ruleForm" size="mini" label-width="0px" v-if="scriptInfoParamsKeys.length > 0">
                 <el-collapse>
                     <el-collapse-item :name="item.key"  v-for="(item, index) in scriptInfoParamsKeys" :key="item.key+index">
                       <template slot="title">
@@ -47,10 +47,11 @@
                     </el-collapse-item>
                 </el-collapse>
               </el-form>
+              <div class="no-param" v-else>暂无参数</div>
             </div>
           </div>
           <div class="save-btn">
-            <el-button size="mini" type="primary" @click="saveScriptParams">保存</el-button>
+            <el-button size="mini" type="primary" v-if="scriptInfoParamsKeys.length > 0" @click="saveScriptParams">保存</el-button>
           </div>
         </div>
         
@@ -294,6 +295,14 @@ export default {
         overflow: auto;
         padding: 12px 0;
         min-height: 120px;
+
+        .no-param {
+          height: 100%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          color: #5A5E72;
+        }
         // style="width: 200px; margin-left: 10px; height: 30px;"
         .el-form-item--mini.el-form-item {
           margin-bottom: 0;

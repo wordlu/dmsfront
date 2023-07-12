@@ -1,7 +1,7 @@
 <template>
   <div id="flow">
     <flowView :execution="execution" :isStop="isStop" :isRuning="isRuning" :pollingNum="pollingNum" @setClickNode="getClickNode" :clickNodeId="clickNodeId" :clickDataSetName="clickDataSetName"/>
-    <params :execParams="execParams" :isRuning="isRuning" @run="updateParams" @stop="stopRuning" />
+    <params :execParams="execParams" :isRuning="isRuning" @run="updateParams" @stop="stopRuning"  :switchClick="switchClick"/>
     <dataSet v-if="showDataSet" @handler="setDataSet" />
   </div>
 </template>
@@ -37,7 +37,8 @@ export default {
       pollingNum:0,
       dagName:null,
       execution:'',
-      isUnmount:false
+      isUnmount:false,
+      switchClick: true
     }
   },
   created() {
@@ -71,6 +72,7 @@ export default {
     },
     // 点击运行,更新算法参数
     updateParams(params) {
+      this.switchClick = false
       if(this.clickDataSetId){
         const postData = {
           flow: this.flowId,
@@ -83,6 +85,7 @@ export default {
           if (this.runResult.runid) {
             this.isRuning = true
             this.isStop = false
+            this.switchClick = true
             this.activeRunId = res.data.attributes.runid
             this.dagName = res.data.attributes.dagname
             this.execution = res.data.id
@@ -91,6 +94,7 @@ export default {
         })
       }else{
         ElMessageBox.alert('未指定数据集', '操作提示', { confirmButtonText: 'OK' })
+        this.switchClick = true
       }
     },
     // 点击停止运行
