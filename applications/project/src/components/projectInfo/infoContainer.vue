@@ -368,7 +368,7 @@ export default {
       })
     },
     getDataSet() {
-      this.$api['findAll']('datasets', { project: this.$route.params.id }).then(res => {
+      this.$api['findAll']('datasets', { project: this.$route.params.id, "filter[created][min]":'2000-01-01 00:00:00' }).then(res => {
         this.statisticsList[0].Count = res.count
       })
     },

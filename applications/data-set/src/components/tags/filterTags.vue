@@ -124,6 +124,11 @@ export default {
     reFilter(){
       this.input=''
       this.$emit('reFilter')
+      for(let j=0;j<this.icons_all.length;j++){
+        if(this.icons_all[j].hasItem){
+          this.$set(this.icons_all[j],'hasItem',false)
+        }
+      }
       this.restaurants = JSON.parse(JSON.stringify(this.icons_all))
     },
     showAllTags(){
