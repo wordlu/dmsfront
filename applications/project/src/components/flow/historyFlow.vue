@@ -54,7 +54,6 @@ function getFlowAdapter(){
     execution:props.execution
   }).then(res=>{
     let data = res.data.node_adapter;
-    
     nodes_info.value = res.data.nodes_info;
     console.log(data,nodes_info.value,'data')
     for(let i=0;i<data.length;i++){

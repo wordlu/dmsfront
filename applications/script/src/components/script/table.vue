@@ -166,10 +166,10 @@ export default {
                       return gb = gb.toFixed(1)+'GB'
                     }
                 }else{
-                    return mb = mb.toFixed(1)+'MB'
+                  return mb = mb.toFixed(1)+'MB'
                 }
             }else{
-                return kb = kb.toFixed(1)+'KB'
+              return kb = kb.toFixed(1)+'KB'
             }
         }else{
             return '0KB'
@@ -178,7 +178,7 @@ export default {
     handleCommand(command, row) {
       if (command === 'detail') {
         // this.$router.push(`/script/scriptInfo/${row.id}`)
-        this.$router.push({path:`/script/scriptInfo/${row.id}`, query: {projectId: this.$route.params.id} });
+        this.$router.push({path:`/project/scriptInfo/${row.id}`, query: {projectId: this.$route.params.id} });
       } else if(command == '删除'){
         this.$emit('contactDialog')
       }else if(command == '编辑'){

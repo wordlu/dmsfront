@@ -69,7 +69,8 @@
         <el-button size="mini" @click="searchRefresh" icon="el-icon-refresh">重置</el-button>
       </span>
       <span class="from-item" v-if="listType.name == 'dailyList'">
-        <el-button type="primary" size="mini" icon="el-icon-plus" @click="openEditerDaily" plain>新 增</el-button>
+        <el-button type="primary" size="mini" icon="el-icon-edit" @click="openEditerDaily('write')" plain>填 写 日 报</el-button>
+        <el-button type="danger" size="mini" icon="el-icon-edit-outline" @click="openEditerDaily('writeUp')" plain>补 填 日 报</el-button>
       </span>
     </div>
   </div>
@@ -214,8 +215,8 @@ export default {
     searchRefresh(){
       this.searchs = JSON.parse(JSON.stringify(this.searchs_bak))
     },
-    openEditerDaily(){
-      this.$emit('openEditerDaily',true)
+    openEditerDaily(type){
+      this.$emit('openEditerDaily',true,type)
     },
     getNowTime() {
       let now = new Date();
