@@ -831,6 +831,19 @@ export default {
     claimTask() {
       // 编辑  写入数据
       this.createTask.dialogVisible = true
+
+      this.ruleForm={ //认领选中
+        // data_batches:'',//批次ID
+        // step_key:"",//大步骤
+        // child_step_key:"",//小步骤
+        claim_type: "file",
+        claim_method: "number",
+        // claim_number:this.pageData.file_nums?"1":"",
+        claim_number:"1",
+        // handover_id:"",
+      },
+
+
       this.claimable_databatches()
     },
 
