@@ -52,12 +52,15 @@ module.exports = {
     headers: {
       'Access-Control-Allow-Origin': '*'
     },
+//     airflow.ld.10.86.14.200.sslip.io
+// ca.dms.ld.10.86.14.200.sslip.io
+// keycloak.ld.10.86.14.200.sslip.io
     proxy: {
       '/api': {
         //日报管理系统
         // target: 'http://daily-report.dms.liangdao.ai.10.86.14.200.nip.io',
         //数据解决方案
-        target: 'http://ca.dms.10.86.46.254.nip.io',
+        target: 'http://ca.dms.ld.10.86.14.200.sslip.io',
         //zhulu.dms
         // target: "http://zhulu.dms.liangdao.ai.10.86.14.200.nip.io",
         changeOrigin: true,
@@ -67,7 +70,7 @@ module.exports = {
         }
       },
       '/icon': {
-        target: 'http://ca.dms.10.86.46.254.nip.io',
+        target: 'http://ca.dms.ld.10.86.14.200.sslip.io',
         changeOrigin: true,
         ws: true,
         pathRewrite:{
