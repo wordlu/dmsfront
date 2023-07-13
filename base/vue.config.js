@@ -24,7 +24,7 @@ const month = time.getMonth() + 1 < 10 ? "0" + (time.getMonth() + 1) : time.get
 const day = time.getDate() < 10 ? "0" + time.getDate() : time.getDate();
 
 const version = `${year}.${month}${day}.${new Date().getTime()}`
-  // All configuration item explanations can be find in https://cli.vuejs.org/config/
+// All configuration item explanations can be find in https://cli.vuejs.org/config/
 module.exports = {
   /**
    * You will need to set publicPath if you plan to deploy your site under a sub path,
@@ -99,7 +99,7 @@ module.exports = {
         pathRewrite:{
           '^/auth':'/auth'
         }
-      },
+      }
     }
   },
   configureWebpack: {
@@ -141,13 +141,13 @@ module.exports = {
       }
     },
     module: {
-        rules: [
-            {
-                test: /\.mjs$/,
-                include: /node_modules/,
-                type: "javascript/auto"
-            },
-        ]
+      rules: [
+        {
+          test: /\.mjs$/,
+          include: /node_modules/,
+          type: "javascript/auto"
+        },
+      ]
     }
   },
   chainWebpack(config) {

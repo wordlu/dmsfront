@@ -2,73 +2,93 @@
   <div id="projectManage">
     <el-card class="box-card">
       <div class="header">
+        <span class="from-item">
+          <b>项目：</b>
+          <el-select v-model="searchs.projects" filterable placeholder="请选择" size="mini">
+            <el-option
+              v-for="item in projects"
+              :key="item.projectkey"
+              :label="item.projectkey"
+              :value="item.projectkey">
+            </el-option>
+          </el-select>
+        </span>
         <el-button icon="el-icon-plus" @click="addProject" size="mini" type="primary">新建项目</el-button>
       </div>
-      <el-table
-        :data="tableData"
-        border
-        style="width: 100%">
-        <el-table-column
-          fixed
-          prop="projectnumber"
-          label="项目编号"
-          width="180">
-        </el-table-column>
-        <el-table-column
-          prop="shortname"
-          label="项目缩写"
-          width="180">
-        </el-table-column>
-        <el-table-column
-          prop="name"
-          label="项目名称"
-          width="180">
-        </el-table-column>
-        <el-table-column
-          prop="manager"
-          label="项目经理"
-          width="180">
-        </el-table-column>
-        <el-table-column
-          prop="projecttype"
-          label="项目类型"
-          width="180">
-        </el-table-column>
-        <el-table-column
-          prop="status"
-          label="项目状态"
-          width="180">
-        </el-table-column>
-        <el-table-column
-          prop="startdate"
-          label="开始时间"
-          width="150">
-        </el-table-column>
-        <el-table-column
-          prop="enddate"
-          label="结束时间"
-          width="150">
-        </el-table-column>
-        <el-table-column
-          prop="source"
-          label="项目来源"
-          width="300">
-        </el-table-column>
-        <el-table-column
-          prop="department"
-          label="所属部门"
-          width="300">
-        </el-table-column>
-        <el-table-column
-          fixed="right"
-          label="操作"
-          width="100">
-          <template slot-scope="scope">
-            <el-button @click="handleClick(scope.row)" type="text" size="small">查看</el-button>
-            <el-button type="text" size="small">编辑</el-button>
-          </template>
-        </el-table-column>
-      </el-table>
+      <div class="projectList">
+        <el-table
+          :data="tableData"
+          border
+          height="100%"
+          style="width: 100%;">
+          <el-table-column
+            fixed
+            prop="projectnumber"
+            label="项目编号"
+            width="150">
+          </el-table-column>
+          <el-table-column
+            prop="shortname"
+            label="项目缩写"
+            width="150">
+          </el-table-column>
+          <el-table-column
+            prop="name"
+            label="项目名称"
+            width="180">
+          </el-table-column>
+          <el-table-column
+            prop="manager"
+            label="项目经理"
+            width="150">
+          </el-table-column>
+          <el-table-column
+            prop="projecttype"
+            label="项目类型"
+            width="200">
+          </el-table-column>
+          <el-table-column
+            prop="status"
+            label="项目状态"
+            width="120">
+          </el-table-column>
+          <el-table-column
+            prop="source"
+            label="项目来源"
+            width="120">
+          </el-table-column>
+          <el-table-column
+            prop="department"
+            label="所属部门"
+            width="150">
+          </el-table-column>
+          <el-table-column
+            prop="startdate"
+            label="开始时间"
+            width="150">
+            <template slot-scope="scope">
+              {{ dateFormat('YYYY-mm-dd',scope.row.startdate) }}
+            </template>
+          </el-table-column>
+          <el-table-column
+            prop="enddate"
+            label="结束时间"
+            width="150">
+            <template slot-scope="scope">
+              {{ dateFormat('YYYY-mm-dd',scope.row.enddate) }}
+            </template>
+          </el-table-column>
+          <el-table-column
+            fixed="right"
+            label="操作"
+            width="100">
+            <template slot-scope="scope">
+              <el-button type="text" @click="editObject(scope.row)" size="small">编辑</el-button>
+              <el-link type="danger" @click="deleteObject(scope.row)" size="small">删除</el-link>
+            </template>
+          </el-table-column>
+        </el-table>
+      </div>
       <el-pagination
         @size-change="handleSizeChange"
         @current-change="handleCurrentChange"
@@ -79,7 +99,7 @@
         :total="total">
       </el-pagination>
     </el-card>
-    <addProject :addProjectProps="addProjectProps" v-if="addProjectProps.dialogVisible"/>
+    <addProject @reList="reList" :addProjectProps="addProjectProps" v-if="addProjectProps.dialogVisible"/>
   </div>
 </template>
 
@@ -93,7 +113,8 @@ export default {
     return{
       options:{
         limit:15,
-        offset:0
+        offset:0,
+        sort:'-created',
       },
       tableData: [],
       currentPage: 1,
@@ -108,7 +129,36 @@ export default {
     this.getList()
   },
   methods:{
+    editObject(row){
+      this.addProjectProps.row = row
+      this.addProjectProps.type = 'edit'
+      this.addProjectProps.dialogVisible = true;
+    },
+    deleteObject(row){
+      this.$confirm('此操作将永久删除该项目, 是否继续?', '提示', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning'
+      }).then(() => {
+        this.$api['removeitem']('projects',row.id).then(res=>{
+          this.$message({
+            type: 'success',
+            message: '删除成功!'
+          });
+          this.getList()
+        })
+      }).catch(() => {
+        this.$message({
+          type: 'info',
+          message: '已取消删除'
+        });          
+      });
+    },
+    reList(){
+      this.getList()
+    },
     addProject(){
+      this.addProjectProps.type = 'add'
       this.addProjectProps.dialogVisible = true
     },
     getList(){
@@ -163,13 +213,18 @@ export default {
     .el-card__body{
       height: 100%;
       display: flex;
+      overflow: auto;
       flex-direction: column;
-      // #dailyList{
-      //   flex: 1;
-      // }
-
+      .projectList{
+        height: 100%;
+      }
       .header{
         padding-bottom: 10px;
+        .from-item{
+          display: inline-block;
+          margin-right: 15px;
+          padding: 5px 0;
+        }
       }
     }
   }

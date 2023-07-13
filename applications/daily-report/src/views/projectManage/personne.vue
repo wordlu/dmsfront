@@ -8,6 +8,7 @@
       <el-table
         :data="tableData"
         border
+        height="100%"
         style="width: 100%">
         <el-table-column
           fixed
@@ -67,7 +68,8 @@ export default {
     return{
       options:{
         limit:15,
-        offset:0
+        offset:0,
+        sort:'-created',
       },
       tableData: [],
       currentPage: 1,
@@ -137,13 +139,11 @@ export default {
     .el-card__body{
       height: 100%;
       display: flex;
+      overflow: auto;
       flex-direction: column;
-      // #dailyList{
-      //   flex: 1;
-      // }
-    }
-    .header{
-      padding-bottom: 10px;
+      .header{
+        padding-bottom: 10px;
+      }
     }
   }
 }

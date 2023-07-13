@@ -1,7 +1,7 @@
 <template>
   <div id="addProject">
     <el-dialog
-      title="新建项目"
+      :title="addProjectProps.type == 'edit'?'编辑项目':'新建项目'"
       :visible.sync="addProjectProps.dialogVisible"
       width="30%"
       v-dialogDrag
@@ -29,7 +29,7 @@
           </el-form-item>
           <el-form-item label="项目经理" prop="manager">
             <el-select v-model="ruleForm.manager" placeholder="请选择项目经理">
-              <el-option v-for="(item,index) in projecttypes" :key="index" :label="item" :value="item"></el-option>
+              <el-option v-for="(item,index) in managers" :key="index" :label="item.account" :value="item.account"></el-option>
             </el-select>
           </el-form-item>
           <el-form-item label="项目类型" prop="projecttype">
@@ -51,12 +51,15 @@
               range-separator="至"
               start-placeholder="开始日期"
               end-placeholder="结束日期"
+              value-format="yyyy-MM-dd"
               :picker-options="pickerOptions">
             </el-date-picker>
           </el-form-item>
           <el-form-item>
-            <el-button type="primary" @click="submitForm('ruleForm')">立即创建</el-button>
-            <el-button @click="resetForm('ruleForm')">重置</el-button>
+            <el-button v-if="addProjectProps.type == 'add'" type="primary" @click="submitForm('ruleForm')">立即创建</el-button>
+            <el-button v-if="addProjectProps.type == 'add'" @click="resetForm('ruleForm')">重置</el-button>
+            <el-button v-if="addProjectProps.type == 'edit'" size="mini" type="primary" @click="submitForm('ruleForm')">确 定 修 改</el-button>
+            <el-button type="danger" size="mini" @click="addProjectProps.dialogVisible = false" plain>取 消</el-button>
           </el-form-item>
         </el-form>
       </span>
@@ -77,7 +80,6 @@ export default {
   },
   data() {
     return {
-      dialogVisible: false,
       ruleForm: {
         shortname:null, // 缩写
         projectnumber: null, // 项目编号
@@ -116,9 +118,9 @@ export default {
         status: [
           { required: true, message: '请选择项目状态', trigger: 'change' }
         ],
-        date1: [
-          { type: 'date', required: true, message: '请选择日期', trigger: 'change' }
-        ]
+        // dates: [
+        //   { type: 'date', required: true, message: '请选择日期', trigger: 'change' }
+        // ]
       },
       sources:[
         '研发中心','新业务部','数据业务部'
@@ -166,6 +168,7 @@ export default {
           }
         }]
       },
+      managers:[]
     };
   },
   computed: {
@@ -174,11 +177,38 @@ export default {
     }
   },
   created(){
+    if(this.addProjectProps.type == 'edit'){
+      this.ruleForm = {
+        shortname:this.addProjectProps.row.shortname,
+        projectnumber: this.addProjectProps.row.projectnumber,
+        name: this.addProjectProps.row.name,
+        startdate: this.addProjectProps.row.startdate,
+        enddate: this.addProjectProps.row.enddate,
+        source: this.addProjectProps.row.source,
+        department: this.addProjectProps.row.department,
+        projecttype: this.addProjectProps.row.projecttype,
+        manager: this.addProjectProps.row.manager,
+        status: this.addProjectProps.row.status,
+        dates:[this.addProjectProps.row.startdate,this.addProjectProps.row.enddate]
+      }
+    }
+
     for(let key in this.func_reviewers_info.departments){
       this.departments.push(key)
     }
+
+    this.getManager()
+    
+    console.log(this.addProjectProps,'addProjectProps')
   },
   methods: {
+    getManager(){
+      this.$api['findAll']('users',{
+        role:'项目经理'
+      }).then(res=>{
+        this.managers = res.data
+      })
+    },
     handleClose(done) {
       this.$confirm('确认关闭？')
         .then(_ => {
@@ -189,7 +219,38 @@ export default {
     submitForm(formName) {
       this.$refs[formName].validate((valid) => {
         if (valid) {
-          alert('submit!');
+          let options = {
+            shortname: this.ruleForm.shortname,
+            projectnumber: this.ruleForm.projectnumber,
+            name: this.ruleForm.name,
+            startdate: this.ruleForm.dates[0],
+            enddate: this.ruleForm.dates[1], 
+            source: this.ruleForm.source,
+            department: this.ruleForm.department,
+            projecttype: this.ruleForm.projecttype,
+            manager: this.ruleForm.manager,
+            status: this.ruleForm.status
+          }
+
+          if(this.addProjectProps.type == 'add'){
+            this.$api['addItem']('projects',options).then(res=>{
+              this.addProjectProps.dialogVisible = false;
+              this.$message({
+                message: `${ options.name } 项目创建成功`,
+                type: 'success'
+              });
+              this.$emit('reList')
+            })
+          }else if(this.addProjectProps.type == 'edit'){
+            this.$api['updateItem']('projects',this.addProjectProps.row.id,options).then(res=>{
+              this.addProjectProps.dialogVisible = false;
+              this.$message({
+                message: `${ options.name } 项目修改成功`,
+                type: 'success'
+              });
+              this.$emit('reList')
+            })
+          }
         } else {
           console.log('error submit!!');
           return false;
