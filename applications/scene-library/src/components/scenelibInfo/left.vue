@@ -44,7 +44,17 @@
       
       <tagsVue :icons="filterTagsArray(sceneInfo.datasettags)" style="margin:29px 0px"/>
 
-      <div class="chart-imgs"></div>
+      <div class="chart-imgs" v-for="(item, index) in sceneInfo.images" :key="index">
+        <div class="chart-imgs-item">
+          <div class="title">{{ getImageTitle(item.type) }}</div>
+          <img 
+            class="chart-item-img"
+            style=""
+            :src="item.url" 
+            alt="">
+        </div>
+        
+      </div>
 
       <div class="btns">
         <el-popover :visible="visible" placement="top" :width="224">
@@ -83,6 +93,15 @@ import { contactMessageBox } from "@/utils/messageBox"
 
 const dialogTableVisible = ref(false)
 const visible = ref(false)
+
+const getImageTitle = (type) => {
+  const data = {
+    TjtDist_EgoObj: "轨迹图",
+    SpdDist_EgoObj: "速度图",
+    Relpos_EgoObj: "相对位置图"
+  }
+  return data[type] ? data[type] : type
+}
 
 const props = defineProps({
   sceneInfo: {
@@ -195,6 +214,8 @@ function opentimeLineModalBox() {
   width: 280px;
   padding: 24px 0px;
   margin-right: 24px;
+  overflow: auto;
+  height: 100%;
   .el-dialog {
     --el-dialog-bg-color: rgba(29,29,31,0.52);
     backdrop-filter: saturate(180%) blur(20px);
@@ -214,6 +235,27 @@ function opentimeLineModalBox() {
   }
   .dataInfo{
     
+    .chart-imgs-item {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      margin-bottom: 60px;
+
+      .chart-item-img {
+        width: 280px;
+        height: auto;
+        min-height: 120px;
+        margin-bottom: 16px;
+      }
+
+      .title {
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 22px;
+      }
+    }
+
     .btns {
       position: absolute;
       bottom: 20px;

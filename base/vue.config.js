@@ -77,6 +77,14 @@ module.exports = {
           '^/icon':'/icon'
         }
       },
+      '/oss': {
+        target: 'http://ca.dms.ld.10.86.14.200.sslip.io',
+        changeOrigin: true,
+        ws: true,
+        pathRewrite:{
+          '^/icon':'/icon'
+        }
+      },
       // ldp错误详情图片上传接口
       '/upload/': {
         // 接口

@@ -4,13 +4,19 @@
       style="width: 100%;"
       controls autoplay>
       <source 
-        src="http://ca.dms.10.86.46.254.nip.io/oss/ld_dms/od_video/scene_mining_ca_pandas__2023-07-06__16:49:29__8z8hjrWAMEHKftAy3VdVGy-grenerate_video/od.mp4" 
-        type="video/mp4">
+        :src="sceneInfo.od_video">
     </video>
   </div>
 </template>
 
 <script setup>
+
+const props = defineProps({
+  sceneInfo: {
+    type: Object,
+    required: true
+  }
+})
 
 </script>
 

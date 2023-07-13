@@ -1,7 +1,7 @@
 <template>
   <div id="sceneLibInfo">
     <leftVue :sceneInfo="sceneInfo" v-if="isRender" :iconsall="iconsallData"/>
-    <sceneContainerVue v-if="isRender" />
+    <sceneContainerVue v-if="isRender" :sceneInfo="sceneInfo" />
   </div>
 </template>
 
