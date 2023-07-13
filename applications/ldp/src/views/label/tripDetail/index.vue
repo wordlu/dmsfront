@@ -506,13 +506,13 @@
         <el-form-item label="文件数:">
           {{ patchEdit.ids.length }}
         </el-form-item>
-        <el-form-item label="子任务:"  :rules="[{ required: true, message: '请选择子任务', trigger: 'change' }]">
+        <el-form-item label="子任务:" prop="child_step" :rules="[{ required: true, message: '请选择子任务', trigger: 'change' }]">
           <el-select filterable v-model="patchEdit.child_step" @change="get_child_step_status();patchEdit.status = ''">
             <el-option v-for="item in subStepConfigData" :label="item.name_display"
               :value="item.id"></el-option>
           </el-select>
         </el-form-item>
-        <el-form-item label="新状态:"  :rules="[{ required: true, message: '请选择状态', trigger: 'change' }]">
+        <el-form-item label="新状态:"  prop="status" :rules="[{ required: true, message: '请选择状态', trigger: 'change' }]">
           <el-select filterable v-model="patchEdit.status">
             <el-option v-for="(value, key) in get_child_step_status_list" :label="value.name"
               :value="key"></el-option>
