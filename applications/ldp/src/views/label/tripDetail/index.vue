@@ -502,7 +502,7 @@
 
     <!-- 批量改状态 -->
     <el-dialog title="批量修改" :visible.sync="createTask.patchEditVisible" width="650px">
-      <el-form :model="patchEdit" ref="patchEdit" label-width="140px" class="demo-ruleForm" style="width: 600px">
+      <el-form :model="patchEdit" v-if="createTask.patchEditVisible" ref="patchEdit" label-width="140px" class="demo-ruleForm" style="width: 600px">
         <el-form-item label="文件数:">
           {{ patchEdit.ids.length }}
         </el-form-item>

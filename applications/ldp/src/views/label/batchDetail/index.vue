@@ -486,8 +486,8 @@
         </span>
     </el-dialog>
     <!-- 批量 编辑大步骤 -->
-    <el-dialog title="批量编辑大步骤状态" :visible.sync=" BatchDelivery_edit.dialogVisible " width="650px">
-        <el-form :model="update_step_status_ruleForm "  ref="update_step_status_ruleForm" label-width="120px" class="demo-ruleForm"
+    <el-dialog title="批量编辑大步骤状态"  :visible.sync=" BatchDelivery_edit.dialogVisible " width="650px">
+        <el-form :model="update_step_status_ruleForm " v-if="BatchDelivery_edit.dialogVisible" ref="update_step_status_ruleForm" label-width="120px" class="demo-ruleForm"
             style="width: 600px">
               <el-form-item label="大步骤"  prop="key" :rules="[{ required: true, message: '请选择大步骤', trigger: 'change' }]">
                 <el-select filterable v-model="update_step_status_ruleForm.key" style="width:160px" @change="update_step_status_ruleForm.status='';getStatus(update_step_status_ruleForm.key, step_status_list_for_dialog)">
@@ -521,7 +521,7 @@
 
     <!-- 注册trip -->
     <el-dialog title="注册Trip" :visible.sync="RegistTrip_edit.dialogVisible" width="650px">
-        <el-form :model="regist_trip_ruleForm"  ref="regist_trip_ruleForm" label-width="120px" class="demo-ruleForm"
+        <el-form :model="regist_trip_ruleForm" v-if="RegistTrip_edit.dialogVisible"  ref="regist_trip_ruleForm" label-width="120px" class="demo-ruleForm"
             style="width: 600px">
               <el-form-item label="区域"  :rules="[{ required: true, message: '请选择区域', trigger: 'change' }]">
                 <el-select filterable v-model="regist_trip_ruleForm.zone_id" placeholder="请选择区域" style="width:160px">
