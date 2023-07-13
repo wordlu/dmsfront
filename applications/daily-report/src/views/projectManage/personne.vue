@@ -2,8 +2,37 @@
   <div id="personne">
     <el-card class="box-card">
       <div class="header">
-        <el-button icon="el-icon-edit" @click="addPersonne" size="mini" type="primary">人员录入</el-button>
-        <el-button icon="el-icon-document-add" size="mini" type="success">批量导入</el-button>
+        <span class="from-item">
+          <b>项目名称：</b>
+          <el-input size="mini" v-model="searchs.account" placeholder="请输入人员名称" clearable></el-input>
+        </span>
+        <span class="from-item">
+          <b>部门：</b>
+          <el-select v-model="searchs.department" filterable placeholder="请选择部门" size="mini" clearable>
+            <el-option
+              v-for="item in departments"
+              :key="item"
+              :label="item"
+              :value="item">
+            </el-option>
+          </el-select>
+        </span>
+        <span class="from-item">
+          <b>角色：</b>
+          <el-select v-model="searchs.role" filterable placeholder="请选择角色" size="mini" clearable>
+            <el-option
+              v-for="item in roles"
+              :key="item"
+              :label="item"
+              :value="item">
+            </el-option>
+          </el-select>
+        </span>
+        <span class="from-item">
+          <el-button @click="search" type="success" icon="el-icon-search" size="mini">搜索</el-button>
+          <el-button icon="el-icon-edit" @click="addPersonne" size="mini" type="primary">人员录入</el-button>
+          <el-button icon="el-icon-document-add" size="mini" type="success">批量导入</el-button>
+        </span>
       </div>
       <el-table
         :data="tableData"
@@ -38,8 +67,8 @@
           label="操作"
           width="150">
           <template slot-scope="scope">
-            <el-button type="text" size="small">编辑</el-button>
-            <el-link type="danger" size="small">删除</el-link>
+            <el-button type="text" size="small" @click="editPersonne(scope.row)">编辑</el-button>
+            <el-link type="danger" size="small" @click="deletePersonne(scope.row)">删除</el-link>
           </template>
         </el-table-column>
       </el-table>
@@ -54,7 +83,7 @@
       </el-pagination>
     </el-card>
 
-    <addPersonneVue :addPersonneProps="addPersonneProps" v-if="addPersonneProps.dialogVisible"/>
+    <addPersonneVue :addPersonneProps="addPersonneProps" @reList="reList" v-if="addPersonneProps.dialogVisible"/>
   </div>
 </template>
 
@@ -66,6 +95,12 @@ export default {
   },
   data(){
     return{
+      departments:[],
+      searchs:{
+        account:null,
+        department:null,
+        role:null
+      },
       options:{
         limit:15,
         offset:0,
@@ -77,13 +112,72 @@ export default {
       tableHeight:0,
       addPersonneProps:{
         dialogVisible:false
-      }
+      },
+      roles:[
+        '部门成员','项目经理','部门负责人'
+      ],
+    }
+  },
+  computed: {
+    func_reviewers_info() {
+      return this.$store.getters.func_reviewers_info
     }
   },
   created(){
+    for(let key in this.func_reviewers_info.departments){
+      this.departments.push(key)
+    }
     this.getList()
   },
   methods:{
+    editPersonne(row){
+      this.addPersonneProps.type = 'edit'
+      this.addPersonneProps.row = row
+      this.addPersonneProps.dialogVisible = true
+    },
+    deletePersonne(row){
+      this.$confirm('此操作将永久删除该人员, 是否继续?', '提示', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning'
+      }).then(() => {
+        this.$api['removeitem']('users',row.id).then(res=>{
+          this.$message({
+            type: 'success',
+            message: '删除成功!'
+          });
+          this.getList()
+        })
+      }).catch(() => {
+        this.$message({
+          type: 'info',
+          message: '已取消删除'
+        });          
+      });
+    },
+    search(){
+      for(let key in this.searchs){
+        if(this.searchs[key] !== '' && this.searchs[key] !== null){
+          this.options[key] = this.searchs[key]
+        }else{
+          delete this.options[key]
+        }
+      }
+      
+      if(this.options.account && this.options.account !== ''){
+        this.options.fuzzyMatch = [
+          'account',this.options.account
+        ]
+        delete this.options.account;
+      }else{
+        delete this.options.fuzzyMatch
+      }
+
+      this.getList()
+    },
+    reList(){
+      this.getList()
+    },
     getList(){
       this.$api['findAll']('users',this.options).then(res=>{
         this.tableData = res.data;
@@ -142,7 +236,18 @@ export default {
       overflow: auto;
       flex-direction: column;
       .header{
-        padding-bottom: 10px;
+        display: flex;
+        flex-wrap: wrap;
+        .from-item{
+          display: inline-block;
+          margin-right: 15px;
+          padding: 5px 0;
+          display: flex;
+          align-items: center;
+          .el-input{
+            width: 180px;
+          }
+        }
       }
     }
   }

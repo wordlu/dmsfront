@@ -199,7 +199,6 @@ export default {
 
     this.getManager()
     
-    console.log(this.addProjectProps,'addProjectProps')
   },
   methods: {
     getManager(){

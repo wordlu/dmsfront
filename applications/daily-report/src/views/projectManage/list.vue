@@ -3,17 +3,57 @@
     <el-card class="box-card">
       <div class="header">
         <span class="from-item">
-          <b>项目：</b>
-          <el-select v-model="searchs.projects" filterable placeholder="请选择" size="mini">
+          <b>项目名称：</b>
+          <el-input size="mini" v-model="searchs.name" placeholder="请输入项目名称" clearable></el-input>
+        </span>
+        <span class="from-item">
+          <b>项目经理：</b>
+          <el-select v-model="searchs.manager" filterable placeholder="请选择项目经理" size="mini" clearable>
             <el-option
-              v-for="item in projects"
-              :key="item.projectkey"
-              :label="item.projectkey"
-              :value="item.projectkey">
+              v-for="item in managers"
+              :key="item.account"
+              :label="item.account"
+              :value="item.account">
             </el-option>
           </el-select>
         </span>
-        <el-button icon="el-icon-plus" @click="addProject" size="mini" type="primary">新建项目</el-button>
+        <span class="from-item">
+          <b>部门：</b>
+          <el-select v-model="searchs.department" filterable placeholder="请选择部门" size="mini" clearable>
+            <el-option
+              v-for="item in departments"
+              :key="item"
+              :label="item"
+              :value="item">
+            </el-option>
+          </el-select>
+        </span>
+        <span class="from-item">
+          <b>项目状态：</b>
+          <el-select v-model="searchs.status" filterable placeholder="请选择项目状态" size="mini" clearable>
+            <el-option
+              v-for="item in status"
+              :key="item"
+              :label="item"
+              :value="item">
+            </el-option>
+          </el-select>
+        </span>
+        <span class="from-item">
+          <b>项目类型：</b>
+          <el-select v-model="searchs.projecttype" filterable placeholder="请选择项目类型" size="mini" clearable>
+            <el-option
+              v-for="item in projecttypes"
+              :key="item"
+              :label="item"
+              :value="item">
+            </el-option>
+          </el-select>
+        </span>
+        <span class="from-item">
+          <el-button @click="search" type="success" icon="el-icon-search" size="mini">搜索</el-button>
+          <el-button icon="el-icon-plus" @click="addProject" size="mini" type="primary">新建项目</el-button>
+        </span>
       </div>
       <div class="projectList">
         <el-table
@@ -122,16 +162,77 @@ export default {
       tableHeight:0,
       addProjectProps:{
         dialogVisible:false
-      }
+      },
+      searchs:{
+        name:null,
+        manager:null,
+        status:null,
+        department:null,
+        projecttype:null
+      },
+      managers:[],
+      departments:[],
+      status:[
+        '进行中',
+        '暂停',
+        '已关闭'
+      ],
+      projecttypes:[
+        '公司立项-客户交付项目',
+        '公司立项-售前项目',
+        '公司立项-研发项目',
+        '公司未立项-客户交付项目',
+        '公司未立项-售前项目',
+        '公司未立项-研发项目',
+        '公司管理事务项目',
+        '研发中心管理事务项目'
+      ],
+    }
+  },
+  computed: {
+    func_reviewers_info() {
+      return this.$store.getters.func_reviewers_info
     }
   },
   created(){
+    for(let key in this.func_reviewers_info.departments){
+      this.departments.push(key)
+    }
+
     this.getList()
+    this.getManager()
   },
   methods:{
+    search(){
+      for(let key in this.searchs){
+        if(this.searchs[key] !== '' && this.searchs[key] !== null){
+          this.options[key] = this.searchs[key]
+        }else{
+          delete this.options[key]
+        }
+      }
+      
+      if(this.options.name && this.options.name !== ''){
+        this.options.fuzzyMatch = [
+          'name',this.options.name
+        ]
+        delete this.options.name;
+      }else{
+        delete this.options.fuzzyMatch
+      }
+
+      this.getList()
+    },
+    getManager(){
+      this.$api['findAll']('users',{
+        role:'项目经理'
+      }).then(res=>{
+        this.managers = res.data
+      })
+    },
     editObject(row){
-      this.addProjectProps.row = row
-      this.addProjectProps.type = 'edit'
+      this.addProjectProps.row = row;
+      this.addProjectProps.type = 'edit';
       this.addProjectProps.dialogVisible = true;
     },
     deleteObject(row){
@@ -219,11 +320,17 @@ export default {
         height: 100%;
       }
       .header{
-        padding-bottom: 10px;
+        display: flex;
+        flex-wrap: wrap;
         .from-item{
           display: inline-block;
           margin-right: 15px;
           padding: 5px 0;
+          display: flex;
+          align-items: center;
+          .el-input{
+            width: 180px;
+          }
         }
       }
     }

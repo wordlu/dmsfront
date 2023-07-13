@@ -70,6 +70,15 @@
                   <span v-else>{{ scope.row.projectkey }}</span>
                 </template>
               </el-table-column>
+              <!-- <el-table-column
+                label="售前项目名称"
+                width="180">
+                <template slot-scope="scope">
+                  <el-input size="mini" v-model.trim="scope.row.secprojectname" v-if="scope.row.type == 'add'" placeholder="请输入内容"></el-input>
+                  <span v-else-if="scope.row.type == 'add-row'"></span>
+                  <span v-else>{{ scope.row.secprojectname }}</span>
+                </template>
+              </el-table-column> -->
               <el-table-column
                 label="任务"
                 width="180">
