@@ -482,12 +482,12 @@
       <el-dialog title="重读jira" :visible.sync=" createTask.jira " width="650px">
         <el-form :model=" ruleFormJira "  ref="ruleFormJira" label-width="140px" class="demo-ruleForm"
             style="width: 600px">
-            <el-form-item label="子任务" :rules="[{ required: true, message: '请选择子任务', trigger: 'change' }]">
+            <el-form-item label="子任务" prop="id" :rules="[{ required: true, message: '请选择子任务', trigger: 'change' }]">
               <el-select filterable  v-model="ruleFormJira.id">
                 <el-option v-for="item in ruleFormJiraSubstepDetail" :label="item.name_display" :value="item.id"></el-option>
               </el-select>
             </el-form-item>
-            <el-form-item label="Trip总任务URL" :rules="[{ required: true, message: '请输入Trip总任务UR', trigger: 'change' }]">
+            <el-form-item label="Trip总任务URL" prop="jira_link" :rules="[{ required: true, message: '请输入Trip总任务UR', trigger: 'change' }]">
               <el-input v-model=" ruleFormJira.jira_link "></el-input>
             </el-form-item>
 
@@ -739,8 +739,15 @@ export default {
     },
     //重读jira 获取小步骤
     jira_sub(){
+      //清空原有数据
+      this.ruleFormJira.id = ''
+      this.ruleFormJiraSubstepDetail=[]
+
+
       // this.tripStepId  1549
       substepDetail({'step_id':this.tripStepId,'categories':'background'}).then(res => {
+
+
         this.ruleFormJiraSubstepDetail =JSON.parse(JSON.stringify(res.results));
         this.ruleFormJira.id= this.ruleFormJiraSubstepDetail[0].id||'';
         // console.log( this.ruleFormJira.id,' this.ruleFormJira.id');
