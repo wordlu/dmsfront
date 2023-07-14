@@ -179,6 +179,7 @@ export default {
       console.log(`每页 ${val} 条`);
     },
     handleCurrentChange(val) {
+      this.currentPage = val
       this.params.offset = this.params.limit * (val - 1)
       console.log(`当前页: ${val}`);
       this.getList()
