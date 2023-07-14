@@ -350,5 +350,10 @@ export default {
     background: rgba(235, 71, 71, 0.12);;
     border-color: #EB4747;
   }
+  &.queued {
+    color:#ffdd00;
+    background: rgba(255, 222, 0, 0.12);;
+    border-color: #ffdd00;
+  }
 }
 </style>

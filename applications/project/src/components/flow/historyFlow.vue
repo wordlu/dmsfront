@@ -218,7 +218,7 @@ function getDataSetname(info,id){
         <outputNode :sourcePosition="sourcePosition" :data="data"/>
       </template>
 
-      <MiniMap />
+      <!-- <MiniMap /> -->
       <Controls />
 
     </VueFlow>
