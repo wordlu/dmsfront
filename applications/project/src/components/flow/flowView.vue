@@ -36,7 +36,7 @@ let statusLegend = ref([
   },
   {
     lable:'等待',
-    color:'#01B0B7'
+    color:'#ffde00'
   }
 ])
 let data;

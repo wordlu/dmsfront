@@ -108,7 +108,7 @@ export default {
         },
         {
           lable:'等待',
-          color:'#01B0B7'
+          color:'#ffde00'
         }
       ]
     }

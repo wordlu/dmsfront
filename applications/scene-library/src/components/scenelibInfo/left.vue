@@ -30,7 +30,7 @@
           </div>
           <div class="end sceneTime-item">
             <svg-icon icon-class="end" class="end" style="width:16px;height: 16px;"/>
-            {{ format(sceneInfo.dataset_play_endtime) }}
+            {{ format(sceneInfo.scene_play_endtime) }}
           </div>
         </div>
 

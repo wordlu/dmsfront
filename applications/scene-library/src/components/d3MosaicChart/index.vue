@@ -114,17 +114,17 @@ export default {
             svg.append('line')
                 .attr('class','grid')
                 .attr('stroke', config.gridColor)
-                .attr('x1', scaleX(this.sceneInfo.scene_play_starttime) + config.margins.left)
+                .attr('x1', scaleX(this.sceneInfo.scene_play_starttime) + config.margins.left +1)
                 .attr('y1', config.margins.top)
-                .attr('x2', scaleX(this.sceneInfo.scene_play_starttime) + config.margins.left)
+                .attr('x2', scaleX(this.sceneInfo.scene_play_starttime) + config.margins.left +1)
                 .attr('y2', g_height + Number(config.margins.top));
 
             svg.append('line')
                 .attr('class','grid')
                 .attr('stroke', config.gridColor)
-                .attr('x1', scaleX(this.sceneInfo.dataset_play_endtime) + config.margins.left)
+                .attr('x1', scaleX(this.sceneInfo.scene_play_endtime) + config.margins.left)
                 .attr('y1', config.margins.top)
-                .attr('x2', scaleX(this.sceneInfo.dataset_play_endtime) + config.margins.left)
+                .attr('x2', scaleX(this.sceneInfo.scene_play_endtime) + config.margins.left)
                 .attr('y2', g_height + Number(config.margins.top));
 
             // d3.selectAll('.xAxis .tick')
