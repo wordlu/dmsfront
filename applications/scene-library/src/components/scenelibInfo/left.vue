@@ -20,7 +20,9 @@
           <svg-icon icon-class="timeLine" class="timeLine"/>
           <div class="timeLine-right"></div>
         </div>
-        <svg-icon icon-class="box" class="box" style="width:71px;height: 20px;"/>
+        <div class="box" :style="{width: sceneTimeLineWidth}"></div>
+        <!-- <svg-icon icon-class="box" class="box" 
+          :style="{width: sceneTimeLineWidth}"/> -->
       </div>
       <div class="sceneTime-container">
         <div class="sceneTime">
@@ -92,6 +94,7 @@ import { contactMessageBox } from "@/utils/messageBox"
 
 const dialogTableVisible = ref(false)
 const visible = ref(false)
+const sceneTimeLineWidth = ref('100px')
 
 const getImageTitle = (type) => {
   const data = {
@@ -321,6 +324,8 @@ function opentimeLineModalBox() {
         left: 22px;
         top: -25px;
         opacity: 0.6;
+        height: 18px;
+        background: rgba(255, 121, 0, 0.12);
       }
       .timeLine-backgorund{
         width: 100%;
@@ -336,7 +341,8 @@ function opentimeLineModalBox() {
           height: 18px;
         }
         .timeLine{
-          width: 100%;
+          // width: 100%;
+          width: 248px;
         }
       }
       
