@@ -1027,7 +1027,7 @@ export default {
           read_jira(this.ruleFormJira)
             .then(res => {
               this.$message({
-                message: '正在重读jira',
+                message: '正在重读jira，请稍后刷新查看',
                 type: 'success'
               });
               // 刷新列表页
