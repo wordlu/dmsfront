@@ -43,19 +43,18 @@
       </div>
       
       <tagsVue :icons="filterTagsArray(sceneInfo.datasettags)" style="margin:29px 0px"/>
-
-      <div class="chart-imgs" v-for="(item, index) in sceneInfo.images" :key="index">
-        <div class="chart-imgs-item">
-          <div class="title">{{ getImageTitle(item.type) }}</div>
-          <img 
-            class="chart-item-img"
-            style=""
-            :src="item.url" 
-            alt="">
+      <div class="chart-imgs">
+        <div v-for="(item, index) in sceneInfo.images" :key="index">
+          <div class="chart-imgs-item" v-if="item.url">
+            <div class="title">{{ getImageTitle(item.type) }}</div>
+            <img 
+              class="chart-item-img"
+              style=""
+              :src="item.url" 
+              alt="">
+          </div>
         </div>
-        
       </div>
-
       <div class="btns">
         <el-popover :visible="visible" placement="top" :width="224">
           <div class="btns-popover">
@@ -212,7 +211,9 @@ function opentimeLineModalBox() {
 }
 #scenelibInfo-left{
   width: 280px;
-  padding: 24px 0px;
+  min-width: 280px;
+  padding-top: 24px;
+  padding-right: 24px;
   margin-right: 24px;
   overflow: auto;
   height: 100%;
@@ -234,15 +235,18 @@ function opentimeLineModalBox() {
     }
   }
   .dataInfo{
+    .chart-imgs {
+      margin-bottom: 60px;
+    }
     
     .chart-imgs-item {
       display: flex;
       flex-direction: column;
       justify-content: center;
-      margin-bottom: 60px;
+      margin-bottom: 20px;
 
       .chart-item-img {
-        width: 280px;
+        width: 260px;
         height: auto;
         min-height: 120px;
         margin-bottom: 16px;
@@ -257,10 +261,14 @@ function opentimeLineModalBox() {
     }
 
     .btns {
+      width: 276px;
+      height: 80px;
+      background: #fff;
       position: absolute;
-      bottom: 20px;
+      bottom: 0px;
       .el-tooltip__trigger {
-        width: 224px;
+        margin-top: 20px;
+        width: 258px;
         height: 40px;
         background: #FFF1E5;
         color: #FF7900;
