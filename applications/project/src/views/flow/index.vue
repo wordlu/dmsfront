@@ -91,6 +91,8 @@ export default {
             this.execution = res.data.id
             this.updateStatus()
           }
+        }).catch(err => {
+          ElMessageBox.alert('启动失败！', '操作提示', { confirmButtonText: 'OK' })
         })
       }else{
         ElMessageBox.alert('未指定数据集', '操作提示', { confirmButtonText: 'OK' })
