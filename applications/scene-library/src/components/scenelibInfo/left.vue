@@ -14,16 +14,18 @@
         <svg-icon icon-class="dateTime" class="dateTime" style="width:15px;height:15px"/>
         {{ formatter(sceneInfo.created,"yyyy-MM-dd hh:mm:ss") }}
       </div>
+
       <div class="dataPathAndSize">
         <div class="timeLine-backgorund">
           <div class="timeLine-left"></div>
           <svg-icon icon-class="timeLine" class="timeLine"/>
           <div class="timeLine-right"></div>
         </div>
-        <div class="box" :style="{width: sceneTimeLineWidth}"></div>
+        <div class="box" :style="{width: sceneTimeLineWidth + 'px', left: sceneTimeLineLeftWidth + 'px'}"></div>
         <!-- <svg-icon icon-class="box" class="box" 
           :style="{width: sceneTimeLineWidth}"/> -->
       </div>
+
       <div class="sceneTime-container">
         <div class="sceneTime">
           <div class="start sceneTime-item">
@@ -94,7 +96,8 @@ import { contactMessageBox } from "@/utils/messageBox"
 
 const dialogTableVisible = ref(false)
 const visible = ref(false)
-const sceneTimeLineWidth = ref('100px')
+const sceneTimeLineWidth = ref(0)
+const sceneTimeLineLeftWidth = ref(0)
 
 const getImageTitle = (type) => {
   const data = {
@@ -104,6 +107,19 @@ const getImageTitle = (type) => {
   }
   return data[type] ? data[type] : type
 }
+
+const getTimelineChart = () => {
+  console.log(sceneTimeLineWidth)
+  const dataset_play_endtime = props.sceneInfo.dataset_play_endtime
+  const scale = 240 / dataset_play_endtime // 比例尺
+  const scene_play_time = props.sceneInfo.scene_play_endtime - props.sceneInfo.scene_play_starttime
+  const scene_play_time_width = scene_play_time * scale //当前场景图上width
+  sceneTimeLineWidth.value = scene_play_time_width
+  const scene_play_left_width = props.sceneInfo.scene_play_starttime * scale
+  sceneTimeLineLeftWidth.value = scene_play_left_width + 4 // 当前场景图上位置
+}
+
+getTimelineChart()
 
 const props = defineProps({
   sceneInfo: {
@@ -321,11 +337,12 @@ function opentimeLineModalBox() {
       position: relative;
       .box{
         position: absolute;
-        left: 22px;
-        top: -25px;
+        left: 0px;
+        top: -27px;
         opacity: 0.6;
         height: 18px;
         background: rgba(255, 121, 0, 0.12);
+        border: 1px solid #FF7900;
       }
       .timeLine-backgorund{
         width: 100%;
@@ -342,7 +359,8 @@ function opentimeLineModalBox() {
         }
         .timeLine{
           // width: 100%;
-          width: 248px;
+          width: 240px;
+          min-width: 240px;
         }
       }
       
