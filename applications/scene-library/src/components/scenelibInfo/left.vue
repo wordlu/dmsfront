@@ -2,7 +2,13 @@
   <div id="scenelibInfo-left">
     <div class="dataInfo">
       <div class="dataName">
-        {{sceneInfo.id}}
+        <el-tooltip class="item"  :key="index" effect="dark" :content="filterTags(sceneInfo.tag) ? filterTags(sceneInfo.tag).name : '--'" placement="top">
+          <img 
+            class="tag-icon scene-name-tag-icon"
+            :src="`/${filterTags(sceneInfo.tag).pattern}`" 
+            alt="">
+        </el-tooltip>
+        <span>{{ filterTags(sceneInfo.tag) ? filterTags(sceneInfo.tag).name : '--' }}</span>
       </div>
       <div class="dataTime">
         <svg-icon icon-class="dateTime" class="dateTime" style="width:15px;height:15px"/>
@@ -14,7 +20,9 @@
           <svg-icon icon-class="timeLine" class="timeLine"/>
           <div class="timeLine-right"></div>
         </div>
-        <svg-icon icon-class="box" class="box" style="width:71px;height: 20px;"/>
+        <div class="box" :style="{width: sceneTimeLineWidth}"></div>
+        <!-- <svg-icon icon-class="box" class="box" 
+          :style="{width: sceneTimeLineWidth}"/> -->
       </div>
       <div class="sceneTime-container">
         <div class="sceneTime">
@@ -24,7 +32,7 @@
           </div>
           <div class="end sceneTime-item">
             <svg-icon icon-class="end" class="end" style="width:16px;height: 16px;"/>
-            {{ format(sceneInfo.dataset_play_endtime) }}
+            {{ format(sceneInfo.scene_play_endtime) }}
           </div>
         </div>
 
@@ -36,27 +44,104 @@
 
       </div>
       
-      <tagsVue :icons="icons" style="margin:29px 0px"/>
+      <tagsVue :icons="filterTagsArray(sceneInfo.datasettags)" style="margin:29px 0px"/>
+      <div class="chart-imgs">
+        <div v-for="(item, index) in sceneInfo.images" :key="index">
+          <div class="chart-imgs-item" v-if="item.url">
+            <div class="title">{{ getImageTitle(item.type) }}</div>
+            <img 
+              class="chart-item-img"
+              style=""
+              :src="item.url" 
+              alt="">
+          </div>
+        </div>
+      </div>
+      <div class="btns">
+        <el-popover :visible="visible" placement="top" :width="224">
+          <div class="btns-popover">
+            <div class="popover-export-btn" @click="OpenDrive_click">
+              <div>OpenDrive</div>
+              <el-icon style="width: 24px; height: 24px;"><Download /></el-icon>
+            </div>
+            <div class="popover-export-btn" @click="Openscenario_click">
+              <div>Openscenario</div>
+              <el-icon style="width: 24px; height: 24px;"><Download /></el-icon>
+            </div>
+          </div>
+          
+          <template #reference>
+            <el-button @click="visible = !visible">导出<el-icon style="width: 24px; height: 24px;"><Download /></el-icon></el-button>
+          </template>
+        </el-popover>
+      </div>
+      
+
     </div>
-    <el-dialog v-model="dialogTableVisible" :title="sceneInfo.dataset" 
+    <el-dialog v-model="dialogTableVisible" :title="sceneInfo.datasetname" 
       :before-close="handleClose" :width="1000" :height="484" :modal="false">
       <d3MosaicChart :sceneInfo="sceneInfo"/>
     </el-dialog>
   </div>
 </template>
 <script setup>
-import { ref } from 'vue'
-import tagsVue from '../tags/tags.vue'
+import { ref, } from 'vue'
+import tagsVue from '../tags/tagsNew.vue'
 import d3MosaicChart from "@/components/d3MosaicChart/index.vue"
+import { Download } from '@element-plus/icons-vue'
+import { contactMessageBox } from "@/utils/messageBox"
+
 
 const dialogTableVisible = ref(false)
+const visible = ref(false)
+const sceneTimeLineWidth = ref('100px')
+
+const getImageTitle = (type) => {
+  const data = {
+    TjtDist_EgoObj: "轨迹图",
+    SpdDist_EgoObj: "速度图",
+    Relpos_EgoObj: "相对位置图"
+  }
+  return data[type] ? data[type] : type
+}
 
 const props = defineProps({
   sceneInfo: {
     type: Object,
     required: true
-  }
+  },
+  iconsall: Array,
 })
+
+const filterTags = (tag) => {
+  let iconsall = props.iconsall
+  for(let j=0;j<iconsall.length;j++){
+    if(iconsall[j].id == tag){
+      return iconsall[j]
+    }
+  }
+}
+
+const filterTagsArray = (tags) => {
+  let tagsArr = []
+  let iconsall = props.iconsall
+  for(let i=0;i<tags.length;i++){
+    for(let j=0;j<iconsall.length;j++){
+      if(iconsall[j].id == tags[i]){
+        tagsArr.push(iconsall[j])
+      }
+    }
+  }
+  return tagsArr;
+}
+
+const OpenDrive_click = () => {
+  contactMessageBox((err)=>{console.log(err)})
+}
+
+const Openscenario_click = () => {
+  contactMessageBox((err)=>{console.log(err)})
+}
 
 const handleClose = () => {
   opentimeLine.value = false
@@ -111,13 +196,34 @@ function opentimeLineModalBox() {
 </script>
 
 <style lang="scss">
+.el-popper__arrow::before {
+  width: 0 !important;
+}
+.btns-popover {
+  display: flex;
+  flex-direction: column;
+  
+  .popover-export-btn {
+    height: 48px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    justify-content: space-between;
+    color: #FF7900;
+  }
+}
 #scenelibInfo-left{
   width: 280px;
-  padding: 24px 0px;
+  min-width: 280px;
+  padding-top: 24px;
+  padding-right: 24px;
   margin-right: 24px;
+  overflow: auto;
+  height: 100%;
   .el-dialog {
     --el-dialog-bg-color: rgba(29,29,31,0.52);
     backdrop-filter: saturate(180%) blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
     .el-dialog__title {
       color: #fff;
     }
@@ -132,17 +238,62 @@ function opentimeLineModalBox() {
     }
   }
   .dataInfo{
-    .dataName{
+    .chart-imgs {
+      margin-bottom: 60px;
+    }
+    
+    .chart-imgs-item {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      margin-bottom: 20px;
 
+      .chart-item-img {
+        width: 260px;
+        height: auto;
+        min-height: 120px;
+        margin-bottom: 16px;
+      }
+
+      .title {
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 22px;
+      }
+    }
+
+    .btns {
+      width: 276px;
+      height: 80px;
+      background: #fff;
+      position: absolute;
+      bottom: 0px;
+      .el-tooltip__trigger {
+        margin-top: 20px;
+        width: 258px;
+        height: 40px;
+        background: #FFF1E5;
+        color: #FF7900;
+        border: none;
+      }
+    }
+
+    .dataName{
       font-family: 'PingFang SC';
       font-style: normal;
       font-weight: 600;
       font-size: 24px;
       line-height: 32px;
-
-      /* 01 Netural/N700 */
-
+      display: flex;
+      align-items: center;
       color: #2D2F39;
+      
+      .scene-name-tag-icon {
+        width: 24px; 
+        height: 24px; 
+        margin-right: 10px;
+      }
     }
     .dataTime{
       margin-top: 4px;
@@ -173,6 +324,8 @@ function opentimeLineModalBox() {
         left: 22px;
         top: -25px;
         opacity: 0.6;
+        height: 18px;
+        background: rgba(255, 121, 0, 0.12);
       }
       .timeLine-backgorund{
         width: 100%;
@@ -188,7 +341,8 @@ function opentimeLineModalBox() {
           height: 18px;
         }
         .timeLine{
-          width: 100%;
+          // width: 100%;
+          width: 248px;
         }
       }
       

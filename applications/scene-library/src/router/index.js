@@ -6,7 +6,7 @@ const routerHistory = createWebHistory()
 
 const routes = [
   {
-    path: '/sceneLibrary',
+    path: '/project',
     component: layout,
     children:[
       {

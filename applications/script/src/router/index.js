@@ -10,11 +10,9 @@ const routes = [
     path: '/',
     name: 'home',
     component: layout,
-    redirect: '/script/scriptList/',
   },{
-    path: '/script',
+    path: '/project',
     component: layout,
-    redirect: '/script/scriptList/',
     children:[
       {
         path: 'scriptList/:id',

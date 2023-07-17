@@ -9,11 +9,9 @@ const routes = [
     path: '/',
     name: 'home',
     component: layout,
-    redirect: '/dataSet/dataSetList/',
   },{
-    path: '/dataSet',
+    path: '/project',
     component: layout,
-    redirect: '/dataSet/dataSetList/',
     children:[
       {
         path: 'dataSetList/:id',

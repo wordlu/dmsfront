@@ -206,6 +206,10 @@ export default {
   }
   .table_list{
     height: calc(100% - 144px);
+
+    .el-table::before {
+      background-color: transparent;
+    }
   }
 }
 </style>

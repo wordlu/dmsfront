@@ -29,11 +29,7 @@
         <el-tooltip class="item" v-for="(item,index) in icons_all" :key="index" effect="dark" :content="item.name" placement="bottom">
           <el-badge :value="icons.includes(item.id) ? '已选' : '' " class="item" type="primary">
             <span @click="seticons(item)" :key="index" class="icon-item" :style="{'background':item.color}" >
-              <svg-icon
-                icon-class="dataSetListClear_day" 
-                class="dataSetListClear_day" 
-                style="width:20px;height:20px"
-                />
+              <img :src="'/'+item.pattern" alt="" style="width:32px;height:32px">
             </span>
           </el-badge>
         </el-tooltip>
@@ -47,9 +43,9 @@ import { ref, getCurrentInstance, onMounted } from 'vue';
 import { Search } from '@element-plus/icons-vue'
 
 import { useRoute } from 'vue-router'
+import jsCookie from 'js-cookie'
 
 const { proxy } = getCurrentInstance()
-const route = useRoute()
 
 const emits = defineEmits(['setIcon', 'reFilter', 'setAllTags'])
 const props = defineProps({ 
@@ -72,13 +68,43 @@ onMounted(() => {
 })
 
 function getIcons(){
-  proxy.$api['findAll']('tags', { project: route.params.id }).then(res=>{
+  proxy.$api['findAll']('tags', { project: jsCookie.get('projectId'), category: '环境,道路,车辆,trip' }).then(res=>{
     emits('setAllTags', res.data)
     icons_all.value = res.data
     // this.$emit('setAllTags',this.icons_all)
     // this.setIconsAllStatus()
     // this.restaurants = JSON.parse(JSON.stringify(this.icons_all))
   })
+}
+
+function createStateFilter(queryString) {
+  return (state) => {
+    return (state.name.toLowerCase().indexOf(queryString.toLowerCase()) >= 0);
+  };
+}
+
+function querySearchAsync(queryString, cb) {
+  var restaurants = JSON.parse(JSON.stringify(icons_all.value));
+  restaurants.forEach(item => {
+    item.value = item.name
+  });
+
+  var results = queryString ? restaurants.filter(createStateFilter(queryString)) : restaurants;
+  clearTimeout(this.timeout);
+  cb(results);
+}
+
+function handleSelect(item) {
+  let hasTag = false;
+  for(let i=0;i<props.icons.length;i++){
+    if(props.icons[i].name == item.name){
+      hasTag = true
+      this.restaurants = [JSON.parse(JSON.stringify(props.icons[i]))]
+    }
+  }
+  if(!hasTag){
+    this.restaurants = [JSON.parse(JSON.stringify(item))]
+  }
 }
 
 function seticons(tag) {

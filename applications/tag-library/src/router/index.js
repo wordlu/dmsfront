@@ -7,7 +7,7 @@ const routerHistory = createWebHistory()
 
 const routes = [
   {
-    path: '/tagLibrary',
+    path: '/project',
     component: layout,
     children:[
       {

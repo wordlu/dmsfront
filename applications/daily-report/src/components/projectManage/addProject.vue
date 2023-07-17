@@ -1,0 +1,208 @@
+<template>
+  <div id="addProject">
+    <el-dialog
+      title="新建项目"
+      :visible.sync="addProjectProps.dialogVisible"
+      width="30%"
+      v-dialogDrag
+      :before-close="handleClose">
+      <span>
+        <el-form :model="ruleForm" :rules="rules" size="mini" ref="ruleForm" label-width="100px" class="demo-ruleForm">
+          <el-form-item label="项目名称" prop="name">
+            <el-input v-model="ruleForm.name"></el-input>
+          </el-form-item>
+          <el-form-item label="项目缩写" prop="shortname">
+            <el-input v-model="ruleForm.shortname"></el-input>
+          </el-form-item>
+          <el-form-item label="项目编号" prop="projectnumber">
+            <el-input v-model="ruleForm.projectnumber"></el-input>
+          </el-form-item>
+          <el-form-item label="项目来源" prop="source">
+            <el-select v-model="ruleForm.source" placeholder="请选择项目来源">
+              <el-option v-for="(item,index) in sources" :key="index" :label="item" :value="item"></el-option>
+            </el-select>
+          </el-form-item>
+          <el-form-item label="所属部门" prop="department">
+            <el-select v-model="ruleForm.department" placeholder="请选择部门">
+              <el-option v-for="(item,index) in departments" :key="index" :label="item" :value="item"></el-option>
+            </el-select>
+          </el-form-item>
+          <el-form-item label="项目经理" prop="manager">
+            <el-select v-model="ruleForm.manager" placeholder="请选择项目经理">
+              <el-option v-for="(item,index) in projecttypes" :key="index" :label="item" :value="item"></el-option>
+            </el-select>
+          </el-form-item>
+          <el-form-item label="项目类型" prop="projecttype">
+            <el-select v-model="ruleForm.projecttype" placeholder="请选择项目类型">
+              <el-option v-for="(item,index) in projecttypes" :key="index" :label="item" :value="item"></el-option>
+            </el-select>
+          </el-form-item>
+          <el-form-item label="项目状态" prop="status">
+            <el-select v-model="ruleForm.status" placeholder="请选择项目状态">
+              <el-option v-for="(item,index) in status" :key="index" :label="item" :value="item"></el-option>
+            </el-select>
+          </el-form-item>
+          <el-form-item label="起始日期" prop="dates" required>
+            <el-date-picker
+              v-model="ruleForm.dates"
+              type="daterange"
+              align="right"
+              unlink-panels
+              range-separator="至"
+              start-placeholder="开始日期"
+              end-placeholder="结束日期"
+              :picker-options="pickerOptions">
+            </el-date-picker>
+          </el-form-item>
+          <el-form-item>
+            <el-button type="primary" @click="submitForm('ruleForm')">立即创建</el-button>
+            <el-button @click="resetForm('ruleForm')">重置</el-button>
+          </el-form-item>
+        </el-form>
+      </span>
+      <!-- <span slot="footer" class="dialog-footer">
+        <el-button size="mini" @click="addProjectProps.dialogVisible = false">取 消</el-button>
+        <el-button size="mini" type="primary" @click="addProjectProps.dialogVisible = false">确 定</el-button>
+      </span> -->
+    </el-dialog>
+  </div>
+</template>
+
+<script>
+export default {
+  props:{
+    addProjectProps:{
+      type:Object
+    }
+  },
+  data() {
+    return {
+      dialogVisible: false,
+      ruleForm: {
+        shortname:null, // 缩写
+        projectnumber: null, // 项目编号
+        name: null, // 项目名称
+        startdate: null, // 开始时间
+        enddate: null, // 结束时间
+        source: null, // 项目来源(业务部、研发内部)
+        department: null, // 部门
+        projecttype: null, // 项目类型(交付项目、自研项目、售前项目、内部管理项目)
+        manager: null, // 项目经理
+        status: null, // 项目状态(进行中、暂停、已关闭）
+        dates:[]
+      },
+      rules: {
+        name: [
+          { required: true, message: '请输入项目名称', trigger: 'blur' },
+        ],
+        shortname: [
+          { required: true, message: '请输入项目缩写', trigger: 'blur' },
+        ],
+        projectnumber: [
+          { required: true, message: '请输入项目编号', trigger: 'blur' },
+        ],
+        source: [
+          { required: true, message: '请选择项目来源', trigger: 'change' }
+        ],
+        department: [
+          { required: true, message: '请选择部门', trigger: 'change' }
+        ],
+        projecttype: [
+          { required: true, message: '请选择项目类型', trigger: 'change' }
+        ],
+        manager: [
+          { required: true, message: '请选择项目经理', trigger: 'change' }
+        ],
+        status: [
+          { required: true, message: '请选择项目状态', trigger: 'change' }
+        ],
+        date1: [
+          { type: 'date', required: true, message: '请选择日期', trigger: 'change' }
+        ]
+      },
+      sources:[
+        '研发中心','新业务部','数据业务部'
+      ],
+      departments:[],
+      projecttypes:[
+        '公司立项-客户交付项目',
+        '公司立项-售前项目',
+        '公司立项-研发项目',
+        '公司未立项-客户交付项目',
+        '公司未立项-售前项目',
+        '公司未立项-研发项目',
+        '公司管理事务项目',
+        '研发中心管理事务项目'
+      ],
+      status:[
+        '进行中',
+        '暂停',
+        '已关闭'
+      ],
+      pickerOptions: {
+        shortcuts: [{
+          text: '最近一周',
+          onClick(picker) {
+            const end = new Date();
+            const start = new Date();
+            start.setTime(start.getTime() - 3600 * 1000 * 24 * 7);
+            picker.$emit('pick', [start, end]);
+          }
+        }, {
+          text: '最近一个月',
+          onClick(picker) {
+            const end = new Date();
+            const start = new Date();
+            start.setTime(start.getTime() - 3600 * 1000 * 24 * 30);
+            picker.$emit('pick', [start, end]);
+          }
+        }, {
+          text: '最近三个月',
+          onClick(picker) {
+            const end = new Date();
+            const start = new Date();
+            start.setTime(start.getTime() - 3600 * 1000 * 24 * 90);
+            picker.$emit('pick', [start, end]);
+          }
+        }]
+      },
+    };
+  },
+  computed: {
+    func_reviewers_info() {
+      return this.$store.getters.func_reviewers_info
+    }
+  },
+  created(){
+    for(let key in this.func_reviewers_info.departments){
+      this.departments.push(key)
+    }
+  },
+  methods: {
+    handleClose(done) {
+      this.$confirm('确认关闭？')
+        .then(_ => {
+          this.addProjectProps.dialogVisible = false;
+        })
+        .catch(_ => {});
+    },
+    submitForm(formName) {
+      this.$refs[formName].validate((valid) => {
+        if (valid) {
+          alert('submit!');
+        } else {
+          console.log('error submit!!');
+          return false;
+        }
+      });
+    },
+    resetForm(formName) {
+      this.$refs[formName].resetFields();
+    }
+  }
+}
+</script>
+
+<style>
+
+</style>

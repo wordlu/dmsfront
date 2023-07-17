@@ -7,7 +7,7 @@
         <div class="params-item" v-for="(val, key, index) in params" :key="key">
           <!-- 分割线 -->
           <p class="split-line"  :class="{'hide': index === 0}"></p>
-          <p class="params-item-name">{{ val.name }}</p>
+          <p class="params-item-name">{{ val.title }}</p>
           <div v-for="(p_val, p_key, p_index) in val.params" :key="p_key" :class="{'pt-4': p_index !== 0}">
             <p class="params-item-key">{{ p_val.title }}</p>
             <el-input class="params-item-key-val" v-model="p_val.value" />
@@ -34,7 +34,8 @@ export default {
     isRuning: {
       type: Boolean,
       default: false
-    }
+    },
+    switchClick: Boolean
   },
   data() {
     return {
@@ -45,7 +46,12 @@ export default {
   },
   methods: {
     runClick() {
-      this.$emit('run', this.params)
+      if (this.switchClick) {
+        console.log('可以点击')
+        this.$emit('run', this.params)
+      } else {
+        console.log('不可多次点击')
+      }
     },
     stopClick() {
       this.$emit('stop')

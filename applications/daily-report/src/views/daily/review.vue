@@ -21,7 +21,7 @@ export default {
       reViewDailyProps:{
         dialogVisible:false,
         row:null
-      },
+      }
     }
   },
   methods:{
@@ -33,7 +33,7 @@ export default {
         this.reViewDailyProps.row = e;
         this.reViewDailyProps.dialogVisible = true;
       }
-    },
+    }
   }
 }
 </script>

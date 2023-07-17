@@ -4,33 +4,38 @@
       :data="tableData"
       stripe>
       <el-table-column
-        width="200"
+        width="300"
         prop="tag"
-        label="标签">
+        label="场景库名称">
         <template #default="scope">
-          {{ filterTags(scope.row.tag).name?filterTags(scope.row.tag).name:'' }}
+          <div class="scene-name">
+            <el-tooltip class="item"  :key="index" effect="dark" :content="filterTags(scope.row.tag) ? filterTags(scope.row.tag).name : '--'" placement="top">
+              <img 
+                class="tag-icon scene-name-tag-icon"
+                :src="`/${$filter.filterTag(scope.row.tag)?.pattern}`" 
+                alt="">
+            </el-tooltip>
+            <span>{{ filterTags(scope.row.tag) ? filterTags(scope.row.tag).name : '--' }}</span>
+          </div>
         </template>
       </el-table-column>
       <el-table-column
-        width="200"
         prop="tag"
-        label="标签">
+        label="数据集标签">
         <template #default="scope">
-          <el-tooltip class="item"  :key="index" effect="dark" :content="filterTags(scope.row.tag).name?filterTags(scope.row.tag).name:''" placement="top">
-            <img 
-              class="tag-icon" 
-              :src="`/${$filter.filterTag(scope.row.tag)?.pattern}`" 
-              alt="">
-          </el-tooltip>
+          <div class="tags">
+            <tagsNew :icons="filterTagsArray(scope.row.datasettags)" :hasClear="false" />
+          </div>
         </template>
       </el-table-column>
       <el-table-column
-        width="250"
+        width="300"
         prop="datasetname"
         label="数据集名称">
       </el-table-column>
       <el-table-column
         prop="time"
+        width="400"
         label="时间">
         <template #default="scope">
           <span>{{ formatter(scope.row.startdate, "yyyy-MM-dd hh:mm:ss") }} - {{ formatter(scope.row.enddate, "yyyy-MM-dd hh:mm:ss") }}</span>
@@ -49,7 +54,7 @@
         width="50">
         <template #default="scope">
           <div class="dropdown">
-            <el-dropdown trigger="click"  @command="handleCommand">
+            <el-dropdown trigger="click" @command="handleCommand">
               <span class="el-dropdown-link">
                 <el-icon class="el-icon--right"><MoreFilled /></el-icon>
               </span>
@@ -68,8 +73,8 @@
 
     <div class="paging">
       <el-pagination
-        v-model:current-page.sync="currentPage"
-        v-model:page-size="pageSize"
+        :current-page.sync="currentPage"
+        :page-size="pageSize"
         layout="prev, pager, next, jumper"
         size="small"
         :total="total"
@@ -92,7 +97,7 @@ const router = useRouter()
 const handleCommand = (command) => {
   if(command.label){
     // router.push({name:'sceneLibInfo',params:{id:command.id}})
-    window.history.pushState(null,'',`/sceneLibrary/sceneLibInfo/${command.id}`)
+    window.history.pushState(null,'',`/project/sceneLibInfo/${command.id}`)
   }else{
     contactMessageBox((err)=>{console.log(err)})
   }
@@ -100,12 +105,14 @@ const handleCommand = (command) => {
 }
 </script>
 <script>
-import tags from '@/components/tags/tags.vue'
+// import tags from '@/components/tags/tags.vue'
+import tagsNew from '@/components/tags/tagsNew.vue'
 import { func_scenes } from '@/api/scene'
 
 export default {
   components:{
-    tags
+    // tags,
+    tagsNew
   },
   props:{
     search:Object,
@@ -148,6 +155,18 @@ export default {
     this.getList()
   },
   methods: {
+    filterTagsArray(tags){
+      let tagsArr = []
+      let iconsall = this.iconsall;
+      for(let i=0;i<tags.length;i++){
+        for(let j=0;j<iconsall.length;j++){
+          if(iconsall[j].id == tags[i]){
+            tagsArr.push(iconsall[j])
+          }
+        }
+      }
+      return tagsArr;
+    },  
     filterTags(tag){
       let iconsall = this.iconsall;
       for(let j=0;j<iconsall.length;j++){
@@ -160,6 +179,7 @@ export default {
       console.log(`每页 ${val} 条`);
     },
     handleCurrentChange(val) {
+      this.currentPage = val
       this.params.offset = this.params.limit * (val - 1)
       console.log(`当前页: ${val}`);
       this.getList()
@@ -173,11 +193,15 @@ export default {
         "filter[created][min]":'2000-01-01 00:00:00'
       }
       // console.log(this.params.tags,'this.params.tags')
-      if(this.params.input){
+      if (this.params.input){
         params['filter[dataset]'] = this.params.input
       }
-      if(this.params.tags){
+      if (this.params.tags){
         params['filter[tag]'] = this.params.tags
+      }
+      if (this.params.startEndDate){
+        params['filter[starttime][min]'] = this.params.startEndDate[0]
+        params['filter[starttime][max]'] = this.params.startEndDate[1]
       }
 
       func_scenes(params).then(res=>{
@@ -201,23 +225,55 @@ export default {
         console.log(err)
       })
     },
-    getFilterTags(props) {
+    async getFilterTags(props) {
       let tags;
-      if(props.icons.length > 0){
-        console.log(props.icons,'props.icons')
-        tags = props.icons.map(item => item.id).join(',')
-        console.log(tags,'tags')
+      if (props.icons.length > 0){
+        tags = props.icons.filter(it => it.category === '行为交互').map(item => item.id).join(',')
         this.params.tags = tags
-      }else{
+      } else{
         delete this.params.tags;
       }
       
-      if(props.input){
+      if (props.input){
         this.params.input = props.input
-      }else{
+      } else{
         delete this.params.input;
       }
-      
+
+      if (props.startEndDate) {
+        this.params.startEndDate = props.startEndDate
+      } else {
+        delete this.params.startEndDate
+      }
+
+      const datasetTags = props.icons.filter(it => it.category !== '行为交互').map(item => item.id).join(',')
+
+      let dsIds = '';
+      if (datasetTags) {
+        const dsData = await this.$api['findAll']('datasets',{
+          "offset": 0,
+          "limit": 100,
+          "project": this.$route.params.id,
+          "filter[created][min]": "2000-01-01 00:00:00",
+          "tags": datasetTags
+        })
+        dsIds = dsData ? dsData.data.map(it => it.id).join(',') : ''
+      }
+      if (!dsIds && !this.params.tags) {
+        this.findAll_result["count"] = 0;
+        this.findAll_result["limit"] = 0;
+        this.findAll_result["offset"] = 0;
+        this.tableData = []
+        this.total = 0
+      }
+      //有ds并且有tag
+      if (dsIds) {
+        if (this.params.input && dsIds.indexOf(this.params.input) === -1) {
+          this.params.input = dsIds + ',' + this.params.input
+        } else if (!this.params.input || (this.params.input && dsIds.indexOf(this.params.input) !== -1)) {
+          this.params.input = dsIds
+        }
+      }
       this.getList()
     },
     pageChange() {
@@ -260,11 +316,57 @@ export default {
 </script>
 
 <style lang="scss">
-.dataSet_table{
+.tags{
+  display: flex;
+  // justify-content: center;
+  // align-items: center;
+  flex-wrap: wrap;
+  .icon-item{
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-left: 4px;
+    cursor:pointer;
+    height: 32px;
+    margin-bottom: 1.5px;
+    .icon-item-Clearday{
+      // padding: 0px 6px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+    }
+    .clearTag{
+      width: 24px;
+      position: relative;
+      .dataSetListClear{
+        position: absolute;
+        right: 6px;
+        top: 50%;
+        margin-top: -8px;
+      }
+    }
+  }
+  .icon-item-show{
+    border-radius: 8px 24px 24px 8px;
+  }
+}
+.dataSet_table {
   height: 100%;
   padding: 15px 0;
   display: flex;
   flex-direction: column;
+
+  .scene-name {
+    display: flex; 
+    align-items: center;
+
+    .scene-name-tag-icon {
+      width: 24px; 
+      height: 24px; 
+      margin-right: 10px;
+    }
+  }
   .dropdown{
     height: 100%;
     display: flex;
