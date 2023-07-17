@@ -39,6 +39,10 @@
             :value="item">
           </el-option>
         </el-select>
+
+        <div v-if="tabPositionPage == 'projectlead' || tabPositionPage == 'department_leader' || tabPositionPage == 'rdvp'">
+          <el-button @click="downData" style="margin-left: 10px;" size="mini" type="primary">数据导出<i class="el-icon-download el-icon--right"></i></el-button>
+        </div>
         
       </div>
     </el-card>
@@ -56,6 +60,8 @@
         <RDCenterVue :search="search" :activeProject="project" @setProjects="getProjects" v-if="tabPositionPage == 'rdvp'"/>
       </el-tab-pane>
     </el-tabs>
+
+    <downDataVue :downDataProps="downDataProps" v-if="downDataProps.dialogVisible"/>
   </div>
 </template>
 
@@ -64,13 +70,15 @@ import personalVue from '@/components/dailyStatistics/personal.vue'
 import projectVue from '@/components/dailyStatistics/project.vue';
 import department from '@/components/dailyStatistics/department.vue';
 import RDCenterVue from '@/components/dailyStatistics/RDCenter.vue';
+import downDataVue from '@/components/daily/downData.vue'
 import Cookies from 'js-cookie'
 export default {
   components:{
     personalVue,
     projectVue,
     department,
-    RDCenterVue
+    RDCenterVue,
+    downDataVue
   },
   data(){
     return{
@@ -114,19 +122,16 @@ export default {
       isProjectlead:false,
       isDepartment_leader:false,
       rdvp:false,
-      clickIdx:1
+      clickIdx:1,
+      downDataProps:{
+        dialogVisible: false
+      }
     }
   },
   watch:{
     tabPositionPage(newV){
       this.project = []
       this.search.stat_type = newV
-    },
-    value2:{
-      handler: function (val) {
-        
-      },
-      deep: true
     }
   },
   computed: {
@@ -157,6 +162,9 @@ export default {
     this.defaultDate(30)
   },
   methods:{
+    downData(){
+      this.downDataProps.dialogVisible = true
+    },
     getChangeValue(val){
       this.search.start_date = [val[0]]
       this.search.end_date = [val[1]]
@@ -180,7 +188,6 @@ export default {
       }else{
         this.clickIdx++
       }
-      
     },
     dateFormat(fmt, date) {
       let ret="";

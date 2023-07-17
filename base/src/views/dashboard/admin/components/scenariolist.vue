@@ -32,9 +32,8 @@
         width="280">
         <template slot-scope="props">
           <el-form label-position="left" inline class="demo-table-expand">
-
             <div v-if="props.row.node !== 1">
-              {{ JSON.parse(props.row.desc_str).f }} <br/>
+              {{ JSON.parse(props.row.desc_str).f }}<br/>
               {{ JSON.parse(props.row.desc_str).ego }}<br/>
               {{ JSON.parse(props.row.desc_str).obj }}
             </div>

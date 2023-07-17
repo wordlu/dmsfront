@@ -151,11 +151,14 @@ export function export_json_to_excel({
   filename,
   merges = [],
   autoWidth = true,
-  bookType=  'xlsx'
+  bookType= 'xlsx'
 } = {}) {
   /* original data */
   filename = filename || 'excel-list'
+  console.log(filename,'filename')
+  
   data = [...data]
+  
   data.unshift(header);
 
   for (let i = multiHeader.length-1; i > -1; i--) {

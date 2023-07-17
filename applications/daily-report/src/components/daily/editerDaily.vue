@@ -37,7 +37,10 @@
             </el-date-picker>
           </el-form-item>
 
-          <el-button type="success" size="mini" :disabled="ruleForm.date1 == defaultDate?false:true" @click="importJiraTask" v-if="!editerDailyProps.row">自动导入jira任务</el-button>
+          <el-button type="success" size="mini" 
+            :disabled="ruleForm.date1 == defaultDate?false:true" 
+            @click="importJiraTask" 
+            v-if="!editerDailyProps.row && editerDailyProps.type !== 'writeUp'">自动导入jira任务</el-button>
 
           <br>
 
@@ -58,7 +61,7 @@
                 label="项目"
                 width="120">
                 <template slot-scope="scope">
-                  <el-select v-model="scope.row.projectkey" placeholder="请选择项目" v-if="scope.row.type == 'add'" size="mini">
+                  <el-select v-model="scope.row.projectkey" @change="changeProjectkey(scope.row)" placeholder="请选择项目" v-if="scope.row.type == 'add'" size="mini">
                     <el-option
                       v-for="item in func_reviewers_info.projects"
                       :key="item.projectkey"
@@ -70,15 +73,15 @@
                   <span v-else>{{ scope.row.projectkey }}</span>
                 </template>
               </el-table-column>
-              <!-- <el-table-column
+              <el-table-column
                 label="售前项目名称"
                 width="180">
                 <template slot-scope="scope">
-                  <el-input size="mini" v-model.trim="scope.row.secprojectname" v-if="scope.row.type == 'add'" placeholder="请输入内容"></el-input>
+                  <el-input size="mini" v-model.trim="scope.row.secprojectname" :disabled="scope.row.projectkey !== '数据方案售前项目'" v-if="scope.row.type == 'add'" placeholder="请输入内容"></el-input>
                   <span v-else-if="scope.row.type == 'add-row'"></span>
                   <span v-else>{{ scope.row.secprojectname }}</span>
                 </template>
-              </el-table-column> -->
+              </el-table-column>
               <el-table-column
                 label="任务"
                 width="180">
@@ -286,6 +289,11 @@ export default {
     // this.hasMonthTask()
   },
   methods:{
+    changeProjectkey(row){
+      if(row.projectkey !== '数据方案售前项目'){
+        delete row.secprojectname
+      }
+    },
     dateFormat(fmt, date) {
       let ret="";
       date = new Date(date);
@@ -539,7 +547,7 @@ export default {
 
               })
             }else{
-               await this.$api['addItem']('reports',{
+              let options = {
                 account:Cookies.get('account'),
                 date:this.ruleForm.date1,
                 status:"未审核",
@@ -549,7 +557,11 @@ export default {
                 normaltime:parseFloat(parseFloat(normaltime).toFixed(1)),
                 overtime:parseFloat(parseFloat(overtime).toFixed(1)),
                 projects:Array.from(new Set(projects))
-              }).then(async res=>{
+              }
+              if(this.editerDailyProps.type == 'writeUp'){
+                options.writeup = true
+              }
+              await this.$api['addItem']('reports',options).then(async res=>{
                 let id = res._jv.id
                 for(let i=0;i<this.tableData.length;i++){
                   if(i < this.tableData.length - 1){

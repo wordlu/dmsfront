@@ -74,10 +74,18 @@ module.exports = {
           '^/icon':'/icon'
         }
       },
-      // ldp错误详情图片上传接口
-      '/upload/': {
-        // 接口
-        target: "http://zhulu.dms.liangdao.ai.10.86.14.200.nip.io",
+      // // ldp错误详情图片上传接口
+      // '/upload/': {
+      //   // 接口
+      //   target: "http://zhulu.dms.liangdao.ai.10.86.14.200.nip.io",
+      //   changeOrigin: true,
+      //   ws: true,
+      //   pathRewrite:{
+      //     '^/upload':'/upload'
+      //   }
+      // },
+      '/upload':{
+        target: 'http://daily-report.dms.liangdao.ai.10.86.14.200.nip.io',
         changeOrigin: true,
         ws: true,
         pathRewrite:{

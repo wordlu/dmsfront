@@ -29,3 +29,27 @@ export function func_report_statistics(data){
     method: 'GET'
   })
 }
+
+export function func_report_export(data){
+  let url = '/api/func_report_export/'
+  let matrix = Object.entries(data)
+  matrix.forEach((item,index)=>{
+    if(index == 0){
+      url+=`?${item[0]}=${item[1]}`
+    }else{
+      url+=`&${item[0]}=${item[1]}`
+    }
+  })
+  return request({
+    url: url,
+    method: 'GET'
+  })
+}
+
+export function func_users_import(data){
+  return request({
+    url: `/api/func_users_import/`,
+    method: 'POST',
+    data
+  })
+}

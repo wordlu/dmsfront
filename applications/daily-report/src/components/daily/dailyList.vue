@@ -79,12 +79,29 @@
         </el-table-column>
       </el-table-column>
       <el-table-column
+        prop="writeup"
+        label="是否补签"
+        align="center"
+        width="150">
+        <template slot-scope="scope">
+          <el-tag v-if="scope.row.writeup" type="warning">是</el-tag>
+          <el-tag v-else type="success">否</el-tag>
+          <!-- {{ scope.row.writeup?'是':'否' }} -->
+        </template>
+      </el-table-column>
+      <el-table-column
         label="日期"
         align="center"
         width="150">
         <template slot-scope="scope">
-          {{ scope.row.date?dateFormat('YYYY-mm-dd hh:mm:ss',scope.row.date):'' }}
+          {{ scope.row.date?dateFormat('YYYY-mm-dd',scope.row.date):'' }}
         </template>
+      </el-table-column>
+      <el-table-column
+        prop="secprojectname"
+        label="售前项目"
+        align="center"
+        width="150">
       </el-table-column>
       <el-table-column
         prop="normaltime"

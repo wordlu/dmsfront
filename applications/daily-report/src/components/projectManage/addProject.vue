@@ -3,7 +3,7 @@
     <el-dialog
       :title="addProjectProps.type == 'edit'?'编辑项目':'新建项目'"
       :visible.sync="addProjectProps.dialogVisible"
-      width="30%"
+      width="550px"
       v-dialogDrag
       :before-close="handleClose">
       <span>

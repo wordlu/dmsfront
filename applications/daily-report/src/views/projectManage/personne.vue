@@ -3,7 +3,7 @@
     <el-card class="box-card">
       <div class="header">
         <span class="from-item">
-          <b>项目名称：</b>
+          <b>人员名称：</b>
           <el-input size="mini" v-model="searchs.account" placeholder="请输入人员名称" clearable></el-input>
         </span>
         <span class="from-item">
@@ -31,7 +31,7 @@
         <span class="from-item">
           <el-button @click="search" type="success" icon="el-icon-search" size="mini">搜索</el-button>
           <el-button icon="el-icon-edit" @click="addPersonne" size="mini" type="primary">人员录入</el-button>
-          <el-button icon="el-icon-document-add" size="mini" type="success">批量导入</el-button>
+          <el-button @click="updateFile" icon="el-icon-document-add" size="mini" type="success">批量导入</el-button>
         </span>
       </div>
       <el-table
@@ -84,14 +84,16 @@
     </el-card>
 
     <addPersonneVue :addPersonneProps="addPersonneProps" @reList="reList" v-if="addPersonneProps.dialogVisible"/>
+    <uploadFileVue :uploadFileProps="uploadFileProps" @reList="reList" v-if="uploadFileProps.dialogVisible"/>
   </div>
 </template>
 
 <script>
 import addPersonneVue from '@/components/projectManage/addPersonne.vue'
+import uploadFileVue from '@/components/projectManage/uploadFile.vue'
 export default {
   components:{
-    addPersonneVue
+    addPersonneVue , uploadFileVue
   },
   data(){
     return{
@@ -113,6 +115,9 @@ export default {
       addPersonneProps:{
         dialogVisible:false
       },
+      uploadFileProps:{
+        dialogVisible:false
+      },
       roles:[
         '部门成员','项目经理','部门负责人'
       ],
@@ -130,6 +135,9 @@ export default {
     this.getList()
   },
   methods:{
+    updateFile(){
+      this.uploadFileProps.dialogVisible = true;
+    },
     editPersonne(row){
       this.addPersonneProps.type = 'edit'
       this.addPersonneProps.row = row
