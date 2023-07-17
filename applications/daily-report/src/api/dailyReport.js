@@ -53,3 +53,11 @@ export function func_users_import(data){
     data
   })
 }
+
+export function updatePassword(data){
+  return request({
+    url: `/api/ld_user/users/${data.user_id}`,
+    method: 'PUT',
+    data
+  })
+}

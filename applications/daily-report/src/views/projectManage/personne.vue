@@ -65,10 +65,11 @@
         <el-table-column
           fixed="right"
           label="操作"
-          width="150">
+          width="180">
           <template slot-scope="scope">
             <el-button type="text" size="small" @click="editPersonne(scope.row)">编辑</el-button>
-            <el-link type="danger" size="small" @click="deletePersonne(scope.row)">删除</el-link>
+            <el-button type="text" size="small" @click="updatePassWord(scope.row)">修改密码</el-button>
+            <el-link style="margin-left: 10px;" type="danger" size="small" @click="deletePersonne(scope.row)">删除</el-link>
           </template>
         </el-table-column>
       </el-table>
@@ -85,15 +86,17 @@
 
     <addPersonneVue :addPersonneProps="addPersonneProps" @reList="reList" v-if="addPersonneProps.dialogVisible"/>
     <uploadFileVue :uploadFileProps="uploadFileProps" @reList="reList" v-if="uploadFileProps.dialogVisible"/>
+    <updatePassWordProps :updatePassWordProps="updatePassWordProps" v-if="updatePassWordProps.dialogVisible"/>
   </div>
 </template>
 
 <script>
 import addPersonneVue from '@/components/projectManage/addPersonne.vue'
 import uploadFileVue from '@/components/projectManage/uploadFile.vue'
+import updatePassWordProps from '@/components/projectManage/updatePassWord.vue'
 export default {
   components:{
-    addPersonneVue , uploadFileVue
+    addPersonneVue , uploadFileVue , updatePassWordProps
   },
   data(){
     return{
@@ -118,6 +121,9 @@ export default {
       uploadFileProps:{
         dialogVisible:false
       },
+      updatePassWordProps:{
+        dialogVisible:false
+      },
       roles:[
         '部门成员','项目经理','部门负责人'
       ],
@@ -135,6 +141,10 @@ export default {
     this.getList()
   },
   methods:{
+    updatePassWord(row){
+      this.updatePassWordProps.row = row
+      this.updatePassWordProps.dialogVisible = true
+    },
     updateFile(){
       this.uploadFileProps.dialogVisible = true;
     },
