@@ -28,6 +28,7 @@ export default {
                   let scene = {}
                   scene.x = it[0]
                   scene.y = item.start
+                  scene.e = item.end
                   scene.h = item.end - item.start
                   scene.t = i
                   return scene
@@ -76,10 +77,10 @@ export default {
                 .domain(data1.map((d) => d.x))
                 .range([g_height, 0])
             // x轴
-            const xMax = d3.max(data1.map((d) => d.y))
+            const xMax = d3.max(data1.map((d) => d.e))
             const ava_xMax = xMax / x_scale_num
             const scaleX = d3.scaleLinear()
-                .domain([0, Math.ceil(d3.max(data1.map((d) => d.y)) + ava_xMax)])
+                .domain([0, Math.ceil(xMax + ava_xMax)])
                 .range([0, g_width])
 
             const svg = d3.select(".svg")
