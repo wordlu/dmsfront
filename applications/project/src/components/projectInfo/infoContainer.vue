@@ -160,15 +160,15 @@ export default {
         })
       
       // 添加文字
-      groups.append("text")
-        .attr("transform", function (d) {
-          //位置设在中心处
-          return "translate(" + arc_generator.centroid(d) + ")";
-        })
-        .attr("text-anchor", "middle")
-        .text(function (d, i) {
-          return d.data
-        })
+      // groups.append("text")
+      //   .attr("transform", function (d) {
+      //     //位置设在中心处
+      //     return "translate(" + arc_generator.centroid(d) + ")";
+      //   })
+      //   .attr("text-anchor", "middle")
+      //   .text(function (d, i) {
+      //     return d.data
+      //   })
       
       const tooltip = d3.select("#d3Chart")
 				.append("div")
