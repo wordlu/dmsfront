@@ -15,7 +15,7 @@
             <el-input type="password" v-model="ruleForm.checkPass" autocomplete="off"></el-input>
           </el-form-item>
           <el-form-item>
-            <el-button type="primary" @click="submitForm('ruleForm')">提交</el-button>
+            <el-button :loading="loading" type="primary" @click="submitForm('ruleForm')">提交</el-button>
             <el-button @click="resetForm('ruleForm')">重置</el-button>
             <el-button size="mini" @click="updatePassWordProps.dialogVisible = false">取 消</el-button>
           </el-form-item>
@@ -65,13 +65,15 @@ export default {
         checkPass: [
           { validator: validatePass2, trigger: 'blur' }
         ]
-      }
+      },
+      loading:false
     };
   },
   methods: {
     submitForm(formName) {
       this.$refs[formName].validate((valid) => {
         if (valid) {
+          this.loading = true
           let options = {
             user_id:this.updatePassWordProps.row.userid,
             password:this.ruleForm.pass
@@ -83,8 +85,10 @@ export default {
               message: '修改成功',
               type: 'success'
             });
+            this.loading = false
           }).catch((err)=>{
             this.$message.error('修改失败，请联系相关工作人员');
+            this.loading = false
           })
         } else {
           console.log('error submit!!');

@@ -9,7 +9,7 @@
       <span>
         <el-form :model="ruleForm" :rules="rules" size="mini" ref="ruleForm" label-width="100px" class="demo-ruleForm">
           <el-form-item label="人员名称" prop="account">
-            <el-input v-model="ruleForm.account"></el-input>
+            <el-input v-model="ruleForm.account" :disabled="addPersonneProps.type == 'edit'" @input="ruleForm.account = ruleForm.account.replace(/[\u4E00-\u9FA5]/g,'')"></el-input>
           </el-form-item>
           <el-form-item label="部门" prop="department">
             <el-select v-model="ruleForm.department" placeholder="请选择部门">
@@ -24,7 +24,7 @@
         </el-form>
       </span>
       <span slot="footer" class="dialog-footer">
-        <el-button size="mini" @click="addPersonneProps.dialogVisible = false">取 消</el-button>
+        <el-button size="mini" @click="addPersonneProps.dialogVisible = false;delete addPersonneProps.row;delete addPersonneProps.type">取 消</el-button>
         <el-button size="mini" type="primary" @click="submitForm('ruleForm')">录 入</el-button>
       </span>
     </el-dialog>
@@ -84,6 +84,8 @@ export default {
       this.$confirm('确认关闭？')
         .then(_ => {
           this.addPersonneProps.dialogVisible = false
+          delete this.addPersonneProps.row
+          delete this.addPersonneProps.type
         })
         .catch(_ => {});
     },
@@ -97,6 +99,8 @@ export default {
                 message: `${ this.ruleForm.account } 人员信息修改成功`,
                 type: 'success'
               });
+              delete this.addPersonneProps.row
+              delete this.addPersonneProps.type
               this.$emit('reList')
             })
           }else{

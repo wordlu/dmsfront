@@ -77,7 +77,7 @@
                 label="售前项目名称"
                 width="180">
                 <template slot-scope="scope">
-                  <el-input size="mini" v-model.trim="scope.row.secprojectname" :disabled="scope.row.projectkey !== '数据方案售前项目'" v-if="scope.row.type == 'add'" placeholder="请输入内容"></el-input>
+                  <el-input size="mini" v-model.trim="scope.row.secprojectname" :disabled="!hassecprojectname(scope.row.projectkey)" v-if="scope.row.type == 'add'" placeholder="请输入内容"></el-input>
                   <span v-else-if="scope.row.type == 'add-row'"></span>
                   <span v-else>{{ scope.row.secprojectname }}</span>
                 </template>
@@ -210,29 +210,6 @@ export default {
             picker.$emit('pick', date);
           }
         }],
-        // cellClassName:function(time){
-        //   const date = new Date(time.getTime())
-        //   var y = date.getFullYear() // 年份
-        //   var m = date.getMonth() + 1 // 月份，注意：js里的月要加1
-        //   var d = date.getDate() // 日
-
-        //   if(m < 10){
-        //     m = '0'+m
-        //   }
-        //   if(d < 10){
-        //     d = '0'+d
-        //   }
-
-        //   let c_time = y + '-' + m + '-' + d;
-          
-        //   for(let i=0;i<monthInfo.length;i++){
-        //     if(monthInfo[i].date){
-        //       if(monthInfo[i].date.split('T')[0] == c_time){
-        //         return 'complete'
-        //       }
-        //     }
-        //   }
-        // }
       },
       options:{
         limit:10,
@@ -262,7 +239,10 @@ export default {
       ],
       deleteIds:[],
       notTodayTask:false,
-      btnloading:false
+      btnloading:false,
+      secprojectnames:[
+        '数据方案售前项目','场端售前项目','车端售前项目'
+      ]
     }
   },
   computed: {
@@ -289,6 +269,16 @@ export default {
     // this.hasMonthTask()
   },
   methods:{
+    hassecprojectname(arg){
+      let arr = this.secprojectnames.filter((item)=>{
+        return arg == item
+      })
+      if(arr.length>0){
+        return true
+      }else{
+        return false
+      }
+    },
     changeProjectkey(row){
       if(row.projectkey !== '数据方案售前项目'){
         delete row.secprojectname
@@ -448,6 +438,18 @@ export default {
               this.btnloading = false
               return;
             }
+
+            if(this.hassecprojectname(this.tableData[i].projectkey)){
+              if(!this.tableData[i].secprojectname || this.tableData[i].secprojectname == ''){
+                this.$confirm('请填写售前项目名称', '提示', {
+                  confirmButtonText: '确定',
+                  showCancelButton:true,
+                  type: 'warning'
+                })
+                this.btnloading = false
+                return;
+              }
+            }
             
             //计算正常工时及加班工时
             if(this.tableData[i].normaltime !== null){
@@ -601,6 +603,16 @@ export default {
             type: 'warning'
           })
         }else{
+          if(this.hassecprojectname(this.tableData[index-1].projectkey)){
+            if(!this.tableData[index-1].secprojectname || this.tableData[index-1].secprojectname == ''){
+              this.$confirm('请填写售前项目名称', '提示', {
+                confirmButtonText: '确定',
+                showCancelButton:true,
+                type: 'warning'
+              })
+              return;
+            }
+          }
           this.$set(this.tableData[index],"type","add")
           this.tableData.push({type:"add-row",normaltime:0,overtime:0});
           this.total = this.tableData.length;
