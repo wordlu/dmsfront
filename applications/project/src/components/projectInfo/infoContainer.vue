@@ -49,8 +49,8 @@
       <div class="charts-item" id="d3Chart">
         <div class="chart-left">
           <span>按场景类型统计个数（个）</span>
-          <!-- <barChartVue /> -->
           <div id="bar"></div>
+          <!-- <insightpage /> -->
         </div>
 
         <div class="chart-right">
@@ -69,10 +69,11 @@ import jsCookie from 'js-cookie'
 import barChartVue from './charts/barChart.vue'
 import * as d3 from "d3";
 import { fetchProjectSceneStatistics } from '@/api/flow';
-
+import insightpage from '@/components/d3BaseChartFilter/insightpage.vue'
 export default {
   components: {
-    barChartVue
+    barChartVue,
+    insightpage
   },
   data() {
     return {
