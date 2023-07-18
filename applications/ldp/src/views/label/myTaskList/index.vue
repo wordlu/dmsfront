@@ -281,6 +281,7 @@
         <el-button type="primary" @click=" submitForm('ruleForm')">确 定</el-button>
       </span>
     </el-dialog>
+
     <!-- 批量编辑dialog -->
     <el-dialog title="批量修改状态" :visible.sync="createTask.edit" width="650px">
       <el-form :model="batchEditing" ref="batchEditing" label-width="140px" class="demo-ruleForm" style="width: 600px">
@@ -355,6 +356,7 @@ export default {
     thirtyOneDaysAgo.setDate(currentDate.getDate() - 31);
     const thirtyOneDaysAgoString = thirtyOneDaysAgo.toISOString().split('T')[0];
     return {
+      debounce:false,//认领请求中
       //
       createTask: {
         dialogVisible: false,//认领新任务
@@ -789,8 +791,17 @@ export default {
       this.$refs[formName].validate(valid => {
         if (valid) {
           //认领任务
+          if (this.debounce) {
+            this.$message({
+                message: '认领执行中',
+                type: 'info'
+              });
+            return
+          }
+          this.debounce = true
           claim_task(this.ruleForm)
             .then(res => {
+              this.debounce = false
               this.$message({
                 message: '成功',
                 type: 'success'
@@ -802,6 +813,7 @@ export default {
               // this.getpreject()
             })
             .catch(err => {
+              this.debounce = false
               // this.$message({
               //   message: err.error_message,
               //   type: 'error'
@@ -809,6 +821,9 @@ export default {
 
               console.log(err);
               // this.getList()
+            })
+            .finally(() => {
+              this.debounce = false
             });
         } else {
           console.log("error submit!!");
