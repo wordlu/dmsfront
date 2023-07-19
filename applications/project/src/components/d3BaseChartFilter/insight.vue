@@ -87,9 +87,9 @@ export default {
 
         resizeHandler(w, h) {
             if (w) this.width = w
-            else this.width = this.$refs.viewport.offsetWidth
+            // else this.width = this.$refs.viewport.offsetWidth
             if (h) this.height = h
-            else this.height = this.$refs.viewport.offsetHeight
+            // else this.height = this.$refs.viewport.offsetHeight
 
             if (this.policy) {
                 this.policy.resetPolicyConstraints({ width: this.width, height: this.height })
