@@ -4,6 +4,8 @@ export default class PhDataSource {
     constructor(id, data, adapter=null) {
         this.id = id
         this.sort = {}
+        this.data = data
+        this.xAxisData = []
         this.filter = {}
         this.batch_size = 100
         if (!adapter)
@@ -18,54 +20,16 @@ export default class PhDataSource {
         return result
     }
 
-    refreshPolicyData(ele, policyQuery, policySchema) {
-      ele.policy.datasource.data = [
-          {
-              "xProperty": "物体车切出",
-              "yProperty": 141
-          },
-          {
-              "xProperty": "主车减速",
-              "yProperty": 378
-          },
-          {
-              "xProperty": "主车加速",
-              "yProperty": 357
-          },
-          {
-              "xProperty": "主车跟随前车",
-              "yProperty": 273
-          },
-          {
-              "xProperty": "物体车切入",
-              "yProperty": 252
-          },
-          {
-              "xProperty": "前方无车",
-              "yProperty": 84
-          },
-          {
-              "xProperty": "周围物体密度11-15",
-              "yProperty": 63
-          },
-          {
-              "xProperty": "主车停车",
-              "yProperty": 63
-          },
-          {
-              "xProperty": "周围物体密度6-10",
-              "yProperty": 42
-          },
-          {
-              "xProperty": "周围物体密度16-20",
-              "yProperty": 42
-          },
-          {
-              "xProperty": "主车转弯",
-              "yProperty": 21
-          }
-      ]
-
-      ele.dataIsReady++
+    refreshPolicyData(ele, x, y) {
+      // if (this.data && this.data.length > 0) {
+        const arr = [ { "scenes_name": "物体车切出", "count_num": 535 }, { "scenes_name": "主车减速", "count_num": 477 }, { "scenes_name": "主车加速", "count_num": 455 }, { "scenes_name": "物体车切入", "count_num": 366 }, { "scenes_name": "主车跟随前车", "count_num": 317 }, { "scenes_name": "周围物体密度11-15", "count_num": 143 }, { "scenes_name": "周围物体密度6-10", "count_num": 93 }, { "scenes_name": "周围物体密度16-20", "count_num": 87 }, { "scenes_name": "主车停车", "count_num": 86 }, { "scenes_name": "前方无车", "count_num": 85 }, { "scenes_name": "主车转弯", "count_num": 31 }, { "scenes_name": "周围物体密度-大于20", "count_num": 18 }, { "scenes_name": "主车匀速行驶", "count_num": 1 } ]
+        if (this.xAxisData.length > 0) {
+          ele.policy.datasource.data = arr.filter(it => this.xAxisData.includes(it[x]))
+        } else {
+          ele.policy.datasource.data = arr
+        }
+        
+        ele.dataIsReady++ 
+      // }
     }
 }

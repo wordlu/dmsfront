@@ -25,11 +25,11 @@
                             />
                           </el-select>
                         </el-form-item>
-
                         <el-form-item label="X轴" >
-                          <el-select v-model="XAxisArray" class="m-1" placeholder="Select" :size="small" multiple>
+                          <el-select v-model="XAxisArray" class="m-1"
+                            placeholder="Select" collapse-tags collapse-tags-tooltip :size="small" multiple>
                             <el-option
-                              v-for="(item,index) in policyCandidate"
+                              v-for="(item,index) in getXData(allData)"
                               :key="index+'type'"
                               :label="item"
                               :value="item"
@@ -49,21 +49,9 @@
                         </el-form-item> -->
                       </el-form>
                     </div>
-                    <!-- <div class="axis">
-                        <span class="axis-title">Y轴</span>
-                        <div class="drop" @drop="dropContentY" @dragover.prevent>
-                            <p>{{yProperty}}</p>
-                        </div>
-                    </div>
-                    <div class="axis">
-                        <span class="axis-title">X轴</span>
-                        <div class="drop" @drop="dropContentX" @dragover.prevent>
-                            <p>{{xProperty}}</p>
-                        </div>
-                    </div> -->
                 </div>
                 <div class="content" ref="content">
-                    <histogram ref="histogram" :policy="policy" />
+                    <histogram ref="histogram" :policy="policy" :initHeight="300" />
                 </div>
             </div>
         </div>
@@ -82,25 +70,13 @@ export default {
             type: Boolean,
             default: true
         },
-        filterTreeData: {
-            type: Array,
-            default: function () {
-                return [
-                    { label: "Filters", children: [ { label: "sub-filters", children: [], leaf: true }] },
-                    { label: "Display", children: [ { label: "sub-display", children: [], leaf: true }] },
-                    { label: "Color", children: [ { label: "sub-color", children: [], leaf: true }] },
-                    { label: "Animation", children: [ { label: "sub-animation", children: [], leaf: true }] },
-                    { label: "Subcharts", children: [ { label: "sub-charts", children: [], leaf: true }] },
-                    { label: "Tooltip", children: [ { label: "sub-tooltip", children: [], leaf: true }] }
-                ]
-            }
-        },
         policy: {
             type: Object,
             default: function() {
                 return null
             }
         },
+        allData: Object,
         xProperty: String,
         yProperty: String,
         policyName: String
@@ -112,7 +88,6 @@ export default {
             XAxisArray: [],
             draggingItem: null,
             needRefresh: 0,
-            schemaRefresh: 0,
             needRefreshData: 0,
             lst: [],
             activeName: "first",
@@ -129,32 +104,21 @@ export default {
         const h = this.$refs.content.offsetHeight
         this.$refs.histogram.resizeHandler(w, h)
 
-        this.needRefresh++
-        this.schemaRefresh++
+        this.needRefresh++ //渲染图表
+        this.$refs.histogram.schemaIsReady++ //渲染图表数据
     },
     updated() {
         this.tmpPolicyName = this.policyName
     },
     methods: {
-        getCookie(name) {
-            let arr, reg = new RegExp("(^| )" + name + "=([^;]*)(;|$)");
-            if (arr = document.cookie.match(reg))
-                return (arr[2]);
-            else
-                return null;
-        },
-        refreshSchema() {
-            // if (this.policy) {
-            //     await this.policy.schema.requestSchema(this)
-            //     // this.lst = this.policy.schema.schema
-            //     this.lst=['schema1', 'schema2', 'schema3', 'schema4']
-            //     this.$refs.histogram.schemaIsReady++
-            // }
-            if (this.policy) {
-              this.lst=['schema1', 'schema2', 'schema3', 'schema4']
-              this.$refs.histogram.schemaIsReady++
-            }
+        getXData(data) {
+          if (data.data && data.data.length > 0) {
+            const arr =  data.data.map(it => it[this.xProperty])
+            this.XAxisArray = arr
             
+            return arr;
+          }
+          return []
         },
         refresh() {
             if (this.policy) {
@@ -167,11 +131,11 @@ export default {
         dragEnd() {
             this.clearDraggingStatus()
         },
-        dropContentX(_) {
+        dropContentX(data) {
             // this.xProperty = this.draggingItem
             const event = new Event("x-property")
             event.args = {
-                "xProperty": this.draggingItem
+                "xProperty": data
             }
             this.$emit("x-property", event)
             this.clearDraggingStatus()
@@ -195,6 +159,12 @@ export default {
         }
     },
     watch: {
+        XAxisArray: {
+          handler(newValue) {
+            this.dropContentX(newValue)
+          },
+          deep: true
+        },
         tmpPolicyName(n, o) {
             if (n !== o) {
                 const event = new Event("event")
@@ -213,9 +183,6 @@ export default {
         policy(n, o) {
             this.needRefresh++
         },
-        schemaRefresh(n, o) {
-            this.refreshSchema()
-        }
     }
 }
 </script>

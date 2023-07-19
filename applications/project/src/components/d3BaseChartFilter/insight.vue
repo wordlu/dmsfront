@@ -1,7 +1,7 @@
 <template>
     <div class="viewport" ref="viewport" :style="viewportStyle()">
         <div v-if="showChart" ref="chart" class="chart" @dblclick.stop="$emit('selected')" />
-        <div v-else class="placeholder" @dblclick.stop="$emit('selected')"></div>
+        <div v-else class="placeholder" @dblclick.stop="$emit('selected')">{{ policy }}</div>
     </div>
 </template>
 <script>
@@ -17,11 +17,11 @@ export default {
         },
         initWidth: {
             type: Number,
-            default: 1000
+            default: 800
         },
         initHeight: {
             type: Number,
-            default: 600
+            default: 200
         },
         policy: {
             type: Object,
@@ -38,7 +38,8 @@ export default {
             needRefresh: 0,
             // policy: null,
             width: 800,
-            height: 280
+            height: 200,
+            showChart: false
         }
     },
     components: {
@@ -46,7 +47,7 @@ export default {
     },
     computed: {
         showChart: function() {
-            return this.policy.xProperty.length > 0 && this.policy.yProperty.length > 0
+            return this.policy && this.policy.xProperty.length > 0 && this.policy.yProperty.length > 0
         }
     },
     mounted () {
@@ -54,10 +55,11 @@ export default {
         this.height = this.initHeight
         if (this.policy) {
             this.resizeHandler(this.width, this.height)
+            if (!this.policy.isReady()) {
+                this.schemaIsReady++
+            }
         }
-        if (!this.policy.isReady()) {
-            this.schemaIsReady++
-        }
+        
     },
     methods: {
         getCookie(name) {
@@ -86,7 +88,7 @@ export default {
         resizeHandler(w, h) {
             if (w) this.width = w
             else this.width = this.$refs.viewport.offsetWidth
-
+            debugger
             if (h) this.height = h
             else this.height = this.$refs.viewport.offsetHeight
 
@@ -103,12 +105,14 @@ export default {
     },
     watch: {
         schemaIsReady(n, o) {
+            // 图表数据
             this.policy.refreshData(this)
         },
         dataIsReady(n, o) {
             this.render()
         },
         needRefresh(n, o) {
+            // 渲染图表
             if (this.policy && this.policy.isReady()) {
                 this.render()
             }
@@ -117,6 +121,7 @@ export default {
             if (n) {
                 this.resizeHandler(this.width, this.height)
                 this.schemaIsReady++
+                // this.showChart = n && n.xProperty.length > 0 && n.yProperty.length > 0
             }
         },
         initWidth(n, o) {

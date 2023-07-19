@@ -80,7 +80,7 @@ export default {
     return {
       projectInfo: {},
       allData: {
-        data: {},
+        data: [],
         activeContent: {
           policyName: 'bar',
           index: 1
@@ -112,6 +112,8 @@ export default {
     const pieData = await fetchProjectSceneStatistics({ project: this.$route.params.id, statistics_name: 'scene_durations' })
     const barData = await fetchProjectSceneStatistics({ project: this.$route.params.id, statistics_name: 'scene_count' })
     this.allData.data = barData.data.stat_data
+    this.allData.activeContent.x = 'scenes_name'
+    this.allData.activeContent.y = 'count_num'
     this.clearChart()
     this.getlist(barData)
     this.getPie(pieData)

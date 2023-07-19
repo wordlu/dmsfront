@@ -2,10 +2,10 @@
 <template>
   <div class="insight-page">
       <div class="project_info_left">
-        {{ allData }}
           <insightComponent v-if="isMounted"
             class="insight-content"
             :policy="currentPolicy"
+            :allData="allData"
             :policy-name="activeContent.policyName"
             :x-property="activeContent.x"
             :y-property="activeContent.y"
@@ -97,9 +97,10 @@ export default {
           this.$refs.histogram.needRefreshData++
       },
       changeXProperty(param) {
-          const content = this.activeContent
-          content.x = param.args.xProperty
-          this.currentPolicy.xProperty = content.x
+          // const content = this.activeContent
+          // content.x = param.args.xProperty
+          // this.currentPolicy.xProperty = content.x
+          this.currentPolicy.datasource.xAxisData = param.args.xProperty
           this.$refs.histogram.needRefreshData++
       },
       changeYProperty(param) {

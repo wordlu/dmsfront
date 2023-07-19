@@ -68,9 +68,9 @@ export default class PhStackChartPolicy extends policy{
     render (d3, data, ele) {
       data = [
         {
-            "xProperty": "物体车切出",
-            "yProperty": 10,
-            "zProperty": 100
+          "xProperty": "物体车切出",
+          "yProperty": 10,
+          "zProperty": 100
         },
         {
           "xProperty": "物体车切出",
