@@ -49,8 +49,9 @@
       <div class="charts-item" id="d3Chart">
         <div class="chart-left">
           <span>按场景类型统计个数（个）</span>
-          <div id="bar"></div>
-          <!-- <insightpage /> -->
+          <!-- <div id="bar"></div> -->
+          <insightpage 
+            :allData="allData"/>
         </div>
 
         <div class="chart-right">
@@ -78,6 +79,13 @@ export default {
   data() {
     return {
       projectInfo: {},
+      allData: {
+        data: {},
+        activeContent: {
+          policyName: 'bar',
+          index: 1
+        }
+      },
       statisticsList: [
         {
           label:"数据集",
@@ -103,6 +111,7 @@ export default {
     this.getConnectors()
     const pieData = await fetchProjectSceneStatistics({ project: this.$route.params.id, statistics_name: 'scene_durations' })
     const barData = await fetchProjectSceneStatistics({ project: this.$route.params.id, statistics_name: 'scene_count' })
+    this.allData.data = barData.data.stat_data
     this.clearChart()
     this.getlist(barData)
     this.getPie(pieData)

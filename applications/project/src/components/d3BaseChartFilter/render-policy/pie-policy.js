@@ -162,7 +162,6 @@ export default class PhPieChartPolicy extends policy{
     }
 
     refreshData(ele) {
-      debugger
         if (this.xProperty && this.yProperty) {
             return this.datasource.refreshPolicyData(ele, this.buildPieChartQueryString(), this.buildPolicySchema())
         }

@@ -143,15 +143,18 @@ export default {
             else
                 return null;
         },
-        async refreshSchema() {
+        refreshSchema() {
             // if (this.policy) {
             //     await this.policy.schema.requestSchema(this)
             //     // this.lst = this.policy.schema.schema
             //     this.lst=['schema1', 'schema2', 'schema3', 'schema4']
             //     this.$refs.histogram.schemaIsReady++
             // }
-            this.lst=['schema1', 'schema2', 'schema3', 'schema4']
-            this.$refs.histogram.schemaIsReady++
+            if (this.policy) {
+              this.lst=['schema1', 'schema2', 'schema3', 'schema4']
+              this.$refs.histogram.schemaIsReady++
+            }
+            
         },
         refresh() {
             if (this.policy) {

@@ -1,16 +1,13 @@
 
 
 export default class PhDataSource {
-    constructor(id, projectId, datasetName, adapter=null) {
+    constructor(id, data, adapter=null) {
         this.id = id
         this.sort = {}
         this.filter = {}
-        this.projectId = projectId
-        this.name = datasetName
         this.batch_size = 100
         if (!adapter)
             this.adapter = this.defaultAdapter
-        this.debugToken = "943a2d87af3d5ff226830189339db32e4f8d2c2a5664f5c2b1cf30294b065782"
     }
 
     defaultAdapter(row, cols) {

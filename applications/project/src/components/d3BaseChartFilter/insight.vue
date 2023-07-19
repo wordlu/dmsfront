@@ -97,14 +97,12 @@ export default {
         },
 
         render() {
-            debugger
             this.d3.select(this.$refs.chart).selectAll("svg").remove()
             this.policy.render(this.d3, this.policy.datasource.data, this.$refs.chart)
         }
     },
     watch: {
         schemaIsReady(n, o) {
-          debugger
             this.policy.refreshData(this)
         },
         dataIsReady(n, o) {
