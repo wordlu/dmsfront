@@ -11,7 +11,6 @@
                       <el-form
                         ref="form"
                         :inline="true"
-                        label-width="auto"
                         :size="small"
                         label-position="left"
                       >
@@ -26,8 +25,12 @@
                           </el-select>
                         </el-form-item>
                         <el-form-item label="X轴" >
-                          <el-select v-model="XAxisArray" class="m-1"
-                            placeholder="Select" collapse-tags collapse-tags-tooltip :size="small" multiple>
+                          <el-select 
+                            v-model="XAxisArray" 
+                            class="m-1 tags-select-input"
+                            placeholder="请选择" clearable
+                            collapse-tags collapse-tags-tooltip 
+                            :size="small" multiple>
                             <el-option
                               v-for="(item,index) in getXData(allData)"
                               :key="index+'type'"
@@ -188,6 +191,20 @@ export default {
 </script>
 
 <style scoped lang="scss">
+
+    .tags-select-input {
+      height: 32px;
+    }
+    .tags-select-input ::v-deep .el-select__tags {
+      height: 32px;
+      word-break:keep-all;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+    .tags-select-input ::v-deep .el-select-tags-wrapper.has-prefix {
+      display: flex;
+    }
     .page {
         display: flex;
         flex-direction: column;

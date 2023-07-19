@@ -94,6 +94,7 @@ export default {
           const content = this.activeContent
           content.policyName = param.args.name
           this.currentPolicy = this.createPolicyWithinContent()
+          this.currentPolicy.datasource.defaultData = this.allData.data
           this.$refs.histogram.needRefreshData++
       },
       changeXProperty(param) {
@@ -115,6 +116,7 @@ export default {
           handler(newValue) {
             this.activeContent = newValue.activeContent
             this.currentPolicy = this.createPolicyWithinContent()
+            this.currentPolicy.datasource.defaultData = newValue.data
           },
           deep: true,
           immediate: true,

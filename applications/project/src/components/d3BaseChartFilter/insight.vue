@@ -88,7 +88,6 @@ export default {
         resizeHandler(w, h) {
             if (w) this.width = w
             else this.width = this.$refs.viewport.offsetWidth
-            debugger
             if (h) this.height = h
             else this.height = this.$refs.viewport.offsetHeight
 

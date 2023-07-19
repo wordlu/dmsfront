@@ -66,98 +66,98 @@ export default class PhStackChartPolicy extends policy{
     }
 
     render (d3, data, ele) {
-      data = [
-        {
-          "xProperty": "物体车切出",
-          "yProperty": 10,
-          "zProperty": 100
-        },
-        {
-          "xProperty": "物体车切出",
-          "yProperty": 20,
-          "zProperty": 200
-        },
-        {
-          "xProperty": "物体车切出",
-          "yProperty": 60,
-          "zProperty": 300
-        },
-        {
-          "xProperty": "物体车切出",
-          "yProperty": 20,
-          "zProperty": 800
-        },
-        {
-          "xProperty": "物体车切出1",
-          "yProperty": 10,
-          "zProperty": 300
-      },
-      {
-        "xProperty": "物体车切出1",
-        "yProperty": 20,
-        "zProperty": 500
-      },
-      {
-        "xProperty": "物体车切出1",
-        "yProperty": 60,
-        "zProperty": 300
-      },
-      {
-        "xProperty": "物体车切出1",
-        "yProperty": 20,
-        "zProperty": 100
-      },
-      // {
-      //   "xProperty": "主车减速",
-      //   "yProperty": 40,
-      //   "zProperty": 800
-      // },
-        // {
-        //     "xProperty": "主车加速",
-        //     "yProperty": 30,
-        //     "zProperty": 70
-        // },
-        // {
-        //     "xProperty": "主车跟随前车",
-        //     "yProperty": 40,
-        //     "zProperty": 53
-        // },
-        // {
-        //     "xProperty": "物体车切入",
-        //     "yProperty": 50,
-        //     "zProperty": 50
-        // },
-        // {
-        //     "xProperty": "前方无车",
-        //     "yProperty": 60,
-        //     "zProperty": 67
-        // },
-        // {
-        //     "xProperty": "周围物体密度11-15",
-        //     "yProperty": 63,
-        //     "zProperty": 90
-        // },
-        // {
-        //     "xProperty": "主车停车",
-        //     "yProperty": 70,
-        //     "zProperty": 89
-        // },
-        // {
-        //     "xProperty": "周围物体密度6-10",
-        //     "yProperty": 42,
-        //     "zProperty": 80
-        // },
-        // {
-        //     "xProperty": "周围物体密度16-20",
-        //     "yProperty": 42,
-        //     "zProperty": 60
-        // },
-        // {
-        //     "xProperty": "主车转弯",
-        //     "yProperty": 21,
-        //     "zProperty": 30
-        // }
-    ]
+    //   data = [
+    //     {
+    //       "xProperty": "物体车切出",
+    //       "yProperty": 10,
+    //       "zProperty": 100
+    //     },
+    //     {
+    //       "xProperty": "物体车切出",
+    //       "yProperty": 20,
+    //       "zProperty": 200
+    //     },
+    //     {
+    //       "xProperty": "物体车切出",
+    //       "yProperty": 60,
+    //       "zProperty": 300
+    //     },
+    //     {
+    //       "xProperty": "物体车切出",
+    //       "yProperty": 20,
+    //       "zProperty": 800
+    //     },
+    //     {
+    //       "xProperty": "物体车切出1",
+    //       "yProperty": 10,
+    //       "zProperty": 300
+    //   },
+    //   {
+    //     "xProperty": "物体车切出1",
+    //     "yProperty": 20,
+    //     "zProperty": 500
+    //   },
+    //   {
+    //     "xProperty": "物体车切出1",
+    //     "yProperty": 60,
+    //     "zProperty": 300
+    //   },
+    //   {
+    //     "xProperty": "物体车切出1",
+    //     "yProperty": 20,
+    //     "zProperty": 100
+    //   },
+    //   // {
+    //   //   "xProperty": "主车减速",
+    //   //   "yProperty": 40,
+    //   //   "zProperty": 800
+    //   // },
+    //     // {
+    //     //     "xProperty": "主车加速",
+    //     //     "yProperty": 30,
+    //     //     "zProperty": 70
+    //     // },
+    //     // {
+    //     //     "xProperty": "主车跟随前车",
+    //     //     "yProperty": 40,
+    //     //     "zProperty": 53
+    //     // },
+    //     // {
+    //     //     "xProperty": "物体车切入",
+    //     //     "yProperty": 50,
+    //     //     "zProperty": 50
+    //     // },
+    //     // {
+    //     //     "xProperty": "前方无车",
+    //     //     "yProperty": 60,
+    //     //     "zProperty": 67
+    //     // },
+    //     // {
+    //     //     "xProperty": "周围物体密度11-15",
+    //     //     "yProperty": 63,
+    //     //     "zProperty": 90
+    //     // },
+    //     // {
+    //     //     "xProperty": "主车停车",
+    //     //     "yProperty": 70,
+    //     //     "zProperty": 89
+    //     // },
+    //     // {
+    //     //     "xProperty": "周围物体密度6-10",
+    //     //     "yProperty": 42,
+    //     //     "zProperty": 80
+    //     // },
+    //     // {
+    //     //     "xProperty": "周围物体密度16-20",
+    //     //     "yProperty": 42,
+    //     //     "zProperty": 60
+    //     // },
+    //     // {
+    //     //     "xProperty": "主车转弯",
+    //     //     "yProperty": 21,
+    //     //     "zProperty": 30
+    //     // }
+    // ]
         let title = this.title
         const marginTop = this.marginTop
         const marginRight = this.marginRight
