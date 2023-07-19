@@ -61,15 +61,23 @@ export default {
   justify-content: center;
   align-items: center;
   .icon-item{
+    // border-radius: 8px;
+    // display: flex;
+    // justify-content: center;
+    // align-items: center;
+    // margin-left: 4px;
+    // cursor:pointer;
+    // height: 32px;
     border-radius: 8px;
-    display: flex;
     justify-content: center;
-    align-items: center;
     margin-left: 4px;
-    cursor:pointer;
-    height: 32px;
+    cursor: pointer;
+    margin-bottom: 1.5px;
     .icon-item-Clearday{
-      padding: 6px;
+      // padding: 6px;
+      display: flex;
+      align-items: center;
+      height: 32px;
     }
     .clearTag{
       width: 24px;

@@ -63,7 +63,7 @@ export default {
   },
   methods:{
     getIcons(){
-      this.$api['findAll']('tags',{project:this.$route.params.id, category: '算法'}).then(res=>{
+      this.$api['findAll']('tags',{project:this.$route.params.id, category: '行为交互,环境,道路,车辆,trip'}).then(res=>{
         this.icons_all = res.data
         this.$emit('setAllTags',this.icons_all)
         this.setIconsAllStatus()
@@ -114,7 +114,7 @@ export default {
     },
     createStateFilter(queryString) {
       return (state) => {
-        return (state.name.toLowerCase().indexOf(queryString.toLowerCase()) === 0);
+        return (state.name.toLowerCase().indexOf(queryString.toLowerCase()) !== -1);
       };
     },
     handleSelect(item) {

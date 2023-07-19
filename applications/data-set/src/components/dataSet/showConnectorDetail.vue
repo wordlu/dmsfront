@@ -25,7 +25,8 @@
             {{ activeRow.category }}
           </el-form-item>
           <el-form-item label="数据大小:" prop="size">
-            {{ byteToTB(activeRow.size) }}
+            -
+            <!-- {{ byteToTB(activeRow.size) }} -->
           </el-form-item>
           <el-form-item label="创建时间:" prop="created">
             {{formatter(activeRow.created, "yyyy-MM-dd hh:mm:ss")}}

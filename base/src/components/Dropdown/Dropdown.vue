@@ -33,7 +33,7 @@ export default {
       dropdownList:[
         {
           name:"连接器",
-          path:`/connector/connectorList/`,
+          path:`/project/connectorList/`,
           idType:'projectId',
           iconClass:'/icon/default/连接器.svg',
           openlevel:false,
@@ -41,14 +41,14 @@ export default {
         },
         {
           name:"数据集",
-          path:`/dataSet/dataSetList/`,
+          path:`/project/dataSetList/`,
           idType:'projectId',
           iconClass:'/icon/default/数据集首页图标.svg',
           openlevel:false,
           isShow:false
         },{
           name:"算法",
-          path:`/script/scriptList/`,
+          path:`/project/scriptList/`,
           idType:'projectId',
           iconClass:'/icon/default/算法首页小图标.svg',
           openlevel:false,
@@ -71,15 +71,15 @@ export default {
             }
           ]
         },{
-          name:"App（场景库）",
-          path:`/sceneLibrary/sceneLibList/`,
+          name:"场景库",
+          path:`/project/sceneLibList/`,
           iconClass:'/icon/default/场景库首页.svg',
           idType:'projectId',
           openlevel:false,
           isShow:false
         },{
           name:"标签库",
-          path:`/tagLibrary/tagLibList/`,
+          path:`/project/tagLibList/`,
           iconClass:'/icon/default/标签库图标.svg',
           idType:'projectId',
           openlevel:false,
@@ -88,11 +88,6 @@ export default {
       ],
       isShow:false,
       l2Hsow:false
-    }
-  },
-  watch:{
-    $route(route) {
-      console.log(this.$route,'routerouterouterouteroute')
     }
   },
   methods:{

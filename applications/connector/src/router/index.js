@@ -8,11 +8,9 @@ const routes = [
   {
     path: '/',
     component: layout,
-    redirect: '/connector/connectorList/',
   }, {
-    path: '/connector',
+    path: '/project',
     component: layout,
-    redirect: '/connector/connectortList/',
     children:[
       {
         path: 'connectorList/:id',
