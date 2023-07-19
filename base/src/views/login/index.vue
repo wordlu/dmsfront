@@ -19,7 +19,8 @@ export default {
     }
   },
   created(){
-    
+    console.log(process.env,'process')
+    console.log(process.env.NODE_ENV,'process.ENV')
   },
   mounted() {
     

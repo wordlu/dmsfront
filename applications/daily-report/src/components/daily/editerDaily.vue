@@ -63,7 +63,7 @@
                 <template slot-scope="scope">
                   <el-select v-model="scope.row.projectkey" @change="changeProjectkey(scope.row)" placeholder="请选择项目" v-if="scope.row.type == 'add'" size="mini">
                     <el-option
-                      v-for="item in func_reviewers_info.projects"
+                      v-for="item in filterProjects('进行中')"
                       :key="item.projectkey"
                       :label="item.projectkey"
                       :value="item.projectkey">
@@ -241,7 +241,7 @@ export default {
       notTodayTask:false,
       btnloading:false,
       secprojectnames:[
-        '数据方案售前项目','场端售前项目','车端售前项目'
+        '数据方案售前项目','场端售前项目','车端售前项目','其他售前(数据解决方案)','其他售前(场端智能感知解决方案)','其他售前(车端智能感知解决方案)'
       ]
     }
   },
@@ -261,14 +261,22 @@ export default {
         this.getYesterDayTime()
       }
     }
-    
     this.getList()
     this.ruleForm.region = Cookies.get('account')
     this.ruleForm.department = this.func_reviewers_info.user_department.department
-    this.hastodayTask()
     // this.hasMonthTask()
+    this.$nextTick(()=>{
+      this.hastodayTask()
+    })
   },
   methods:{
+    filterProjects(arg){
+      let arr = this.func_reviewers_info.projects.filter((item)=>{
+        return item.status == arg
+      })
+
+      return arr;
+    },
     hassecprojectname(arg){
       let arr = this.secprojectnames.filter((item)=>{
         return arg == item
@@ -372,8 +380,30 @@ export default {
     getYesterDayTime() {
       const date = new Date();
       date.setTime(date.getTime() - 3600 * 1000 * 24);
-      this.defaultDate = date
-      this.ruleForm.date1 = date
+      this.defaultDate = this.dateFormat('YYYY-mm-dd',date)
+      this.ruleForm.date1 = this.dateFormat('YYYY-mm-dd',date)
+    },
+    dateFormat(fmt, date) {
+      let ret="";
+      date = new Date(date);
+      const opt = {
+        'Y+': date.getFullYear().toString(),
+        'm+': (date.getMonth() + 1).toString(),
+        'd+': date.getDate().toString(),
+        'H+': date.getHours().toString(),
+        'M+': date.getMinutes().toString(),
+        'S+': date.getSeconds().toString()
+      }
+      for (let k in opt) {
+        ret = new RegExp('(' + k + ')').exec(fmt)
+        if (ret) {
+          fmt = fmt.replace(
+            ret[1],
+            ret[1].length == 1 ? opt[k] : opt[k].padStart(ret[1].length, '0')
+          )
+        }
+      }
+      return fmt
     },
     async submitForm(){
       if(this.tableData.length == 1){
@@ -390,7 +420,9 @@ export default {
 
         let normaltime = 0;
         let overtime = 0;
-
+        if(this.ruleForm.department == ''){
+          this.ruleForm.department = this.func_reviewers_info.user_department.department
+        }
         for(let i=0;i<this.tableData.length;i++){
           if(i < this.tableData.length-1){
             //寻找审核人

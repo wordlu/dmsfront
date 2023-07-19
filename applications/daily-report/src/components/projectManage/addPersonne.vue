@@ -25,13 +25,14 @@
       </span>
       <span slot="footer" class="dialog-footer">
         <el-button size="mini" @click="addPersonneProps.dialogVisible = false;delete addPersonneProps.row;delete addPersonneProps.type">取 消</el-button>
-        <el-button size="mini" type="primary" @click="submitForm('ruleForm')">录 入</el-button>
+        <el-button size="mini" :loading="loading" type="primary" @click="submitForm('ruleForm')">录 入</el-button>
       </span>
     </el-dialog>
   </div>
 </template>
 
 <script>
+import { func_report_user } from '@/api/dailyReport'
 export default {
   props:{
     addPersonneProps:{
@@ -59,7 +60,8 @@ export default {
         role: [
           { required: true, message: '请选择角色', trigger: 'change' }
         ]
-      }
+      },
+      loading:false
     };
   },
   computed: {
@@ -92,6 +94,7 @@ export default {
     submitForm(formName) {
       this.$refs[formName].validate((valid) => {
         if (valid) {
+          this.loading=true
           if(this.addPersonneProps.type == 'edit'){
             this.$api['updateItem']('users',this.addPersonneProps.row.id,this.ruleForm).then(res=>{
               this.addPersonneProps.dialogVisible = false;
@@ -101,17 +104,33 @@ export default {
               });
               delete this.addPersonneProps.row
               delete this.addPersonneProps.type
+              this.loading=false
               this.$emit('reList')
+            }).catch((err)=>{
+              this.loading=false
             })
           }else{
-            this.$api['addItem']('users',this.ruleForm).then(res=>{
+            func_report_user(this.ruleForm).then(res=>{
               this.addPersonneProps.dialogVisible = false;
               this.$message({
                 message: `人员 ${ this.ruleForm.account } 创建成功`,
                 type: 'success'
               });
               this.$emit('reList')
+              this.loading=false
+            }).catch((err)=>{
+              this.loading=false
+              this.$message.error(err.errors[0].title);
             })
+
+            // this.$api['addItem']('users',this.ruleForm).then(res=>{
+            //   this.addPersonneProps.dialogVisible = false;
+            //   this.$message({
+            //     message: `人员 ${ this.ruleForm.account } 创建成功`,
+            //     type: 'success'
+            //   });
+            //   this.$emit('reList')
+            // })
           }
           
         } else {

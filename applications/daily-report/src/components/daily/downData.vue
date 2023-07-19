@@ -3,23 +3,38 @@
     <el-dialog
       title="请选择需要导出数据的时间范围"
       :visible.sync="downDataProps.dialogVisible"
-      width="400px"
+      width="500px"
       v-dialogDrag
       :before-close="handleClose">
       <span>
-        <el-date-picker
-          v-model="value2"
-          type="daterange"
-          align="right"
-          unlink-panels
-          size="mini"
-          @change="getChangeValue(value2)"
-          range-separator="至"
-          start-placeholder="开始日期"
-          end-placeholder="结束日期"
-          value-format="yyyy-MM-dd"
-          :picker-options="pickerOptions">
-        </el-date-picker>
+        <div style="margin-bottom: 10px;" v-if="downDataProps.type == 'project'">
+          <label style="width: 80px;display: inline-block;text-align: right;">项目：</label>
+          <el-select v-model="project" size="mini" filterable placeholder="请选择">
+            <el-option
+              v-for="item in func_reviewers_info.projects"
+              :key="item.projectkey"
+              :label="item.projectkey"
+              :value="item.projectkey">
+            </el-option>
+          </el-select>
+        </div>
+        <div style="margin-bottom: 10px;">
+          <label style="width: 80px;display: inline-block;text-align: right;">起止日期：</label>
+          <el-date-picker
+            v-model="value2"
+            type="daterange"
+            align="right"
+            unlink-panels
+            size="mini"
+            @change="getChangeValue(value2)"
+            range-separator="至"
+            start-placeholder="开始日期"
+            end-placeholder="结束日期"
+            value-format="yyyy-MM-dd"
+            :picker-options="pickerOptions">
+          </el-date-picker>
+        </div>
+        <span style="font-size: 12px;color: red;margin-left: 80px;" v-if="downDataProps.type == 'project'">* 不选择起止时间: 默认导出全部数据</span>
       </span>
       <span slot="footer" class="dialog-footer">
         <el-button size="mini" @click="downDataProps.dialogVisible = false">取 消</el-button>
@@ -72,16 +87,38 @@ export default {
         }]
       },
       value2:[],
+      project:null,
       loading:false
     };
   },
+  computed: {
+    func_reviewers_info() {
+      return this.$store.getters.func_reviewers_info
+    }
+  },
   created(){
-    this.defaultDate(30)
+    this.project = this.func_reviewers_info.projects[0].projectkey
+    if(this.downDataProps.type !== 'project'){
+      this.defaultDate(30)
+    }
+    
   },
   methods: {
     download(){
       this.loading = true
-      func_report_export(this.down).then(res=>{
+
+      let options = {}
+      if(this.down.start_date && this.down.start_date !== ''){
+        options.start_date = this.down.start_date
+        options.end_date = this.down.end_date
+      }
+      
+      if(this.downDataProps.type == 'project'){
+        options.projectkey = this.project
+      }
+
+      func_report_export(options).then(res=>{
+        this.loading = false
         require.ensure([],() => {  
           let data = [];
           for(let i=0;i<res.data.length;i++){
@@ -90,7 +127,7 @@ export default {
           export_json_to_excel({
             header:Object.keys(res.meta.excel_header[0]),
             data:this.formatJson(Object.keys(res.meta.excel_header[0]),data),
-            filename:`日志 ${this.value2[0]} 至 ${this.value2[1]}`
+            filename:this.downDataProps.type == 'project'?`${options.projectkey} 项目日志`:`日志 ${this.value2[0]} 至 ${this.value2[1]}`
           })
         })
       }).catch(()=>{

@@ -61,3 +61,11 @@ export function updatePassword(data){
     data
   })
 }
+
+export function func_report_user(data){
+  return request({
+    url: `/api/func_report_user/`,
+    method: 'POST',
+    data
+  })
+}

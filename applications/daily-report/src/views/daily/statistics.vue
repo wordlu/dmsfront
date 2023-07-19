@@ -39,11 +39,14 @@
             :value="item">
           </el-option>
         </el-select>
-
-        <div v-if="tabPositionPage == 'projectlead' || tabPositionPage == 'department_leader' || tabPositionPage == 'rdvp'">
-          <el-button @click="downData" style="margin-left: 10px;" size="mini" type="primary">数据导出<i class="el-icon-download el-icon--right"></i></el-button>
-        </div>
         
+        <div v-if="tabPositionPage == 'projectlead' || tabPositionPage == 'department_leader'">
+          <el-button @click="downData('project')" style="margin-left: 10px;" size="mini" type="primary">项目数据导出<i class="el-icon-download el-icon--right"></i></el-button>
+        </div>
+
+        <div v-if="tabPositionPage == 'rdvp'">
+          <el-button @click="downData('all')" style="margin-left: 10px;" size="mini" type="primary">数据导出<i class="el-icon-download el-icon--right"></i></el-button>
+        </div>
       </div>
     </el-card>
     <el-tabs type="border-card" v-model="tabPositionPage">
@@ -162,8 +165,9 @@ export default {
     this.defaultDate(30)
   },
   methods:{
-    downData(){
-      this.downDataProps.dialogVisible = true
+    downData(type){
+      this.downDataProps.dialogVisible = true;
+      this.downDataProps.type = type
     },
     getChangeValue(val){
       this.search.start_date = [val[0]]
