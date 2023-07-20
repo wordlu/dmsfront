@@ -50,7 +50,7 @@
       <div class="chart-imgs">
         <div v-for="(item, index) in sceneInfo.images" :key="index">
           <div class="chart-imgs-item" v-if="item.url">
-            <div class="title">{{ getImageTitle(item.type) }}</div>
+            <div class="title">{{ getImageTitle(item) }}</div>
             <img 
               class="chart-item-img"
               style=""
@@ -99,13 +99,15 @@ const visible = ref(false)
 const sceneTimeLineWidth = ref(0)
 const sceneTimeLineLeftWidth = ref(0)
 
-const getImageTitle = (type) => {
-  const data = {
-    TjtDist_EgoObj: "轨迹图",
-    SpdDist_EgoObj: "速度图",
-    Relpos_EgoObj: "相对位置图"
-  }
-  return data[type] ? data[type] : type
+const getImageTitle = (item) => {
+  // const type = item.type
+  // const data = {
+  //   TjtDist_EgoObj: "轨迹图",
+  //   SpdDist_EgoObj: "速度图",
+  //   Relpos_EgoObj: "相对位置图"
+  // }
+  // return data[type] ? data[type] : type
+  return item.title ? item.title : item.type
 }
 
 const getTimelineChart = () => {

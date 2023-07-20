@@ -5,8 +5,9 @@
         class="camera-video-item"
         v-for="(item, index) in get_camera_video()"
         :key="item.type + index">
+        <div class="video-title">{{ getTitle(item) }}</div>
         <video 
-          style="width: 100%;"
+          style="width: 100%; top: -28px; position: relative;"
           controls autoplay>
           <source 
             :src="item.url">
@@ -31,9 +32,13 @@ const props = defineProps({
   }
 })
 
+const getTitle = (item) => {
+  return item.title ? item.title : item.type
+}
+
 const get_od_video = () => {
   if (props.sceneInfo.videos && props.sceneInfo.videos.length > 0) {
-    const od_video = props.sceneInfo.videos.filter(it => it.type === 'od')[0]
+    const od_video = props.sceneInfo.videos.filter(it => it.type === 'Radar_Video')[0]
     if (od_video) return od_video.url
   }
   return ''
@@ -41,7 +46,8 @@ const get_od_video = () => {
 
 const get_camera_video = () => {
   if (props.sceneInfo.videos && props.sceneInfo.videos.length > 0) {
-    return props.sceneInfo.videos.filter(it => it.type !== 'od')
+    return props.sceneInfo.videos.filter(it => it.type !== 'Radar_Video')
+    // return props.sceneInfo.videos.filter(it => it)
   }
   return []
 }
@@ -77,6 +83,18 @@ const get_camera_video = () => {
       height: 153px;
       padding: 20px 10px;
       box-sizing: content-box;
+
+      .video-title {
+        position: relative;
+        height: 28px;
+        background: var(--n-900-transparency-n-90075, rgba(11, 12, 14, 0.75));
+        // top: 28px;
+        color: #fff;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        line-height: 28px;
+        padding: 0 10px;
+        z-index: 2;
+      }
     }
   }
 }

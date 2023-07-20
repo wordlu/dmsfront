@@ -12,7 +12,7 @@
             <el-tooltip class="item"  :key="index" effect="dark" :content="filterTags(scope.row.tag) ? filterTags(scope.row.tag).name : '--'" placement="top">
               <img 
                 class="tag-icon scene-name-tag-icon"
-                :src="`/${$filter.filterTag(scope.row.tag)?.pattern}`" 
+                :src="`/${filterTags(scope.row.tag)?.pattern}`" 
                 alt="">
             </el-tooltip>
             <span>{{ filterTags(scope.row.tag) ? filterTags(scope.row.tag).name : '--' }}</span>
@@ -92,6 +92,11 @@ import {
 import { useRouter , useRoute } from 'vue-router'
 import { contactMessageBox } from "@/utils/messageBox"
 import jsCookie from 'js-cookie';
+import { getCurrentInstance } from 'vue';
+
+const { proxy } = getCurrentInstance()
+const $filter = proxy.$filter
+console.log(proxy.$filter,'$filter')
 const router = useRouter()
 
 const handleCommand = (command) => {
@@ -189,7 +194,7 @@ export default {
         'page[offset]':this.params.offset,
         'page[limit]':this.params.limit,
         'filter[project]':this.$route.params.id,
-        'sort':'-created',
+        'sort':'starttime',
         "filter[created][min]":'2000-01-01 00:00:00'
       }
       // console.log(this.params.tags,'this.params.tags')
