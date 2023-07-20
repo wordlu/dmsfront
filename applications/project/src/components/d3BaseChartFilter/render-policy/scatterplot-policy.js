@@ -68,84 +68,29 @@ export default class PhScatterplotChartPolicy extends policy{
     render (d3, data, ele) {
       data = [
         {
-          "scenes_name": "物体车切出",
+          "scenes_name": 111,
           "count_num": 10,
           "zProperty": 100
         },
         {
-          "scenes_name": "物体车切出",
+          "scenes_name": 222,
           "count_num": 34,
           "zProperty": 200
         },
         {
-          "scenes_name": "物体车切出",
+          "scenes_name": 333,
           "count_num": 60,
           "zProperty": 300
         },
         {
-          "scenes_name": "物体车切出",
+          "scenes_name": 444,
           "count_num": 20,
           "zProperty": 800
         },
         {
-          "scenes_name": "主车减速",
+          "scenes_name": 555,
           "count_num": 60,
           "zProperty": 300
-        },
-        {
-          "scenes_name": "主车减速",
-          "count_num": 90,
-          "zProperty": 100
-        },
-        {
-          "scenes_name": "主车减速",
-          "count_num": 70,
-          "zProperty": 100
-        },
-        {
-          "scenes_name": "主车减速",
-          "count_num": 60,
-          "zProperty": 154
-        },
-        {
-          "scenes_name": "物体车切入",
-          "count_num": 32,
-          "zProperty": 200
-        },
-        {
-          "scenes_name": "物体车切入",
-          "count_num": 55,
-          "zProperty": 146
-        },
-        {
-          "scenes_name": "物体车切入",
-          "count_num": 78,
-          "zProperty": 298
-        },
-        {
-          "scenes_name": "物体车切入",
-          "count_num": 239,
-          "zProperty": 124
-        },
-        {
-          "scenes_name": "主车跟随前车",
-          "count_num": 45,
-          "zProperty": 187
-        },
-        {
-          "scenes_name": "主车跟随前车",
-          "count_num": 25,
-          "zProperty": 225
-        },
-        {
-          "scenes_name": "主车跟随前车",
-          "count_num": 230,
-          "zProperty": 100
-        },
-        {
-          "scenes_name": "主车跟随前车",
-          "count_num": 120,
-          "zProperty": 100
         },
       ]
         let title = this.title

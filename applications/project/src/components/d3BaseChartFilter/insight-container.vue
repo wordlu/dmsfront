@@ -54,7 +54,7 @@
                     </div>
                 </div>
                 <div class="content" ref="content">
-                    <histogram ref="histogram" :policy="policy" :initHeight="300" />
+                    <histogram ref="histogram" :policy="policy" />
                 </div>
             </div>
         </div>
@@ -329,8 +329,8 @@ export default {
 
                 .content {
                     flex-grow: 1;
-                    // width: 100%;
-                    // height: 100%;
+                    width: 100%;
+                    height: 100%;
                     position: relative;
                     display: flex;
                     /*background-color: red;*/

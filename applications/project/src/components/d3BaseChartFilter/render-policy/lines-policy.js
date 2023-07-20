@@ -77,6 +77,33 @@ export default class PhBarChartPolicy extends policy{
     }
 
     render (d3, data, ele) {
+      data = [
+        {
+          "zProperty": "物体车切出",
+          "count_num": 10,
+          "scenes_name": 100
+        },
+        {
+          "zProperty": "物体车切出1",
+          "count_num": 34,
+          "scenes_name": 200
+        },
+        {
+          "zProperty": "物体车切出2",
+          "count_num": 60,
+          "scenes_name": 300
+        },
+        {
+          "zProperty": "物体车切出3",
+          "count_num": 20,
+          "scenes_name": 800
+        },
+        {
+          "zProperty": "主车减速4",
+          "count_num": 60,
+          "scenes_name": 300
+        },
+      ]
         let title = this.title
         const marginTop = this.marginTop
         const marginRight = this.marginRight
@@ -97,25 +124,25 @@ export default class PhBarChartPolicy extends policy{
 
         const that = this
         const computeX = (item) => {
-            return item[that.xProperty]
+            return parseFloat(item[that.xProperty])
         }
         const computeY = (item) => {
             return parseFloat(item[that.yProperty])
         }
-        // const computeZ = (item) => {
-        //     return item[that.zProperty]
-        // }
+        const computeZ = (item) => {
+            return item[that.zProperty]
+        }
         const computeXDomain = (d3, xdata) => {
-          return new d3.InternSet(xdata)
+            return d3.extent(xdata)
         }
 
         const computeYDomain = (d3, ydata) => {
             return [0, d3.max(ydata)]
         }
 
-        // const computeZDomain = (d3, zdata) => {
-        //     return new d3.InternSet(zdata)
-        // }
+        const computeZDomain = (d3, zdata) => {
+            return new d3.InternSet(zdata)
+        }
 
         const computeSizeXRange = () => {
             return [marginLeft, width - marginRight]
@@ -128,13 +155,13 @@ export default class PhBarChartPolicy extends policy{
         // Compute values.
         const X = d3.map(data, computeX);
         const Y = d3.map(data, computeY);
-        // const Z = d3.map(data, computeZ);
-        // const O = d3.map(data, d => d);
+        const Z = d3.map(data, computeZ);
+        const O = d3.map(data, d => d);
 
         // Compute default domains, and unique the x-domain.
         const xDomain = computeXDomain(d3, X)
         const yDomain = computeYDomain(d3, Y)
-        // const zDomain = computeZDomain(d3, Z)
+        const zDomain = computeZDomain(d3, Z)
         const xRange = computeSizeXRange()
         const yRange = computeSizeYRange()
 

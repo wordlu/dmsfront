@@ -1,6 +1,6 @@
 
 <template>
-  <div class="insight-page">
+  <div class="insight-page" ref="insightPage" :style="getinsightPageStyle()">
       <div class="project_info_left">
           <insightComponent v-if="isMounted"
             class="insight-content"
@@ -47,9 +47,15 @@ export default {
       }
   },
   mounted () {
+      console.log("this.$refs.insightPage", this.$refs.insightPage)
       this.isMounted++
   },
   methods: {
+      getinsightPageStyle() {
+        const width = this.allData.initWidth || 100
+        const height = this.allData.initHeight || 100
+        return "width: " + width + "px; height: " + height + "px;"
+      },
       createPolicyWithinContent() {
           const content = this.activeContent
           // TODO: 这个是一个工厂类，在写的时候，可以运用外部单例，因为这个函数会被多次用到
@@ -175,9 +181,9 @@ export default {
                   }
               }
           }
-          .insight-content {
-              height: calc(100vh - 88px);
-          }
+          // .insight-content {
+          //     height: calc(100vh - 88px);
+          // }
           .page_footer {
               display: flex;
               padding: 0 20px;
