@@ -42,7 +42,7 @@
               <el-option v-for="(item,index) in status" :key="index" :label="item" :value="item"></el-option>
             </el-select>
           </el-form-item>
-          <el-form-item label="起始日期" prop="dates" required>
+          <el-form-item label="起止日期" prop="dates" required>
             <el-date-picker
               v-model="ruleForm.dates"
               type="daterange"
@@ -188,8 +188,11 @@ export default {
         department: this.addProjectProps.row.department,
         projecttype: this.addProjectProps.row.projecttype,
         manager: this.addProjectProps.row.manager,
-        status: this.addProjectProps.row.status,
-        dates:[this.addProjectProps.row.startdate,this.addProjectProps.row.enddate]
+        status: this.addProjectProps.row.status
+      }
+
+      if(this.addProjectProps.row.startdate){
+        this.ruleForm.dates = [this.addProjectProps.row.startdate,this.addProjectProps.row.enddate]
       }
     }
 

@@ -125,6 +125,7 @@
             <template slot-scope="scope">
               <el-button type="text" @click="editObject(scope.row)" size="small">编辑</el-button>
               <el-link type="danger" @click="deleteObject(scope.row)" size="small">删除</el-link>
+              <!-- <el-button type="danger" @click="deleteObject(scope.row)" size="small">立项</el-button> -->
             </template>
           </el-table-column>
         </el-table>
