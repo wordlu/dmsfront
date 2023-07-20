@@ -373,18 +373,26 @@
             <el-form-item label="目录英文名" >
               <el-input v-model="ruleFormEdit.dir_name_en"></el-input>
             </el-form-item>
-            <el-form-item label="下发根目录" >
+            <el-form-item label="下发根目录" required>
               <el-col :span="8">
-                <el-select v-model="ruleFormEdit.issued_zone" placeholder="请选择域">
-                  <el-option
-                    v-for="item in agent_zones"
-                    :key="item.id"
-                    :label="item.name"
-                    :value="item.id">
-                  </el-option>
-                </el-select>
+                <el-form-item >
+                  <el-select v-model="ruleFormEdit.issued_zone" placeholder="请选择域">
+                    <el-option
+                      v-for="item in agent_zones"
+                      :key="item.id"
+                      :label="item.name"
+                      :value="item.id">
+                    </el-option>
+                  </el-select>
+                </el-form-item>
               </el-col>
-              <el-col :span="16"><el-input v-model="ruleFormEdit.issued_dir" placeholder="请输入文件路径"></el-input></el-col>
+
+              <el-col :span="16">
+                <el-form-item prop="issued_dir" :rules="[{ required: true, message: '请输入下发根目录', trigger: 'blur' }]">
+                  <el-input v-model="ruleFormEdit.issued_dir" placeholder="请输入文件路径"></el-input>
+                </el-form-item>
+
+              </el-col>
             </el-form-item>
 
             <el-form-item label="交付根目录" >
@@ -474,12 +482,12 @@
       <el-dialog title="重读jira" :visible.sync=" createTask.jira " width="650px">
         <el-form :model=" ruleFormJira "  ref="ruleFormJira" label-width="140px" class="demo-ruleForm"
             style="width: 600px">
-            <el-form-item label="子任务" :rules="[{ required: true, message: '请选择子任务', trigger: 'change' }]">
+            <el-form-item label="子任务" prop="id" :rules="[{ required: true, message: '请选择子任务', trigger: 'change' }]">
               <el-select filterable  v-model="ruleFormJira.id">
                 <el-option v-for="item in ruleFormJiraSubstepDetail" :label="item.name_display" :value="item.id"></el-option>
               </el-select>
             </el-form-item>
-            <el-form-item label="Trip总任务URL" :rules="[{ required: true, message: '请输入Trip总任务UR', trigger: 'change' }]">
+            <el-form-item label="Trip总任务URL" prop="jira_link" :rules="[{ required: true, message: '请输入Trip总任务UR', trigger: 'change' }]">
               <el-input v-model=" ruleFormJira.jira_link "></el-input>
             </el-form-item>
 
@@ -494,17 +502,17 @@
 
     <!-- 批量改状态 -->
     <el-dialog title="批量修改" :visible.sync="createTask.patchEditVisible" width="650px">
-      <el-form :model="patchEdit" ref="patchEdit" label-width="140px" class="demo-ruleForm" style="width: 600px">
+      <el-form :model="patchEdit" v-if="createTask.patchEditVisible" ref="patchEdit" label-width="140px" class="demo-ruleForm" style="width: 600px">
         <el-form-item label="文件数:">
           {{ patchEdit.ids.length }}
         </el-form-item>
-        <el-form-item label="子任务:"  :rules="[{ required: true, message: '请选择子任务', trigger: 'change' }]">
+        <el-form-item label="子任务:" prop="child_step" :rules="[{ required: true, message: '请选择子任务', trigger: 'change' }]">
           <el-select filterable v-model="patchEdit.child_step" @change="get_child_step_status();patchEdit.status = ''">
             <el-option v-for="item in subStepConfigData" :label="item.name_display"
               :value="item.id"></el-option>
           </el-select>
         </el-form-item>
-        <el-form-item label="新状态:"  :rules="[{ required: true, message: '请选择状态', trigger: 'change' }]">
+        <el-form-item label="新状态:"  prop="status" :rules="[{ required: true, message: '请选择状态', trigger: 'change' }]">
           <el-select filterable v-model="patchEdit.status">
             <el-option v-for="(value, key) in get_child_step_status_list" :label="value.name"
               :value="key"></el-option>
@@ -731,8 +739,15 @@ export default {
     },
     //重读jira 获取小步骤
     jira_sub(){
+      //清空原有数据
+      this.ruleFormJira.id = ''
+      this.ruleFormJiraSubstepDetail=[]
+
+
       // this.tripStepId  1549
       substepDetail({'step_id':this.tripStepId,'categories':'background'}).then(res => {
+
+
         this.ruleFormJiraSubstepDetail =JSON.parse(JSON.stringify(res.results));
         this.ruleFormJira.id= this.ruleFormJiraSubstepDetail[0].id||'';
         // console.log( this.ruleFormJira.id,' this.ruleFormJira.id');
@@ -1012,7 +1027,7 @@ export default {
           read_jira(this.ruleFormJira)
             .then(res => {
               this.$message({
-                message: '正在重读jira',
+                message: '正在重读jira，请稍后刷新查看',
                 type: 'success'
               });
               // 刷新列表页
