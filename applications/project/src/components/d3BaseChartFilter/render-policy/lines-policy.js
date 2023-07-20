@@ -97,25 +97,25 @@ export default class PhBarChartPolicy extends policy{
 
         const that = this
         const computeX = (item) => {
-            return parseFloat(item[that.xProperty])
+            return item[that.xProperty]
         }
         const computeY = (item) => {
             return parseFloat(item[that.yProperty])
         }
-        const computeZ = (item) => {
-            return item[that.zProperty]
-        }
+        // const computeZ = (item) => {
+        //     return item[that.zProperty]
+        // }
         const computeXDomain = (d3, xdata) => {
-            return d3.extent(xdata)
+          return new d3.InternSet(xdata)
         }
 
         const computeYDomain = (d3, ydata) => {
             return [0, d3.max(ydata)]
         }
 
-        const computeZDomain = (d3, zdata) => {
-            return new d3.InternSet(zdata)
-        }
+        // const computeZDomain = (d3, zdata) => {
+        //     return new d3.InternSet(zdata)
+        // }
 
         const computeSizeXRange = () => {
             return [marginLeft, width - marginRight]
@@ -128,13 +128,13 @@ export default class PhBarChartPolicy extends policy{
         // Compute values.
         const X = d3.map(data, computeX);
         const Y = d3.map(data, computeY);
-        const Z = d3.map(data, computeZ);
-        const O = d3.map(data, d => d);
+        // const Z = d3.map(data, computeZ);
+        // const O = d3.map(data, d => d);
 
         // Compute default domains, and unique the x-domain.
         const xDomain = computeXDomain(d3, X)
         const yDomain = computeYDomain(d3, Y)
-        const zDomain = computeZDomain(d3, Z)
+        // const zDomain = computeZDomain(d3, Z)
         const xRange = computeSizeXRange()
         const yRange = computeSizeYRange()
 
