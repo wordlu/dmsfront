@@ -49,8 +49,8 @@
       <div class="charts-item" id="d3Chart">
         <div class="chart-left">
           <span>按场景类型统计个数（个）</span>
-          <!-- <div id="bar"></div> -->
-          <insightpage :allData="allData"/>
+          <div id="bar"></div>
+          <!-- <insightpage :allData="allData"/> -->
         </div>
 
         <div class="chart-right">
