@@ -77,6 +77,33 @@ export default class PhBarChartPolicy extends policy{
     }
 
     render (d3, data, ele) {
+      data = [
+        {
+          "zProperty": "物体车切出",
+          "count_num": 10,
+          "scenes_name": 100
+        },
+        {
+          "zProperty": "物体车切出1",
+          "count_num": 34,
+          "scenes_name": 200
+        },
+        {
+          "zProperty": "物体车切出2",
+          "count_num": 60,
+          "scenes_name": 300
+        },
+        {
+          "zProperty": "物体车切出3",
+          "count_num": 20,
+          "scenes_name": 800
+        },
+        {
+          "zProperty": "主车减速4",
+          "count_num": 60,
+          "scenes_name": 300
+        },
+      ]
         let title = this.title
         const marginTop = this.marginTop
         const marginRight = this.marginRight

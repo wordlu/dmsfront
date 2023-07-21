@@ -153,19 +153,10 @@ export default class PhPieChartPolicy extends policy{
         return this.schema.requestSchema(ele)
     }
 
-    buildPieChartQueryString() {
-        return "select " + this.yPropertyFunc + "(`" + this.yProperty + "`) as `" + this.yProperty + "`,`" + this.xProperty + "` from `" + this.datasource.projectId + "_" + this.dataset + "` group by `" + this.xProperty + "`"
-    }
-
-    buildPolicySchema() {
-        return [this.yProperty, this.xProperty]
-    }
-
     refreshData(ele) {
-      debugger
-        if (this.xProperty && this.yProperty) {
-            return this.datasource.refreshPolicyData(ele, this.buildPieChartQueryString(), this.buildPolicySchema())
-        }
+      if (this.xProperty && this.yProperty) {
+        return this.datasource.refreshPolicyData(ele, this.xProperty, this.yProperty)
+      }
     }
 
     isReady() {

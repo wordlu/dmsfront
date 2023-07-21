@@ -68,45 +68,85 @@ export default class PhStackChartPolicy extends policy{
     render (d3, data, ele) {
       data = [
         {
-            "xProperty": "物体车切出",
-            "yProperty": 10,
-            "zProperty": 100
+          "scenes_name": "物体车切出",
+          "count_num": 10,
+          "zProperty": 100
         },
         {
-          "xProperty": "物体车切出",
-          "yProperty": 20,
+          "scenes_name": "物体车切出",
+          "count_num": 34,
           "zProperty": 200
         },
         {
-          "xProperty": "物体车切出",
-          "yProperty": 60,
+          "scenes_name": "物体车切出",
+          "count_num": 60,
           "zProperty": 300
         },
         {
-          "xProperty": "物体车切出",
-          "yProperty": 20,
+          "scenes_name": "物体车切出",
+          "count_num": 20,
           "zProperty": 800
         },
         {
-          "xProperty": "物体车切出1",
-          "yProperty": 10,
+          "scenes_name": "主车减速",
+          "count_num": 60,
           "zProperty": 300
-      },
-      {
-        "xProperty": "物体车切出1",
-        "yProperty": 20,
-        "zProperty": 500
-      },
-      {
-        "xProperty": "物体车切出1",
-        "yProperty": 60,
-        "zProperty": 300
-      },
-      {
-        "xProperty": "物体车切出1",
-        "yProperty": 20,
-        "zProperty": 100
-      },
+        },
+        {
+          "scenes_name": "主车减速",
+          "count_num": 90,
+          "zProperty": 100
+        },
+        {
+          "scenes_name": "主车减速",
+          "count_num": 70,
+          "zProperty": 100
+        },
+        {
+          "scenes_name": "主车减速",
+          "count_num": 60,
+          "zProperty": 154
+        },
+        {
+          "scenes_name": "物体车切入",
+          "count_num": 32,
+          "zProperty": 200
+        },
+        {
+          "scenes_name": "物体车切入",
+          "count_num": 55,
+          "zProperty": 146
+        },
+        {
+          "scenes_name": "物体车切入",
+          "count_num": 78,
+          "zProperty": 298
+        },
+        {
+          "scenes_name": "物体车切入",
+          "count_num": 239,
+          "zProperty": 124
+        },
+        {
+          "scenes_name": "主车跟随前车",
+          "count_num": 45,
+          "zProperty": 187
+        },
+        {
+          "scenes_name": "主车跟随前车",
+          "count_num": 25,
+          "zProperty": 225
+        },
+        {
+          "scenes_name": "主车跟随前车",
+          "count_num": 230,
+          "zProperty": 100
+        },
+        {
+          "scenes_name": "主车跟随前车",
+          "count_num": 120,
+          "zProperty": 100
+        },
       // {
       //   "xProperty": "主车减速",
       //   "yProperty": 40,

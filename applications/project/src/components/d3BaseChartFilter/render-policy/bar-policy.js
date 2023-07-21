@@ -16,7 +16,7 @@ export default class PhBarChartPolicy extends policy{
         this.xDomain = []           // an array of (ordinal) x-values
         this.yDomain = []           // an array of (ordinal) y-values
 
-        this.dataset = this.datasource.name
+        // this.dataset = this.datasource.name
         this.xProperty = "xProperty"
         this.yProperty = "yProperty"
         this.yPropertyFunc = "max"     // avg, max, min
@@ -57,7 +57,7 @@ export default class PhBarChartPolicy extends policy{
 
         this.datasource = option.datasource ? option.datasource : this.datasource
         this.schema = option.schema ? option.schema : this.schema
-        this.dataset = this.datasource.name
+        // this.dataset = this.datasource.name
     }
 
     render (d3, data, ele) {
@@ -173,17 +173,9 @@ export default class PhBarChartPolicy extends policy{
         return this.schema.requestSchema(ele)
     }
 
-    buildBarChartQueryString() {
-        return "select " + this.yPropertyFunc + "(`" + this.yProperty + "`) as `" + this.yProperty + "`,`" + this.xProperty + "` from `" + this.datasource.projectId + "_" + this.dataset + "` group by `" + this.xProperty + "`"
-    }
-
-    buildPolicySchema() {
-        return [this.yProperty, this.xProperty]
-    }
-
     refreshData(ele) {
         if (this.xProperty && this.yProperty) {
-            return this.datasource.refreshPolicyData(ele, this.buildBarChartQueryString(), this.buildPolicySchema())
+            return this.datasource.refreshPolicyData(ele, this.xProperty, this.yProperty)
         }
     }
 

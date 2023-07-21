@@ -21,7 +21,7 @@ export default class PhScatterplotChartPolicy extends policy{
         this.dataset = this.datasource.name
         this.xProperty = ""
         this.yProperty = ""
-        this.zProperty = "籍贯"
+        this.zProperty = "zProperty"
         this.yPropertyFunc = "max"     // avg, max, min
 
         this.xLabel = ""
@@ -66,6 +66,33 @@ export default class PhScatterplotChartPolicy extends policy{
     }
 
     render (d3, data, ele) {
+      data = [
+        {
+          "scenes_name": 111,
+          "count_num": 10,
+          "zProperty": 100
+        },
+        {
+          "scenes_name": 222,
+          "count_num": 34,
+          "zProperty": 200
+        },
+        {
+          "scenes_name": 333,
+          "count_num": 60,
+          "zProperty": 300
+        },
+        {
+          "scenes_name": 444,
+          "count_num": 20,
+          "zProperty": 800
+        },
+        {
+          "scenes_name": 555,
+          "count_num": 60,
+          "zProperty": 300
+        },
+      ]
         let title = this.title
         const marginTop = this.marginTop
         const marginRight = this.marginRight
