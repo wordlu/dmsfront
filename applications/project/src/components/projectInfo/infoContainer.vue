@@ -85,7 +85,7 @@ export default {
           index: 1,
         },
         initHeight: 300,
-        initWidth: 700,
+        initWidth: 500,
       },
       statisticsList: [
         {

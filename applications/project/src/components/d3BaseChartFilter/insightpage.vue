@@ -27,6 +27,7 @@ import ScatterplotPolicy from "@/components/d3BaseChartFilter/render-policy/scat
 import LinesPolicy from "@/components/d3BaseChartFilter/render-policy/lines-policy"
 import BarPolicy from "@/components/d3BaseChartFilter/render-policy/bar-policy"
 import PiePolicy from "@/components/d3BaseChartFilter/render-policy/pie-policy"
+import multiBarPolicy from "@/components/d3BaseChartFilter/render-policy/multi-column-bar-policy"
 // import { staticFilePath } from '@/config/envCd3BaseChartFilter/onfig'
 
 export default {
@@ -88,6 +89,12 @@ export default {
           }
           else if (content.policyName === "lines") {
               return new LinesPolicy(content.index,
+                  new PhHistogramDatasource(content.index, content.index, this.allData.data),
+                  {xProperty: content.x, yProperty: content.y})
+
+          }
+          else if (content.policyName === "multiBar") {
+              return new multiBarPolicy(content.index,
                   new PhHistogramDatasource(content.index, content.index, this.allData.data),
                   {xProperty: content.x, yProperty: content.y})
 
