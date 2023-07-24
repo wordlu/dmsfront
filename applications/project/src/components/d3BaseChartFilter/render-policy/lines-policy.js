@@ -79,31 +79,33 @@ export default class PhBarChartPolicy extends policy{
     render (d3, data, ele) {
       data = [
         {
-          "zProperty": "物体车切出",
+          "zProperty": 15,
           "count_num": 10,
           "scenes_name": 100
         },
         {
-          "zProperty": "物体车切出",
+          "zProperty": 16,
           "count_num": 34,
           "scenes_name": 200
         },
         {
-          "zProperty": "物体车切出",
+          "zProperty": 32,
           "count_num": 60,
           "scenes_name": 300
         },
         {
-          "zProperty": "物体车切出",
+          "zProperty": 23,
           "count_num": 20,
           "scenes_name": 400
         },
         {
-          "zProperty": "主车减速",
+          "zProperty": 56,
           "count_num": 60,
           "scenes_name": 500
         },
       ]
+      const bColor = ['#4385F4', '#34A853', '#FBBC05', '#E94335', '#01ACC2', '#AAACC2']
+
         let title = this.title
         const marginTop = this.marginTop
         const marginRight = this.marginRight
@@ -205,36 +207,85 @@ export default class PhBarChartPolicy extends policy{
             //     .attr("x2", width - marginLeft - marginRight)
             //     .attr("stroke-opacity", 0.1))
             .call(g => g.append("text")
-                .attr("x", -marginLeft)
-                .attr("y", 10)
-                .attr("fill", "currentColor")
-                .attr("text-anchor", "start")
-                .text(yLabel));
+            .attr("x", -marginLeft)
+            .attr("y", 10)
+            .attr("fill", "currentColor")
+            .attr("text-anchor", "start")
+            .text(yLabel));
 
         svg.append("g")
             .attr("transform", `translate(0,${height - marginBottom})`)
             .call(xAxis)
 
+        let items = []
+        // 组装数据 便于绘制
+        data.forEach((row) => {
+          let index = 0
+          Object.keys(row).forEach((key) => {
+            // 非数据 不绘制统计图
+            if (key !== that.xProperty) {
+              if (items[index]) {
+                items[index].push([row[that.xProperty], row[key], key, index])
+              } else {
+                items[index] = [[row[that.xProperty], row[key], key, index]]
+              }
+              index++
+            }
+          })
+        })
+        
+
         // Construct a line generator.
-        const line = d3.line()
-            .defined(i => D[i])
-            .curve(curve)
-            .x(i => xScale(X[i]))
-            .y(i => yScale(Y[i]))
+        // const line = d3.line()
+        //     .defined(i => D[i])
+        //     .curve(curve)
+        //     .x(i => xScale(X[i]))
+        //     .y(i => yScale(Y[i]))
+
+        // 计算点位置
+        let line = d3
+        .line()
+        .x(function (d) {
+          // return xScale(d.label)
+          return d[0]
+        })
+        .y(function (d) {
+          // return yScale(d.value)
+          return d[1]
+        })
 
         const path = svg.append("g")
-            .attr("fill", "none")
-            .attr("stroke", typeof color === "string" ? color : null)
-            .attr("stroke-linecap", this.strokeLinecap)
-            .attr("stroke-linejoin", this.strokeLinejoin)
-            .attr("stroke-width", this.strokeWidth)
-            .attr("stroke-opacity", this.strokeOpacity)
-            .selectAll("path")
-            .data(d3.group(I, i => Z[i]))
-            .join("path")
-            .style("mix-blend-mode", mixBlendMode)
-            .attr("stroke", typeof color === "function" ? ([z]) => color(z) : null)
-            .attr("d", ([, idx]) => line(idx))
+          .selectAll()
+          .data(items)
+          .enter()
+          .append('path')
+          .attr('class', 'lines')
+          .attr('d', function (d) {
+            const row = d.map((item) => {
+              const itemS = []
+              itemS.push(xScale(item[0]))
+              itemS.push(yScale(item[1]))
+              return [...itemS]
+            })
+            return line(row)
+          })
+          .attr('stroke',  (d, i) => bColor[i])
+          .attr('fill', 'none')
+          // .attr('transform', `translate(${xScale.bandwidth() / 2}, 0)`)
+  
+        // const path = svg.append("g")
+        //     .attr("fill", "none")
+        //     .attr("stroke", typeof color === "string" ? color : null)
+        //     .attr("stroke-linecap", this.strokeLinecap)
+        //     .attr("stroke-linejoin", this.strokeLinejoin)
+        //     .attr("stroke-width", this.strokeWidth)
+        //     .attr("stroke-opacity", this.strokeOpacity)
+        //     .selectAll("path")
+        //     .data(d3.group(I, i => Z[i]))
+        //     .join("path")
+        //     .style("mix-blend-mode", mixBlendMode)
+        //     .attr("stroke", typeof color === "function" ? ([z]) => color(z) : null)
+        //     .attr("d", ([, idx]) => line(idx))
 
         const dot = svg.append("g")
             .attr("display", "none");
