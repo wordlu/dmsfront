@@ -84,24 +84,24 @@ export default class PhBarChartPolicy extends policy{
           "scenes_name": 100
         },
         {
-          "zProperty": "物体车切出1",
+          "zProperty": "物体车切出",
           "count_num": 34,
           "scenes_name": 200
         },
         {
-          "zProperty": "物体车切出2",
+          "zProperty": "物体车切出",
           "count_num": 60,
           "scenes_name": 300
         },
         {
-          "zProperty": "物体车切出3",
+          "zProperty": "物体车切出",
           "count_num": 20,
-          "scenes_name": 800
+          "scenes_name": 400
         },
         {
-          "zProperty": "主车减速4",
+          "zProperty": "主车减速",
           "count_num": 60,
-          "scenes_name": 300
+          "scenes_name": 500
         },
       ]
         let title = this.title

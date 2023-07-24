@@ -70,133 +70,83 @@ export default class PhStackChartPolicy extends policy{
         {
           "scenes_name": "物体车切出",
           "count_num": 10,
-          "zProperty": 100
+          "zProperty": '测试1'
         },
         {
           "scenes_name": "物体车切出",
           "count_num": 34,
-          "zProperty": 200
+          "zProperty": '测试2'
         },
         {
           "scenes_name": "物体车切出",
           "count_num": 60,
-          "zProperty": 300
+          "zProperty": '测试3'
         },
         {
           "scenes_name": "物体车切出",
           "count_num": 20,
-          "zProperty": 800
+          "zProperty": '测试4'
         },
         {
           "scenes_name": "主车减速",
           "count_num": 60,
-          "zProperty": 300
+          "zProperty": '测试1'
         },
         {
           "scenes_name": "主车减速",
           "count_num": 90,
-          "zProperty": 100
+          "zProperty": '测试2'
         },
         {
           "scenes_name": "主车减速",
           "count_num": 70,
-          "zProperty": 100
+          "zProperty": '测试3'
         },
         {
           "scenes_name": "主车减速",
           "count_num": 60,
-          "zProperty": 154
+          "zProperty": '测试4'
         },
         {
           "scenes_name": "物体车切入",
           "count_num": 32,
-          "zProperty": 200
+          "zProperty": '测试1'
         },
         {
           "scenes_name": "物体车切入",
           "count_num": 55,
-          "zProperty": 146
+          "zProperty": '测试2'
         },
         {
           "scenes_name": "物体车切入",
           "count_num": 78,
-          "zProperty": 298
+          "zProperty": '测试3'
         },
         {
           "scenes_name": "物体车切入",
           "count_num": 239,
-          "zProperty": 124
+          "zProperty": '测试4'
         },
         {
           "scenes_name": "主车跟随前车",
           "count_num": 45,
-          "zProperty": 187
+          "zProperty": '测试1'
         },
         {
           "scenes_name": "主车跟随前车",
           "count_num": 25,
-          "zProperty": 225
+          "zProperty": '测试2'
         },
         {
           "scenes_name": "主车跟随前车",
           "count_num": 230,
-          "zProperty": 100
+          "zProperty": '测试3'
         },
         {
           "scenes_name": "主车跟随前车",
           "count_num": 120,
-          "zProperty": 100
+          "zProperty": '测试4'
         },
-      // {
-      //   "xProperty": "主车减速",
-      //   "yProperty": 40,
-      //   "zProperty": 800
-      // },
-        // {
-        //     "xProperty": "主车加速",
-        //     "yProperty": 30,
-        //     "zProperty": 70
-        // },
-        // {
-        //     "xProperty": "主车跟随前车",
-        //     "yProperty": 40,
-        //     "zProperty": 53
-        // },
-        // {
-        //     "xProperty": "物体车切入",
-        //     "yProperty": 50,
-        //     "zProperty": 50
-        // },
-        // {
-        //     "xProperty": "前方无车",
-        //     "yProperty": 60,
-        //     "zProperty": 67
-        // },
-        // {
-        //     "xProperty": "周围物体密度11-15",
-        //     "yProperty": 63,
-        //     "zProperty": 90
-        // },
-        // {
-        //     "xProperty": "主车停车",
-        //     "yProperty": 70,
-        //     "zProperty": 89
-        // },
-        // {
-        //     "xProperty": "周围物体密度6-10",
-        //     "yProperty": 42,
-        //     "zProperty": 80
-        // },
-        // {
-        //     "xProperty": "周围物体密度16-20",
-        //     "yProperty": 42,
-        //     "zProperty": 60
-        // },
-        // {
-        //     "xProperty": "主车转弯",
-        //     "yProperty": 21,
-        //     "zProperty": 30
-        // }
     ]
         let title = this.title
         const marginTop = this.marginTop

@@ -23,7 +23,7 @@ export default class PhBarChartPolicy extends policy{
 
         this.xLabel = ""
         this.yLabel = ""
-        this.color = "currentColor"
+        this.color = "#FF7700"
 
         // this.data = null
         this.resetPolicyConstraints(option)
