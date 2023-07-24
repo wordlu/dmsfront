@@ -65,30 +65,46 @@ export default class PhBarChartPolicy extends policy{
         data = [
           {
             "scenes_name": "物体车切出",
-            "count_num": 10,
-            "zProperty": 100
+            "count_num": 800,
+            "zProperty": 100,
+            "aaa": 101,
+            "bbb": 101,
+            "ccc": 101,
           },
           {
             "scenes_name": "物体车切出1",
-            "count_num": 34,
-            "zProperty": 200
+            "count_num": 700,
+            "zProperty": 200,
+            "bbb": 101,
+            "ccc": 101,
+            "aaa": 120
           },
           {
             "scenes_name": "物体车切出2",
-            "count_num": 60,
-            "zProperty": 300
+            "count_num": 600,
+            "zProperty": 300,
+            "bbb": 101,
+            "ccc": 101,
+            "aaa": 80
           },
           {
             "scenes_name": "物体车切出3",
-            "count_num": 20,
-            "zProperty": 800
+            "count_num": 500,
+            "zProperty": 80,
+            "bbb": 101,
+            "ccc": 101,
+            "aaa": 90
           },
           {
             "scenes_name": "主车减速4",
-            "count_num": 60,
-            "zProperty": 300
+            "count_num": 400,
+            "zProperty": 300,
+            "bbb": 101,
+            "ccc": 101,
+            "aaa": 50
           },
         ]
+        const bColor = ['#4385F4', '#34A853', '#FBBC05', '#E94335', '#01ACC2', '#AAACC2']
         let title = this.title
         const marginTop = this.marginTop
         const marginRight = this.marginRight
@@ -99,7 +115,7 @@ export default class PhBarChartPolicy extends policy{
         const xPadding = this.xPadding
         const yFormat = this.yFormat
         const color = this.color
-        const yType = d3.scaleLinear        // y-scale type TODO: ...
+        const yType = d3.scaleLinear
         const xLabel = this.xLabel
         const yLabel = this.yLabel
 
@@ -138,7 +154,21 @@ export default class PhBarChartPolicy extends policy{
 
         // Omit any data not present in the x-domain.
         const I = d3.range(X.length).filter(i => xDomain.has(X[i]));
-
+        console.log(I)
+         // 组装数据 便于绘制
+        const items = data.map((row) => {
+          let item = []
+          let index = 0
+          Object.keys(row).forEach((key) => {
+            // 非数据 不绘制统计图
+            if (key !== that.xProperty) {
+              item.push([row[that.xProperty], row[key], key, index])
+              index++
+            }
+          })
+          return item
+        })
+        console.log(items)
         // Construct scales, axes, and formats.
         const xScale = d3.scaleBand(xDomain, xRange).padding(xPadding);
         const yScale = yType(yDomain, yRange);
@@ -156,13 +186,14 @@ export default class PhBarChartPolicy extends policy{
             title = i => T(O[i], i, data);
         }
 
+        // 绘图区域
         const svg = d3.select(ele)
             .append("svg")
             .attr("width", width)
             .attr("height", height)
             .attr("viewBox", [0, 0, width, height])
             .attr("style", "max-width: 100%; height: auto; height: intrinsic;");
-
+        // Y轴
         svg.append("g")
             .attr("transform", `translate(${marginLeft},0)`)
             .call(yAxis)
@@ -178,23 +209,56 @@ export default class PhBarChartPolicy extends policy{
                 .attr("fill", "currentColor")
                 .attr("text-anchor", "start")
                 .text(yLabel));
-
-        const bar = svg.append("g")
-            .attr("fill", color)
-            .selectAll("rect")
-            .data(I)
-            .join("rect")
-            .attr("x", i => xScale(X[i]))
-            .attr("y", i => yScale(Y[i]))
-            .attr("height", i => yScale(0) - yScale(Y[i]))
-            .attr("width", xScale.bandwidth())
-
-        if (title) bar.append("title")
-            .text(title);
-
+        // X轴       
         svg.append("g")
             .attr("transform", `translate(0,${height - marginBottom})`)
             .call(xAxis)
+        
+        // 数据
+        const groups =  svg.append("g").selectAll("rect").data(items)
+        const bars = groups
+          .enter()
+          .append('g')
+          .selectAll()
+          .data((d) => d)
+    
+        bars
+          .enter()
+          .append('rect')
+          .attr('class', 'rectTool')
+          .style('fill', (d, i) => bColor[i])
+          // .attr(
+          //   'x',
+          //   (g, i) => xScale(g[0]) + xScale.bandwidth() / 2 - 4 + (xScale.bandwidth() / items[0].length + 3) * g[3]
+          // )
+          // .attr('y', (g) => yScale(g[1]))
+          .attr("x", (g, i) => {
+            // bandwidth(): Returns the width of each band.
+            const val =  xScale(g[0]) + xScale.bandwidth() / 2 - 4 + (xScale.bandwidth() / items[0].length + 3) * g[3] - marginLeft - 20
+            return val
+          })
+          .attr('y', (g) => {
+            
+            return yScale(g[1])
+          })
+          .attr('width', xScale.bandwidth() / items[0].length)
+          .attr('height', (g) => yScale(0) - yScale(g[1]))
+        
+        // const bar = svg.append("g")
+        //     .attr("fill", (d, i) => bColor[i])
+        //     .selectAll("rect")
+        //     .data(I)
+        //     .join("rect")
+        //     .attr("x", i => xScale(X[i]))
+        //     .attr("y", i => yScale(Y[i]))
+        //     .attr("height", i => yScale(0) - yScale(Y[i]))
+        //     .attr("width", xScale.bandwidth())
+
+        // 标题
+        if (title) bars.append("title")
+            .text(title);
+
+        
     }
 
     refreshSchema(ele) {
