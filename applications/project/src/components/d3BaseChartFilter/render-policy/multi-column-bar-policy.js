@@ -31,7 +31,7 @@ export default class PhBarChartPolicy extends policy{
     }
 
     policyName() {
-        return "bar"
+        return "multiBar"
     }
 
     resetPolicyConstraints(option) {

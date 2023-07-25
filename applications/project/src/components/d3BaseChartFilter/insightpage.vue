@@ -28,6 +28,7 @@ import LinesPolicy from "@/components/d3BaseChartFilter/render-policy/lines-poli
 import BarPolicy from "@/components/d3BaseChartFilter/render-policy/bar-policy"
 import PiePolicy from "@/components/d3BaseChartFilter/render-policy/pie-policy"
 import multiBarPolicy from "@/components/d3BaseChartFilter/render-policy/multi-column-bar-policy"
+import ganttPolicy from "@/components/d3BaseChartFilter/render-policy/gantt-policy"
 // import { staticFilePath } from '@/config/envCd3BaseChartFilter/onfig'
 
 export default {
@@ -95,6 +96,12 @@ export default {
           }
           else if (content.policyName === "multiBar") {
               return new multiBarPolicy(content.index,
+                  new PhHistogramDatasource(content.index, content.index, this.allData.data),
+                  {xProperty: content.x, yProperty: content.y})
+
+          }
+          else if (content.policyName === "gantt") {
+              return new ganttPolicy(content.index,
                   new PhHistogramDatasource(content.index, content.index, this.allData.data),
                   {xProperty: content.x, yProperty: content.y})
 
