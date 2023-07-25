@@ -71,7 +71,45 @@ export default class PhBarChartPolicy extends policy{
           [0.11, 0.06, 0.07, 0.05, 0.07, 0.06, 0.58]
         ]
 
-        const labelsData = ['Class A', 'Class B', 'Class C', 'Class D', 'Class E', 'Class F', 'Class G'];
+        const labelsData =['货车', '轿车', '卡车', '行人', '摩托车'];
+
+        data = [
+          [
+            {x: '货车', y:'货车', value: 0.69},
+            {x: '货车', y:'轿车', value: 0.69},
+            {x: '货车', y:'卡车', value: 0.69},
+            {x: '货车', y:'行人', value: 0.69},
+            {x: '货车', y:'摩托车', value: 0.69}
+          ],
+          [
+            {x: '轿车', y:'货车', value: 0.69},
+            {x: '轿车', y:'轿车', value: 0.69},
+            {x: '轿车', y:'卡车', value: 0.69},
+            {x: '轿车', y:'行人', value: 0.69},
+            {x: '轿车', y:'摩托车', value: 0.69}
+          ],
+          [
+            {x: '卡车', y:'货车', value: 0.69},
+            {x: '卡车', y:'轿车', value: 0.69},
+            {x: '卡车', y:'卡车', value: 0.69},
+            {x: '卡车', y:'行人', value: 0.69},
+            {x: '卡车', y:'摩托车', value: 0.69}
+          ],
+          [
+            {x: '行人', y:'货车', value: 0.69},
+            {x: '行人', y:'轿车', value: 0.69},
+            {x: '行人', y:'卡车', value: 0.69},
+            {x: '行人', y:'行人', value: 0.69},
+            {x: '行人', y:'摩托车', value: 0.69}
+          ],
+          [
+            {x: '摩托车', y:'货车', value: 0.69},
+            {x: '摩托车', y:'轿车', value: 0.69},
+            {x: '摩托车', y:'卡车', value: 0.69},
+            {x: '摩托车', y:'行人', value: 0.69},
+            {x: '摩托车', y:'摩托车', value: 0.69}
+          ],
+        ]
 
         const numrows = data.length;
         const numcols = data[0].length;
@@ -144,15 +182,14 @@ export default class PhBarChartPolicy extends policy{
         }
         const svg = d3.select(ele)
             .append("svg")
-            .attr("width", width - marginLeft)
-            .attr("height", height - marginTop)
+            .attr("width", width)
+            .attr("height", height)
             .attr("viewBox", [0, 0, width, height])
             .attr("style", "max-width: 100%; height: auto; height: intrinsic;")
             .append("g")
-	          .attr("transform", "translate(" + marginLeft + "," + -marginTop + ")");
+	          .attr("transform", "translate(" + marginLeft + "," + marginTop + ")");
         
-        svg.append("rect")
-            .style("stroke", "black")
+        var background = svg.append("rect")
             .style("stroke-width", "2px")
             .attr("width", width)
             .attr("height", height);
@@ -163,27 +200,7 @@ export default class PhBarChartPolicy extends policy{
       
         var y = d3.scaleBand()
             .domain(d3.range(numrows))
-            .rangeRound([0, height]);
-
-        // svg.append("g")
-        //     .attr("transform", `translate(${marginLeft},0)`)
-        //     .call(yAxis)
-        //     // .call(g => g.select(".domain").remove())
-        //     .call(g => g.selectAll(".tick line").clone()
-        //         .attr("x2", width - marginLeft - marginRight)
-        //         .attr("stroke-opacity", 0.1))
-        //     // .call(g => g.selectAll(".tick text")
-        //     //     .text(d => d))
-        //     .call(g => g.append("text")
-        //         .attr("x", -marginLeft)
-        //         .attr("y", 10)
-        //         .attr("fill", "currentColor")
-        //         .attr("text-anchor", "start")
-        //         .text(yLabel));
-        
-        // svg.append("g")
-        //     .attr("transform", `translate(0,${height - marginBottom})`)
-        //     .call(xAxis)
+            .rangeRound([0, height - marginTop]);
       
         const colorMap = d3.scaleLinear()
             .domain([0, 1])
@@ -212,51 +229,59 @@ export default class PhBarChartPolicy extends policy{
             .attr("x", x.bandwidth() / 2)
             .attr("y", y.bandwidth() / 2)
             .attr("text-anchor", "middle")
-            .style("fill", function(d, i) { return d >= 0.5 ? 'white' : 'black'; })
-            .text(function(d, i) { return d; });
+            .style("fill",'black')
+            .text(function(d, i) { return d.value; });
         
         row.selectAll(".cell")
             .data(function(d, i) { return data[i]; })
-            .style("fill", colorMap);
+            .style("fill", (d, x, y) => {
+              if (d.x === d.y) return '#50BBAE'
+              return '#ffffff'
+            })
         
-            var labels = svg.append('g')
+        var labels = svg.append('g')
             .attr('class', "labels");
         
         var columnLabels = labels.selectAll(".column-label")
             .data(labelsData)
             .enter().append("g")
             .attr("class", "column-label")
-            .attr("transform", function(d, i) { return "translate(" + x(i) + "," + height + ")"; });
+            .attr("transform", function(d, i) { return "translate(" + x(i) + "," + -30 + ")"; });
       
-        columnLabels.append("line")
-          .style("stroke", "black")
-            .style("stroke-width", "1px")
-            .attr("x1", x.bandwidth() / 2)
-            .attr("x2", x.bandwidth() / 2)
-            .attr("y1", 0)
-            .attr("y2", 5);
+        // columnLabels.append("line")
+        //   .style("stroke", "black")
+        //     .style("stroke-width", "1px")
+        //     .attr("x1", x.bandwidth() / 2)
+        //     .attr("x2", x.bandwidth() / 2)
+        //     .attr("y1", 0)
+        //     .attr("y2", 5);
       
         columnLabels.append("text")
             .attr("x", 6)
             .attr("y", y.bandwidth() / 2)
             .attr("dy", ".32em")
-            // .attr("text-anchor", "end")
-            // .attr("transform", "rotate(-60)")
-            .text(function(d, i) { return d; });
+            .text(function(d, i) { return d; })
+            .style('background-color', 'red')
       
         var rowLabels = labels.selectAll(".row-label")
             .data(labelsData)
           .enter().append("g")
             .attr("class", "row-label")
             .attr("transform", function(d, i) { return "translate(" + 0 + "," + y(i) + ")"; });
-      
-        rowLabels.append("line")
-          .style("stroke", "black")
-            .style("stroke-width", "1px")
-            .attr("x1", 0)
-            .attr("x2", -5)
-            .attr("y1", y.bandwidth() / 2)
-            .attr("y2", y.bandwidth() / 2);
+
+        // rowLabels.append('rect')
+        //     .attr("width", x.bandwidth())
+        //     .attr("height", y.bandwidth())
+        //     .style("stroke-width", 0)
+        //     .style("fill", '#f9f9fb')
+        //     .attr("transform", function(d, i) { return "translate(" + -54 + "," + 0 + ")"; });
+
+        // rowLabels.append('rect')
+        //     .attr("width", x.bandwidth())
+        //     .attr("height", y.bandwidth())
+        //     .style("stroke-width", 0)
+        //     .style("fill", '#f9f9fb')
+        //     .attr("transform", function(d, i) { return "translate(" + -54 + "," + 0 + ")"; });
       
         rowLabels.append("text")
             .attr("x", -8)
@@ -264,20 +289,6 @@ export default class PhBarChartPolicy extends policy{
             .attr("dy", ".32em")
             .attr("text-anchor", "end")
             .text(function(d, i) { return d; });
-
-        // const bar = svg.append("g")
-        //     .attr("fill", color)
-        //     .selectAll("rect")
-        //     .data(I)
-        //     .join("rect")
-        //     .attr("x", i => xScale(X[i]))
-        //     .attr("y", i => yScale(Y[i]))
-        //     .attr("height", i => yScale(0) - yScale(Y[i]))
-        //     .attr("width", xScale.bandwidth())
-
-        // if (title) bar.append("title")
-        //     .text(title);
-
     }
 
     refreshSchema(ele) {
