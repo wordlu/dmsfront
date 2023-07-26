@@ -86,7 +86,7 @@ export default {
     },
     data: () => {
         return {
-            policyCandidate: ["bar", "pie", "stack", "scatterplot", "lines", "multiBar", 'gantt'],
+            policyCandidate: ["distributeTable", "bar", "pie", "stack", "scatterplot", "lines", "multiBar", 'gantt'],
             YAxisArray: [],
             XAxisArray: [],
             draggingItem: null,
