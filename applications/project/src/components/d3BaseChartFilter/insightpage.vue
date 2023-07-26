@@ -30,6 +30,7 @@ import PiePolicy from "@/components/d3BaseChartFilter/render-policy/pie-policy"
 import multiBarPolicy from "@/components/d3BaseChartFilter/render-policy/multi-column-bar-policy"
 import ganttPolicy from "@/components/d3BaseChartFilter/render-policy/gantt-policy"
 import distributeTablePolicy from "@/components/d3BaseChartFilter/render-policy/distribute-table-policy"
+import statisticPolicy from "@/components/d3BaseChartFilter/render-policy/statistic-policy"
 // import { staticFilePath } from '@/config/envCd3BaseChartFilter/onfig'
 
 export default {
@@ -109,6 +110,11 @@ export default {
           }
           else if (content.policyName === "distributeTable") {
               return new distributeTablePolicy(content.index,
+                  new PhHistogramDatasource(content.index, content.index, this.allData.data),
+                  {xProperty: content.x, yProperty: content.y})
+          }
+          else if (content.policyName === "statisticPolicy") {
+              return new statisticPolicy(content.index,
                   new PhHistogramDatasource(content.index, content.index, this.allData.data),
                   {xProperty: content.x, yProperty: content.y})
           }

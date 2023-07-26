@@ -86,7 +86,7 @@ export default {
     },
     data: () => {
         return {
-            policyCandidate: ["distributeTable", "bar", "pie", "stack", "scatterplot", "lines", "multiBar", 'gantt'],
+            policyCandidate: ["statisticPolicy", "distributeTable", "bar", "pie", "stack", "scatterplot", "lines", "multiBar", 'gantt'],
             YAxisArray: [],
             XAxisArray: [],
             draggingItem: null,
@@ -95,7 +95,7 @@ export default {
             lst: [],
             activeName: "first",
             activeCandis: [],
-            filterString: "alfredtest",
+            filterString: "",
             tmpPolicyName: "bar",
         }
     },
