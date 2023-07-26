@@ -5,7 +5,7 @@ export default class PhBarChartPolicy extends policy{
         super(id, datasource)
         this.title = undefined
         this.marginTop = 40         // the top margin, in pixels
-        this.marginRight = 0        // the right margin, in pixels
+        this.marginRight = 40        // the right margin, in pixels
         this.marginBottom = 30      // the bottom margin, in pixels
         this.marginLeft = 40        // the left margin, in pixels
         this.width = 640            // the outer width of the chart, in pixels
@@ -61,17 +61,8 @@ export default class PhBarChartPolicy extends policy{
     }
 
     render (d3, data, ele) {
-        data =  [
-          [0.69, 0.02, 0.04, 0.06, 0.01, 0.14, 0.04],
-          [0.03, 0.70, 0.06, 0.02, 0.07, 0.06, 0.06],
-          [0.04, 0.06, 0.66, 0.02, 0.05, 0.06, 0.11],
-          [0.02, 0.02, 0.18, 0.51, 0.09, 0.12, 0.06],
-          [0.04, 0.08, 0.01, 0.02, 0.80, 0.03, 0.02],
-          [0.07, 0.06, 0.03, 0.07, 0.02, 0.67, 0.08],
-          [0.11, 0.06, 0.07, 0.05, 0.07, 0.06, 0.58]
-        ]
 
-        const labelsData =['货车', '轿车', '卡车', '行人', '摩托车'];
+        const labelsData =['', '货车', '轿车', '卡车', '行人', '摩托车'];
 
         data = [
           [
@@ -180,6 +171,8 @@ export default class PhBarChartPolicy extends policy{
             const T = title;
             title = i => T(O[i], i, data);
         }
+
+        
         const svg = d3.select(ele)
             .append("svg")
             .attr("width", width)
@@ -187,7 +180,7 @@ export default class PhBarChartPolicy extends policy{
             .attr("viewBox", [0, 0, width, height])
             .attr("style", "max-width: 100%; height: auto; height: intrinsic;")
             .append("g")
-	          .attr("transform", "translate(" + marginLeft + "," + marginTop + ")");
+	          .attr("transform", "translate(" + (marginLeft+marginRight)  + "," + marginTop + ")");
         
         var background = svg.append("rect")
             .style("stroke-width", "2px")
@@ -196,16 +189,11 @@ export default class PhBarChartPolicy extends policy{
 
         var x = d3.scaleBand()
             .domain(d3.range(numcols))
-            .rangeRound([0, width - marginLeft]);
+            .rangeRound([0, width - marginLeft - marginRight]);
       
         var y = d3.scaleBand()
             .domain(d3.range(numrows))
             .rangeRound([0, height - marginTop]);
-      
-        const colorMap = d3.scaleLinear()
-            .domain([0, 1])
-            .range(["white", "black"]);
-        console.log(colorMap)
 
         var row = svg.selectAll(".row")
             .data(data)
@@ -246,15 +234,12 @@ export default class PhBarChartPolicy extends policy{
             .data(labelsData)
             .enter().append("g")
             .attr("class", "column-label")
-            .attr("transform", function(d, i) { return "translate(" + x(i) + "," + -30 + ")"; });
-      
-        // columnLabels.append("line")
-        //   .style("stroke", "black")
-        //     .style("stroke-width", "1px")
-        //     .attr("x1", x.bandwidth() / 2)
-        //     .attr("x2", x.bandwidth() / 2)
-        //     .attr("y1", 0)
-        //     .attr("y2", 5);
+            .attr("transform", function(d, i) { 
+                if (d === '') {
+                  return "translate(" + -(marginLeft+marginRight) + "," + -y.bandwidth() + ")";
+                }
+                return "translate(" + x(i-1)  + "," + -y.bandwidth() + ")";
+             });
 
         columnLabels.append('rect')
             .attr("width", x.bandwidth())
@@ -270,30 +255,23 @@ export default class PhBarChartPolicy extends policy{
             .style('background-color', 'red')
       
         var rowLabels = labels.selectAll(".row-label")
-            .data(labelsData)
-          .enter().append("g")
+            .data(labelsData.filter(it => it))
+            .enter().append("g")
             .attr("class", "row-label")
             .attr("transform", function(d, i) { return "translate(" + 0 + "," + y(i) + ")"; });
 
         rowLabels.append('rect')
-            .attr("width", 50)
+            .attr("width", marginLeft+marginRight)
             .attr("height", y.bandwidth())
             .style("stroke-width", 0)
             .style("fill", '#f9f9fb')
-            .attr("transform", function(d, i) { return "translate(" + -54 + "," + 0 + ")"; });
-
-        // rowLabels.append('rect')
-        //     .attr("width", x.bandwidth())
-        //     .attr("height", y.bandwidth())
-        //     .style("stroke-width", 0)
-        //     .style("fill", '#f9f9fb')
-        //     .attr("transform", function(d, i) { return "translate(" + -54 + "," + 0 + ")"; });
+            .attr("transform", function(d, i) { return "translate(" + -(marginLeft+marginRight) + "," + 0 + ")"; });
       
         rowLabels.append("text")
-            .attr("x", -8)
+            .attr("x", -(marginLeft+marginRight)/2)
             .attr("y", y.bandwidth() / 2)
             .attr("dy", ".32em")
-            .attr("text-anchor", "end")
+            .attr("text-anchor", "middle")
             .text(function(d, i) { return d; });
     }
 
