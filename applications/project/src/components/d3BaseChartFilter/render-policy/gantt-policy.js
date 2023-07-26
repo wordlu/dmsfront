@@ -4,7 +4,7 @@ export default class PhBarChartPolicy extends policy{
     constructor(id, datasource, option = {}) {
         super(id, datasource)
         this.title = undefined
-        this.marginTop = 20         // the top margin, in pixels
+        this.marginTop = 40         // the top margin, in pixels
         this.marginRight = 0        // the right margin, in pixels
         this.marginBottom = 30      // the bottom margin, in pixels
         this.marginLeft = 40        // the left margin, in pixels
@@ -196,7 +196,7 @@ export default class PhBarChartPolicy extends policy{
 
         var x = d3.scaleBand()
             .domain(d3.range(numcols))
-            .rangeRound([0, width]);
+            .rangeRound([0, width - marginLeft]);
       
         var y = d3.scaleBand()
             .domain(d3.range(numrows))
@@ -255,9 +255,15 @@ export default class PhBarChartPolicy extends policy{
         //     .attr("x2", x.bandwidth() / 2)
         //     .attr("y1", 0)
         //     .attr("y2", 5);
+
+        columnLabels.append('rect')
+            .attr("width", x.bandwidth())
+            .attr("height", y.bandwidth())
+            .style("stroke-width", 0)
+            .style("fill", '#f9f9fb')
       
         columnLabels.append("text")
-            .attr("x", 6)
+            .attr("x", x.bandwidth() / 3)
             .attr("y", y.bandwidth() / 2)
             .attr("dy", ".32em")
             .text(function(d, i) { return d; })
@@ -269,12 +275,12 @@ export default class PhBarChartPolicy extends policy{
             .attr("class", "row-label")
             .attr("transform", function(d, i) { return "translate(" + 0 + "," + y(i) + ")"; });
 
-        // rowLabels.append('rect')
-        //     .attr("width", x.bandwidth())
-        //     .attr("height", y.bandwidth())
-        //     .style("stroke-width", 0)
-        //     .style("fill", '#f9f9fb')
-        //     .attr("transform", function(d, i) { return "translate(" + -54 + "," + 0 + ")"; });
+        rowLabels.append('rect')
+            .attr("width", 50)
+            .attr("height", y.bandwidth())
+            .style("stroke-width", 0)
+            .style("fill", '#f9f9fb')
+            .attr("transform", function(d, i) { return "translate(" + -54 + "," + 0 + ")"; });
 
         // rowLabels.append('rect')
         //     .attr("width", x.bandwidth())
