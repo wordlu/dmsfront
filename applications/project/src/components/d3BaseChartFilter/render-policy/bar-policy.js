@@ -6,7 +6,7 @@ export default class PhBarChartPolicy extends policy{
         this.title = undefined
         this.marginTop = 20         // the top margin, in pixels
         this.marginRight = 0        // the right margin, in pixels
-        this.marginBottom = 30      // the bottom margin, in pixels
+        this.marginBottom = 40      // the bottom margin, in pixels
         this.marginLeft = 40        // the left margin, in pixels
         this.width = 640            // the outer width of the chart, in pixels
         this.height = 400           // the outer height of the chart, in pixels
@@ -108,7 +108,7 @@ export default class PhBarChartPolicy extends policy{
         const yDomain = computeYDomain(d3, Y)
         const xRange = computeSizeXRange()
         const yRange = computeSizeYRange()
-
+        console.log(yDomain)
         // Omit any data not present in the x-domain.
         const I = d3.range(X.length).filter(i => xDomain.has(X[i]));
 
@@ -136,22 +136,30 @@ export default class PhBarChartPolicy extends policy{
             .attr("viewBox", [0, 0, width, height])
             .attr("style", "max-width: 100%; height: auto; height: intrinsic;");
 
+        //添加Y轴
         svg.append("g")
             .attr("transform", `translate(${marginLeft},0)`)
             .call(yAxis)
-            // .call(g => g.select(".domain").remove())
             .call(g => g.selectAll(".tick line").clone()
-                .attr("x2", width - marginLeft - marginRight)
-                .attr("stroke-opacity", 0.1))
-            // .call(g => g.selectAll(".tick text")
-            //     .text(d => d))
+            .attr("x2", width - marginLeft - marginRight)
+            .attr("stroke-opacity", 0.1))
             .call(g => g.append("text")
-                .attr("x", -marginLeft)
-                .attr("y", 10)
-                .attr("fill", "currentColor")
-                .attr("text-anchor", "start")
-                .text(yLabel));
-
+            .attr("x", -marginLeft)
+            .attr("y", 10)
+            .attr("fill", "currentColor")
+            .attr("text-anchor", "start")
+            .text(yLabel));
+      
+        //添加X轴
+        svg.append("g")
+            .attr("transform", `translate(0,${height - marginBottom})`)
+            .call(xAxis)
+            .selectAll('text')
+            .style('font-size', '11px')
+            .style('transform', 'rotate(18deg)')
+            .style("text-anchor", "start")
+        
+        //添加矩形
         const bar = svg.append("g")
             .attr("fill", color)
             .selectAll("rect")
@@ -162,12 +170,37 @@ export default class PhBarChartPolicy extends policy{
             .attr("height", i => yScale(0) - yScale(Y[i]))
             .attr("width", xScale.bandwidth())
 
-        if (title) bar.append("title")
-            .text(title);
+        // if (title) bar.append("title")
+        //     .text(title);
+        const tooltip=d3.select(ele)
+            .append("div")
+            .attr("class","tooltip")
+            .style("opacity",0.0);
+        
+        svg.selectAll("rect")
+            .on("mouseover",function(event, d){
+                d3.select(this)
+                  .transition()
+                  .duration(10)
+                  .style("opacity",0.8);
+                tooltip.html(`${data[d][that.xProperty]} - ${data[d][that.yProperty]}`)
+                  .style("left",(event.pageX)+"px")
+                  .style("top",(event.offsetY)+"px")
+                  .style("z-index", 200)
+                  .style("opacity",1.0);
+            })
+            .on("mousemove",function(event, d){
+                tooltip.style("left",(event.pageX)+"px")
+                    .style("top",(event.offsetY)+"px");
+            })
+            .on("mouseout",function(d){
+                d3.select(this)
+                  .transition()
+                  .duration(10)
+                  .style("opacity",1);
+                tooltip.style("opacity", 0);
+            })
 
-        svg.append("g")
-            .attr("transform", `translate(0,${height - marginBottom})`)
-            .call(xAxis)
     }
 
     refreshSchema(ele) {

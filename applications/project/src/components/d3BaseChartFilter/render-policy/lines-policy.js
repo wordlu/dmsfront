@@ -86,17 +86,22 @@ export default class PhBarChartPolicy extends policy{
         },
         {
           "zProperty": 16,
-          "count_num": 34,
+          "count_num": 20,
+          "scenes_name": 150
+        },
+        {
+          "zProperty": 16,
+          "count_num": 5,
           "scenes_name": 200
         },
         {
           "zProperty": 32,
-          "count_num": 60,
+          "count_num": 50,
           "scenes_name": 300
         },
         {
           "zProperty": 23,
-          "count_num": 20,
+          "count_num": 30,
           "scenes_name": 400
         },
         {
@@ -235,7 +240,6 @@ export default class PhBarChartPolicy extends policy{
           })
         })
         
-
         // Construct a line generator.
         // const line = d3.line()
         //     .defined(i => D[i])

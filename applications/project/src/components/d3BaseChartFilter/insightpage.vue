@@ -51,7 +51,6 @@ export default {
       }
   },
   mounted () {
-      console.log("this.$refs.insightPage", this.$refs.insightPage)
       this.isMounted++
   },
   methods: {

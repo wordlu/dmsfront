@@ -70,7 +70,7 @@ export default class PhScatterplotChartPolicy extends policy{
       data = [
         {
           "scenes_name": 111,
-          "count_num": 10,
+          "count_num": 100,
           "zProperty": 100
         },
         {

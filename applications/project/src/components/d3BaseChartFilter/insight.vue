@@ -90,7 +90,6 @@ export default {
             // else this.width = this.$refs.viewport.offsetWidth
             if (h) this.height = h
             // else this.height = this.$refs.viewport.offsetHeight
-            console.log(this.width, this.height)
             if (this.policy) {
                 this.policy.resetPolicyConstraints({ width: this.width, height: this.height })
             }
