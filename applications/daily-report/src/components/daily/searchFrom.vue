@@ -47,7 +47,22 @@
       <div>
         <span class="from-item" v-if="listType.name == 'dailyList'">
           <el-button type="primary" size="mini" icon="el-icon-edit" @click="openEditerDaily('write')" plain>填 写 日 报</el-button>
-          <!-- <el-button type="danger" size="mini" icon="el-icon-edit-outline" @click="openEditerDaily('writeUp')" plain>补 填 日 报</el-button> -->
+
+          <el-button v-for="item in not_writeList.slice(0,1)" type="danger" size="mini" icon="el-icon-edit-outline" @click="openEditerDaily('writeUp');setCookie('Fill_in_date', item, 7);" plain>
+            <span style="font-family:monospace;">  补填 {{item}}</span>
+          </el-button>
+          <el-dropdown>
+            <span class="el-dropdown-link">
+              <i class="el-icon-arrow-down el-icon--right"></i>
+            </span>
+            <el-dropdown-menu slot="dropdown"  class="btn-wrapper">
+              <div >
+                <el-dropdown-item  v-for="item in not_writeList.slice(1,6)" command="item">  <el-button type="danger" size="mini" icon="el-icon-edit-outline" @click="openEditerDaily('writeUp');setCookie('Fill_in_date', item, 7);" plain>
+                  <span  style="font-family:monospace;">  补填 {{item}}</span>
+                </el-button><br></el-dropdown-item>
+              </div>
+            </el-dropdown-menu>
+          </el-dropdown>
           <!-- 待修改 -->
         </span>
       </div>
@@ -60,7 +75,8 @@ import Cookies from 'js-cookie'
 
 export default {
   props:{
-    listType:Object
+    listType:Object,
+    not_writeList:Array,
   },
   data(){
     return {
@@ -182,6 +198,15 @@ export default {
     })
   },
   methods:{
+    setCookie(name, value, days) {
+      let expires = '';
+      if (days) {
+        const date = new Date();
+        date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+        expires = '; expires=' + date.toUTCString();
+      }
+      document.cookie = name + '=' + encodeURIComponent(value) + expires + '; path=/';
+    },
     searchList(){
       this.$emit('setSearchInfo',JSON.parse(JSON.stringify(this.searchs)))
     },
@@ -258,11 +283,19 @@ export default {
 </script>
 
 <style lang="scss">
+.btn-wrapper {
+  display: inline-block;
+  margin: 5px;
+}
+
 #searchFrom{
   .from-item{
     display: inline-block;
     margin-right: 15px;
     padding: 5px 0;
   }
+
+
+
 }
 </style>

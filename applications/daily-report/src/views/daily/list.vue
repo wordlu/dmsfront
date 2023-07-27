@@ -7,14 +7,22 @@
         </span>
         <span class="title">近一月日报列表</span>
         <br>
-        <span><el-button v-for="item in not_write.slice(0,5)" type="danger" size="mini" icon="el-icon-edit-outline" @click="triggerChildFunction(item)" plain>补填 {{item}}</el-button>
+        <!-- <span style="margin-left: 10px;">你有{{not_write.length}}条日报需要补填，请填写</span> -->
+
+        <el-tooltip :content="not_write.slice(1,6).join(',')" effect="dark">
+        <!-- 鼠标悬浮时显示 tooltip 的触发元素 -->
+        <span style="margin-left: 10px;">你有{{not_write.length}}条日报需要补填，请填写...</span>
+      </el-tooltip>
+
+        <span>
+          <!-- <el-button v-for="item in not_write.slice(1,6)" type="danger" size="mini" icon="el-icon-edit-outline" @click="triggerChildFunction(item)" plain>补填 {{item}}</el-button> -->
         </span>
       </div>
-      <searchFrom  ref="childRef" @setSearchInfo="getSearchInfo" @openEditerDaily="openEditerDaily" :listType="{name:'dailyList'}"/>
+      <searchFrom  ref="childRef" @setSearchInfo="getSearchInfo" @openEditerDaily="openEditerDaily" :listType="{name:'dailyList'}" :not_writeList="not_write"/>
     </el-card>
     <el-card class="box-card" style="height:72.5vh;display: flex;">
       <dailyListVue :searchInfo="searchInfo" :reList="reList" :listType="{name:'dailyList'}" @openEditerDaily="openEditerDaily"  @openReViewDaily="openReViewDaily"/>
-      <editerDailyVue :editerDailyProps="editerDailyProps" @closeEditer="closeEditer" v-if="editerDailyProps.dialogVisible" />
+      <editerDailyVue :editerDailyProps="editerDailyProps" @closeEditer="closeEditer"  @writeUprefresh="writeUprefresh" v-if="editerDailyProps.dialogVisible" />
       <reViewDaily :reViewDailyProps="reViewDailyProps" v-if="reViewDailyProps.dialogVisible"/>
     </el-card>
   </div>
@@ -50,6 +58,10 @@ export default {
     this.getFunc_report_unwrite(account)
   },
   methods:{
+    writeUprefresh(){
+      const account = this.getCookie("account");
+      this.getFunc_report_unwrite(account)
+    },
     triggerChildFunction(item) {
       // 获取子组件实例并调用子组件函数
       this.$refs.childRef.openEditerDaily('writeUp')
@@ -81,7 +93,7 @@ export default {
     getFunc_report_unwrite(account){
       func_report_unwrite({'account':account}).then(res=>{
         console.log(res);
-        this.not_write = res.not_write
+        this.not_write = res.not_write.reverse()
         // alert(res)
       }).catch(err=>{
       })
@@ -116,7 +128,18 @@ export default {
   }
 }
 </script>
+<style>
+ /* 隐藏文字的样式 */
+    .hidden-text {
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
 
+    /* 鼠标移入时显示文字的样式 */
+    .show-text:hover .hidden-text {
+      opacity: 1;
+    }
+</style>
 <style lang="scss">
 #list{
   padding: 10px;

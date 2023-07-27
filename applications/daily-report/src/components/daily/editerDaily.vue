@@ -668,6 +668,12 @@ export default {
             this.btnloading = false
             this.$emit('closeEditer')
             this.editerDailyProps.dialogVisible = false;
+            if(this.editerDailyProps.type == 'writeUp'){
+              // 补填成功刷新
+              this.$emit('writeUprefresh')
+            }
+
+
           }).catch(()=>{
             this.btnloading = false
           })
