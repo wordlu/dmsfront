@@ -125,7 +125,6 @@ export default {
   font-size: 14px;
   .el-card{
     width: 100%;
-
     .el-card__header{
       padding: 8px 20px;
       .clearfix{

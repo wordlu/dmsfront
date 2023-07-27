@@ -71,6 +71,8 @@ html,body{
   background:#fff;
   // font-family: "Deng";
   padding-right: 0 !important;
+  font-family: Poppins;
+  font-style: normal;
 
 }
 </style>
