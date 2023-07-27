@@ -124,18 +124,9 @@ export default {
   },
   mounted () {
     console.log(this.downDataProps,'downDataProps');
-    // this.departmentsList = this.getCookie('getProjects_departments');
-
-    // this.getDepartmentsList()
     console.log(this.departmentsList);
   },
   methods: {
-    // getDepartmentsList(){
-    //   console.log('k');
-    //   for (let key in this.$store.getters.func_reviewers_info.departments) {
-    //     console.log(key,'kkk'); // 'key1', 'key2', 'key3'
-    //   }
-    // },
     getCookie(name) {
       const cookieName = encodeURIComponent(name) + '=';
       const cookieArray = document.cookie.split(';');
