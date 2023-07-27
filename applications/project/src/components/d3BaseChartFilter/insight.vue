@@ -143,7 +143,8 @@ export default {
 
 <style scoped lang="scss">
     .viewport {
-        overflow: hidden;
+        overflow-x: auto;
+        overflow-y: hidden;
     }
     .placeholder {
         background: url(https://components.pharbers.com/dev/deploy/public/images/dashboard-preview.png) border-box center no-repeat;

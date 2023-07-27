@@ -61,28 +61,52 @@ export default class PhBarChartPolicy extends policy{
     }
 
     render (d3, data, ele) {
-
-        const labelsData =['', '货车', '轿车', '卡车', '行人', '摩托车'];
-
         data = [
           [
-            {x: '1', y:'30', value: [{'轿车': 268}, {'卡车': '5'}]},
-            {x: '2', y:'30', value: [{'货车': 268}, {'自行车': '5'}]},
-            {x: '3', y:'30', value: [{'摩托车': 268}, {'行人': '5'}]},
-            {x: '4', y:'30', value: [{'轿车': 268}, {'卡车': '5'},{'货车': 268}, {'自行车': '5'}]},
-            {x: '5', y:'30', value: [{'轿车': 268}, {'卡车': '5'},{'货车': 268}, {'自行车': '5'},{'摩托车': 268}, {'行人': '5'}]},
+            {x: '1', y:'50', list: [{key: '轿车', value: 268, coordinate: [1, 0, 0, 1]}]},
+            {x: '2', y:'50', list: [{key: '货车', value: 268, coordinate: [1, 1, 0, 2]}, {key:'自行车', value: 35, coordinate: [1, 1, 1, 2]}]},
+            {x: '3', y:'50', list: [{key: '摩托车', value: 268, coordinate: [1, 2, 0, 3]}, {key:'行人', value: 45, coordinate: [1, 2, 1, 3]}, {key:'货车', value: 268, coordinate: [1, 2, 2, 3]}]},
+            {x: '4', y:'50', list: [{key: '轿车', value: 268, coordinate: [1, 3, 0, 2]}, {key:'卡车', value: 444, coordinate: [1, 3, 1, 2]}]},
+            {x: '5', y:'50', list: [{key: '轿车', value: 268, coordinate: [1, 3, 0, 2]}, {key:'卡车', value: 444, coordinate: [1, 3, 1, 2]}]},
+            {x: '6', y:'50', list: [{key: '轿车', value: 268, coordinate: [1, 3, 0, 2]}, {key:'卡车', value: 444, coordinate: [1, 3, 1, 2]}]},
+            {x: '7', y:'50', list: [{key: '轿车', value: 268, coordinate: [1, 3, 0, 2]}, {key:'卡车', value: 444, coordinate: [1, 3, 1, 2]}]},
+            {x: '8', y:'50', list: [{key: '轿车', value: 268, coordinate: [1, 3, 0, 2]}, {key:'卡车', value: 444, coordinate: [1, 3, 1, 2]}]},
+            {x: '9', y:'50', list: [{key: '轿车', value: 268, coordinate: [1, 3, 0, 2]}, {key:'卡车', value: 444, coordinate: [1, 3, 1, 2]}]},
+            {x: '9', y:'50', list: [{key: '轿车', value: 268, coordinate: [1, 3, 0, 2]}, {key:'卡车', value: 444, coordinate: [1, 3, 1, 2]}]},
+            {x: '9', y:'50', list: [{key: '轿车', value: 268, coordinate: [1, 3, 0, 2]}, {key:'卡车', value: 444, coordinate: [1, 3, 1, 2]}]},
+            {x: '9', y:'50', list: [{key: '轿车', value: 268, coordinate: [1, 3, 0, 2]}, {key:'卡车', value: 444, coordinate: [1, 3, 1, 2]}]},
+            {x: '9', y:'50', list: [{key: '轿车', value: 268, coordinate: [1, 3, 0, 2]}, {key:'卡车', value: 444, coordinate: [1, 3, 1, 2]}]},
           ],
           [
-            {x: '1', y:'45', value: [{'轿车': 268}, {'卡车': '5'}]},
-            {x: '2', y:'45', value: [{'货车': 268}, {'自行车': '5'}]},
-            {x: '3', y:'45', value: [{'摩托车': 268}, {'行人': '5'}]},
-            {x: '4', y:'45', value: [{'轿车': 268}, {'卡车': '5'},{'货车': 268}, {'自行车': '5'}]},
-            {x: '5', y:'45', value: [{'轿车': 268}, {'卡车': '5'},{'货车': 268}, {'自行车': '5'},{'摩托车': 268}, {'行人': '5'}]},
+            {x: '1', y:'30', list: [{key: '轿车', value: 268, coordinate: [0, 0, 0, 2]}, {key:'卡车', value: '5', coordinate: [0, 0, 1, 2]}]},
+            {x: '2', y:'30', list: [{key: '货车', value: 268, coordinate: [0, 1, 0, 2]}, {key:'自行车', value: '5', coordinate: [0, 1, 1, 2]}]},
+            {x: '3', y:'30', list: [{key: '摩托车', value: 268, coordinate: [0, 2, 0, 2]}, {key:'行人', value: '5', coordinate: [0, 2, 1, 2]}]},
+            {x: '4', y:'30', list: [{key: '轿车', value: 268, coordinate: [0, 3, 0, 4]}, {key:'卡车', value: '5', coordinate: [0, 3, 1, 4]},{key:'货车', value: 268, coordinate: [0, 3, 2, 4]}, {key:'自行车', value:'5', coordinate: [0, 3, 3, 4]}]},
+            {x: '5', y:'30', list: [{key: '轿车', value: 268, coordinate: [0, 3, 0, 4]}, {key:'卡车', value: '5', coordinate: [0, 3, 1, 4]},{key:'货车', value: 268, coordinate: [0, 3, 2, 4]}, {key:'自行车', value:'5', coordinate: [0, 3, 3, 4]}]},
+            {x: '6', y:'30', list: [{key: '轿车', value: 268, coordinate: [0, 3, 0, 4]}, {key:'卡车', value: '5', coordinate: [0, 3, 1, 4]},{key:'货车', value: 268, coordinate: [0, 3, 2, 4]}, {key:'自行车', value:'5', coordinate: [0, 3, 3, 4]}]},
+            {x: '7', y:'30', list: [{key: '轿车', value: 268, coordinate: [0, 3, 0, 4]}, {key:'卡车', value: '5', coordinate: [0, 3, 1, 4]},{key:'货车', value: 268, coordinate: [0, 3, 2, 4]}, {key:'自行车', value:'5', coordinate: [0, 3, 3, 4]}]},
+            {x: '8', y:'30', list: [{key: '轿车', value: 268, coordinate: [0, 3, 0, 4]}, {key:'卡车', value: '5', coordinate: [0, 3, 1, 4]},{key:'货车', value: 268, coordinate: [0, 3, 2, 4]}, {key:'自行车', value:'5', coordinate: [0, 3, 3, 4]}]},
+            {x: '9', y:'30', list: [{key: '轿车', value: 268, coordinate: [0, 3, 0, 4]}, {key:'卡车', value: '5', coordinate: [0, 3, 1, 4]},{key:'货车', value: 268, coordinate: [0, 3, 2, 4]}, {key:'自行车', value:'5', coordinate: [0, 3, 3, 4]}]},
+            {x: '9', y:'30', list: [{key: '轿车', value: 268, coordinate: [0, 3, 0, 4]}, {key:'卡车', value: '5', coordinate: [0, 3, 1, 4]},{key:'货车', value: 268, coordinate: [0, 3, 2, 4]}, {key:'自行车', value:'5', coordinate: [0, 3, 3, 4]}]},
+            {x: '9', y:'30', list: [{key: '轿车', value: 268, coordinate: [0, 3, 0, 4]}, {key:'卡车', value: '5', coordinate: [0, 3, 1, 4]},{key:'货车', value: 268, coordinate: [0, 3, 2, 4]}, {key:'自行车', value:'5', coordinate: [0, 3, 3, 4]}]},
+            {x: '9', y:'30', list: [{key: '轿车', value: 268, coordinate: [0, 3, 0, 4]}, {key:'卡车', value: '5', coordinate: [0, 3, 1, 4]},{key:'货车', value: 268, coordinate: [0, 3, 2, 4]}, {key:'自行车', value:'5', coordinate: [0, 3, 3, 4]}]},
+            {x: '9', y:'30', list: [{key: '轿车', value: 268, coordinate: [0, 3, 0, 4]}, {key:'卡车', value: '5', coordinate: [0, 3, 1, 4]},{key:'货车', value: 268, coordinate: [0, 3, 2, 4]}, {key:'自行车', value:'5', coordinate: [0, 3, 3, 4]}]},
           ],
         ]
 
+        const colorArray = {
+          "轿车": '#FFA581',
+          "货车": '#FEC929',
+          "卡车": '#44CB4A',
+          "行人": '#619CDF',
+          "摩托车": '#6C54FF',
+          "自行车": '#BD4DB9',
+        }
+
         const numrows = data.length;
         const numcols = data[0].length;
+
+        let xItemWidth = 120
 
         let title = this.title
         const marginTop = this.marginTop
@@ -94,7 +118,7 @@ export default class PhBarChartPolicy extends policy{
         const xPadding = this.xPadding
         const yFormat = this.yFormat
         const color = this.color
-        const yType = d3.scaleLinear        // y-scale type TODO: ...
+        const yType = d3.scaleLinear
         const xLabel = this.xLabel
         const yLabel = this.yLabel
 
@@ -151,21 +175,6 @@ export default class PhBarChartPolicy extends policy{
             title = i => T(O[i], i, data);
         }
 
-        
-        const svg = d3.select(ele)
-            .append("svg")
-            .attr("width", width)
-            .attr("height", height)
-            .attr("viewBox", [0, 0, width, height])
-            .attr("style", "max-width: 100%; height: auto; height: intrinsic;")
-            .append("g")
-	          .attr("transform", "translate(" + marginLeft + "," + marginTop + ")");
-        
-        var background = svg.append("rect")
-            .style("stroke-width", "2px")
-            .attr("width", width)
-            .attr("height", height);
-
         var x = d3.scaleBand()
             .domain(d3.range(numcols))
             .rangeRound([0, width - marginLeft]);
@@ -174,6 +183,32 @@ export default class PhBarChartPolicy extends policy{
             .domain(d3.range(numrows))
             .rangeRound([0, height - marginTop]);
 
+        if (xItemWidth * numcols < width) {
+          xItemWidth = x.bandwidth()
+        }
+
+        const allwidth = xItemWidth * numcols
+        debugger
+        ele.style = `width: ${allwidth}px`
+        
+        const svg = d3.select(ele)
+            .append("svg")
+            // .attr("width", width)
+            .attr("width", allwidth)
+            .attr("height", height)
+            // .attr("viewBox", [0, 0, width, height])
+            // .attr("style", "max-width: 100%;")
+            .append("g")
+	          .attr("transform", "translate(" + marginLeft + "," + 10 + ")");
+        
+        var background = svg.append("rect")
+            .style("stroke-width", "2px")
+            .style("fill", "#fff")
+            .attr("width", width)
+            .attr("height", height);
+
+        
+
         const row = svg.selectAll(".row")
             .data(data)
             .enter().append("g")
@@ -181,36 +216,66 @@ export default class PhBarChartPolicy extends policy{
             .attr("transform", function(d, i) { return "translate(0," + y(i) + ")"; });
 
         const cell = row.selectAll(".cell")
-            .data(function(d) { return d; })
+            .data(function(d) {
+              const item = d.map((it, i) => {return {...it, index: i }})
+              return item 
+            })
             .enter().append("g")
             .attr("class", "cell")
-            .attr("transform", function(d, i) { return "translate(" + x(i) + ", 0)"; });
+            .attr("transform", function(d, i) {
+              // return "translate(" + x(i) + ", 0)"; 
+              return "translate(" + (xItemWidth*i) + ", 0)"; 
+            });
 
-        const cellItem = cell.append('rect')    
-            .attr("width", x.bandwidth())
+        cell.append('rect')    
+            .attr("width", xItemWidth)
             .attr("height", y.bandwidth())
-            .attr("class", "cell-item")
             .style("stroke", "#E1E3EB")
             .style("stroke-width", '0.4px');
-        
-        cell.append("text")
+
+        const cellItem = cell.selectAll(".cell-item")
+            .data((function(d, i, v) {
+              const list = d.list.map(it => { return {...it, index: d.index, x: d.x, y: d.y}})
+              console.log(list)
+              console.log("list")
+              return list
+            }))
+            .enter().append("g")
+            .attr("class", "cell-item")
+            .attr("transform", function(d, i) {
+              const height = y.bandwidth() / d.coordinate[3]
+              const yMove = height * d.coordinate[2]
+              return "translate(" + 0 + "," + yMove + ")"; 
+            });
+
+        cellItem.append('rect')    
+            .attr("width", xItemWidth)
+            .attr("height", (d, i, v) => {
+              const height = y.bandwidth() / d.coordinate[3]
+              return height
+            })
+            .style("fill", (d, i) => {
+              return colorArray[d.key]
+            })
+            // .attr("class", "cell-item")
+            .style("stroke", "#E1E3EB")
+            .style("stroke-width", '1px');
+
+        cellItem.append("text")
             .attr("dy", ".32em")
-            .attr("x", x.bandwidth() / 2)
-            .attr("y", y.bandwidth() / 2)
+            .attr("x", xItemWidth / 2)
+            .attr("y", (d, i, v) => {
+              const height = y.bandwidth() / d.coordinate[3]
+              return height / 2
+            })
             .attr("text-anchor", "middle")
             .style("fill",'black')
             .text(function(d, i) { 
-              const value =  d.value.map(it => Object.values(it));
-              return value
+              return d.value
             });
-        
-        row.selectAll(".cell")
-            .data(function(d, i) { return data[i]; })
-            .style("fill", (d, x, y) => {
-              if (d.x === d.y) return '#50BBAE'
-              return '#ffffff'
-            })
-        
+
+
+
         const labels = svg.append('g')
             .attr('class', "labels");
         // X轴
@@ -218,45 +283,51 @@ export default class PhBarChartPolicy extends policy{
             .data(data[0].map(it => it['x']))
             .enter().append("g")
             .attr("class", "column-label")
-            .attr("transform",(d, i) =>  "translate(" + x(i)  + "," + -30 + ")");
-            // .attr("transform", function(d, i) { 
-            //     if (d === '') {
-            //       return "translate(" + -(marginLeft+marginRight) + "," + -y.bandwidth() + ")";
-            //     }
-            //     return "translate(" + x(i-1)  + "," + -y.bandwidth() + ")";
-            //  });
+            // .attr("transform",(d, i) =>  "translate(" + x(i)  + "," + (height-marginTop) + ")")
+            .attr("transform",(d, i) =>  "translate(" + (xItemWidth*i)  + "," + (height-marginTop) + ")")
 
         columnLabels.append('rect')
-            .attr("width", x.bandwidth())
+            .attr("width", xItemWidth)
             .attr("height", 30)
             .style("stroke-width", 0)
-            .style("fill", '#f9f9fb')
+            .style("fill", '#fff')
       
         columnLabels.append("text")
-            .attr("x", x.bandwidth() / 3)
+            .attr("x", xItemWidth / 3)
             .attr("y", 30  / 2)
+            .style('fill', '#8D91A5')
             .attr("dy", ".32em")
             .text(function(d, i) { return d; })
             .style('background-color', 'red')
       
         // Y轴
         var rowLabels = labels.selectAll(".row-label")
-            .data(data.map(it => it[0]['y']))
+            .data((d,i) => {
+              const list = data.map(it => it[0]['y'])
+              list.push(0)
+              return list
+            })
             .enter().append("g")
             .attr("class", "row-label")
-            .attr("transform", function(d, i) { return "translate(" + 0 + "," + y(i) + ")"; });
+            .attr("transform", function(d, i) { 
+              if (d === 0) {
+                return "translate(" + 0 + "," + (height-marginTop) + ")"
+              }
+              return "translate(" + 0 + "," + y(i) + ")"
+            });
 
-        rowLabels.append('rect')
-            .attr("width",30)
-            .attr("height", y.bandwidth())
-            .style("stroke-width", 0)
-            .style("fill", '#f9f9fb')
-            .attr("transform", function(d, i) { return "translate(" + -30 + "," + 0 + ")"; });
+        // rowLabels.append('rect')
+        //     .attr("width",30)
+        //     .attr("height", y.bandwidth())
+        //     .style("stroke-width", 0)
+        //     .style("fill", '#fff')
+        //     .attr("transform", function(d, i) { return "translate(" + -30 + "," + 0 + ")"; });
       
         rowLabels.append("text")
             .attr("x", - 30 / 2)
-            .attr("y", y.bandwidth() / 2)
+            .attr("y", 0)
             .attr("dy", ".32em")
+            .style('fill', '#8D91A5')
             .attr("text-anchor", "middle")
             .text(function(d, i) { return d; });
     }
