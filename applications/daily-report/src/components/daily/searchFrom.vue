@@ -47,11 +47,11 @@
       <div>
         <span class="from-item" v-if="listType.name == 'dailyList'">
           <el-button type="primary" size="mini" icon="el-icon-edit" @click="openEditerDaily('write')" plain>填 写 日 报</el-button>
-
+          <!-- 补填 -->
           <el-button v-for="item in not_writeList.slice(0,1)" type="danger" size="mini" icon="el-icon-edit-outline" @click="openEditerDaily('writeUp');setCookie('Fill_in_date', item, 7);" plain>
             <span style="font-family:monospace;">  补填 {{item}}</span>
           </el-button>
-          <el-dropdown>
+          <el-dropdown v-if="not_writeList.length && not_writeList.length>2">
             <span class="el-dropdown-link">
               <i class="el-icon-arrow-down el-icon--right"></i>
             </span>

@@ -7,11 +7,10 @@
         </span>
         <span class="title">近一月日报列表</span>
         <br>
-        <!-- <span style="margin-left: 10px;">你有{{not_write.length}}条日报需要补填，请填写</span> -->
 
-        <el-tooltip :content="not_write.slice(1,6).join(',')" effect="dark">
+        <el-tooltip v-if="not_write.length" :content="not_write.slice(0,5).join(',')+(not_write.length&&not_write.length>6?'...':'')" effect="dark">
         <!-- 鼠标悬浮时显示 tooltip 的触发元素 -->
-        <span style="margin-left: 10px;">你有{{not_write.length}}条日报需要补填，请填写...</span>
+        <span v-if="not_write && not_write.length" style="margin-left: 10px;">您有{{not_write.length}}条日报需要补填.</span>
       </el-tooltip>
 
         <span>
