@@ -67,7 +67,6 @@
           <template slot-scope="scope">
           <span v-if="scope.row.account">
             <span>
-              
               当天工作时长: <el-link type="primary">{{ scope.row.normaltime + scope.row.overtime }}</el-link> 小时 , 
             </span>
             <span>
@@ -85,7 +84,7 @@
             <!-- <el-tag v-for="(item,index) in scope.row.projects" :key="index" style="margin-right: 3px;" :type="filterName(item) == '售前项目'?'warning':''">{{filterName(item)}}</el-tag> -->
           </span>
           <span v-else>
-            <el-tag>{{ filterName(scope.row.projectkey)}}</el-tag> 
+            <el-tag :type="filerProject(filterName(scope.row.projectkey))?'warning':''">{{ filterName(scope.row.projectkey)}}</el-tag> 
           </span>
         </template>
         </el-table-column>
@@ -139,37 +138,6 @@
         </el-table-column>
         
       </el-table-column>
-
-      <!-- <el-table-column
-        prop="writeup"
-        label="是否补签"
-        align="center"
-        width="150">
-        <template slot-scope="scope">
-          <el-tag v-if="scope.row.writeup" type="warning"> {{dateFormat('YYYY-mm-dd',scope.row.created)}} 日补填</el-tag>
-          <el-tag v-else type="success">否</el-tag>
-        </template>
-      </el-table-column> -->
-      <!-- <el-table-column
-        prop="writeup"
-        label="当天工作时长(小时)"
-        align="center"
-        width="150">
-        <template slot-scope="scope">
-          <span v-if="scope.row.hasChildren">
-            {{ scope.row.normaltime + scope.row.overtime }}
-          </span>
-        </template>
-      </el-table-column> -->
-
-      <!-- <el-table-column
-        label="审核人"
-        align="center"
-        width="150">
-        <template slot-scope="scope">
-          {{ scope.row.reviewers }}
-        </template>
-      </el-table-column> -->
 
       <el-table-column
         fixed="right"
@@ -239,7 +207,8 @@ export default {
       currentPage: 1,
       total:0,
       tableHeight:0,
-      loading:false
+      loading:false,
+      projects:[]
     }
   },
   watch:{
@@ -259,7 +228,7 @@ export default {
     }
   },
   created(){
-    
+    this.getProjects()
   },
   mounted() {
     this.$nextTick(()=>{
@@ -267,6 +236,21 @@ export default {
     })
   },
   methods: {
+    getProjects(){
+      this.$api['findAll']('projects',{level:2}).then(res=>{
+        this.projects = res.data;
+      })
+    },
+    filerProject(name){
+      let arr = this.projects.filter(item=>{
+        return item.name == name
+      })
+      if(arr.length >0){
+        return true
+      }else{
+        return false
+      }
+    },
     filterName(projectkey){
       let arr =  this.func_reviewers_info.projects.filter(item=>{
         return item.projectkey == projectkey

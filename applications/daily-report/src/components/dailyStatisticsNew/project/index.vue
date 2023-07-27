@@ -1,0 +1,157 @@
+<template>
+  <div id="project-chart">
+    <div style="display: flex;">
+      <pieChart chartId="dep-pie" :pieData="pieData" :legend="legend" :activeProject="activeProject" :projectKey="projectKey" :title="'各部门投入工作量'" v-if="showWorkType" />
+      <pieChart chartId="date-pie" :pieData="Workinghours.pieData" :legend="Workinghours.legend" :projectKey="projectKey" :activeProject="activeProject" :title="'正常-加班工时对比'" v-if="showWorkType" />
+      <el-card class="box-card" >
+      <div class="table">
+        <el-table
+          :data="labelData"
+          stripe
+          height="300"
+          style="width: 100%">
+          <el-table-column
+            prop="account"
+            label="姓名"
+            width="100">
+          </el-table-column>
+          <el-table-column
+            prop="sumnortime"
+            label="正常工时"
+            width="100">
+          </el-table-column>
+          <el-table-column
+            prop="sumovertime"
+            label="加班工时"
+            width="100">
+          </el-table-column>
+          <el-table-column
+            label="合计"
+            width="100">
+            <template slot-scope="scope">
+              {{ scope.row.sumnortime  + scope.row.sumovertime }}
+            </template>
+          </el-table-column>
+        </el-table>
+      </div>
+    </el-card>
+    </div>
+    <div>
+      <workloadbar :statisticsData="linedatas" :type="'project'" :activeProject="activeProject" title="123456789" v-if="showWorkType2"/>
+    </div>
+  </div>
+</template>
+
+<script>
+import pieChart from '../chart/pieChart.vue';
+import workloadbar from '../chart/workloadbar.vue';
+import { func_report_statistics , func_report_compute } from '@/api/dailyReport'
+
+export default {
+  components:{
+    pieChart , workloadbar
+  },
+  props:{
+    search:Object,
+    activeProject:String,
+    projectKey:String
+  },
+  data(){
+    return{
+      statisticsData:[],
+      showWorkType:false,
+      showWorkType2:false,
+      projects:[],
+      datas:[],
+      linedatas:[],
+      pieData:[],
+      legend:[],
+      Workinghours:{
+        pieData:[],
+        legend:[],
+      },
+      labelData:[]
+    }
+  },
+  watch:{
+    search: {
+      handler: function (val) {
+        this.getStatisicsInfo() 
+      },
+      deep: true
+    },
+    activeProject(newV){
+      
+    },
+    projectKey(newV){
+      this.search.projectkey = newV
+      this.getStatisicsInfo()
+    }
+  },
+  created(){
+    this.getStatisicsInfo()
+  },
+  methods:{
+    getStatisicsInfo(){
+      func_report_statistics(this.search).then(res=>{
+        this.statisticsData = res.data
+        res.data.forEach(item => {
+          if(item[this.activeProject]){
+            this.labelData = item[this.activeProject]
+          }
+        });
+        this.projects = []
+        for(let i=0;i<this.statisticsData.length;i++){
+          
+          for(let key in this.statisticsData[i]){
+            this.projects.push(key)
+          }
+        }
+        // this.$emit('setProjects')
+        if(this.activeProject){
+          for(let i=0;i<this.statisticsData.length;i++){
+            for(let key in this.statisticsData[i]){
+              if(key == this.activeProject){
+                this.linedatas = this.statisticsData[i][key]
+              }
+            }
+          }
+        }
+        this.showWorkType2 = true
+      })
+      this.search.projectkey = this.projectKey
+      func_report_compute(this.search).then(res =>{
+        this.datas = res.data
+        this.pieData = []
+        this.legend = []
+        this.Workinghours.pieData = []
+        this.Workinghours.legend = []
+        for(let key in this.datas.group_alltime){
+          this.pieData.push(this.datas.group_alltime[key])
+          this.legend.push({
+            lable:key
+          })
+        }
+
+        this.Workinghours.pieData = [this.datas.normaltime,this.datas.overtime]
+        this.Workinghours.legend = [
+          {
+            lable:"正常工时"
+          },{
+            lable:"加班工时"
+          },
+        ]
+
+        this.showWorkType = true
+      })
+    },
+  }
+}
+</script>
+
+<style lang="scss">
+#project-chart{
+  // display: flex;
+  overflow: auto;
+}
+</style>

@@ -68,19 +68,9 @@
             width="150">
           </el-table-column>
           <el-table-column
-            prop="shortname"
-            label="项目缩写"
-            width="150">
-          </el-table-column>
-          <el-table-column
             prop="name"
             label="项目名称"
             width="180">
-          </el-table-column>
-          <el-table-column
-            prop="preprojectnames"
-            label="售前项目名称"
-            width="150">
           </el-table-column>
           <el-table-column
             prop="manager"
