@@ -47,7 +47,8 @@
       <div>
         <span class="from-item" v-if="listType.name == 'dailyList'">
           <el-button type="primary" size="mini" icon="el-icon-edit" @click="openEditerDaily('write')" plain>填 写 日 报</el-button>
-          <el-button type="danger" size="mini" icon="el-icon-edit-outline" @click="openEditerDaily('writeUp')" plain>补 填 日 报</el-button>
+          <!-- <el-button type="danger" size="mini" icon="el-icon-edit-outline" @click="openEditerDaily('writeUp')" plain>补 填 日 报</el-button> -->
+          <!-- 待修改 -->
         </span>
       </div>
     </div>
@@ -141,7 +142,7 @@ export default {
   watch:{
     func_reviewers_info: {
       handler: function () {
-        
+
       },
       deep: true
     }
@@ -171,7 +172,7 @@ export default {
         }else{
           this.members = [Cookies.get("account")]
         }
-        
+
         this.projects = JSON.parse(JSON.stringify(this.func_reviewers_info.projects));
       }
       this.projects.unshift({projectkey: "全部",projectlead: ""})
@@ -224,7 +225,7 @@ export default {
       date = date.toString().padStart(2, "0");
 
       let endDate = now.setTime(now.getTime() - 3600 * 1000 * 24 * 30);
-      
+
       let defaultDate = `${year}-${month}-${date}`;
       this.defaultDate = defaultDate
 

@@ -78,3 +78,14 @@ export function func_project_approval(data){
     data
   })
 }
+
+
+// http://daily-report.dms.liangdao.ai.10.86.14.200.nip.io/api/func_report_unwrite/?account=xuanyu.zhu
+// 获取补填日报日期列表
+export function func_report_unwrite(params){
+  return request({
+    url: `/api/func_report_unwrite/`,
+    method: 'GET',
+    params
+  })
+}

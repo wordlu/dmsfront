@@ -6,8 +6,11 @@
           <i class="el-icon-timer"></i>
         </span>
         <span class="title">近一月日报列表</span>
+        <br>
+        <span><el-button v-for="item in not_write.slice(0,5)" type="danger" size="mini" icon="el-icon-edit-outline" @click="triggerChildFunction(item)" plain>补填 {{item}}</el-button>
+        </span>
       </div>
-      <searchFrom @setSearchInfo="getSearchInfo" @openEditerDaily="openEditerDaily" :listType="{name:'dailyList'}"/>  
+      <searchFrom  ref="childRef" @setSearchInfo="getSearchInfo" @openEditerDaily="openEditerDaily" :listType="{name:'dailyList'}"/>
     </el-card>
     <el-card class="box-card" style="height:72.5vh;display: flex;">
       <dailyListVue :searchInfo="searchInfo" :reList="reList" :listType="{name:'dailyList'}" @openEditerDaily="openEditerDaily"  @openReViewDaily="openReViewDaily"/>
@@ -22,6 +25,7 @@ import searchFrom from '@/components/daily/searchFrom.vue';
 import dailyListVue from '@/components/daily/dailyList.vue';
 import editerDailyVue from '@/components/daily/editerDaily.vue';
 import reViewDaily from '@/components/daily/reViewDaily.vue';
+import { func_report_unwrite } from '@/api/dailyReport'
 export default {
   components:{ searchFrom , dailyListVue , editerDailyVue , reViewDaily },
   data(){
@@ -34,17 +38,59 @@ export default {
         row:null
       },
       searchInfo:{},
-      reList:0
+      reList:0,
+      not_write:[],
     }
   },
   created(){
-    
+
+  },
+  mounted(){
+    const account = this.getCookie("account");
+    this.getFunc_report_unwrite(account)
   },
   methods:{
+    triggerChildFunction(item) {
+      // 获取子组件实例并调用子组件函数
+      this.$refs.childRef.openEditerDaily('writeUp')
+      this.setCookie('Fill_in_date', item, 7); // 设置名为 'username' 的 Cookie，有效期为 7 天
+
+    },
+    //
+
+    getCookie(cookieName) {
+      const cookies = document.cookie.split("; ");
+      for (const cookie of cookies) {
+        const [name, value] = cookie.split("=");
+        if (name === cookieName) {
+          return decodeURIComponent(value);
+        }
+      }
+      return null;
+    },
+    setCookie(name, value, days) {
+      let expires = '';
+      if (days) {
+        const date = new Date();
+        date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+        expires = '; expires=' + date.toUTCString();
+      }
+      document.cookie = name + '=' + encodeURIComponent(value) + expires + '; path=/';
+    },
+    //
+    getFunc_report_unwrite(account){
+      func_report_unwrite({'account':account}).then(res=>{
+        console.log(res);
+        this.not_write = res.not_write
+        // alert(res)
+      }).catch(err=>{
+      })
+    },
     getSearchInfo(e){
       this.searchInfo = e;
     },
     openEditerDaily(e,type,row){
+
       if(e){
         this.editerDailyProps.dialogVisible = true;
         this.editerDailyProps.type = type;
@@ -79,7 +125,7 @@ export default {
   font-size: 14px;
   .el-card{
     width: 100%;
-    
+
     .el-card__header{
       padding: 8px 20px;
       .clearfix{
