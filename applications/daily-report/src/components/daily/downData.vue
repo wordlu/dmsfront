@@ -18,6 +18,17 @@
             </el-option>
           </el-select>
         </div>
+        <div style="margin-bottom: 10px;" v-if="downDataProps.type == 'department'">
+          <label style="width: 80px;display: inline-block;text-align: right;">部门：</label>
+          <el-select v-model="department" size="mini" filterable placeholder="请选择">
+            <el-option v-for="(value,key) in this.$store.getters.func_reviewers_info.departments" :value="key">{{key}}</el-option>
+
+            <!-- <el-option value="数据解决方案">数据解决方案</el-option>
+            <el-option value="场端智能感知解决方案">场端智能感知解决方案</el-option>
+            <el-option value="车端智能感知解决方案">车端智能感知解决方案</el-option>
+            <el-option value="售前部门">售前部门</el-option> -->
+          </el-select>
+        </div>
         <div style="margin-bottom: 10px;">
           <label style="width: 80px;display: inline-block;text-align: right;">起止日期：</label>
           <el-date-picker
@@ -45,7 +56,7 @@
 </template>
 
 <script>
-import { func_report_export } from '@/api/dailyReport'
+import { func_report_export,func_report_department_export,func_reviewers} from '@/api/dailyReport'
 const { export_json_to_excel } = require('@/excel/Export2Excel');
 export default {
   props:{
@@ -88,22 +99,56 @@ export default {
       },
       value2:[],
       project:null,
+      department:'数据解决方案',
+      // departmentsList:['数据解决方案', '场端智能感知解决方案', '车端智能感知解决方案', '售前部门'],
+      departmentsList:[{nme:'数据解决方案'},{nme:'场端智能感知解决方案'},{nme:'车端智能感知解决方案'},{nme:'售前部门'}],
+
       loading:false
     };
   },
   computed: {
     func_reviewers_info() {
+      console.log(this.$store.getters.func_reviewers_info,'this.$store.getters.func_reviewers_info');
       return this.$store.getters.func_reviewers_info
     }
   },
   created(){
+    console.log('this.$store.getters.func_reviewers_info ',this.$store.getters.func_reviewers_info );
+
+
     this.project = this.func_reviewers_info.projects[0].projectkey
     if(this.downDataProps.type !== 'project'){
       this.defaultDate(30)
     }
-    
+
+  },
+  mounted () {
+    console.log(this.downDataProps,'downDataProps');
+    // this.departmentsList = this.getCookie('getProjects_departments');
+
+    // this.getDepartmentsList()
+    console.log(this.departmentsList);
   },
   methods: {
+    // getDepartmentsList(){
+    //   console.log('k');
+    //   for (let key in this.$store.getters.func_reviewers_info.departments) {
+    //     console.log(key,'kkk'); // 'key1', 'key2', 'key3'
+    //   }
+    // },
+    getCookie(name) {
+      const cookieName = encodeURIComponent(name) + '=';
+      const cookieArray = document.cookie.split(';');
+
+      for (let i = 0; i < cookieArray.length; i++) {
+        let cookie = cookieArray[i].trim();
+        if (cookie.indexOf(cookieName) === 0) {
+          return decodeURIComponent(cookie.substring(cookieName.length));
+        }
+      }
+
+      return null; // 未找到对应的 Cookie
+    },
     download(){
       this.loading = true
 
@@ -112,14 +157,48 @@ export default {
         options.start_date = this.down.start_date
         options.end_date = this.down.end_date
       }
-      
+
       if(this.downDataProps.type == 'project'){
         options.projectkey = this.project
       }
 
+      if (this.downDataProps.type =='department') {
+        options.department = this.department
+
+        // 新导出
+        func_report_department_export(options).then(res=>{
+          this.loading = false
+          console.log(res,'func_report_department_export');
+
+          require.ensure([],() => {
+            let data = [];
+            for(let i=0;i<res.data.length;i++){
+              data.push(res.data[i].attributes)
+            }
+            export_json_to_excel({
+              header:Object.keys(res.meta.excel_header[0]),
+              data:this.formatJson(Object.keys(res.meta.excel_header[0]),data),
+              filename:this.downDataProps.type == 'project'?`${options.projectkey} 项目日志`:`日志 ${this.value2[0]} 至 ${this.value2[1]}`
+            })
+          })
+        }).catch(()=>{
+          this.$message({
+            message: '导出失败，请重新导出',
+            type: 'warning'
+          });
+          this.loading = false
+        }).finally(()=>{
+          console.log('finally');
+        })
+
+        return
+      }
+
+
+
       func_report_export(options).then(res=>{
         this.loading = false
-        require.ensure([],() => {  
+        require.ensure([],() => {
           let data = [];
           for(let i=0;i<res.data.length;i++){
             data.push(res.data[i].attributes)
@@ -158,7 +237,7 @@ export default {
       const end = new Date();
       const start = new Date();
       start.setTime(start.getTime() - 3600 * 1000 * 24 * day);
-      this.value2 = [this.dateFormat('YYYY-mm-dd',start),this.dateFormat('YYYY-mm-dd',end)] 
+      this.value2 = [this.dateFormat('YYYY-mm-dd',start),this.dateFormat('YYYY-mm-dd',end)]
       this.down = {
         start_date:this.value2[0],
         end_date:this.value2[1]

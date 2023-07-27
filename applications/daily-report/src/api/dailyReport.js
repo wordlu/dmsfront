@@ -30,6 +30,7 @@ export function func_report_statistics(data){
   })
 }
 
+// 导出
 export function func_report_export(data){
   let url = '/api/func_report_export/'
   let matrix = Object.entries(data)
@@ -43,6 +44,15 @@ export function func_report_export(data){
   return request({
     url: url,
     method: 'GET'
+  })
+}
+
+// 导出部门/api/func_report_department_export/?start_date=2023-07-05&end_date=2023-07-14&department="数据解决方案"
+export function func_report_department_export(params){
+  return request({
+    url: `/api/func_report_department_export/`,
+    method: 'GET',
+    params
   })
 }
 

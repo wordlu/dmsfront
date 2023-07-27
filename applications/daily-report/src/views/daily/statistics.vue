@@ -15,7 +15,7 @@
           value-format="yyyy-MM-dd"
           :picker-options="pickerOptions">
         </el-date-picker>
-        
+
         <el-radio-group size="mini" v-model="tabPosition" style="margin-bottom: 30px;">
           <el-radio-button @click.native="defaultDate(0)" label="今天"></el-radio-button>
           <el-radio-button @click.native="defaultDate(7)" label="最近一周"></el-radio-button>
@@ -39,9 +39,13 @@
             :value="item">
           </el-option>
         </el-select>
-        
-        <div v-if="tabPositionPage == 'projectlead' || tabPositionPage == 'department_leader'">
+
+        <div v-if="tabPositionPage == 'projectlead'">
           <el-button @click="downData('project')" style="margin-left: 10px;" size="mini" type="primary">项目数据导出<i class="el-icon-download el-icon--right"></i></el-button>
+        </div>
+
+        <div v-if="tabPositionPage == 'department_leader'">
+          <el-button @click="downData('department')" style="margin-left: 10px;" size="mini" type="primary">部门数据导出<i class="el-icon-download el-icon--right"></i></el-button>
         </div>
 
         <div v-if="tabPositionPage == 'rdvp'">
@@ -149,7 +153,7 @@ export default {
       this.isDepartment_leader = true
       // this.rdvp = true
     }
-    
+
     if(this.filterRdvp()){
       this.isProjectlead = true
       this.isDepartment_leader = true
@@ -163,6 +167,16 @@ export default {
     }
   },
   methods:{
+
+    setCookie(name, value, days) {
+      let expires = '';
+      if (days) {
+        const date = new Date();
+        date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+        expires = '; expires=' + date.toUTCString();
+      }
+      document.cookie = name + '=' + encodeURIComponent(value) + expires + '; path=/';
+    },
     filterRdvp(){
       let arr = this.func_reviewers_info.rdvp.filter((item)=>{
         return item == Cookies.get("account")
@@ -182,15 +196,21 @@ export default {
       this.search.end_date = [val[1]]
     },
     getProjects(e){
+
       this.projects = e
       this.project = this.projects[0]
+
+
+      console.log(e);
+      this.setCookie('getProjects_departments',e , 7);
+
     },
     defaultDate(day){
       if(this.clickIdx == 1){
         const end = new Date();
         const start = new Date();
         start.setTime(start.getTime() - 3600 * 1000 * 24 * day);
-        this.value2 = [this.dateFormat('YYYY-mm-dd',start),this.dateFormat('YYYY-mm-dd',end)] 
+        this.value2 = [this.dateFormat('YYYY-mm-dd',start),this.dateFormat('YYYY-mm-dd',end)]
         this.search = {
           stat_type:this.tabPositionPage,
           start_date:this.value2[0],
