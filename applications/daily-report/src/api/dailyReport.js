@@ -62,6 +62,15 @@ export function func_report_export(data){
   })
 }
 
+// 导出部门/api/func_report_department_export/?start_date=2023-07-05&end_date=2023-07-14&department="数据解决方案"
+export function func_report_department_export(params){
+  return request({
+    url: `/api/func_report_department_export/`,
+    method: 'GET',
+    params
+  })
+}
+
 export function func_users_import(data){
   return request({
     url: `/api/func_users_import/`,
@@ -92,5 +101,16 @@ export function func_project_approval(data){
     url: `/api/func_project_approval/`,
     method: 'POST',
     data
+  })
+}
+
+
+// http://daily-report.dms.liangdao.ai.10.86.14.200.nip.io/api/func_report_unwrite/?account=xuanyu.zhu
+// 获取补填日报日期列表
+export function func_report_unwrite(params){
+  return request({
+    url: `/api/func_report_unwrite/`,
+    method: 'GET',
+    params
   })
 }

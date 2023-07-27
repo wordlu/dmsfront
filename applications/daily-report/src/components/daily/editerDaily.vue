@@ -27,6 +27,7 @@
 
           <el-form-item label="日期" prop="date1">
             <el-date-picker
+              disabled
               v-model="ruleForm.date1"
               type="date"
               value-format="yyyy-MM-dd"
@@ -37,9 +38,9 @@
             </el-date-picker>
           </el-form-item>
 
-          <el-button type="success" size="mini" 
-            :disabled="ruleForm.date1 == defaultDate?false:true" 
-            @click="importJiraTask" 
+          <el-button type="success" size="mini"
+            :disabled="ruleForm.date1 == defaultDate?false:true"
+            @click="importJiraTask"
             v-if="!editerDailyProps.row && editerDailyProps.type !== 'writeUp'">自动导入jira任务</el-button>
 
           <br>
@@ -179,12 +180,12 @@
                 width="120"
                 :formatter="formatter">
                 <template slot-scope="scope">
-                  <el-link 
+                  <el-link
                     type="primary"
                     v-if="scope.row.type == 'add-row'"
                     @click="handleAdd(scope.$index, scope.row)"
                   >新增一条</el-link>
-                  <el-link 
+                  <el-link
                     type="danger"
                     v-else
                     @click="handleDelete(scope.$index, scope.row)"
@@ -193,7 +194,7 @@
               </el-table-column>
             </el-table>
           </div>
-            
+
           <div class="submitForm">
             <span v-if="!notTodayTask && !editerDailyProps.row" style="font-size:10px;color:red;line-height: 28px;margin-right: 10px;">* 所选日期已经提交过日报</span>
             <el-button size="mini" :disabled="!notTodayTask && !editerDailyProps.row" type="primary" @click="submitForm('ruleForm')" :loading="btnloading">{{editerDailyProps.row?"提交编辑":"创建日报"}}</el-button>
@@ -251,7 +252,7 @@ export default {
         desc: '',
         department:""
       },
-      rules: {  
+      rules: {
       },
       tableData:[{type:"add-row",normaltime:0,overtime:0}],
       currentPage: 1,
@@ -300,7 +301,24 @@ export default {
       this.hastodayTask()
     })
   },
+  mounted () {
+    if (this.editerDailyProps.title == '补填日报') {
+      this.ruleForm.date1 = this.getCookie("Fill_in_date")
+    }
+
+  },
   methods:{
+    getCookie(cookieName) {
+      const cookies = document.cookie.split("; ");
+      for (const cookie of cookies) {
+        const [name, value] = cookie.split("=");
+        if (name === cookieName) {
+          return decodeURIComponent(value);
+        }
+      }
+      return null;
+    },
+
     getSecprojectList(){
       this.$api['findAll']('projects',this.secprojectoptions).then(res=>{
         this.secprojectList = this.filterSecproject(res.data,'已关闭');
@@ -375,8 +393,8 @@ export default {
       month = month.toString().padStart(2, "0");
       date = date.toString().padStart(2, "0");
       let defaultDate = `${year}-${month}-${date}`;
-      
-      
+
+
       options['date_min'] = defaultDate
       options['date_max'] = this.ruleForm.date1
 
@@ -393,7 +411,7 @@ export default {
         "include":"tasks",
         account:Cookies.get('account')
       }
-      
+
       options['date_min'] = this.ruleForm.date1
       options['date_max'] = this.ruleForm.date1
 
@@ -477,7 +495,7 @@ export default {
                 // 若项目没有指定负责人，则直接指向自己的上级
                 if(itemReviewer[0].projectlead == '' || !itemReviewer[0].projectlead){
                   reviewers.push(this.func_reviewers_info.user_department.leader)
-                }else{ 
+                }else{
                   // 若项目负责人等于自己
                   if(itemReviewer[0].projectlead == Cookies.get('account')){
                     // 若账号是部门的负责人 则指向大部门vp
@@ -523,7 +541,7 @@ export default {
                 return;
               }
             }
-            
+
             //计算正常工时及加班工时
             if(this.tableData[i].normaltime !== null){
               if(this.tableData[i].normaltime == 0 && this.tableData[i].overtime == 0){
@@ -537,16 +555,16 @@ export default {
               }
               normaltime += parseFloat(this.tableData[i].normaltime)
             }
-            
+
             if(this.tableData[i].overtime !== null){
               overtime += parseFloat(this.tableData[i].overtime)
             }
-            
+
             //获取所有的项目
             projects.push(this.tableData[i].projectkey)
 
           }
-        } 
+        }
 
         if(normaltime == 0){
           this.$confirm('正常工时不得为0小时', '提示', {
@@ -581,7 +599,7 @@ export default {
         for(let i=0;i<Array.from(new Set(reviewers)).length;i++){
           reviewstatus.push(0)
         }
-        
+
         if(normaltime <= 8){
           this.$confirm(`正常工时为 ${normaltime} 小时，加班工时为 ${overtime} 小时 是否提交?`, '提示', {
             confirmButtonText: '确定',
@@ -650,6 +668,12 @@ export default {
             this.btnloading = false
             this.$emit('closeEditer')
             this.editerDailyProps.dialogVisible = false;
+            if(this.editerDailyProps.type == 'writeUp'){
+              // 补填成功刷新
+              this.$emit('writeUprefresh')
+            }
+
+
           }).catch(()=>{
             this.btnloading = false
           })
@@ -780,7 +804,7 @@ export default {
   color: azure!important;;
 }
 #editerDaily{
-  
+
   .el-form-item__label{
     width: 60px !important;
   }

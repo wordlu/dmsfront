@@ -67,7 +67,7 @@
           <template slot-scope="scope">
           <span v-if="scope.row.account">
             <span>
-              当天工作时长: <el-link type="primary">{{ scope.row.normaltime + scope.row.overtime }}</el-link> 小时 , 
+              {{ scope.row.account}}当天工作时长: <el-link type="primary">{{ scope.row.normaltime + scope.row.overtime }}</el-link> 小时 ,
             </span>
             <span>
               <span v-if="!scope.row.writeup">
@@ -76,7 +76,7 @@
               <span v-else>
                 于 <el-link type="warning">{{ ` ${dateFormat('YYYY-mm-dd',scope.row.created)} `}}</el-link> 日补填
               </span>
-              , 
+              ,
             </span>
             <span>
               由 <el-link type="primary">{{ scope.row.reviewers?scope.row.reviewers.toString():'' }}</el-link> 审核 。
@@ -133,10 +133,10 @@
               <svg-icon slot="reference" icon-class="详情" style="cursor: pointer;" />
               <!-- <el-link type="info" slot="reference">详细信息</el-link> -->
             </el-popover>
-            
+
           </template>
         </el-table-column>
-        
+
       </el-table-column>
 
       <el-table-column
@@ -155,7 +155,7 @@
             <span v-if="isEgo(scope.row).isReviewers">
               <!-- 如果是审核人 -->
               <!-- 判断自己是否审核过 -->
-              <span v-if="!isEgo(scope.row).review"> 
+              <span v-if="!isEgo(scope.row).review">
                 <!-- 未审核过 -->
                 <el-link type="primary" @click="pass(scope.row)">通过</el-link>
                 <el-link type="primary" @click="noPass(scope.row)">不通过</el-link>
@@ -175,7 +175,7 @@
         </template>
       </el-table-column>
     </el-table>
-    
+
     <el-pagination
       @size-change="handleSizeChange"
       @current-change="handleCurrentChange"
@@ -272,14 +272,14 @@ export default {
           idx = i
         }
       }
-     
+
       for(let i=0;i<row.reviewstatus.length;i++){
         if(row.reviewstatus[i] == -1){
           isNoPass=true;
           noPassName.push(row.reviewers[i])
         }
       }
-      
+
       //如果是审核人
       if(idx !== null){
         // 判断自己是否审核过 未审核 false  审核过 true
@@ -406,7 +406,7 @@ export default {
           });
         }
       }).catch(() => {
-        
+
       });
     },
     noPass(row){
@@ -423,7 +423,7 @@ export default {
         }
         if(index !== null){
           row.reviewstatus[index] = -1;
-          
+
           this.$api['updateItem']('reports',row.id,{
             account:row.account,
             date:row.date,
@@ -444,7 +444,7 @@ export default {
           });
         }
       }).catch(() => {
-               
+
       });
     },
     rePass(row){
@@ -454,7 +454,7 @@ export default {
         type: 'error'
       }).then(() => {
         let index = null;
-        
+
         for(let i=0;i<row.reviewers.length;i++){
           if(row.reviewers[i] == Cookies.get('account')){
             index = i;
@@ -509,7 +509,7 @@ export default {
         }
         if(index !== null){
           row.reviewstatus[index] = -1;
-          
+
           this.$api['updateItem']('reports',row.id,{
             account:row.account,
             date:row.date,
@@ -580,7 +580,7 @@ export default {
           })
         }
         self.tableData = list;
-        
+
         self.loading = false;
       })
     },
