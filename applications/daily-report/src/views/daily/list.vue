@@ -7,10 +7,10 @@
         </span>
         <span class="title">近一月日报列表</span>
         <br>
-
-        <el-tooltip v-if="not_write.length" :content="not_write.slice(0,5).join(',')+(not_write.length&&not_write.length>6?'...':'')" effect="dark">
+        <span v-if="not_write.length<1" style="margin-left: 10px;">您有{{not_write.length}}条日报需要补填</span>
+        <el-tooltip  v-if="not_write.length" :content="not_write.slice(0,5).join(',')+(not_write.length&&not_write.length>6?'...':'')" effect="dark">
         <!-- 鼠标悬浮时显示 tooltip 的触发元素 -->
-        <span v-if="not_write && not_write.length" style="margin-left: 10px;">您有{{not_write.length}}条日报需要补填.</span>
+        <span  style="margin-left: 10px;">您有{{not_write.length}}条日报需要补填</span>
       </el-tooltip>
 
         <span>
@@ -92,7 +92,7 @@ export default {
     getFunc_report_unwrite(account){
       func_report_unwrite({'account':account}).then(res=>{
         console.log(res);
-        this.not_write = res.not_write.reverse()
+        this.not_write =(res.not_write&&res.not_write.length>0)? res.not_write.reverse():[];
         // alert(res)
       }).catch(err=>{
       })
