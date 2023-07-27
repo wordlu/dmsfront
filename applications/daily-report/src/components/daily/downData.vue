@@ -13,7 +13,7 @@
             <el-option
               v-for="item in func_reviewers_info.projects"
               :key="item.projectkey"
-              :label="item.projectkey"
+              :label="item.name"
               :value="item.projectkey">
             </el-option>
           </el-select>

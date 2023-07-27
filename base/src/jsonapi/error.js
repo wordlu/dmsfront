@@ -1,6 +1,7 @@
 import { Message , Notification } from 'element-ui'
 import store from '@/store'
 import Cookies from 'js-cookie'
+import keycloakInfo from '@/utils/setKeycloak'
 
 // API error
 export function errors(error){
@@ -14,6 +15,7 @@ export function errors(error){
           location.reload()
         })
       })
+      location.href = keycloakInfo.logout_redirect_uri
     }
   }
 

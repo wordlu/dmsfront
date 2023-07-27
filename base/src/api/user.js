@@ -237,14 +237,17 @@ export function getPipelinesConfigure() {
   })
 }
 
-
-// 2023 新增获取公司接口
-
-
-
 export function getCompanys() {
   return request({
     url: '/api/ld_user/companys',
+    method: 'GET'
+  })
+}
+
+
+export function func_reviewers(){
+  return request({
+    url: `/api/func_reviewers/`,
     method: 'GET'
   })
 }

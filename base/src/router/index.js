@@ -127,6 +127,21 @@ export const constantRoutes = [
       }
     ]
   },
+  {
+    path:'/dailyReport-role',
+    component: Layout,
+    redirect: '/dailyReport-role/index',
+    meta: { affix: false , noCache:true },
+    hidden:true,
+    children: [
+      {
+        path: 'index',
+        component: () => import('@/views/dailyReport'),
+        name: 'dailyReport-role',
+        meta: { title: 'dailyReport-role', icon: 'dailyReport-role', affix: false , noCache:true }
+      }
+    ]
+  },
   // { path: '*',  redirect: '/404', hidden: true }
 ]
 

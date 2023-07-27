@@ -14,6 +14,7 @@ import dailyList from '@/views/daily/list'
 import dailyStatistics from '@/views/daily/statistics'
 import porjectList from '@/views/projectManage/list'
 import personneList from '@/views/projectManage/personne'
+import secprojectList from '@/views/projectManage/secproject'
 
 export const constantRoutes = [
   {
@@ -97,6 +98,12 @@ export const constantRoutes = [
         name: 'personneList',
         component: personneList,
         meta: { title: 'personneList', icon: 'personneList' }
+      },
+      {
+        path: 'secprojectList',
+        name: 'secprojectList',
+        component: secprojectList,
+        meta: { title: 'secprojectList', icon: 'secprojectList' }
       }
     ]
   }

@@ -69,3 +69,12 @@ export function func_report_user(data){
     data
   })
 }
+
+
+export function func_project_approval(data){
+  return request({
+    url: `/api/func_project_approval/`,
+    method: 'POST',
+    data
+  })
+}

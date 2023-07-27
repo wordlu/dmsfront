@@ -58,12 +58,28 @@
                 width="70">
               </el-table-column>
               <el-table-column
-                label="项目"
-                width="120">
+                label="项目名称"
+                width="180">
                 <template slot-scope="scope">
                   <el-select v-model="scope.row.projectkey" @change="changeProjectkey(scope.row)" placeholder="请选择项目" v-if="scope.row.type == 'add'" size="mini">
                     <el-option
-                      v-for="item in filterProjects('进行中')"
+                      v-for="item in filterProjects('已关闭')"
+                      :key="item.projectkey"
+                      :label="item.name"
+                      :value="item.projectkey">
+                    </el-option>
+                  </el-select>
+                  <span v-else-if="scope.row.type == 'add-row'"></span>
+                  <span v-else>{{ scope.row.projectkey }}</span>
+                </template>
+              </el-table-column>
+              <el-table-column
+                label="项目缩写"
+                width="120">
+                <template slot-scope="scope">
+                  <el-select v-model="scope.row.projectkey" readonly @change="changeProjectkey(scope.row)" placeholder="请选择项目" v-if="scope.row.type == 'add'" size="mini">
+                    <el-option
+                      v-for="item in filterProjects('已关闭')"
                       :key="item.projectkey"
                       :label="item.projectkey"
                       :value="item.projectkey">
@@ -77,7 +93,16 @@
                 label="售前项目名称"
                 width="180">
                 <template slot-scope="scope">
-                  <el-input size="mini" v-model.trim="scope.row.secprojectname" :disabled="!hassecprojectname(scope.row.projectkey)" v-if="scope.row.type == 'add'" placeholder="请输入内容"></el-input>
+                  <el-select v-model="scope.row.secprojectname" :disabled="!hassecprojectname(scope.row.projectkey)" placeholder="请选择项目" v-if="scope.row.type == 'add'" size="mini">
+                    <el-option
+                      v-for="item in secprojectList"
+                      :key="item.name"
+                      :label="item.name"
+                      :value="item.name">
+                    </el-option>
+                  </el-select>
+
+                  <!-- <el-input size="mini" v-model.trim="scope.row.secprojectname" :disabled="!hassecprojectname(scope.row.projectkey)" v-if="scope.row.type == 'add'" placeholder="请输入内容"></el-input> -->
                   <span v-else-if="scope.row.type == 'add-row'"></span>
                   <span v-else>{{ scope.row.secprojectname }}</span>
                 </template>
@@ -241,8 +266,13 @@ export default {
       notTodayTask:false,
       btnloading:false,
       secprojectnames:[
-        '数据方案售前项目','场端售前项目','车端售前项目','其他售前(数据解决方案)','其他售前(场端智能感知解决方案)','其他售前(车端智能感知解决方案)'
-      ]
+        '售前项目'
+      ],
+      secprojectList:[],
+      secprojectoptions:{
+        sort:'-created',
+        level:2
+      }
     }
   },
   computed: {
@@ -266,15 +296,26 @@ export default {
     this.ruleForm.department = this.func_reviewers_info.user_department.department
     // this.hasMonthTask()
     this.$nextTick(()=>{
+      this.getSecprojectList()
       this.hastodayTask()
     })
   },
   methods:{
+    getSecprojectList(){
+      this.$api['findAll']('projects',this.secprojectoptions).then(res=>{
+        this.secprojectList = this.filterSecproject(res.data,'已关闭');
+      })
+    },
+    filterSecproject(data,arg){
+      let arr = data.filter((item)=>{
+        return item.status !== arg
+      })
+      return arr;
+    },
     filterProjects(arg){
       let arr = this.func_reviewers_info.projects.filter((item)=>{
-        return item.status == arg
+        return item.status !== arg
       })
-
       return arr;
     },
     hassecprojectname(arg){
@@ -288,7 +329,7 @@ export default {
       }
     },
     changeProjectkey(row){
-      if(row.projectkey !== '数据方案售前项目'){
+      if(row.projectkey !== '售前项目'){
         delete row.secprojectname
       }
     },
@@ -441,7 +482,7 @@ export default {
                   if(itemReviewer[0].projectlead == Cookies.get('account')){
                     // 若账号是部门的负责人 则指向大部门vp
                     if(Cookies.get('account') == this.func_reviewers_info.user_department.leader){
-                      reviewers.push(this.func_reviewers_info.rdvp)
+                      reviewers.push(this.func_reviewers_info.rdvp[0])
                     }else{
                       // 否则指向自己的领导
                       reviewers.push(this.func_reviewers_info.user_department.leader)
@@ -578,7 +619,6 @@ export default {
                 for(let i=0;i<this.deleteIds.length;i++){
                   await this.$api['removeitem']('tasks',this.deleteIds[i])
                 }
-
               })
             }else{
               let options = {

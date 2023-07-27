@@ -143,13 +143,14 @@ export default {
     }
   },
   created(){
+    this.defaultDate(30)
     if(this.func_reviewers_info.user_department.leader ==  Cookies.get("account")){
       this.isProjectlead = true
       this.isDepartment_leader = true
       // this.rdvp = true
     }
-
-    if(this.func_reviewers_info.rdvp ==  Cookies.get("account")){
+    
+    if(this.filterRdvp()){
       this.isProjectlead = true
       this.isDepartment_leader = true
       this.rdvp = true
@@ -161,10 +162,17 @@ export default {
       }
     }
   },
-  mounted(){
-    this.defaultDate(30)
-  },
   methods:{
+    filterRdvp(){
+      let arr = this.func_reviewers_info.rdvp.filter((item)=>{
+        return item == Cookies.get("account")
+      })
+      if(arr.length > 0){
+        return true
+      }else{
+        return false
+      }
+    },
     downData(type){
       this.downDataProps.dialogVisible = true;
       this.downDataProps.type = type

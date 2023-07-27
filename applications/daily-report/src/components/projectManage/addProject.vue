@@ -91,7 +91,8 @@ export default {
         projecttype: null, // 项目类型(交付项目、自研项目、售前项目、内部管理项目)
         manager: null, // 项目经理
         status: null, // 项目状态(进行中、暂停、已关闭）
-        dates:[]
+        dates:[],
+        level:1
       },
       rules: {
         name: [
@@ -127,19 +128,13 @@ export default {
       ],
       departments:[],
       projecttypes:[
-        '公司立项-客户交付项目',
-        '公司立项-售前项目',
-        '公司立项-研发项目',
-        '公司未立项-客户交付项目',
-        '公司未立项-售前项目',
-        '公司未立项-研发项目',
-        '公司管理事务项目',
-        '研发中心管理事务项目'
+        '研发','客户交付类','管理类'
       ],
       status:[
         '进行中',
         '暂停',
-        '已关闭'
+        '已关闭',
+        '延期'
       ],
       pickerOptions: {
         shortcuts: [{
@@ -188,7 +183,8 @@ export default {
         department: this.addProjectProps.row.department,
         projecttype: this.addProjectProps.row.projecttype,
         manager: this.addProjectProps.row.manager,
-        status: this.addProjectProps.row.status
+        status: this.addProjectProps.row.status,
+        level:1
       }
 
       if(this.addProjectProps.row.startdate){
@@ -197,7 +193,9 @@ export default {
     }
 
     for(let key in this.func_reviewers_info.departments){
-      this.departments.push(key)
+      if(key !== '售前部门'){
+        this.departments.push(key)
+      }
     }
 
     this.getManager()
@@ -231,7 +229,8 @@ export default {
             department: this.ruleForm.department,
             projecttype: this.ruleForm.projecttype,
             manager: this.ruleForm.manager,
-            status: this.ruleForm.status
+            status: this.ruleForm.status,
+            level:1
           }
 
           if(this.addProjectProps.type == 'add'){

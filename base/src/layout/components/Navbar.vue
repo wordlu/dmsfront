@@ -1,19 +1,13 @@
 <template>
   <div class="navbar">
     <hamburger id="hamburger-container" :is-active="sidebar.opened" class="hamburger-container" @toggleClick="toggleSideBar" />
-
     <breadcrumb id="breadcrumb-container" class="breadcrumb-container" />
-
     <div class="right-menu">
-      <template v-if="device!=='mobile'">
+      <template v-if="device!=='mobile' && $keycloak.client !== 'daily-report'">
         <search id="header-search" class="right-menu-item" />
-
         <screenfull id="screenfull" class="right-menu-item hover-effect" />
-
         <lang-select class="right-menu-item hover-effect" />
-
       </template>
-
       <el-dropdown class="avatar-container right-menu-item hover-effect" trigger="click">
         <div class="avatar-wrapper">
           <img style="width:25px;height:auto;margin-top:7px" :src="require('@/assets/images/title.png')" class="user-avatar">
@@ -43,7 +37,6 @@ import Screenfull from '@/components/Screenfull'
 import SizeSelect from '@/components/SizeSelect'
 import LangSelect from '@/components/LangSelect'
 import Search from '@/components/HeaderSearch'
-import { logout } from '@/api/user'
 export default {
   components: {
     Breadcrumb,
@@ -61,13 +54,13 @@ export default {
       'device'
     ])
   },
+  created(){},
   methods: {
     toggleSideBar() {
       this.$store.dispatch('app/toggleSideBar')
     },
     // 退出登录
     async logout() {
-      console.log(location,'location')
       await this.$store.dispatch('operation/logout')
       if(process.env.NODE_ENV !== "development"){
         location.href = this.$keycloak.logout

@@ -72,6 +72,9 @@ service.interceptors.response.use(
                 })
               }
             });
+            if(process.env.NODE_ENV !== "development"){
+              location.href = keycloakInfo.logout
+            }
           });
         }else{
           MessageBox.alert('登录过期请重新登录', '登录过期', {
@@ -83,6 +86,9 @@ service.interceptors.response.use(
               })
             }
           });
+          if(process.env.NODE_ENV !== "development"){
+            location.href = keycloakInfo.logout
+          }
         }
       }else{
         MessageBox.alert('登录过期请重新登录', '登录过期', {
@@ -94,6 +100,9 @@ service.interceptors.response.use(
             })
           }
         });
+        if(process.env.NODE_ENV !== "development"){
+          location.href = keycloakInfo.logout
+        }
       }
       resetTokenExpire++
     }else if(error == 'Error: Request failed with status code 403'){

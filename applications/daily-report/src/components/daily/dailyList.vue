@@ -2,10 +2,11 @@
   <div id="dailyList">
     <el-table
       :data="tableData"
-      style="width: 100%;height:calc(100% - 32px);"
+      style="width: 100%;"
       row-key="id"
       :height="tableHeight"
       border
+      default-expand-all
       :span-method="arraySpanMethod"
       lazy
       :load="load"
@@ -13,12 +14,93 @@
       :tree-props="{children: 'children', hasChildren: 'hasChildren'}">
       <el-table-column
         fixed
-        prop="id"
-        label="序号"
         align="center"
         width="150">
       </el-table-column>
+
       <el-table-column
+        label="日报日期"
+        align="center"
+        width="150">
+        <template slot-scope="scope">
+          {{ scope.row.date?dateFormat('YYYY-mm-dd',scope.row.date):'' }}
+        </template>
+      </el-table-column>
+
+      <el-table-column
+        prop="status"
+        label="状态"
+        align="center"
+        width="150">
+        <template slot-scope="scope">
+          <el-link :type="setReviewstatus(scope.row.reviewstatus).type" v-if="scope.row.reviewstatus">
+            <i class="el-icon-success" v-if="setReviewstatus(scope.row.reviewstatus).status == '审核通过'" style="color:#13ce66"></i>
+            <i class="el-icon-error" v-if="setReviewstatus(scope.row.reviewstatus).status == '审核不通过'" style="color:#F56C6C"></i>
+            <i class="el-icon-edit-outline" v-if="setReviewstatus(scope.row.reviewstatus).status == '审核中'" style="color:#409EFF"></i>
+            {{setReviewstatus(scope.row.reviewstatus).status}}
+          </el-link>
+          <span v-else>{{ scope.row.status }}</span>
+        </template>
+      </el-table-column>
+
+
+      <el-table-column
+        prop="account"
+        label="任务详情"
+        width="150">
+        <el-table-column
+          prop="projectkey"
+          label="项目"
+          style="padding: 0;"
+          width="180">
+          <template slot-scope="scope">
+          <span v-if="scope.row.account">
+            <el-tag v-for="(item,index) in scope.row.projects" :key="index" style="margin-right: 3px;" :type="filterName(item) == '售前项目'?'warning':''">{{filterName(item)}}</el-tag>
+          </span>
+          <span v-else>
+            {{ filterName(scope.row.projectkey)}}
+          </span>
+        </template>
+        </el-table-column>
+        <el-table-column
+          prop="worktype"
+          label="工时类型"
+          width="150">
+        </el-table-column>
+        <el-table-column
+          prop="comments"
+          label="进展描述"
+          width="120">
+          <template slot-scope="scope">
+            <el-link type="info">详细信息</el-link>
+          </template>
+        </el-table-column>
+        
+      </el-table-column>
+
+      <el-table-column
+        prop="writeup"
+        label="是否补签"
+        align="center"
+        width="150">
+        <template slot-scope="scope">
+          <el-tag v-if="scope.row.writeup" type="warning">是</el-tag>
+          <el-tag v-else type="success">否</el-tag>
+        </template>
+      </el-table-column>
+      <el-table-column
+        prop="writeup"
+        label="当天日报时长(小时)"
+        align="center"
+        width="150">
+        <template slot-scope="scope">
+          {{ scope.row.normaltime + scope.row.overtime }}
+        </template>
+      </el-table-column>
+
+
+      
+      <!-- <el-table-column
         prop="account"
         label="名称 "
         width="150">
@@ -52,6 +134,12 @@
           <span v-else>{{ scope.row.status }}</span>
         </template>
       </el-table-column>
+      <el-table-column
+        prop="secprojectname"
+        label="售前项目"
+        align="center"
+        width="150">
+      </el-table-column>
       <el-table-column 
         label="任务详情">
         <el-table-column
@@ -60,10 +148,10 @@
           width="120">
           <template slot-scope="scope">
           <span v-if="scope.row.account">
-            <el-tag>{{scope.row.projects.toString()}}</el-tag>
+            <el-tag v-for="(item,index) in scope.row.projects" :key="index" style="margin-right: 3px;">{{filterName(item)}}</el-tag>
           </span>
           <span v-else>
-            {{ scope.row.projectkey}}
+            {{ filterName(scope.row.projectkey)}}
           </span>
         </template>
         </el-table-column>
@@ -86,7 +174,6 @@
         <template slot-scope="scope">
           <el-tag v-if="scope.row.writeup" type="warning">是</el-tag>
           <el-tag v-else type="success">否</el-tag>
-          <!-- {{ scope.row.writeup?'是':'否' }} -->
         </template>
       </el-table-column>
       <el-table-column
@@ -96,12 +183,6 @@
         <template slot-scope="scope">
           {{ scope.row.date?dateFormat('YYYY-mm-dd',scope.row.date):'' }}
         </template>
-      </el-table-column>
-      <el-table-column
-        prop="secprojectname"
-        label="售前项目"
-        align="center"
-        width="150">
       </el-table-column>
       <el-table-column
         prop="normaltime"
@@ -122,7 +203,7 @@
           <span v-if="isNaN(parseFloat(parseFloat(scope.row.overtime).toFixed(1)))">0</span>
           <span v-else>{{ parseFloat(parseFloat(scope.row.overtime).toFixed(1)) }}</span>
         </template>
-      </el-table-column>
+      </el-table-column> -->
       <el-table-column
         fixed="right"
         align="center"
@@ -204,6 +285,11 @@ export default {
       deep: true
     }
   },
+  computed: {
+    func_reviewers_info() {
+      return this.$store.getters.func_reviewers_info
+    }
+  },
   created(){
     
   },
@@ -213,6 +299,17 @@ export default {
     })
   },
   methods: {
+    filterName(projectkey){
+      let arr =  this.func_reviewers_info.projects.filter(item=>{
+        return item.projectkey == projectkey
+      })
+
+      if(arr.length>0){
+        return arr[0].name
+      }else{
+        returnprojectkey
+      }
+    },
     isEgo(row){
       let idx;
       let isNoPass = false
@@ -265,11 +362,11 @@ export default {
           return [0, 0];
         }
       }else{
-        if(columnIndex == 4){
+        if(columnIndex == 3){
           return [1, 3];
-        }else if(columnIndex == 5){
+        }else if(columnIndex == 4){
           return [0, 0];
-        }else if(columnIndex == 6){
+        }else if(columnIndex == 5){
           return [0, 0];
         }
       }
@@ -527,7 +624,6 @@ export default {
       this.$api['findAll'](`tasks`,{
         report:tree.id
       }).then(res=>{
-        console.log(res.data,'resresresresres zi ')
         resolve(res.data)
       })
     },
@@ -568,6 +664,9 @@ export default {
 
 <style lang="scss">
 #dailyList{
-  // height: calc(100% - 150px);
+  height:67.5vh;
+  .el-table--medium .el-table__cell {
+      padding: 4px 0;
+  }
 }
 </style>

@@ -78,6 +78,11 @@
             width="180">
           </el-table-column>
           <el-table-column
+            prop="preprojectnames"
+            label="售前项目名称"
+            width="150">
+          </el-table-column>
+          <el-table-column
             prop="manager"
             label="项目经理"
             width="150">
@@ -121,11 +126,10 @@
           <el-table-column
             fixed="right"
             label="操作"
-            width="100">
+            width="140">
             <template slot-scope="scope">
               <el-button type="text" @click="editObject(scope.row)" size="small">编辑</el-button>
               <el-link type="danger" @click="deleteObject(scope.row)" size="small">删除</el-link>
-              <!-- <el-button type="danger" @click="deleteObject(scope.row)" size="small">立项</el-button> -->
             </template>
           </el-table-column>
         </el-table>
@@ -141,14 +145,16 @@
       </el-pagination>
     </el-card>
     <addProject @reList="reList" :addProjectProps="addProjectProps" v-if="addProjectProps.dialogVisible"/>
+    <projectApprovalVue @reList="reList" :projectApprovalProps="projectApprovalProps" v-if="projectApprovalProps.dialogVisible" />
   </div>
 </template>
 
 <script>
 import addProject from '../../components/projectManage/addProject.vue'
+import projectApprovalVue from '@/components/projectManage/projectApproval.vue'
 export default {
   components:{
-    addProject
+    addProject , projectApprovalVue
   },
   data(){
     return{
@@ -156,6 +162,7 @@ export default {
         limit:15,
         offset:0,
         sort:'-created',
+        level:1
       },
       tableData: [],
       currentPage: 1,
@@ -176,18 +183,18 @@ export default {
       status:[
         '进行中',
         '暂停',
-        '已关闭'
+        '已关闭',
+        '延期'
       ],
       projecttypes:[
-        '公司立项-客户交付项目',
-        '公司立项-售前项目',
-        '公司立项-研发项目',
-        '公司未立项-客户交付项目',
-        '公司未立项-售前项目',
-        '公司未立项-研发项目',
-        '公司管理事务项目',
-        '研发中心管理事务项目'
+        '研发','客户交付类','管理类'
       ],
+      secprojectnames:[
+        '数据方案售前项目','场端售前项目','车端售前项目','其他售前(数据解决方案)','其他售前(场端智能感知解决方案)','其他售前(车端智能感知解决方案)'
+      ],
+      projectApprovalProps:{
+        dialogVisible:false
+      }
     }
   },
   computed: {
@@ -223,6 +230,21 @@ export default {
       }
 
       this.getList()
+    },
+    projectApproval(row){
+      this.projectApprovalProps.name = row.name;
+      this.projectApprovalProps.project_key = row.shortname;
+      this.projectApprovalProps.dialogVisible = true
+    },
+    hassecprojectname(arg){
+      let arr = this.secprojectnames.filter((item)=>{
+        return arg == item
+      })
+      if(arr.length>0){
+        return true
+      }else{
+        return false
+      }
     },
     getManager(){
       this.$api['findAll']('users',{

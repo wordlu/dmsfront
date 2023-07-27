@@ -1,77 +1,55 @@
 <template>
   <div id="searchFrom">
     <div class="from">
-      <span class="from-item">
-        <b>日期：</b>
-        <el-date-picker
-          v-model="searchs.date"
-          type="daterange"
-          align="right"
-          size="mini"
-          unlink-panels
-          range-separator="至"
-          start-placeholder="开始日期"
-          end-placeholder="结束日期"
-          value-format="yyyy-MM-dd"
-          :picker-options="pickerOptions">
-        </el-date-picker>
-      </span>
-      <span class="from-item">
-        <b>项目：</b>
-        <el-select v-model="searchs.projects" filterable placeholder="请选择" size="mini">
-          <el-option
-            v-for="item in projects"
-            :key="item.projectkey"
-            :label="item.projectkey"
-            :value="item.projectkey">
-          </el-option>
-        </el-select>
-      </span>
-      <span class="from-item">
-        <b>部门：</b>
-        <el-select v-model="searchs.department" filterable placeholder="请选择" size="mini">
-          <el-option
-            v-for="item in departments"
-            :key="item"
-            :label="item"
-            :value="item">
-          </el-option>
-        </el-select>
-      </span>
-      <span class="from-item">
-        <b>用户名称：</b>
-        <el-select v-model="searchs.account" filterable placeholder="请选择" size="mini">
-          <el-option
-            v-for="item in members"
-            :key="item"
-            :label="item"
-            :value="item">
-          </el-option>
-        </el-select>
-      </span>
-      <span class="from-item">
-        <b>审核状态：</b>
-        <el-select v-model="searchs.status" placeholder="请选择" size="mini">
-          <el-option
-            v-for="item in auditStatus"
-            :key="item.value"
-            :label="item.label"
-            :value="item.value">
-          </el-option>
-        </el-select>
-      </span>
-      <span class="from-item">
-        <el-button @click="searchList" type="primary" size="mini" icon="el-icon-search">
-          搜索
-        </el-button>
-      </span>
-      <span class="from-item">
-        <el-button size="mini" @click="searchRefresh" icon="el-icon-refresh">重置</el-button>
-      </span>
-      <span class="from-item" v-if="listType.name == 'dailyList'">
-        <el-button type="primary" size="mini" icon="el-icon-edit" @click="openEditerDaily('write')" plain>填 写 日 报</el-button>
-        <el-button type="danger" size="mini" icon="el-icon-edit-outline" @click="openEditerDaily('writeUp')" plain>补 填 日 报</el-button>
-      </span>
+      <div>
+        <span class="from-item">
+          <b>项目：</b>
+          <el-select v-model="searchs.projects" filterable placeholder="请选择" size="mini">
+            <el-option
+              v-for="item in projects"
+              :key="item.projectkey"
+              :label="item.name"
+              :value="item.projectkey">
+            </el-option>
+          </el-select>
+        </span>
+        <span class="from-item">
+          <b>部门：</b>
+          <el-select v-model="searchs.department" filterable placeholder="请选择" size="mini">
+            <el-option
+              v-for="item in departments"
+              :key="item"
+              :label="item"
+              :value="item">
+            </el-option>
+          </el-select>
+        </span>
+        <span class="from-item">
+          <b>审核状态：</b>
+          <el-select v-model="searchs.status" placeholder="请选择" size="mini">
+            <el-option
+              v-for="item in auditStatus"
+              :key="item.value"
+              :label="item.label"
+              :value="item.value">
+            </el-option>
+          </el-select>
+        </span>
+        <span class="from-item">
+          <el-button @click="searchList" type="primary" size="mini" icon="el-icon-search">
+            搜索
+          </el-button>
+        </span>
+        <span class="from-item">
+          <el-button size="mini" @click="searchRefresh" icon="el-icon-refresh">搜索重置</el-button>
+        </span>
+      </div>
+      <div>
+        <span class="from-item" v-if="listType.name == 'dailyList'">
+          <el-button type="primary" size="mini" icon="el-icon-edit" @click="openEditerDaily('write')" plain>填 写 日 报</el-button>
+          <el-button type="danger" size="mini" icon="el-icon-edit-outline" @click="openEditerDaily('writeUp')" plain>补 填 日 报</el-button>
+        </span>
+      </div>
     </div>
   </div>
 </template>
@@ -182,10 +160,13 @@ export default {
       }
 
       this.getDepartments()
+      let isSec =  this.isSecDepartments()
       if(this.func_reviewers_info){
         this.searchs.department = this.departments[0];
         if(this.listType.name == 'dailyReview'){
-          this.members = JSON.parse(JSON.stringify(this.func_reviewers_info.departments[this.departments[0]].members))
+          if(!isSec){
+            this.members = JSON.parse(JSON.stringify(this.func_reviewers_info.departments[this.departments[0]].members))
+          }
           this.members.unshift('全部')
         }else{
           this.members = [Cookies.get("account")]
@@ -202,6 +183,21 @@ export default {
   methods:{
     searchList(){
       this.$emit('setSearchInfo',JSON.parse(JSON.stringify(this.searchs)))
+    },
+    isSecDepartments(){
+      if(this.$route.path == '/dailyReport/dailyReview'){
+        let arr = this.func_reviewers_info.roles.pre_sale_manager.filter((item)=>{
+          return item == Cookies.get("account");
+        })
+        if(arr.length > 0){
+          this.departments = []
+          return true
+        }else{
+          return false
+        }
+      }else{
+        return false
+      }
     },
     getDepartments(){
       if(this.func_reviewers_info.user_department.department == "rdvp"){

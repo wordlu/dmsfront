@@ -5,7 +5,7 @@
         <div class="grid-content bg-purple logo-title-rows">
           <img class="logo-image" :src="logoImge" alt="" draggable="false">
           <span class="logo-title-rows-span">
-            <b>{{$t('login.title')}}</b>
+            <b>{{$keycloak.client !== 'daily-report'?$t('login.title'):'日报管理系统'}}</b>
           </span>
           <!-- <lang-select class="set-language language-box" /> -->
         </div>
