@@ -61,7 +61,7 @@ export default class PhBarChartPolicy extends policy{
     }
 
     render (d3, data, ele) {
-
+        ele.style = `width:auto`
         const labelsData =['', '货车', '轿车', '卡车', '行人', '摩托车'];
 
         data = [

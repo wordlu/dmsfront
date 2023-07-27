@@ -188,7 +188,6 @@ export default class PhBarChartPolicy extends policy{
         }
 
         const allwidth = xItemWidth * numcols
-        debugger
         ele.style = `width: ${allwidth}px`
         
         const svg = d3.select(ele)

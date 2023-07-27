@@ -62,6 +62,7 @@ export default class PhBarChartPolicy extends policy{
     }
 
     render (d3, data, ele) {
+        ele.style = `width:auto`
         data = [
           {
             "scenes_name": "物体车切出",

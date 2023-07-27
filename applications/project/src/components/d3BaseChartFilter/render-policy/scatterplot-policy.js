@@ -66,6 +66,7 @@ export default class PhScatterplotChartPolicy extends policy{
     }
 
     render (d3, data, ele) {
+      ele.style = `width:auto`
       data = [
         {
           "scenes_name": 111,

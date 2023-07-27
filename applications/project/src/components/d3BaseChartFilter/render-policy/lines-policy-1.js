@@ -77,6 +77,7 @@ export default class PhBarChartPolicy extends policy{
     }
 
     render (d3, data, ele) {
+        ele.style = `width:auto`
         let title = this.title
         const marginTop = this.marginTop
         const marginRight = this.marginRight

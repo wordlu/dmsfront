@@ -58,6 +58,7 @@ export default class PhPieChartPolicy extends policy{
     }
 
     render (d3, data, ele) {
+        ele.style = `width:auto`
         const width = this.width
         const height = this.height
         const innerRadius = this.innerRadius

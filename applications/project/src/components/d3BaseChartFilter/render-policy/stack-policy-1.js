@@ -66,6 +66,7 @@ export default class PhStackChartPolicy extends policy{
     }
 
     render (d3, data, ele) {
+      ele.style = `width:auto`
       data = [
         {
             "xProperty": "物体车切出",
