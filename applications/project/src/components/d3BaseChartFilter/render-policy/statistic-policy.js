@@ -63,9 +63,31 @@ export default class PhBarChartPolicy extends policy{
     render (d3, data, ele) {
         data = [
           [
-            {x: '1', y:'50', list: [{key: '轿车', value: 268, coordinate: [1, 0, 0, 1]}]},
+            {x: '1', y:'65', list: [{key: '轿车', value: 268, coordinate: [0, 3, 0, 4]}, {key:'卡车', value: '5', coordinate: [0, 3, 1, 4]},{key:'货车', value: 268, coordinate: [0, 3, 2, 4]}, {key:'自行车', value:'5', coordinate: [0, 3, 3, 4]}]},
+            {x: '2', y:'65', list: [{key: '轿车', value: 268, coordinate: [0, 3, 0, 4]}, {key:'卡车', value: '5', coordinate: [0, 3, 1, 4]},{key:'货车', value: 268, coordinate: [0, 3, 2, 4]}, {key:'自行车', value:'5', coordinate: [0, 3, 3, 4]}]},
+            {x: '3', y:'65', list: [{key: '轿车', value: 268, coordinate: [0, 3, 0, 4]}, {key:'自行车', value: '5', coordinate: [0, 3, 1, 4]},{key:'货车', value: 268, coordinate: [0, 3, 2, 4]}, {key:'卡车', value:'5', coordinate: [0, 3, 3, 4]}]},
+            {x: '4', y:'65', list: [{key: '轿车', value: 268, coordinate: [0, 3, 0, 4]}, {key:'卡车', value: '5', coordinate: [0, 3, 1, 4]},{key:'货车', value: 268, coordinate: [0, 3, 2, 4]}, {key:'自行车', value:'5', coordinate: [0, 3, 3, 4]}]},
+            {x: '5', y:'65', list: [{key: '轿车', value: 268, coordinate: [0, 3, 0, 4]}, {key:'卡车', value: '5', coordinate: [0, 3, 1, 4]},{key:'货车', value: 268, coordinate: [0, 3, 2, 4]}, {key:'自行车', value:'5', coordinate: [0, 3, 3, 4]}]},
+            {x: '6', y:'65', list: [{key: '自行车', value: 268, coordinate: [0, 1, 0, 2]}, {key:'货车', value: '5', coordinate: [0, 1, 1, 2]}]},
+            {x: '7', y:'65', list: [{key: '轿车', value: 268, coordinate: [0, 2, 0, 2]}, {key:'行人', value: '5', coordinate: [0, 2, 1, 2]}]},
+            {x: '8', y:'65', list: [{key: '轿车', value: 268, coordinate: [0, 3, 0, 4]}, {key:'卡车', value: '5', coordinate: [0, 3, 1, 4]},{key:'货车', value: 268, coordinate: [0, 3, 2, 4]}, {key:'自行车', value:'5', coordinate: [0, 3, 3, 4]}]},
+            {x: '9', y:'65', list: [{key: '自行车', value: 268, coordinate: [0, 3, 0, 4]}, {key:'卡车', value: '5', coordinate: [0, 3, 1, 4]},{key:'货车', value: 268, coordinate: [0, 3, 2, 4]}, {key:'轿车', value:'5', coordinate: [0, 3, 3, 4]}]},
+          ],
+          [
+            {x: '1', y:'60', list: [{key: '轿车', value: 268, coordinate: [0, 3, 0, 4]}, {key:'卡车', value: '5', coordinate: [0, 3, 1, 4]},{key:'货车', value: 268, coordinate: [0, 3, 2, 4]}, {key:'自行车', value:'5', coordinate: [0, 3, 3, 4]}]},
+            {x: '2', y:'60', list: [{key: '自行车', value: 268, coordinate: [0, 1, 0, 2]}, {key:'货车', value: '5', coordinate: [0, 1, 1, 2]}]},
+            {x: '3', y:'60', list: [{key: '轿车', value: 268, coordinate: [0, 2, 0, 2]}, {key:'行人', value: '5', coordinate: [0, 2, 1, 2]}]},
+            {x: '4', y:'60', list: [{key: '轿车', value: 268, coordinate: [0, 3, 0, 4]}, {key:'卡车', value: '5', coordinate: [0, 3, 1, 4]},{key:'货车', value: 268, coordinate: [0, 3, 2, 4]}, {key:'自行车', value:'5', coordinate: [0, 3, 3, 4]}]},
+            {x: '5', y:'60', list: [{key: '自行车', value: 268, coordinate: [0, 3, 0, 4]}, {key:'卡车', value: '5', coordinate: [0, 3, 1, 4]},{key:'货车', value: 268, coordinate: [0, 3, 2, 4]}, {key:'轿车', value:'5', coordinate: [0, 3, 3, 4]}]},
+            {x: '6', y:'60', list: [{key: '轿车', value: 268, coordinate: [0, 3, 0, 4]}, {key:'卡车', value: '5', coordinate: [0, 3, 1, 4]},{key:'货车', value: 268, coordinate: [0, 3, 2, 4]}, {key:'自行车', value:'5', coordinate: [0, 3, 3, 4]}]},
+            {x: '7', y:'60', list: [{key: '轿车', value: 268, coordinate: [0, 3, 0, 4]}, {key:'卡车', value: '5', coordinate: [0, 3, 1, 4]},{key:'货车', value: 268, coordinate: [0, 3, 2, 4]}, {key:'自行车', value:'5', coordinate: [0, 3, 3, 4]}]},
+            {x: '8', y:'60', list: [{key: '轿车', value: 268, coordinate: [0, 3, 0, 4]}, {key:'自行车', value: '5', coordinate: [0, 3, 1, 4]},{key:'货车', value: 268, coordinate: [0, 3, 2, 4]}, {key:'卡车', value:'5', coordinate: [0, 3, 3, 4]}]},
+            {x: '9', y:'60', list: [{key: '轿车', value: 268, coordinate: [0, 3, 0, 4]}, {key:'卡车', value: '5', coordinate: [0, 3, 1, 4]},{key:'货车', value: 268, coordinate: [0, 3, 2, 4]}, {key:'自行车', value:'5', coordinate: [0, 3, 3, 4]}]},
+          ],
+          [
+            {x: '1', y:'50', list: [{key: '轿车', value: 268, coordinate: [0, 3, 0, 4]}, {key:'自行车', value: '5', coordinate: [0, 3, 1, 4]},{key:'货车', value: 268, coordinate: [0, 3, 2, 4]}, {key:'卡车', value:'5', coordinate: [0, 3, 3, 4]}]},
             {x: '2', y:'50', list: [{key: '货车', value: 268, coordinate: [1, 1, 0, 2]}, {key:'自行车', value: 35, coordinate: [1, 1, 1, 2]}]},
-            {x: '3', y:'50', list: [{key: '摩托车', value: 268, coordinate: [1, 2, 0, 3]}, {key:'行人', value: 45, coordinate: [1, 2, 1, 3]}, {key:'货车', value: 268, coordinate: [1, 2, 2, 3]}]},
+            {x: '3', y:'50', list: [{key: '摩托车', value: 268, coordinate: [1, 2, 0, 3]}, {key:'行人', value: 45, coordinate: [1, 2, 1, 3]}, {key:'自行车', value: 268, coordinate: [1, 2, 2, 3]}]},
             {x: '4', y:'50', list: [{key: '轿车', value: 268, coordinate: [1, 3, 0, 2]}, {key:'卡车', value: 444, coordinate: [1, 3, 1, 2]}]},
             {x: '5', y:'50', list: [{key: '轿车', value: 268, coordinate: [1, 3, 0, 2]}, {key:'卡车', value: 444, coordinate: [1, 3, 1, 2]}]},
             {x: '6', y:'50', list: [{key: '轿车', value: 268, coordinate: [1, 3, 0, 2]}, {key:'卡车', value: 444, coordinate: [1, 3, 1, 2]}]},
@@ -76,7 +98,7 @@ export default class PhBarChartPolicy extends policy{
           [
             {x: '1', y:'30', list: [{key: '轿车', value: 268, coordinate: [0, 0, 0, 2]}, {key:'卡车', value: '5', coordinate: [0, 0, 1, 2]}]},
             {x: '2', y:'30', list: [{key: '货车', value: 268, coordinate: [0, 1, 0, 2]}, {key:'自行车', value: '5', coordinate: [0, 1, 1, 2]}]},
-            {x: '3', y:'30', list: [{key: '摩托车', value: 268, coordinate: [0, 2, 0, 2]}, {key:'行人', value: '5', coordinate: [0, 2, 1, 2]}]},
+            {x: '3', y:'30', list: [{key: '摩托车', value: 268, coordinate: [0, 2, 0, 2]}, {key:'自行车', value: '5', coordinate: [0, 2, 1, 2]}]},
             {x: '4', y:'30', list: [{key: '轿车', value: 268, coordinate: [0, 3, 0, 4]}, {key:'卡车', value: '5', coordinate: [0, 3, 1, 4]},{key:'货车', value: 268, coordinate: [0, 3, 2, 4]}, {key:'自行车', value:'5', coordinate: [0, 3, 3, 4]}]},
             {x: '5', y:'30', list: [{key: '轿车', value: 268, coordinate: [0, 3, 0, 4]}, {key:'卡车', value: '5', coordinate: [0, 3, 1, 4]},{key:'货车', value: 268, coordinate: [0, 3, 2, 4]}, {key:'自行车', value:'5', coordinate: [0, 3, 3, 4]}]},
             {x: '6', y:'30', list: [{key: '轿车', value: 268, coordinate: [0, 3, 0, 4]}, {key:'卡车', value: '5', coordinate: [0, 3, 1, 4]},{key:'货车', value: 268, coordinate: [0, 3, 2, 4]}, {key:'自行车', value:'5', coordinate: [0, 3, 3, 4]}]},
@@ -84,6 +106,7 @@ export default class PhBarChartPolicy extends policy{
             {x: '8', y:'30', list: [{key: '轿车', value: 268, coordinate: [0, 3, 0, 4]}, {key:'卡车', value: '5', coordinate: [0, 3, 1, 4]},{key:'货车', value: 268, coordinate: [0, 3, 2, 4]}, {key:'自行车', value:'5', coordinate: [0, 3, 3, 4]}]},
             {x: '9', y:'30', list: [{key: '轿车', value: 268, coordinate: [0, 3, 0, 4]}, {key:'卡车', value: '5', coordinate: [0, 3, 1, 4]},{key:'货车', value: 268, coordinate: [0, 3, 2, 4]}, {key:'自行车', value:'5', coordinate: [0, 3, 3, 4]}]},
           ],
+          
         ]
 
         const colorArray = {

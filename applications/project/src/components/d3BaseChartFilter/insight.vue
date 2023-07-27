@@ -82,7 +82,7 @@ export default {
         },
 
         viewportStyle() {
-            return "width: " + this.width + "px; height: " + this.height + "px;"
+            return "width: " + (this.initWidth || this.width) + "px; height: " + (this.initHeight || this.height) + "px;"
         },
 
         resizeHandler(w, h) {

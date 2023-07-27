@@ -39,22 +39,11 @@
                             />
                           </el-select>
                         </el-form-item>
-
-                        <!-- <el-form-item label="Y轴" >
-                          <el-select v-model="YAxisArray" class="m-1" placeholder="Select" :size="small" multiple>
-                            <el-option
-                              v-for="(item,index) in policyCandidate"
-                              :key="index+'type'"
-                              :label="item"
-                              :value="item"
-                            />
-                          </el-select>
-                        </el-form-item> -->
                       </el-form>
                     </div>
                 </div>
                 <div class="content" ref="content">
-                    <histogram ref="histogram" :policy="policy" />
+                    <histogram ref="histogram" :policy="policy" :initHeight="initHeight" />
                 </div>
             </div>
         </div>
@@ -68,6 +57,10 @@ export default {
         dashboardTitle: {
             type: String,
             default: "alfred test"
+        },
+        initHeight: {
+            type: Number,
+            default: 200
         },
         needTitle: {
             type: Boolean,

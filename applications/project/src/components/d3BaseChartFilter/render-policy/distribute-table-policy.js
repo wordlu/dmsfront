@@ -225,7 +225,7 @@ export default class PhBarChartPolicy extends policy{
       
         const y = d3.scaleBand()
             .domain(d3.range(numrows))
-            .rangeRound([0, height - marginTop - marginBottom]);
+            .rangeRound([0, height - marginTop - marginBottom * 2]);
 
         const row = svg.selectAll(".row")
             .data(data)
@@ -281,14 +281,14 @@ export default class PhBarChartPolicy extends policy{
             .style("font-size",'14px')
             .attr("transform", function(d, i) { 
                 if (d === '纵向米') {
-                  return "translate(" + -(marginLeft+marginRight) + "," + -y.bandwidth() + ")";
+                  return "translate(" + -(marginLeft+marginRight) + "," + -marginTop + ")";
                 }
-                return "translate(" + x(i-1)  + "," + -y.bandwidth() + ")";
+                return "translate(" + x(i-1)  + "," + -marginTop + ")";
              });
 
         columnLabels.append('rect')
             .attr("width", x.bandwidth())
-            .attr("height", y.bandwidth())
+            .attr("height", marginTop)
             .style("stroke-width", '0.2px')
             .style("stroke", '#fff')
             .style("fill", '#E1E3EB')
@@ -298,7 +298,7 @@ export default class PhBarChartPolicy extends policy{
               if (d === '纵向米') return marginLeft/2
               return  x.bandwidth() / 3
             })
-            .attr("y", y.bandwidth() / 2)
+            .attr("y", marginTop / 2)
             // .attr("text-anchor", "middle")
             .attr("dy", ".32em")
             .text(function(d, i) { return d; })
@@ -322,7 +322,7 @@ export default class PhBarChartPolicy extends policy{
 
         columnLabelsSubtotal.append('rect')
             .attr("width", x.bandwidth())
-            .attr("height", y.bandwidth())
+            .attr("height", marginTop)
             .style("fill", '#F9F9FB')
       
         columnLabelsSubtotal.append("text")
@@ -330,7 +330,7 @@ export default class PhBarChartPolicy extends policy{
               if (d === '小计') return marginLeft/2
               return  x.bandwidth() / 3
             })
-            .attr("y", y.bandwidth() / 2)
+            .attr("y", marginTop / 2)
             // .attr("text-anchor", "middle")
             .attr("dy", ".32em")
             .text(function(d, i) { return d; })
@@ -347,9 +347,9 @@ export default class PhBarChartPolicy extends policy{
             .style("font-size",'14px')
             .attr("transform", function(d, i) { 
                 if (d === '合计') {
-                  return "translate(" + -(marginLeft+marginRight) + "," + y.bandwidth() * (data.length+1)  + ")";
+                  return "translate(" + -(marginLeft+marginRight) + "," + (y.bandwidth() * (data.length) + marginTop)  + ")";
                 }
-                return "translate(" + x(i-1)  + "," + y.bandwidth() * (data.length+1) + ")";
+                return "translate(" + x(i-1)  + "," + (y.bandwidth() * (data.length) + marginTop) + ")";
              });
 
         columnLabelsTotal.append('rect')
@@ -357,7 +357,7 @@ export default class PhBarChartPolicy extends policy{
               if (d === '合计') return x.bandwidth()
               return x.bandwidth() * (labelsData.length - 1)
             })
-            .attr("height", y.bandwidth())
+            .attr("height", marginTop)
             .style("fill", '#F9F9FB')
       
         columnLabelsTotal.append("text")
@@ -365,7 +365,7 @@ export default class PhBarChartPolicy extends policy{
               if (d === '合计') return marginLeft/2
               return (x.bandwidth() * (labelsData.length - 1)) / 2
             })
-            .attr("y", y.bandwidth() / 2)
+            .attr("y", marginTop / 2)
             .attr("dy", ".32em")
             .text(function(d, i) { return d; })
             .style('background-color', 'red')
@@ -373,7 +373,6 @@ export default class PhBarChartPolicy extends policy{
         // Y轴
         const rowLabels = labels.selectAll(".row-label")
             .data(data.map(it => it[0]['y']))
-            .style("font-size",'14px')
             .enter().append("g")
             .attr("class", "row-label")
             .attr("transform", function(d, i) { return "translate(" + 0 + "," + y(i) + ")"; });
@@ -381,14 +380,15 @@ export default class PhBarChartPolicy extends policy{
         rowLabels.append('rect')
             .attr("width", marginLeft+marginRight)
             .attr("height", y.bandwidth())
-            .style("stroke-width", '0.1px')
-            .style("stroke", '#E1E3EB')
+            // .style("stroke-width", '1px')
+            // .style("stroke-left", '#E1E3EB')
             .style("fill", '#fff')
             .attr("transform", function(d, i) { return "translate(" + -(marginLeft+marginRight) + "," + 0 + ")"; });
       
         rowLabels.append("text")
             .attr("x", -(marginLeft+marginRight)/2)
             .attr("y", y.bandwidth() / 2)
+            .style("font-size",'14px')
             .attr("dy", ".32em")
             .attr("text-anchor", "middle")
             .text(function(d, i) { return d; });

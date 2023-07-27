@@ -16,14 +16,13 @@
 
       <el-button type="primary" @click="toFlow">Flow<i class="el-icon-caret-right el-icon--right"></i></el-button>
     </div>
-
+    <insightpage :allData="allData" />
+  <!-- 
     <div class="statistics">
       <div class="statistics-item" v-for="(item, index) in statisticsList" @click="toPath(item)" :key="index">
         <div class="White-background"></div>
-        <!-- 通过定位升级层级 -->
         <div class="statistics-item-up">
           <img class="projectInfoStatistics" :src="item.icon" alt="" style="width:60px;height:60px">
-          <!-- <svg-icon icon-class="projectInfoStatistics" class="projectInfoStatistics" style="width:60px;height:60px"/> -->
           <div class="statistics-project-info">
             <div class="statistics-item-label">
               {{ item.label }}
@@ -34,7 +33,6 @@
           </div>
         </div>
         <svg-icon icon-class="projectInfoRight" class="projectInfoRight" style="width:40px;height:40px"/>
-        <!-- <img :src="item.icon" alt="" style="width:40px;height:40px"> -->
       </div>
     </div>
 
@@ -45,12 +43,10 @@
         </span>
         <svg-icon icon-class="projectHomeSet" class="projectHomeSet" style="width:18px;height:18px" />
       </div>
-
       <div class="charts-item" id="d3Chart">
         <div class="chart-left">
           <span>按场景类型统计个数（个）</span>
           <div id="bar"></div>
-          <!-- <insightpage :allData="allData"/> -->
         </div>
 
         <div class="chart-right">
@@ -60,7 +56,8 @@
           </div>
         </div>
       </div>
-    </div>
+    </div> -->
+
   </div>
 </template>
 
@@ -84,8 +81,8 @@ export default {
           policyName: 'bar',
           index: 1,
         },
-        initHeight: 300,
-        initWidth: 500,
+        initHeight: 500,
+        initWidth: 900,
       },
       statisticsList: [
         {

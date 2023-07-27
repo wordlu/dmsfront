@@ -172,34 +172,35 @@ export default class PhBarChartPolicy extends policy{
 
         // if (title) bar.append("title")
         //     .text(title);
-        const tooltip=d3.select(ele)
-            .append("div")
-            .attr("class","tooltip")
-            .style("opacity",0.0);
         
-        svg.selectAll("rect")
-            .on("mouseover",function(event, d){
-                d3.select(this)
-                  .transition()
-                  .duration(10)
-                  .style("opacity",0.8);
-                tooltip.html(`${data[d][that.xProperty]} - ${data[d][that.yProperty]}`)
-                  .style("left",(event.pageX)+"px")
-                  .style("top",(event.offsetY)+"px")
-                  .style("z-index", 200)
-                  .style("opacity",1.0);
-            })
-            .on("mousemove",function(event, d){
-                tooltip.style("left",(event.pageX)+"px")
-                    .style("top",(event.offsetY)+"px");
-            })
-            .on("mouseout",function(d){
-                d3.select(this)
-                  .transition()
-                  .duration(10)
-                  .style("opacity",1);
-                tooltip.style("opacity", 0);
-            })
+        // const tooltip=d3.select(ele)
+        //     .append("div")
+        //     .attr("class","tooltip")
+        //     .style("opacity",0.0);
+        
+        // svg.selectAll("rect")
+        //     .on("mouseover",function(event, d){
+        //         d3.select(this)
+        //           .transition()
+        //           .duration(10)
+        //           .style("opacity",0.8);
+        //         tooltip.html(`${data[d][that.xProperty]} - ${data[d][that.yProperty]}`)
+        //           .style("left",(event.pageX)+"px")
+        //           .style("top",(event.offsetY)+"px")
+        //           .style("z-index", 200)
+        //           .style("opacity",1.0);
+        //     })
+        //     .on("mousemove",function(event, d){
+        //         tooltip.style("left",(event.pageX)+"px")
+        //             .style("top",(event.offsetY)+"px");
+        //     })
+        //     .on("mouseout",function(d){
+        //         d3.select(this)
+        //           .transition()
+        //           .duration(10)
+        //           .style("opacity",1);
+        //         tooltip.style("opacity", 0);
+        //     })
 
     }
 

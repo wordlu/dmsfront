@@ -226,35 +226,40 @@ export default class PhBarChartPolicy extends policy{
               if (d.x === d.y) return '#50BBAE'
               return '#ffffff'
             })
+
+            
         
-        var labels = svg.append('g')
+        const labels = svg.append('g')
             .attr('class', "labels");
         
-        var columnLabels = labels.selectAll(".column-label")
+
+        //X轴
+        const columnLabels = labels.selectAll(".column-label")
             .data(labelsData)
             .enter().append("g")
             .attr("class", "column-label")
             .attr("transform", function(d, i) { 
                 if (d === '') {
-                  return "translate(" + -(marginLeft+marginRight) + "," + -y.bandwidth() + ")";
+                  return "translate(" + -(marginLeft+marginRight) + "," + -marginTop + ")";
                 }
-                return "translate(" + x(i-1)  + "," + -y.bandwidth() + ")";
+                return "translate(" + x(i-1)  + "," + -marginTop + ")";
              });
 
         columnLabels.append('rect')
             .attr("width", x.bandwidth())
-            .attr("height", y.bandwidth())
+            .attr("height", marginTop)
             .style("stroke-width", 0)
             .style("fill", '#f9f9fb')
       
         columnLabels.append("text")
             .attr("x", x.bandwidth() / 3)
-            .attr("y", y.bandwidth() / 2)
+            .attr("y", marginTop / 2)
             .attr("dy", ".32em")
             .text(function(d, i) { return d; })
             .style('background-color', 'red')
       
-        var rowLabels = labels.selectAll(".row-label")
+        //Y轴
+        const rowLabels = labels.selectAll(".row-label")
             .data(labelsData.filter(it => it))
             .enter().append("g")
             .attr("class", "row-label")

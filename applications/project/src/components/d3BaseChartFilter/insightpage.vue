@@ -5,6 +5,7 @@
           <insightComponent v-if="isMounted"
             class="insight-content"
             :policy="currentPolicy"
+            :initHeight="allData.initHeight"
             :allData="allData"
             :policy-name="activeContent.policyName"
             :x-property="activeContent.x"
@@ -164,7 +165,7 @@ export default {
 
       .project_info_left {
           flex: 1;
-          border-right: 1px solid #dddddd;
+          // border-right: 1px solid #dddddd;
           .page_header {
               display: flex;
               justify-content: space-between;
