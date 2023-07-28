@@ -1,7 +1,7 @@
 <template>
   <div id="RDCenter">
-    <div style="width: 100%;height: 100%;">
-      <pieChart chartId="dep-pie" :pieData="pieData" :legend="legend" :activeProject="activeProject" :projectKey="projectKey" :title="'各项目投入工作量'" v-if="showWorkType" />
+    <div style="width: 100%;height: 800px">
+      <pieChart chartId="dep-pie" :pieData="pieData" :legend="legend" :activeProject="activeProject" :projectKey="projectKey" :title="'各项目投入工作量 (人/天)'" v-if="showWorkType" />
     </div>
   </div>
 </template>

@@ -1,12 +1,15 @@
 <template>
-  <div id="department">
+  <div id="department"
+    v-loading="loading"
+    element-loading-text="拼命加载中"
+    element-loading-spinner="el-icon-loading">
     <div v-if="showWorkType" style="display: flex;">
-      <pieChart chartId="dep-pie" :pieData="pieData" :legend="legend" :activeProject="activeProject" :projectKey="projectKey" :title="'各项目投入工作量'" v-if="showWorkType" />
-      <pieChart chartId="date-pie" :pieData="Workinghours.pieData" :legend="Workinghours.legend" :projectKey="projectKey" :activeProject="activeProject" :title="'正常-加班工时对比 负荷率' + ((Workinghours.pieData[0]+Workinghours.pieData[1]) / Workinghours.pieData[0]).toFixed(2)" v-if="showWorkType" />
+      <pieChart chartId="dep-pie" :pieData="pieData" :legend="legend" :activeProject="activeProject" :projectKey="projectKey" :title="'各项目投入工作量 (人/天)'" v-if="showWorkType" />
+      <pieChart chartId="date-pie" :pieData="Workinghours.pieData" :legend="Workinghours.legend" :projectKey="projectKey" :activeProject="activeProject" :title="'正常-加班工时对比 (人/天) 负荷率 ' + ((Workinghours.pieData[0]+Workinghours.pieData[1]) / Workinghours.pieData[0]).toFixed(2)" v-if="showWorkType" />
       <el-card class="box-card" >
         <div class="table">
           <div style="color: red;font-size: 18px;">
-            加班排名
+            加班排名 (人/时)
           </div>
           <el-table
             :data="labelData"
@@ -41,7 +44,7 @@
       </el-card>
     </div>
     <div>
-      <workloadbar :statisticsData="linedatas" :type="'project'" :activeProject="activeProject" :title="'项目投入明细'" v-if="showWorkType2"/>
+      <workloadbar :statisticsData="linedatas" :type="'project'" :activeProject="activeProject" :title="'项目投入明细 (人/时)'" v-if="showWorkType2"/>
     </div>
   </div>
 </template>
@@ -62,6 +65,7 @@ export default {
   },
   data(){
     return{
+      loading:true,
       statisticsData:[],
       showWorkType:false,
       showWorkType2:false,
@@ -153,8 +157,8 @@ export default {
     setLegendArr(arr){
       this.legendArr = arr;
     },
-    getStatisicsInfo(update){
-      func_report_statistics(this.search).then(res=>{
+    async getStatisicsInfo(update){
+      await func_report_statistics(this.search).then(res=>{
         this.statisticsData = res.data
         this.projects = []
         
@@ -176,6 +180,7 @@ export default {
           }
         }
         this.showWorkType2 = true
+        this.loading = false;
       })
     }
   }

@@ -35,6 +35,7 @@ export default {
   components:{ searchFrom , dailyListVue , editerDailyVue , reViewDaily },
   data(){
     return {
+      loading:true,
       editerDailyProps:{
         dialogVisible:false
       },
@@ -63,10 +64,7 @@ export default {
       // 获取子组件实例并调用子组件函数
       this.$refs.childRef.openEditerDaily('writeUp')
       this.setCookie('Fill_in_date', item, 7); // 设置名为 'username' 的 Cookie，有效期为 7 天
-
     },
-    //
-
     getCookie(cookieName) {
       const cookies = document.cookie.split("; ");
       for (const cookie of cookies) {

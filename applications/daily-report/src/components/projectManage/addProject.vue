@@ -197,9 +197,7 @@ export default {
         this.departments.push(key)
       }
     }
-
     this.getManager()
-    
   },
   methods: {
     getManager(){

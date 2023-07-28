@@ -1,17 +1,19 @@
 <template>
   <div :id="chartId" class="pieChart2">
     <el-card class="box-card" style="height: 100%;">
-      <span style="font-size:18px">
-        研发中心项目总投入
+      <span style="font-size:18px;margin-bottom: 30px;">
+        研发中心项目总投入 (人/天)
       </span>
-      <div :class="chartId"></div>
-      <div class="legends">
-        <span class="legends-item" v-for="(item,index) in legend" :key="index">
-          <div class="colorBox" :style="{'background':item.color}"></div>
-          <span>
-            {{ item.lable }}
+      <div class="chart-box">
+        <div :class="chartId"></div>
+        <div class="legends">
+          <span class="legends-item" v-for="(item,index) in legend" :key="index">
+            <div class="colorBox" :style="{'background':item.color}"></div>
+            <span>
+              {{ item.lable }}
+            </span>
           </span>
-        </span>
+        </div>
       </div>
     </el-card>
   </div>
@@ -79,7 +81,7 @@ export default {
       // 绘制图形
       // 为了根据转换后的piedata绘图，还需要一样工具：生成器
       // 弧生成器
-      let outerRadius = 250;
+      let outerRadius = 180;
       let innerRadius = 0;
       let arc = this.d3.arc()//弧生成器；
         .innerRadius(innerRadius)//设置内半径
@@ -99,23 +101,81 @@ export default {
           return arc(d)
         })
       // 添加文本
-      arcs.append("text")
-        .attr("transform", function (d) {
-          return "translate(" + arc.centroid(d) + ")";
+      // arcs.append("text")
+      //   .attr("transform", function (d) {
+      //     return "translate(" + arc.centroid(d) + ")";
+      //   })
+      //   .attr("text-anchor", "middle")//水平居中；
+      //   .text(function (d) {
+      //     if(d.data !== 0){
+      //       return parseFloat(parseFloat(d.data).toFixed(1));
+      //     }
+      //   });
+
+        arcs.append('text')
+          .attr('transform', function(d, i){
+            var x = arc.centroid(d)[0] * 2.8;
+            var y = arc.centroid(d)[1] * 2.8;
+            return 'translate(' + x + ', ' + y + ')';
+          })
+          .attr('text-anchor', 'middle')
+          .text(function(d){
+            var percent = Number(d.value) / self.d3.sum(piedata, function(d){
+              return d.data;
+            }) * 100;
+            if(percent > 1){
+              return d.data;
+            }
+          })
+
+        arcs.append('text')
+        .attr('transform', function(d, i){
+          var x = arc.centroid(d)[0] * 2.8;
+          var y = arc.centroid(d)[1] * 2.8 + 15;
+          return 'translate(' + x + ', ' + y + ')';
         })
-        .attr("text-anchor", "middle")//水平居中；
-        .text(function (d) {
-          if(d.data !== 0){
-            return parseFloat(parseFloat(d.data).toFixed(1));
+        .attr('text-anchor', 'middle')
+        .text(function(d){
+          var percent = Number(d.value) / self.d3.sum(piedata, function(d){
+            return d.data;
+          }) * 100;
+          if(percent > 1){
+            return percent.toFixed(1) + '%';
           }
-        });
+        })
+
+
+        arcs.append('line')
+          .attr('stroke', 'black')
+          .attr('x1', function(d){ return arc.centroid(d)[0] * 2; })
+          .attr('y1', function(d){ return arc.centroid(d)[1] * 2; })
+          .attr('x2', function(d, i){
+            var percent = Number(d.value) / self.d3.sum(piedata, function(d){
+              return d.data;
+            }) * 100;
+            if(percent > 1){
+              return arc.centroid(d)[0] * 2.5;
+            }else{
+              return 0
+            }
+            
+          })
+          .attr('y2', function(d, i){
+            var percent = Number(d.value) / self.d3.sum(piedata, function(d){
+              return d.data;
+            }) * 100;
+            if(percent > 1){
+              return arc.centroid(d)[1] * 2.5;
+            }else{
+              return 0
+            }
+          });
 
       let title = this.svg.append('g');
       title.append('text')
         .attr('class', 'title-label')
         .attr("dy", 13)
         .style("text-anchor", "start")
-        // .text(this.activeProject+this.title)
         .attr('fill', "Black")
         .attr('font-size', '18')
         .attr('font-weight', '580')
@@ -164,10 +224,18 @@ export default {
   box-sizing: border-box;
   margin-right: 5px;
   .legends{
+    width: 200px;
+    height: 500px;
+    overflow: auto;
+    margin-left: 30px;
     display: flex;
     flex-wrap: wrap;
-    .legends-item{
+    
+  }
+
+  .legends-item{
       display: flex;
+      height: 20px;
       margin-right: 8px;
       margin-bottom: 3px;
       .colorBox{
@@ -176,17 +244,21 @@ export default {
         margin-right: 3px;
       }
     }
+
+  .chart-box{
+    display: flex;
+    align-items: center;
   }
 
   .el-card__body{
     height: 100%;
   }
   .dep-pie{
-    width: 500px;
+    width: 650px;
     height: 570px;
   }
   svg{
-    width: 500px;
+    width: 650px;
     height: 550px;
   }
   .el-card__body{

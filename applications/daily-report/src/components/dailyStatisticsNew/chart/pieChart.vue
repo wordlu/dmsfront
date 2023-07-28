@@ -1,6 +1,7 @@
 <template>
   <div :id="chartId" class="pieChart">
     <el-card class="box-card" style="height: 100%;">
+      <div style="text-align: center;font-size: 16px;font-weight: 500;">{{ title }}</div>
       <div :class="chartId"></div>
       <div class="legends">
         <span class="legends-item" v-for="(item,index) in legend" :key="index">
@@ -107,16 +108,16 @@ export default {
           }
         });
 
-      let title = this.svg.append('g');
-      title.append('text')
-        .attr('class', 'title-label')
-        .attr("dy", 13)
-        .style("text-anchor", "start")
-        .text(this.title)
-        .attr('fill', "Black")
-        .attr('font-size', '18')
-        .attr('font-weight', '580')
-        .attr("transform", "translate(" + ((300 / 2)- ( ((this.activeProject.length+6) * 18) / 2 )) + "," + 5 + ")");
+      // let title = this.svg.append('g');
+      // title.append('text')
+      //   .attr('class', 'title-label')
+      //   .attr("dy", 13)
+      //   .style("text-anchor", "start")
+      //   .text(this.title)
+      //   .attr('fill', "Black")
+      //   .attr('font-size', '18')
+      //   .attr('font-weight', '580')
+      //   .attr("transform", "translate(" + ((300 / 2)- ( ((this.activeProject.length+6) * 18) / 2 )) + "," + 5 + ")");
 
       // this.setLegend(this.svg,this.d3)
     },
