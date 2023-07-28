@@ -25,15 +25,12 @@
         :selectedId="selectedId"
         @setSelectedId="getSelectedId"
         @loadMore="getHistory" />
-
     </div>
   </div>
 </template>
 
 <script setup>
-
 import { nextTick , onUpdated } from 'vue'
-
 onUpdated(()=>{
   nextTick(()=>{
     const resize = document.querySelector('#resize');
@@ -111,7 +108,7 @@ export default {
         },
         {
           lable:'等待',
-          color:'#01B0B7'
+          color:'#ffde00'
         }
       ]
     }
@@ -123,7 +120,7 @@ export default {
     async getClickNode(info,node){
       if(node.type == 'outputCustom'){
         if(this.activeDag.status == 'success'){
-          this.$router.push(`/sceneLibrary/sceneLibList/${jsCookie.get('projectId')}`)
+          this.$router.push(`/project/sceneLibList/${jsCookie.get('projectId')}`)
         }else if(this.activeDag.status == 'failed'){
 
         }
@@ -352,6 +349,11 @@ export default {
     color: #EB4747;
     background: rgba(235, 71, 71, 0.12);;
     border-color: #EB4747;
+  }
+  &.queued {
+    color:#ffdd00;
+    background: rgba(255, 222, 0, 0.12);;
+    border-color: #ffdd00;
   }
 }
 </style>

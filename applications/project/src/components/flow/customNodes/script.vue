@@ -28,7 +28,7 @@ const props = defineProps({
   <div>
     {{ sourcePosition }}
   </div>
-  <Handle id="Left" :type="data.position_left" :position="Position.Left" />
+  <Handle id="Left" :type="data.position_left" v-if="data.position_left" :position="Position.Left" />
   
-  <Handle id="Right" :type="data.position_right" :position="Position.Right" />
+  <Handle id="Right" :type="data.position_right" v-if="data.position_right" :position="Position.Right" />
 </template>

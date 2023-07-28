@@ -31,11 +31,12 @@
             <el-input ref="input" v-model="ruleForm.prefix" @focus="getPrefix" @blur="setPrefix"></el-input>
           </el-form-item>
           <el-form-item label="数据类型" prop="category">
-            <el-select v-model="ruleForm.category" placeholder="请选择数据类型">
-              <el-option label="点云" value="pointCloud"></el-option>
+            <el-select v-model="ruleForm.category" placeholder="请选择数据类型" >
+              <!-- <el-option label="点云" value="pointCloud"></el-option>
               <el-option label="视频" value="video"></el-option>
               <el-option label="bag" value="bag"></el-option>
-              <el-option label="二维表" value="2dTable"></el-option>
+              <el-option label="二维表" value="2dTable"></el-option> -->
+              <el-option v-for="item in dataType" :key="item.value" :label="item.name" :value="item.value"></el-option>
             </el-select>
           </el-form-item>
           <el-form-item label="数据集tag标" prop="tags">
@@ -81,6 +82,16 @@ export default {
     addDataProps:Object
   },
   data() {
+    var validatePrefix = (rule, value, callback) => {
+        if (value === '') {
+          callback(new Error('请选择数据地址'));
+        }
+        if (this.connectorObj.connecttype=='本地' && value === this.connectorObj.params.path) {
+          callback(new Error('请选择基于连接器的数据地址'));
+        } else {
+          callback();
+        }
+      };
     return {
       imgCodeUrl:'http://ca.dms.10.86.46.254.nip.io/icon/default/连接器.svg',
       fileManagerProps:{
@@ -93,6 +104,31 @@ export default {
         input:'',
         icons:[]
       },
+      dataType:[{
+        name: '点云',
+        value: 'pointCloud'
+      }, {
+        name: '摄像头视频',
+        value: 'cameraVideo'
+      }, {
+        name: '感知视频',
+        value: 'perceptualVideo'
+      }, {
+        name: 'can',
+        value: 'can'
+      }, {
+        name: '高精惯导',
+        value: 'inertialNavigation'
+      }, {
+        name: '高精地图',
+        value: 'map'
+      }, {
+        name: '自动化标注成果',
+        value: 'autoLabeling'
+      }, {
+        name: '人工标注成果',
+        value: 'manualLabeling'
+      }],
       addTagsInnerVisible:false,
       addConnectorInnerVisible:false,
       iconsall:[],
@@ -111,13 +147,13 @@ export default {
           { required: true, message: '请输入数据集名称', trigger: 'blur' }
         ],
         prefix: [
-          { required: true, message: '请选择数据地址', trigger: 'blur' },
+          { required: true,  trigger: 'blur', validator: validatePrefix },
         ],
         connector: [
           { required: true, message: '请选择连接器', trigger: 'change' }
         ],
         category: [
-          { required: true, message: '请选择活连接器类型', trigger: 'change' }
+          { required: true, message: '请选择连接器类型', trigger: 'change' }
         ],
         tags:[
           { type: 'array', required: true, message: '请至少选择一个标签' }
@@ -126,6 +162,7 @@ export default {
       connectorconfigs:[],
       connectors:[],
       activeConnectorCategory:'',
+      connectorObj:null,
       activeConnectorConnecttype:''
     };
   },
@@ -189,6 +226,7 @@ export default {
               })
               this.ruleForm.connector = this.connectorconfigs[0].connectors[0].id
               this.ruleForm.prefix = this.connectorconfigs[0].connectors[0].params.path
+              this.connectorObj = this.connectorconfigs[0].connectors[0]
             }else{
               let hasItem = false
               for(let j=0;j<this.connectorconfigs.length;j++){
@@ -229,6 +267,7 @@ export default {
           }else{
             this.ruleForm.connector = this.connectorconfigs[i].connectors[0].id
             this.ruleForm.prefix = this.connectorconfigs[i].connectors[0].params.path
+            this.connectorObj = this.connectorconfigs[i].connectors[0]
           }
         }
       }
@@ -254,6 +293,10 @@ export default {
     submitForm(formName) {
       this.$refs[formName].validate((valid) => {
         if (valid) {
+          console.log(this.ruleForm,'this.ruleForm')
+          if (this.connectorObj.connecttype=='本地') {
+            this.ruleForm.prefix = this.ruleForm.prefix.replace(this.connectorObj.params.path, '')
+          }
           console.log(this.ruleForm,'this.ruleForm')
           this.$api['addItem']('datasets',this.ruleForm).then(res=>{
             this.$message({

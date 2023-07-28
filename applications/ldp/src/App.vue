@@ -50,7 +50,10 @@ export default {
 </script>
 <style>
 html  .my-custom-message-box{
-  width: 800px !important;
+  width: 850px !important;
+  max-height:100vh;
+  overflow:auto;
+  /* height: 100vh; */
   /* background: red; */
 }
 </style>

@@ -153,11 +153,12 @@ export default {
                 type: 'warning'
                 });
               }else{
-                this.$notify({
-                title: this.$store.getters.language === 'zh'?'警告':'Warning',
-                message: '信息修改失败',
-                type: 'warning'
-                });
+
+                // this.$notify({
+                // title: this.$store.getters.language === 'zh'?'警告':'Warning',
+                // message: '信息修改失败',
+                // type: 'warning'
+                // });
               }
 						})
 				} else {

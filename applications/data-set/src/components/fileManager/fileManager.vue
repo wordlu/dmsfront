@@ -106,8 +106,8 @@ export default {
         connector:this.fileManagerProps.connector,
         next_token:''
       },
-      next_token:null,
-      noMore:false
+      next_token:'',
+      noMore:true
     };
   },
   computed: {
@@ -125,13 +125,33 @@ export default {
   },
   methods: {
     load () {
+      console.log(this.noMore,'this.noMore')
       this.loading = true
-      this.searchFile()
+      if(!this.noMore){
+        this.searchFile()
+      }
+      
       // setTimeout(() => {
       //   this.count += 100
 
       //   this.loading = false
       // }, 2000)
+    },
+    getFileTree(options){
+      func_file_tree(options).then(res=>{
+        if(!res.data.next_token){
+          this.noMore = true
+        }else{
+          this.noMore = false
+          this.next_token = res.data.next_token
+        }
+
+        for(let i=0;i<res.data.children.length;i++){
+          this.fileList.push(res.data.children[i])
+        }
+        this.fileInfo = res.data;
+        this.filePath = res.data.path == ''?"/":res.data.path;
+      })
     },
     searchFile(){
       let options = {
@@ -140,20 +160,7 @@ export default {
         connector:this.fileManagerProps.connector,
         next_token:this.next_token
       }
-
-      func_file_tree(options).then(res=>{
-        if(!res.data.next_token){
-          this.noMore = true
-        }else{
-          this.noMore = false
-          this.next_token = res.data.next_token
-        }
-        for(let i=0;i<res.data.children.length;i++){
-          this.fileList.push(res.data.children[i])
-        }
-        this.fileInfo = res.data;
-        this.filePath = res.data.path;
-      })
+      this.getFileTree(options)
     },
     selectSure(){
       if(this.selectPath == '' || this.selectPath == null){
@@ -179,21 +186,7 @@ export default {
           dir_path:item.path,
           connector:this.fileManagerProps.connector
         }
-
-        func_file_tree(options).then(res=>{
-          if(!res.data.next_token){
-            this.noMore = true
-          }else{
-            this.noMore = false
-            this.next_token = res.data.next_token
-          }
-
-          for(let i=0;i<res.data.children.length;i++){
-            this.fileList.push(res.data.children[i])
-          }
-          this.fileInfo = res.data;
-          this.filePath = res.data.path;
-        })
+        this.getFileTree(options)
       }
     },
     backPath(path,index){
@@ -217,20 +210,7 @@ export default {
           dir_path:clcikPath,
           connector:this.fileManagerProps.connector
         }
-        func_file_tree(options).then(res=>{
-          if(!res.data.next_token){
-            this.noMore = true
-          }else{
-            this.noMore = false
-            this.next_token = res.data.next_token
-          }
-
-          for(let i=0;i<res.data.children.length;i++){
-            this.fileList.push(res.data.children[i])
-          }
-          this.fileInfo = res.data;
-          this.filePath = res.data.path == ''?"/":res.data.path;
-        })
+        this.getFileTree(options)
       }
       
     },
@@ -241,41 +221,14 @@ export default {
         dir_path:this.filePath,
         connector:this.fileManagerProps.connector
       }
-
-      func_file_tree(options).then(res=>{
-        if(!res.data.next_token){
-          this.noMore = true
-        }else{
-          this.noMore = false
-          this.next_token = res.data.next_token
-        }
-
-        for(let i=0;i<res.data.children.length;i++){
-          this.fileList.push(res.data.children[i])
-        }
-        this.fileInfo = res.data;
-        this.filePath = res.data.path == ''?"/":res.data.path;
-      })
+      this.getFileTree(options)
     },
-    getfileInfo(){
+    async getfileInfo(){
       this.loading = true;
       this.submitFrom.dir_path = !this.fileManagerProps.path?'/':this.fileManagerProps.path;
 
-      func_file_tree(this.submitFrom).then(res=>{
-        if(!res.data.next_token){
-          this.noMore = true
-        }else{
-          this.noMore = false
-          this.next_token = res.data.next_token
-        }
-
-        for(let i=0;i<res.data.children.length;i++){
-          this.fileList.push(res.data.children[i])
-        }
-        this.fileInfo = res.data;
-        this.filePath = res.data.path == ''?"/":res.data.path;
-        this.loading = false;
-      })
+      await this.getFileTree(this.submitFrom)
+      this.loading = false;
     },
     handleClose(){
       this.fileManagerProps.dialogVisible = false

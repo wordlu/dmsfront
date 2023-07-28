@@ -1,7 +1,7 @@
 <template>
   <div id="sceneLibInfo">
-    <leftVue :sceneInfo="sceneInfo" v-if="isRender"/>
-    <sceneContainerVue v-if="isRender"/>
+    <leftVue :sceneInfo="sceneInfo" v-if="isRender" :iconsall="iconsallData"/>
+    <sceneContainerVue v-if="isRender" :sceneInfo="sceneInfo" />
   </div>
 </template>
 
@@ -11,12 +11,20 @@ const route = useRoute()
 import leftVue from "@/components/scenelibInfo/left.vue";
 import sceneContainerVue from "@/components/scenelibInfo/sceneContainer.vue";
 import { func_scenes } from '@/api/scene'
-import { ref } from 'vue'
+import jsCookie from 'js-cookie'
+import { ref, getCurrentInstance } from 'vue'
+
+const { proxy } = getCurrentInstance()
 
 const sceneInfo = ref()
 const isRender = ref(false)
+let iconsallData = []
 
-getSceneInfo()
+const getIcons = () => {
+  proxy.$api['findAll']('tags',{project: jsCookie.get('projectId'), category: '行为交互,环境,道路,车辆,trip'}).then(res=>{
+    iconsallData = res.data
+  })
+}
 
 function getSceneInfo(){
   func_scenes({id:route.params.id}).then(res=>{
@@ -26,6 +34,10 @@ function getSceneInfo(){
     isRender.value = true
   })
 }
+
+getIcons()
+getSceneInfo()
+
 </script>
 
 <style lang="scss">

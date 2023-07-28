@@ -22,6 +22,7 @@
 <script>
 import { generateTitle } from '@/utils/i18n'
 import pathToRegexp from 'path-to-regexp'
+import jsCookie from 'js-cookie'
 
 export default {
   data() {
@@ -30,7 +31,7 @@ export default {
     }
   },
   watch: {
-    $route(route) {
+    $route(route,old) {
       // if you go to the redirect page, do not update the breadcrumbs
       if (route.path.startsWith('/redirect/')) {
         return
@@ -50,7 +51,13 @@ export default {
       if (!this.isDashboard(first)) {
         matched = [{ path: '/', meta: { title: '首页' }}].concat(matched)
       }
-      this.levelList = matched.filter(item => item.meta && item.meta.title && item.meta.breadcrumb !== false)
+      let levelList = matched.filter(item => item.meta && item.meta.title && item.meta.breadcrumb !== false)
+      for(let i=0;i<levelList.length;i++){
+        if(levelList[i].meta.icon == 'project'){
+          levelList[i].meta.title = jsCookie.get('projectName');
+        }
+      }
+      this.levelList = levelList;
     },
     isDashboard(route) {
       const name = route && route.name
@@ -67,6 +74,15 @@ export default {
     },
     handleLink(item) {
       const { redirect, path } = item
+      if(this.$route.path == `/project/projectInfo/${jsCookie('projectId')}` && path == '/project'){
+        return;
+      }else{
+        if(path == '/project'){
+          this.$router.push(`/project/projectInfo/${jsCookie('projectId')}`)
+          return;
+        }
+      }
+      
       if (redirect) {
         this.$router.push(redirect)
         return

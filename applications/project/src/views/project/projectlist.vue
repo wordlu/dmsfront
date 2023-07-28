@@ -67,6 +67,7 @@ import { useRouter , useRoute } from 'vue-router'
 const router = useRouter()
 
 function toProjectInfo(row){
+  jsCookie.set('projectName',row.name);
   jsCookie.set('projectId',row.id);
   window.history.pushState(null,'',`/project/projectInfo/${row.id}`)
 }

@@ -1,19 +1,22 @@
 <template>
   <div id="flow">
-    <flowView :execution="execution" :isRuning="isRuning" :pollingNum="pollingNum" @setClickNode="getClickNode" :clickNodeId="clickNodeId" :clickDataSetName="clickDataSetName"/>
-    <params :execParams="execParams" :isRuning="isRuning" @run="updateParams" @stop="stopRuning" />
+    <flowView :execution="execution" :isStop="isStop" :isRuning="isRuning" :pollingNum="pollingNum" @setClickNode="getClickNode" :clickNodeId="clickNodeId" :clickDataSetName="clickDataSetName"/>
+    <params :execParams="execParams" :isRuning="isRuning" @run="updateParams" @stop="stopRuning"  :switchClick="switchClick"/>
     <dataSet v-if="showDataSet" @handler="setDataSet" />
   </div>
 </template>
 
 <script>
+import { onBeforeUnmount , setup } from 'vue'
 import params from '@/components/flow/params.vue'
 import { fetchFlowExecute , updateFlowExecute , stopFlowExecute , fetchFlowHistory , fetchFlowstatus } from '@/api/flow'
 import flowView from '@/components/flow/flowView.vue';
 import jsCookie from 'js-cookie';
 import dataSet from '@/components/flow/dataSet/index.vue'
-
 import { ElMessageBox } from 'element-plus'
+
+let timer = null
+let isUnmount = false
 
 export default {
   components: {
@@ -25,6 +28,7 @@ export default {
     return {
       execParams: {},
       isRuning: false, // 是否在运行中
+      isStop:true,
       showDataSet: false, // 是否显示选择数据集组件
       clickNodeId: null,
       clickDataSetName: null,
@@ -32,11 +36,14 @@ export default {
       activeRunId:null,
       pollingNum:0,
       dagName:null,
-      execution:''
+      execution:'',
+      isUnmount:false,
+      switchClick: true
     }
   },
   created() {
     this.getParams()
+    isUnmount = false
   },
   methods: {
     async getClickNode(info,node){
@@ -65,25 +72,31 @@ export default {
     },
     // 点击运行,更新算法参数
     updateParams(params) {
+      this.switchClick = false
       if(this.clickDataSetId){
         const postData = {
           flow: this.flowId,
           owner: jsCookie.get('account'),
           parameters: params,
-          input_node_datasets: [{'node': this.clickNodeId, 'dataset': this.clickDataSetId}],
+          input_node_datasets: [{'node': this.clickNodeId, 'dataset': this.clickDataSetId}]
         }
         updateFlowExecute(postData).then(res => {
           this.runResult = res.data.attributes || {}
           if (this.runResult.runid) {
             this.isRuning = true
+            this.isStop = false
+            this.switchClick = true
             this.activeRunId = res.data.attributes.runid
             this.dagName = res.data.attributes.dagname
             this.execution = res.data.id
             this.updateStatus()
           }
+        }).catch(err => {
+          ElMessageBox.alert('启动失败！', '操作提示', { confirmButtonText: 'OK' })
         })
       }else{
         ElMessageBox.alert('未指定数据集', '操作提示', { confirmButtonText: 'OK' })
+        this.switchClick = true
       }
     },
     // 点击停止运行
@@ -94,9 +107,9 @@ export default {
       })
     },
     polling(){
-      if(this.activeRunId){
+      if(this.activeRunId && !isUnmount){
         this.pollingNum++;
-        this.timer = setTimeout(()=>{
+        timer = setTimeout(()=>{
           fetchFlowHistory({runids:this.activeRunId}).then(res=>{
             let data = (res.data || []).map(i => i.attributes)
             if(data[0].status == 'failed'){
@@ -120,6 +133,7 @@ export default {
       }
     },
     updateStatus(){
+      console.log(isUnmount,'isUnmount')
       fetchFlowstatus({
         dagname:this.dagName,
         runid:this.activeRunId
@@ -127,8 +141,16 @@ export default {
         this.polling()
       })
     }
+  },
+  setup(){
+    onBeforeUnmount(()=>{
+      isUnmount = true;
+      clearTimeout(timer)
+      timer = null
+    })
   }
 }
+
 </script>
 
 <style scoped lang="scss">

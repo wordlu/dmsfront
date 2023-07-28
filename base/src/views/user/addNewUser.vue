@@ -11,8 +11,8 @@
                     <el-input v-model.trim="ruleForm.name"></el-input>
                 </el-form-item>
 
-                <el-form-item :label="$t('company')" prop='company' required>
-                  <el-select v-model.trim="ruleForm.company" placeholder="" >
+                <el-form-item :label="$t('company')" prop='company_id' required>
+                  <el-select v-model.trim="ruleForm.company_id" placeholder="" >
                     <el-option v-for="item in companyListData" :label="item.short_name" :value="item.id"></el-option>
                   </el-select>
                 </el-form-item>
@@ -80,7 +80,7 @@ export default {
                     { required: true, message: '请输入名称', trigger: 'blur' },
                     { min: 2, max: 40, message: '长度在 2 到 40 个字符', trigger: 'blur' }
                 ],
-                company: [
+                company_id: [
                     { required: true, message: '请选择公司', trigger: 'change' }
                 ],
                 region: [

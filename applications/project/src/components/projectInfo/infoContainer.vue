@@ -16,14 +16,13 @@
 
       <el-button type="primary" @click="toFlow">Flow<i class="el-icon-caret-right el-icon--right"></i></el-button>
     </div>
-
+    <!-- <insightpage :allData="allData" /> -->
+  
     <div class="statistics">
       <div class="statistics-item" v-for="(item, index) in statisticsList" @click="toPath(item)" :key="index">
         <div class="White-background"></div>
-        <!-- 通过定位升级层级 -->
         <div class="statistics-item-up">
           <img class="projectInfoStatistics" :src="item.icon" alt="" style="width:60px;height:60px">
-          <!-- <svg-icon icon-class="projectInfoStatistics" class="projectInfoStatistics" style="width:60px;height:60px"/> -->
           <div class="statistics-project-info">
             <div class="statistics-item-label">
               {{ item.label }}
@@ -34,7 +33,6 @@
           </div>
         </div>
         <svg-icon icon-class="projectInfoRight" class="projectInfoRight" style="width:40px;height:40px"/>
-        <!-- <img :src="item.icon" alt="" style="width:40px;height:40px"> -->
       </div>
     </div>
 
@@ -45,11 +43,9 @@
         </span>
         <svg-icon icon-class="projectHomeSet" class="projectHomeSet" style="width:18px;height:18px" />
       </div>
-
       <div class="charts-item" id="d3Chart">
         <div class="chart-left">
           <span>按场景类型统计个数（个）</span>
-          <!-- <barChartVue /> -->
           <div id="bar"></div>
         </div>
 
@@ -61,6 +57,7 @@
         </div>
       </div>
     </div>
+
   </div>
 </template>
 
@@ -69,14 +66,24 @@ import jsCookie from 'js-cookie'
 import barChartVue from './charts/barChart.vue'
 import * as d3 from "d3";
 import { fetchProjectSceneStatistics } from '@/api/flow';
-
+import insightpage from '@/components/d3BaseChartFilter/insightpage.vue'
 export default {
   components: {
-    barChartVue
+    barChartVue,
+    insightpage
   },
   data() {
     return {
       projectInfo: {},
+      allData: {
+        data: [],
+        activeContent: {
+          policyName: 'bar',
+          index: 1,
+        },
+        initHeight: 500,
+        initWidth: 900,
+      },
       statisticsList: [
         {
           label:"数据集",
@@ -102,6 +109,9 @@ export default {
     this.getConnectors()
     const pieData = await fetchProjectSceneStatistics({ project: this.$route.params.id, statistics_name: 'scene_durations' })
     const barData = await fetchProjectSceneStatistics({ project: this.$route.params.id, statistics_name: 'scene_count' })
+    this.allData.data = barData.data.stat_data
+    this.allData.activeContent.x = 'scenes_name'
+    this.allData.activeContent.y = 'count_num'
     this.clearChart()
     this.getlist(barData)
     this.getPie(pieData)
@@ -160,15 +170,15 @@ export default {
         })
       
       // 添加文字
-      groups.append("text")
-        .attr("transform", function (d) {
-          //位置设在中心处
-          return "translate(" + arc_generator.centroid(d) + ")";
-        })
-        .attr("text-anchor", "middle")
-        .text(function (d, i) {
-          return d.data
-        })
+      // groups.append("text")
+      //   .attr("transform", function (d) {
+      //     //位置设在中心处
+      //     return "translate(" + arc_generator.centroid(d) + ")";
+      //   })
+      //   .attr("text-anchor", "middle")
+      //   .text(function (d, i) {
+      //     return d.data
+      //   })
       
       const tooltip = d3.select("#d3Chart")
 				.append("div")
@@ -353,11 +363,11 @@ export default {
     },
     toPath(item) {
       if (item.label == "数据集") {
-        this.$router.push(`/dataSet/dataSetList/${this.$route.params.id}`)
+        this.$router.push(`/project/dataSetList/${this.$route.params.id}`)
       } else if (item.label == "算法") {
-        this.$router.push(`/script/scriptList/${this.$route.params.id}`)
+        this.$router.push(`/project/scriptList/${this.$route.params.id}`)
       } else if (item.label == "连接器") {
-        this.$router.push(`/connector/connectorList/${this.$route.params.id}`)
+        this.$router.push(`/project/connectorList/${this.$route.params.id}`)
       }
     },
     getprojectInfo(){
@@ -368,7 +378,7 @@ export default {
       })
     },
     getDataSet() {
-      this.$api['findAll']('datasets', { project: this.$route.params.id }).then(res => {
+      this.$api['findAll']('datasets', { project: this.$route.params.id, "filter[created][min]":'2000-01-01 00:00:00' }).then(res => {
         this.statisticsList[0].Count = res.count
       })
     },

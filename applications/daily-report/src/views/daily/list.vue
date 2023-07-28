@@ -36,9 +36,17 @@ export default {
     getSearchInfo(e){
       this.searchInfo = e;
     },
-    openEditerDaily(e,row){
+    openEditerDaily(e,type,row){
       if(e){
         this.editerDailyProps.dialogVisible = true;
+        this.editerDailyProps.type = type;
+        if(type == 'write'){
+          this.editerDailyProps.title = '填写日报';
+        }else if(type == 'writeUp'){
+          this.editerDailyProps.title = '补填日报';
+        }else if(type == 'update'){
+          this.editerDailyProps.title = '编辑日报';
+        }
         this.editerDailyProps.row = row
       }
     },

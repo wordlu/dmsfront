@@ -113,7 +113,7 @@
         <template slot-scope="scope">
           <span v-if="scope.row.hasChildren && listType.name == 'dailyList'">
             <el-button @click="handleClick(scope.row)" type="text" size="small">查看</el-button>
-            <el-button type="text" size="small" @click="editer(scope.row)" :disabled="setReviewstatus(scope.row.reviewstatus).status == '已审核'?true:setReviewstatus(scope.row.reviewstatus).status == '审核不通过'?false:true">编辑</el-button>
+            <el-button type="text" size="small" @click="editer(scope.row,'update')" :disabled="setReviewstatus(scope.row.reviewstatus).status == '已审核'?true:setReviewstatus(scope.row.reviewstatus).status == '审核不通过'?false:true">编辑</el-button>
           </span>
           <span v-if="scope.row.hasChildren && listType.name == 'dailyReview'">
             <el-button @click="handleClick(scope.row)" type="text" size="small">查看</el-button>
@@ -197,9 +197,6 @@ export default {
     })
   },
   methods: {
-    // isNoPassNames(){
-
-    // },
     isEgo(row){
       let idx;
       let isNoPass = false
@@ -239,11 +236,10 @@ export default {
       }else{
         //不是审核人
         return {
-            isReviewers:false,
-            review:false
-          }
+          isReviewers:false,
+          review:false
+        }
       }
-      
     },
     arraySpanMethod({ row, column, rowIndex, columnIndex }) {
       if(row.summary){
@@ -469,8 +465,8 @@ export default {
     handleClick(row) {
       this.$emit('openReViewDaily',row)
     },
-    editer(row){
-      this.$emit('openEditerDaily',true,row)
+    editer(row,type){
+      this.$emit('openEditerDaily',true,type,row)
     },
     handleSizeChange(val) {
       this.options.limit = val
