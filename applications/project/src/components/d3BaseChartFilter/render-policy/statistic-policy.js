@@ -75,7 +75,7 @@ export default class PhBarChartPolicy extends policy{
           ],
           [
             {x: '1', y:'60', list: [{key: '轿车', value: 268, coordinate: [0, 3, 0, 4]}, {key:'卡车', value: '5', coordinate: [0, 3, 1, 4]},{key:'货车', value: 268, coordinate: [0, 3, 2, 4]}, {key:'自行车', value:'5', coordinate: [0, 3, 3, 4]}]},
-            {x: '2', y:'60', list: [{key: '自行车', value: 268, coordinate: [0, 1, 0, 2]}, {key:'货车', value: '5', coordinate: [0, 1, 1, 2]}]},
+            {x: '2', y:'60', list: [{key: '行人', value: 268, coordinate: [0, 1, 0, 3]}, {key:'货车', value: '5', coordinate: [0, 1, 1, 3]}, {key: '轿车', value: 268, coordinate: [0, 1, 2, 3]}]},
             {x: '3', y:'60', list: [{key: '轿车', value: 268, coordinate: [0, 2, 0, 2]}, {key:'行人', value: '5', coordinate: [0, 2, 1, 2]}]},
             {x: '4', y:'60', list: [{key: '轿车', value: 268, coordinate: [0, 3, 0, 4]}, {key:'卡车', value: '5', coordinate: [0, 3, 1, 4]},{key:'货车', value: 268, coordinate: [0, 3, 2, 4]}, {key:'自行车', value:'5', coordinate: [0, 3, 3, 4]}]},
             {x: '5', y:'60', list: [{key: '自行车', value: 268, coordinate: [0, 3, 0, 4]}, {key:'卡车', value: '5', coordinate: [0, 3, 1, 4]},{key:'货车', value: 268, coordinate: [0, 3, 2, 4]}, {key:'轿车', value:'5', coordinate: [0, 3, 3, 4]}]},
@@ -96,8 +96,8 @@ export default class PhBarChartPolicy extends policy{
             {x: '9', y:'50', list: [{key: '轿车', value: 268, coordinate: [1, 3, 0, 2]}, {key:'卡车', value: 444, coordinate: [1, 3, 1, 2]}]},
           ],
           [
-            {x: '1', y:'30', list: [{key: '轿车', value: 268, coordinate: [0, 0, 0, 2]}, {key:'卡车', value: '5', coordinate: [0, 0, 1, 2]}]},
-            {x: '2', y:'30', list: [{key: '货车', value: 268, coordinate: [0, 1, 0, 2]}, {key:'自行车', value: '5', coordinate: [0, 1, 1, 2]}]},
+            {x: '1', y:'30', list: [{key: '轿车', value: 268, coordinate: [0, 3, 0, 4]}, {key:'卡车', value: '5', coordinate: [0, 3, 1, 4]},{key:'货车', value: 268, coordinate: [0, 3, 2, 4]}, {key:'自行车', value:'5', coordinate: [0, 3, 3, 4]}]},
+            {x: '2', y:'30', list: [{key: '货车', value: 268, coordinate: [0, 1, 0, 2]}, {key:'卡车', value: '5', coordinate: [0, 1, 1, 2]}]},
             {x: '3', y:'30', list: [{key: '摩托车', value: 268, coordinate: [0, 2, 0, 2]}, {key:'自行车', value: '5', coordinate: [0, 2, 1, 2]}]},
             {x: '4', y:'30', list: [{key: '轿车', value: 268, coordinate: [0, 3, 0, 4]}, {key:'卡车', value: '5', coordinate: [0, 3, 1, 4]},{key:'货车', value: 268, coordinate: [0, 3, 2, 4]}, {key:'自行车', value:'5', coordinate: [0, 3, 3, 4]}]},
             {x: '5', y:'30', list: [{key: '轿车', value: 268, coordinate: [0, 3, 0, 4]}, {key:'卡车', value: '5', coordinate: [0, 3, 1, 4]},{key:'货车', value: 268, coordinate: [0, 3, 2, 4]}, {key:'自行车', value:'5', coordinate: [0, 3, 3, 4]}]},
@@ -245,7 +245,7 @@ export default class PhBarChartPolicy extends policy{
             .attr("width", xItemWidth)
             .attr("height", y.bandwidth())
             .style("stroke", "#E1E3EB")
-            .style("stroke-width", '0.4px');
+            .style("stroke-width", '4px');
 
         const cellItem = cell.selectAll(".cell-item")
             .data((function(d, i, v) {
@@ -273,7 +273,7 @@ export default class PhBarChartPolicy extends policy{
             })
             // .attr("class", "cell-item")
             .style("stroke", "#E1E3EB")
-            .style("stroke-width", '1px');
+            .style("stroke-width", '0.2px');
 
         cellItem.append("text")
             .attr("dy", ".32em")
@@ -283,7 +283,7 @@ export default class PhBarChartPolicy extends policy{
               return height / 2
             })
             .attr("text-anchor", "middle")
-            .style("fill",'black')
+            .style("fill",'#2D2F39')
             .text(function(d, i) { 
               return d.value
             });

@@ -170,9 +170,9 @@ export default class PhBarChartPolicy extends policy{
             .attr("height", i => yScale(0) - yScale(Y[i]))
             .attr("width", xScale.bandwidth())
 
-        // if (title) bar.append("title")
-        //     .text(title);
-        
+        if (title) bar.append("title")
+            .text(title);
+
         // const tooltip=d3.select(ele)
         //     .append("div")
         //     .attr("class","tooltip")

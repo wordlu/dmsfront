@@ -46,14 +46,16 @@ export default {
           iconClass:'/icon/default/数据集首页图标.svg',
           openlevel:false,
           isShow:false
-        },{
+        },
+        {
           name:"算法",
           path:`/project/scriptList/`,
           idType:'projectId',
           iconClass:'/icon/default/算法首页小图标.svg',
           openlevel:false,
           isShow:false
-        },{
+        },
+        {
           name:"流程",
           iconClass:'/icon/default/场景挖掘项目.svg',
           openlevel:true,
@@ -70,17 +72,19 @@ export default {
               idType:'flowId',
             }
           ]
-        },{
-          name:"场景库",
-          path:`/project/sceneLibList/`,
-          iconClass:'/icon/default/场景库首页.svg',
-          idType:'projectId',
-          openlevel:false,
-          isShow:false
-        },{
+        },
+        {
           name:"标签库",
           path:`/project/tagLibList/`,
           iconClass:'/icon/default/标签库图标.svg',
+          idType:'projectId',
+          openlevel:false,
+          isShow:false
+        },
+        {
+          name:"场景库",
+          path:`/project/sceneLibList/`,
+          iconClass:'/icon/default/场景库首页.svg',
           idType:'projectId',
           openlevel:false,
           isShow:false

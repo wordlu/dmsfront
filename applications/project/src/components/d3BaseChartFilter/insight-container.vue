@@ -19,8 +19,8 @@
                             <el-option
                               v-for="(item,index) in policyCandidate"
                               :key="index+'type'"
-                              :label="item"
-                              :value="item"
+                              :label="item.name"
+                              :value="item.value"
                             />
                           </el-select>
                         </el-form-item>
@@ -79,7 +79,48 @@ export default {
     },
     data: () => {
         return {
-            policyCandidate: ["statisticPolicy", "distributeTable", "bar", "pie", "stack", "scatterplot", "lines", "multiBar", 'gantt'],
+            policyCandidate: [
+                {
+                    "name": "统计图",
+                    "value": "statisticPolicy"
+                },
+                {
+                    "name": "分布图",
+                    "value": "distributeTable"
+                },
+                {
+                    "name": "甘特图",
+                    "value": "gantt"
+                },
+                {
+                    "name": "柱状图",
+                    "value": "bar"
+                },
+                {
+                    "name": "多列柱状图",
+                    "value": "multiBar"
+                },
+                {
+                    "name": "饼图",
+                    "value": "pie"
+                },
+                {
+                    "name": "环形饼图",
+                    "value": "arcPie"
+                },
+                {
+                    "name": "堆叠图",
+                    "value": "stack"
+                },
+                {
+                    "name": "折线图",
+                    "value": "lines"
+                },
+                {
+                    "name": "散点图",
+                    "value": "scatterplot"
+                }
+            ],
             YAxisArray: [],
             XAxisArray: [],
             draggingItem: null,

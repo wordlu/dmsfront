@@ -68,7 +68,9 @@ export default class PhPieChartPolicy extends policy{
         const strokeWidth = this.strokeWidth
         const strokeLinejoin = this.strokeLinejoin
         const padAngle = this.padAngle
-
+        const colorScale = d3.scaleOrdinal()
+        .domain(d3.range(data.length))
+        .range(d3.schemeSet3);
         const that = this
         const computeN = (x) => {
             return x[that.xProperty]
@@ -125,29 +127,29 @@ export default class PhPieChartPolicy extends policy{
             .selectAll("path")
             .data(arcs)
             .join("path")
-            .attr("fill", d => color(N[d.data]))
+            .attr("fill", d => colorScale(N[d.data]))
             .attr("d", arc)
             .append("title")
             .text(d => title(d.data));
 
-        svg.append("g")
-            .attr("font-family", "sans-serif")
-            .attr("font-size", 10)
-            .attr("text-anchor", "middle")
-            .selectAll("text")
-            .data(arcs)
-            .join("text")
-            .attr("transform", d => `translate(${arcLabel.centroid(d)})`)
-            .selectAll("tspan")
-            .data(d => {
-                const lines = `${title(d.data)}`.split(/\n/);
-                return (d.endAngle - d.startAngle) > 0.25 ? lines : lines.slice(0, 1);
-            })
-            .join("tspan")
-            .attr("x", 0)
-            .attr("y", (_, i) => `${i * 1.1}em`)
-            .attr("font-weight", (_, i) => i ? null : "bold")
-            .text(d => d);
+        // svg.append("g")
+        //     .attr("font-family", "sans-serif")
+        //     .attr("font-size", 10)
+        //     .attr("text-anchor", "middle")
+        //     .selectAll("text")
+        //     .data(arcs)
+        //     .join("text")
+        //     .attr("transform", d => `translate(${arcLabel.centroid(d)})`)
+        //     .selectAll("tspan")
+        //     .data(d => {
+        //         const lines = `${title(d.data)}`.split(/\n/);
+        //         return (d.endAngle - d.startAngle) > 0.25 ? lines : lines.slice(0, 1);
+        //     })
+        //     .join("tspan")
+        //     .attr("x", 0)
+        //     .attr("y", (_, i) => `${i * 1.1}em`)
+        //     .attr("font-weight", (_, i) => i ? null : "bold")
+        //     .text(d => d);
     }
 
     refreshSchema(ele) {

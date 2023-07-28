@@ -148,6 +148,146 @@ export default class PhStackChartPolicy extends policy{
           "count_num": 120,
           "zProperty": '测试4'
         },
+        {
+          "scenes_name": "前方无车",
+          "count_num": 45,
+          "zProperty": '测试1'
+        },
+        {
+          "scenes_name": "前方无车",
+          "count_num": 25,
+          "zProperty": '测试2'
+        },
+        {
+          "scenes_name": "前方无车",
+          "count_num": 230,
+          "zProperty": '测试3'
+        },
+        {
+          "scenes_name": "前方无车",
+          "count_num": 120,
+          "zProperty": '测试4'
+        },
+        {
+          "scenes_name": "物体横穿",
+          "count_num": 45,
+          "zProperty": '测试1'
+        },
+        {
+          "scenes_name": "物体横穿",
+          "count_num": 25,
+          "zProperty": '测试2'
+        },
+        {
+          "scenes_name": "物体横穿",
+          "count_num": 230,
+          "zProperty": '测试3'
+        },
+        {
+          "scenes_name": "物体横穿",
+          "count_num": 120,
+          "zProperty": '测试4'
+        },
+        {
+          "scenes_name": "主车转弯",
+          "count_num": 45,
+          "zProperty": '测试1'
+        },
+        {
+          "scenes_name": "主车转弯",
+          "count_num": 25,
+          "zProperty": '测试2'
+        },
+        {
+          "scenes_name": "主车转弯",
+          "count_num": 230,
+          "zProperty": '测试3'
+        },
+        {
+          "scenes_name": "主车转弯",
+          "count_num": 120,
+          "zProperty": '测试4'
+        },
+        {
+          "scenes_name": "主车转弯1",
+          "count_num": 45,
+          "zProperty": '测试1'
+        },
+        {
+          "scenes_name": "主车转弯1",
+          "count_num": 25,
+          "zProperty": '测试2'
+        },
+        {
+          "scenes_name": "主车转弯1",
+          "count_num": 230,
+          "zProperty": '测试3'
+        },
+        {
+          "scenes_name": "主车转弯1",
+          "count_num": 120,
+          "zProperty": '测试4'
+        },
+        {
+          "scenes_name": "主车转弯2",
+          "count_num": 45,
+          "zProperty": '测试1'
+        },
+        {
+          "scenes_name": "主车转弯2",
+          "count_num": 25,
+          "zProperty": '测试2'
+        },
+        {
+          "scenes_name": "主车转弯2",
+          "count_num": 230,
+          "zProperty": '测试3'
+        },
+        {
+          "scenes_name": "主车转弯2",
+          "count_num": 120,
+          "zProperty": '测试4'
+        },
+        {
+          "scenes_name": "主车转弯3",
+          "count_num": 45,
+          "zProperty": '测试1'
+        },
+        {
+          "scenes_name": "主车转弯3",
+          "count_num": 25,
+          "zProperty": '测试2'
+        },
+        {
+          "scenes_name": "主车转弯3",
+          "count_num": 230,
+          "zProperty": '测试3'
+        },
+        {
+          "scenes_name": "主车转弯3",
+          "count_num": 120,
+          "zProperty": '测试4'
+        },
+        {
+          "scenes_name": "主车转弯4",
+          "count_num": 45,
+          "zProperty": '测试1'
+        },
+        {
+          "scenes_name": "主车转弯4",
+          "count_num": 25,
+          "zProperty": '测试2'
+        },
+        {
+          "scenes_name": "主车转弯4",
+          "count_num": 230,
+          "zProperty": '测试3'
+        },
+        {
+          "scenes_name": "主车转弯4",
+          "count_num": 120,
+          "zProperty": '测试4'
+        },
     ]
         let title = this.title
         const marginTop = this.marginTop

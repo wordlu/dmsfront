@@ -32,6 +32,7 @@ import multiBarPolicy from "@/components/d3BaseChartFilter/render-policy/multi-c
 import ganttPolicy from "@/components/d3BaseChartFilter/render-policy/gantt-policy"
 import distributeTablePolicy from "@/components/d3BaseChartFilter/render-policy/distribute-table-policy"
 import statisticPolicy from "@/components/d3BaseChartFilter/render-policy/statistic-policy"
+import arcPiePolicy from "@/components/d3BaseChartFilter/render-policy/arc-pie-policy"
 // import { staticFilePath } from '@/config/envCd3BaseChartFilter/onfig'
 
 export default {
@@ -74,6 +75,11 @@ export default {
                   { xProperty: content.x, yProperty: content.y }
               )
               return policy
+          }
+          else if (content.policyName === "arcPie") {
+              return new arcPiePolicy(content.index,
+                  new PhHistogramDatasource(content.index, content.index, this.allData.data),
+                  { xProperty: content.x, yProperty: content.y })
           }
           else if (content.policyName === "pie") {
               return new PiePolicy(content.index,
