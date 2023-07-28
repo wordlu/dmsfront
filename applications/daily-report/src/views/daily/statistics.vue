@@ -24,7 +24,7 @@
           value-format="yyyy-MM-dd"
           :picker-options="pickerOptions">
         </el-date-picker> -->
-        
+
         <!-- <el-radio-group size="mini" v-model="tabPosition" style="margin-bottom: 30px;">
 
         <el-radio-group size="mini" v-model="tabPosition" style="margin-bottom: 30px;">
@@ -35,24 +35,59 @@
           <el-radio-button @click.native="defaultDate(183)" label="最近半年"></el-radio-button>
           <el-radio-button @click.native="defaultDate(365)" label="最近一年"></el-radio-button>
         </el-radio-group> -->
-        
+
 
         <div style="display: flex;">
           <label style="margin:0px 15px;line-height: 31px;" v-if="tabPositionPage == 'projectlead'">
             项目选择:
           </label>
+          <el-select v-model="project" @change="setprojectKey(project)" size="mini" v-if="tabPositionPage == 'projectlead'" filterable placeholder="请选择项目">
+            <el-option-group
+              label="进行中">
+              <el-option
+                v-for="item in projects.filter((item)=>{return item.status == '进行中'})"
+                :key="item.projectkey"
+                :label="item.name"
+                :value="item.name">
+              </el-option>
+            </el-option-group>
+            <el-option-group
+              label="延期">
+              <el-option
+                v-for="item in projects.filter((item)=>{return item.status == '延期'})"
+                :key="item.projectkey"
+                :label="item.name"
+                :value="item.name">
+              </el-option>
+            </el-option-group>
+            <el-option-group
+              label="暂停">
+              <el-option
+                v-for="item in projects.filter((item)=>{return item.status == '暂停'})"
+                :key="item.projectkey"
+                :label="item.name"
+                :value="item.name">
+              </el-option>
+            </el-option-group>
+            <el-option-group
+              label="已关闭">
+              <el-option
+                v-for="item in projects.filter((item)=>{return item.status == '已关闭'})"
+                :key="item.projectkey"
+                :label="item.name"
+                :value="item.name">
+              </el-option>
+            </el-option-group>
+
+
+
+
+          </el-select>
+
+
           <label style="margin:0px 15px;line-height: 31px;" v-if="tabPositionPage == 'department_leader'">
             部门选择:
           </label>
-          <el-select v-model="project" @change="setprojectKey(project)" size="mini" v-if="tabPositionPage == 'projectlead'" filterable placeholder="请选择项目">
-            <el-option
-              v-for="item in projects"
-              :key="item.projectkey"
-              :label="item.name"
-              :value="item.name">
-            </el-option>
-          </el-select>
-
           <el-select v-model="project" size="mini" v-if="tabPositionPage == 'department_leader'" filterable placeholder="请选择部门">
             <el-option
               v-for="item in projects"
