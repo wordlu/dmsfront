@@ -12,12 +12,12 @@
 export default {
   props:{
     statisticsData:Array,
-    type:String,
     activeProject:String,
-    title:String
+    title:String,
+    updated:Number
   },
   watch:{
-    statisticsData: {
+    updated: {
       handler: function (val) {
         this.statisticsData.sort(function(a, b){return b.totaltime - a.totaltime});
         this.setData(true) 
@@ -54,6 +54,7 @@ export default {
       this.svgWidth = $('#workloadbar').width();
       this.statisticsData.sort(function(a, b){return b.totaltime - a.totaltime});
       this.setData()
+      console.log(this.title,'title')
     })
   },
   methods:{
@@ -137,7 +138,6 @@ export default {
       }else{
         this.draw()
       }
-      
     },
     draw(){
       let self = this
@@ -156,23 +156,23 @@ export default {
       this.setBar(this.svg,this.d3,this.projectsList,this.xScale,this.yScale);
       this.setLegend(this.svg,this.d3)
 
-      this.svg.call(
-        this.d3.zoom()
-          .translateExtent([[0,0], [Infinity, 300]])
-          .scaleExtent([1,1])
-          .on('zoom',zoomed)
-      )
+      // this.svg.call(
+      //   this.d3.zoom()
+      //     .translateExtent([[0,0], [Infinity, 300]])
+      //     .scaleExtent([1,1])
+      //     .on('zoom',zoomed)
+      // )
 
-      function zoomed({transform}){
-        const scaledX = transform.rescaleX(self.xScale);
-        self.xAxis.scale(scaledX);
-        d3.select(this).select('.r-xAxis').call(self.xAxis);
+      // function zoomed({transform}){
+      //   const scaledX = transform.rescaleX(self.xScale);
+      //   self.xAxis.scale(scaledX);
+      //   d3.select(this).select('.r-xAxis').call(self.xAxis);
 
-        let rects = svg.selectAll("rect");
-        rects.attr("transform",transform)
-        let barText = svg.selectAll(".row-text");
-        barText.attr("transform",transform)
-      }
+      //   let rects = svg.selectAll("rect");
+      //   rects.attr("transform",transform)
+      //   let barText = svg.selectAll(".row-text");
+      //   barText.attr("transform",transform)
+      // }
     },
     updateDraw(){
       
@@ -336,12 +336,13 @@ export default {
       }
     },
     setLegend(svg,d3){
+      let self = this
       let title = svg.append('g');
       title.append('text')
         .attr('class', 'title-label')
         .attr("dy", 13)
         .style("text-anchor", "start")
-        .text(this.activeProject?this.activeProject+this.title:'不同项目的工作量投入统计图(工作类型)')
+        .text(self.title)
         .attr('fill', "Black")
         .attr('font-size', '18')
         .attr('font-weight', '580')

@@ -227,7 +227,6 @@ export default {
       }else{
         this.projects = e
         this.project = this.projects[0]
-        this.setCookie('getProjects_departments',e , 7);
       }
     },
     defaultDate(day){

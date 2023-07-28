@@ -2,12 +2,16 @@
   <div id="project-chart">
     <div style="display: flex;">
       <pieChart chartId="dep-pie" :pieData="pieData" :legend="legend" :activeProject="activeProject" :projectKey="projectKey" :title="'各部门投入工作量'" v-if="showWorkType" />
-      <pieChart chartId="date-pie" :pieData="Workinghours.pieData" :legend="Workinghours.legend" :projectKey="projectKey" :activeProject="activeProject" :title="'正常-加班工时对比'" v-if="showWorkType" />
+      <pieChart chartId="date-pie" :pieData="Workinghours.pieData" :legend="Workinghours.legend" :projectKey="projectKey" :activeProject="activeProject" :title="'正常-加班工时对比  负荷率' + ((Workinghours.pieData[0]+Workinghours.pieData[1]) / Workinghours.pieData[0]).toFixed(2)" v-if="showWorkType" />
       <el-card class="box-card" >
       <div class="table">
+        <div style="color: red;font-size: 18px;">
+          加班排名
+        </div>
         <el-table
           :data="labelData"
           stripe
+          :cell-style="rowStyle"
           height="300"
           style="width: 100%">
           <el-table-column
@@ -37,7 +41,7 @@
     </el-card>
     </div>
     <div>
-      <workloadbar :statisticsData="linedatas" :type="'project'" :activeProject="activeProject" title="123456789" v-if="showWorkType2"/>
+      <workloadbar :updated="updated" :statisticsData="linedatas" :type="'project'" :activeProject="activeProject" :title="'人员投入明细'" v-if="showWorkType2"/>
     </div>
   </div>
 </template>
@@ -70,7 +74,8 @@ export default {
         pieData:[],
         legend:[],
       },
-      labelData:[]
+      labelData:[],
+      updated:0
     }
   },
   watch:{
@@ -92,14 +97,29 @@ export default {
     this.getStatisicsInfo()
   },
   methods:{
+    rowStyle({row, column, rowIndex, columnIndex}){
+      if(rowIndex == 0){
+        console.log('进来了')
+        return 'background:#F56C6C'
+      }else if(rowIndex == 1){
+        return 'background:#E6A23C'
+      }else if(rowIndex == 2){
+        return 'background:#409EFF'
+      }
+    },
     getStatisicsInfo(){
+      this.search.projectkey = this.projectKey
       func_report_statistics(this.search).then(res=>{
         this.statisticsData = res.data
-        res.data.forEach(item => {
-          if(item[this.activeProject]){
-            this.labelData = item[this.activeProject]
+        for(let i=0;i<res.data.length;i++){
+          if(res.data[i][this.activeProject]){
+            let labelData = JSON.parse(JSON.stringify(res.data[i][this.activeProject]))
+            this.labelData = labelData.sort(function(a, b){
+              console.log(a, b)
+              return b.sumovertime - a.sumovertime});
+            console.log(this.labelData,'this.labelData')
           }
-        });
+        }
         this.projects = []
         for(let i=0;i<this.statisticsData.length;i++){
           
@@ -107,7 +127,6 @@ export default {
             this.projects.push(key)
           }
         }
-        // this.$emit('setProjects')
         if(this.activeProject){
           for(let i=0;i<this.statisticsData.length;i++){
             for(let key in this.statisticsData[i]){
@@ -117,9 +136,12 @@ export default {
             }
           }
         }
-        this.showWorkType2 = true
+        if(res.data){
+          this.showWorkType2 = true
+        } 
+        this.updated ++
       })
-      this.search.projectkey = this.projectKey
+      // this.search.projectkey = this.projectKey
       func_report_compute(this.search).then(res =>{
         this.datas = res.data
         this.pieData = []

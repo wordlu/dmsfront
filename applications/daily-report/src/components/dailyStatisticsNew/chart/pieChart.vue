@@ -112,7 +112,7 @@ export default {
         .attr('class', 'title-label')
         .attr("dy", 13)
         .style("text-anchor", "start")
-        .text(this.activeProject+this.title)
+        .text(this.title)
         .attr('fill', "Black")
         .attr('font-size', '18')
         .attr('font-weight', '580')

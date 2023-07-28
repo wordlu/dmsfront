@@ -2,12 +2,16 @@
   <div id="department">
     <div v-if="showWorkType" style="display: flex;">
       <pieChart chartId="dep-pie" :pieData="pieData" :legend="legend" :activeProject="activeProject" :projectKey="projectKey" :title="'各项目投入工作量'" v-if="showWorkType" />
-      <pieChart chartId="date-pie" :pieData="Workinghours.pieData" :legend="Workinghours.legend" :projectKey="projectKey" :activeProject="activeProject" :title="'正常-加班工时对比'" v-if="showWorkType" />
+      <pieChart chartId="date-pie" :pieData="Workinghours.pieData" :legend="Workinghours.legend" :projectKey="projectKey" :activeProject="activeProject" :title="'正常-加班工时对比 负荷率' + ((Workinghours.pieData[0]+Workinghours.pieData[1]) / Workinghours.pieData[0]).toFixed(2)" v-if="showWorkType" />
       <el-card class="box-card" >
         <div class="table">
+          <div style="color: red;font-size: 18px;">
+            加班排名
+          </div>
           <el-table
             :data="labelData"
             stripe
+            :cell-style="rowStyle"
             height="300"
             style="width: 100%">
             <el-table-column
@@ -35,11 +39,9 @@
           </el-table>
         </div>
       </el-card>
-      
-      
     </div>
     <div>
-      <workloadbar :statisticsData="linedatas" :type="'project'" :activeProject="activeProject" title="123456789" v-if="showWorkType2"/>
+      <workloadbar :statisticsData="linedatas" :type="'project'" :activeProject="activeProject" :title="'项目投入明细'" v-if="showWorkType2"/>
     </div>
   </div>
 </template>
@@ -138,6 +140,16 @@ export default {
     this.getStatisicsInfo()
   },
   methods:{
+    rowStyle({row, column, rowIndex, columnIndex}){
+      if(rowIndex == 0){
+        console.log('进来了')
+        return 'background:#F56C6C'
+      }else if(rowIndex == 1){
+        return 'background:#E6A23C'
+      }else if(rowIndex == 2){
+        return 'background:#409EFF'
+      }
+    },
     setLegendArr(arr){
       this.legendArr = arr;
     },

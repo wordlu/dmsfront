@@ -2,7 +2,7 @@
   <div :id="chartId" class="pieChart2">
     <el-card class="box-card" style="height: 100%;">
       <span style="font-size:18px">
-        {{title}}
+        研发中心项目总投入
       </span>
       <div :class="chartId"></div>
       <div class="legends">
