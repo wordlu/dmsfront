@@ -7,15 +7,9 @@
       :before-close="handleClose">
       <span>
         <el-form :model="ruleForm" :rules="rules" size="mini" ref="ruleForm" label-width="100px" class="demo-ruleForm">
-          <el-form-item label="项目名称" prop="pre_sale_names">
-            <el-input v-model="ruleForm.pre_sale_names"></el-input>
-          </el-form-item>
-          <el-form-item label="项目编号" prop="project_number">
-            <el-input v-model="ruleForm.project_number"></el-input>
-          </el-form-item>
-          <el-form-item label="项目经理" prop="project_number">
-            <el-select v-model="ruleForm.manager" placeholder="请选择项目经理">
-              <el-option v-for="(item,index) in managers" :key="index" :label="item.account" :value="item.account"></el-option>
+          <el-form-item label="项目名称" prop="target_project_id">
+            <el-select v-model="ruleForm.target_project_id" placeholder="请选择项目">
+              <el-option v-for="(item,index) in projects" :key="index" :label="item.name" :value="item.id"></el-option>
             </el-select>
           </el-form-item>
         </el-form>
@@ -42,28 +36,28 @@ export default {
     return {
       loading:false,
       ruleForm: {
-        pre_sale_names: '',
-        project_number: '',
-        manager:''
+        project_id: null,
+        target_project_id: null
       },
       rules: {
-        pre_sale_names: [
-          { required: true, message: '请输入项目名称', trigger: 'blur' }
-        ],
-        project_number: [
-          { required: true, message: '请输入项目编号', trigger: 'blur' }
-        ],
-        manager: [
-          { required: true, message: '请选择项目经理', trigger: 'change' }
+        target_project_id: [
+          { required: true, message: '请选择项目', trigger: 'change' }
         ],
       },
-      managers:[]
+      managers:[],
+      projects:[]
     };
   },
   created(){
     this.getAllManager()
+    this.getList()
   },
   methods: {
+    getList(){
+      this.$api['findAll']('projects',{level:1}).then(res=>{
+        this.projects = res.data
+      })
+    },
     getAllManager(){
       this.$api['findAll']('users',{
         role:'项目经理'
