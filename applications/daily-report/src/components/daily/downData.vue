@@ -22,11 +22,6 @@
           <label style="width: 80px;display: inline-block;text-align: right;">部门：</label>
           <el-select v-model="department" size="mini" filterable placeholder="请选择">
             <el-option v-for="(value,key) in this.$store.getters.func_reviewers_info.departments" :value="key">{{key}}</el-option>
-
-            <!-- <el-option value="数据解决方案">数据解决方案</el-option>
-            <el-option value="场端智能感知解决方案">场端智能感知解决方案</el-option>
-            <el-option value="车端智能感知解决方案">车端智能感知解决方案</el-option>
-            <el-option value="售前部门">售前部门</el-option> -->
           </el-select>
         </div>
         <div style="margin-bottom: 10px;">
@@ -124,18 +119,9 @@ export default {
   },
   mounted () {
     console.log(this.downDataProps,'downDataProps');
-    // this.departmentsList = this.getCookie('getProjects_departments');
-
-    // this.getDepartmentsList()
     console.log(this.departmentsList);
   },
   methods: {
-    // getDepartmentsList(){
-    //   console.log('k');
-    //   for (let key in this.$store.getters.func_reviewers_info.departments) {
-    //     console.log(key,'kkk'); // 'key1', 'key2', 'key3'
-    //   }
-    // },
     getCookie(name) {
       const cookieName = encodeURIComponent(name) + '=';
       const cookieArray = document.cookie.split(';');

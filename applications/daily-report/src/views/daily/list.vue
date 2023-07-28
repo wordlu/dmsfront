@@ -12,9 +12,7 @@
         <!-- 鼠标悬浮时显示 tooltip 的触发元素 -->
         <span  style="margin-left: 10px;">您有{{not_write.length}}条日报需要补填</span>
       </el-tooltip>
-
         <span>
-          <!-- <el-button v-for="item in not_write.slice(1,6)" type="danger" size="mini" icon="el-icon-edit-outline" @click="triggerChildFunction(item)" plain>补填 {{item}}</el-button> -->
         </span>
       </div>
       <searchFrom  ref="childRef" @setSearchInfo="getSearchInfo" @openEditerDaily="openEditerDaily" :listType="{name:'dailyList'}" :not_writeList="not_write"/>
