@@ -16,8 +16,8 @@
 
       <el-button type="primary" @click="toFlow">Flow<i class="el-icon-caret-right el-icon--right"></i></el-button>
     </div>
-    <insightpage :allData="allData" />
-<!--   
+    <!-- <insightpage :allData="allData" /> -->
+  
     <div class="statistics">
       <div class="statistics-item" v-for="(item, index) in statisticsList" @click="toPath(item)" :key="index">
         <div class="White-background"></div>
@@ -56,7 +56,7 @@
           </div>
         </div>
       </div>
-    </div> -->
+    </div>
 
   </div>
 </template>
