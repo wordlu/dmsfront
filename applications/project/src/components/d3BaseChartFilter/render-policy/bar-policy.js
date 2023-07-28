@@ -10,7 +10,7 @@ export default class PhBarChartPolicy extends policy{
         this.marginLeft = 40        // the left margin, in pixels
         this.width = 640            // the outer width of the chart, in pixels
         this.height = 400           // the outer height of the chart, in pixels
-        this.xPadding = 0.1         // amount of x-range to reserve to separate bars
+        this.xPadding = 0.4         // amount of x-range to reserve to separate bars
         this.yFormat = ",f"           // a format specifier string for the y-axis
 
         this.xDomain = []           // an array of (ordinal) x-values
