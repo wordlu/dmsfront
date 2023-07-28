@@ -62,8 +62,9 @@
         <el-table-column
           prop="projectkey"
           label="项目"
+          align="center"
           style="padding: 0;"
-          min-width="180">
+          width="180">
           <template slot-scope="scope">
           <span v-if="scope.row.account">
             <span>
@@ -101,11 +102,12 @@
         <el-table-column
           prop="worktype"
           label="工时类型"
-          min-width="150">
+          width="150">
         </el-table-column>
         <el-table-column
           prop="normaltime"
           label="工时"
+          align="center"
           min-width="140">
           <template slot-scope="scope">
             <span v-if="!scope.row.hasChildren">
