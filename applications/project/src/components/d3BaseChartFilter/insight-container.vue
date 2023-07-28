@@ -116,6 +116,10 @@ export default {
                     "name": "折线图",
                     "value": "lines"
                 },
+                // {
+                //     "name": "遮罩折线图",
+                //     "value": "shadeLines"
+                // },
                 {
                     "name": "散点图",
                     "value": "scatterplot"

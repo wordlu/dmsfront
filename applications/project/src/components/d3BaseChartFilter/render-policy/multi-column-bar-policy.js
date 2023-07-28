@@ -6,12 +6,12 @@ export default class PhBarChartPolicy extends policy{
         super(id, datasource)
         this.title = undefined
         this.marginTop = 20         // the top margin, in pixels
-        this.marginRight = 0        // the right margin, in pixels
+        this.marginRight = 20        // the right margin, in pixels
         this.marginBottom = 30      // the bottom margin, in pixels
         this.marginLeft = 40        // the left margin, in pixels
         this.width = 640            // the outer width of the chart, in pixels
         this.height = 400           // the outer height of the chart, in pixels
-        this.xPadding = 0.1         // amount of x-range to reserve to separate bars
+        this.xPadding = 0.3        // amount of x-range to reserve to separate bars
         this.yFormat = ",f"           // a format specifier string for the y-axis
 
         this.xDomain = []           // an array of (ordinal) x-values
@@ -66,7 +66,7 @@ export default class PhBarChartPolicy extends policy{
         data = [
           {
             "scenes_name": "物体车切出",
-            "count_num": 800,
+            "count_num": 300,
             "zProperty": 100,
             "aaa": 101,
             "bbb": 101,
@@ -74,7 +74,7 @@ export default class PhBarChartPolicy extends policy{
           },
           {
             "scenes_name": "物体车切出1",
-            "count_num": 700,
+            "count_num": 400,
             "zProperty": 200,
             "bbb": 101,
             "ccc": 101,
@@ -105,7 +105,8 @@ export default class PhBarChartPolicy extends policy{
             "aaa": 50
           },
         ]
-        const bColor = ['#4385F4', '#34A853', '#FBBC05', '#E94335', '#01ACC2', '#AAACC2']
+        // const bColor = ['#4385F4', '#34A853', '#FBBC05', '#E94335', '#01ACC2', '#AAACC2']
+        const bColor = ['#FFC999', '#FC9F3A', '#FC870A', '#F70', '#CC5F00']
         let title = this.title
         const marginTop = this.marginTop
         const marginRight = this.marginRight
@@ -198,17 +199,15 @@ export default class PhBarChartPolicy extends policy{
         svg.append("g")
             .attr("transform", `translate(${marginLeft},0)`)
             .call(yAxis)
-            // .call(g => g.select(".domain").remove())
             .call(g => g.selectAll(".tick line").clone()
                 .attr("x2", width - marginLeft - marginRight)
                 .attr("stroke-opacity", 0.1))
-            // .call(g => g.selectAll(".tick text")
-            //     .text(d => d))
             .call(g => g.append("text")
                 .attr("x", -marginLeft)
                 .attr("y", 10)
                 .attr("fill", "currentColor")
                 .attr("text-anchor", "start")
+                .style("color", "#8D91A5")
                 .text(yLabel));
         // X轴       
         svg.append("g")
@@ -228,18 +227,11 @@ export default class PhBarChartPolicy extends policy{
           .append('rect')
           .attr('class', 'rectTool')
           .style('fill', (d, i) => bColor[i])
-          // .attr(
-          //   'x',
-          //   (g, i) => xScale(g[0]) + xScale.bandwidth() / 2 - 4 + (xScale.bandwidth() / items[0].length + 3) * g[3]
-          // )
-          // .attr('y', (g) => yScale(g[1]))
           .attr("x", (g, i) => {
-            // bandwidth(): Returns the width of each band.
-            const val =  xScale(g[0]) + xScale.bandwidth() / 2 - 4 + (xScale.bandwidth() / items[0].length + 3) * g[3] - marginLeft - 20
+            const val =  xScale(g[0]) + xScale.bandwidth() / 2 - (xScale.bandwidth() / items[0].length / 2) + (xScale.bandwidth() / items[0].length + 3) * g[3] - marginLeft - marginRight
             return val
           })
           .attr('y', (g) => {
-            
             return yScale(g[1])
           })
           .attr('width', xScale.bandwidth() / items[0].length)

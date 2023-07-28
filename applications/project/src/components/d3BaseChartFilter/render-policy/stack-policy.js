@@ -89,6 +89,16 @@ export default class PhStackChartPolicy extends policy{
           "zProperty": '测试4'
         },
         {
+          "scenes_name": "物体车切出",
+          "count_num": 20,
+          "zProperty": '测试5'
+        },
+        {
+          "scenes_name": "物体车切出",
+          "count_num": 20,
+          "zProperty": '测试6'
+        },
+        {
           "scenes_name": "主车减速",
           "count_num": 60,
           "zProperty": '测试1'
@@ -125,28 +135,28 @@ export default class PhStackChartPolicy extends policy{
         },
         {
           "scenes_name": "物体车切入",
-          "count_num": 239,
+          "count_num": 67,
           "zProperty": '测试4'
         },
+        // {
+        //   "scenes_name": "主车跟随前车",
+        //   "count_num": 45,
+        //   "zProperty": '测试1'
+        // },
+        // {
+        //   "scenes_name": "主车跟随前车",
+        //   "count_num": 25,
+        //   "zProperty": '测试2'
+        // },
+        // {
+        //   "scenes_name": "主车跟随前车",
+        //   "count_num": 23,
+        //   "zProperty": '测试3'
+        // },
         {
           "scenes_name": "主车跟随前车",
-          "count_num": 45,
-          "zProperty": '测试1'
-        },
-        {
-          "scenes_name": "主车跟随前车",
-          "count_num": 25,
-          "zProperty": '测试2'
-        },
-        {
-          "scenes_name": "主车跟随前车",
-          "count_num": 230,
-          "zProperty": '测试3'
-        },
-        {
-          "scenes_name": "主车跟随前车",
-          "count_num": 120,
-          "zProperty": '测试4'
+          "count_num": 300,
+          "zProperty": '测试5'
         },
         {
           "scenes_name": "前方无车",
@@ -175,37 +185,37 @@ export default class PhStackChartPolicy extends policy{
         },
         {
           "scenes_name": "物体横穿",
-          "count_num": 25,
+          "count_num": 24,
           "zProperty": '测试2'
         },
         {
           "scenes_name": "物体横穿",
-          "count_num": 230,
+          "count_num": 34,
           "zProperty": '测试3'
         },
         {
           "scenes_name": "物体横穿",
-          "count_num": 120,
+          "count_num": 54,
           "zProperty": '测试4'
         },
         {
           "scenes_name": "主车转弯",
-          "count_num": 45,
+          "count_num": 56,
           "zProperty": '测试1'
         },
         {
           "scenes_name": "主车转弯",
-          "count_num": 25,
+          "count_num": 234,
           "zProperty": '测试2'
         },
         {
           "scenes_name": "主车转弯",
-          "count_num": 230,
+          "count_num": 45,
           "zProperty": '测试3'
         },
         {
           "scenes_name": "主车转弯",
-          "count_num": 120,
+          "count_num": 24,
           "zProperty": '测试4'
         },
         {
@@ -215,78 +225,23 @@ export default class PhStackChartPolicy extends policy{
         },
         {
           "scenes_name": "主车转弯1",
-          "count_num": 25,
+          "count_num": 34,
           "zProperty": '测试2'
         },
         {
           "scenes_name": "主车转弯1",
-          "count_num": 230,
+          "count_num": 34,
           "zProperty": '测试3'
         },
         {
           "scenes_name": "主车转弯1",
-          "count_num": 120,
+          "count_num": 12,
           "zProperty": '测试4'
         },
         {
-          "scenes_name": "主车转弯2",
-          "count_num": 45,
-          "zProperty": '测试1'
-        },
-        {
-          "scenes_name": "主车转弯2",
-          "count_num": 25,
-          "zProperty": '测试2'
-        },
-        {
-          "scenes_name": "主车转弯2",
-          "count_num": 230,
-          "zProperty": '测试3'
-        },
-        {
-          "scenes_name": "主车转弯2",
-          "count_num": 120,
-          "zProperty": '测试4'
-        },
-        {
-          "scenes_name": "主车转弯3",
-          "count_num": 45,
-          "zProperty": '测试1'
-        },
-        {
-          "scenes_name": "主车转弯3",
-          "count_num": 25,
-          "zProperty": '测试2'
-        },
-        {
-          "scenes_name": "主车转弯3",
-          "count_num": 230,
-          "zProperty": '测试3'
-        },
-        {
-          "scenes_name": "主车转弯3",
-          "count_num": 120,
-          "zProperty": '测试4'
-        },
-        {
-          "scenes_name": "主车转弯4",
-          "count_num": 45,
-          "zProperty": '测试1'
-        },
-        {
-          "scenes_name": "主车转弯4",
-          "count_num": 25,
-          "zProperty": '测试2'
-        },
-        {
-          "scenes_name": "主车转弯4",
-          "count_num": 230,
-          "zProperty": '测试3'
-        },
-        {
-          "scenes_name": "主车转弯4",
-          "count_num": 120,
-          "zProperty": '测试4'
+          "scenes_name": "主车转弯1",
+          "count_num": 12,
+          "zProperty": '测试5'
         },
     ]
         let title = this.title
@@ -365,9 +320,10 @@ export default class PhStackChartPolicy extends policy{
         const xScale = d3.scaleBand(xDomain, xRange).paddingInner(xPadding);
         const yScale = yType(yDomain, yRange);
         // const color = d3.scaleOrdinal(zDomain, d3.schemeSpectral[zDomain.size]);
+        const colorArray = ['#FFA581', '#FEC929', '#44CB4A', '#619CDF', '#6C54FF', '#BD4DB9']
         const color = d3.scaleOrdinal()
             .domain(d3.range(zDomain.size))
-            .range(d3.schemeSet3);
+            .range(colorArray);
         const xAxis = d3.axisBottom(xScale).tickSizeOuter(0);
         const yAxis = d3.axisLeft(yScale).ticks(height / 60, yFormat);
 
@@ -407,11 +363,15 @@ export default class PhStackChartPolicy extends policy{
             .selectAll("g")
             .data(series)
             .join("g")
-            .attr("fill", ([{i}]) => color(Z[i]))
+            .attr("fill", ([{i}]) => {
+              return color(Z[i])
+            })
             .selectAll("rect")
             .data(d => d)
             .join("rect")
-            .attr("x", ({i}) => xScale(X[i]))
+            .attr("x", ({i}) => {
+              return xScale(X[i]) + xScale.bandwidth() / 4
+            })
             .attr("y", ([y1, y2]) => {
                 if (isNaN(y1)) {
                     return yScale(y2)
@@ -429,7 +389,7 @@ export default class PhStackChartPolicy extends policy{
                     return Math.abs(yScale(y1) - yScale(y2))
                 }
             })
-            .attr("width", xScale.bandwidth());
+            .attr("width", xScale.bandwidth() / 2);
 
         if (title) bar.append("title")
             .text(({i}) => title(i));

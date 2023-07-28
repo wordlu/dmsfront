@@ -33,7 +33,7 @@ import ganttPolicy from "@/components/d3BaseChartFilter/render-policy/gantt-poli
 import distributeTablePolicy from "@/components/d3BaseChartFilter/render-policy/distribute-table-policy"
 import statisticPolicy from "@/components/d3BaseChartFilter/render-policy/statistic-policy"
 import arcPiePolicy from "@/components/d3BaseChartFilter/render-policy/arc-pie-policy"
-// import { staticFilePath } from '@/config/envCd3BaseChartFilter/onfig'
+import shadeLinesPolicy from "@/components/d3BaseChartFilter/render-policy/shade-lines-policy"
 
 export default {
   props: {
@@ -98,6 +98,12 @@ export default {
           }
           else if (content.policyName === "lines") {
               return new LinesPolicy(content.index,
+                  new PhHistogramDatasource(content.index, content.index, this.allData.data),
+                  {xProperty: content.x, yProperty: content.y})
+
+          }
+          else if (content.policyName === "shadeLines") {
+              return new shadeLinesPolicy(content.index,
                   new PhHistogramDatasource(content.index, content.index, this.allData.data),
                   {xProperty: content.x, yProperty: content.y})
 

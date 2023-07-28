@@ -6,7 +6,7 @@ export default class PhBarChartPolicy extends policy{
         this.title = undefined
         this.marginTop = 40         // the top margin, in pixels
         this.marginRight = 40        // the right margin, in pixels
-        this.marginBottom = 30      // the bottom margin, in pixels
+        this.marginBottom = 40      // the bottom margin, in pixels
         this.marginLeft = 40        // the left margin, in pixels
         this.width = 640            // the outer width of the chart, in pixels
         this.height = 400           // the outer height of the chart, in pixels
@@ -62,8 +62,6 @@ export default class PhBarChartPolicy extends policy{
 
     render (d3, data, ele) {
         ele.style = `width:auto`
-        const labelsData =['', '货车', '轿车', '卡车', '行人', '摩托车'];
-
         data = [
           [
             {x: '货车', y:'货车', value: 0.69},
@@ -101,6 +99,9 @@ export default class PhBarChartPolicy extends policy{
             {x: '摩托车', y:'摩托车', value: 0.69}
           ],
         ]
+        const labelsData = data[0].map(it => it.y)
+        labelsData.unshift("")
+        const legned = ["正确"]
 
         const numrows = data.length;
         const numcols = data[0].length;
@@ -183,7 +184,9 @@ export default class PhBarChartPolicy extends policy{
 	          .attr("transform", "translate(" + (marginLeft+marginRight)  + "," + marginTop + ")");
         
         var background = svg.append("rect")
-            .style("stroke-width", "2px")
+            // .style("stroke-width", "2px")
+            // .style("stroke", "#F3F4F7")
+            .style("fill", "#fff")
             .attr("width", width)
             .attr("height", height);
 
@@ -193,7 +196,7 @@ export default class PhBarChartPolicy extends policy{
       
         var y = d3.scaleBand()
             .domain(d3.range(numrows))
-            .rangeRound([0, height - marginTop]);
+            .rangeRound([0, height - marginTop - marginBottom]);
 
         var row = svg.selectAll(".row")
             .data(data)
@@ -217,7 +220,10 @@ export default class PhBarChartPolicy extends policy{
             .attr("x", x.bandwidth() / 2)
             .attr("y", y.bandwidth() / 2)
             .attr("text-anchor", "middle")
-            .style("fill",'black')
+            .style("fill",(d, x, y) => {
+              if (d.x === d.y) return '#ffffff'
+              return '#000000'
+            })
             .text(function(d, i) { return d.value; });
         
         row.selectAll(".cell")
@@ -231,7 +237,6 @@ export default class PhBarChartPolicy extends policy{
         
         const labels = svg.append('g')
             .attr('class', "labels");
-        
 
         //X轴
         const columnLabels = labels.selectAll(".column-label")
@@ -278,6 +283,27 @@ export default class PhBarChartPolicy extends policy{
             .attr("dy", ".32em")
             .attr("text-anchor", "middle")
             .text(function(d, i) { return d; });
+
+
+        const legneds = labels.selectAll(".legned")
+            .data(legned)
+            .enter().append("g")
+            .attr("class", "legned")
+            .attr("transform", function(d, i) { return "translate(" + 0  + "," + (y.bandwidth() * (data.length)) + ")"; });
+
+        legneds.append('circle')
+            .attr('r', 7)
+            .attr('cy', (v, i) => { return i*20+5 })
+            .attr("fill", "#50BBAE")
+            .attr("transform", function(d, i) { return "translate(" + ((x.bandwidth() * (labelsData.length - 1) - marginLeft) / 2 - marginLeft - d.length * 9)  + "," + 14 + ")"; });
+        
+        legneds.append("text")
+            .attr("x", (d, i) => {
+              return (x.bandwidth() * (labelsData.length - 1) - marginLeft) / 2 - marginLeft
+            })
+            .attr("y", marginBottom / 2)
+            .attr("dy", ".32em")
+            .text(function(d, i) { return d; })
     }
 
     refreshSchema(ele) {
