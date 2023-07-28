@@ -89,7 +89,7 @@ export default {
                     "value": "distributeTable"
                 },
                 {
-                    "name": "甘特图",
+                    "name": "分段统计图",
                     "value": "gantt"
                 },
                 {

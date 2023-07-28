@@ -110,12 +110,12 @@ export default class PhBarChartPolicy extends policy{
         ]
 
         const colorArray = {
-          "轿车": '#FFA581',
-          "货车": '#FEC929',
-          "卡车": '#44CB4A',
-          "行人": '#619CDF',
-          "摩托车": '#6C54FF',
-          "自行车": '#BD4DB9',
+          "轿车": 'rgba(255, 165, 129, 0.8)',
+          "货车": 'rgba(254, 201, 41, 0.8)',
+          "卡车": 'rgba(68, 203, 74, 0.8)',
+          "行人": 'rgba(97, 156, 223, 0.8)',
+          "摩托车": 'rgba(108, 84, 255, 0.8)',
+          "自行车": 'rgba(189, 77, 185, 0.8)',
         }
 
         const numrows = data.length;
@@ -244,8 +244,9 @@ export default class PhBarChartPolicy extends policy{
         cell.append('rect')    
             .attr("width", xItemWidth)
             .attr("height", y.bandwidth())
+            .style("fill", '#fff')
             .style("stroke", "#E1E3EB")
-            .style("stroke-width", '4px');
+            .style("stroke-width", '3px');
 
         const cellItem = cell.selectAll(".cell-item")
             .data((function(d, i, v) {
