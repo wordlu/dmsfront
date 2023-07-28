@@ -44,7 +44,7 @@
       </el-card>
     </div>
     <div>
-      <workloadbar :statisticsData="linedatas" :type="'project'" :activeProject="activeProject" :title="'项目投入明细 (人/时)'" v-if="showWorkType2"/>
+      <workloadbar :updated="updated" :statisticsData="linedatas" :type="'project'" :activeProject="activeProject" :title="'项目投入明细 (人/时)'" v-if="showWorkType2"/>
     </div>
   </div>
 </template>
@@ -78,7 +78,8 @@ export default {
         pieData:[],
         legend:[],
       },
-      labelData:[]
+      labelData:[],
+      updated:0
     }
   },
   watch:{
@@ -138,6 +139,8 @@ export default {
 
         this.showWorkType = true
       })
+      this.updated ++
+      this.loading = false;
     }
   },
   created(){
@@ -180,7 +183,6 @@ export default {
           }
         }
         this.showWorkType2 = true
-        this.loading = false;
       })
     }
   }

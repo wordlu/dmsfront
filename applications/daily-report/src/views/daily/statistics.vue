@@ -168,15 +168,10 @@ export default {
   watch:{
     tabPositionPage(newV){
       if(newV == 'projectlead'){
-        
-        // this.activeProject =''
         this.getProjects()
-        console.log(this.projects,'执行这里了')
-        this.projectKey = this.projects[0].projectkey
-        this.project = this.projects[0].name
       }
-      
-      this.project = ''
+      this.project = this.projects[0].name
+      this.projectKey = this.projects[0].projectkey
       this.search.stat_type = newV
     }
   },
