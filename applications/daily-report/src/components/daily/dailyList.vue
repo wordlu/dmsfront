@@ -63,7 +63,7 @@
           prop="projectkey"
           label="项目"
           style="padding: 0;"
-          width="180">
+          min-width="180">
           <template slot-scope="scope">
           <span v-if="scope.row.account">
             <span>
@@ -84,14 +84,14 @@
             <!-- <el-tag v-for="(item,index) in scope.row.projects" :key="index" style="margin-right: 3px;" :type="filterName(item) == '售前项目'?'warning':''">{{filterName(item)}}</el-tag> -->
           </span>
           <span v-else>
-            <el-tag :type="filerProject(filterName(scope.row.projectkey))?'warning':''">{{ filterName(scope.row.projectkey)}}</el-tag> 
+            <el-tag :type="filerProject(filterName(scope.row.projectkey))?'warning':''">{{ filterName(scope.row.projectkey)}}</el-tag>
           </span>
         </template>
         </el-table-column>
         <el-table-column
           prop="worktype"
           label="任务"
-          width="180">
+          min-width="180">
           <template slot-scope="scope">
           <span v-if="!scope.row.hasChildren">
             {{ scope.row.summary }}
@@ -101,12 +101,12 @@
         <el-table-column
           prop="worktype"
           label="工时类型"
-          width="150">
+          min-width="150">
         </el-table-column>
         <el-table-column
           prop="normaltime"
           label="工时"
-          width="140">
+          min-width="140">
           <template slot-scope="scope">
             <span v-if="!scope.row.hasChildren">
               <el-tag type="success" style="margin-bottom: 2px;">正常工时：{{ scope.row.normaltime }} 小时</el-tag>
@@ -143,7 +143,8 @@
         fixed="right"
         align="center"
         label="操作"
-        width="200">
+        width="200"
+        >
         <template slot-scope="scope">
           <span v-if="scope.row.hasChildren && listType.name == 'dailyList'">
             <el-button @click="handleClick(scope.row)" type="text" size="small">查看</el-button>
