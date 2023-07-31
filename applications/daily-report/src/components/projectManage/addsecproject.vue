@@ -16,8 +16,8 @@
               <el-option v-for="(item,index) in sources" :key="index" :label="item" :value="item"></el-option>
             </el-select>
           </el-form-item>
-          <el-form-item label="所属部门" prop="department">
-            <el-select v-model="ruleForm.department" placeholder="请选择部门">
+          <el-form-item label="所属部门" prop="chancedepartment">
+            <el-select v-model="ruleForm.chancedepartment" placeholder="请选择部门">
               <el-option v-for="(item,index) in departments" :key="index" :label="item" :value="item"></el-option>
             </el-select>
           </el-form-item>
@@ -84,7 +84,8 @@ export default {
         manager: null, // 项目经理
         status: null, // 项目状态(进行中、暂停、已关闭）
         dates:[],
-        level:2
+        level:2,
+        chancedepartment:''
       },
       rules: {
         name: [
@@ -93,7 +94,7 @@ export default {
         source: [
           { required: true, message: '请选择项目来源', trigger: 'change' }
         ],
-        department: [
+        chancedepartment: [
           { required: true, message: '请选择部门', trigger: 'change' }
         ],
         projecttype: [
@@ -109,7 +110,8 @@ export default {
       sources:[
         '研发中心','新业务部','数据业务部'
       ],
-      departments:['售前部门'],
+      // departments:['售前部门'],
+      departments:['数据解决方案', '场端智能感知解决方案', '车端智能感知解决方案', '售前部门'],
       projecttypes:[
         '售前'
       ],
@@ -165,7 +167,8 @@ export default {
         projecttype: this.addProjectProps.row.projecttype,
         manager: this.addProjectProps.row.manager,
         status: this.addProjectProps.row.status,
-        level:2
+        level:2,
+        chancedepartment:this.addProjectProps.row.chancedepartment,
       }
 
       if(this.addProjectProps.row.startdate){
@@ -201,7 +204,8 @@ export default {
             manager: this.ruleForm.manager,
             status: this.ruleForm.status,
             level:2,
-            shortname: this.ruleForm.name
+            shortname: this.ruleForm.name,
+            chancedepartment:this.ruleForm.chancedepartment,
           }
 
           if(this.addProjectProps.type == 'add'){
