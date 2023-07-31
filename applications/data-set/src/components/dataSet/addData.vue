@@ -296,6 +296,8 @@ export default {
           console.log(this.ruleForm,'this.ruleForm')
           if (this.connectorObj.connecttype=='本地') {
             this.ruleForm.prefix = this.ruleForm.prefix.replace(this.connectorObj.params.path, '')
+          } else if(this.connectorObj.connecttype=='对象存储'){
+            this.ruleForm.prefix = this.ruleForm.prefix.charAt(0) == "/" ? this.ruleForm.prefix.substring(1) : this.ruleForm.prefix;  // 兼容s3不需要/开头
           }
           console.log(this.ruleForm,'this.ruleForm')
           this.$api['addItem']('datasets',this.ruleForm).then(res=>{
