@@ -164,7 +164,7 @@ export default {
             export_json_to_excel({
               header:Object.keys(res.meta.excel_header[0]),
               data:this.formatJson(Object.keys(res.meta.excel_header[0]),data),
-              filename:this.downDataProps.type == 'project'?`${options.projectkey} 项目日志`:`日志 ${this.value2[0]} 至 ${this.value2[1]}`
+              filename:this.downDataProps.type == 'project'?`${options.projectkey} 部门日报`:`日报 ${this.value2[0]} 至 ${this.value2[1]}`
             })
           })
         }).catch(()=>{
@@ -192,7 +192,7 @@ export default {
           export_json_to_excel({
             header:Object.keys(res.meta.excel_header[0]),
             data:this.formatJson(Object.keys(res.meta.excel_header[0]),data),
-            filename:this.downDataProps.type == 'project'?`${options.projectkey} 项目日志`:`日志 ${this.value2[0]} 至 ${this.value2[1]}`
+            filename:this.downDataProps.type == 'project'?`${options.projectkey} 项目日报`:`日报 ${this.value2[0]} 至 ${this.value2[1]}`
           })
         })
       }).catch(()=>{
