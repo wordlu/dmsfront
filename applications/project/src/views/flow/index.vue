@@ -38,7 +38,8 @@ export default {
       dagName:null,
       execution:'',
       isUnmount:false,
-      switchClick: true
+      switchClick: true,
+      nodeDatasetArray: []
     }
   },
   created() {
@@ -48,7 +49,6 @@ export default {
   methods: {
     async getClickNode(info,node){
       if (node.type === 'inputCustom') {
-        console.log(node.id,'node-id')
         this.clickNodeId = node.id
         this.showDataSet = true
       }
@@ -62,23 +62,34 @@ export default {
     },
     // 选择数据集弹窗点击取消/确定
     setDataSet(isSave, dataSet) {
-      if (!isSave) { // 取消
-        this.showDataSet = false;
-      } else {
+      if (isSave) {
         this.clickDataSetName = dataSet.name;
         this.clickDataSetId = dataSet.id;
-        this.showDataSet = false;
+        //当前节点已经选过ds
+        if (this.nodeDatasetArray.filter(it => it.clickNodeId === this.clickNodeId)[0]) {
+          this.nodeDatasetArray = this.nodeDatasetArray.filter(it => it.clickNodeId !== this.clickNodeId)
+        }
+        this.nodeDatasetArray.push({
+          clickNodeId: this.clickNodeId,
+          clickDataSetName: this.clickDataSetName,
+          clickDataSetId: this.clickDataSetId
+        })
       }
+      this.showDataSet = false;
     },
     // 点击运行,更新算法参数
     updateParams(params) {
       this.switchClick = false
+      const input_node_datasets_array = this.nodeDatasetArray.map(it => {
+        return {'node': it.clickNodeId, 'dataset': it.clickDataSetId}
+      })
       if(this.clickDataSetId){
         const postData = {
           flow: this.flowId,
           owner: jsCookie.get('account'),
           parameters: params,
-          input_node_datasets: [{'node': this.clickNodeId, 'dataset': this.clickDataSetId}]
+          // input_node_datasets: [{'node': this.clickNodeId, 'dataset': this.clickDataSetId}]
+          input_node_datasets: input_node_datasets_array
         }
         updateFlowExecute(postData).then(res => {
           this.runResult = res.data.attributes || {}

@@ -90,7 +90,8 @@ const querySearch = (queryString, cb) => {
     limit:200,
     fuzzyMatch:[
       'name',queryString
-    ]
+    ],
+    "filter[created][min]": "2000-01-01 00:00:00",
   };
 
   proxy.$api['findAll']('datasets',params).then(res=>{
