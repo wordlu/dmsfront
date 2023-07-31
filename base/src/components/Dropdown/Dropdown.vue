@@ -23,9 +23,9 @@
     </div>
   </div>
 </template>
-
 <script>
 import jsCookie from 'js-cookie'
+import $dmsApi from '@/jsonapi/dms'
 
 export default {
   data(){
@@ -81,18 +81,33 @@ export default {
           openlevel:false,
           isShow:false
         },
-        {
-          name:"场景库",
-          path:`/project/sceneLibList/`,
-          iconClass:'/icon/default/场景库首页.svg',
-          idType:'projectId',
-          openlevel:false,
-          isShow:false
-        }
+        // {
+        //   name:"场景库",
+        //   path:`/project/sceneLibList/`,
+        //   iconClass:'/icon/default/场景库首页.svg',
+        //   idType:'projectId',
+        //   openlevel:false,
+        //   isShow:false
+        // }
       ],
       isShow:false,
       l2Hsow:false
     }
+  },
+  mounted() {
+    $dmsApi.query('applications', { project: this.$route.params.id }).then(res => {
+      const data = res.data[0] ? res.data[0]["attributes"] : {}
+      if (data.name) {
+        this.dropdownList.push({
+          "name": data.name,
+          "path": data.path,
+          "iconClass": data.iconclass,
+          "idType": data.idtype,
+          "openlevel": data.openlevel,
+          "isShow": data.isshow
+        })
+      }
+    })
   },
   methods:{
     mousemoveDropdown(e){
