@@ -1,7 +1,7 @@
 <template>
   <div id="addProject">
     <el-dialog
-      :title="addProjectProps.type == 'edit'?'编辑售前项目':'新建售前项目'"
+      :title="addProjectProps.type == 'edit'?'编辑售前项目':'新建售前机会'"
       :visible.sync="addProjectProps.dialogVisible"
       width="550px"
       v-dialogDrag
@@ -174,7 +174,7 @@ export default {
     }
 
     this.getManager()
-    
+
   },
   methods: {
     getManager(){
@@ -194,7 +194,7 @@ export default {
           let options = {
             name: this.ruleForm.name,
             startdate: this.ruleForm.dates[0],
-            enddate: this.ruleForm.dates[1], 
+            enddate: this.ruleForm.dates[1],
             source: this.ruleForm.source,
             department: this.ruleForm.department,
             projecttype: this.ruleForm.projecttype,

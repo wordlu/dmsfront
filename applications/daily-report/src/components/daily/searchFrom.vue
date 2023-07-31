@@ -25,6 +25,17 @@
           </el-select>
         </span>
         <span class="from-item">
+        <b>用户名称：</b>
+        <el-select v-model="searchs.account" filterable placeholder="请选择" size="mini">
+          <el-option
+            v-for="item in members"
+            :key="item"
+            :label="item"
+            :value="item">
+          </el-option>
+        </el-select>
+      </span>
+        <span class="from-item">
           <b>审核状态：</b>
           <el-select v-model="searchs.status" placeholder="请选择" size="mini">
             <el-option
