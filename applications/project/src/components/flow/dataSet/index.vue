@@ -89,7 +89,8 @@ function getList() {
     limit: 10,
     offset: (curPage.value - 1) * 10,
     project: jsCookie.get('projectId'),
-    sort:'-created'
+    sort:'-created',
+    "filter[created][min]":'2000-01-01 00:00:00'
   }
   if (selIcons.value.length > 0) {
     query.tags = selIcons.value.join(',')
