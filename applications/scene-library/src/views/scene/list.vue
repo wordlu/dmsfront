@@ -58,6 +58,8 @@ import { ref , onMounted , getCurrentInstance } from 'vue';
 import tagsVue from '@/components/tags/tags.vue'
 import filterTagsVue from '@/components/tags/filterTags.vue'
 import dataSetTable from '@/components/scenelib/table.vue'
+import jsCookie from 'js-cookie'
+
 const { proxy } = getCurrentInstance()
 
 const search = ref({
@@ -91,6 +93,7 @@ const querySearch = (queryString, cb) => {
     fuzzyMatch:[
       'name',queryString
     ],
+    project: jsCookie.get('projectId'),
     "filter[created][min]": "2000-01-01 00:00:00",
   };
 
