@@ -30,7 +30,7 @@
         </span>
         <span class="from-item">
           <el-button @click="search" type="success" icon="el-icon-search" size="mini">搜索</el-button>
-          <el-button icon="el-icon-plus" @click="addProject" size="mini" type="primary">新建售前项目</el-button>
+          <el-button icon="el-icon-plus" @click="addProject" size="mini" type="primary">新建售前机会</el-button>
         </span>
       </div>
       <div class="projectList">
@@ -185,7 +185,7 @@ export default {
           delete this.options[key]
         }
       }
-      
+
       if(this.options.name && this.options.name !== ''){
         this.options.fuzzyMatch = [
           'name',this.options.name
@@ -237,7 +237,7 @@ export default {
         this.$message({
           type: 'info',
           message: '已取消删除'
-        });          
+        });
       });
     },
     reList(){
