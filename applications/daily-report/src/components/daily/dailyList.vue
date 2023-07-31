@@ -85,7 +85,7 @@
             <!-- <el-tag v-for="(item,index) in scope.row.projects" :key="index" style="margin-right: 3px;" :type="filterName(item) == '售前项目'?'warning':''">{{filterName(item)}}</el-tag> -->
           </span>
           <span v-else>
-            <el-tag :type="filerProject(filterName(scope.row.projectkey))?'warning':''">{{ filterName(scope.row.projectkey)}}</el-tag>
+            <el-tag :type="scope.row.projectkey == '售前项目'?'warning':''">{{ scope.row.projectkey == '售前项目'?scope.row.secprojectname:filterName(scope.row.projectkey)}}</el-tag>
           </span>
         </template>
         </el-table-column>
@@ -576,16 +576,23 @@ export default {
         self.total = res.count;
         for(let i=0;i<list.length;i++){
           list[i].hasChildren = true;
-          await this.$api['findAll'](`tasks`,{
-            report:list[i].id
-          }).then(res=>{
-            list[i].children = res.data
-          })
+          let relationships = list[i].relationships.tasks.data;
+          list[i].children = this.setChildren(relationships,res.included);
         }
         self.tableData = list;
-
         self.loading = false;
       })
+    },
+    setChildren(relationships,included){
+      let arr = []
+      for(let i=0;i<relationships.length;i++){
+        for(let j=0;j<included.length;j++){
+          if(relationships[i].id == included[j].id){
+            arr.push(included[j])
+          }
+        }
+      }
+      return arr;
     },
     load(tree, treeNode, resolve) {
       this.$api['findAll'](`tasks`,{

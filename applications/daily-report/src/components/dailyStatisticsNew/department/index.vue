@@ -44,7 +44,7 @@
       </el-card>
     </div>
     <div>
-      <workloadbar :updated="updated" :statisticsData="linedatas" :type="'project'" :activeProject="activeProject" :title="'项目投入明细 (人/时)'" v-if="showWorkType2"/>
+      <workloadbar :updated="updated" :statisticsData="linedatas" :type="'project'" :activeProject="activeProject" :title="'项目投入明细 (总时长)'" v-if="showWorkType2"/>
     </div>
   </div>
 </template>
