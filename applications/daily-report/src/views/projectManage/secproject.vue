@@ -70,8 +70,9 @@
             label="项目来源"
             width="120">
           </el-table-column>
+          <!-- 所属部门修改了一个字段 -->
           <el-table-column
-            prop="department"
+            prop="chancedepartment"
             label="所属部门"
             width="150">
           </el-table-column>
