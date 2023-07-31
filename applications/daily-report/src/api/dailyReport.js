@@ -71,6 +71,15 @@ export function func_report_department_export(params){
   })
 }
 
+// 售前项目导出 `/api/func_report_presale_export/?project_name=&start_date=&end_date=
+export function func_report_presale_export(params){
+  return request({
+    url: `/api/func_report_presale_export/`,
+    method: 'GET',
+    params
+  })
+}
+
 export function func_users_import(data){
   return request({
     url: `/api/func_users_import/`,
@@ -114,3 +123,6 @@ export function func_report_unwrite(params){
     params
   })
 }
+
+
+

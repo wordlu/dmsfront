@@ -99,6 +99,8 @@
 
           <div v-if="tabPositionPage == 'projectlead'">
             <el-button @click="downData('project')" style="margin-left: 10px;" size="mini" type="primary">项目数据导出<i class="el-icon-download el-icon--right"></i></el-button>
+            <!-- 售前项目导出 -->
+            <el-button @click="downData('pre')" style="margin-left: 10px;" size="mini" type="primary">售前项目数据导出<i class="el-icon-download el-icon--right"></i></el-button>
           </div>
 
           <div v-if="tabPositionPage == 'department_leader'">

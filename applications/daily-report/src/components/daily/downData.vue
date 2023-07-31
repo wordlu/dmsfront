@@ -7,11 +7,28 @@
       v-dialogDrag
       :before-close="handleClose">
       <span>
+        <!-- 项目 -->
         <div style="margin-bottom: 10px;" v-if="downDataProps.type == 'project'">
           <label style="width: 80px;display: inline-block;text-align: right;">项目：</label>
           <el-select v-model="project" size="mini" filterable placeholder="请选择">
             <el-option
-              v-for="item in func_reviewers_info.projects"
+              v-for="item in func_reviewers_info.projects.filter((item)=>{return item.level == 1})"
+              :key="item.projectkey"
+              :label="item.name"
+              :value="item.projectkey">
+            </el-option>
+          </el-select>
+        </div>
+        <!-- 售前项目  projects.filter((item)=>{return item.level == 2}-->
+        <div style="margin-bottom: 10px;" v-if="downDataProps.type == 'pre'">
+          <label style="width: 80px;display: inline-block;text-align: right;">项目：</label>
+          <el-select v-model="project" size="mini" filterable placeholder="请选择">
+            <el-option
+              label="全部"
+              value="">
+            </el-option>
+            <el-option
+              v-for="item in func_reviewers_info.projects.filter((item)=>{return item.level == 2})"
               :key="item.projectkey"
               :label="item.name"
               :value="item.projectkey">
@@ -51,7 +68,7 @@
 </template>
 
 <script>
-import { func_report_export,func_report_department_export,func_reviewers} from '@/api/dailyReport'
+import { func_report_export,func_report_department_export,func_report_presale_export,func_reviewers} from '@/api/dailyReport'
 const { export_json_to_excel } = require('@/excel/Export2Excel');
 export default {
   props:{
@@ -93,7 +110,7 @@ export default {
         }]
       },
       value2:[],
-      project:null,
+      project:'',
       department:'数据解决方案',
       // departmentsList:['数据解决方案', '场端智能感知解决方案', '车端智能感知解决方案', '售前部门'],
       departmentsList:[{nme:'数据解决方案'},{nme:'场端智能感知解决方案'},{nme:'车端智能感知解决方案'},{nme:'售前部门'}],
@@ -109,9 +126,10 @@ export default {
   },
   created(){
     console.log('this.$store.getters.func_reviewers_info ',this.$store.getters.func_reviewers_info );
+    if (this.downDataProps.type == 'project') {
+      this.project = this.func_reviewers_info.projects[0].projectkey
+    }
 
-
-    this.project = this.func_reviewers_info.projects[0].projectkey
     if(this.downDataProps.type !== 'project'){
       this.defaultDate(30)
     }
@@ -155,6 +173,38 @@ export default {
         func_report_department_export(options).then(res=>{
           this.loading = false
           console.log(res,'func_report_department_export');
+
+          require.ensure([],() => {
+            let data = [];
+            for(let i=0;i<res.data.length;i++){
+              data.push(res.data[i].attributes)
+            }
+            export_json_to_excel({
+              header:Object.keys(res.meta.excel_header[0]),
+              data:this.formatJson(Object.keys(res.meta.excel_header[0]),data),
+              filename:this.downDataProps.type == 'project'?`${options.projectkey} 部门日报`:`日报 ${this.value2[0]} 至 ${this.value2[1]}`
+            })
+          })
+        }).catch(()=>{
+          this.$message({
+            message: '导出失败，请重新导出',
+            type: 'warning'
+          });
+          this.loading = false
+        }).finally(()=>{
+          console.log('finally');
+        })
+
+        return
+      }else if (this.downDataProps.type =='pre') {
+
+        options.project_name = this.project
+
+
+        //售前导出
+        func_report_presale_export(options).then(res=>{
+          this.loading = false
+          console.log(res,'func_report_presale_export');
 
           require.ensure([],() => {
             let data = [];
