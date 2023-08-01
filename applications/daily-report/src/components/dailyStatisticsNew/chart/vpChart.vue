@@ -2,7 +2,7 @@
   <div :id="chartId" class="pieChart2">
     <el-card class="box-card" style="height: 100%;">
       <span style="font-size:18px;margin-bottom: 30px;">
-        研发中心项目总投入 (人/天)
+        {{title}}
       </span>
       <div class="chart-box">
         <div :class="chartId"></div>
@@ -47,7 +47,8 @@ export default {
   },
   created(){
     this.d3 = this.$d3;
-    let color = this.d3.schemePaired;
+    let colors = ['#C7EDCC' ,'#FFFFFF' ,'#FAF9DE' ,'#FFF2E2' ,'#FDE6E0','#E3EDCD','#DCE2F1','#E9EBFE','#EAEAEF','#B7E8BD','#CCE8CF']
+    let color = [...this.d3.schemePaired, ...colors];
     for(let i=0;i<this.legend.length;i++){
       if(this.legend[i].lable == '正常工时'){
         this.$set(this.legend[i],'color',this.color[0])
@@ -68,7 +69,8 @@ export default {
     draw(){
       this.d3 = this.$d3;
       let self = this;
-      let color = this.d3.schemePaired;
+      let colors  = ['#C7EDCC' ,'#FFFFFF' ,'#FAF9DE' ,'#FFF2E2' ,'#FDE6E0','#E3EDCD','#DCE2F1','#E9EBFE','#EAEAEF','#B7E8BD','#CCE8CF']
+      let color = [...this.d3.schemePaired, ...colors];
       for(let i=0;i<this.legend.length;i++){
         // this.$set(this.legend[i],'color',color[i])
       }
@@ -81,7 +83,7 @@ export default {
       // 绘制图形
       // 为了根据转换后的piedata绘图，还需要一样工具：生成器
       // 弧生成器
-      let outerRadius = 180;
+      let outerRadius = 100;
       let innerRadius = 0;
       let arc = this.d3.arc()//弧生成器；
         .innerRadius(innerRadius)//设置内半径
@@ -91,7 +93,7 @@ export default {
         .data(piedata)
         .enter()
         .append('g')
-        .attr("transform", "translate(250,300)");
+        .attr("transform", "translate(200,200)");
       // 接下来给每个g添加path
       arcs.append('path')
         .attr('fill', function (d, i) {
@@ -147,8 +149,27 @@ export default {
 
         arcs.append('line')
           .attr('stroke', 'black')
-          .attr('x1', function(d){ return arc.centroid(d)[0] * 2; })
-          .attr('y1', function(d){ return arc.centroid(d)[1] * 2; })
+          .attr('x1', function(d){ 
+            var percent = Number(d.value) / self.d3.sum(piedata, function(d){
+              return d.data;
+            }) * 100;
+            if(percent > 1){
+              return arc.centroid(d)[0] * 2; 
+            }else{
+              return 0
+            }
+          })
+          .attr('y1', function(d){ 
+            var percent = Number(d.value) / self.d3.sum(piedata, function(d){
+              return d.data;
+            }) * 100;
+
+            if(percent > 1){
+              return arc.centroid(d)[1] * 2; 
+            }else{
+              return 0
+            }
+          })
           .attr('x2', function(d, i){
             var percent = Number(d.value) / self.d3.sum(piedata, function(d){
               return d.data;
@@ -217,27 +238,19 @@ export default {
 
 <style lang="scss">
 .pieChart2{
-
-  width: 100%;
-  height: 100%;
-  // height: 340px;
+  width: 50%;
   box-sizing: border-box;
   margin-right: 5px;
   .legends{
     width: 200px;
-    height: 500px;
+    height: 400px;
     overflow: auto;
-    margin-left: 30px;
-    display: flex;
-    flex-wrap: wrap;
-    
+    margin-left: 10px;
   }
-
   .legends-item{
       display: flex;
-      height: 20px;
       margin-right: 8px;
-      margin-bottom: 3px;
+      margin-bottom: 10px;
       .colorBox{
         width: 25px;
         height: 15px;
@@ -246,20 +259,22 @@ export default {
     }
 
   .chart-box{
+    width: 100%;
     display: flex;
     align-items: center;
+    justify-content: space-between;
   }
 
   .el-card__body{
     height: 100%;
   }
   .dep-pie{
-    width: 650px;
-    height: 570px;
+    width: 400px;
+    height: 400px;
   }
   svg{
-    width: 650px;
-    height: 550px;
+    width: 400px;
+    height: 400px;
   }
   .el-card__body{
     display: flex;

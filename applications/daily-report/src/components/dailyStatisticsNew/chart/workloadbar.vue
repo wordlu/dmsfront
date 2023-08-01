@@ -139,12 +139,9 @@ export default {
       }
     },
     draw(){
-      let self = this
       this.d3 = this.$d3;
-      let d3 = this.d3
       //初始化画板
       this.svg = this.d3.select(".workloadbar").append('svg')
-      let svg = this.svg
 
       this.projectsList = []
       this.rangeX = []

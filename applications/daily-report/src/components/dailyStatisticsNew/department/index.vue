@@ -149,7 +149,6 @@ export default {
   methods:{
     rowStyle({row, column, rowIndex, columnIndex}){
       if(rowIndex == 0){
-        console.log('进来了')
         return 'background:#F56C6C'
       }else if(rowIndex == 1){
         return 'background:#E6A23C'
