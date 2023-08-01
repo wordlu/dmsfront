@@ -58,6 +58,8 @@
       <div>
         <span class="from-item" v-if="listType.name == 'dailyList'">
           <el-button type="primary" size="mini" icon="el-icon-edit" @click="openEditerDaily('write')" plain>填 写 日 报</el-button>
+          <!-- 日报导入 -->
+          <el-button type="primary" size="mini" icon="el-icon-upload" @click="updateFile()" plain>日 报 导 入</el-button>
           <!-- 补填 -->
           <el-button v-for="item in not_writeList.slice(0,1)" type="danger" size="mini" icon="el-icon-edit-outline" @click="openEditerDaily('writeUp');setCookie('Fill_in_date', item, 7);" plain>
             <span style="font-family:monospace;">  补填 {{item}}</span>
@@ -77,19 +79,26 @@
         </span>
       </div>
     </div>
+    <uploadFileVue :uploadFileProps="uploadFileProps" @reList="reList" v-if="uploadFileProps.dialogVisible"/>
   </div>
 </template>
 
 <script>
 import Cookies from 'js-cookie'
-
+import uploadFileVue from '@/components/projectManage/uploadFile2.vue'
 export default {
+  components:{
+    uploadFileVue
+  },
   props:{
     listType:Object,
     not_writeList:Array,
   },
   data(){
     return {
+      uploadFileProps:{
+        dialogVisible:false
+      },
       pickerOptions: {
         disabledDate(time) {
           return time.getTime() > Date.now();
@@ -208,6 +217,15 @@ export default {
     })
   },
   methods:{
+    reList(){
+      // this.getList()
+      //
+      this.searchList()
+
+    },
+    updateFile(){
+      this.uploadFileProps.dialogVisible = true;
+    },
     setCookie(name, value, days) {
       let expires = '';
       if (days) {
