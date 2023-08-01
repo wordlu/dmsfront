@@ -2,6 +2,7 @@ import { createRouter, createWebHistory } from 'vue-router'
 import layout from '@/layout/index.vue'
 import kpiManageList from '@/views/scene/list.vue'
 import kpiManageInfo from '@/views/scene/Info.vue'
+import kpiManageStatisticInfo from '@/views/scene/statisticsInfo.vue'
 const routerHistory = createWebHistory()
 
 const routes = [
@@ -21,7 +22,7 @@ const routes = [
       },{
         path: 'kpiManageInfo/:id',
         name: 'kpiManageInfo',
-        component: kpiManageInfo
+        component: kpiManageStatisticInfo
       },
     ]
   },

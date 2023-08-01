@@ -14,13 +14,13 @@
       <template #dropdown>
         <el-dropdown-menu>
           <div class="more-icon-area">
-            <div class="item" v-for="(item,index) in getMoreIcons(icons)" :key="index" effect="dark" :content="item.name" placement="top">
+            <el-tooltip class="item" v-for="(item,index) in getMoreIcons(icons)" :key="index" effect="dark" :content="item.name" placement="top">
               <span :class="`icon-item ${item.show?'icon-item-show':''}`" :style="{'background':'#F56C6C'}">
                 <span class="icon-item-Clearday" @click="clickTag(item,index)" >
                   <img :src="'/'+item.pattern" alt="" style="width:32px;height:32px">
                 </span>
               </span>
-            </div> 
+            </el-tooltip> 
           </div>
                      
         </el-dropdown-menu>
@@ -35,7 +35,8 @@
 export default {
   props:{
     icons:Array,
-    hasClear:Boolean
+    hasClear:Boolean,
+    arrangeNumber: Number
   },
   components: { More, MoreFilled },
   data(){
@@ -51,11 +52,11 @@ export default {
   },
   methods:{
     getMoreIcons(icons) {
-      return icons.slice(6, icons.length+1)
+      return icons.slice(this.arrangeNumber, icons.length+1)
     },
     getArrangeIcons(icons) {
-      if (icons.length > 6) {
-        return icons.slice(0, 6)
+      if (icons.length > this.arrangeNumber) {
+        return icons.slice(0, this.arrangeNumber)
       }
       return icons
     },

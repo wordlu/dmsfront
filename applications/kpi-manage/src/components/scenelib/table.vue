@@ -33,7 +33,7 @@
         <template #default="scope">
           <span>{{ formatter(scope.row.startdate, "yyyy-MM-dd hh:mm:ss") }} - {{ formatter(scope.row.enddate, "yyyy-MM-dd hh:mm:ss") }}</span>
           <div class="tags-area">
-            <tagsNew :icons="filterTagsArray(scope.row.datasettags)" :hasClear="false" />
+            <tagsNew :icons="filterTagsArray(scope.row.datasettags)" :hasClear="false" :arrangeNumber="6"/>
           </div>
         </template>
       </el-table-column>
@@ -43,7 +43,7 @@
         <template #default="scope">
           <span>{{ formatter(scope.row.startdate, "yyyy-MM-dd hh:mm:ss") }} - {{ formatter(scope.row.enddate, "yyyy-MM-dd hh:mm:ss") }}</span>
           <div class="tags-area">
-            <tagsNew :icons="filterTagsArray(scope.row.datasettags)" :hasClear="false" />
+            <tagsNew :icons="filterTagsArray(scope.row.datasettags)" :hasClear="false" :arrangeNumber="6"/>
           </div>
         </template>
       </el-table-column>
@@ -66,8 +66,8 @@
               </span>
               <template #dropdown>
                 <el-dropdown-menu>
-                  <!-- <el-dropdown-item :command="{label:'场景详情',id:scope.row.id}" :icon="MoreFilled">场景详情</el-dropdown-item> -->
-                  <el-dropdown-item :icon="MoreFilled">统计分析</el-dropdown-item>
+                  <!-- <el-dropdown-item  :icon="MoreFilled">场景详情</el-dropdown-item> -->
+                  <el-dropdown-item :command="{label:'统计分析',id:scope.row.id}" :icon="MoreFilled">统计分析</el-dropdown-item>
                   <el-dropdown-item command="编辑" :icon="MoreFilled">在线查看</el-dropdown-item>
                 </el-dropdown-menu>
               </template>
@@ -106,10 +106,12 @@ console.log(proxy.$filter,'$filter')
 const router = useRouter()
 
 const handleCommand = (command) => {
-  if(command.label){
-    // router.push({name:'sceneLibInfo',params:{id:command.id}})
-    window.history.pushState(null,'',`/project/sceneLibInfo/${command.id}`)
-  }else{
+  if(command.label === "统计分析"){
+    window.history.pushState(null,'',`/project/kpiManageInfo/${command.id}`)
+  } else if(command.label === "在线查看") {
+    window.history.pushState(null,'',`/project/kpiManageInfo/${command.id}`)
+  }
+  else{
     contactMessageBox((err)=>{console.log(err)})
   }
   
