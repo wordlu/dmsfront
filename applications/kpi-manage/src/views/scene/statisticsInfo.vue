@@ -1,6 +1,6 @@
 <template>
   <div id="sceneLibInfo">
-    <statisticsInfo v-if="isRender" :iconsall="iconsallData"/>
+    <statisticsInfo v-if="isRender" :iconsall="iconsallData" :sceneInfo="sceneInfo"/>
   </div>
 </template>
 
@@ -14,7 +14,7 @@ import { ref, getCurrentInstance } from 'vue'
 
 const { proxy } = getCurrentInstance()
 
-const sceneInfo = ref()
+const sceneInfo = ref({})
 const isRender = ref(false)
 let iconsallData = []
 
@@ -27,8 +27,8 @@ const getIcons = () => {
 
 function getSceneInfo(){
   func_scenes({id:route.params.id}).then(res=>{
-    let data = res.data.attributes
-    data.id = res.data.id
+    let data = res.attributes
+    data.id = res.id
     sceneInfo.value = data
     isRender.value = true
   })

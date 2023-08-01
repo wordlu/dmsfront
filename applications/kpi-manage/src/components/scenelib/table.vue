@@ -5,7 +5,7 @@
       stripe>
       <el-table-column
         width="300"
-        prop="tag"
+        prop="id"
         label="任务ID">
         <template #default="scope">
           <div class="scene-name">
@@ -15,7 +15,7 @@
                 :src="`/${filterTags(scope.row.tag)?.pattern}`" 
                 alt="">
             </el-tooltip> -->
-            <span>{{ filterTags(scope.row.tag) ? filterTags(scope.row.tag).name : '--' }}</span>
+            <span>{{ scope.row.id }}</span>
           </div>
         </template>
       </el-table-column>
@@ -31,9 +31,9 @@
         prop="tag"
         label="真值数据集">
         <template #default="scope">
-          <span>{{ formatter(scope.row.startdate, "yyyy-MM-dd hh:mm:ss") }} - {{ formatter(scope.row.enddate, "yyyy-MM-dd hh:mm:ss") }}</span>
+          <span>{{ scope.row.dut_datasetname }}</span>
           <div class="tags-area">
-            <tagsNew :icons="filterTagsArray(scope.row.datasettags)" :hasClear="false" :arrangeNumber="6"/>
+            <tagsNew :icons="filterTagsArray(scope.row.dut_datasettags)" :hasClear="false" :arrangeNumber="6"/>
           </div>
         </template>
       </el-table-column>
@@ -41,9 +41,9 @@
         prop="tag"
         label="待测数据集">
         <template #default="scope">
-          <span>{{ formatter(scope.row.startdate, "yyyy-MM-dd hh:mm:ss") }} - {{ formatter(scope.row.enddate, "yyyy-MM-dd hh:mm:ss") }}</span>
+          <span>{{ scope.row.ref_datasetname }}</span>
           <div class="tags-area">
-            <tagsNew :icons="filterTagsArray(scope.row.datasettags)" :hasClear="false" :arrangeNumber="6"/>
+            <tagsNew :icons="filterTagsArray(scope.row.ref_datasettags)" :hasClear="false" :arrangeNumber="6"/>
           </div>
         </template>
       </el-table-column>
@@ -52,7 +52,7 @@
         width="400"
         label="同步后时间">
         <template #default="scope">
-          <span>{{ formatter(scope.row.startdate, "yyyy-MM-dd hh:mm:ss") }} - {{ formatter(scope.row.enddate, "yyyy-MM-dd hh:mm:ss") }}</span>
+          <span>{{ formatter(scope.row.kpi_start_ts, "yyyy-MM-dd hh:mm:ss") }} - {{ formatter(scope.row.kpi_end_ts, "yyyy-MM-dd hh:mm:ss") }}</span>
         </template>
       </el-table-column>
       <el-table-column
@@ -170,6 +170,7 @@ export default {
     filterTagsArray(tags){
       let tagsArr = []
       let iconsall = this.iconsall;
+      if (!tags) return []
       for(let i=0;i<tags.length;i++){
         for(let j=0;j<iconsall.length;j++){
           if(iconsall[j].id == tags[i]){
@@ -197,23 +198,22 @@ export default {
       this.getList()
     },
     getList(){
+      this.flowId = jsCookie.get('flowId')
       let params = {
-        'page[offset]':this.params.offset,
-        'page[limit]':this.params.limit,
-        'filter[project]':this.$route.params.id,
-        'sort':'starttime',
-        "filter[created][min]":'2000-01-01 00:00:00'
+        'page[offset]': this.params.offset,
+        'page[limit]': this.params.limit,
+        'filter[flow]': this.flowId,
+        'filter[status]': "success",
+        'sort':'-created',
       }
       // console.log(this.params.tags,'this.params.tags')
       if (this.params.input){
-        params['filter[dataset]'] = this.params.input
+        // params['filter[dataset]'] = this.params.input
+        params['dataset'] = this.params.input
       }
       if (this.params.tags){
-        params['filter[tag]'] = this.params.tags
-      }
-      if (this.params.startEndDate){
-        params['filter[starttime][min]'] = this.params.startEndDate[0]
-        params['filter[starttime][max]'] = this.params.startEndDate[1]
+        // params['filter[tag]'] = this.params.tags
+        params['tags'] = this.params.tags
       }
 
       func_scenes(params).then(res=>{

@@ -1,21 +1,21 @@
 <template>
     <div class="basic-info">
       <div class="kpi-info basic-info-item">
-        <div class="first-title">标题</div>
+        <div class="first-title">{{ sceneInfo.id }}</div>
         <div>
           <span class="title">起始时间</span>
-          <span class="content">2022-08-23 11:25:23 - 2022-08-23 11:26:31</span>
+          <span class="content">{{ formatter(sceneInfo.startdate, "yyyy-MM-dd hh:mm:ss") }} - {{ formatter(sceneInfo.enddate, "yyyy-MM-dd hh:mm:ss") }}</span>
         </div>
       </div>
       <div class="truth-dataset basic-info-item border-left">
         <div class="title">真值数据集</div>
-        <span class="name">2022-08-23 11:25:23 - 2022-08-23 11:26:31</span>
-        <tagsNew :icons="filterTagsArray(tags)" :hasClear="false" :arrangeNumber="8" />
+        <span class="name">{{ sceneInfo.dut_datasetname }}</span>
+        <tagsNew :icons="filterTagsArray(sceneInfo.dut_datasettags)" :hasClear="false" :arrangeNumber="8" />
       </div>
       <div class="test-dataset basic-info-item border-left">
         <div class="title">待测数据集</div>
-        <span class="name">2022-08-23 11:25:23 - 2022-08-23 11:26:31</span>
-        <tagsNew :icons="filterTagsArray(tags)" :hasClear="false" :arrangeNumber="8" />
+        <span class="name">{{ sceneInfo.ref_datasetname }}</span>
+        <tagsNew :icons="filterTagsArray(sceneInfo.ref_datasettags)" :hasClear="false" :arrangeNumber="8" />
       </div>
     </div>
 </template>
@@ -30,7 +30,8 @@ export default {
   props:{
     search:Object,
     iconsall:Array,
-    reList:Number
+    reList:Number,
+    sceneInfo: Object
   },
   data(){
     return{
@@ -71,16 +72,9 @@ export default {
         sort:'-created',
         "filter[created][min]":'2000-01-01 00:00:00'
       },
-      iconsallArray: []
     }
   },
   watch:{
-    iconsall:{
-      handler(newVal){
-        this.iconsallArray = newVal
-      },
-      deep: true
-    }
   },
   created(){
   },
@@ -88,6 +82,7 @@ export default {
     filterTagsArray(tags){
       let tagsArr = []
       let iconsall = this.iconsall;
+      if (!tags) return []
       for(let i=0;i<tags.length;i++){
         for(let j=0;j<iconsall.length;j++){
           if(iconsall[j].id == tags[i]){
