@@ -100,7 +100,7 @@
               <el-button type="text" @click="editObject(scope.row)" size="small">编辑</el-button>
               <el-link type="danger" @click="deleteObject(scope.row)" size="small">删除</el-link>
               <!-- 如果不属于售前的项目 and 没有approvaldate的字段 就会显示 立项按钮 -->
-              <el-button type="text" v-if="!hassecprojectname(scope.row.shortname) && !scope.row.approvaldate" @click="projectApproval(scope.row)" size="small">立项</el-button>
+              <el-button type="text" v-if="!hassecprojectname(scope.row.shortname) && !scope.row.approvaldate" @click="projectApproval(scope.row)" size="small">关联</el-button>
             </template>
           </el-table-column>
         </el-table>
