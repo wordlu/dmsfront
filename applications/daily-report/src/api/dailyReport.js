@@ -137,7 +137,7 @@ export function func_report_import(data){
 //批量审核 http://daily-report.dms.liangdao.ai.10.86.14.200.nip.io/api/func_report_bulk_review/
 export function func_report_bulk_review(data){
   return request({
-    url: `api/func_report_bulk_review/`,
+    url: `/api/func_report_bulk_review/`,
     method: 'POST',
     data
   })

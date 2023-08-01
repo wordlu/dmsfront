@@ -1,6 +1,8 @@
 <template>
   <div id="dailyList">
-    <button @click="bulkReview()">批量</button>
+    <!-- <el-button @click="bulkReview" type="primary" size="mini" icon="el-icon-search">
+      批量审批通过
+    </el-button> -->
     <el-table
       :data="tableData"
       style="width: 100%;"
@@ -253,11 +255,15 @@ export default {
   methods: {
     bulkReview(){
       //批量审核
-      const report_ids = multipleSelection.map((obj) => obj.id);
+      const report_ids = this.multipleSelection.map((obj) => obj.id);
       func_report_bulk_review({
         "report_ids":report_ids,
         "review":1
       }).then(res=>{
+        this.$message({
+            message: '批量审核完成',
+            type: 'success'
+          });
         this.getList(this.searchInfo)
       })
       //
@@ -268,6 +274,7 @@ export default {
       return (row.hasChildren&&row.status!=='审核通过') ? 'show-checkbox-row' : 'hidden-checkbox-row';
     },
     handleSelectionChange(val){
+      console.log(val);
       this.multipleSelection = val;
     },
     getProjects(){

@@ -54,6 +54,9 @@
         <span class="from-item">
           <el-button size="mini" @click="searchRefresh" icon="el-icon-refresh">搜索重置</el-button>
         </span>
+        <!-- <el-button v-if="listType.name == 'dailyReview'" style="width: auto;" @click="func_report_bulk_review()" type="primary" size="mini" icon="el-icon-search">
+      批量审批通过
+      </el-button> -->
       </div>
       <div>
         <span class="from-item" v-if="listType.name == 'dailyList'">
@@ -217,6 +220,10 @@ export default {
     })
   },
   methods:{
+    func_report_bulk_review(){
+      alert(1)
+      this.$emit('func_report_bulk_review');
+    },
     reList(){
       // this.getList()
       //
