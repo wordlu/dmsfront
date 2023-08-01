@@ -78,15 +78,12 @@ export default {
 
         let department_alltime = res.data.department_alltime
 
-        console.log(department_alltime,'department_alltime')
         for(let key in department_alltime){
           this.departmentpie.pieData.push(department_alltime[key])
           this.departmentpie.legend.push({
             lable:key
           })
         }
-
-        console.log(this.departmentpie,'this.departmentpie')
 
         this.Workinghours.pieData = [this.datas.normaltime,this.datas.overtime]
         this.Workinghours.legend = [
