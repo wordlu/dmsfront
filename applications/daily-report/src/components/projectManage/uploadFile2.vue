@@ -28,7 +28,7 @@
 </template>
 
 <script>
-import { func_users_import } from '@/api/dailyReport'
+import { func_report_import } from '@/api/dailyReport'
 export default {
   props:{
     uploadFileProps:{
@@ -43,15 +43,21 @@ export default {
   methods: {
     uploadFileSuccess(res){
       console.log(res,'上传成功-日报上次等待接口');
-      alert('日报上次等待接口')
-      return
-      func_users_import({
+      // alert('日报上次等待接口')
+      // return
+      func_report_import({
         excel:res.files[0]
       }).then(res=>{
+        // console.log(res,'导入成功返回值');
+        // this.$message({
+        //   message: '录入成功',
+        //   type: 'success'
+        // });
         this.$message({
-          message: '录入成功',
+          message:`扫描到`+res.data.scan_count+`条，导入`+res.data.add_count+`条`,
           type: 'success'
         });
+
         this.$emit('reList')
         this.uploadFileProps.dialogVisible = false;
       }).catch((err)=>{

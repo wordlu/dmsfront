@@ -124,5 +124,24 @@ export function func_report_unwrite(params){
   })
 }
 
+// 日报导入
+export function func_report_import(data){
+  return request({
+    url: `/api/func_report_import/`,
+    method: 'POST',
+    data
+  })
+}
+
+
+// 获取工作日情况 /api/func_is_workday/?check_date=2023-01-01
+export function func_is_workday(params){
+  return request({
+    url: `/api/func_is_workday/`,
+    method: 'GET',
+    params
+  })
+}
+
 
 
