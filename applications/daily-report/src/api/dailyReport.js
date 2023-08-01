@@ -134,6 +134,17 @@ export function func_report_import(data){
 }
 
 
+//批量审核 http://daily-report.dms.liangdao.ai.10.86.14.200.nip.io/api/func_report_bulk_review/
+export function func_report_bulk_review(data){
+  return request({
+    url: `api/func_report_bulk_review/`,
+    method: 'POST',
+    data
+  })
+}
+
+
+
 // 获取工作日情况 /api/func_is_workday/?check_date=2023-01-01
 export function func_is_workday(params){
   return request({

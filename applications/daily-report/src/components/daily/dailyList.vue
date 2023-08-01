@@ -1,5 +1,6 @@
 <template>
   <div id="dailyList">
+    <button @click="bulkReview()">批量</button>
     <el-table
       :data="tableData"
       style="width: 100%;"
@@ -13,7 +14,15 @@
       element-loading-text="拼命加载中"
       element-loading-spinner="el-icon-loading"
       :header-cell-style="{ color:'#000000', 'line-hight':'50px', 'text-align': 'center'}"
-      :tree-props="{children: 'children', hasChildren: 'hasChildren'}">
+      :tree-props="{children: 'children', hasChildren: 'hasChildren'}"
+      :row-class-name="rowClassName"
+      @selection-change="handleSelectionChange">
+
+      <el-table-column
+      type="selection"
+      width="55">
+      </el-table-column>
+
       <el-table-column
         fixed
         align="center"
@@ -193,6 +202,7 @@
 
 <script>
 import Cookies from 'js-cookie'
+import { func_report_bulk_review } from '@/api/dailyReport'
 
 export default {
   props:{
@@ -211,7 +221,9 @@ export default {
       total:0,
       tableHeight:0,
       loading:false,
-      projects:[]
+      projects:[],
+      multipleSelection:[],
+
     }
   },
   watch:{
@@ -239,6 +251,25 @@ export default {
     })
   },
   methods: {
+    bulkReview(){
+      //批量审核
+      const report_ids = multipleSelection.map((obj) => obj.id);
+      func_report_bulk_review({
+        "report_ids":report_ids,
+        "review":1
+      }).then(res=>{
+        this.getList(this.searchInfo)
+      })
+      //
+    },
+    rowClassName({ row, rowIndex }) {
+      // 在此处根据条件来判断是否需要显示多选框，返回对应的类名
+      // 示例：根据 row 的某个属性来判断是否显示多选框
+      return (row.hasChildren&&row.status!=='审核通过') ? 'show-checkbox-row' : 'hidden-checkbox-row';
+    },
+    handleSelectionChange(val){
+      this.multipleSelection = val;
+    },
     getProjects(){
       this.$api['findAll']('projects',{level:2}).then(res=>{
         this.projects = res.data;
@@ -311,21 +342,21 @@ export default {
     },
     arraySpanMethod({ row, column, rowIndex, columnIndex }) {
       if(row.summary){
-        if(columnIndex == 1){
+        if(columnIndex == 2){
           return [1, 2];
-        }else if(columnIndex == 2){
+        }else if(columnIndex == 3){
           return [0, 0];
         }
       }else{
-        if(columnIndex == 3){
+        if(columnIndex == 4){
           return [1, 5];
-        }else if(columnIndex == 4){
-          return [0, 0];
         }else if(columnIndex == 5){
           return [0, 0];
         }else if(columnIndex == 6){
           return [0, 0];
         }else if(columnIndex == 7){
+          return [0, 0];
+        }else if(columnIndex == 8){
           return [0, 0];
         }
       }
@@ -645,5 +676,15 @@ export default {
 }
 .el-descriptions-item__label{
   width: 100px!important;
+}
+
+html body #dailyList .hidden-checkbox-row .el-checkbox__inner{
+  // background: pink;
+  display: none;
+}
+html body #dailyList .show-checkbox-row .el-checkbox__inner{
+  position: relative;
+  // background: pink;
+  left: 10px;
 }
 </style>
