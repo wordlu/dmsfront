@@ -9,12 +9,12 @@
       </div>
       <div class="truth-dataset basic-info-item border-left">
         <div class="title">真值数据集</div>
-        <span class="name">{{ sceneInfo.dut_datasetname }}</span>
+        <div class="name">{{ sceneInfo.dut_datasetname }}</div>
         <tagsNew :icons="filterTagsArray(sceneInfo.dut_datasettags)" :hasClear="false" :arrangeNumber="8" />
       </div>
       <div class="test-dataset basic-info-item border-left">
         <div class="title">待测数据集</div>
-        <span class="name">{{ sceneInfo.ref_datasetname }}</span>
+        <div class="name">{{ sceneInfo.ref_datasetname }}</div>
         <tagsNew :icons="filterTagsArray(sceneInfo.ref_datasettags)" :hasClear="false" :arrangeNumber="8" />
       </div>
     </div>
@@ -166,7 +166,7 @@ export default {
       .title {
         color: #5A5E72;
         font-size: 14px;
-        margin-right: 10px;
+        margin-bottom: 10px;
       }
 
       .content {
@@ -180,7 +180,7 @@ export default {
       .title {
         font-size: 14px;
         color: #8D91A5;
-        margin-right: 10px;
+        margin-bottom: 10px;
       }
 
       .name {
@@ -190,6 +190,7 @@ export default {
         text-overflow: ellipsis;
         overflow: hidden;
         word-break: break-all;
+        margin-bottom: 10px;
         // white-space: nowrap;
       }
     }
