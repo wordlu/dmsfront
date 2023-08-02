@@ -185,11 +185,16 @@
                     v-if="scope.row.type == 'add-row'"
                     @click="handleAdd(scope.$index, scope.row)"
                   >新增一条</el-link>
-                  <el-link
+                  <span v-else>
+                    <el-link
                     type="danger"
-                    v-else
                     @click="handleDelete(scope.$index, scope.row)"
                   >删除</el-link>
+                  <el-link
+                    type="primary"
+                    @click="handleEdit(scope.$index, scope.row)"
+                  >编辑</el-link>
+                  </span>
                 </template>
               </el-table-column>
             </el-table>
@@ -812,12 +817,19 @@ export default {
         }
       }
     },
+    handleEdit(index,row){
+      this.getWorkday()
+      // this.editerData = {}
+      this.editerData.index = index
+      this.editer.dialogVisible = true
+
+
+
+    },
     handleAdd(index,row){
       this.getWorkday()
       // this.editerData = {}
       this.editerData.index = index
-
-
 
 
       console.log('index',index,'this.tableData',this.tableData,row);
