@@ -310,7 +310,7 @@
           <div class="submitForm">
 
             <el-button size="mini" :disabled="!notTodayTask && !editerDailyProps.row" type="primary" @click="submitFormEdit('ruleForm2')" :loading="btnloading">确认</el-button>
-            <el-button size="mini" @click="editer.dialogVisible=false">取消</el-button>
+            <!-- <el-button size="mini" @click="editer.dialogVisible=false">取消</el-button> -->
           </div>
         </el-form>
       </span>
