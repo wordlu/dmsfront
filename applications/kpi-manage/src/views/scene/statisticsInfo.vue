@@ -2,13 +2,56 @@
   <div id="sceneLibInfo">
     <statisticsInfo v-if="isRender" :iconsall="iconsallData" :sceneInfo="sceneInfo"/>
     <div class="page-content">
-      <el-tabs v-model="activeName" class="demo-tabs" @tab-click="handleClick">
-        <el-tab-pane label="总览" name="first">总览</el-tab-pane>
-        <el-tab-pane label="分类指标" name="second">分类指标</el-tab-pane>
-        <el-tab-pane label="误差指标" name="third">误差指标</el-tab-pane>
-        <el-tab-pane label="错误场景" name="fourth">错误场景</el-tab-pane>
-        <el-tab-pane label="帧数分布图" name="fifth">帧数分布图</el-tab-pane>
+      <el-tabs v-model="tabActiveName" class="tabs" @tab-click="handleClick">
+        <el-tab-pane name="overview">
+          <template #label>
+            <span class="custom-tabs-label">
+              <img src="/icon/default/kpi/总览.svg" alt="" class="tab-icon">
+              <span>总览</span>
+            </span>
+          </template>
+          总览
+        </el-tab-pane>
+        <el-tab-pane name="classify">
+          <template #label>
+            <span class="custom-tabs-label">
+              <img src="/icon/default/kpi/分类统计.svg" alt="" class="tab-icon">
+              <span>分类指标</span>
+            </span>
+          </template>
+          分类指标
+        </el-tab-pane>
+        <el-tab-pane name="errorIndicator">
+          <template #label>
+            <span class="custom-tabs-label">
+              <img src="/icon/default/kpi/误差统计.svg" alt="" class="tab-icon">
+              <span>误差指标</span>
+            </span>
+          </template>
+          误差指标
+        </el-tab-pane>
+        <el-tab-pane name="errorScenario">
+          <template #label>
+            <span class="custom-tabs-label">
+              <img src="/icon/default/kpi/错误场景.svg" alt="" class="tab-icon">
+              <span>错误场景</span>
+            </span>
+          </template>
+          错误场景
+        </el-tab-pane>
+        <el-tab-pane label="帧数分布图" name="frame">
+          <template #label>
+            <span class="custom-tabs-label">
+              <img src="/icon/default/kpi/帧数分布.svg" alt="" class="tab-icon">
+              <span>帧数分布图</span>
+            </span>
+          </template>
+          帧数分布图
+        </el-tab-pane>
       </el-tabs>
+      <!-- <div class="system-param"> -->
+      <paramsContainer />
+      <!-- </div> -->
     </div>
   </div>
 </template>
@@ -17,12 +60,13 @@
 import { useRoute } from 'vue-router'
 const route = useRoute()
 import statisticsInfo from "@/components/statistics/basicInfo.vue";
+import paramsContainer from "@/components/statistics/paramsContainer.vue";
 import { func_scenes } from '@/api/scene'
 import jsCookie from 'js-cookie'
 import { ref, getCurrentInstance } from 'vue'
 
 const { proxy } = getCurrentInstance()
-
+const tabActiveName = ref("overview")
 const sceneInfo = ref({})
 const isRender = ref(false)
 let iconsallData = []
@@ -51,25 +95,61 @@ getSceneInfo()
 #sceneLibInfo{
   width: 100%;
   height: 100%;
-  overflow: auto;
+  overflow: hidden;
   padding: 0 24px;
   display: flex;
   flex-direction: column;
 
   .page-content {
     margin-top: 24px;
+    display: flex;
+    // align-items: center;
+    justify-content: space-between;
+
+    .tabs {
+      flex: 1;
+    }
+
+    .system-param {
+      height: 100%;
+      width: 23%;
+    }
 
     .el-tabs__item {
       border-radius: 12px;
       border: 1px solid var(--01-netural-n-080, #E1E3EB);
       background: var(--01-netural-n-000, #FFF);
-      width: 156px;
+      // width: 156px;
       height: 64px;
       margin-right: 16px;
+      padding: 16px;
+      font-weight: 600;
+      font-size: 20px;
+      color: #5A5E72;
+
+      .custom-tabs-label {
+        display: flex;
+        align-items: center;
+
+        .tab-icon {
+          width:32px;
+          height:32px;
+          margin-right: 12px;
+        }
+      }
     }
     
     .el-tabs__nav-wrap::after {
       display: none;
+    }
+
+    .el-tabs__active-bar.is-top {
+      display: none;
+    }
+    .el-tabs__item.is-active {
+      background: #FF7900;
+      color: #fff;
+      font-weight: bold;
     }
   }
 }
