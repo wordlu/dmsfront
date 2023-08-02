@@ -56,7 +56,7 @@ export default {
     props: {
         dashboardTitle: {
             type: String,
-            default: "alfred test"
+            default: "wodelu test"
         },
         initHeight: {
             type: Number,

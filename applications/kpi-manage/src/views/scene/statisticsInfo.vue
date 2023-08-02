@@ -10,7 +10,7 @@
               <span>总览</span>
             </span>
           </template>
-          总览
+          <overview></overview>
         </el-tab-pane>
         <el-tab-pane name="classify">
           <template #label>
@@ -19,7 +19,7 @@
               <span>分类指标</span>
             </span>
           </template>
-          分类指标
+          <classify />
         </el-tab-pane>
         <el-tab-pane name="errorIndicator">
           <template #label>
@@ -61,6 +61,8 @@ import { useRoute } from 'vue-router'
 const route = useRoute()
 import statisticsInfo from "@/components/statistics/basicInfo.vue";
 import paramsContainer from "@/components/statistics/paramsContainer.vue";
+import classify from "@/components/statistics/classify.vue";
+import overview from "@/components/statistics/overview.vue";
 import { func_scenes } from '@/api/scene'
 import jsCookie from 'js-cookie'
 import { ref, getCurrentInstance } from 'vue'
