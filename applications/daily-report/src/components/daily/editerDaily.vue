@@ -723,8 +723,8 @@ export default {
           return;
         }
 
-        if(overtime > 4 ){
-          this.$confirm('加班工时不得超过四小时', '提示', {
+        if(overtime > 16 ){
+          this.$confirm('加班工时不得超过十六小时', '提示', {
             confirmButtonText: '确定',
             showCancelButton:false,
             type: 'warning'
