@@ -252,7 +252,8 @@
             </el-form-item>
           </div>
             <el-form-item label="任务" prop="summary"  :rules="[{ required: true, message: '请输入任务', trigger: 'blur' }]">
-              <el-input size="mini" type="textarea" :rows="5" v-model.trim="tableData[editerData.index].summary"  placeholder="请输入内容"></el-input>
+              <!-- <el-input size="mini" type="textarea" :rows="5"  v-model="tableData[editerData.index].comments"  placeholder="请输入内容"></el-input> -->
+              <el-input size="mini" type="textarea" :rows="5"  v-model="tableData[editerData.index].summary"  placeholder="请输入内容"></el-input>
             </el-form-item>
           <div style="display: flex;">
             <el-form-item  style="flex: 1;" label="工时类型" prop="worktype" :rules="[{ required: true, message: '请选择工时类型', trigger: 'blur' }]">
