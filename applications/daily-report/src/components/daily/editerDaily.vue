@@ -1,6 +1,6 @@
 <template>
   <div id="editerDaily">
-    <el-dialog
+    <el-dialog id="editerDaily1"
       :title="editerDailyProps.title"
       :visible.sync="editerDailyProps.dialogVisible"
       width="70%"
@@ -203,14 +203,119 @@
         </el-form>
       </span>
     </el-dialog>
-
     <!-- 弹窗中弹窗 -->
+    <el-dialog id="editerDaily" v-if="editer.dialogVisible"
+      title="填写日报详情"
+      :visible.sync="editer.dialogVisible"
+      width="1000px"
+      top="50px"
+      v-dialogDrag
+      :before-close="handleClose2">
+      <span>
+        <el-form :model="tableData[editerData.index]"  ref="ruleForm2" label-width="200" class="demo-ruleForm" size="mini">
+          <div style="display: flex;">
+            <el-form-item  style="flex: 1;" label="项目名称"  prop="projectkey" :rules="[{ required: true, message: '请选择项目', trigger: 'blur' }]">
+            <el-select v-model="tableData[editerData.index].projectkey" @change="changeProjectkey(tableData[editerData.index])" placeholder="请选择项目"  size="mini">
+              <el-option
+                v-for="item in filterProjects('已关闭')"
+                :key="item.projectkey"
+                :label="item.name"
+                :value="item.projectkey">
+              </el-option>
+            </el-select>
+          </el-form-item>
+          <el-form-item   style="flex: 1;" label="项目缩写" :rules="[{ required: true, message: '请选择项目', trigger: 'blur' }]">
+            <el-select v-model="tableData[editerData.index].projectkey" @change="changeProjectkey(tableData[editerData.index])" placeholder="请选择项目"  size="mini">
+              <el-option
+                v-for="item in filterProjects('已关闭')"
+                :key="item.projectkey"
+                :label="item.projectkey"
+                :value="item.projectkey">
+              </el-option>
+            </el-select>
+          </el-form-item>
+          <el-form-item style="flex: 1;" label="售前项目名称" prop="secprojectname" :rules="[{ required: hassecprojectname(tableData[editerData.index].projectkey), message: '请选择项目', trigger: 'blur' }]">
+            <el-select v-model="tableData[editerData.index].secprojectname" :disabled="!hassecprojectname(tableData[editerData.index].projectkey)" placeholder="请选择项目"  size="mini">
+                    <el-option
+                      v-for="item in secprojectList"
+                      :key="item.name"
+                      :label="item.name"
+                      :value="item.name">
+                    </el-option>
+                  </el-select>
+          </el-form-item>
+
+          </div>
+          <!--  v-if="hassecprojectname(tableData[editerData.index].projectkey)" -->
+
+
+
+
+
+          <el-form-item label="任务" prop="summary"  :rules="[{ required: true, message: '请输入任务', trigger: 'blur' }]">
+            <el-input size="mini" type="textarea" :rows="5" v-model.trim="tableData[editerData.index].summary"  placeholder="请输入内容"></el-input>
+          </el-form-item>
+          <div style="display: flex;">
+
+
+
+          <el-form-item  style="flex: 1;" label="工时类型" prop="worktype" :rules="[{ required: true, message: '请选择工时类型', trigger: 'blur' }]">
+
+                  <el-select  v-model="tableData[editerData.index].worktype" placeholder="请选择工时类型" size="mini">
+                    <el-option
+                      v-for="item in workTypes"
+                      :key="item"
+                      :label="item"
+                      :value="item">
+                    </el-option>
+                  </el-select>
+          </el-form-item>
+
+          <el-form-item  style="flex: 1;" label="正常工时(小时)" prop="normaltime" :rules="[{ required: this.is_workday, message: '正常工时工作日必填', trigger: 'blur' }]">
+
+                  <el-input-number :disabled="this.is_workday==0"  v-model="tableData[editerData.index].normaltime" size="mini" :precision="1" :min="0.0" :step="0.5" :max="8"></el-input-number>
+
+          </el-form-item>
+
+          <el-form-item  style="flex: 1;" label="加班工时(小时)" min="0"  prop="overtime" :rules="[{ required: !this.is_workday, message: '加班工时节假日必填', trigger: 'blur' }]">
+
+                  <el-input-number v-model="tableData[editerData.index].overtime" size="mini" :precision="1" :min="0.0" :step="0.5" :max="24"></el-input-number>
+
+          </el-form-item>
+
+        </div>
+
+          <el-form-item label="状态" prop="status" :rules="[{ required: true, message: '请选择任务状态', trigger: 'blur' }]">
+
+                  <el-select v-model="tableData[editerData.index].status" placeholder="请选择任务状态" size="mini">
+                    <el-option
+                      v-for="item in taskStatus"
+                      :key="item"
+                      :label="item"
+                      :value="item">
+                    </el-option>
+                  </el-select>
+          </el-form-item>
+
+          <el-form-item label="进展描述">
+                  <el-input size="mini" type="textarea" :rows="5"  v-model="tableData[editerData.index].comments"  placeholder="请输入内容"></el-input>
+
+          </el-form-item>
+
+          <div class="submitForm">
+
+            <el-button size="mini" :disabled="!notTodayTask && !editerDailyProps.row" type="primary" @click="submitFormEdit('ruleForm2')" :loading="btnloading">确认</el-button>
+            <el-button size="mini" @click="editer.dialogVisible=false">取消</el-button>
+          </div>
+        </el-form>
+      </span>
+    </el-dialog>
   </div>
 </template>
 
 <script>
 
-import { getJiraTasks } from '@/api/dailyReport'
+import { getJiraTasks,func_is_workday } from '@/api/dailyReport'
 import Cookies from 'js-cookie'
 var monthInfo = []
 export default {
@@ -219,6 +324,13 @@ export default {
   },
   data(){
     return{
+      is_workday:0,
+      editer:{
+        dialogVisible:false
+      },
+      editerData:{
+        index:'0'
+      },
       pickerOptions: {
         disabledDate(time) {
           return time.getTime() > (Date.now() - 3600 * 1000 * 24);
@@ -310,6 +422,24 @@ export default {
 
   },
   methods:{
+    getWorkday(){
+      func_is_workday({'check_date':this.ruleForm.date1}).then(res=>{
+        console.log(res.check_date);
+        this.is_workday = res.check_date
+      })
+    },
+    submitFormEdit(formName) {
+        this.$refs[formName].validate((valid) => {
+          if (valid) {
+            // this.tableData = this.editerData
+            // this.tableData.splice(this.tableData.length - 1, 0, this.editerData);
+            this.editer.dialogVisible  = false
+          } else {
+            console.log('error submit!!');
+            return false;
+          }
+        });
+      },
     getCookie(cookieName) {
       const cookies = document.cookie.split("; ");
       for (const cookie of cookies) {
@@ -683,24 +813,40 @@ export default {
       }
     },
     handleAdd(index,row){
+      this.getWorkday()
+      // this.editerData = {}
+      this.editerData.index = index
+
+
+
+
+      console.log('index',index,'this.tableData',this.tableData,row);
+      // 没有填
       if(index == 0){
         this.$set(this.tableData[index],"type","add")
         this.tableData.push({type:"add-row",normaltime:0,overtime:0});
         this.total = this.tableData.length;
+        console.log('index',index,'this.tableData',this.tableData,row,'没填');
+        this.editer.dialogVisible = true
+
       }else{
+        // 检测上一条填写了
         if(!this.tableData[index-1].summary || !this.tableData[index-1].worktype || !this.tableData[index-1].status){
           this.$confirm('请完善任务内容(任务名称、工时类型、正常工时及任务状态属于必填内容)', '提示', {
             confirmButtonText: '确定',
             showCancelButton:true,
             type: 'warning'
           })
+
         }else if(!this.tableData[index-1].normaltime && !this.tableData[index-1].overtime){
+          //检测时长规则
           this.$confirm('正常工时及加班工时不能同时为0小时(必须有一种工时不为0小时)', '提示', {
             confirmButtonText: '确定',
             showCancelButton:true,
             type: 'warning'
           })
         }else{
+
           if(this.hassecprojectname(this.tableData[index-1].projectkey)){
             if(!this.tableData[index-1].secprojectname || this.tableData[index-1].secprojectname == ''){
               this.$confirm('请填写售前项目名称', '提示', {
@@ -714,8 +860,12 @@ export default {
           this.$set(this.tableData[index],"type","add")
           this.tableData.push({type:"add-row",normaltime:0,overtime:0});
           this.total = this.tableData.length;
+
+          this.editer.dialogVisible = true
         }
       }
+
+
       // if(!row.summary || !row.worktype || !row.normaltime  || !row.status){
       //   this.$confirm('请完善任务内容(任务名称、工时类型、正常工时及任务状态属于必填内容)', '提示', {
       //     confirmButtonText: '确定',
@@ -784,6 +934,13 @@ export default {
         })
         .catch(_ => {});
     },
+    handleClose2(){
+      this.$confirm('确认关闭？')
+        .then(_ => {
+          this.editer.dialogVisible = false;
+        })
+        .catch(_ => {});
+    },
     formatter(row, column) {
       return row.address;
     },
@@ -808,7 +965,7 @@ export default {
 #editerDaily{
 
   .el-form-item__label{
-    width: 60px !important;
+    width: 120px !important;
   }
   .submitForm{
     width: 100%;
@@ -816,5 +973,31 @@ export default {
     justify-content: right;
   }
 }
+
+#editerDaily1{
+
+.el-form-item__label{
+  width: 61px !important;
+}
+
+}
+
+
+#editerDaily2{
+
+  .el-form-item__label{
+    width: 120px !important;
+  }
+
+}
+.el-input--mini {
+    font-size: 12px;
+    max-width: max-content;
+    max-width: 600px;
+}
+
+
+
+
 
 </style>
