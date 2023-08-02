@@ -8,7 +8,7 @@
         <span class="title">近一月审核列表</span>
       </div>
       <searchFrom @setSearchInfo="getSearchInfo"  :searchInfo="searchInfo" :func_report_bulk_review="func_report_bulk_review"  :listType="{name:'dailyReview'}" />
-        <el-button style="width: 120px;" @click="func_report_bulk_review()" type="primary" size="mini" icon="el-icon-search">
+        <el-button style="width: 120px;" @click="func_report_bulk_review()" type="primary" size="mini" icon="el-icon-edit">
       批量审批通过
       </el-button>
     </el-card>

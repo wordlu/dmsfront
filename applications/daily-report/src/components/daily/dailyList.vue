@@ -18,7 +18,8 @@
       :header-cell-style="{ color:'#000000', 'line-hight':'50px', 'text-align': 'center'}"
       :tree-props="{children: 'children', hasChildren: 'hasChildren'}"
       :row-class-name="rowClassName"
-      @selection-change="handleSelectionChange">
+      @selection-change="handleSelectionChange"
+      :selectable="selectableFunc">
 
       <el-table-column
       type="selection"
@@ -256,15 +257,22 @@ export default {
     bulkReview(){
       //批量审核
       const report_ids = this.multipleSelection.map((obj) => obj.id);
+
       func_report_bulk_review({
         "report_ids":report_ids,
         "review":1
       }).then(res=>{
         this.$message({
-            message: '批量审核完成',
+            message: `批量审核通过`+this.multipleSelection.length+`条`,
             type: 'success'
           });
+        // this.$message({
+        //     message: '批量审批完成',
+        //     type: 'success'
+        //   });
         this.getList(this.searchInfo)
+        this.multipleSelection= []
+
       })
       //
     },
@@ -274,8 +282,28 @@ export default {
       return (row.hasChildren&&row.status!=='审核通过') ? 'show-checkbox-row' : 'hidden-checkbox-row';
     },
     handleSelectionChange(val){
-      console.log(val);
-      this.multipleSelection = val;
+      for (const item of val) {
+        if (item.selected) {
+          // 允许选中的逻辑
+          // 例如：
+          if (item.hasChildren&&item.status!=='审核通过') {
+          }else{
+            item.selected = false; // 不允许选中 id 为 1 的数据
+          }
+        }
+      }
+      const list = val.filter((item) => item.hasChildren&&item.status!=='审核通过');
+      this.multipleSelection = list;
+      console.log(list);
+    },
+    selectableFunc(row) {
+
+      // 自定义行是否可选的逻辑
+      // 返回 true 表示可选，返回 false 表示不可选
+      // 例如：
+      // return row.id !== 1; // 不允许选中 id 为 1 的数据
+      return (row.hasChildren&&row.status!=='审核通过') ? true : false;
+      //return true; // 允许选中所有数据
     },
     getProjects(){
       this.$api['findAll']('projects',{level:2}).then(res=>{
