@@ -8,34 +8,112 @@
         >全部</el-checkbox
       >
       <el-checkbox-group
-        v-model="checkedCities"
-        @change="handleCheckedCitiesChange"
+        v-model="checkedTypes"
+        @change="handlecheckedTypesChange"
       >
         <el-checkbox v-for="item in typeArray" :key="item" :label="item">
           {{item}}
         </el-checkbox>
       </el-checkbox-group>
     </div>
-    <div class="chart-content">
+    <div class="chart-content" v-if="checkedTypes.length === 1 && checkedTypes[0] === '按分类统计'">
       <div class="chart-area">
         <div class="chart-item ">
-          <insightpage :allData="allData1" />
+          <insightpage :allData="allData.classifyAllData1" />
         </div>
         <div class="chart-item ">
-          <insightpage :allData="allData3" />
+          <insightpage :allData="allData.classifyAllData3" />
         </div>
       </div>
       <div class="chart-area">
         <div class="chart-item ">
-          <insightpage :allData="allData2" />
+          <insightpage :allData="allData.classifyAllData2" />
         </div>
         <div class="chart-item ">
-          <insightpage :allData="allData4" />
+          <insightpage :allData="allData.classifyAllData4" />
         </div>
       </div>
       <div class="chart-area">
         <div class="chart-item ">
-          <insightpage :allData="allData5" />
+          <insightpage :allData="allData.classifyAllData5" />
+        </div>
+      </div>
+    </div>
+    <div class="chart-content" v-if="checkedTypes.length === 1 && checkedTypes[0] === '按时间分段统计'">
+      <div class="chart-area">
+        <div class="chart-item ">
+          <insightpage :allData="allData.timeAllData1" />
+        </div>
+        <div class="chart-item ">
+          <insightpage :allData="allData.timeAllData2" />
+        </div>
+      </div>
+      <div class="chart-area">
+        <div class="chart-item ">
+          <insightpage :allData="allData.timeAllData3" />
+        </div>
+        <div class="chart-item ">
+          <insightpage :allData="allData.timeAllData4" />
+        </div>
+      </div>
+    </div>
+    <div class="chart-content" v-if="checkedTypes.length === 1 && checkedTypes[0] === '按距离分段统计'">
+      <div class="chart-area">
+        <div class="chart-item ">
+          <insightpage :allData="allData.distanceAllData1" />
+        </div>
+        <div class="chart-item ">
+          <insightpage :allData="allData.distanceAllData2" />
+        </div>
+      </div>
+      <div class="chart-area">
+        <div class="chart-item ">
+          <insightpage :allData="allData.distanceAllData3" />
+        </div>
+        <div class="chart-item ">
+          <insightpage :allData="allData.distanceAllData4" />
+        </div>
+      </div>
+    </div>
+    <div class="chart-content" v-if="checkedTypes.length === 2 && checkedTypes.includes('按分类统计', '按时间分段统计')">
+      <div class="chart-area">
+        <div class="chart-item ">
+          <insightpage :allData="allData.classifyTimeAllData1" />
+        </div>
+        <div class="chart-item ">
+          <insightpage :allData="allData.classifyTimeAllData2" />
+        </div>
+      </div>
+      <div class="chart-area">
+        <div class="chart-item ">
+          <insightpage :allData="allData.classifyTimeAllData3" />
+        </div>
+        <div class="chart-item ">
+          <insightpage :allData="allData.classifyTimeAllData4" />
+        </div>
+      </div>
+      <div class="chart-area">
+        <div class="chart-item ">
+          <insightpage :allData="allData.classifyTimeAllData5" />
+        </div>
+        <div class="chart-item ">
+          <insightpage :allData="allData.classifyTimeAllData6" />
+        </div>
+      </div>
+      <div class="chart-area">
+        <div class="chart-item ">
+          <insightpage :allData="allData.classifyTimeAllData7" />
+        </div>
+        <div class="chart-item ">
+          <insightpage :allData="allData.classifyTimeAllData8" />
+        </div>
+      </div>
+      <div class="chart-area">
+        <div class="chart-item ">
+          <insightpage :allData="allData.classifyTimeAllData9" />
+        </div>
+        <div class="chart-item ">
+          <insightpage :allData="allData.classifyTimeAllData10" />
         </div>
       </div>
     </div>
@@ -47,194 +125,693 @@ export default {
   components: {
     insightpage
   },
+  watch:{
+  },
   data() {
     return {
       checkAll: [],
+      accordingToClassify: false,
       typeArray: ["按分类统计", "按时间分段统计", "按距离分段统计"],
-      checkedCities: [],
+      checkedTypes: [],
       isIndeterminate: false,
-      allData1: {
-        data: [
-            {
-                "scenes_name": "周围物体密度-大于20",
-                "count_num": 36
-            },
-            {
-                "scenes_name": "主车匀速行驶",
-                "count_num": 3
-            }
-        ],
-        activeContent: {
-          policyName: 'multiBar',
-          index: 1,
-          x: 'scenes_name',
-          y: 'count_num'
+      allData: {
+        classifyAllData1: {
+          data: [
+              {
+                  "scenes_name": "周围物体密度-大于20",
+                  "count_num": 36
+              },
+              {
+                  "scenes_name": "主车匀速行驶",
+                  "count_num": 3
+              }
+          ],
+          activeContent: {
+            policyName: 'multiBar',
+            index: 1,
+            x: 'scenes_name',
+            y: 'count_num'
+          },
+          initHeight: 280,
+          initWidth: 600,
+          needTitle: true,
+          initTitle: "按分类统计TP、FP、FN"
         },
-        initHeight: 280,
-        initWidth: 600,
-        needTitle: true,
-        initTitle: "按分类统计TP、FP、FN"
-      },
-      allData2: {
-        data: [
-            {
-                "scenes_name": "周围物体密度0-5",
-                "count_num": 74
-            },
-            {
-                "scenes_name": "物体横穿",
-                "count_num": 41
-            },
-            {
-                "scenes_name": "主车转弯",
-                "count_num": 37
-            },
-            {
-                "scenes_name": "周围物体密度-大于20",
-                "count_num": 36
-            },
-            {
-                "scenes_name": "主车匀速行驶",
-                "count_num": 3
-            }
-        ],
-        activeContent: {
-          policyName: 'bar',
-          index: 1,
-          x: 'scenes_name',
-          y: 'count_num'
+        classifyAllData2: {
+          data: [
+              {
+                  "scenes_name": "周围物体密度0-5",
+                  "count_num": 74
+              },
+              {
+                  "scenes_name": "物体横穿",
+                  "count_num": 41
+              },
+              {
+                  "scenes_name": "主车转弯",
+                  "count_num": 37
+              },
+              {
+                  "scenes_name": "周围物体密度-大于20",
+                  "count_num": 36
+              },
+              {
+                  "scenes_name": "主车匀速行驶",
+                  "count_num": 3
+              }
+          ],
+          activeContent: {
+            policyName: 'bar',
+            index: 1,
+            x: 'scenes_name',
+            y: 'count_num'
+          },
+          initHeight: 280,
+          initWidth: 600,
+          initTitle: '分类正确率',
+          needTitle: true,
         },
-        initHeight: 280,
-        initWidth: 600,
-        initTitle: '分类正确率',
-        needTitle: true,
-      },
-      allData3: {
-        data: [
-            {
-                "scenes_name": "前方无车",
-                "count_num": 133
-            },
-            {
-                "scenes_name": "主车停车",
-                "count_num": 126
-            },
-            {
-                "scenes_name": "周围物体密度0-5",
-                "count_num": 74
-            },
-            {
-                "scenes_name": "物体横穿",
-                "count_num": 41
-            },
-            {
-                "scenes_name": "主车转弯",
-                "count_num": 37
-            },
-            {
-                "scenes_name": "周围物体密度-大于20",
-                "count_num": 36
-            },
-            {
-                "scenes_name": "主车匀速行驶",
-                "count_num": 3
-            }
-        ],
-        activeContent: {
-          policyName: 'multiBar',
-          index: 1,
-          x: 'scenes_name',
-          y: 'count_num'
+        classifyAllData3: {
+          data: [
+              {
+                  "scenes_name": "前方无车",
+                  "count_num": 133
+              },
+              {
+                  "scenes_name": "主车停车",
+                  "count_num": 126
+              },
+              {
+                  "scenes_name": "周围物体密度0-5",
+                  "count_num": 74
+              },
+              {
+                  "scenes_name": "物体横穿",
+                  "count_num": 41
+              },
+              {
+                  "scenes_name": "主车转弯",
+                  "count_num": 37
+              },
+              {
+                  "scenes_name": "周围物体密度-大于20",
+                  "count_num": 36
+              },
+              {
+                  "scenes_name": "主车匀速行驶",
+                  "count_num": 3
+              }
+          ],
+          activeContent: {
+            policyName: 'multiBar',
+            index: 1,
+            x: 'scenes_name',
+            y: 'count_num'
+          },
+          initHeight: 280,
+          initWidth: 600,
+          initTitle: '按分类统计召回率、准确率、marco-p、marco-r、marco-f1',
+          needTitle: true,
         },
-        initHeight: 280,
-        initWidth: 600,
-        initTitle: '按分类统计召回率、准确率、marco-p、marco-r、marco-f1',
-        needTitle: true,
-      },
-      allData4: {
-        data: [
-            {
-                "scenes_name": "物体车切出",
-                "count_num": 648
-            },
-            {
-                "scenes_name": "主车减速",
-                "count_num": 615
-            },
-            {
-                "scenes_name": "主车加速",
-                "count_num": 598
-            },
-            {
-                "scenes_name": "物体车切入",
-                "count_num": 542
-            },
-            {
-                "scenes_name": "主车跟随前车",
-                "count_num": 401
-            },
-            {
-                "scenes_name": "周围物体密度11-15",
-                "count_num": 248
-            },
-        ],
-        activeContent: {
-          policyName: 'gantt',
-          index: 1,
-          x: 'scenes_name',
-          y: 'count_num'
+        classifyAllData4: {
+          data: [
+              {
+                  "scenes_name": "物体车切出",
+                  "count_num": 648
+              },
+              {
+                  "scenes_name": "主车减速",
+                  "count_num": 615
+              },
+              {
+                  "scenes_name": "主车加速",
+                  "count_num": 598
+              },
+              {
+                  "scenes_name": "物体车切入",
+                  "count_num": 542
+              },
+              {
+                  "scenes_name": "主车跟随前车",
+                  "count_num": 401
+              },
+              {
+                  "scenes_name": "周围物体密度11-15",
+                  "count_num": 248
+              },
+          ],
+          activeContent: {
+            policyName: 'gantt',
+            index: 1,
+            x: 'scenes_name',
+            y: 'count_num'
+          },
+          initHeight: 280,
+          initWidth: 600,
+          initTitle: '',
+          needTitle: true,
         },
-        initHeight: 280,
-        initWidth: 600,
-        initTitle: '',
-        needTitle: true,
-      },
-      allData5: {
-        data: [
-            {
-                "scenes_name": "物体车切出",
-                "count_num": 648
-            },
-            {
-                "scenes_name": "主车减速",
-                "count_num": 615
-            },
-            {
-                "scenes_name": "主车加速",
-                "count_num": 598
-            },
-            {
-                "scenes_name": "物体车切入",
-                "count_num": 542
-            },
-            {
-                "scenes_name": "主车跟随前车",
-                "count_num": 401
-            },
-            {
-                "scenes_name": "周围物体密度11-15",
-                "count_num": 248
-            },
-        ],
-        activeContent: {
-          policyName: 'stack',
-          index: 1,
-          x: 'scenes_name',
-          y: 'count_num'
+        classifyAllData5: {
+          data: [
+              {
+                  "scenes_name": "物体车切出",
+                  "count_num": 648
+              },
+              {
+                  "scenes_name": "主车减速",
+                  "count_num": 615
+              },
+              {
+                  "scenes_name": "主车加速",
+                  "count_num": 598
+              },
+              {
+                  "scenes_name": "物体车切入",
+                  "count_num": 542
+              },
+              {
+                  "scenes_name": "主车跟随前车",
+                  "count_num": 401
+              },
+              {
+                  "scenes_name": "周围物体密度11-15",
+                  "count_num": 248
+              },
+          ],
+          activeContent: {
+            policyName: 'stack',
+            index: 1,
+            x: 'scenes_name',
+            y: 'count_num'
+          },
+          initHeight: 280,
+          initWidth: 1200,
+          initTitle: '按分类统计物体ID转换次数',
+          needTitle: true,
         },
-        initHeight: 280,
-        initWidth: 1200,
-        initTitle: '',
-        needTitle: false,
+        timeAllData1: {
+          data: [
+              {
+                  "scenes_name": "周围物体密度-大于20",
+                  "count_num": 36
+              },
+              {
+                  "scenes_name": "主车匀速行驶",
+                  "count_num": 3
+              }
+          ],
+          activeContent: {
+            policyName: 'multiBar',
+            index: 1,
+            x: 'scenes_name',
+            y: 'count_num'
+          },
+          initHeight: 280,
+          initWidth: 600,
+          needTitle: true,
+          initTitle: "按时间分段统计TP、FP、FN"
+        },        
+        timeAllData2: {
+          data: [
+              {
+                  "scenes_name": "前方无车",
+                  "count_num": 133
+              },
+              {
+                  "scenes_name": "主车停车",
+                  "count_num": 126
+              },
+              {
+                  "scenes_name": "周围物体密度0-5",
+                  "count_num": 74
+              },
+              {
+                  "scenes_name": "物体横穿",
+                  "count_num": 41
+              },
+              {
+                  "scenes_name": "主车转弯",
+                  "count_num": 37
+              },
+              {
+                  "scenes_name": "周围物体密度-大于20",
+                  "count_num": 36
+              },
+              {
+                  "scenes_name": "主车匀速行驶",
+                  "count_num": 3
+              }
+          ],
+          activeContent: {
+            policyName: 'multiBar',
+            index: 1,
+            x: 'scenes_name',
+            y: 'count_num'
+          },
+          initHeight: 280,
+          initWidth: 600,
+          initTitle: '按时间分段统计recall、precision、marco-p、marco-r、marco-f1',
+          needTitle: true,
+        },
+        timeAllData3: {
+          data: [
+              {
+                  "scenes_name": "周围物体密度0-5",
+                  "count_num": 74
+              },
+              {
+                  "scenes_name": "物体横穿",
+                  "count_num": 41
+              },
+              {
+                  "scenes_name": "主车转弯",
+                  "count_num": 37
+              },
+              {
+                  "scenes_name": "周围物体密度-大于20",
+                  "count_num": 36
+              },
+              {
+                  "scenes_name": "主车匀速行驶",
+                  "count_num": 3
+              }
+          ],
+          activeContent: {
+            policyName: 'lines',
+            index: 1,
+            x: 'scenes_name',
+            y: 'count_num'
+          },
+          initHeight: 280,
+          initWidth: 600,
+          initTitle: '按时间分段统计分类正确率',
+          needTitle: true,
+        },
+        timeAllData4: {
+          data: [
+              {
+                  "scenes_name": "物体车切出",
+                  "count_num": 648
+              },
+              {
+                  "scenes_name": "主车减速",
+                  "count_num": 615
+              },
+              {
+                  "scenes_name": "主车加速",
+                  "count_num": 598
+              },
+              {
+                  "scenes_name": "物体车切入",
+                  "count_num": 542
+              },
+              {
+                  "scenes_name": "主车跟随前车",
+                  "count_num": 401
+              },
+              {
+                  "scenes_name": "周围物体密度11-15",
+                  "count_num": 248
+              },
+          ],
+          activeContent: {
+            policyName: 'stack',
+            index: 1,
+            x: 'scenes_name',
+            y: 'count_num'
+          },
+          initHeight: 280,
+          initWidth: 600,
+          initTitle: '按时间分段统计识别物体ID转换次数',
+          needTitle: true,
+        },
+        distanceAllData1: {
+          data: [
+              {
+                  "scenes_name": "周围物体密度-大于20",
+                  "count_num": 36
+              },
+              {
+                  "scenes_name": "主车匀速行驶",
+                  "count_num": 3
+              }
+          ],
+          activeContent: {
+            policyName: 'multiBar',
+            index: 1,
+            x: 'scenes_name',
+            y: 'count_num'
+          },
+          initHeight: 280,
+          initWidth: 600,
+          needTitle: true,
+          initTitle: "按距离分段统计统计TP、FP、FN"
+        },
+        distanceAllData2: {
+          data: [
+              {
+                  "scenes_name": "周围物体密度0-5",
+                  "count_num": 74
+              },
+              {
+                  "scenes_name": "物体横穿",
+                  "count_num": 41
+              },
+              {
+                  "scenes_name": "主车转弯",
+                  "count_num": 37
+              },
+              {
+                  "scenes_name": "周围物体密度-大于20",
+                  "count_num": 36
+              },
+              {
+                  "scenes_name": "主车匀速行驶",
+                  "count_num": 3
+              }
+          ],
+          activeContent: {
+            policyName: 'multiBar',
+            index: 1,
+            x: 'scenes_name',
+            y: 'count_num'
+          },
+          initHeight: 280,
+          initWidth: 600,
+          initTitle: '按距离分段统计recall、precision、marco-p、marco-r、marco-f1',
+          needTitle: true,
+        },
+        distanceAllData3: {
+          data: [
+              {
+                  "scenes_name": "前方无车",
+                  "count_num": 133
+              },
+              {
+                  "scenes_name": "主车停车",
+                  "count_num": 126
+              },
+              {
+                  "scenes_name": "周围物体密度0-5",
+                  "count_num": 74
+              },
+              {
+                  "scenes_name": "物体横穿",
+                  "count_num": 41
+              },
+              {
+                  "scenes_name": "主车转弯",
+                  "count_num": 37
+              },
+              {
+                  "scenes_name": "周围物体密度-大于20",
+                  "count_num": 36
+              },
+              {
+                  "scenes_name": "主车匀速行驶",
+                  "count_num": 3
+              }
+          ],
+          activeContent: {
+            policyName: 'lines',
+            index: 1,
+            x: 'scenes_name',
+            y: 'count_num'
+          },
+          initHeight: 280,
+          initWidth: 600,
+          initTitle: '按距离统计分类正确率',
+          needTitle: true,
+        },
+        distanceAllData4: {
+          data: [
+              {
+                  "scenes_name": "物体车切出",
+                  "count_num": 648
+              },
+              {
+                  "scenes_name": "主车减速",
+                  "count_num": 615
+              },
+              {
+                  "scenes_name": "主车加速",
+                  "count_num": 598
+              },
+              {
+                  "scenes_name": "物体车切入",
+                  "count_num": 542
+              },
+              {
+                  "scenes_name": "主车跟随前车",
+                  "count_num": 401
+              },
+              {
+                  "scenes_name": "周围物体密度11-15",
+                  "count_num": 248
+              },
+          ],
+          activeContent: {
+            policyName: 'stack',
+            index: 1,
+            x: 'scenes_name',
+            y: 'count_num'
+          },
+          initHeight: 280,
+          initWidth: 600,
+          initTitle: '按距离统计识别物体ID转换次数',
+          needTitle: true,
+        },
+        classifyTimeAllData1: {
+          data: [
+              {
+                  "scenes_name": "周围物体密度-大于20",
+                  "count_num": 36
+              },
+              {
+                  "scenes_name": "主车匀速行驶",
+                  "count_num": 3
+              }
+          ],
+          activeContent: {
+            policyName: 'multiBar',
+            index: 1,
+            x: 'scenes_name',
+            y: 'count_num'
+          },
+          initHeight: 280,
+          initWidth: 600,
+          needTitle: true,
+          initTitle: "按分类按帧统计TP"
+        },
+        classifyTimeAllData2: {
+          data: [
+              {
+                  "scenes_name": "周围物体密度-大于20",
+                  "count_num": 36
+              },
+              {
+                  "scenes_name": "主车匀速行驶",
+                  "count_num": 3
+              }
+          ],
+          activeContent: {
+            policyName: 'multiBar',
+            index: 1,
+            x: 'scenes_name',
+            y: 'count_num'
+          },
+          initHeight: 280,
+          initWidth: 600,
+          needTitle: true,
+          initTitle: "按分类按帧统计FP"
+        },
+        classifyTimeAllData3: {
+          data: [
+              {
+                  "scenes_name": "周围物体密度-大于20",
+                  "count_num": 36
+              },
+              {
+                  "scenes_name": "主车匀速行驶",
+                  "count_num": 3
+              }
+          ],
+          activeContent: {
+            policyName: 'multiBar',
+            index: 1,
+            x: 'scenes_name',
+            y: 'count_num'
+          },
+          initHeight: 280,
+          initWidth: 600,
+          needTitle: true,
+          initTitle: "按分类按帧统计FN"
+        },
+        classifyTimeAllData4: {
+          data: [
+              {
+                  "scenes_name": "周围物体密度-大于20",
+                  "count_num": 36
+              },
+              {
+                  "scenes_name": "主车匀速行驶",
+                  "count_num": 3
+              }
+          ],
+          activeContent: {
+            policyName: 'lines',
+            index: 1,
+            x: 'scenes_name',
+            y: 'count_num'
+          },
+          initHeight: 280,
+          initWidth: 600,
+          needTitle: true,
+          initTitle: "按分类按帧统计recall"
+        },
+        classifyTimeAllData5: {
+          data: [
+              {
+                  "scenes_name": "周围物体密度-大于20",
+                  "count_num": 36
+              },
+              {
+                  "scenes_name": "主车匀速行驶",
+                  "count_num": 3
+              }
+          ],
+          activeContent: {
+            policyName: 'lines',
+            index: 1,
+            x: 'scenes_name',
+            y: 'count_num'
+          },
+          initHeight: 280,
+          initWidth: 600,
+          needTitle: true,
+          initTitle: "按分类按帧统计precision"
+        },
+        classifyTimeAllData6: {
+          data: [
+              {
+                  "scenes_name": "周围物体密度-大于20",
+                  "count_num": 36
+              },
+              {
+                  "scenes_name": "主车匀速行驶",
+                  "count_num": 3
+              }
+          ],
+          activeContent: {
+            policyName: 'lines',
+            index: 1,
+            x: 'scenes_name',
+            y: 'count_num'
+          },
+          initHeight: 280,
+          initWidth: 600,
+          needTitle: true,
+          initTitle: "按分类按时间分段统计分类正确率"
+        },
+        classifyTimeAllData7: {
+          data: [
+              {
+                  "scenes_name": "周围物体密度-大于20",
+                  "count_num": 36
+              },
+              {
+                  "scenes_name": "主车匀速行驶",
+                  "count_num": 3
+              }
+          ],
+          activeContent: {
+            policyName: 'lines',
+            index: 1,
+            x: 'scenes_name',
+            y: 'count_num'
+          },
+          initHeight: 280,
+          initWidth: 600,
+          needTitle: true,
+          initTitle: "按分类按帧统计marco-p"
+        },
+        classifyTimeAllData8: {
+          data: [
+              {
+                  "scenes_name": "周围物体密度-大于20",
+                  "count_num": 36
+              },
+              {
+                  "scenes_name": "主车匀速行驶",
+                  "count_num": 3
+              }
+          ],
+          activeContent: {
+            policyName: 'lines',
+            index: 1,
+            x: 'scenes_name',
+            y: 'count_num'
+          },
+          initHeight: 280,
+          initWidth: 600,
+          needTitle: true,
+          initTitle: "按分类按帧统计marco-r"
+        },
+        classifyTimeAllData9: {
+          data: [
+              {
+                  "scenes_name": "周围物体密度-大于20",
+                  "count_num": 36
+              },
+              {
+                  "scenes_name": "主车匀速行驶",
+                  "count_num": 3
+              }
+          ],
+          activeContent: {
+            policyName: 'lines',
+            index: 1,
+            x: 'scenes_name',
+            y: 'count_num'
+          },
+          initHeight: 280,
+          initWidth: 600,
+          needTitle: true,
+          initTitle: "按分类按帧统计marco-f1"
+        },
+        classifyTimeAllData10: {
+          data: [
+              {
+                  "scenes_name": "周围物体密度-大于20",
+                  "count_num": 36
+              },
+              {
+                  "scenes_name": "主车匀速行驶",
+                  "count_num": 3
+              }
+          ],
+          activeContent: {
+            policyName: 'multiBar',
+            index: 1,
+            x: 'scenes_name',
+            y: 'count_num'
+          },
+          initHeight: 280,
+          initWidth: 600,
+          needTitle: true,
+          initTitle: "按分类按时间分段统计识别物体ID转换次数"
+        },
       },
+      
+      
     }
   },
   methods: {
     handleCheckAllChange (val) {
-      this.checkedCities = val ? this.typeArray : []
+      this.checkedTypes = val ? this.typeArray : []
       this.isIndeterminate = false
     },
-    handleCheckedCitiesChange(value) {
+    handlecheckedTypesChange(value) {
       const checkedCount = value.length
       this.checkAll = checkedCount === this.typeArray.length
       this.isIndeterminate = checkedCount > 0 && checkedCount < this.typeArray.length
