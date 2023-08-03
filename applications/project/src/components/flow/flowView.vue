@@ -126,7 +126,7 @@ function getFlowAdapter(){
           const { dataSetName } = getDataSetname(res.data.nodes_info,data[i].id)
           data[i].data.text = dataSetName
         }else{
-          data[i].data.text = '点击选择数据集';
+          data[i].data.text = data[i].name ? data[i].name + '：点击选择数据集' : '点击选择数据集'
         }
       }
       if(data[i].type == 'output'){
