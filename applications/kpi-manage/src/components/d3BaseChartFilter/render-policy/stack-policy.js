@@ -67,183 +67,183 @@ export default class PhStackChartPolicy extends policy{
 
     render (d3, data, ele) {
       ele.style = `width:auto`
-      data = [
-        {
-          "scenes_name": "物体车切出",
-          "count_num": 10,
-          "zProperty": '测试1'
-        },
-        {
-          "scenes_name": "物体车切出",
-          "count_num": 34,
-          "zProperty": '测试2'
-        },
-        {
-          "scenes_name": "物体车切出",
-          "count_num": 60,
-          "zProperty": '测试3'
-        },
-        {
-          "scenes_name": "物体车切出",
-          "count_num": 20,
-          "zProperty": '测试4'
-        },
-        {
-          "scenes_name": "物体车切出",
-          "count_num": 20,
-          "zProperty": '测试5'
-        },
-        {
-          "scenes_name": "物体车切出",
-          "count_num": 20,
-          "zProperty": '测试6'
-        },
-        {
-          "scenes_name": "主车减速",
-          "count_num": 60,
-          "zProperty": '测试1'
-        },
-        {
-          "scenes_name": "主车减速",
-          "count_num": 90,
-          "zProperty": '测试2'
-        },
-        {
-          "scenes_name": "主车减速",
-          "count_num": 70,
-          "zProperty": '测试3'
-        },
-        {
-          "scenes_name": "主车减速",
-          "count_num": 60,
-          "zProperty": '测试4'
-        },
-        {
-          "scenes_name": "物体车切入",
-          "count_num": 32,
-          "zProperty": '测试1'
-        },
-        {
-          "scenes_name": "物体车切入",
-          "count_num": 55,
-          "zProperty": '测试2'
-        },
-        {
-          "scenes_name": "物体车切入",
-          "count_num": 78,
-          "zProperty": '测试3'
-        },
-        {
-          "scenes_name": "物体车切入",
-          "count_num": 67,
-          "zProperty": '测试4'
-        },
-        // {
-        //   "scenes_name": "主车跟随前车",
-        //   "count_num": 45,
-        //   "zProperty": '测试1'
-        // },
-        // {
-        //   "scenes_name": "主车跟随前车",
-        //   "count_num": 25,
-        //   "zProperty": '测试2'
-        // },
-        // {
-        //   "scenes_name": "主车跟随前车",
-        //   "count_num": 23,
-        //   "zProperty": '测试3'
-        // },
-        {
-          "scenes_name": "主车跟随前车",
-          "count_num": 300,
-          "zProperty": '测试5'
-        },
-        {
-          "scenes_name": "前方无车",
-          "count_num": 45,
-          "zProperty": '测试1'
-        },
-        {
-          "scenes_name": "前方无车",
-          "count_num": 25,
-          "zProperty": '测试2'
-        },
-        {
-          "scenes_name": "前方无车",
-          "count_num": 230,
-          "zProperty": '测试3'
-        },
-        {
-          "scenes_name": "前方无车",
-          "count_num": 120,
-          "zProperty": '测试4'
-        },
-        {
-          "scenes_name": "物体横穿",
-          "count_num": 45,
-          "zProperty": '测试1'
-        },
-        {
-          "scenes_name": "物体横穿",
-          "count_num": 24,
-          "zProperty": '测试2'
-        },
-        {
-          "scenes_name": "物体横穿",
-          "count_num": 34,
-          "zProperty": '测试3'
-        },
-        {
-          "scenes_name": "物体横穿",
-          "count_num": 54,
-          "zProperty": '测试4'
-        },
-        {
-          "scenes_name": "主车转弯",
-          "count_num": 56,
-          "zProperty": '测试1'
-        },
-        {
-          "scenes_name": "主车转弯",
-          "count_num": 234,
-          "zProperty": '测试2'
-        },
-        {
-          "scenes_name": "主车转弯",
-          "count_num": 45,
-          "zProperty": '测试3'
-        },
-        {
-          "scenes_name": "主车转弯",
-          "count_num": 24,
-          "zProperty": '测试4'
-        },
-        {
-          "scenes_name": "主车转弯1",
-          "count_num": 45,
-          "zProperty": '测试1'
-        },
-        {
-          "scenes_name": "主车转弯1",
-          "count_num": 34,
-          "zProperty": '测试2'
-        },
-        {
-          "scenes_name": "主车转弯1",
-          "count_num": 34,
-          "zProperty": '测试3'
-        },
-        {
-          "scenes_name": "主车转弯1",
-          "count_num": 12,
-          "zProperty": '测试4'
-        },
-        {
-          "scenes_name": "主车转弯1",
-          "count_num": 12,
-          "zProperty": '测试5'
-        },
-    ]
+    //   data = [
+    //     {
+    //       "scenes_name": "物体车切出",
+    //       "count_num": 10,
+    //       "zProperty": '测试1'
+    //     },
+    //     {
+    //       "scenes_name": "物体车切出",
+    //       "count_num": 34,
+    //       "zProperty": '测试2'
+    //     },
+    //     {
+    //       "scenes_name": "物体车切出",
+    //       "count_num": 60,
+    //       "zProperty": '测试3'
+    //     },
+    //     {
+    //       "scenes_name": "物体车切出",
+    //       "count_num": 20,
+    //       "zProperty": '测试4'
+    //     },
+    //     {
+    //       "scenes_name": "物体车切出",
+    //       "count_num": 20,
+    //       "zProperty": '测试5'
+    //     },
+    //     {
+    //       "scenes_name": "物体车切出",
+    //       "count_num": 20,
+    //       "zProperty": '测试6'
+    //     },
+    //     {
+    //       "scenes_name": "主车减速",
+    //       "count_num": 60,
+    //       "zProperty": '测试1'
+    //     },
+    //     {
+    //       "scenes_name": "主车减速",
+    //       "count_num": 90,
+    //       "zProperty": '测试2'
+    //     },
+    //     {
+    //       "scenes_name": "主车减速",
+    //       "count_num": 70,
+    //       "zProperty": '测试3'
+    //     },
+    //     {
+    //       "scenes_name": "主车减速",
+    //       "count_num": 60,
+    //       "zProperty": '测试4'
+    //     },
+    //     {
+    //       "scenes_name": "物体车切入",
+    //       "count_num": 32,
+    //       "zProperty": '测试1'
+    //     },
+    //     {
+    //       "scenes_name": "物体车切入",
+    //       "count_num": 55,
+    //       "zProperty": '测试2'
+    //     },
+    //     {
+    //       "scenes_name": "物体车切入",
+    //       "count_num": 78,
+    //       "zProperty": '测试3'
+    //     },
+    //     {
+    //       "scenes_name": "物体车切入",
+    //       "count_num": 67,
+    //       "zProperty": '测试4'
+    //     },
+    //     // {
+    //     //   "scenes_name": "主车跟随前车",
+    //     //   "count_num": 45,
+    //     //   "zProperty": '测试1'
+    //     // },
+    //     // {
+    //     //   "scenes_name": "主车跟随前车",
+    //     //   "count_num": 25,
+    //     //   "zProperty": '测试2'
+    //     // },
+    //     // {
+    //     //   "scenes_name": "主车跟随前车",
+    //     //   "count_num": 23,
+    //     //   "zProperty": '测试3'
+    //     // },
+    //     {
+    //       "scenes_name": "主车跟随前车",
+    //       "count_num": 300,
+    //       "zProperty": '测试5'
+    //     },
+    //     {
+    //       "scenes_name": "前方无车",
+    //       "count_num": 45,
+    //       "zProperty": '测试1'
+    //     },
+    //     {
+    //       "scenes_name": "前方无车",
+    //       "count_num": 25,
+    //       "zProperty": '测试2'
+    //     },
+    //     {
+    //       "scenes_name": "前方无车",
+    //       "count_num": 230,
+    //       "zProperty": '测试3'
+    //     },
+    //     {
+    //       "scenes_name": "前方无车",
+    //       "count_num": 120,
+    //       "zProperty": '测试4'
+    //     },
+    //     {
+    //       "scenes_name": "物体横穿",
+    //       "count_num": 45,
+    //       "zProperty": '测试1'
+    //     },
+    //     {
+    //       "scenes_name": "物体横穿",
+    //       "count_num": 24,
+    //       "zProperty": '测试2'
+    //     },
+    //     {
+    //       "scenes_name": "物体横穿",
+    //       "count_num": 34,
+    //       "zProperty": '测试3'
+    //     },
+    //     {
+    //       "scenes_name": "物体横穿",
+    //       "count_num": 54,
+    //       "zProperty": '测试4'
+    //     },
+    //     {
+    //       "scenes_name": "主车转弯",
+    //       "count_num": 56,
+    //       "zProperty": '测试1'
+    //     },
+    //     {
+    //       "scenes_name": "主车转弯",
+    //       "count_num": 234,
+    //       "zProperty": '测试2'
+    //     },
+    //     {
+    //       "scenes_name": "主车转弯",
+    //       "count_num": 45,
+    //       "zProperty": '测试3'
+    //     },
+    //     {
+    //       "scenes_name": "主车转弯",
+    //       "count_num": 24,
+    //       "zProperty": '测试4'
+    //     },
+    //     {
+    //       "scenes_name": "主车转弯1",
+    //       "count_num": 45,
+    //       "zProperty": '测试1'
+    //     },
+    //     {
+    //       "scenes_name": "主车转弯1",
+    //       "count_num": 34,
+    //       "zProperty": '测试2'
+    //     },
+    //     {
+    //       "scenes_name": "主车转弯1",
+    //       "count_num": 34,
+    //       "zProperty": '测试3'
+    //     },
+    //     {
+    //       "scenes_name": "主车转弯1",
+    //       "count_num": 12,
+    //       "zProperty": '测试4'
+    //     },
+    //     {
+    //       "scenes_name": "主车转弯1",
+    //       "count_num": 12,
+    //       "zProperty": '测试5'
+    //     },
+    // ]
         let title = this.title
         const marginTop = this.marginTop
         const marginRight = this.marginRight
@@ -350,14 +350,14 @@ export default class PhStackChartPolicy extends policy{
             .call(yAxis)
             .call(g => g.select(".domain").remove())
             .call(g => g.selectAll(".tick line").clone()
-                .attr("x2", width - marginLeft - marginRight)
-                .attr("stroke-opacity", 0.1))
+            .attr("x2", width - marginLeft - marginRight)
+            .attr("stroke-opacity", 0.1))
             .call(g => g.append("text")
-                .attr("x", -marginLeft)
-                .attr("y", 10)
-                .attr("fill", "currentColor")
-                .attr("text-anchor", "start")
-                .text(yLabel));
+            .attr("x", -marginLeft)
+            .attr("y", 10)
+            .attr("fill", "currentColor")
+            .attr("text-anchor", "start")
+            .text(yLabel));
 
         const bar = svg.append("g")
             .selectAll("g")
@@ -403,17 +403,9 @@ export default class PhStackChartPolicy extends policy{
         return this.schema.requestSchema(ele)
     }
 
-    buildStackChartQueryString() {
-        return "select " + this.yPropertyFunc + "(`" + this.yProperty + "`) as `" + this.yProperty + "`,`" + this.xProperty + "`,`" + this.zProperty + "` from `" + this.datasource.projectId + "_" + this.dataset + "` group by `" + this.xProperty + "`" + ", `" + this.zProperty + "`"
-    }
-
-    buildPolicySchema() {
-        return [this.yProperty, this.xProperty, this.zProperty]
-    }
-
     refreshData(ele) {
         if (this.xProperty && this.yProperty) {
-            return this.datasource.refreshPolicyData(ele, this.buildStackChartQueryString(), this.buildPolicySchema())
+            return this.datasource.refreshPolicyData(ele, this.xProperty, this.yProperty)
         }
     }
 

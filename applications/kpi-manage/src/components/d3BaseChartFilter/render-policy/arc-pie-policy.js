@@ -26,7 +26,7 @@ export default class PhPieChartPolicy extends policy{
     }
 
     policyName() {
-        return "pie"
+        return "archPie"
     }
 
     resetPolicyConstraints(option) {

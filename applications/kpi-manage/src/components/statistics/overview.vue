@@ -5,45 +5,38 @@
         <insightpage :allData="allData1" />
       </div>
       <div class="chart-item mr">
-        <insightpage :allData="allData2" />
-        
+        <insightpage  :allData="allData2" />
       </div>
     </div>
     <div class="chart-area">
       <div class="chart-item mr">
-        <insightpage :allData="allData3" />
+        <insightpage  :allData="allData3" />
       </div>
       <div class="chart-item">
-        <insightpage :allData="allData4" />
-        
+        <insightpage  :allData="allData4" />
       </div>
     </div>
   </div>
 </template>
 <script>
 import insightpage from '@/components/d3BaseChartFilter/insightpage.vue'
+import { func_charts_adapter } from '@/api/scene'
+
 export default {
   components: {
     insightpage
   },
   data() {
     return {
+      isRender: false,
       allData1: {
-        data: [
-            {
-                "scenes_name": "周围物体密度-大于20",
-                "count_num": 36
-            },
-            {
-                "scenes_name": "主车匀速行驶",
-                "count_num": 3
-            }
-        ],
+        data: [],
         activeContent: {
           policyName: 'stack',
           index: 1,
           x: 'scenes_name',
-          y: 'count_num'
+          y: 'count_num',
+          z: ''
         },
         initHeight: 280,
         initWidth: 600,
@@ -52,26 +45,6 @@ export default {
       },
       allData2: {
         data: [
-            {
-                "scenes_name": "周围物体密度0-5",
-                "count_num": 74
-            },
-            {
-                "scenes_name": "物体横穿",
-                "count_num": 41
-            },
-            {
-                "scenes_name": "主车转弯",
-                "count_num": 37
-            },
-            {
-                "scenes_name": "周围物体密度-大于20",
-                "count_num": 36
-            },
-            {
-                "scenes_name": "主车匀速行驶",
-                "count_num": 3
-            }
         ],
         activeContent: {
           policyName: 'stack',
@@ -85,36 +58,7 @@ export default {
         needTitle: true,
       },
       allData3: {
-        data: [
-            {
-                "scenes_name": "前方无车",
-                "count_num": 133
-            },
-            {
-                "scenes_name": "主车停车",
-                "count_num": 126
-            },
-            {
-                "scenes_name": "周围物体密度0-5",
-                "count_num": 74
-            },
-            {
-                "scenes_name": "物体横穿",
-                "count_num": 41
-            },
-            {
-                "scenes_name": "主车转弯",
-                "count_num": 37
-            },
-            {
-                "scenes_name": "周围物体密度-大于20",
-                "count_num": 36
-            },
-            {
-                "scenes_name": "主车匀速行驶",
-                "count_num": 3
-            }
-        ],
+        data: [],
         activeContent: {
           policyName: 'arcPie',
           index: 1,
@@ -127,32 +71,7 @@ export default {
         needTitle: true,
       },
       allData4: {
-        data: [
-            {
-                "scenes_name": "物体车切出",
-                "count_num": 648
-            },
-            {
-                "scenes_name": "主车减速",
-                "count_num": 615
-            },
-            {
-                "scenes_name": "主车加速",
-                "count_num": 598
-            },
-            {
-                "scenes_name": "物体车切入",
-                "count_num": 542
-            },
-            {
-                "scenes_name": "主车跟随前车",
-                "count_num": 401
-            },
-            {
-                "scenes_name": "周围物体密度11-15",
-                "count_num": 248
-            },
-        ],
+        data: [ ],
         activeContent: {
           policyName: 'arcPie',
           index: 1,
@@ -165,6 +84,64 @@ export default {
         needTitle: true,
       },
     }
+  },
+  mounted() {
+    this.getChart()
+  },
+  methods: {
+    getChart() {
+      this.allData1.activeContent.x = "time_bins"
+      this.allData1.activeContent.y = "obj_count"
+      this.allData1.activeContent.z = "obj_class_dut"
+      func_charts_adapter({
+          "dataSource": {"db_type": "mongo", "table_name": "matching_df"},
+          "chartsType": "normal_chart",
+          "xAxisLabels": ["obj_class_dut", "time_bins"],
+          "yAxisLabels": [{"column": "obj_count", "agg": "count"}],
+          "customParams": {"match": [{"runid": "sensorkpi_pipeline_v1__2023-08-03__09:44:27__j3xD59pq4WCKM8mCkrH4hM"}]}
+      }).then(res=>{
+        res.data.forEach(it => {it.time_bins = String(it.time_bins)})
+        this.allData1.data = res.data
+      })
+
+      this.allData2.activeContent.x = "time_bins"
+      this.allData2.activeContent.y = "obj_count"
+      this.allData2.activeContent.z = "obj_class_ref"
+      func_charts_adapter({
+          "dataSource": {"db_type": "mongo", "table_name": "matching_df"},
+          "chartsType": "normal_chart",
+          "xAxisLabels": ["obj_class_ref", "time_bins"],
+          "yAxisLabels": [{"column": "obj_count", "agg": "count"}],
+          "customParams": {"match": [{"runid": "sensorkpi_pipeline_v1__2023-08-03__09:44:27__j3xD59pq4WCKM8mCkrH4hM"}]}
+      }).then(res=>{
+        res.data.forEach(it => {it.time_bins = String(it.time_bins)})
+        this.allData2.data = res.data
+      })
+
+      this.allData3.activeContent.x = "obj_class_dut"
+      this.allData3.activeContent.y = "obj_count"
+      func_charts_adapter({
+        "dataSource": {"db_type": "mongo", "table_name": "matching_df"},
+        "chartsType": "normal_chart",
+        "xAxisLabels": ["obj_class_dut"],
+        "yAxisLabels": [{"column": "obj_count", "agg": "count"}],
+        "customParams": {"match": [{"runid": "sensorkpi_pipeline_v1__2023-08-03__09:44:27__j3xD59pq4WCKM8mCkrH4hM"}]}
+      }).then(res=>{
+        this.allData3.data = res.data
+      })
+
+      this.allData4.activeContent.x = "obj_class_ref"
+      this.allData4.activeContent.y = "obj_count"
+      func_charts_adapter({
+          "dataSource": {"db_type": "mongo", "table_name": "matching_df"},
+          "chartsType": "normal_chart",
+          "xAxisLabels": ["obj_class_ref"],
+          "yAxisLabels": [{"column": "obj_count", "agg": "count"}],
+          "customParams": {"match": [{"runid": "sensorkpi_pipeline_v1__2023-08-03__09:44:27__j3xD59pq4WCKM8mCkrH4hM"}]}
+      }).then(res=>{
+        this.allData4.data = res.data
+      })
+    },
   }
 }
 </script>

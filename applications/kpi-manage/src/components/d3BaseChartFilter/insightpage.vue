@@ -81,57 +81,57 @@ export default {
           }
           else if (content.policyName === "arcPie") {
               return new arcPiePolicy(content.index,
-                  new PhHistogramDatasource(content.index, content.index, this.allData.data),
+                  new PhHistogramDatasource(content.index, this.allData.data),
                   { xProperty: content.x, yProperty: content.y })
           }
           else if (content.policyName === "pie") {
               return new PiePolicy(content.index,
-                  new PhHistogramDatasource(content.index, content.index, this.allData.data),
+                  new PhHistogramDatasource(content.index, this.allData.data),
                   { xProperty: content.x, yProperty: content.y })
           }
           else if (content.policyName === "stack") {
               return new StackPolicy(content.index,
-                  new PhHistogramDatasource(content.index, content.index, this.allData.data),
-                  { xProperty: content.x, yProperty: content.y })
+                  new PhHistogramDatasource(content.index, this.allData.data),
+                  { xProperty: content.x, yProperty: content.y, zProperty: content.z })
           }
           else if (content.policyName === "scatterplot") {
               return new ScatterplotPolicy(content.index,
-                  new PhHistogramDatasource(content.index, content.index, this.allData.data),
+                  new PhHistogramDatasource(content.index, this.allData.data),
                   { xProperty: content.x, yProperty: content.y })
           }
           else if (content.policyName === "lines") {
               return new LinesPolicy(content.index,
-                  new PhHistogramDatasource(content.index, content.index, this.allData.data),
+                  new PhHistogramDatasource(content.index, this.allData.data),
                   {xProperty: content.x, yProperty: content.y})
 
           }
           else if (content.policyName === "shadeLines") {
               return new shadeLinesPolicy(content.index,
-                  new PhHistogramDatasource(content.index, content.index, this.allData.data),
+                  new PhHistogramDatasource(content.index, this.allData.data),
                   {xProperty: content.x, yProperty: content.y})
 
           }
           else if (content.policyName === "multiBar") {
               return new multiBarPolicy(content.index,
-                  new PhHistogramDatasource(content.index, content.index, this.allData.data),
+                  new PhHistogramDatasource(content.index, this.allData.data),
                   {xProperty: content.x, yProperty: content.y})
 
           }
           else if (content.policyName === "gantt") {
               return new ganttPolicy(content.index,
-                  new PhHistogramDatasource(content.index, content.index, this.allData.data),
+                  new PhHistogramDatasource(content.index, this.allData.data),
                   {xProperty: content.x, yProperty: content.y})
 
           }
           else if (content.policyName === "distributeTable") {
               return new distributeTablePolicy(content.index,
-                  new PhHistogramDatasource(content.index, content.index, this.allData.data),
+                  new PhHistogramDatasource(content.index, this.allData.data),
                   {xProperty: content.x, yProperty: content.y})
           }
           else if (content.policyName === "statisticPolicy") {
               return new statisticPolicy(content.index,
-                  new PhHistogramDatasource(content.index, content.index, this.allData.data),
-                  {xProperty: content.x, yProperty: content.y})
+                  new PhHistogramDatasource(content.index, this.allData.data),
+                  {xProperty: content.x, yProperty: content.y, zProperty: content.z})
           }
           else {
 

@@ -19,7 +19,12 @@ export function func_scenes(data) {
     }
   })
 }
-
-
-// /api/func_kpi_executions?page[offset]=0&page[limit]=10&filter[flow]=LD1ae816df&sort=-created&filter[status]=success
-// /api/func_kpi_executions?page[offset]=0&page[limit]=10&page[flow]=LD1ae816df&filter[status]=success&sort=-created
+// 图表请求
+export function func_charts_adapter(data) {
+  let url = '/api/func_charts_adapter'
+  return request({
+    url: url,
+    method:'POST',
+    data
+  })
+}
