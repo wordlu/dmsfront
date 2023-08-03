@@ -28,7 +28,7 @@
               <span>误差指标</span>
             </span>
           </template>
-          误差指标
+          <errorIndicator />
         </el-tab-pane>
         <el-tab-pane name="errorScenario">
           <template #label>
@@ -37,20 +37,20 @@
               <span>错误场景</span>
             </span>
           </template>
-          错误场景
+          <errorScenario />
         </el-tab-pane>
-        <el-tab-pane label="帧数分布图" name="frame">
+        <el-tab-pane label="帧数分布图" name="frameDistribute">
           <template #label>
             <span class="custom-tabs-label">
               <img src="/icon/default/kpi/帧数分布.svg" alt="" class="tab-icon">
               <span>帧数分布图</span>
             </span>
           </template>
-          帧数分布图
+          <frameDistribute />
         </el-tab-pane>
       </el-tabs>
-      <!-- <div class="system-param"> -->
-      <paramsContainer />
+      <!-- <div> -->
+        <paramsContainer v-if="tabActiveName === 'classify' || tabActiveName === 'errorIndicator' || tabActiveName === 'overview'"/>
       <!-- </div> -->
     </div>
   </div>
@@ -63,6 +63,9 @@ import statisticsInfo from "@/components/statistics/basicInfo.vue";
 import paramsContainer from "@/components/statistics/paramsContainer.vue";
 import classify from "@/components/statistics/classify.vue";
 import overview from "@/components/statistics/overview.vue";
+import errorIndicator from "@/components/statistics/errorIndicator.vue";
+import errorScenario from "@/components/statistics/errorScenario.vue";
+import frameDistribute from "@/components/statistics/frameDistribute.vue";
 import { func_scenes } from '@/api/scene'
 import jsCookie from 'js-cookie'
 import { ref, getCurrentInstance } from 'vue'

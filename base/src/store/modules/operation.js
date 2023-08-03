@@ -136,7 +136,7 @@ const state = {
     },
     {
       name: "kpiManage",
-      entry: "http://localhost:8085/apps/kpiManageList/",
+      entry: "http://localhost:8084/apps/kpiManageList/",
       container: "#Appmicro",
       activeRule: [],
       props:{}

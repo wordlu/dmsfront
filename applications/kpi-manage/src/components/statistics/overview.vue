@@ -173,7 +173,7 @@ export default {
     display: flex;
     overflow: auto;
     margin-right: 24px;
-    height: calc(100vh - 430px);;
+    height: calc(100vh - 430px);
     .chart-area {
       flex: 1;
       .chart-item {
