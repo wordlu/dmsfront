@@ -64,7 +64,7 @@
                 <template slot-scope="scope">
                   <el-select v-model="scope.row.projectkey" @change="changeProjectkey(scope.row)" placeholder="请选择项目" v-if="scope.row.type == 'add'" size="mini">
                     <el-option
-                      v-for="item in filterProjects('已关闭')"
+                      v-for="item in filterProjects()"
                       :key="item.projectkey"
                       :label="item.name"
                       :value="item.projectkey">
@@ -80,7 +80,7 @@
                 <template slot-scope="scope">
                   <el-select v-model="scope.row.projectkey" readonly @change="changeProjectkey(scope.row)" placeholder="请选择项目" v-if="scope.row.type == 'add'" size="mini">
                     <el-option
-                      v-for="item in filterProjects('已关闭')"
+                      v-for="item in filterProjects()"
                       :key="item.projectkey"
                       :label="item.projectkey"
                       :value="item.projectkey">
@@ -215,7 +215,7 @@
       width="1000px"
       top="50px"
       v-dialogDrag
-      :show-close="false"
+      :show-close="true"
       :before-close="handleClose2">
       <span>
         <el-form :model="tableData[editerData.index]"  ref="ruleForm2" label-width="200" class="demo-ruleForm" size="mini">
@@ -223,7 +223,7 @@
               <el-form-item  style="flex: 1;" label="项目名称"  prop="projectkey" :rules="[{ required: true, message: '请选择项目', trigger: 'blur' }]">
               <el-select v-model="tableData[editerData.index].projectkey" @change="changeProjectkey(tableData[editerData.index])" placeholder="请选择项目"  size="mini">
                 <el-option
-                  v-for="item in filterProjects('已关闭')"
+                  v-for="item in filterProjects()"
                   :key="item.projectkey"
                   :label="item.name"
                   :value="item.projectkey">
@@ -233,7 +233,7 @@
             <el-form-item   style="flex: 1;" label="项目缩写" :rules="[{ required: true, message: '请选择项目', trigger: 'blur' }]">
               <el-select v-model="tableData[editerData.index].projectkey" @change="changeProjectkey(tableData[editerData.index])" placeholder="请选择项目"  size="mini">
                 <el-option
-                  v-for="item in filterProjects('已关闭')"
+                  v-for="item in filterProjects()"
                   :key="item.projectkey"
                   :label="item.projectkey"
                   :value="item.projectkey">
@@ -445,9 +445,9 @@ export default {
       })
       return arr;
     },
-    filterProjects(arg){
+    filterProjects(){
       let arr = this.func_reviewers_info.projects.filter((item)=>{
-        return item.status !== arg
+        return item.status !== '已关闭'&&item.status !== '暂停'
       })
       return arr;
     },
