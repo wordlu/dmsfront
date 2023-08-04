@@ -379,6 +379,13 @@ export default {
     }
   },
   created(){
+    if (this.$store.getters.func_reviewers_info) {
+      sessionStorage.setItem('func_reviewers_info', JSON.stringify(this.$store.getters.func_reviewers_info));
+      // const userString = sessionStorage.getItem('func_reviewers_info');
+      // const storedUser = JSON.parse(userString);
+      // console.log(storedUser,'func_reviewers_info');
+    }
+
     if(this.editerDailyProps.row){
       this.defaultDate = this.dateFormat('YYYY-mm-dd',this.editerDailyProps.row.date)
       this.ruleForm.date1 = this.dateFormat('YYYY-mm-dd',this.editerDailyProps.row.date)
@@ -595,6 +602,7 @@ export default {
         let normaltime = 0;
         let overtime = 0;
         if(this.ruleForm.department == ''){
+
           this.ruleForm.department = this.func_reviewers_info.user_department.department
         }
         for(let i=0;i<this.tableData.length;i++){
@@ -723,13 +731,16 @@ export default {
             type: 'warning'
           }).then(async ()=>{
             if(this.editerDailyProps.row){
+              // 防止没有department数据 从sessionStorage获取数据
+              const func_reviewers_info = JSON.parse(sessionStorage.getItem('func_reviewers_info'));
+
               await this.$api['updateItem']('reports',this.editerDailyProps.row.id,{
                 account:Cookies.get('account'),
                 date:this.ruleForm.date1,
                 status:"未审核",
                 reviewers:Array.from(new Set(reviewers)),
                 reviewstatus:reviewstatus,
-                department:this.ruleForm.department,
+                department:this.ruleForm.department||func_reviewers_info.user_department.department,
                 normaltime:normaltime,
                 overtime:overtime,
                 projects:Array.from(new Set(projects))
@@ -755,13 +766,16 @@ export default {
                 }
               })
             }else{
+              // 防止没有department数据 从sessionStorage获取数据
+              const func_reviewers_info = JSON.parse(sessionStorage.getItem('func_reviewers_info'));
+
               let options = {
                 account:Cookies.get('account'),
                 date:this.ruleForm.date1,
                 status:"未审核",
                 reviewers:Array.from(new Set(reviewers)),
                 reviewstatus:reviewstatus,
-                department:this.ruleForm.department,
+                department:this.ruleForm.department||func_reviewers_info.user_department.department,
                 normaltime:parseFloat(parseFloat(normaltime).toFixed(1)),
                 overtime:parseFloat(parseFloat(overtime).toFixed(1)),
                 projects:Array.from(new Set(projects))
