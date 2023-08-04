@@ -1,7 +1,7 @@
 <template>
   <div class="overview-content">
-    <div class="chart-area">
-      <div class="chart-item mr">
+    <div class="chart-area" ref="chartAreaItem">
+      <div class="chart-item mr" >
         <insightpage :allData="allData1" />
       </div>
       <div class="chart-item mr">
@@ -28,6 +28,7 @@ export default {
   },
   data() {
     return {
+      chartItemWidth: 0,
       isRender: false,
       allData1: {
         data: [],
@@ -39,7 +40,7 @@ export default {
           z: ''
         },
         initHeight: 280,
-        initWidth: 600,
+        initWidth: 0,
         needTitle: true,
         initTitle: "DUT目标按帧统计"
       },
@@ -53,7 +54,7 @@ export default {
           y: 'count_num'
         },
         initHeight: 280,
-        initWidth: 600,
+        initWidth: 0,
         initTitle: 'GT目标按帧统计',
         needTitle: true,
       },
@@ -66,7 +67,7 @@ export default {
           y: 'count_num'
         },
         initHeight: 280,
-        initWidth: 600,
+        initWidth: 0,
         initTitle: 'DUT物体个数',
         needTitle: true,
       },
@@ -79,7 +80,7 @@ export default {
           y: 'count_num'
         },
         initHeight: 280,
-        initWidth: 600,
+        initWidth: 0,
         initTitle: 'GT物体个数',
         needTitle: true,
       },
@@ -87,6 +88,11 @@ export default {
   },
   mounted() {
     this.getChart()
+    this.chartItemWidth = this.$refs.chartAreaItem.offsetWidth - 24 * 4
+    this.allData1.initWidth = this.chartItemWidth
+    this.allData2.initWidth = this.chartItemWidth
+    this.allData3.initWidth = this.chartItemWidth
+    this.allData4.initWidth = this.chartItemWidth
   },
   methods: {
     getChart() {
