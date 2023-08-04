@@ -10,7 +10,7 @@
               <span>总览</span>
             </span>
           </template>
-          <overview></overview>
+          <overview @getChartWidth="getChartWidth"></overview>
         </el-tab-pane>
         <el-tab-pane name="classify">
           <template #label>
@@ -19,7 +19,7 @@
               <span>分类指标</span>
             </span>
           </template>
-          <classify />
+          <classify :chartItemWidth="chartItemWidth" />
         </el-tab-pane>
         <el-tab-pane name="errorIndicator">
           <template #label>
@@ -28,7 +28,7 @@
               <span>误差指标</span>
             </span>
           </template>
-          <errorIndicator />
+          <errorIndicator :chartItemWidth="chartItemWidth" />
         </el-tab-pane>
         <el-tab-pane name="errorScenario">
           <template #label>
@@ -50,7 +50,9 @@
         </el-tab-pane>
       </el-tabs>
       <!-- <div> -->
-        <paramsContainer v-if="tabActiveName === 'classify' || tabActiveName === 'errorIndicator' || tabActiveName === 'overview'"/>
+        <paramsContainer  
+          :systemParamsInfo="getSystemParamsInfo(sceneInfo)"
+          v-if="tabActiveName === 'classify' || tabActiveName === 'errorIndicator' || tabActiveName === 'overview'"/>
       <!-- </div> -->
     </div>
   </div>
@@ -74,6 +76,7 @@ const { proxy } = getCurrentInstance()
 const tabActiveName = ref("overview")
 const sceneInfo = ref({})
 const isRender = ref(false)
+const chartItemWidth = ref(0)
 let iconsallData = []
 
 const getIcons = () => {
@@ -89,6 +92,15 @@ function getSceneInfo(){
     sceneInfo.value = data
     isRender.value = true
   })
+}
+
+const getSystemParamsInfo = (data) => {
+  if (data.system_params_info) return data.system_params_info
+  return []
+}
+
+const getChartWidth = (data) => {
+  chartItemWidth.value = data
 }
 
 getIcons()

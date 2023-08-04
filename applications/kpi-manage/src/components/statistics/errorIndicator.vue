@@ -1515,6 +1515,18 @@ export default {
       
     }
   },
+  props: {
+    chartItemWidth: Number,
+  },
+  watch: {
+    chartItemWidth(val) {
+      if (val) {
+        for (let key in this.allData) {
+          this.allData[key]["initWidth"] = val
+        }
+      }
+    }
+  },
   methods: {
     handleCheckAllChange (val) {
       this.checkedTypes = val ? this.typeArray : []

@@ -44,7 +44,7 @@ export default {
           y: 'count_num'
         },
         initHeight: 340,
-        initWidth: 1200,
+        initWidth: 1100,
         needTitle: false,
         initTitle: ""
       },

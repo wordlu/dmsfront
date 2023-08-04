@@ -68,10 +68,11 @@ export default class PhPieChartPolicy extends policy{
         const strokeWidth = this.strokeWidth
         const strokeLinejoin = this.strokeLinejoin
         const padAngle = this.padAngle
+        const colorArray = ['#FFA581', '#FEC929', '#44CB4A', '#619CDF', '#6C54FF', '#BD4DB9']
 
         const colorScale = d3.scaleOrdinal()
             .domain(d3.range(data.length))
-            .range(d3.schemeSet3);
+            .range(colorArray);
 
         const that = this
         const computeN = (x) => {
@@ -82,25 +83,17 @@ export default class PhPieChartPolicy extends policy{
             return x[that.yProperty]
         }
 
-        const title = (x) => { return data[x][that.xProperty] }
+        const title = (x) => { 
+          return data[x][that.xProperty] + "-" + data[x][that.yProperty]
+        }
 
         // Compute values.
         const N = d3.map(data, computeN)
         const V = d3.map(data, computeV)
         const I = d3.range(N.length).filter(i => !isNaN(V[i]))
 
-        // Unique the names.
-        // if (names === undefined) names = N;
         let names = N
         names = new d3.InternSet(names)
-
-        // Chose a default color scheme based on cardinality.
-        if (this.colors === undefined) this.colors = d3.schemeSpectral[names.size];
-        if (this.colors === undefined) this.colors = d3.quantize(t => d3.interpolateSpectral(t * 0.8 + 0.1), names.size);
-
-        // Construct scales.
-        const color = d3.scaleOrdinal(names, this.colors);
-
         // Compute titles.
         if (this.title === undefined) {
             const formatValue = d3.format(this.format);
@@ -132,26 +125,9 @@ export default class PhPieChartPolicy extends policy{
             .attr("fill", d => colorScale(N[d.data]))
             .attr("d", arc)
             .append("title")
-            .text(d => title(d.data));
-
-        // svg.append("g")
-        //     .attr("font-family", "sans-serif")
-        //     .attr("font-size", 10)
-        //     .attr("text-anchor", "middle")
-        //     .selectAll("text")
-        //     .data(arcs)
-        //     .join("text")
-        //     .attr("transform", d => `translate(${arcLabel.centroid(d)})`)
-        //     .selectAll("tspan")
-        //     .data(d => {
-        //         const lines = `${title(d.data)}`.split(/\n/);
-        //         return (d.endAngle - d.startAngle) > 0.25 ? lines : lines.slice(0, 1);
-        //     })
-        //     .join("tspan")
-        //     .attr("x", 0)
-        //     .attr("y", (_, i) => `${i * 1.1}em`)
-        //     .attr("font-weight", (_, i) => i ? null : "bold")
-        //     .text(d => d);
+            .text(d => {
+              return title(d.data)
+            });
     }
 
     refreshSchema(ele) {

@@ -89,6 +89,7 @@ export default {
   mounted() {
     this.getChart()
     this.chartItemWidth = this.$refs.chartAreaItem.offsetWidth - 24 * 4
+    this.$emit("getChartWidth", this.chartItemWidth)
     this.allData1.initWidth = this.chartItemWidth
     this.allData2.initWidth = this.chartItemWidth
     this.allData3.initWidth = this.chartItemWidth

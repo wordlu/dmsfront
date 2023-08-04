@@ -18,7 +18,7 @@
     </div>
     <div class="chart-content" v-if="checkedTypes.length === 1 && checkedTypes[0] === '按分类统计'">
       <div class="chart-area">
-        <div class="chart-item ">
+        <div class="chart-item " ref="chartItem">
           <insightpage :allData="allData.classifyAllData1" />
         </div>
         <div class="chart-item ">
@@ -41,7 +41,7 @@
     </div>
     <div class="chart-content" v-if="checkedTypes.length === 1 && checkedTypes[0] === '按时间分段统计'">
       <div class="chart-area">
-        <div class="chart-item ">
+        <div class="chart-item" ref="chartItem">
           <insightpage :allData="allData.timeAllData1" />
         </div>
         <div class="chart-item ">
@@ -1514,6 +1514,21 @@ export default {
       
       
     }
+  },
+  props: {
+    chartItemWidth: Number,
+  },
+  watch: {
+    chartItemWidth(val) {
+      if (val) {
+        for (let key in this.allData) {
+          this.allData[key]["initWidth"] = val
+        }
+      }
+    }
+  },
+  mounted() {
+
   },
   methods: {
     handleCheckAllChange (val) {

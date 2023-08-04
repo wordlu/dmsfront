@@ -8,36 +8,21 @@
     </div>
     <el-collapse class="collapse-area" v-model="activeNames" @change="handleChange">
       <el-collapse-item title="时空同步前DUT" name="1">
-        <div>
-          Consistent with real life: in line with the process and logic of real
-          life, and comply with languages and habits that the users are used to;
-        </div>
-        <div>
-          Consistent within interface: all elements should be consistent, such
-          as: design style, icons and texts, position of elements, etc.
+        <div v-for="(item,index) in systemParamsInfo" :key="item.title+index">
+          <span>{{ item.title }}</span>:
+          <span> {{ item.value }}</span>
         </div>
       </el-collapse-item>
       <el-collapse-item title="时空同步前GT" name="2">
-        <div>
-          Operation feedback: enable the users to clearly perceive their
-          operations by style updates and interactive effects;
-        </div>
-        <div>
-          Visual feedback: reflect current state by updating or rearranging
-          elements of the page.
+        <div v-for="(item,index) in systemParamsInfo" :key="item.title+index">
+          <span>{{ item.title }}</span>:
+          <span> {{ item.value }}</span>
         </div>
       </el-collapse-item>
       <el-collapse-item title="时空同步match后的DUT和GT" name="3">
-        <div>
-          Simplify the process: keep operating process simple and intuitive;
-        </div>
-        <div>
-          Definite and clear: enunciate your intentions clearly so that the
-          users can quickly understand and make decisions;
-        </div>
-        <div>
-          Easy to identify: the interface should be straightforward, which helps
-          the users to identify and frees them from memorizing and recalling.
+        <div v-for="(item,index) in systemParamsInfo" :key="item.title+index">
+          <span>{{ item.title }}</span>:
+          <span> {{ item.value }}</span>
         </div>
       </el-collapse-item>
     </el-collapse>
@@ -50,6 +35,9 @@ export default {
     return{
       activeNames: ['1', '2', '3', '4']
     }
+  },
+  props: {
+    systemParamsInfo: Array
   },
   created(){
     // this.getActions()
