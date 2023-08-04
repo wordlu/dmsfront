@@ -57,6 +57,13 @@ module.exports = {
         //日报管理系统
         target: 'http://daily-report.dms.liangdao.ai.10.86.14.200.nip.io',
         //数据解决方案
+
+
+        // 长安
+        // target: 'http://ca.dms.ld.10.86.14.200.sslip.io',
+        // 测讯
+        // target: 'http://cx.dms.ld.10.86.14.200.nip.io',
+
         // target: 'http://ca.dms.10.86.46.254.nip.io',
         //zhulu.dms
         // target: "http://zhulu.dms.liangdao.ai.10.86.14.200.nip.io",
