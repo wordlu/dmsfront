@@ -68,9 +68,13 @@ export default class PhPieChartPolicy extends policy{
         const strokeWidth = this.strokeWidth
         const strokeLinejoin = this.strokeLinejoin
         const padAngle = this.padAngle
+        const colorArray = ['#FFA581', '#FEC929', '#44CB4A', '#619CDF', '#6C54FF', '#BD4DB9']
+
         const colorScale = d3.scaleOrdinal()
-        .domain(d3.range(data.length))
-        .range(d3.schemeSet3);
+            .domain(d3.range(data.length))
+            .range(colorArray);
+
+            
         const that = this
         const computeN = (x) => {
             return x[that.xProperty]
