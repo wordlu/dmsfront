@@ -5,6 +5,7 @@ import { Controls } from '@vue-flow/controls'
 import { MiniMap } from '@vue-flow/minimap'
 import './lib/flow.css'
 import { func_flow_adapter } from '@/api/flow'
+import { ElNotification } from 'element-plus'
 
 // customNodes
 import taskNode from './customNodes/script.vue'
@@ -35,7 +36,7 @@ let statusLegend = ref([
   },
   {
     lable:'等待',
-    color:'#01B0B7'
+    color:'#ffde00'
   }
 ])
 let data;
@@ -65,6 +66,18 @@ const props = defineProps({
   execution:{
     type: String,
     required: true,
+  },
+  isStop:{
+    type: Boolean,
+    required: true,
+  }
+})
+
+let faileds = []
+
+watch(()=>props.isRuning,(newValue)=>{
+  if(!newValue){
+    faileds = []
   }
 })
 
@@ -98,13 +111,11 @@ function getFlowAdapter(){
         }
         data[i].data.pattern = '/'+data[i].pattern;
         data[i].data.title = data[i].title;
-
-        if(props.isRuning){
+        if(!props.isStop){
           const { status,status_class } = setStatus(res.data.nodes_info,data[i].id)
           data[i].data.status = status
           data[i].data.status_class = status_class
         }
-        
       }
       if(data[i].type == 'input'){
         if(!data[i].data){
@@ -115,7 +126,7 @@ function getFlowAdapter(){
           const { dataSetName } = getDataSetname(res.data.nodes_info,data[i].id)
           data[i].data.text = dataSetName
         }else{
-          data[i].data.text = '点击选择数据集';
+          data[i].data.text = data[i].name ? data[i].name + '：点击选择数据集' : '点击选择数据集'
         }
       }
       if(data[i].type == 'output'){
@@ -150,8 +161,6 @@ function getFlowAdapter(){
     onConnect((params) => addEdges(params))
   })
 }
-
-
 
 function nodeClick({connectedEdges,event,node}) {
   emit("setClickNode",{},node)
@@ -197,6 +206,25 @@ function setLineStroke(id,info){
         animated:false
       }
     }else if(info[arr[1]].task.status == 'failed'){
+      console.log(info[arr[1]],'info[arr[1]]')
+      let hasTask = faileds.filter((item)=>{
+        return info[arr[1]].params.title == item
+      })
+      if(hasTask.length == 0){
+        faileds.push(info[arr[1]].params.title)
+        ElNotification({
+          title: `${info[arr[1]].params.title} 执行失败`,
+          dangerouslyUseHTMLString: true,
+          message: '<strong>点击按钮查看详情</strong>',
+          type: 'error',
+          duration:100000,
+          position:'bottom-right',
+          onClick(){
+            window.history.pushState(null,'',`/project/projectFlowHistory/${jsCookie.get('flowId')}`)
+          }
+        })
+      }
+      
       return {
         color:'red',
         animated:false
@@ -234,7 +262,7 @@ function setLineStroke(id,info){
         <div class="node-text">
           {{ data.title }}
         </div>
-        <div :class="`flowScript-task script-def`" v-if="!isRuning">
+        <div :class="`flowScript-task script-def`" v-if="isStop">
           <el-tooltip :content="data.title" effect="customized">
             <svg-icon :icon-class="data.title" :class="`flowScript script-def`" style="width:44px;height:44px;"/>
           </el-tooltip>
@@ -274,6 +302,10 @@ function setLineStroke(id,info){
 </template>
 
 <style lang="scss">
+  .el-notification{
+    right: 350px!important;
+    cursor: pointer;
+  }
   #flowView{
     width: 100%;
     height: 100%;
@@ -284,7 +316,7 @@ function setLineStroke(id,info){
       transform: scale(75%);
       transform-origin: bottom right;
     }
-
+    
     .node-text{
       width: 120px;
       position: absolute;

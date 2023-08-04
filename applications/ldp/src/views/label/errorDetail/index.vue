@@ -322,10 +322,13 @@ export default {
         }
       }
       console.log(file);
+      if (this.createTask.dialogVisible) {
+        return;
+      }
       if (!file) {
         this.$message({
-          message: '粘贴内容非图片',
-          type: 'error'
+          message: '正在粘贴非图片内容',
+          type: 'info'
         });
         return;
       }

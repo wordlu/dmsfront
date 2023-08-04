@@ -222,7 +222,7 @@ export default {
             projectnumber: this.ruleForm.projectnumber,
             name: this.ruleForm.name,
             startdate: this.ruleForm.dates[0],
-            enddate: this.ruleForm.dates[1], 
+            enddate: this.ruleForm.dates[1],
             source: this.ruleForm.source,
             department: this.ruleForm.department,
             projecttype: this.ruleForm.projecttype,

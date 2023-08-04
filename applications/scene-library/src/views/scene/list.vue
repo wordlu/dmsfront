@@ -23,7 +23,15 @@
           @select="handleSelect"
           @clear="clearInput"
         />
-
+        <el-date-picker
+          v-model="startEndDate"
+          type="datetimerange"
+          style="width:373px; height: 37px; margin-left: 10px;"
+          range-separator="-"
+          start-placeholder="开始时间"
+          end-placeholder="结束时间"
+          @change="startEndDateChange"
+        />
         <div class="vertical"></div>
       </div>
       <!-- 筛选按钮 -->
@@ -50,14 +58,18 @@ import { ref , onMounted , getCurrentInstance } from 'vue';
 import tagsVue from '@/components/tags/tags.vue'
 import filterTagsVue from '@/components/tags/filterTags.vue'
 import dataSetTable from '@/components/scenelib/table.vue'
+import jsCookie from 'js-cookie'
+
 const { proxy } = getCurrentInstance()
 
 const search = ref({
   input:null,
-  icons:[]
+  icons:[],
+  startEndDate: null
 })
 
 const state = ref('')
+const startEndDate = ref([])
 const searchIcons = ref([])
 const iconsall = ref([])
 const showFilterContent = ref(false)
@@ -65,13 +77,24 @@ const reList = ref(0)
 
 const restaurants = ref([])
 
+const startEndDateChange = (value) => {
+  startEndDate.value = value
+  if (startEndDate.value) {
+    search.value.startEndDate = [Number(value[0].getTime() + '000000'), Number(value[1].getTime() + '000000')]
+  } else {
+    search.value.startEndDate = null
+  }
+}
+
 const querySearch = (queryString, cb) => {
   let params = {
     offset:0,
     limit:200,
     fuzzyMatch:[
       'name',queryString
-    ]
+    ],
+    project: jsCookie.get('projectId'),
+    "filter[created][min]": "2000-01-01 00:00:00",
   };
 
   proxy.$api['findAll']('datasets',params).then(res=>{
@@ -191,9 +214,11 @@ function reFilter() {
     }
 
     .search-input{
-      width: 332px;
+      // width: 332px;
       padding-right: 12px;
       position: relative;
+      display: flex;
+      align-items: center;
       .vertical{
         width: 2px;
         height: 28px;
@@ -211,6 +236,10 @@ function reFilter() {
   }
   .table_list{
     height: calc(100% - 144px);
+
+    .el-table::before {
+      background-color: transparent;
+    }
   }
 }
 </style>

@@ -14,6 +14,8 @@ export function errors(error){
         store.dispatch('operation/logout').then(() => {
           location.reload()
         })
+        // 退出时调用keycloak 登出接口
+        location.href = keycloakInfo.logout;
       })
       location.href = keycloakInfo.logout_redirect_uri
     }

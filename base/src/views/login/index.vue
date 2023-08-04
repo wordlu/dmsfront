@@ -1,6 +1,6 @@
 <template>
   <div id="Login">
-    <commonVue v-if="$keycloak.client !== 'ca'"/>
+    <commonVue v-if="$keycloak.client !== 'ca' && $keycloak.client !== 'cx'"/>
     <dmsVue v-else/>
   </div>
 </template>
@@ -15,7 +15,7 @@ export default {
   name: 'Login',
   data() {
     return {
-      
+
     }
   },
   created(){
@@ -23,13 +23,13 @@ export default {
     console.log(process.env.NODE_ENV,'process.ENV')
   },
   mounted() {
-    
+
   },
   computed: {
-    
+
   },
   methods: {
-    
+
   }
 }
 </script>

@@ -108,7 +108,7 @@ export default {
         },
         {
           lable:'等待',
-          color:'#01B0B7'
+          color:'#ffde00'
         }
       ]
     }
@@ -349,6 +349,11 @@ export default {
     color: #EB4747;
     background: rgba(235, 71, 71, 0.12);;
     border-color: #EB4747;
+  }
+  &.queued {
+    color:#ffdd00;
+    background: rgba(255, 222, 0, 0.12);;
+    border-color: #ffdd00;
   }
 }
 </style>

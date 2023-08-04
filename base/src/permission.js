@@ -68,8 +68,14 @@ router.beforeEach(async(to, from, next) => {
         });
       } else {
         try {
-          // await store.dispatch('icons/getIcons')
-          // await store.dispatch('icons/getTags')
+          // 兼容本地调试，否则会白屏
+          if (window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
+            // 在非本地地址上执行特定代码逻辑
+            // 线上本地打开注释都会白屏
+            // await store.dispatch('icons/getIcons')
+            // await store.dispatch('icons/getTags')
+          }
+
           await store.dispatch('operation/getInfo')
           const systemId = Cookies.get('systemId')
           //获取组件信息

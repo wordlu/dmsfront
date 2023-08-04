@@ -16,11 +16,12 @@
         </template>
       </el-table-column>
       <el-table-column
-        prop="size"
+        prop="category"
         align="center"
-        label="数据大小">
+        label="类型">
         <template slot-scope="scope">
-          {{ byteToTB(scope.row.size) }}
+          <!-- {{ byteToTB(scope.row.size) }} -->
+          {{ formatterType(scope.row.category) }}
         </template>
       </el-table-column>
       <el-table-column
@@ -79,6 +80,31 @@ export default {
       currentPage:0,
       total:0,
       activeRow:{},
+      dataType:[{
+        name: '点云',
+        value: 'pointCloud'
+      }, {
+        name: '摄像头视频',
+        value: 'cameraVideo'
+      }, {
+        name: '感知视频',
+        value: 'perceptualVideo'
+      }, {
+        name: 'can',
+        value: 'can'
+      }, {
+        name: '高精惯导',
+        value: 'inertialNavigation'
+      }, {
+        name: '高精地图',
+        value: 'map'
+      }, {
+        name: '自动化标注成果',
+        value: 'autoLabeling'
+      }, {
+        name: '人工标注成果',
+        value: 'manualLabeling'
+      }],
       params:{
         offset:0,
         limit:10,
@@ -190,6 +216,10 @@ export default {
         }else{
             return '0KB'
         }
+    },
+    formatterType(type) {
+      const item = this.dataType.filter(it => it.value === type)[0]
+      return item ? item.name : type
     },
     formatter(thistime, fmt) {
       if (!thistime) return '--'

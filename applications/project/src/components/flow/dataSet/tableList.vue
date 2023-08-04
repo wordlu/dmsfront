@@ -47,11 +47,18 @@ const emits = defineEmits(['select'])
 function rowClick(row, col, event) {
   emits('select', row.id,row)
 }
-
+// 筛选指定标签
+function filterTag(id) {
+  if (Array.isArray(id)) {
+    return props.allTags.filter(item => id.includes(item.id) )
+  }
+  return props.allTags.find(item => item.id === id)
+}
 function filterTags(ids) {
   // console.log(proxy)
   if (!ids) return
-  return $filter.filterTag(ids) || []
+  // return $filter.filterTag(ids) || []
+  return filterTag(ids) || []
 }
 
 </script>

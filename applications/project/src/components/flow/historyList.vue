@@ -7,7 +7,7 @@
         <!-- runId & 状态 -->
         <div class="list-item-line">
           <span class="list-item-id" :title="item.runid">{{ item.runid }}</span>
-          <span class="run-status" :class="item.status">{{ statusMap[item.status] }}</span>
+          <span class="run-status" :class="getStatusClass(item.status)">{{ getStatus(item.status) }}</span>
         </div>
         <!-- 执行时间 & 执行人 -->
         <div class="list-item-line mt-4">
@@ -50,12 +50,21 @@ export default {
       'failed': '失败',
       'running': '进行中',
       'success': '已通过',
+      'queued': '排队中'
     }
     return {
       isShow:false
     }
   },
   methods: {
+    getStatusClass(status) {
+      if (!status) return 'queued' 
+      return status
+    },
+    getStatus(status) {
+      if (!status) return '排队中' 
+      return this.statusMap[status]
+    },
     itemClick(item) {
       this.$emit('setSelectedId',item._id)
     },

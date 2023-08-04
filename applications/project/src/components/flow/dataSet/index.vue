@@ -18,8 +18,8 @@
     <div class="search">
       <div class="search-input">
         <el-input
-          placeholder="搜索数据集"
-          prefix-icon="el-icon-search"
+          placeholder="搜索数据集名称"
+          :prefix-icon="Search"
           size="small"
           style="width:320px"
           clearable
@@ -54,6 +54,7 @@ import { ref, getCurrentInstance, onMounted, computed } from 'vue'
 import { useRoute } from 'vue-router'
 import filterTags from '@/components/flow/dataSet/filterTags.vue'
 import tags from './tags.vue'
+import { Search } from '@element-plus/icons-vue'
 import tableList from './tableList.vue'
 import { ElMessage } from 'element-plus'
 import jsCookie from 'js-cookie'
@@ -88,7 +89,8 @@ function getList() {
     limit: 10,
     offset: (curPage.value - 1) * 10,
     project: jsCookie.get('projectId'),
-    sort:'-created'
+    sort:'-created',
+    "filter[created][min]":'2000-01-01 00:00:00'
   }
   if (selIcons.value.length > 0) {
     query.tags = selIcons.value.join(',')
@@ -216,6 +218,11 @@ function sureClick() {
       width: 332px;
       padding-right: 12px;
       position: relative;
+
+      .el-input--prefix .el-input__inner {
+        padding-left: 16px !important;
+      }
+
       .vertical{
         width: 2px;
         height: 28px;
