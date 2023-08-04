@@ -259,6 +259,7 @@ export default class PhStackChartPolicy extends policy{
         const yLabel = this.yLabel
         const offset = d3.stackOffsetDiverging // stack offset method
         const order = d3.stackOrderNone // stack order method
+        const legendArray = []
 
         const that = this
         const computeX = (item) => {
@@ -299,20 +300,17 @@ export default class PhStackChartPolicy extends policy{
 
         // Omit any data not present in the x- and z-domains.
         const I = d3.range(X.length).filter(i => xDomain.has(X[i]) && zDomain.has(Z[i]));
-
-        // Compute a nested array of series where each series is [[y1, y2], [y1, y2],
-        // [y1, y2], …] representing the y-extent of each stacked rect. In addition,
-        // each tuple has an i (index) property so that we can refer back to the
-        // original data point (data[i]). This code assumes that there is only one
-        // data point for a given unique x- and z-value.
         const series = d3.stack()
             .keys(zDomain)
-            .value(([x, I], z) => Y[I.get(z)])
+            .value(([x,a], z) => {
+              return Y[a.get(z)]
+            })
             .order(order)
             .offset(offset)
             (d3.rollup(I, ([i]) => i, i => X[i], i => Z[i]))
-            .map(s => s.map(d => Object.assign(d, {i: d.data[1].get(s.key)})));
-
+            .map(s => s.map(d => {
+              return Object.assign(d, { i: d.data[1].get(s.key) }) 
+            }));
         // Compute the default y-domain. Note: diverging stacks can be negative.
         const yDomain = d3.extent(series.flat(2));
 
@@ -346,7 +344,7 @@ export default class PhStackChartPolicy extends policy{
             .attr("style", "max-width: 100%; height: auto; height: intrinsic;");
 
         svg.append("g")
-            .attr("transform", `translate(${marginLeft},0)`)
+            .attr("transform", `translate(${marginLeft}, -${marginBottom})`)
             .call(yAxis)
             .call(g => g.select(".domain").remove())
             .call(g => g.selectAll(".tick line").clone()
@@ -358,12 +356,15 @@ export default class PhStackChartPolicy extends policy{
             .attr("fill", "currentColor")
             .attr("text-anchor", "start")
             .text(yLabel));
-
         const bar = svg.append("g")
             .selectAll("g")
             .data(series)
             .join("g")
             .attr("fill", ([{i}]) => {
+              if (legendArray.filter(it => it.key === Z[i]).length < 1) {
+                legendArray.push({key:Z[i], value:color(Z[i])}) 
+              }
+              console.log("legendArray", legendArray)
               return color(Z[i])
             })
             .selectAll("rect")
@@ -374,11 +375,11 @@ export default class PhStackChartPolicy extends policy{
             })
             .attr("y", ([y1, y2]) => {
                 if (isNaN(y1)) {
-                    return yScale(y2)
+                    return yScale(y2) - marginBottom
                 } else if (isNaN(y2)) {
-                    return yScale(y1)
+                    return yScale(y1) - marginBottom
                 } else {
-                    return Math.min(yScale(y1), yScale(y2))
+                    return Math.min(yScale(y1), yScale(y2)) - marginBottom
                 }
             })
             .attr("height", ([y1, y2]) => {
@@ -389,14 +390,58 @@ export default class PhStackChartPolicy extends policy{
                     return Math.abs(yScale(y1) - yScale(y2))
                 }
             })
-            .attr("width", xScale.bandwidth() / 2);
+            .attr("width", xScale.bandwidth() / 2)
 
         if (title) bar.append("title")
             .text(({i}) => title(i));
 
         svg.append("g")
-            .attr("transform", `translate(0,${yScale(0)})`)
+            .attr("transform", function(d, i) {
+              return "translate(0," + (yScale(0)-marginBottom) + ")"; 
+            })
             .call(xAxis);
+
+        var legend = svg.selectAll(".legend") 
+            .data(legendArray)
+            .enter().append("g")
+            .attr("class", "legend")
+            .attr("transform", function(d, i, a) {
+              let length = 0
+              if (!d.key) {length = 6}
+              else {length = d.key.length}
+              const ilength = length * 14
+              let preLength = 0
+              if (a[i-1]) {
+                if (!a[i-1].key) {preLength = 10}
+                else {preLength = a[i-1].key.length}
+              }
+              const preilength = preLength * 14
+              return "translate("+ (ilength+preilength) + "," + (yScale(0)) + ")"; 
+            })
+        
+        //绘制文字后方的颜色框或线
+        legend.append("rect")
+            .attr("x", 10) //width是svg的宽度，x属性用来调整位置
+            // .attr("x", (width / 160) * 157)  
+            //或者可以用width的分数来表示，更稳定一些，这是我试出来的，下面同
+            .attr("y", 8)
+            .attr("width", 8)
+            .attr("height", 8) //设低一些就是线，高一些就是面，很好理解
+            .style("fill", (d, i) => {
+              return d.value
+            })
+
+        //绘制图例文字
+        legend.append("text")
+            .attr("x",8)
+            // .attr("x", (width / 40) * 39)
+            .attr("y", 15)
+            .style("text-anchor", "end") //样式对齐
+            .style("font-size", "12px") //样式对齐
+            .text((d, i) => {
+              return d.key
+            })
+            .style("fill", "#5A5E72")
     }
 
     refreshSchema(ele) {
