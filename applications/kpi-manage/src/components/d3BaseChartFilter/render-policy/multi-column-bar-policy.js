@@ -81,14 +81,6 @@ export default class PhBarChartPolicy extends policy{
                 "ccc": 101,
                 "aaa": 120
               },
-              {
-                "scenes_name": "物体车切出2",
-                "count_num": 400,
-                "zProperty": 200,
-                "bbb": 101,
-                "ccc": 101,
-                "aaa": 120
-              },
           ]
         }
         
@@ -113,7 +105,14 @@ export default class PhBarChartPolicy extends policy{
             return item[that.xProperty]
         }
         const computeY = (item) => {
-            return parseFloat(item[that.yProperty])
+          // 获取当前item的最大值
+          const maxY = Object.keys(item).map(it => {
+            if (!isNaN(item[it])) {
+              return parseFloat(item[it])
+            }
+            return 0
+          })
+          return d3.max(maxY)
         }
         const computeXDomain = (d3, xdata) => {
             return new d3.InternSet(xdata)
@@ -131,19 +130,15 @@ export default class PhBarChartPolicy extends policy{
             return [height - marginBottom, marginTop]
         }
 
-        // Compute values.
         const X = d3.map(data, computeX);
         const Y = d3.map(data, computeY);
 
-        // Compute default domains, and unique the x-domain.
         const xDomain = computeXDomain(d3, X)
         const yDomain = computeYDomain(d3, Y)
         const xRange = computeSizeXRange()
         const yRange = computeSizeYRange()
 
-        // Omit any data not present in the x-domain.
         const I = d3.range(X.length).filter(i => xDomain.has(X[i]));
-        console.log(I)
          // 组装数据 便于绘制
         const items = data.map((row) => {
           let item = []
@@ -157,23 +152,12 @@ export default class PhBarChartPolicy extends policy{
           })
           return item
         })
-        console.log(items)
+
         // Construct scales, axes, and formats.
         const xScale = d3.scaleBand(xDomain, xRange).padding(xPadding);
         const yScale = yType(yDomain, yRange);
         const xAxis = d3.axisBottom(xScale).tickSizeOuter(0);
-        // const yAxis = d3.axisLeft(yScale).ticks(height / 40, yFormat);
         const yAxis = d3.axisLeft(yScale).ticks(height / 40, yFormat);
-
-        // Compute titles.
-        if (title === undefined) {
-            const formatValue = yScale.tickFormat(100, yFormat);
-            title = i => `${X[i]}\n${formatValue(Y[i])}`;
-        } else {
-            const O = d3.map(data, d => d);
-            const T = title;
-            title = i => T(O[i], i, data);
-        }
 
         // 绘图区域
         const svg = d3.select(ele)
@@ -223,22 +207,10 @@ export default class PhBarChartPolicy extends policy{
           })
           .attr('width', xScale.bandwidth() / items[0].length)
           .attr('height', (g) => yScale(0) - yScale(g[1]))
-        
-        // const bar = svg.append("g")
-        //     .attr("fill", (d, i) => bColor[i])
-        //     .selectAll("rect")
-        //     .data(I)
-        //     .join("rect")
-        //     .attr("x", i => xScale(X[i]))
-        //     .attr("y", i => yScale(Y[i]))
-        //     .attr("height", i => yScale(0) - yScale(Y[i]))
-        //     .attr("width", xScale.bandwidth())
-
-        // 标题
-        if (title) bars.append("title")
-            .text(title);
-
-        
+          .append("title")
+          .text((a, b, c) => {
+            return a[0] + '-' + a[2] + '-' + a[1]
+          })
     }
 
     refreshSchema(ele) {

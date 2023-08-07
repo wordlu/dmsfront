@@ -334,6 +334,7 @@ export default class PhStackChartPolicy extends policy{
             const T = title;
             title = i => T(O[i], i, data);
         }
+        console.log("stack title", title)
 
         // const svg = d3.create("svg")
         const svg = d3.select(ele)
@@ -393,7 +394,9 @@ export default class PhStackChartPolicy extends policy{
             .attr("width", xScale.bandwidth() / 2)
 
         if (title) bar.append("title")
-            .text(({i}) => title(i));
+            .text(({i}) => {
+              return title(i)
+            });
 
         svg.append("g")
             .attr("transform", function(d, i) {
@@ -422,8 +425,6 @@ export default class PhStackChartPolicy extends policy{
         //绘制文字后方的颜色框或线
         legend.append("rect")
             .attr("x", 10) //width是svg的宽度，x属性用来调整位置
-            // .attr("x", (width / 160) * 157)  
-            //或者可以用width的分数来表示，更稳定一些，这是我试出来的，下面同
             .attr("y", 8)
             .attr("width", 8)
             .attr("height", 8) //设低一些就是线，高一些就是面，很好理解
@@ -434,7 +435,6 @@ export default class PhStackChartPolicy extends policy{
         //绘制图例文字
         legend.append("text")
             .attr("x",8)
-            // .attr("x", (width / 40) * 39)
             .attr("y", 15)
             .style("text-anchor", "end") //样式对齐
             .style("font-size", "12px") //样式对齐
