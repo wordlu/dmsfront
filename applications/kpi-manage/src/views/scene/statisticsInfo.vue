@@ -19,7 +19,7 @@
               <span>分类指标</span>
             </span>
           </template>
-          <classify :chartItemWidth="chartItemWidth" />
+          <classifyVue :chartItemWidth="chartItemWidth" ref="classify"/>
         </el-tab-pane>
         <el-tab-pane name="errorIndicator">
           <template #label>
@@ -28,7 +28,7 @@
               <span>误差指标</span>
             </span>
           </template>
-          <errorIndicator :chartItemWidth="chartItemWidth" />
+          <errorIndicator :chartItemWidth="chartItemWidth" ref="errorIndicator"/>
         </el-tab-pane>
         <el-tab-pane name="errorScenario">
           <template #label>
@@ -37,7 +37,7 @@
               <span>错误场景</span>
             </span>
           </template>
-          <errorScenario />
+          <errorScenario ref="errorScenario"/>
         </el-tab-pane>
         <el-tab-pane label="帧数分布图" name="frameDistribute">
           <template #label>
@@ -46,7 +46,7 @@
               <span>帧数分布图</span>
             </span>
           </template>
-          <frameDistribute />
+          <frameDistribute ref="frameDistribute"/>
         </el-tab-pane>
       </el-tabs>
       <!-- <div> -->
@@ -63,7 +63,7 @@ import { useRoute } from 'vue-router'
 const route = useRoute()
 import statisticsInfo from "@/components/statistics/basicInfo.vue";
 import paramsContainer from "@/components/statistics/paramsContainer.vue";
-import classify from "@/components/statistics/classify.vue";
+import classifyVue from "@/components/statistics/classify.vue";
 import overview from "@/components/statistics/overview.vue";
 import errorIndicator from "@/components/statistics/errorIndicator.vue";
 import errorScenario from "@/components/statistics/errorScenario.vue";
@@ -72,6 +72,7 @@ import { func_scenes } from '@/api/scene'
 import jsCookie from 'js-cookie'
 import { ref, getCurrentInstance } from 'vue'
 
+const classify = ref(null)
 const { proxy } = getCurrentInstance()
 const tabActiveName = ref("overview")
 const sceneInfo = ref({})
@@ -101,6 +102,12 @@ const getSystemParamsInfo = (data) => {
 
 const getChartWidth = (data) => {
   chartItemWidth.value = data
+}
+
+const handleClick = (data) => {
+  if (data.paneName === "classify") {
+    classify.value.getChart()
+  }
 }
 
 getIcons()

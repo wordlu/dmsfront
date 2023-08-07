@@ -63,48 +63,35 @@ export default class PhBarChartPolicy extends policy{
 
     render (d3, data, ele) {
         ele.style = `width:auto`
-        data = [
-          {
-            "scenes_name": "物体车切出",
-            "count_num": 300,
-            "zProperty": 100,
-            "aaa": 101,
-            "bbb": 101,
-            "ccc": 101,
-          },
-          {
-            "scenes_name": "物体车切出1",
-            "count_num": 400,
-            "zProperty": 200,
-            "bbb": 101,
-            "ccc": 101,
-            "aaa": 120
-          },
-          {
-            "scenes_name": "物体车切出2",
-            "count_num": 600,
-            "zProperty": 300,
-            "bbb": 101,
-            "ccc": 101,
-            "aaa": 80
-          },
-          {
-            "scenes_name": "物体车切出3",
-            "count_num": 500,
-            "zProperty": 80,
-            "bbb": 101,
-            "ccc": 101,
-            "aaa": 90
-          },
-          {
-            "scenes_name": "主车减速4",
-            "count_num": 400,
-            "zProperty": 300,
-            "bbb": 101,
-            "ccc": 101,
-            "aaa": 50
-          },
-        ]
+        if (!data || data.length === 0) {
+          data = [
+              {
+                "scenes_name": "物体车切出",
+                "count_num": 300,
+                "zProperty": 100,
+                "aaa": 101,
+                "bbb": 101,
+                "ccc": 101,
+              },
+              {
+                "scenes_name": "物体车切出1",
+                "count_num": 400,
+                "zProperty": 200,
+                "bbb": 101,
+                "ccc": 101,
+                "aaa": 120
+              },
+              {
+                "scenes_name": "物体车切出2",
+                "count_num": 400,
+                "zProperty": 200,
+                "bbb": 101,
+                "ccc": 101,
+                "aaa": 120
+              },
+          ]
+        }
+        
         // const bColor = ['#4385F4', '#34A853', '#FBBC05', '#E94335', '#01ACC2', '#AAACC2']
         const bColor = ['#FFC999', '#FC9F3A', '#FC870A', '#F70', '#CC5F00']
         let title = this.title

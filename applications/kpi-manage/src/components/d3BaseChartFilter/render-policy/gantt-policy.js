@@ -17,8 +17,9 @@ export default class PhBarChartPolicy extends policy{
         this.yDomain = []           // an array of (ordinal) y-values
 
         // this.dataset = this.datasource.name
-        this.xProperty = "xProperty"
-        this.yProperty = "yProperty"
+        this.xProperty = "x"
+        this.yProperty = "y"
+        this.zProperty = "z"
         this.yPropertyFunc = "max"     // avg, max, min
 
         this.xLabel = ""
@@ -49,6 +50,7 @@ export default class PhBarChartPolicy extends policy{
 
         this.xProperty= option.xProperty ? option.xProperty : this.xProperty
         this.yProperty= option.yProperty ? option.yProperty : this.yProperty
+        this.zProperty= option.zProperty ? option.zProperty : this.zProperty
         this.yPropertyFunc = option.yPropertyFunc ? option.yPropertyFunc : this.yPropertyFunc
 
         this.xLabel = option.xLabel ? option.xLabel : this.xLabel
@@ -62,58 +64,61 @@ export default class PhBarChartPolicy extends policy{
 
     render (d3, data, ele) {
         ele.style = `width:auto`
-        data = [
-          [
-            {x: '货车', y:'货车', value: 234},
-            {x: '货车', y:'轿车', value: 324},
-            {x: '货车', y:'卡车', value: 34},
-            {x: '货车', y:'行人', value: 65},
-            {x: '货车', y:'摩托车', value: 6},
-            {x: '货车', y:'挂车', value: 354},
-          ],
-          [
-            {x: '轿车', y:'货车', value: 56},
-            {x: '轿车', y:'轿车', value: 6},
-            {x: '轿车', y:'卡车', value: 342},
-            {x: '轿车', y:'行人', value: 46},
-            {x: '轿车', y:'摩托车', value: 56},
-            {x: '轿车', y:'挂车', value: 87},
-
-          ],
-          [
-            {x: '卡车', y:'货车', value: 123},
-            {x: '卡车', y:'轿车', value: 46},
-            {x: '卡车', y:'卡车', value: 2},
-            {x: '卡车', y:'行人', value: 456},
-            {x: '卡车', y:'摩托车', value: 65},
-            {x: '卡车', y:'挂车', value: 56},
-          ],
-          [
-            {x: '行人', y:'货车', value: 7},
-            {x: '行人', y:'轿车', value: 4},
-            {x: '行人', y:'卡车', value: 54},
-            {x: '行人', y:'行人', value: 78},
-            {x: '行人', y:'摩托车', value: 78},
-            {x: '行人', y:'挂车', value: 45},
-          ],
-          [
-            {x: '摩托车', y:'货车', value: 7},
-            {x: '摩托车', y:'轿车', value: 546},
-            {x: '摩托车', y:'卡车', value: 56},
-            {x: '摩托车', y:'行人', value: 78},
-            {x: '摩托车', y:'摩托车', value: 12},
-            {x: '摩托车', y:'挂车', value: 45},
-          ],
-          [
-            {x: '挂车', y:'货车', value: 23},
-            {x: '挂车', y:'轿车', value: 4},
-            {x: '挂车', y:'卡车', value: 456},
-            {x: '挂车', y:'行人', value: 5},
-            {x: '挂车', y:'摩托车', value: 8},
-            {x: '挂车', y:'挂车', value: 52},
-          ],
-        ]
-        const labelsData = data[0].map(it => it.y)
+        if (!data || data.length === 0) {
+          data = [
+            [
+              {x: '货车', y:'货车', value: 234},
+              {x: '货车', y:'轿车', value: 324},
+              {x: '货车', y:'卡车', value: 34},
+              {x: '货车', y:'行人', value: 65},
+              {x: '货车', y:'摩托车', value: 6},
+              {x: '货车', y:'挂车', value: 354},
+            ],
+            [
+              {x: '轿车', y:'货车', value: 56},
+              {x: '轿车', y:'轿车', value: 6},
+              {x: '轿车', y:'卡车', value: 342},
+              {x: '轿车', y:'行人', value: 46},
+              {x: '轿车', y:'摩托车', value: 56},
+              {x: '轿车', y:'挂车', value: 87},
+  
+            ],
+            [
+              {x: '卡车', y:'货车', value: 123},
+              {x: '卡车', y:'轿车', value: 46},
+              {x: '卡车', y:'卡车', value: 2},
+              {x: '卡车', y:'行人', value: 456},
+              {x: '卡车', y:'摩托车', value: 65},
+              {x: '卡车', y:'挂车', value: 56},
+            ],
+            [
+              {x: '行人', y:'货车', value: 7},
+              {x: '行人', y:'轿车', value: 4},
+              {x: '行人', y:'卡车', value: 54},
+              {x: '行人', y:'行人', value: 78},
+              {x: '行人', y:'摩托车', value: 78},
+              {x: '行人', y:'挂车', value: 45},
+            ],
+            [
+              {x: '摩托车', y:'货车', value: 7},
+              {x: '摩托车', y:'轿车', value: 546},
+              {x: '摩托车', y:'卡车', value: 56},
+              {x: '摩托车', y:'行人', value: 78},
+              {x: '摩托车', y:'摩托车', value: 12},
+              {x: '摩托车', y:'挂车', value: 45},
+            ],
+            [
+              {x: '挂车', y:'货车', value: 23},
+              {x: '挂车', y:'轿车', value: 4},
+              {x: '挂车', y:'卡车', value: 456},
+              {x: '挂车', y:'行人', value: 5},
+              {x: '挂车', y:'摩托车', value: 8},
+              {x: '挂车', y:'挂车', value: 52},
+            ],
+          ]
+        }
+        const that = this
+        const labelsData = data[0].map(it => it[that.yProperty])
         labelsData.unshift("")
         const legned = ["正确"]
 
@@ -134,7 +139,6 @@ export default class PhBarChartPolicy extends policy{
         const xLabel = this.xLabel
         const yLabel = this.yLabel
 
-        const that = this
         const computeX = (item) => {
             return item[that.xProperty]
         }
@@ -235,15 +239,15 @@ export default class PhBarChartPolicy extends policy{
             .attr("y", y.bandwidth() / 2)
             .attr("text-anchor", "middle")
             .style("fill",(d, x, y) => {
-              if (d.x === d.y) return '#ffffff'
+              if (d[that.xProperty] === d[that.yProperty]) return '#ffffff'
               return '#000000'
             })
-            .text(function(d, i) { return d.value; });
+            .text(function(d, i) { return d[that.zProperty]; });
         
         row.selectAll(".cell")
             .data(function(d, i) { return data[i]; })
             .style("fill", (d, x, y) => {
-              if (d.x === d.y) return '#50BBAE'
+              if (d[that.xProperty] === d[that.yProperty]) return '#50BBAE'
               return '#ffffff'
             })
 

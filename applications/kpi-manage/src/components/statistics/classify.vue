@@ -235,7 +235,10 @@
   </div>
 </template>
 <script>
+import { func_charts_adapter } from '@/api/scene'
 import insightpage from '@/components/d3BaseChartFilter/insightpage.vue'
+import { classifyParams } from './requiredParams'
+
 export default {
   components: {
     insightpage
@@ -251,21 +254,12 @@ export default {
       isIndeterminate: false,
       allData: {
         classifyAllData1: {
-          data: [
-              {
-                  "scenes_name": "周围物体密度-大于20",
-                  "count_num": 36
-              },
-              {
-                  "scenes_name": "主车匀速行驶",
-                  "count_num": 3
-              }
-          ],
+          data: [],
           activeContent: {
             policyName: 'multiBar',
             index: 1,
-            x: 'scenes_name',
-            y: 'count_num'
+            x: '',
+            y: ''
           },
           initHeight: 280,
           initWidth: 600,
@@ -273,28 +267,7 @@ export default {
           initTitle: "按分类统计TP、FP、FN"
         },
         classifyAllData2: {
-          data: [
-              {
-                  "scenes_name": "周围物体密度0-5",
-                  "count_num": 74
-              },
-              {
-                  "scenes_name": "物体横穿",
-                  "count_num": 41
-              },
-              {
-                  "scenes_name": "主车转弯",
-                  "count_num": 37
-              },
-              {
-                  "scenes_name": "周围物体密度-大于20",
-                  "count_num": 36
-              },
-              {
-                  "scenes_name": "主车匀速行驶",
-                  "count_num": 3
-              }
-          ],
+          data: [],
           activeContent: {
             policyName: 'bar',
             index: 1,
@@ -307,36 +280,7 @@ export default {
           needTitle: true,
         },
         classifyAllData3: {
-          data: [
-              {
-                  "scenes_name": "前方无车",
-                  "count_num": 133
-              },
-              {
-                  "scenes_name": "主车停车",
-                  "count_num": 126
-              },
-              {
-                  "scenes_name": "周围物体密度0-5",
-                  "count_num": 74
-              },
-              {
-                  "scenes_name": "物体横穿",
-                  "count_num": 41
-              },
-              {
-                  "scenes_name": "主车转弯",
-                  "count_num": 37
-              },
-              {
-                  "scenes_name": "周围物体密度-大于20",
-                  "count_num": 36
-              },
-              {
-                  "scenes_name": "主车匀速行驶",
-                  "count_num": 3
-              }
-          ],
+          data: [],
           activeContent: {
             policyName: 'multiBar',
             index: 1,
@@ -349,37 +293,13 @@ export default {
           needTitle: true,
         },
         classifyAllData4: {
-          data: [
-              {
-                  "scenes_name": "物体车切出",
-                  "count_num": 648
-              },
-              {
-                  "scenes_name": "主车减速",
-                  "count_num": 615
-              },
-              {
-                  "scenes_name": "主车加速",
-                  "count_num": 598
-              },
-              {
-                  "scenes_name": "物体车切入",
-                  "count_num": 542
-              },
-              {
-                  "scenes_name": "主车跟随前车",
-                  "count_num": 401
-              },
-              {
-                  "scenes_name": "周围物体密度11-15",
-                  "count_num": 248
-              },
-          ],
+          data: [],
           activeContent: {
             policyName: 'gantt',
             index: 1,
-            x: 'scenes_name',
-            y: 'count_num'
+            x: '',
+            y: '',
+            z: ''
           },
           initHeight: 280,
           initWidth: 600,
@@ -1528,9 +1448,46 @@ export default {
     }
   },
   mounted() {
-
+  },
+  updated() {
   },
   methods: {
+    getChart() {
+      this.allData.classifyAllData1.activeContent.x = "class_type"
+      this.allData.classifyAllData1.activeContent.y = "fp"
+      func_charts_adapter(classifyParams.classifyAllData1Params).then(res=>{
+        this.allData.classifyAllData1.data = res.data
+      })
+
+      this.allData.classifyAllData3.activeContent.x = "class_type"
+      this.allData.classifyAllData3.activeContent.y = "recall"
+      func_charts_adapter(classifyParams.classifyAllData3Params).then(res=>{
+        this.allData.classifyAllData3.data = res.data
+      })
+
+      this.allData.classifyAllData2.activeContent.x = "class_type"
+      this.allData.classifyAllData2.activeContent.y = "class_precision"
+      func_charts_adapter(classifyParams.classifyAllData2Params).then(res=>{
+        this.allData.classifyAllData2.data = res.data
+      })
+
+      this.allData.classifyAllData4.activeContent.x = "cat_ref"
+      this.allData.classifyAllData4.activeContent.y = "cat_dut"
+      this.allData.classifyAllData4.activeContent.z = "obj_num"
+      func_charts_adapter(classifyParams.classifyAllData4Params).then(res=>{
+        this.allData.classifyAllData4.data = res.data
+      })
+
+      // this.allData.classifyAllData5.activeContent.x = "class_ref"
+      // this.allData.classifyAllData5.activeContent.y = "ref_id"
+      // this.allData.classifyAllData5.activeContent.z = "obj_num"
+      // func_charts_adapter(classifyParams.classifyAllData5Params).then(res=>{
+      //   debugger
+      //   this.allData.classifyAllData5.data = res.data
+      // })
+    },
+
+
     handleCheckAllChange (val) {
       this.checkedTypes = val ? this.typeArray : []
       this.isIndeterminate = false

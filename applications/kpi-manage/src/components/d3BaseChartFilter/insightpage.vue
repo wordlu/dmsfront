@@ -120,7 +120,7 @@ export default {
           else if (content.policyName === "gantt") {
               return new ganttPolicy(content.index,
                   new PhHistogramDatasource(content.index, this.allData.data),
-                  {xProperty: content.x, yProperty: content.y})
+                  {xProperty: content.x, yProperty: content.y, zProperty: content.z})
 
           }
           else if (content.policyName === "distributeTable") {
