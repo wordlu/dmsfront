@@ -144,7 +144,6 @@ export default {
       }
     },
     updateStatus(){
-      console.log(isUnmount,'isUnmount')
       fetchFlowstatus({
         dagname:this.dagName,
         runid:this.activeRunId

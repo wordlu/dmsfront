@@ -156,7 +156,6 @@ function getFlowAdapter(){
         data[i].data.position_right = data[i].data.right;
       }
     }
-
     elements.value = data
     onConnect((params) => addEdges(params))
   })
@@ -206,7 +205,6 @@ function setLineStroke(id,info){
         animated:false
       }
     }else if(info[arr[1]].task.status == 'failed'){
-      console.log(info[arr[1]],'info[arr[1]]')
       let hasTask = faileds.filter((item)=>{
         return info[arr[1]].params.title == item
       })
@@ -224,7 +222,6 @@ function setLineStroke(id,info){
           }
         })
       }
-      
       return {
         color:'red',
         animated:false
@@ -257,7 +254,8 @@ function setLineStroke(id,info){
       fit-view-on-init
     >
       <Background pattern-color="#aaa" gap="8" />
-    
+
+      <!-- 任务节点 -->
       <template #node-task="{ data }">
         <div class="node-text">
           {{ data.title }}
@@ -277,6 +275,7 @@ function setLineStroke(id,info){
         <taskNode :data="data"/>
       </template>
 
+      <!-- 输入节点 -->
       <template #node-inputCustom="{ data , sourcePosition  }">
         <div class="node-text">
           {{ data.text }}
@@ -284,6 +283,7 @@ function setLineStroke(id,info){
         <inputNode :sourcePosition="sourcePosition" :data="data"/>
       </template>
 
+      <!-- 输出节点 -->
       <template #node-outputCustom="{ data , sourcePosition }">
         <outputNode :sourcePosition="sourcePosition" :data="data"/>
       </template>

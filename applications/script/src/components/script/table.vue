@@ -32,7 +32,8 @@
             </span>
             <el-dropdown-menu slot="dropdown">
               <el-dropdown-item command="detail" icon="el-icon-more">算法详情</el-dropdown-item>
-              <el-dropdown-item command="编辑" icon="el-icon-more">编辑</el-dropdown-item>
+              <el-dropdown-item command="编辑" icon="el-icon-more">算法编辑</el-dropdown-item>
+              <el-dropdown-item command="编写" icon="el-icon-more">编写算法</el-dropdown-item>
               <el-dropdown-item command="删除" icon="el-icon-more">删除</el-dropdown-item>
             </el-dropdown-menu>
           </el-dropdown>
@@ -55,13 +56,16 @@
 
 <script>
 import tags from '@/components/tags/tags.vue'
+import { func_custom_script } from '@/api/script'
+
 export default {
   components:{
     tags
   },
   props:{
     search:Object,
-    iconsall:Array
+    iconsall:Array,
+    reList:Number
   },
   data(){
     return{
@@ -71,7 +75,9 @@ export default {
       params:{
         offset:0,
         limit:10,
-        project:this.$route.params.id
+        project:this.$route.params.id,
+        sort:'-created',
+        "filter[created][min]":'2000-01-01 00:00:00'
       }
     }
   },
@@ -93,6 +99,9 @@ export default {
         this.getList()
       },
       deep: true
+    },
+    reList(newVal){
+      this.getList()
     }
   },
   created(){
@@ -151,6 +160,15 @@ export default {
     handleClick(){
       
     },
+    deleteScript(row){
+      func_custom_script({id:row.id},'DELETE').then(res=>{
+        this.getList()
+        this.$message({
+          type: 'success',
+          message: '删除成功!'
+        });
+      })
+    },
     byteToTB(e){
         let byte = e
         if(byte > 0){
@@ -177,12 +195,24 @@ export default {
     },
     handleCommand(command, row) {
       if (command === 'detail') {
-        // this.$router.push(`/script/scriptInfo/${row.id}`)
         this.$router.push({path:`/project/scriptInfo/${row.id}`, query: {projectId: this.$route.params.id} });
       } else if(command == '删除'){
-        this.$emit('contactDialog')
+        this.$confirm('此操作将永久删除该算法, 是否继续?', '提示', {
+          confirmButtonText: '确定',
+          cancelButtonText: '取消',
+          type: 'warning'
+        }).then(() => {
+          this.deleteScript(row)
+        }).catch(() => {
+          this.$message({
+            type: 'info',
+            message: '已取消删除'
+          });
+        });
       }else if(command == '编辑'){
-        this.$emit('contactDialog')
+        this.$emit('contactDialog','edit',row)
+      }else if(command == '编写'){
+        this.$router.push({path:`/project/scriptIde/${row.id}`, query: {projectId: this.$route.params.id} });
       }
     },
   },

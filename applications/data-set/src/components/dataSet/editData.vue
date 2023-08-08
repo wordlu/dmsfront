@@ -32,12 +32,7 @@
           </el-form-item>
           <el-form-item label="数据类型" prop="category">
             <el-select disabled v-model="ruleForm.category" placeholder="请选择数据类型">
-              <!-- <el-option label="点云" value="pointCloud"></el-option>
-              <el-option label="视频" value="video"></el-option>
-              <el-option label="bag" value="bag"></el-option>
-              <el-option label="二维表" value="2dTable"></el-option> -->
               <el-option v-for="item in dataType" :key="item.value" :label="item.name" :value="item.value"></el-option>
-
             </el-select>
           </el-form-item>
           <el-form-item label="数据集tag标" prop="tags">

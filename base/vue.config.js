@@ -20,7 +20,7 @@ const port = process.env.port || process.env.npm_config_port || 1024 // dev port
 
 const time = new Date()
 const year = time.getFullYear()
-const month = time.getMonth() + 1 < 10 ? "0" + (time.getMonth() + 1) : time.getMonth() + 1;
+const month = time.getMonth() + 1 < 10 ? "0" + (time.getMonth() + 1) : time.getMonth() + 1;
 const day = time.getDate() < 10 ? "0" + time.getDate() : time.getDate();
 
 const version = `${year}.${month}${day}.${new Date().getTime()}`
@@ -56,11 +56,13 @@ module.exports = {
 // ca.dms.ld.10.86.14.200.sslip.io
 // keycloak.ld.10.86.14.200.sslip.io
     proxy: {
-      '/api': {
+      '/api': {
         //日报管理系统
         // target: 'http://daily-report.dms.liangdao.ai.10.86.14.200.nip.io',
         //数据解决方案
-        target: 'http://cx.dms.ld.10.86.14.200.nip.io',
+        // target: 'http://cx.dms.ld.10.86.14.200.nip.io',
+        //数据解决方案 script flow plus
+        target: 'http://ca.dms.ldd.10.86.14.200.sslip.io/',
         // target: 'http://ca.dms.ld.10.86.14.200.sslip.io',
         //zhulu.dms
         // target: "http://zhulu.dms.liangdao.ai.10.86.14.200.nip.io",
@@ -70,7 +72,7 @@ module.exports = {
           '^/api':'/api'
         }
       },
-      '/icon': {
+      '/icon': {
         target: 'http://cx.dms.ld.10.86.14.200.nip.io',
         // target: 'http://ca.dms.ld.10.86.14.200.sslip.io',
         changeOrigin: true,
@@ -79,7 +81,7 @@ module.exports = {
           '^/icon':'/icon'
         }
       },
-      '/oss': {
+      '/oss': {
         // target: 'http://ca.dms.ld.10.86.14.200.sslip.io',
         target: 'http://cx.dms.ld.10.86.14.200.nip.io',
         changeOrigin: true,
@@ -89,7 +91,7 @@ module.exports = {
         }
       },
       // ldp错误详情图片上传接口
-      '/upload/': {
+      '/upload/': {
         // 接口
         target: "http://zhulu.dms.liangdao.ai.10.86.14.200.nip.io",
         changeOrigin: true,
@@ -98,7 +100,7 @@ module.exports = {
           '^/upload':'/upload'
         }
       },
-      '/micro_frontend': {
+      '/micro_frontend': {
         target: 'http://10.86.24.128:9527/ld_front',
         changeOrigin: true,
         ws: true,
@@ -106,7 +108,7 @@ module.exports = {
           '^/micro_frontend':'/micro_frontend'
         }
       },
-      '/auth': {
+      '/auth': {
         target: 'http://keycloak.liangdao.ai.10.86.14.200.nip.io',
         changeOrigin: true,
         ws: true,

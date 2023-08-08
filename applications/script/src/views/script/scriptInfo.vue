@@ -1,22 +1,10 @@
 <template>
   <div class="algo-detail">
     <!-- 侧边栏基础信息 -->
-    <div class="side">
-      <div class="title">{{ scriptInfo.title }}</div>
-      <div class="time">{{ formatter(scriptInfo.updated,"yyyy-MM-dd hh:mm:ss") }}</div>
-      <!-- <div class="label">
-        <span>{{ detail.label }}</span>
-        <span>{{ detail.size }}</span>
-      </div> -->
-      <div class="tags-wrap">
-        <!-- <tags :icons="detail.tags" /> -->
-        <tags :icons="filterTags(scriptInfo.tags)" :hasClear="false"/>
-      </div>
-    </div>
+    <sideBarVue :scriptInfo="scriptInfo" :icons="filterTags(scriptInfo.tags)" />
     <!-- 算法详情 -->
     <div class="content">
       <div class="bot">
-        
         <div class="bot-l">
           <div class="top">
             <div class="title">算法MD</div>
@@ -41,7 +29,6 @@
                             v-model="scriptInfoParamsKeyValue[item.key]">
                           </el-input>
                         </el-form-item>
-                        
                       </template>
                       <div style="margin-left: 8px;">{{ item.comment }}</div> 
                     </el-collapse-item>
@@ -68,14 +55,14 @@
 </template>
 
 <script>
-import tags from '@/components/tags/tags.vue'
 import showdown from 'showdown'
 import JsonViewer from 'vue-json-viewer'
 import { getMdData } from '@/api/script';
+import sideBarVue from '@/components/sideBar/sideBar.vue';
 // import * as readme from '../../../README.md'
 
 export default {
-  components: { tags, JsonViewer },
+  components: { sideBarVue , JsonViewer },
   props:{
   },
   data() {
@@ -204,39 +191,6 @@ export default {
   font-family: PingFang SC;
   padding: 0 24px;
   height: 100%;
-  .side {
-    width: 280px;
-    font-size: 14px;
-    line-height: 22px;
-    color: #5A5E72;
-
-
-    .title {   
-      font-size: 24px;
-      font-weight: 600;
-      line-height: 32px;
-      color: #2D2F39;
-    }
-    .time {
-      margin-top: 4px;
-      margin-bottom: 8px;
-    }
-    .tags-wrap {
-      margin-top: 24px;
-      padding-left: -4px;
-      .tags {
-        width: 100%;
-        justify-content: space-between;
-        .icon-item {
-          color: red;
-          &:first-child {
-            margin-left: 0;
-          }
-        }
-      }
-    }
-
-  }
   .content {
     flex: 1;
     .top {
