@@ -1,7 +1,7 @@
 <template>
   <div id="sceneLibInfo">
     <statisticsInfo v-if="isRender" :iconsall="iconsallData" :sceneInfo="sceneInfo"/>
-    <div class="page-content">
+    <div class="page-content" v-if="isRender">
       <el-tabs v-model="tabActiveName" class="tabs" @tab-click="handleClick">
         <el-tab-pane name="overview">
           <template #label>
@@ -71,6 +71,9 @@ import frameDistribute from "@/components/statistics/frameDistribute.vue";
 import { func_scenes } from '@/api/scene'
 import jsCookie from 'js-cookie'
 import { ref, getCurrentInstance } from 'vue'
+// import { setRunid } from '@/components/statistics/requiredParams'
+import { setRunid } from '@/components/statistics/setRunid'
+
 
 const classify = ref(null)
 const { proxy } = getCurrentInstance()
@@ -91,7 +94,9 @@ function getSceneInfo(){
     let data = res.attributes
     data.id = res.id
     sceneInfo.value = data
+    setRunid(data.runid)
     isRender.value = true
+
   })
 }
 

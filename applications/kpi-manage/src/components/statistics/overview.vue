@@ -21,6 +21,7 @@
 <script>
 import insightpage from '@/components/d3BaseChartFilter/insightpage.vue'
 import { func_charts_adapter } from '@/api/scene'
+// import { overviewParams } from './requiredParams'
 
 export default {
   components: {
@@ -28,6 +29,7 @@ export default {
   },
   data() {
     return {
+      overviewParams: null,
       chartItemWidth: 0,
       isRender: false,
       allData1: {
@@ -72,7 +74,7 @@ export default {
         needTitle: true,
       },
       allData4: {
-        data: [ ],
+        data: [],
         activeContent: {
           policyName: 'arcPie',
           index: 1,
@@ -86,7 +88,9 @@ export default {
       },
     }
   },
-  mounted() {
+  async mounted() {
+    const allParams = await import('./requiredParams')
+    this.overviewParams = allParams.overviewParams
     this.getChart()
     this.chartItemWidth = this.$refs.chartAreaItem.offsetWidth - 24 * 4
     this.$emit("getChartWidth", this.chartItemWidth)
@@ -100,13 +104,8 @@ export default {
       this.allData1.activeContent.x = "time_bins"
       this.allData1.activeContent.y = "obj_count"
       this.allData1.activeContent.z = "obj_class_dut"
-      func_charts_adapter({
-          "dataSource": {"db_type": "mongo", "table_name": "matching_df"},
-          "chartsType": "normal_chart",
-          "xAxisLabels": ["obj_class_dut", "time_bins"],
-          "yAxisLabels": [{"column": "obj_count", "agg": "count"}],
-          "customParams": {"match": [{"runid": "sensorkpi_pipeline_v1__2023-08-03__09:44:27__j3xD59pq4WCKM8mCkrH4hM"}]}
-      }).then(res=>{
+      console.log(this.overviewParams.allData1Params)
+      func_charts_adapter(this.overviewParams.allData1Params).then(res=>{
         res.data.forEach(it => {it.time_bins = String(it.time_bins)})
         this.allData1.data = res.data
       })
@@ -114,38 +113,20 @@ export default {
       this.allData2.activeContent.x = "time_bins"
       this.allData2.activeContent.y = "obj_count"
       this.allData2.activeContent.z = "obj_class_ref"
-      func_charts_adapter({
-          "dataSource": {"db_type": "mongo", "table_name": "matching_df"},
-          "chartsType": "normal_chart",
-          "xAxisLabels": ["obj_class_ref", "time_bins"],
-          "yAxisLabels": [{"column": "obj_count", "agg": "count"}],
-          "customParams": {"match": [{"runid": "sensorkpi_pipeline_v1__2023-08-03__09:44:27__j3xD59pq4WCKM8mCkrH4hM"}]}
-      }).then(res=>{
+      func_charts_adapter(this.overviewParams.allData2Params).then(res=>{
         res.data.forEach(it => {it.time_bins = String(it.time_bins)})
         this.allData2.data = res.data
       })
 
       this.allData3.activeContent.x = "obj_class_dut"
       this.allData3.activeContent.y = "obj_count"
-      func_charts_adapter({
-        "dataSource": {"db_type": "mongo", "table_name": "matching_df"},
-        "chartsType": "normal_chart",
-        "xAxisLabels": ["obj_class_dut"],
-        "yAxisLabels": [{"column": "obj_count", "agg": "count"}],
-        "customParams": {"match": [{"runid": "sensorkpi_pipeline_v1__2023-08-03__09:44:27__j3xD59pq4WCKM8mCkrH4hM"}]}
-      }).then(res=>{
+      func_charts_adapter(this.overviewParams.allData3Params).then(res=>{
         this.allData3.data = res.data
       })
 
       this.allData4.activeContent.x = "obj_class_ref"
       this.allData4.activeContent.y = "obj_count"
-      func_charts_adapter({
-          "dataSource": {"db_type": "mongo", "table_name": "matching_df"},
-          "chartsType": "normal_chart",
-          "xAxisLabels": ["obj_class_ref"],
-          "yAxisLabels": [{"column": "obj_count", "agg": "count"}],
-          "customParams": {"match": [{"runid": "sensorkpi_pipeline_v1__2023-08-03__09:44:27__j3xD59pq4WCKM8mCkrH4hM"}]}
-      }).then(res=>{
+      func_charts_adapter(this.overviewParams.allData4Params).then(res=>{
         this.allData4.data = res.data
       })
     },

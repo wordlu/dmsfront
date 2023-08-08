@@ -118,12 +118,12 @@ export default class PhBarChartPolicy extends policy{
           ]
         }
         const that = this
-        const labelsData = data[0].map(it => it[that.yProperty])
+        const labelsData = data[0] ?  data[0].map(it => it[that.yProperty]) : []
         labelsData.unshift("")
         const legned = ["正确"]
 
         const numrows = data.length;
-        const numcols = data[0].length;
+        const numcols = data[0] ? data[0].length : 0
 
         let title = this.title
         const marginTop = this.marginTop

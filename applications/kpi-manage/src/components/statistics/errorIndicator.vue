@@ -349,32 +349,7 @@ export default {
           needTitle: true,
         },
         classifyAllData4: {
-          data: [
-              {
-                  "scenes_name": "物体车切出",
-                  "count_num": 648
-              },
-              {
-                  "scenes_name": "主车减速",
-                  "count_num": 615
-              },
-              {
-                  "scenes_name": "主车加速",
-                  "count_num": 598
-              },
-              {
-                  "scenes_name": "物体车切入",
-                  "count_num": 542
-              },
-              {
-                  "scenes_name": "主车跟随前车",
-                  "count_num": 401
-              },
-              {
-                  "scenes_name": "周围物体密度11-15",
-                  "count_num": 248
-              },
-          ],
+          data: [ ],
           activeContent: {
             policyName: 'gantt',
             index: 1,

@@ -108,7 +108,6 @@ export default class PhBarChartPolicy extends policy{
         const yDomain = computeYDomain(d3, Y)
         const xRange = computeSizeXRange()
         const yRange = computeSizeYRange()
-        console.log(yDomain)
         // Omit any data not present in the x-domain.
         const I = d3.range(X.length).filter(i => xDomain.has(X[i]));
 

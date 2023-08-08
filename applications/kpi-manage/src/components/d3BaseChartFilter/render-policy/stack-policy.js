@@ -334,7 +334,6 @@ export default class PhStackChartPolicy extends policy{
             const T = title;
             title = i => T(O[i], i, data);
         }
-        console.log("stack title", title)
 
         // const svg = d3.create("svg")
         const svg = d3.select(ele)
@@ -365,7 +364,6 @@ export default class PhStackChartPolicy extends policy{
               if (legendArray.filter(it => it.key === Z[i]).length < 1) {
                 legendArray.push({key:Z[i], value:color(Z[i])}) 
               }
-              console.log("legendArray", legendArray)
               return color(Z[i])
             })
             .selectAll("rect")
@@ -403,8 +401,41 @@ export default class PhStackChartPolicy extends policy{
               return "translate(0," + (yScale(0)-marginBottom) + ")"; 
             })
             .call(xAxis);
+        
+        // 图例
+        svg.append("foreignObject")//先往svg中塞个foreignObject
+            .append("xhtml:div")//塞上支持flex布局的div container
+            .style("display", "flex")
+            .style("flex-wrap", "wrap")
+            .selectAll(".legend")
+            .data(legendArray)
+            .enter()
+            .append("xhtml:div")//塞上flex布局的div，放置正方形和文字
+            .attr("class","legend")
+            .style("display", "flex")
+            .each(function(){
+                let _svg = d3.select(this).append("svg");//再套娃塞个svg
+                let g = _svg.append("g");
+                g.append("rect")
+                  .style("fill", (d, i) => {
+                    return d.value
+                  })
+                  .attr("width", 20)
+                  .attr("height", 20)
+                g.append("text")
+                  .text((d, i) => {
+                    return d.key
+                  })
+                  .style("fill", "#5A5E72")
+                  .style("text-anchor", "end")
+                  .style("font-size", "12px") 
+                //...省略部分代码
+                _svg.attr("width", g.node().getBBox().width);
+                _svg.attr("height", g.node().getBBox().height);
+                //给svg设了个大小
+            });
 
-        var legend = svg.selectAll(".legend") 
+        const legend = svg.selectAll(".legend") 
             .data(legendArray)
             .enter().append("g")
             .attr("class", "legend")
