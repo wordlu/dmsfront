@@ -168,7 +168,8 @@ export default class PhBarChartPolicy extends policy{
             .attr("x", i => xScale(X[i]))
             .attr("y", i => yScale(Y[i]))
             .attr("height", i => yScale(0) - yScale(Y[i]))
-            .attr("width", xScale.bandwidth())
+            .attr("width", xScale.bandwidth()/2)
+            .attr("transform", `translate(${xScale.bandwidth()/4},0)`)
 
         if (title) bar.append("title")
             .text(title);
