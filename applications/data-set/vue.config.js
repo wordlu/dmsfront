@@ -17,6 +17,7 @@ module.exports = defineConfig({
       'Access-Control-Allow-Origin': '*',
     },
     open: true,
+    
     proxy:{
       '/api': {
         target: 'http://ca.dms.10.86.46.254.nip.io',
@@ -26,7 +27,10 @@ module.exports = defineConfig({
           '^/api':'/api'
         }
       },
-    }
+    },
+    client:{
+      overlay: false
+    },
   },
   configureWebpack:{
     output: {

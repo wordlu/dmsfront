@@ -39,6 +39,15 @@
               <el-option v-for="item in dataType" :key="item.value" :label="item.name" :value="item.value"></el-option>
             </el-select>
           </el-form-item>
+          <!-- 新增备注 -->
+          <el-form-item label="备注">
+            <el-input
+              type="textarea"
+              :rows="2"
+              placeholder="请填写备注"
+              v-model="ruleForm.description">
+            </el-input>
+          </el-form-item>
           <el-form-item label="数据集tag标" prop="tags">
             <tags :icons="search.icons" :hasClear="true" @clearTag="clearTag" style="min-height: 34px;width:100%;padding-bottom:2px;margin-bottom:12px;border-bottom:1px solid #dad5d5"/>
             <div class="tagsFromBtn">
@@ -141,6 +150,7 @@ export default {
         tags: [],
         prefix: '',
         category: '',
+        description:'',
       },
       rules: {
         name: [
