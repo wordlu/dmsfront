@@ -1,12 +1,12 @@
 <template>
   <div class="classify-content">
     <div class="check-type">
-      <el-checkbox
+      <!-- <el-checkbox
         v-model="checkAll"
         :indeterminate="isIndeterminate"
         @change="handleCheckAllChange"
         >全部</el-checkbox
-      >
+      > -->
       <el-checkbox-group
         v-model="checkedTypes"
         @change="handlecheckedTypesChange"
@@ -1490,15 +1490,65 @@ export default {
       // })
     },
 
+    getTimeChart() {
+      this.allData.timeAllData1.activeContent.x = "obj_frame_index"
+      this.allData.timeAllData1.activeContent.y = "match_tp_sum"
+      func_charts_adapter(this.classifyParams.timeAllData1Params).then(res=>{
+        this.allData.timeAllData1.data = res.data
+      })
+
+      this.allData.timeAllData2.activeContent.x = "frame_id"
+      this.allData.timeAllData2.activeContent.y = "class_precision"
+      func_charts_adapter(this.classifyParams.timeAllData2Params).then(res=>{
+        this.allData.timeAllData2.data = res.data
+      })
+
+      this.allData.timeAllData3.activeContent.x = "frame_id"
+      this.allData.timeAllData3.activeContent.y = "class_precision"
+      func_charts_adapter(this.classifyParams.timeAllData3Params).then(res=>{
+        this.allData.timeAllData3.data = res.data
+      })
+    },
+
+    getDistanceChart() {
+      this.allData.distanceAllData1.activeContent.x = "dis_bins"
+      this.allData.distanceAllData1.activeContent.y = "tp"
+      func_charts_adapter(this.classifyParams.distanceAllData1Params).then(res=>{
+        this.allData.distanceAllData1.data = res.data
+      })
+
+      this.allData.distanceAllData2.activeContent.x = "dis_bins"
+      this.allData.distanceAllData2.activeContent.y = "precision"
+      func_charts_adapter(this.classifyParams.distanceAllData2Params).then(res=>{
+        this.allData.distanceAllData2.data = res.data
+      })
+
+      this.allData.distanceAllData3.activeContent.x = "dis_bins"
+      this.allData.distanceAllData3.activeContent.y = "precision"
+      func_charts_adapter(this.classifyParams.distanceAllData3Params).then(res=>{
+        this.allData.distanceAllData3.data = res.data
+      })
+    },
 
     handleCheckAllChange (val) {
       this.checkedTypes = val ? this.typeArray : []
       this.isIndeterminate = false
     },
     handlecheckedTypesChange(value) {
+      this.checkedTypes = [value[value.length - 1]]
+      // 原有逻辑
       const checkedCount = value.length
       this.checkAll = checkedCount === this.typeArray.length
       this.isIndeterminate = checkedCount > 0 && checkedCount < this.typeArray.length
+
+      const val = this.checkedTypes[0]
+      if (val === '按时间分段统计') {
+        this.getTimeChart()
+      } else if (val === '按距离分段统计') {
+        this.getDistanceChart()
+      } else if (val === '按分类统计') {
+        this.getChart()
+      }
     }
   },
 }

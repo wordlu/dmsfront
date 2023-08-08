@@ -3,8 +3,8 @@
     <div class="check-type">
       <div class="radio-area">
         <el-radio-group v-model="radioData" class="ml-4">
-          <el-radio label="1" size="large">全部</el-radio>
-          <el-radio label="2" size="large">物体碰撞</el-radio>
+          <el-radio label="" size="large">全部</el-radio>
+          <el-radio v-for="item in redioArray" :key="item.key+item.value" :label="item.key" size="large">{{ item.value }}</el-radio>
         </el-radio-group>
       </div>
       <div class="videos">
@@ -28,10 +28,20 @@ export default {
   },
   watch:{
   },
+  mounted() {
+  },
   data() {
     return {
       radioData: '',
-      errorList: [{}, {}]
+      errorList: [{}, {}],
+      redioArray: [
+        {key: 'Collision', value: '物体碰撞'},
+        {key: 'Low PR', value: '低召回率、低准确率'},
+        {key: 'Distance', value: '物体距离差超限'},
+        {key: 'Velocity', value: '物体速度差超限'},
+        {key: 'FN', value: '连续多帧漏识别FN'},
+        {key: 'FP', value: '连续多帧多识别FP'},              
+      ]
     }
   }
 }

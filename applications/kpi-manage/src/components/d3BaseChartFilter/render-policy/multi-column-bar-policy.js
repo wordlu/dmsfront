@@ -107,6 +107,7 @@ export default class PhBarChartPolicy extends policy{
         const computeY = (item) => {
           // 获取当前item的最大值
           const maxY = Object.keys(item).map(it => {
+            if (it === that.xProperty) return 0
             if (!isNaN(item[it])) {
               return parseFloat(item[it])
             }
@@ -199,7 +200,7 @@ export default class PhBarChartPolicy extends policy{
           .attr('class', 'rectTool')
           .style('fill', (d, i) => bColor[i])
           .attr("x", (g, i) => {
-            const val =  xScale(g[0]) + xScale.bandwidth() / 2 - (xScale.bandwidth() / items[0].length / 2) + (xScale.bandwidth() / items[0].length + 3) * g[3] - marginLeft - marginRight
+            const val =  xScale(g[0]) + xScale.bandwidth() / 2 - (xScale.bandwidth() / items[0].length / 2) + (xScale.bandwidth() / items[0].length + 3) * g[3]
             return val
           })
           .attr('y', (g) => {

@@ -78,38 +78,41 @@ export default class PhBarChartPolicy extends policy{
 
     render (d3, data, ele) {
       ele.style = `width:auto`
-      data = [
-        {
-          "zProperty": 15,
-          "count_num": 10,
-          "scenes_name": 100
-        },
-        {
-          "zProperty": 16,
-          "count_num": 20,
-          "scenes_name": 150
-        },
-        {
-          "zProperty": 16,
-          "count_num": 5,
-          "scenes_name": 200
-        },
-        {
-          "zProperty": 32,
-          "count_num": 50,
-          "scenes_name": 300
-        },
-        {
-          "zProperty": 23,
-          "count_num": 30,
-          "scenes_name": 400
-        },
-        {
-          "zProperty": 56,
-          "count_num": 60,
-          "scenes_name": 500
-        },
-      ]
+      if (!data || data.length === 0) {
+        data = [
+          {
+            "zProperty": 15,
+            "count_num": 10,
+            "scenes_name": 100
+          },
+          {
+            "zProperty": 16,
+            "count_num": 20,
+            "scenes_name": 150
+          },
+          {
+            "zProperty": 16,
+            "count_num": 5,
+            "scenes_name": 200
+          },
+          {
+            "zProperty": 32,
+            "count_num": 50,
+            "scenes_name": 300
+          },
+          {
+            "zProperty": 23,
+            "count_num": 30,
+            "scenes_name": 400
+          },
+          {
+            "zProperty": 56,
+            "count_num": 60,
+            "scenes_name": 500
+          },
+        ]
+      }
+      
       const bColor = ['#4385F4', '#34A853', '#FBBC05', '#E94335', '#01ACC2', '#AAACC2']
 
         let title = this.title

@@ -28,7 +28,7 @@
               <span>误差指标</span>
             </span>
           </template>
-          <errorIndicator :chartItemWidth="chartItemWidth" ref="errorIndicator"/>
+          <!-- <errorIndicatorVue :chartItemWidth="chartItemWidth" ref="errorIndicator"/> -->
         </el-tab-pane>
         <el-tab-pane name="errorScenario">
           <template #label>
@@ -37,7 +37,7 @@
               <span>错误场景</span>
             </span>
           </template>
-          <errorScenario ref="errorScenario"/>
+          <errorScenarioVue ref="errorScenario"/>
         </el-tab-pane>
         <el-tab-pane label="帧数分布图" name="frameDistribute">
           <template #label>
@@ -46,7 +46,7 @@
               <span>帧数分布图</span>
             </span>
           </template>
-          <frameDistribute ref="frameDistribute"/>
+          <!-- <frameDistributeVue ref="frameDistribute"/> -->
         </el-tab-pane>
       </el-tabs>
       <!-- <div> -->
@@ -65,9 +65,9 @@ import statisticsInfo from "@/components/statistics/basicInfo.vue";
 import paramsContainer from "@/components/statistics/paramsContainer.vue";
 import classifyVue from "@/components/statistics/classify.vue";
 import overview from "@/components/statistics/overview.vue";
-import errorIndicator from "@/components/statistics/errorIndicator.vue";
-import errorScenario from "@/components/statistics/errorScenario.vue";
-import frameDistribute from "@/components/statistics/frameDistribute.vue";
+import errorIndicatorVue from "@/components/statistics/errorIndicator.vue";
+import errorScenarioVue from "@/components/statistics/errorScenario.vue";
+import frameDistributeVue from "@/components/statistics/frameDistribute.vue";
 import { func_scenes } from '@/api/scene'
 import jsCookie from 'js-cookie'
 import { ref, getCurrentInstance } from 'vue'

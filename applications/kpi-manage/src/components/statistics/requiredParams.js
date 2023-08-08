@@ -162,6 +162,112 @@ const classifyParams = {
         "start_time": 1
       }
     }
+  },
+  timeAllData1Params: {
+    "dataSource": {"db_type": "mongo", "table_name": "kpi_matching_df"},
+    "chartsType": "normal_chart",
+    "xAxisLabels": ["obj_frame_index"],
+    "yAxisLabels": [{"column": "match_tp_sum", "agg": "sum","key": "match_tp"}, {"column": "match_fp_sum", "agg": "sum","key": "match_fp"}, {"column": "match_fn_sum", "agg": "sum","key": "match_fn"}],
+    "customParams": {
+        "match": [{"runid": runid}],
+        "sort": {"obj_frame_index":1},
+        "project": {
+            "match_tp": {
+                "$cond": {
+                    "if": {
+                        "$eq": ["$match", "tp"]
+                    },
+                    "then": 1,
+                    "else": 0
+                }
+            },
+            "match_fp": {
+                "$cond": {
+                    "if": {
+                        "$eq": ["$match", "fp"]
+                    },
+                    "then": 1,
+                    "else": 0
+                }
+            },
+            "match_fn": {
+                "$cond": {
+                    "if": {
+                        "$eq": ["$match", "fn"]
+                    },
+                    "then": 1,
+                    "else": 0
+                }
+            },
+            "obj_frame_index": 1
+        }
+    }
+  },
+  timeAllData2Params: {
+    "dataSource": {"db_type": "mongo", "table_name": "kpi_ts_matrix"},
+    "chartsType": "normal_chart",
+    "xAxisLabels": ["frame_id"],
+    "yAxisLabels": [
+        {"column": "recall", "agg": "sum","key": "recall"},
+        {"column": "precision", "agg": "sum","key": "precision"},
+        {"column": "marco_r", "agg": "sum","key": "marco_r"},
+        {"column": "marco_p", "agg": "sum","key": "marco_p"},
+        {"column": "marco_f1", "agg": "sum","key": "marco_f1"}],
+    "customParams": {
+        "match": [{"runid": runid}],
+        "sort": {"frame_id":1}
+    }
+  },
+  timeAllData3Params: {
+    "dataSource": {"db_type": "mongo", "table_name": "kpi_ts_matrix"},
+    "chartsType": "normal_chart",
+    "xAxisLabels": ["frame_id"],
+    "yAxisLabels": [
+        {"column": "class_precision", "agg": "sum","key": "class_precision"}],
+    "customParams": {
+        "match": [{"runid": runid}],
+        "sort": {"frame_id":1}
+    }
+  },
+  distanceAllData1Params: {
+    "dataSource": {"db_type": "mongo", "table_name": "kpi_pos_df"},
+    "chartsType": "normal_chart",
+    "xAxisLabels": ["dis_bins"],
+    "yAxisLabels": [
+        {"column": "tp", "agg": "sum","key": "TP"},
+        {"column": "fp", "agg": "sum","key": "FP"},
+        {"column": "fn", "agg": "sum","key": "FN"}
+        ],
+    "customParams": {
+        "match": [{"runid": runid}],
+        "sort": {"dis_bins":1}
+    }
+  },
+  distanceAllData2Params: {
+    "dataSource": {"db_type": "mongo", "table_name": "kpi_pos_df"},
+    "chartsType": "normal_chart",
+    "xAxisLabels": ["dis_bins"],
+    "yAxisLabels": [
+        {"column": "recall", "agg": "sum","key": "recall"},
+        {"column": "precision", "agg": "sum","key": "precision"},
+        {"column": "marco_r", "agg": "sum","key": "marco_r"},
+        {"column": "marco_p", "agg": "sum","key": "marco_p"},
+        {"column": "marco_f1", "agg": "sum","key": "marco_f1"}],
+    "customParams": {
+        "match": [{"runid": runid}],
+        "sort": {"dis_bins":1}
+    }
+  },
+  distanceAllData3Params: {
+    "dataSource": {"db_type": "mongo", "table_name": "kpi_pos_df"},
+    "chartsType": "normal_chart",
+    "xAxisLabels": ["dis_bins"],
+    "yAxisLabels": [
+        {"column": "class_precision", "agg": "sum","key": "class_precision"}],
+    "customParams": {
+        "match": [{"runid": runid}],
+        "sort": {"dis_bins":1}
+    }
   }
 }
 export {
