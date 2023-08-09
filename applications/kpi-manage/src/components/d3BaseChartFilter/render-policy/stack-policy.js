@@ -404,75 +404,48 @@ export default class PhStackChartPolicy extends policy{
         
         // 图例
         svg.append("foreignObject")//先往svg中塞个foreignObject
+            .attr('y', height - marginBottom)
+            .attr('width', width)
+            .attr('height', marginBottom)
             .append("xhtml:div")//塞上支持flex布局的div container
             .style("display", "flex")
             .style("flex-wrap", "wrap")
+            .style("justify-content", "center")
+            .style("width", () => width+'px')
             .selectAll(".legend")
             .data(legendArray)
             .enter()
             .append("xhtml:div")//塞上flex布局的div，放置正方形和文字
             .attr("class","legend")
             .style("display", "flex")
+            .style("height", () => marginBottom+'px')
             .each(function(){
-                let _svg = d3.select(this).append("svg");//再套娃塞个svg
-                let g = _svg.append("g");
+                let _svg = d3.select(this)
+                  .append("svg")
+
+                let g = _svg.append("g")
+
                 g.append("rect")
                   .style("fill", (d, i) => {
                     return d.value
                   })
-                  .attr("width", 20)
-                  .attr("height", 20)
+                  .attr("width", 8)
+                  .attr("height", 8)
                 g.append("text")
                   .text((d, i) => {
                     return d.key
                   })
                   .style("fill", "#5A5E72")
                   .style("text-anchor", "end")
-                  .style("font-size", "12px") 
-                //...省略部分代码
-                _svg.attr("width", g.node().getBBox().width);
-                _svg.attr("height", g.node().getBBox().height);
-                //给svg设了个大小
+                  .style("font-size", "12px")
+                  .attr("transform", function(d, i, a) {
+                    const length = d.key ? d.key.length * 6 + 8 : 10
+                    
+                    return "translate("+ length +"," + 8 + ")"; 
+                  })
+
+                _svg.attr("width", g.node().getBBox().width + 10);
             });
-
-        const legend = svg.selectAll(".legend") 
-            .data(legendArray)
-            .enter().append("g")
-            .attr("class", "legend")
-            .attr("transform", function(d, i, a) {
-              let length = 0
-              if (!d.key) {length = 6}
-              else {length = d.key.length}
-              const ilength = length * 14
-              let preLength = 0
-              if (a[i-1]) {
-                if (!a[i-1].key) {preLength = 10}
-                else {preLength = a[i-1].key.length}
-              }
-              const preilength = preLength * 14
-              return "translate("+ (ilength+preilength) + "," + (yScale(0)) + ")"; 
-            })
-        
-        //绘制文字后方的颜色框或线
-        legend.append("rect")
-            .attr("x", 10) //width是svg的宽度，x属性用来调整位置
-            .attr("y", 8)
-            .attr("width", 8)
-            .attr("height", 8) //设低一些就是线，高一些就是面，很好理解
-            .style("fill", (d, i) => {
-              return d.value
-            })
-
-        //绘制图例文字
-        legend.append("text")
-            .attr("x",8)
-            .attr("y", 15)
-            .style("text-anchor", "end") //样式对齐
-            .style("font-size", "12px") //样式对齐
-            .text((d, i) => {
-              return d.key
-            })
-            .style("fill", "#5A5E72")
     }
 
     refreshSchema(ele) {
