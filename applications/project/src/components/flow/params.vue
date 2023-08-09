@@ -7,10 +7,19 @@
         <div class="params-item" v-for="(val, key, index) in params" :key="key">
           <!-- 分割线 -->
           <p class="split-line"  :class="{'hide': index === 0}"></p>
+          <!--参数下子标题  -->
           <p class="params-item-name">{{ val.title }}</p>
+          <!-- 输入参数区域 -->
           <div v-for="(p_val, p_key, p_index) in val.params" :key="p_key" :class="{'pt-4': p_index !== 0}">
             <p class="params-item-key">{{ p_val.title }}</p>
-            <el-input class="params-item-key-val" v-model="p_val.value" />
+            <!-- 开关 -->
+            <el-switch v-if="p_val.controltype=='switch'" v-model="p_val.value" :active-value="'true'" :inactive-value="'false'"></el-switch>
+            <!-- 多选 -->
+            <el-select  v-else-if="p_val.controltype=='select'" class="params-item-key-val" v-model="p_val.value">
+              <el-option v-if="p_val.controltype=='select'"  v-for="item_selete in getSetect(p_val)" :label="item_selete.name" :value="item_selete.value"></el-option>
+            </el-select>
+            <!-- 原始input -->
+            <el-input v-else class="params-item-key-val" v-model="p_val.value" />
           </div>
         </div>
       </div>
@@ -39,12 +48,47 @@ export default {
   },
   data() {
     return {
-      params: []
+      params: [],
+      subItemsMap: {} // Store subItems data by key
     }
   },
   created() {
   },
   methods: {
+    async getSetect(item){
+      // console.log(item,'getSetect');
+
+      // if (!this.subItemsMap[item.key]) {
+      //   try {
+      //     // const response = await fetch(`your-api-url/${itemId}`);
+      //     // const subItems = await response.json();
+
+      //     // const subItems =  [{name:'一',value:'1'},{name:'二',value:'2'},{name:'三',value:'3'}]
+
+      //     this.subItemsMap[item.key] = [{name:'一',value:'1'},{name:'二',value:'2'},{name:'三',value:'3'}]
+      //   } catch (error) {
+      //     console.error(error);
+      //     return [];
+      //   }
+      // }
+      // console.log( this.subItemsMap[item.key],'sss');
+      // return  [{name:'一',value:'1'},{name:'二',value:'2'},{name:'三',value:'3'}]
+      // // return this.subItemsMap[item.key];
+
+
+
+      try {
+        //const result = await fetchData(); // 等待请求完成
+        let result =  [{name:'一',value:'1'},{name:'二',value:'2'},{name:'三',value:'3'}]
+        return result; // 返回请求的数据
+      } catch (error) {
+        console.error(error);
+        return [{name:'yi',value:'1'},{name:'二er',value:'2'},{name:'三',value:'3'}]
+        return null; // 返回 null 或错误信息
+      }
+
+
+    },
     runClick() {
       if (this.switchClick) {
         console.log('可以点击')
