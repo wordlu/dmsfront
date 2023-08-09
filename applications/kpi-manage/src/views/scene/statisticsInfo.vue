@@ -28,7 +28,7 @@
               <span>误差指标</span>
             </span>
           </template>
-          <!-- <errorIndicatorVue :chartItemWidth="chartItemWidth" ref="errorIndicator"/> -->
+          <errorIndicatorVue :chartItemWidth="chartItemWidth" ref="errorIndicator"/>
         </el-tab-pane>
         <el-tab-pane name="errorScenario">
           <template #label>
@@ -46,7 +46,7 @@
               <span>帧数分布图</span>
             </span>
           </template>
-          <!-- <frameDistributeVue ref="frameDistribute"/> -->
+          <frameDistributeVue ref="frameDistribute"/>
         </el-tab-pane>
       </el-tabs>
       <!-- <div> -->
@@ -76,6 +76,7 @@ import { setRunid } from '@/components/statistics/setRunid'
 
 
 const classify = ref(null)
+const errorIndicator = ref(null)
 const { proxy } = getCurrentInstance()
 const tabActiveName = ref("overview")
 const sceneInfo = ref({})
@@ -112,6 +113,8 @@ const getChartWidth = (data) => {
 const handleClick = (data) => {
   if (data.paneName === "classify") {
     classify.value.getChart()
+  } else if (data.paneName === "errorIndicator") {
+    errorIndicator.value.getChart()
   }
 }
 
