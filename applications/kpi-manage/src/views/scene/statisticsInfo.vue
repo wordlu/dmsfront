@@ -78,6 +78,7 @@ import { setRunid } from '@/components/statistics/setRunid'
 const classify = ref(null)
 const errorIndicator = ref(null)
 const errorScenario = ref(null)
+const frameDistribute = ref(null)
 
 const { proxy } = getCurrentInstance()
 const tabActiveName = ref("overview")
@@ -121,6 +122,8 @@ const handleClick = (data) => {
     errorIndicator.value.getChart()
   } else if (data.paneName === "errorScenario") {
     errorScenario.value.getData()
+  } else if (data.paneName === "frameDistribute") {
+    frameDistribute.value.getChart()
   }
 }
 

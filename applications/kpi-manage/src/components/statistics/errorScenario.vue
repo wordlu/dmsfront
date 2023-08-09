@@ -88,7 +88,7 @@ export default {
       const windowHeight = e.target.clientHeight;
       const scrollHeight = e.target.scrollHeight;
       if(scrollTop + windowHeight >= scrollHeight){
-        this.getData()
+        this.getData();
         console.log("距顶部"+scrollTop+"可视区高度"+windowHeight+"滚动条总高度"+scrollHeight);
       }
     },

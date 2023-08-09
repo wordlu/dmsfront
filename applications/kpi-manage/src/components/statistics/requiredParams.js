@@ -270,8 +270,31 @@ const classifyParams = {
     }
   }
 }
+
+const frameDistributeParams = {
+  "dataSource": {"db_type": "mongo", "table_name": "kpi_grid_pos"},
+  "chartsType": "confusion_matrix_chart",
+  "xAxisLabels": ["dis_range", "dis_bins_y"],
+  "yAxisLabels": [
+      {"column": "frames_count_ref", "agg": "sum","key": "frames_count_ref"}],
+  "customParams": {
+      "match": [
+          {"cat": "Truck"},
+          {"runid": runid}],
+      "sort": {"dis_range":1, "dis_bins_y":1},
+      "project": {
+          "dis_bins_x": 1,
+          "dis_bins_y": 1,
+          "frames_count_ref": 1,
+          "dis_range": {
+              "$multiply": [{"$trunc": { "$divide": ["$dis_bins_x", 7] }}, 7]
+          }
+      }
+  }
+}
 export {
   // setRunid,
   overviewParams,
   classifyParams,
+  frameDistributeParams
 }

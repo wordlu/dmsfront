@@ -15,6 +15,7 @@
 </template>
 <script>
 import insightpage from '@/components/d3BaseChartFilter/insightpage.vue'
+import { func_charts_adapter } from '@/api/scene'
 
 export default {
   components: {
@@ -24,30 +25,35 @@ export default {
   },
   data() {
     return {
+      frameDistributeParams: null,
       radioData: '',
       errorList: [{}, {}],
       allData: {
-        data: [
-            {
-                "scenes_name": "周围物体密度-大于20",
-                "count_num": 36
-            },
-            {
-                "scenes_name": "主车匀速行驶",
-                "count_num": 3
-            }
-        ],
+        data: [],
         activeContent: {
           policyName: 'distributeTable',
           index: 1,
-          x: 'scenes_name',
-          y: 'count_num'
+          x: '',
+          y: ''
         },
         initHeight: 340,
         initWidth: 1100,
         needTitle: false,
         initTitle: ""
       },
+    }
+  },
+  async mounted() {
+    const allParams = await import('./requiredParams')
+    this.frameDistributeParams = allParams.frameDistributeParams
+  },
+  methods: {
+    getChart() {
+      this.allData.activeContent.x = "dis_range"
+      this.allData.activeContent.y = "frames_count_ref"
+      func_charts_adapter(this.frameDistributeParams).then(res=>{
+        this.allData.classifyAllData1.data = res.data
+      })
     }
   }
 }

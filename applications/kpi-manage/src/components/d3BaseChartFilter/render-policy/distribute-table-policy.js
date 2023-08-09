@@ -64,7 +64,7 @@ export default class PhBarChartPolicy extends policy{
         ele.style = `width:auto`
         data = [
           [
-            {x: '左2车道', y:35, value: 1001},
+            {x: '左2车道', y:28, value: -1},
             {x: '左1车道', y:35, value: 500},
             {x: '主车道',  y:35, value: 50},
             {x: '右1车道', y:35, value: 60},
@@ -73,7 +73,7 @@ export default class PhBarChartPolicy extends policy{
           [
             {x: '左2车道', y:28, value: 325},
             {x: '左1车道', y:28, value: 4356},
-            {x: '主车道',  y:28, value: 34},
+            {x: '主车道',  y:28, value: -1},
             {x: '右1车道', y:28, value: 4569},
             {x: '右2车道', y:28, value: 2344}
           ],
@@ -82,7 +82,7 @@ export default class PhBarChartPolicy extends policy{
             {x: '左1车道', y:21, value: 456},
             {x: '主车道',  y:21, value: 234},
             {x: '右1车道', y:21, value: 465},
-            {x: '右2车道', y:21, value: 23543}
+            {x: '右2车道', y:21, value: -1}
           ],
           [
             {x: '左2车道', y:14, value: 324},
@@ -100,29 +100,32 @@ export default class PhBarChartPolicy extends policy{
           ],
           [
             {x: '左2车道', y:0, value: 3333},
-            {x: '左1车道', y:0, value: 2},
-            {x: '主车道',  y:0, value: 45},
+            {x: '左1车道', y:0, value: -1},
+            {x: '主车道',  y:0, value: 'Ego'},
             {x: '右1车道', y:0, value: 567},
-            {x: '右2车道', y:0, value: 0.69}
+            {x: '右2车道', y:0, value: -1}
           ],
         ]
+
+
 
         const labelsData =['纵向米', '左2车道', '左1车道', '主车道', '右1车道', '右2车道'];
         const subtotal = ['小计']
         labelsData.forEach(item => {
           if (item !== '纵向米') {
             const value = data.map(it => {
-              const dataItem = it.filter(dataItem => dataItem['x'] === item)[0]['value']
+              const dataItem = it.filter(dataItem => dataItem['x'] === item)[0] ? it.filter(dataItem => dataItem['x'] === item)[0]['value'] : 0
               return dataItem
             })
-            // console.log(value)
             const sum = value.reduce((pre, cur) => {
+              if (cur === -1 || cur === 'Ego') {
+                return pre
+              }
               return pre+cur
             })
             subtotal.push(sum)
           }
         })
-        
         const totalSum = subtotal.reduce((pre, cur) => {
           if (pre === '小计') {pre = 0}
           if (cur === '小计') {cur = 0}
@@ -251,6 +254,10 @@ export default class PhBarChartPolicy extends policy{
             .attr("y", y.bandwidth() / 2)
             .attr("text-anchor", "middle")
             .style("fill", (d, i) => {
+              if (d.value === 'Ego') return '#2D2F39'
+              if (d.value === -1) {
+                return '#F9F9FB'
+              } 
               if (d.value >= 100 && d.value < 500) return '#2D2F39'
               return '#fff'
             })
@@ -260,13 +267,22 @@ export default class PhBarChartPolicy extends policy{
         row.selectAll(".cell")
             .data(function(d, i) { return data[i]; })
             .style("fill", (d, x, y) => {
-              if (!d.value || d.value < 100) {
+              if (d.value === -1) {
+                return '#F9F9FB'
+              } 
+              else if ( d.value === 'Ego') {
+                return '#fff'
+              }
+              else if (!d.value || d.value < 100) {
                 return '#EB4747'
-              } else if (d.value >= 100 && d.value < 500) {
+              } 
+              else if (d.value >= 100 && d.value < 500) {
                 return '#FFBB80'
-              } else if (d.value >= 500 && d.value <= 1000) {
+              } 
+              else if (d.value >= 500 && d.value <= 1000) {
                 return '#FF7900'
-              } else {
+              }
+              else {
                 return '#50BBAE'
               }
             }) 
