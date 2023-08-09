@@ -10,7 +10,7 @@ import { useRoute } from 'vue-router'
 const route = useRoute()
 import leftVue from "@/components/scenelibInfo/left.vue";
 import sceneContainerVue from "@/components/scenelibInfo/sceneContainer.vue";
-import { func_scenes } from '@/api/scene'
+import { func_kpi_executions } from '@/api/scene'
 import jsCookie from 'js-cookie'
 import { ref, getCurrentInstance } from 'vue'
 
@@ -27,7 +27,7 @@ const getIcons = () => {
 }
 
 function getSceneInfo(){
-  func_scenes({id:route.params.id}).then(res=>{
+  func_kpi_executions({id:route.params.id}).then(res=>{
     let data = res.data.attributes
     data.id = res.data.id
     sceneInfo.value = data

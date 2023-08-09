@@ -37,7 +37,7 @@
               <span>错误场景</span>
             </span>
           </template>
-          <errorScenarioVue ref="errorScenario"/>
+          <errorScenarioVue :runid="runid" ref="errorScenario"/>
         </el-tab-pane>
         <el-tab-pane label="帧数分布图" name="frameDistribute">
           <template #label>
@@ -68,7 +68,7 @@ import overview from "@/components/statistics/overview.vue";
 import errorIndicatorVue from "@/components/statistics/errorIndicator.vue";
 import errorScenarioVue from "@/components/statistics/errorScenario.vue";
 import frameDistributeVue from "@/components/statistics/frameDistribute.vue";
-import { func_scenes } from '@/api/scene'
+import { func_kpi_executions } from '@/api/scene'
 import jsCookie from 'js-cookie'
 import { ref, getCurrentInstance } from 'vue'
 // import { setRunid } from '@/components/statistics/requiredParams'
@@ -77,9 +77,12 @@ import { setRunid } from '@/components/statistics/setRunid'
 
 const classify = ref(null)
 const errorIndicator = ref(null)
+const errorScenario = ref(null)
+
 const { proxy } = getCurrentInstance()
 const tabActiveName = ref("overview")
 const sceneInfo = ref({})
+const runid = ref('')
 const isRender = ref(false)
 const chartItemWidth = ref(0)
 let iconsallData = []
@@ -91,11 +94,12 @@ const getIcons = () => {
 }
 
 function getSceneInfo(){
-  func_scenes({id:route.params.id}).then(res=>{
+  func_kpi_executions({id:route.params.id}).then(res=>{
     let data = res.attributes
     data.id = res.id
     sceneInfo.value = data
     setRunid(data.runid)
+    runid.value = data.runid
     isRender.value = true
 
   })
@@ -115,6 +119,8 @@ const handleClick = (data) => {
     classify.value.getChart()
   } else if (data.paneName === "errorIndicator") {
     errorIndicator.value.getChart()
+  } else if (data.paneName === "errorScenario") {
+    errorScenario.value.getData()
   }
 }
 

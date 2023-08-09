@@ -342,7 +342,7 @@ export default class PhStackChartPolicy extends policy{
             .attr("height", height)
             .attr("viewBox", [0, 0, width, height])
             .attr("style", "max-width: 100%; height: auto; height: intrinsic;");
-
+        //添加Y轴
         svg.append("g")
             .attr("transform", `translate(${marginLeft}, -${marginBottom})`)
             .call(yAxis)
@@ -356,6 +356,14 @@ export default class PhStackChartPolicy extends policy{
             .attr("fill", "currentColor")
             .attr("text-anchor", "start")
             .text(yLabel));
+
+        // 添加X轴
+        svg.append("g")
+            .attr("transform", function(d, i) {
+              return "translate(0," + (yScale(0)-marginBottom) + ")"; 
+            })
+            .call(xAxis);
+        
         const bar = svg.append("g")
             .selectAll("g")
             .data(series)
@@ -396,11 +404,7 @@ export default class PhStackChartPolicy extends policy{
               return title(i)
             });
 
-        svg.append("g")
-            .attr("transform", function(d, i) {
-              return "translate(0," + (yScale(0)-marginBottom) + ")"; 
-            })
-            .call(xAxis);
+        
         
         // 图例
         svg.append("foreignObject")//先往svg中塞个foreignObject

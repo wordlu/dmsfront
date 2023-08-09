@@ -234,9 +234,9 @@ const classifyParams = {
     "chartsType": "normal_chart",
     "xAxisLabels": ["dis_bins"],
     "yAxisLabels": [
-        {"column": "tp", "agg": "sum","key": "TP"},
-        {"column": "fp", "agg": "sum","key": "FP"},
-        {"column": "fn", "agg": "sum","key": "FN"}
+        {"column": "tp", "agg": "sum","key": "tp"},
+        {"column": "fp", "agg": "sum","key": "fp"},
+        {"column": "fn", "agg": "sum","key": "fn"}
         ],
     "customParams": {
         "match": [{"runid": runid}],

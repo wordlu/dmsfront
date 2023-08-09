@@ -119,7 +119,7 @@ const handleCommand = (command) => {
 </script>
 <script>
 import tagsNew from '@/components/tags/tagsNew.vue'
-import { func_scenes } from '@/api/scene'
+import { func_kpi_executions } from '@/api/scene'
 
 export default {
   components:{
@@ -216,7 +216,7 @@ export default {
         params['tags'] = this.params.tags
       }
 
-      func_scenes(params).then(res=>{
+      func_kpi_executions(params).then(res=>{
         this.total = res.count
         this.findAll_result.data = []
         for(let i=0;i<res.data.length;i++){
