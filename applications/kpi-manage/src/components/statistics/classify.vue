@@ -33,11 +33,11 @@
           <insightpage :allData="allData.classifyAllData4" />
         </div>
       </div>
-      <div class="chart-area">
+      <!-- <div class="chart-area">
         <div class="chart-item ">
           <insightpage :allData="allData.classifyAllData5" />
         </div>
-      </div>
+      </div> -->
     </div>
     <div class="chart-content" v-if="checkedTypes.length === 1 && checkedTypes[0] === '按时间分段统计'">
       <div class="chart-area">
@@ -52,9 +52,9 @@
         <div class="chart-item ">
           <insightpage :allData="allData.timeAllData3" />
         </div>
-        <div class="chart-item ">
+        <!-- <div class="chart-item ">
           <insightpage :allData="allData.timeAllData4" />
-        </div>
+        </div> -->
       </div>
     </div>
     <div class="chart-content" v-if="checkedTypes.length === 1 && checkedTypes[0] === '按距离分段统计'">
@@ -70,9 +70,9 @@
         <div class="chart-item ">
           <insightpage :allData="allData.distanceAllData3" />
         </div>
-        <div class="chart-item ">
+        <!-- <div class="chart-item ">
           <insightpage :allData="allData.distanceAllData4" />
-        </div>
+        </div> -->
       </div>
     </div>
     <div class="chart-content" v-if="checkedTypes.length === 2 && checkedTypes.includes('按分类统计') && checkedTypes.includes('按时间分段统计')">

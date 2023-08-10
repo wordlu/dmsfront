@@ -3,8 +3,7 @@
     <div class="check-type">
       <div class="radio-area">
         <el-radio-group v-model="radioData" class="ml-4">
-          <el-radio label="1" size="large">全部</el-radio>
-          <el-radio label="2" size="large">物体碰撞</el-radio>
+          <el-radio v-for="item in redioArray" :key="item.key+item.value" :label="item.key" size="large">{{ item.value }}</el-radio>
         </el-radio-group>
       </div>
       <div class="videos">
@@ -22,11 +21,22 @@ export default {
     insightpage
   },
   watch:{
+    radioData(n, o) {
+      this.getChart()
+    },
   },
   data() {
     return {
       frameDistributeParams: null,
-      radioData: '',
+      redioArray: [
+        {key: 'ALL', value: '全部'},
+        {key: 'Car', value: '轿车'},
+        {key: 'Truck', value: '卡车'},
+        {key: 'Motorcycle', value: '摩托车'},
+        {key: 'Cyclist', value: '自行车'},
+        {key: 'Pedestrian', value: '行人'},              
+      ],
+      radioData: 'ALL',
       errorList: [{}, {}],
       allData: {
         data: [],
@@ -36,8 +46,8 @@ export default {
           x: '',
           y: ''
         },
-        initHeight: 340,
-        initWidth: 1100,
+        initHeight: 600,
+        initWidth: 1400,
         needTitle: false,
         initTitle: ""
       },
@@ -49,10 +59,12 @@ export default {
   },
   methods: {
     getChart() {
-      this.allData.activeContent.x = "dis_range"
-      this.allData.activeContent.y = "frames_count_ref"
+      this.allData.activeContent.x = "dis_bins_y"
+      this.allData.activeContent.y = "dis_range"
+      this.allData.activeContent.z = "frames_count_ref"
+      this.frameDistributeParams.customParams.match[0]['cat'] = this.radioData
       func_charts_adapter(this.frameDistributeParams).then(res=>{
-        this.allData.classifyAllData1.data = res.data
+        this.allData.data = res.data
       })
     }
   }

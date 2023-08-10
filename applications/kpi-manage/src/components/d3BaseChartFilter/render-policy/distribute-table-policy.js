@@ -19,7 +19,7 @@ export default class PhBarChartPolicy extends policy{
         // this.dataset = this.datasource.name
         this.xProperty = "xProperty"
         this.yProperty = "yProperty"
-        this.yPropertyFunc = "max"     // avg, max, min
+        this.zProperty = "zProperty" // avg, max, min
 
         this.xLabel = ""
         this.yLabel = ""
@@ -49,7 +49,7 @@ export default class PhBarChartPolicy extends policy{
 
         this.xProperty= option.xProperty ? option.xProperty : this.xProperty
         this.yProperty= option.yProperty ? option.yProperty : this.yProperty
-        this.yPropertyFunc = option.yPropertyFunc ? option.yPropertyFunc : this.yPropertyFunc
+        this.zProperty= option.zProperty ? option.zProperty : this.zProperty
 
         this.xLabel = option.xLabel ? option.xLabel : this.xLabel
         this.yLabel = option.yLabel ? option.yLabel : this.yLabel
@@ -62,62 +62,48 @@ export default class PhBarChartPolicy extends policy{
 
     render (d3, data, ele) {
         ele.style = `width:auto`
-        data = [
-          [
-            {x: '左2车道', y:28, value: -1},
-            {x: '左1车道', y:35, value: 500},
-            {x: '主车道',  y:35, value: 50},
-            {x: '右1车道', y:35, value: 60},
-            {x: '右2车道', y:35, value: 300}
-          ],
-          [
-            {x: '左2车道', y:28, value: 325},
-            {x: '左1车道', y:28, value: 4356},
-            {x: '主车道',  y:28, value: -1},
-            {x: '右1车道', y:28, value: 4569},
-            {x: '右2车道', y:28, value: 2344}
-          ],
-          [
-            {x: '左2车道', y:21, value: 23},
-            {x: '左1车道', y:21, value: 456},
-            {x: '主车道',  y:21, value: 234},
-            {x: '右1车道', y:21, value: 465},
-            {x: '右2车道', y:21, value: -1}
-          ],
-          [
-            {x: '左2车道', y:14, value: 324},
-            {x: '左1车道', y:14, value: 3456},
-            {x: '主车道',  y:14, value: 432},
-            {x: '右1车道', y:14, value: 3333},
-            {x: '右2车道', y:14, value: 4444}
-          ],
-          [
-            {x: '左2车道', y:7, value: 324},
-            {x: '左1车道', y:7, value: 45},
-            {x: '主车道',  y:7, value: 5656},
-            {x: '右1车道', y:7, value: 0},
-            {x: '右2车道', y:7, value: 45}
-          ],
-          [
-            {x: '左2车道', y:0, value: 3333},
-            {x: '左1车道', y:0, value: -1},
-            {x: '主车道',  y:0, value: 'Ego'},
-            {x: '右1车道', y:0, value: 567},
-            {x: '右2车道', y:0, value: -1}
-          ],
-        ]
+        const that = this
+        if (!data || data.length === 0) return;
+        /** 表头数据 */ 
+        const labelsArray = data.map(it => {
+          return it.map(item => item[this.xProperty])
+        })
+        const labelsDataArray = Array.from(new Set(labelsArray.flat()))
+        const maxLabel = Math.max(...labelsDataArray)
+        const minLabel = Math.min(...labelsDataArray)
+        const labelsLength = maxLabel - minLabel
+        const labelsData = []
+        for (let i=0; i <= labelsLength; i++) {
+          labelsData.push(minLabel+i);
+        }
+        // const labelsData =['纵向米', '左2车道', '左1车道', '主车道', '右1车道', '右2车道'];
 
-
-
-        const labelsData =['纵向米', '左2车道', '左1车道', '主车道', '右1车道', '右2车道'];
+        /** 表格数据 */
+        data = data.map(it => {
+          return labelsData.map(item => {
+            const xItemData = it.filter(val => val[that.xProperty] === item)[0]
+            if (xItemData) return xItemData
+            const obj = {}
+            obj[that.xProperty] = item 
+            obj[that.yProperty] = it[0][that.yProperty]
+            obj[that.zProperty] = -1
+            if (obj[that.xProperty] === 0 && obj[that.yProperty] === 0) {
+              obj[that.zProperty] = 'Ego'
+            }
+            return obj
+          }) 
+        })
+        data.sort(function(a, b){return b[0][that.yProperty] - a[0][that.yProperty]})
         const subtotal = ['小计']
+        labelsData.unshift('纵向米')
         labelsData.forEach(item => {
           if (item !== '纵向米') {
             const value = data.map(it => {
-              const dataItem = it.filter(dataItem => dataItem['x'] === item)[0] ? it.filter(dataItem => dataItem['x'] === item)[0]['value'] : 0
+              const dataItem = it.filter(dataItem => dataItem[that.xProperty] === item)[0] ? it.filter(dataItem => dataItem[that.xProperty] === item)[0][that.zProperty] : 0
               return dataItem
             })
             const sum = value.reduce((pre, cur) => {
+              if (pre < 0) pre = 0
               if (cur === -1 || cur === 'Ego') {
                 return pre
               }
@@ -151,7 +137,6 @@ export default class PhBarChartPolicy extends policy{
         const xLabel = this.xLabel
         const yLabel = this.yLabel
 
-        const that = this
         const computeX = (item) => {
             return item[that.xProperty]
         }
@@ -254,32 +239,32 @@ export default class PhBarChartPolicy extends policy{
             .attr("y", y.bandwidth() / 2)
             .attr("text-anchor", "middle")
             .style("fill", (d, i) => {
-              if (d.value === 'Ego') return '#2D2F39'
-              if (d.value === -1) {
-                return '#F9F9FB'
+              if (d[that.zProperty] === 'Ego') return '#2D2F39'
+              if (d[that.zProperty] === -1) {
+                return '#bbb'
               } 
-              if (d.value >= 100 && d.value < 500) return '#2D2F39'
+              if (d[that.zProperty] >= 100 && d[that.zProperty] < 500) return '#2D2F39'
               return '#fff'
             })
             .style("font-size",'14px')
-            .text(function(d, i) { return d.value; });
+            .text(function(d, i) { return d[that.zProperty]; });
         
         row.selectAll(".cell")
             .data(function(d, i) { return data[i]; })
             .style("fill", (d, x, y) => {
-              if (d.value === -1) {
-                return '#F9F9FB'
+              if (d[that.zProperty] === -1) {
+                return '#bbb'
               } 
-              else if ( d.value === 'Ego') {
+              else if ( d[that.zProperty] === 'Ego') {
                 return '#fff'
               }
-              else if (!d.value || d.value < 100) {
+              else if (!d[that.zProperty] || d[that.zProperty] < 100) {
                 return '#EB4747'
               } 
-              else if (d.value >= 100 && d.value < 500) {
+              else if (d[that.zProperty] >= 100 && d[that.zProperty] < 500) {
                 return '#FFBB80'
               } 
-              else if (d.value >= 500 && d.value <= 1000) {
+              else if (d[that.zProperty] >= 500 && d[that.zProperty] <= 1000) {
                 return '#FF7900'
               }
               else {
@@ -388,7 +373,7 @@ export default class PhBarChartPolicy extends policy{
       
         // Y轴
         const rowLabels = labels.selectAll(".row-label")
-            .data(data.map(it => it[0]['y']))
+            .data(data.map(it => it[0][that.yProperty]))
             .enter().append("g")
             .attr("class", "row-label")
             .attr("transform", function(d, i) { return "translate(" + 0 + "," + y(i) + ")"; });

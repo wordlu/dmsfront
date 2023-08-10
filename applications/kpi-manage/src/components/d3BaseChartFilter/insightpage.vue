@@ -126,7 +126,7 @@ export default {
           else if (content.policyName === "distributeTable") {
               return new distributeTablePolicy(content.index,
                   new PhHistogramDatasource(content.index, this.allData.data),
-                  {xProperty: content.x, yProperty: content.y})
+                  {xProperty: content.x, yProperty: content.y, zProperty: content.z})
           }
           else if (content.policyName === "statisticPolicy") {
               return new statisticPolicy(content.index,
