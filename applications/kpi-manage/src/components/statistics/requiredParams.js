@@ -270,7 +270,176 @@ const classifyParams = {
     }
   }
 }
-
+const errorIndicatorParams = {
+  classifyAllData1Params: {
+      "dataSource": {"db_type": "mongo", "table_name": "kpi_res_matrix"},
+      "chartsType": "normal_chart",
+      "xAxisLabels": ["class_type"],
+      "yAxisLabels": [
+          {"column": "avg_dimension_error", "agg": "sum","key": "avg_dimension_error"},
+          {"column": "ase_x", "agg": "sum","key": "ase_x"},
+          {"column": "ase_z", "agg": "sum","key": "ase_z"},
+          {"column": "ase_y", "agg": "sum","key": "ase_y"}
+          ],
+      "customParams": {
+          "match": [{"runid": "sensorkpi_pipeline_v1__2023-08-09__15:58:22__kLQEYecSFXNTSRS7deoWFq"}],
+          "sort": {"class_type":1}
+      }
+  },
+  classifyAllData2Params: {
+      "dataSource": {"db_type": "mongo", "table_name": "kpi_res_matrix"},
+      "chartsType": "normal_chart",
+      "xAxisLabels": ["class_type"],
+      "yAxisLabels": [
+          {"column": "avg_velocity_error", "agg": "sum","key": "avg_velocity_error"},
+          {"column": "std_velocity_error", "agg": "sum","key": "std_velocity_error"}
+          ],
+      "customParams": {
+          "match": [{"runid": "sensorkpi_pipeline_v1__2023-08-09__15:58:22__kLQEYecSFXNTSRS7deoWFq"}],
+          "sort": {"class_type":1}
+      }
+  },
+  classifyAllData3Params: {
+      "dataSource": {"db_type": "mongo", "table_name": "kpi_res_matrix"},
+      "chartsType": "normal_chart",
+      "xAxisLabels": ["class_type"],
+      "yAxisLabels": [
+          {"column": "avg_position_error", "agg": "sum","key": "avg_position_error"},
+          {"column": "ate_x", "agg": "sum","key": "ate_x"},
+          {"column": "ate_y", "agg": "sum","key": "ate_y"},
+          {"column": "ate_y", "agg": "sum","key": "ate_y"}
+          ],
+      "customParams": {
+          "match": [{"runid": "sensorkpi_pipeline_v1__2023-08-09__15:58:22__kLQEYecSFXNTSRS7deoWFq"}],
+          "sort": {"class_type":1}
+      }
+  },
+  classifyAllData4Params: {
+      "dataSource": {"db_type": "mongo", "table_name": "kpi_res_matrix"},
+      "chartsType": "normal_chart",
+      "xAxisLabels": ["class_type"],
+      "yAxisLabels": [
+          {"column": "avg_yaw_error", "agg": "sum","key": "avg_yaw_error"},
+          {"column": "std_yaw_error", "agg": "sum","key": "std_yaw_error"}
+          ],
+      "customParams": {
+          "match": [{"runid": "sensorkpi_pipeline_v1__2023-08-09__15:58:22__kLQEYecSFXNTSRS7deoWFq"}],
+          "sort": {"class_type":1}
+      }
+  },
+  timeAllData1Params: {
+      "dataSource": {"db_type": "mongo", "table_name": "kpi_ts_matrix"},
+      "chartsType": "normal_chart",
+      "xAxisLabels": ["frame_id"],
+      "yAxisLabels": [
+          {"column": "avg_dimension_error", "agg": "sum","key": "avg_dimension_error"},
+          {"column": "ase_x", "agg": "sum","key": "ase_x"},
+          {"column": "ase_z", "agg": "sum","key": "ase_z"},
+          {"column": "ase_y", "agg": "sum","key": "ase_y"}
+          ],
+      "customParams": {
+          "match": [{"runid": "sensorkpi_pipeline_v1__2023-08-09__15:58:22__kLQEYecSFXNTSRS7deoWFq"}],
+          "sort": {"frame_id":1}
+      }
+  },
+  timeAllData2Params: {
+      "dataSource": {"db_type": "mongo", "table_name": "kpi_ts_matrix"},
+      "chartsType": "normal_chart",
+      "xAxisLabels": ["frame_id"],
+      "yAxisLabels": [
+          {"column": "avg_position_error", "agg": "sum","key": "avg_position_error"},
+          {"column": "ate_x", "agg": "sum","key": "ate_x"},
+          {"column": "ate_y", "agg": "sum","key": "ate_y"},
+          {"column": "ate_y", "agg": "sum","key": "ate_y"}
+          ],
+      "customParams": {
+          "match": [{"runid": "sensorkpi_pipeline_v1__2023-08-09__15:58:22__kLQEYecSFXNTSRS7deoWFq"}],
+          "sort": {"frame_id":1}
+      }
+  },
+  timeAllData3Params: {
+      "dataSource": {"db_type": "mongo", "table_name": "kpi_ts_matrix"},
+      "chartsType": "normal_chart",
+      "xAxisLabels": ["frame_id"],
+      "yAxisLabels": [
+          {"column": "avg_velocity_error", "agg": "sum","key": "avg_velocity_error"},
+          {"column": "std_velocity_error", "agg": "sum","key": "std_velocity_error"}
+          ],
+      "customParams": {
+          "match": [{"runid": "sensorkpi_pipeline_v1__2023-08-09__15:58:22__kLQEYecSFXNTSRS7deoWFq"}],
+          "sort": {"frame_id":1}
+      }
+  },
+  timeAllData4Params: {
+      "dataSource": {"db_type": "mongo", "table_name": "kpi_ts_matrix"},
+      "chartsType": "normal_chart",
+      "xAxisLabels": ["frame_id"],
+      "yAxisLabels": [
+          {"column": "avg_yaw_error", "agg": "sum","key": "avg_yaw_error"},
+          {"column": "std_yaw_error", "agg": "sum","key": "std_yaw_error"}
+          ],
+      "customParams": {
+          "match": [{"runid": "sensorkpi_pipeline_v1__2023-08-09__15:58:22__kLQEYecSFXNTSRS7deoWFq"}],
+          "sort": {"frame_id":1}
+      }
+  },
+  distanceAllData1Params: {
+      "dataSource": {"db_type": "mongo", "table_name": "kpi_pos_df"},
+      "chartsType": "normal_chart",
+      "xAxisLabels": ["dis_bins"],
+      "yAxisLabels": [
+          {"column": "avg_dimension_error", "agg": "sum","key": "avg_dimension_error"},
+          {"column": "ase_x", "agg": "sum","key": "ase_x"},
+          {"column": "ase_z", "agg": "sum","key": "ase_z"},
+          {"column": "ase_y", "agg": "sum","key": "ase_y"}
+          ],
+      "customParams": {
+          "match": [{"runid": "sensorkpi_pipeline_v1__2023-08-09__15:58:22__kLQEYecSFXNTSRS7deoWFq"}],
+          "sort": {"dis_bins":1}
+      }
+  },
+  distanceAllData2Params: {
+      "dataSource": {"db_type": "mongo", "table_name": "kpi_pos_df"},
+      "chartsType": "normal_chart",
+      "xAxisLabels": ["dis_bins"],
+      "yAxisLabels": [
+          {"column": "avg_position_error", "agg": "sum","key": "avg_position_error"},
+          {"column": "ate_x", "agg": "sum","key": "ate_x"},
+          {"column": "ate_y", "agg": "sum","key": "ate_y"},
+          {"column": "ate_y", "agg": "sum","key": "ate_y"}
+          ],
+      "customParams": {
+          "match": [{"runid": "sensorkpi_pipeline_v1__2023-08-09__15:58:22__kLQEYecSFXNTSRS7deoWFq"}],
+          "sort": {"dis_bins":1}
+      }
+  },
+  distanceAllData3Params: {
+      "dataSource": {"db_type": "mongo", "table_name": "kpi_pos_df"},
+      "chartsType": "normal_chart",
+      "xAxisLabels": ["dis_bins"],
+      "yAxisLabels": [
+          {"column": "avg_velocity_error", "agg": "sum","key": "avg_velocity_error"},
+          {"column": "std_velocity_error", "agg": "sum","key": "std_velocity_error"}
+          ],
+      "customParams": {
+          "match": [{"runid": "sensorkpi_pipeline_v1__2023-08-09__15:58:22__kLQEYecSFXNTSRS7deoWFq"}],
+          "sort": {"dis_bins":1}
+      }
+  },
+  distanceAllData4Params: {
+      "dataSource": {"db_type": "mongo", "table_name": "kpi_pos_df"},
+      "chartsType": "normal_chart",
+      "xAxisLabels": ["dis_bins"],
+      "yAxisLabels": [
+          {"column": "avg_yaw_error", "agg": "sum","key": "avg_yaw_error"},
+          {"column": "std_yaw_error", "agg": "sum","key": "std_yaw_error"}
+          ],
+      "customParams": {
+          "match": [{"runid": "sensorkpi_pipeline_v1__2023-08-09__15:58:22__kLQEYecSFXNTSRS7deoWFq"}],
+          "sort": {"dis_bins":1}
+      }
+  },
+}
 const frameDistributeParams = {
   "dataSource": {"db_type": "mongo", "table_name": "kpi_grid_pos"},
   "chartsType": "confusion_matrix_chart",
@@ -296,5 +465,6 @@ export {
   // setRunid,
   overviewParams,
   classifyParams,
+  errorIndicatorParams,
   frameDistributeParams
 }
