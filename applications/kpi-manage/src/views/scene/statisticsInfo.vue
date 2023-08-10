@@ -1,6 +1,6 @@
 <template>
-  <div id="sceneLibInfo">
-    <statisticsInfo v-if="isRender" :iconsall="iconsallData" :sceneInfo="sceneInfo"/>
+  <div id="sceneLibInfo" ref="sceneLibInfo">
+    <statisticsInfo v-if="isRender" :iconsall="iconsallData" :sceneInfo="sceneInfo"  @getChartRowWidth="getChartRowWidth" />
     <div class="page-content" v-if="isRender">
       <el-tabs v-model="tabActiveName" class="tabs" @tab-click="handleClick">
         <el-tab-pane name="overview">
@@ -46,7 +46,7 @@
               <span>帧数分布图</span>
             </span>
           </template>
-          <frameDistributeVue ref="frameDistribute"/>
+          <frameDistributeVue :chartRowWidth="chartRowWidth" ref="frameDistribute"/>
         </el-tab-pane>
       </el-tabs>
       <!-- <div> -->
@@ -79,6 +79,7 @@ const classify = ref(null)
 const errorIndicator = ref(null)
 const errorScenario = ref(null)
 const frameDistribute = ref(null)
+const sceneLibInfo = ref(null)
 
 const { proxy } = getCurrentInstance()
 const tabActiveName = ref("overview")
@@ -86,6 +87,7 @@ const sceneInfo = ref({})
 const runid = ref('')
 const isRender = ref(false)
 const chartItemWidth = ref(0)
+const chartRowWidth = ref(0)
 let iconsallData = []
 
 const getIcons = () => {
@@ -113,6 +115,10 @@ const getSystemParamsInfo = (data) => {
 
 const getChartWidth = (data) => {
   chartItemWidth.value = data
+}
+
+const getChartRowWidth = (data) => {
+  chartRowWidth.value = data
 }
 
 const handleClick = (data) => {

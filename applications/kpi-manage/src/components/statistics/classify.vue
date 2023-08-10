@@ -243,8 +243,6 @@ export default {
   components: {
     insightpage
   },
-  watch:{
-  },
   data() {
     return {
       classifyParams: null,
@@ -410,28 +408,7 @@ export default {
           needTitle: true,
         },
         timeAllData3: {
-          data: [
-              {
-                  "scenes_name": "周围物体密度0-5",
-                  "count_num": 74
-              },
-              {
-                  "scenes_name": "物体横穿",
-                  "count_num": 41
-              },
-              {
-                  "scenes_name": "主车转弯",
-                  "count_num": 37
-              },
-              {
-                  "scenes_name": "周围物体密度-大于20",
-                  "count_num": 36
-              },
-              {
-                  "scenes_name": "主车匀速行驶",
-                  "count_num": 3
-              }
-          ],
+          data: [],
           activeContent: {
             policyName: 'lines',
             index: 1,
@@ -538,36 +515,7 @@ export default {
           needTitle: true,
         },
         distanceAllData3: {
-          data: [
-              {
-                  "scenes_name": "前方无车",
-                  "count_num": 133
-              },
-              {
-                  "scenes_name": "主车停车",
-                  "count_num": 126
-              },
-              {
-                  "scenes_name": "周围物体密度0-5",
-                  "count_num": 74
-              },
-              {
-                  "scenes_name": "物体横穿",
-                  "count_num": 41
-              },
-              {
-                  "scenes_name": "主车转弯",
-                  "count_num": 37
-              },
-              {
-                  "scenes_name": "周围物体密度-大于20",
-                  "count_num": 36
-              },
-              {
-                  "scenes_name": "主车匀速行驶",
-                  "count_num": 3
-              }
-          ],
+          data: [],
           activeContent: {
             policyName: 'lines',
             index: 1,
@@ -1443,7 +1391,11 @@ export default {
     chartItemWidth(val) {
       if (val) {
         for (let key in this.allData) {
-          this.allData[key]["initWidth"] = val
+          if (key === 'timeAllData3' || key === 'distanceAllData3') {
+            this.allData[key]["initWidth"] = val*2
+          } else {
+            this.allData[key]["initWidth"] = val
+          }
         }
       }
     }
@@ -1480,14 +1432,6 @@ export default {
       func_charts_adapter(this.classifyParams.classifyAllData4Params).then(res=>{
         this.allData.classifyAllData4.data = res.data
       })
-
-      // this.allData.classifyAllData5.activeContent.x = "class_ref"
-      // this.allData.classifyAllData5.activeContent.y = "ref_id"
-      // this.allData.classifyAllData5.activeContent.z = "obj_num"
-      // func_charts_adapter(this.classifyParams.classifyAllData5Params).then(res=>{
-      //   debugger
-      //   this.allData.classifyAllData5.data = res.data
-      // })
     },
 
     getTimeChart() {

@@ -1,5 +1,5 @@
 <template>
-    <div class="basic-info">
+    <div class="basic-info" ref="chartRowItem">
       <div class="kpi-info basic-info-item">
         <div class="first-title">{{ sceneInfo.id }}</div>
         <div>
@@ -35,6 +35,7 @@ export default {
   },
   data(){
     return{
+      chartRowWidth: 0,
       tableData:[],
       currentPage: 1,
       pageSize: 10,
@@ -76,7 +77,9 @@ export default {
   },
   watch:{
   },
-  created(){
+  mounted(){
+    this.chartRowWidth = this.$refs.chartRowItem.offsetWidth - 24*2
+    this.$emit("getChartRowWidth", this.chartRowWidth)
   },
   methods: {
     filterTagsArray(tags){

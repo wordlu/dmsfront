@@ -1,5 +1,5 @@
 <template>
-  <div class="frame-distribute-content">
+  <div class="frame-distribute-content" ref="frameDistributeContent">
     <div class="check-type">
       <div class="radio-area">
         <el-radio-group v-model="radioData" class="ml-4">
@@ -24,6 +24,14 @@ export default {
     radioData(n, o) {
       this.getChart()
     },
+    chartRowWidth(val) {
+      if (val) {
+        this.allData.initWidth = val
+      }
+    }
+  },
+  props:{
+    chartRowWidth:Number,
   },
   data() {
     return {
@@ -75,7 +83,8 @@ export default {
     display: flex;
     overflow: auto;
     height: calc(100vh - 430px);
-
+    width: 100%;
+    flex: 1;
     .check-type {
       display: flex;
       flex-direction: column;
