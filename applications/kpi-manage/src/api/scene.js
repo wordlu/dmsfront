@@ -20,6 +20,26 @@ export function func_kpi_executions(data) {
   })
 }
 
+//整体指标
+export function func_kpi_detail_target_stat(data) {
+  let url = '/api/func_kpi_detail_target_stat'
+  let matrix = Object.entries(data)
+  matrix.forEach((item,index)=>{
+    if(index == 0){
+      url+=`?${item[0]}=${item[1]}`
+    }else{
+      url+=`&${item[0]}=${item[1]}`
+    }
+  })
+  return request({
+    url: url,
+    method: 'get',
+    headers: {
+      'Content-Type':'application/vnd.api+json'
+    }
+  })
+}
+
 // 错误场景
 export function func_kpi_error_cases(data) {
   let url = '/api/func_kpi_error_cases'

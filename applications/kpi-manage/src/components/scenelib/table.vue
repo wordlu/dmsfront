@@ -147,8 +147,6 @@ export default {
         offset:0,
         limit:10,
         project:this.$route.params.id,
-        sort:'-created',
-        "filter[created][min]":'2000-01-01 00:00:00'
       }
     }
   },
@@ -204,7 +202,7 @@ export default {
         'page[limit]': this.params.limit,
         'filter[flow]': this.flowId,
         'filter[status]': "success",
-        'sort':'-created',
+        'sort':'-startdate',
       }
       // console.log(this.params.tags,'this.params.tags')
       if (this.params.input){

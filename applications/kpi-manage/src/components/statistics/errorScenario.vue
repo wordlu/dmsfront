@@ -136,7 +136,7 @@ export default {
       height: 100%;
       overflow: auto;
       padding: 16px 0px;
-      background: #FCFCFD;
+      // background: #FCFCFD;
       border-radius: 16px;
 
       .title {

@@ -49,11 +49,13 @@
           <frameDistributeVue :chartRowWidth="chartRowWidth" ref="frameDistribute"/>
         </el-tab-pane>
       </el-tabs>
-      <!-- <div> -->
         <paramsContainer  
           :systemParamsInfo="getSystemParamsInfo(sceneInfo)"
-          v-if="tabActiveName === 'classify' || tabActiveName === 'errorIndicator' || tabActiveName === 'overview'"/>
-      <!-- </div> -->
+          v-if="tabActiveName === 'overview'"/>
+
+        <paramsContainerOverallVue
+          :overallParamsInfo="overallParamsInfo"
+          v-if="tabActiveName === 'classify' || tabActiveName === 'errorIndicator'"/>
     </div>
   </div>
 </template>
@@ -63,12 +65,13 @@ import { useRoute } from 'vue-router'
 const route = useRoute()
 import statisticsInfo from "@/components/statistics/basicInfo.vue";
 import paramsContainer from "@/components/statistics/paramsContainer.vue";
+import paramsContainerOverallVue from "@/components/statistics/paramsContainerOverall.vue";
 import classifyVue from "@/components/statistics/classify.vue";
 import overview from "@/components/statistics/overview.vue";
 import errorIndicatorVue from "@/components/statistics/errorIndicator.vue";
 import errorScenarioVue from "@/components/statistics/errorScenario.vue";
 import frameDistributeVue from "@/components/statistics/frameDistribute.vue";
-import { func_kpi_executions } from '@/api/scene'
+import { func_kpi_executions, func_kpi_detail_target_stat } from '@/api/scene'
 import jsCookie from 'js-cookie'
 import { ref, getCurrentInstance } from 'vue'
 // import { setRunid } from '@/components/statistics/requiredParams'
@@ -88,15 +91,16 @@ const runid = ref('')
 const isRender = ref(false)
 const chartItemWidth = ref(0)
 const chartRowWidth = ref(0)
-let iconsallData = []
+const overallParamsInfo = ref([])
 
+let iconsallData = []
 const getIcons = () => {
   proxy.$api['findAll']('tags',{project: jsCookie.get('projectId'), category: '行为交互,环境,道路,车辆,trip'}).then(res=>{
     iconsallData = res.data
   })
 }
 
-function getSceneInfo(){
+const getSceneInfo = () => {
   func_kpi_executions({id:route.params.id}).then(res=>{
     let data = res.attributes
     data.id = res.id
@@ -105,6 +109,15 @@ function getSceneInfo(){
     runid.value = data.runid
     isRender.value = true
 
+  })
+}
+
+const getParams = (type) => {
+  func_kpi_detail_target_stat({
+    runid:runid.value,
+    target_type: type
+  }).then(res=>{
+    overallParamsInfo.value = res.data
   })
 }
 
@@ -124,8 +137,10 @@ const getChartRowWidth = (data) => {
 const handleClick = (data) => {
   if (data.paneName === "classify") {
     classify.value.getChart()
+    getParams('classify')
   } else if (data.paneName === "errorIndicator") {
     errorIndicator.value.getChart()
+    getParams('mistake')
   } else if (data.paneName === "errorScenario") {
     errorScenario.value.getData()
   } else if (data.paneName === "frameDistribute") {
