@@ -255,7 +255,7 @@ export default class PhBarChartPolicy extends policy{
               if (d[that.zProperty] === -1) {
                 return '#bbb'
               } 
-              else if ( d[that.zProperty] === 'Ego') {
+              else if ( d[that.zProperty] === 'Ego' || (d[that.xProperty] === 0 && d[that.yProperty] === 0)) {
                 return '#fff'
               }
               else if (!d[that.zProperty] || d[that.zProperty] < 100) {
