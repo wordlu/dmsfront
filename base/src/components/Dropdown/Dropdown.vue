@@ -95,7 +95,7 @@ export default {
     }
   },
   mounted() {
-    $dmsApi.query('applications', { project: this.$route.params.id }).then(res => {
+    $dmsApi.query('applications', { project: jsCookie.get('projectId') }).then(res => {
       const data = res.data[0] ? res.data[0]["attributes"] : {}
       if (data.name) {
         this.dropdownList.push({
