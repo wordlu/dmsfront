@@ -137,7 +137,7 @@ export default class PhBarChartPolicy extends policy{
 
         //添加Y轴
         svg.append("g")
-            .attr("transform",  `translate(${marginLeft}, -${marginBottom})`)
+            .attr("transform", `translate(${marginLeft},0)`)
             .call(yAxis)
             .call(g => g.selectAll(".tick line").clone()
             .attr("x2", width - marginLeft - marginRight)
@@ -168,7 +168,7 @@ export default class PhBarChartPolicy extends policy{
             .attr("y", i => yScale(Y[i]))
             .attr("height", i => yScale(0) - yScale(Y[i]))
             .attr("width", xScale.bandwidth()/2)
-            .attr("transform", `translate(${xScale.bandwidth()/4}, `+ -marginBottom +`)`)
+            .attr("transform", `translate(${xScale.bandwidth()/4},0)`)
 
         if (title) bar.append("title")
             .text(title);
