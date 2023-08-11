@@ -9,9 +9,11 @@
       </div>
       <div class="videos">
         <img 
+          v-show="errorImg !== ''"
           class="error-img"
           :src="errorImg"
           alt="errorImage">
+        <div class="no-more"  v-show="errorImg === ''">暂无图片</div>
       </div>
     </div>
     <div class="error-list" ref="box">
@@ -94,8 +96,12 @@ export default {
       }
     },
     clickItem(data) {
-      this.activeId = data.attributes ? data.attributes._id : ''
-      this.errorImg = data.attributes ? data.attributes.image_path : ''
+      if (!data) {
+        this.errorImg = ''
+      } else {
+        this.activeId = data.attributes ? data.attributes._id : ''
+        this.errorImg = data.attributes ? data.attributes.image_path : ''
+      }
     },
     getData() {
       const params = {
@@ -131,6 +137,16 @@ export default {
     overflow: auto;
     height: calc(100vh - 430px);
 
+    .no-more {
+      color: var(--01-netural-n-500, #5A5E72);
+      font-size: 16px;
+      font-style: normal;
+      font-weight: 400;
+      line-height: 24px; /* 150% */
+      text-align: center;
+      margin-top: 20px;
+    }
+
     .error-list {
       width: 20%;
       min-width: 330px;
@@ -146,16 +162,6 @@ export default {
         font-style: normal;
         font-weight: 600;
         margin-bottom: 16px;
-      }
-
-      .no-more {
-        color: var(--01-netural-n-500, #5A5E72);
-        font-size: 16px;
-        font-style: normal;
-        font-weight: 400;
-        line-height: 24px; /* 150% */
-        text-align: center;
-        margin-top: 20px;
       }
 
       .list-area {

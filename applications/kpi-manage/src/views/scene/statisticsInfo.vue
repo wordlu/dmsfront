@@ -49,11 +49,13 @@
           <frameDistributeVue :chartRowWidth="chartRowWidth" ref="frameDistribute"/>
         </el-tab-pane>
       </el-tabs>
-        <paramsContainer  
+        <paramsContainer
+          @createReport="createReport"  
           :systemParamsInfo="getSystemParamsInfo(sceneInfo)"
           v-if="tabActiveName === 'overview'"/>
 
         <paramsContainerOverallVue
+          @createReport="createReport"  
           :overallParamsInfo="overallParamsInfo"
           v-if="tabActiveName === 'classify' || tabActiveName === 'errorIndicator'"/>
     </div>
@@ -90,12 +92,27 @@ const isRender = ref(false)
 const chartItemWidth = ref(0)
 const chartRowWidth = ref(0)
 const overallParamsInfo = ref([])
+const timer = ref(null)
 
 let iconsallData = []
 const getIcons = () => {
   proxy.$api['findAll']('tags',{project: jsCookie.get('projectId'), category: '行为交互,环境,道路,车辆,trip'}).then(res=>{
     iconsallData = res.data
   })
+}
+
+const createReport = () => {
+  console.log('创建报告')
+  // timer = setTimeout(()=>{
+  //   fetchFlowHistory({runids:this.activeRunId}).then(res=>{
+  //     let data = (res.data || []).map(i => i.attributes)
+  //     if(data[0].status == 'failed'){
+        
+  //     }else{
+  //       this.updateStatus()
+  //     }
+  //   })
+  // },3000)
 }
 
 const getSceneInfo = () => {

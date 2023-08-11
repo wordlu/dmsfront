@@ -1,7 +1,7 @@
 <template>
   <div class="logsContainer">
     <div class="btn">
-      <el-button class="download" type="primary">下载报告</el-button>
+      <el-button class="download" type="primary"  @click="createReport">创建报告</el-button>
     </div>
     <div class="header">
       <!-- <span class="Time-Line">整体指标</span> -->
@@ -31,6 +31,9 @@ export default {
   created(){
   },
   methods:{
+    createReport() {
+      this.$emit('createReport')
+    }
   }
 }
 </script>
