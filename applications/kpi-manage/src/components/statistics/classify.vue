@@ -237,7 +237,7 @@
 <script>
 import { func_charts_adapter } from '@/api/scene'
 import insightpage from '@/components/d3BaseChartFilter/insightpage.vue'
-// import { classifyParams } from './requiredParams'
+import { classifyParams } from './requiredParams'
 
 export default {
   components: {
@@ -245,7 +245,6 @@ export default {
   },
   data() {
     return {
-      classifyParams: null,
       checkAll: [],
       accordingToClassify: false,
       typeArray: ["按分类统计", "按时间分段统计", "按距离分段统计"],
@@ -306,32 +305,7 @@ export default {
           needTitle: true,
         },
         classifyAllData5: {
-          data: [
-              {
-                  "scenes_name": "物体车切出",
-                  "count_num": 648
-              },
-              {
-                  "scenes_name": "主车减速",
-                  "count_num": 615
-              },
-              {
-                  "scenes_name": "主车加速",
-                  "count_num": 598
-              },
-              {
-                  "scenes_name": "物体车切入",
-                  "count_num": 542
-              },
-              {
-                  "scenes_name": "主车跟随前车",
-                  "count_num": 401
-              },
-              {
-                  "scenes_name": "周围物体密度11-15",
-                  "count_num": 248
-              },
-          ],
+          data: [],
           activeContent: {
             policyName: 'stack',
             index: 1,
@@ -344,16 +318,7 @@ export default {
           needTitle: true,
         },
         timeAllData1: {
-          data: [
-              {
-                  "scenes_name": "周围物体密度-大于20",
-                  "count_num": 36
-              },
-              {
-                  "scenes_name": "主车匀速行驶",
-                  "count_num": 3
-              }
-          ],
+          data: [ ],
           activeContent: {
             policyName: 'multiBar',
             index: 1,
@@ -366,36 +331,7 @@ export default {
           initTitle: "按时间分段统计TP、FP、FN"
         },        
         timeAllData2: {
-          data: [
-              {
-                  "scenes_name": "前方无车",
-                  "count_num": 133
-              },
-              {
-                  "scenes_name": "主车停车",
-                  "count_num": 126
-              },
-              {
-                  "scenes_name": "周围物体密度0-5",
-                  "count_num": 74
-              },
-              {
-                  "scenes_name": "物体横穿",
-                  "count_num": 41
-              },
-              {
-                  "scenes_name": "主车转弯",
-                  "count_num": 37
-              },
-              {
-                  "scenes_name": "周围物体密度-大于20",
-                  "count_num": 36
-              },
-              {
-                  "scenes_name": "主车匀速行驶",
-                  "count_num": 3
-              }
-          ],
+          data: [],
           activeContent: {
             policyName: 'multiBar',
             index: 1,
@@ -421,32 +357,7 @@ export default {
           needTitle: true,
         },
         timeAllData4: {
-          data: [
-              {
-                  "scenes_name": "物体车切出",
-                  "count_num": 648
-              },
-              {
-                  "scenes_name": "主车减速",
-                  "count_num": 615
-              },
-              {
-                  "scenes_name": "主车加速",
-                  "count_num": 598
-              },
-              {
-                  "scenes_name": "物体车切入",
-                  "count_num": 542
-              },
-              {
-                  "scenes_name": "主车跟随前车",
-                  "count_num": 401
-              },
-              {
-                  "scenes_name": "周围物体密度11-15",
-                  "count_num": 248
-              },
-          ],
+          data: [],
           activeContent: {
             policyName: 'stack',
             index: 1,
@@ -459,16 +370,7 @@ export default {
           needTitle: true,
         },
         distanceAllData1: {
-          data: [
-              {
-                  "scenes_name": "周围物体密度-大于20",
-                  "count_num": 36
-              },
-              {
-                  "scenes_name": "主车匀速行驶",
-                  "count_num": 3
-              }
-          ],
+          data: [],
           activeContent: {
             policyName: 'multiBar',
             index: 1,
@@ -481,28 +383,7 @@ export default {
           initTitle: "按距离分段统计统计TP、FP、FN"
         },
         distanceAllData2: {
-          data: [
-              {
-                  "scenes_name": "周围物体密度0-5",
-                  "count_num": 74
-              },
-              {
-                  "scenes_name": "物体横穿",
-                  "count_num": 41
-              },
-              {
-                  "scenes_name": "主车转弯",
-                  "count_num": 37
-              },
-              {
-                  "scenes_name": "周围物体密度-大于20",
-                  "count_num": 36
-              },
-              {
-                  "scenes_name": "主车匀速行驶",
-                  "count_num": 3
-              }
-          ],
+          data: [],
           activeContent: {
             policyName: 'multiBar',
             index: 1,
@@ -528,32 +409,7 @@ export default {
           needTitle: true,
         },
         distanceAllData4: {
-          data: [
-              {
-                  "scenes_name": "物体车切出",
-                  "count_num": 648
-              },
-              {
-                  "scenes_name": "主车减速",
-                  "count_num": 615
-              },
-              {
-                  "scenes_name": "主车加速",
-                  "count_num": 598
-              },
-              {
-                  "scenes_name": "物体车切入",
-                  "count_num": 542
-              },
-              {
-                  "scenes_name": "主车跟随前车",
-                  "count_num": 401
-              },
-              {
-                  "scenes_name": "周围物体密度11-15",
-                  "count_num": 248
-              },
-          ],
+          data: [],
           activeContent: {
             policyName: 'stack',
             index: 1,
@@ -566,16 +422,7 @@ export default {
           needTitle: true,
         },
         classifyTimeAllData1: {
-          data: [
-              {
-                  "scenes_name": "周围物体密度-大于20",
-                  "count_num": 36
-              },
-              {
-                  "scenes_name": "主车匀速行驶",
-                  "count_num": 3
-              }
-          ],
+          data: [],
           activeContent: {
             policyName: 'multiBar',
             index: 1,
@@ -588,16 +435,7 @@ export default {
           initTitle: "按分类按帧统计TP"
         },
         classifyTimeAllData2: {
-          data: [
-              {
-                  "scenes_name": "周围物体密度-大于20",
-                  "count_num": 36
-              },
-              {
-                  "scenes_name": "主车匀速行驶",
-                  "count_num": 3
-              }
-          ],
+          data: [],
           activeContent: {
             policyName: 'multiBar',
             index: 1,
@@ -1401,35 +1239,41 @@ export default {
     }
   },
   async mounted() {
-    const allParams = await import('./requiredParams')
-    this.classifyParams = allParams.classifyParams
   },
   updated() {
   },
   methods: {
+    setRunid(paramObject, runid) {
+      paramObject = classifyParams
+      for (let key in paramObject) {
+        if (paramObject[key].customParams && paramObject[key].customParams.match && paramObject[key].customParams.match.length > 0) {
+          paramObject[key].customParams.match[0]['runid'] = runid
+        }
+      }
+    },
     getChart() {
       this.allData.classifyAllData1.activeContent.x = "class_type"
       this.allData.classifyAllData1.activeContent.y = "fp"
-      func_charts_adapter(this.classifyParams.classifyAllData1Params).then(res=>{
+      func_charts_adapter(classifyParams.classifyAllData1Params).then(res=>{
         this.allData.classifyAllData1.data = res.data
       })
 
       this.allData.classifyAllData3.activeContent.x = "class_type"
       this.allData.classifyAllData3.activeContent.y = "recall"
-      func_charts_adapter(this.classifyParams.classifyAllData3Params).then(res=>{
+      func_charts_adapter(classifyParams.classifyAllData3Params).then(res=>{
         this.allData.classifyAllData3.data = res.data
       })
 
       this.allData.classifyAllData2.activeContent.x = "class_type"
       this.allData.classifyAllData2.activeContent.y = "class_precision"
-      func_charts_adapter(this.classifyParams.classifyAllData2Params).then(res=>{
+      func_charts_adapter(classifyParams.classifyAllData2Params).then(res=>{
         this.allData.classifyAllData2.data = res.data
       })
 
       this.allData.classifyAllData4.activeContent.x = "cat_ref"
       this.allData.classifyAllData4.activeContent.y = "cat_dut"
       this.allData.classifyAllData4.activeContent.z = "obj_num"
-      func_charts_adapter(this.classifyParams.classifyAllData4Params).then(res=>{
+      func_charts_adapter(classifyParams.classifyAllData4Params).then(res=>{
         this.allData.classifyAllData4.data = res.data
       })
     },
@@ -1437,19 +1281,19 @@ export default {
     getTimeChart() {
       this.allData.timeAllData1.activeContent.x = "obj_frame_index"
       this.allData.timeAllData1.activeContent.y = "match_tp_sum"
-      func_charts_adapter(this.classifyParams.timeAllData1Params).then(res=>{
+      func_charts_adapter(classifyParams.timeAllData1Params).then(res=>{
         this.allData.timeAllData1.data = res.data
       })
 
       this.allData.timeAllData2.activeContent.x = "frame_id"
       this.allData.timeAllData2.activeContent.y = "class_precision"
-      func_charts_adapter(this.classifyParams.timeAllData2Params).then(res=>{
+      func_charts_adapter(classifyParams.timeAllData2Params).then(res=>{
         this.allData.timeAllData2.data = res.data
       })
 
       this.allData.timeAllData3.activeContent.x = "frame_id"
       this.allData.timeAllData3.activeContent.y = "class_precision"
-      func_charts_adapter(this.classifyParams.timeAllData3Params).then(res=>{
+      func_charts_adapter(classifyParams.timeAllData3Params).then(res=>{
         this.allData.timeAllData3.data = res.data
       })
     },
@@ -1457,19 +1301,19 @@ export default {
     getDistanceChart() {
       this.allData.distanceAllData1.activeContent.x = "dis_bins"
       this.allData.distanceAllData1.activeContent.y = "tp"
-      func_charts_adapter(this.classifyParams.distanceAllData1Params).then(res=>{
+      func_charts_adapter(classifyParams.distanceAllData1Params).then(res=>{
         this.allData.distanceAllData1.data = res.data
       })
 
       this.allData.distanceAllData2.activeContent.x = "dis_bins"
       this.allData.distanceAllData2.activeContent.y = "precision"
-      func_charts_adapter(this.classifyParams.distanceAllData2Params).then(res=>{
+      func_charts_adapter(classifyParams.distanceAllData2Params).then(res=>{
         this.allData.distanceAllData2.data = res.data
       })
 
       this.allData.distanceAllData3.activeContent.x = "dis_bins"
       this.allData.distanceAllData3.activeContent.y = "precision"
-      func_charts_adapter(this.classifyParams.distanceAllData3Params).then(res=>{
+      func_charts_adapter(classifyParams.distanceAllData3Params).then(res=>{
         this.allData.distanceAllData3.data = res.data
       })
     },

@@ -48,6 +48,7 @@ export default {
       this.offset = 0
       this.isShow = false
       this.errorList = []
+      this.activeId = ''
       // this.$nextTick(() => {
       //   this.$refs.box.scrollTop = 10
       // }) 

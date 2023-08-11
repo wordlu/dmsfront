@@ -10,7 +10,7 @@
               <span>总览</span>
             </span>
           </template>
-          <overview @getChartWidth="getChartWidth"></overview>
+          <overview @getChartWidth="getChartWidth" :runid="runid"></overview>
         </el-tab-pane>
         <el-tab-pane name="classify">
           <template #label>
@@ -74,8 +74,6 @@ import frameDistributeVue from "@/components/statistics/frameDistribute.vue";
 import { func_kpi_executions, func_kpi_detail_target_stat } from '@/api/scene'
 import jsCookie from 'js-cookie'
 import { ref, getCurrentInstance } from 'vue'
-// import { setRunid } from '@/components/statistics/requiredParams'
-import { setRunid } from '@/components/statistics/setRunid'
 
 
 const classify = ref(null)
@@ -105,7 +103,6 @@ const getSceneInfo = () => {
     let data = res.attributes
     data.id = res.id
     sceneInfo.value = data
-    setRunid(data.runid)
     runid.value = data.runid
     isRender.value = true
 
@@ -136,14 +133,17 @@ const getChartRowWidth = (data) => {
 
 const handleClick = (data) => {
   if (data.paneName === "classify") {
-    classify.value.getChart()
-    getParams('classify')
+    classify.value.setRunid({}, runid.value) // 更改runid
+    classify.value.getChart() // 请求图表数据
+    getParams('classify') // 请求指标参数
   } else if (data.paneName === "errorIndicator") {
+    errorIndicator.value.setRunid({}, runid.value)
     errorIndicator.value.getChart()
     getParams('mistake')
   } else if (data.paneName === "errorScenario") {
     errorScenario.value.getData()
   } else if (data.paneName === "frameDistribute") {
+    frameDistribute.value.setRunid({}, runid.value)
     frameDistribute.value.getChart()
   }
 }

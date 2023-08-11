@@ -64,24 +64,7 @@ export default class PhBarChartPolicy extends policy{
     render (d3, data, ele) {
         ele.style = `width:auto`
         if (!data || data.length === 0) {
-          data = [
-              {
-                "scenes_name": "物体车切出",
-                "count_num": 300,
-                "zProperty": 100,
-                "aaa": 101,
-                "bbb": 101,
-                "ccc": 101,
-              },
-              {
-                "scenes_name": "物体车切出1",
-                "count_num": 400,
-                "zProperty": 200,
-                "bbb": 101,
-                "ccc": 101,
-                "aaa": 120
-              },
-          ]
+          data = [{}]
         }
         
         // const bColor = ['#4385F4', '#34A853', '#FBBC05', '#E94335', '#01ACC2', '#AAACC2']

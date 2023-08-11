@@ -232,6 +232,8 @@
 <script>
 import insightpage from '@/components/d3BaseChartFilter/insightpage.vue'
 import { func_charts_adapter } from '@/api/scene'
+import { errorIndicatorParams } from './requiredParams'
+
 export default {
   components: {
     insightpage
@@ -1224,8 +1226,6 @@ export default {
     chartItemWidth: Number,
   },
   async mounted() {
-    const allParams = await import('./requiredParams')
-    this.errorIndicatorParams = allParams.errorIndicatorParams
   },
   watch: {
     chartItemWidth(val) {
@@ -1237,28 +1237,36 @@ export default {
     }
   },
   methods: {
+    setRunid(paramObject, runid) {
+      paramObject = errorIndicatorParams
+      for (let key in paramObject) {
+        if (paramObject[key].customParams && paramObject[key].customParams.match && paramObject[key].customParams.match.length > 0) {
+          paramObject[key].customParams.match[0]['runid'] = runid
+        }
+      }
+    },
     getChart() {
       this.allData.classifyAllData1.activeContent.x = "class_type"
       this.allData.classifyAllData1.activeContent.y = "ase_x"
-      func_charts_adapter(this.errorIndicatorParams.classifyAllData1Params).then(res=>{
+      func_charts_adapter(errorIndicatorParams.classifyAllData1Params).then(res=>{
         this.allData.classifyAllData1.data = res.data
       })
 
       this.allData.classifyAllData3.activeContent.x = "class_type"
       this.allData.classifyAllData3.activeContent.y = "ate_x"
-      func_charts_adapter(this.errorIndicatorParams.classifyAllData3Params).then(res=>{
+      func_charts_adapter(errorIndicatorParams.classifyAllData3Params).then(res=>{
         this.allData.classifyAllData3.data = res.data
       })
 
       this.allData.classifyAllData2.activeContent.x = "class_type"
       this.allData.classifyAllData2.activeContent.y = "avg_velocity_error"
-      func_charts_adapter(this.errorIndicatorParams.classifyAllData2Params).then(res=>{
+      func_charts_adapter(errorIndicatorParams.classifyAllData2Params).then(res=>{
         this.allData.classifyAllData2.data = res.data
       })
 
       this.allData.classifyAllData4.activeContent.x = "class_type"
       this.allData.classifyAllData4.activeContent.y = "avg_yaw_error"
-      func_charts_adapter(this.errorIndicatorParams.classifyAllData4Params).then(res=>{
+      func_charts_adapter(errorIndicatorParams.classifyAllData4Params).then(res=>{
         this.allData.classifyAllData4.data = res.data
       })
     },
@@ -1266,25 +1274,25 @@ export default {
     getTimeChart() {
       this.allData.timeAllData1.activeContent.x = "frame_id"
       this.allData.timeAllData1.activeContent.y = "ase_x"
-      func_charts_adapter(this.errorIndicatorParams.timeAllData1Params).then(res=>{
+      func_charts_adapter(errorIndicatorParams.timeAllData1Params).then(res=>{
         this.allData.timeAllData1.data = res.data
       })
 
       this.allData.timeAllData2.activeContent.x = "frame_id"
       this.allData.timeAllData2.activeContent.y = "ate_x"
-      func_charts_adapter(this.errorIndicatorParams.timeAllData2Params).then(res=>{
+      func_charts_adapter(errorIndicatorParams.timeAllData2Params).then(res=>{
         this.allData.timeAllData2.data = res.data
       })
 
       this.allData.timeAllData3.activeContent.x = "frame_id"
       this.allData.timeAllData3.activeContent.y = "avg_velocity_error"
-      func_charts_adapter(this.errorIndicatorParams.timeAllData3Params).then(res=>{
+      func_charts_adapter(errorIndicatorParams.timeAllData3Params).then(res=>{
         this.allData.timeAllData3.data = res.data
       })
 
       this.allData.timeAllData4.activeContent.x = "frame_id"
       this.allData.timeAllData4.activeContent.y = "avg_yaw_error"
-      func_charts_adapter(this.errorIndicatorParams.timeAllData4Params).then(res=>{
+      func_charts_adapter(errorIndicatorParams.timeAllData4Params).then(res=>{
         this.allData.timeAllData4.data = res.data
       })
     },
@@ -1292,25 +1300,25 @@ export default {
     getDistanceChart() {
       this.allData.distanceAllData1.activeContent.x = "dis_bins"
       this.allData.distanceAllData1.activeContent.y = "ase_x"
-      func_charts_adapter(this.errorIndicatorParams.distanceAllData1Params).then(res=>{
+      func_charts_adapter(errorIndicatorParams.distanceAllData1Params).then(res=>{
         this.allData.distanceAllData1.data = res.data
       })
 
       this.allData.distanceAllData2.activeContent.x = "dis_bins"
       this.allData.distanceAllData2.activeContent.y = "ate_x"
-      func_charts_adapter(this.errorIndicatorParams.distanceAllData2Params).then(res=>{
+      func_charts_adapter(errorIndicatorParams.distanceAllData2Params).then(res=>{
         this.allData.distanceAllData2.data = res.data
       })
 
       this.allData.distanceAllData3.activeContent.x = "dis_bins"
       this.allData.distanceAllData3.activeContent.y = "avg_velocity_error"
-      func_charts_adapter(this.errorIndicatorParams.distanceAllData3Params).then(res=>{
+      func_charts_adapter(errorIndicatorParams.distanceAllData3Params).then(res=>{
         this.allData.distanceAllData3.data = res.data
       })
 
       this.allData.distanceAllData4.activeContent.x = "dis_bins"
       this.allData.distanceAllData4.activeContent.y = "avg_yaw_error"
-      func_charts_adapter(this.errorIndicatorParams.distanceAllData4Params).then(res=>{
+      func_charts_adapter(errorIndicatorParams.distanceAllData4Params).then(res=>{
         this.allData.distanceAllData4.data = res.data
       })
     },

@@ -1,11 +1,14 @@
-import { runid } from './setRunid'
-// const setRunid = (v) => {
-//   debugger
-//   runid =  v
+// import { runid } from './setRunid'
+// const setRunid = (paramObject, runid) => {
+//   for (let key in paramObject) {
+//     if (paramObject[key].customParams && paramObject[key].customParams.match && paramObject[key].customParams.match.length > 0) {
+//       paramObject[key].customParams.match[0]['runid'] = runid
+//     }
+//   }
 // }
-const getRunid = () => {
-  return runid
-}
+// const getRunid = () => {
+//   return runid
+// }
 const overviewParams = {
   allData1Params: {
     "dataSource": {
@@ -20,7 +23,7 @@ const overviewParams = {
     }],
     "customParams": {
       "match": [{
-        "runid":  getRunid()
+        "runid": ""
       }]
     }
   },
@@ -29,21 +32,21 @@ const overviewParams = {
     "chartsType": "normal_chart",
     "xAxisLabels": ["obj_class_ref", "time_bins"],
     "yAxisLabels": [{"column": "obj_count", "agg": "count"}],
-    "customParams": {"match": [{"runid":  getRunid()}]}
+    "customParams": {"match": [{"runid": ""}]}
   },
   allData3Params: {
     "dataSource": {"db_type": "mongo", "table_name": "kpi_matching_df"},
     "chartsType": "normal_chart",
     "xAxisLabels": ["obj_class_dut"],
     "yAxisLabels": [{"column": "obj_count", "agg": "count"}],
-    "customParams": {"match": [{"runid":  getRunid()}]}
+    "customParams": {"match": [{"runid": ""}]}
   },
   allData4Params: {
     "dataSource": {"db_type": "mongo", "table_name": "kpi_matching_df"},
     "chartsType": "normal_chart",
     "xAxisLabels": ["obj_class_ref"],
     "yAxisLabels": [{"column": "obj_count", "agg": "count"}],
-    "customParams": {"match": [{"runid":  getRunid()}]}
+    "customParams": {"match": [{"runid": ""}]}
   }
 }
 const classifyParams = {
@@ -69,7 +72,7 @@ const classifyParams = {
     }],
     "customParams": {
       "match": [{
-        "runid":  getRunid()
+        "runid": ""
       }]
     }
   },
@@ -87,7 +90,7 @@ const classifyParams = {
     }],
     "customParams": {
       "match": [{
-        "runid":  getRunid()
+        "runid": ""
       }]
     }
   },
@@ -121,7 +124,7 @@ const classifyParams = {
     }],
     "customParams": {
       "match": [{
-        "runid":  getRunid()
+        "runid": ""
       }]
     }
   },
@@ -139,7 +142,7 @@ const classifyParams = {
     }],
     "customParams": {
       "match": [{
-        "runid":  getRunid()
+        "runid": ""
       }],
     }
   },
@@ -156,7 +159,7 @@ const classifyParams = {
     }],
     "customParams": {
       "match": [{
-        "runid": "sensorkpi_pipeline_v1__2023-08-04__10:43:33__BSzQiUNzQfjA9drh8ZA28Y"
+        "runid": ""
       }],
       "sort": {
         "start_time": 1
@@ -169,7 +172,7 @@ const classifyParams = {
     "xAxisLabels": ["obj_frame_index"],
     "yAxisLabels": [{"column": "match_tp_sum", "agg": "sum","key": "match_tp"}, {"column": "match_fp_sum", "agg": "sum","key": "match_fp"}, {"column": "match_fn_sum", "agg": "sum","key": "match_fn"}],
     "customParams": {
-        "match": [{"runid": runid}],
+        "match": [{"runid": ""}],
         "sort": {"obj_frame_index":1},
         "project": {
             "match_tp": {
@@ -214,7 +217,7 @@ const classifyParams = {
         {"column": "marco_p", "agg": "sum","key": "marco_p"},
         {"column": "marco_f1", "agg": "sum","key": "marco_f1"}],
     "customParams": {
-        "match": [{"runid": runid}],
+        "match": [{"runid": ""}],
         "sort": {"frame_id":1}
     }
   },
@@ -225,7 +228,7 @@ const classifyParams = {
     "yAxisLabels": [
         {"column": "class_precision", "agg": "sum","key": "class_precision"}],
     "customParams": {
-        "match": [{"runid": runid}],
+        "match": [{"runid": ""}],
         "sort": {"frame_id":1}
     }
   },
@@ -239,7 +242,7 @@ const classifyParams = {
         {"column": "fn", "agg": "sum","key": "fn"}
         ],
     "customParams": {
-        "match": [{"runid": runid}],
+        "match": [{"runid": ""}],
         "sort": {"dis_bins":1}
     }
   },
@@ -254,7 +257,7 @@ const classifyParams = {
         {"column": "marco_p", "agg": "sum","key": "marco_p"},
         {"column": "marco_f1", "agg": "sum","key": "marco_f1"}],
     "customParams": {
-        "match": [{"runid": runid}],
+        "match": [{"runid": ""}],
         "sort": {"dis_bins":1}
     }
   },
@@ -265,7 +268,7 @@ const classifyParams = {
     "yAxisLabels": [
         {"column": "class_precision", "agg": "sum","key": "class_precision"}],
     "customParams": {
-        "match": [{"runid": runid}],
+        "match": [{"runid": ""}],
         "sort": {"dis_bins":1}
     }
   }
@@ -282,7 +285,7 @@ const errorIndicatorParams = {
           {"column": "ase_y", "agg": "sum","key": "ase_y"}
           ],
       "customParams": {
-          "match": [{"runid": "sensorkpi_pipeline_v1__2023-08-09__15:58:22__kLQEYecSFXNTSRS7deoWFq"}],
+          "match": [{"runid": ""}],
           "sort": {"class_type":1}
       }
   },
@@ -295,7 +298,7 @@ const errorIndicatorParams = {
           {"column": "std_velocity_error", "agg": "sum","key": "std_velocity_error"}
           ],
       "customParams": {
-          "match": [{"runid": "sensorkpi_pipeline_v1__2023-08-09__15:58:22__kLQEYecSFXNTSRS7deoWFq"}],
+          "match": [{"runid": ""}],
           "sort": {"class_type":1}
       }
   },
@@ -310,7 +313,7 @@ const errorIndicatorParams = {
           {"column": "ate_y", "agg": "sum","key": "ate_y"}
           ],
       "customParams": {
-          "match": [{"runid": "sensorkpi_pipeline_v1__2023-08-09__15:58:22__kLQEYecSFXNTSRS7deoWFq"}],
+          "match": [{"runid": ""}],
           "sort": {"class_type":1}
       }
   },
@@ -323,7 +326,7 @@ const errorIndicatorParams = {
           {"column": "std_yaw_error", "agg": "sum","key": "std_yaw_error"}
           ],
       "customParams": {
-          "match": [{"runid": "sensorkpi_pipeline_v1__2023-08-09__15:58:22__kLQEYecSFXNTSRS7deoWFq"}],
+          "match": [{"runid": ""}],
           "sort": {"class_type":1}
       }
   },
@@ -338,7 +341,7 @@ const errorIndicatorParams = {
           {"column": "ase_y", "agg": "sum","key": "ase_y"}
           ],
       "customParams": {
-          "match": [{"runid": "sensorkpi_pipeline_v1__2023-08-09__15:58:22__kLQEYecSFXNTSRS7deoWFq"}],
+          "match": [{"runid": ""}],
           "sort": {"frame_id":1}
       }
   },
@@ -353,7 +356,7 @@ const errorIndicatorParams = {
           {"column": "ate_y", "agg": "sum","key": "ate_y"}
           ],
       "customParams": {
-          "match": [{"runid": "sensorkpi_pipeline_v1__2023-08-09__15:58:22__kLQEYecSFXNTSRS7deoWFq"}],
+          "match": [{"runid": ""}],
           "sort": {"frame_id":1}
       }
   },
@@ -366,7 +369,7 @@ const errorIndicatorParams = {
           {"column": "std_velocity_error", "agg": "sum","key": "std_velocity_error"}
           ],
       "customParams": {
-          "match": [{"runid": "sensorkpi_pipeline_v1__2023-08-09__15:58:22__kLQEYecSFXNTSRS7deoWFq"}],
+          "match": [{"runid": ""}],
           "sort": {"frame_id":1}
       }
   },
@@ -379,7 +382,7 @@ const errorIndicatorParams = {
           {"column": "std_yaw_error", "agg": "sum","key": "std_yaw_error"}
           ],
       "customParams": {
-          "match": [{"runid": "sensorkpi_pipeline_v1__2023-08-09__15:58:22__kLQEYecSFXNTSRS7deoWFq"}],
+          "match": [{"runid": ""}],
           "sort": {"frame_id":1}
       }
   },
@@ -394,7 +397,7 @@ const errorIndicatorParams = {
           {"column": "ase_y", "agg": "sum","key": "ase_y"}
           ],
       "customParams": {
-          "match": [{"runid": "sensorkpi_pipeline_v1__2023-08-09__15:58:22__kLQEYecSFXNTSRS7deoWFq"}],
+          "match": [{"runid": ""}],
           "sort": {"dis_bins":1}
       }
   },
@@ -409,7 +412,7 @@ const errorIndicatorParams = {
           {"column": "ate_y", "agg": "sum","key": "ate_y"}
           ],
       "customParams": {
-          "match": [{"runid": "sensorkpi_pipeline_v1__2023-08-09__15:58:22__kLQEYecSFXNTSRS7deoWFq"}],
+          "match": [{"runid": ""}],
           "sort": {"dis_bins":1}
       }
   },
@@ -422,7 +425,7 @@ const errorIndicatorParams = {
           {"column": "std_velocity_error", "agg": "sum","key": "std_velocity_error"}
           ],
       "customParams": {
-          "match": [{"runid": "sensorkpi_pipeline_v1__2023-08-09__15:58:22__kLQEYecSFXNTSRS7deoWFq"}],
+          "match": [{"runid": ""}],
           "sort": {"dis_bins":1}
       }
   },
@@ -435,32 +438,34 @@ const errorIndicatorParams = {
           {"column": "std_yaw_error", "agg": "sum","key": "std_yaw_error"}
           ],
       "customParams": {
-          "match": [{"runid": "sensorkpi_pipeline_v1__2023-08-09__15:58:22__kLQEYecSFXNTSRS7deoWFq"}],
+          "match": [{"runid": ""}],
           "sort": {"dis_bins":1}
       }
   },
 }
 const frameDistributeParams = {
-  "dataSource": {"db_type": "mongo", "table_name": "kpi_grid_pos"},
-  "chartsType": "confusion_matrix_chart",
-  "xAxisLabels": ["dis_range", "dis_bins_y"],
-  "yAxisLabels": [
-      {"column": "frames_count_ref", "agg": "sum","key": "frames_count_ref"}],
-  "customParams": {
-      "match": [
-          {"cat": "Truck"},
-          {"runid": runid}],
-      "sort": {"dis_range":1, "dis_bins_y":1},
-      "project": {
-          "dis_bins_x": 1,
-          "dis_bins_y": 1,
-          "frames_count_ref": 1,
-          "dis_range": {
-              "$multiply": [{"$trunc": { "$divide": ["$dis_bins_x", 7] }}, 7]
+  allData: {
+      "dataSource": {"db_type": "mongo", "table_name": "kpi_grid_pos"},
+      "chartsType": "confusion_matrix_chart",
+      "xAxisLabels": ["dis_range", "dis_bins_y"],
+      "yAxisLabels": [
+          {"column": "frames_count_ref", "agg": "sum","key": "frames_count_ref"}],
+      "customParams": {
+          "match": [
+            {"runid": ""},
+            {"cat": ""},
+          ],
+          "sort": {"dis_range":1, "dis_bins_y":1},
+          "project": {
+              "dis_bins_x": 1,
+              "dis_bins_y": 1,
+              "frames_count_ref": 1,
+              "dis_range": {
+                  "$multiply": [{"$trunc": { "$divide": ["$dis_bins_x", 7] }}, 7]
+              }
           }
       }
-  }
-}
+}}
 export {
   // setRunid,
   overviewParams,

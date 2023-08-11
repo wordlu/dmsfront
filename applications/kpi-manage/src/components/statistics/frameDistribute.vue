@@ -15,6 +15,7 @@
 <script>
 import insightpage from '@/components/d3BaseChartFilter/insightpage.vue'
 import { func_charts_adapter } from '@/api/scene'
+import { frameDistributeParams } from './requiredParams'
 
 export default {
   components: {
@@ -35,7 +36,7 @@ export default {
   },
   data() {
     return {
-      frameDistributeParams: null,
+      // frameDistributeParams: null,
       redioArray: [
         {key: 'ALL', value: '全部'},
         {key: 'Car', value: '轿车'},
@@ -54,7 +55,7 @@ export default {
           x: '',
           y: ''
         },
-        initHeight: 600,
+        initHeight: 700,
         initWidth: 1400,
         needTitle: false,
         initTitle: ""
@@ -62,16 +63,22 @@ export default {
     }
   },
   async mounted() {
-    const allParams = await import('./requiredParams')
-    this.frameDistributeParams = allParams.frameDistributeParams
   },
   methods: {
+    setRunid(paramObject, runid) {
+      paramObject = frameDistributeParams
+      for (let key in paramObject) {
+        if (paramObject[key].customParams && paramObject[key].customParams.match && paramObject[key].customParams.match.length > 0) {
+          paramObject[key].customParams.match[0]['runid'] = runid
+        }
+      }
+    },
     getChart() {
       this.allData.activeContent.x = "dis_bins_y"
       this.allData.activeContent.y = "dis_range"
       this.allData.activeContent.z = "frames_count_ref"
-      this.frameDistributeParams.customParams.match[0]['cat'] = this.radioData
-      func_charts_adapter(this.frameDistributeParams).then(res=>{
+      frameDistributeParams.allData.customParams.match[1]['cat'] = this.radioData
+      func_charts_adapter(frameDistributeParams.allData).then(res=>{
         this.allData.data = res.data
       })
     }
