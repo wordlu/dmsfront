@@ -111,7 +111,6 @@ const getImageTitle = (item) => {
 }
 
 const getTimelineChart = () => {
-  console.log(sceneTimeLineWidth)
   const dataset_play_endtime = props.sceneInfo.dataset_play_endtime
   const scale = 240 / dataset_play_endtime // 比例尺
   const scene_play_time = props.sceneInfo.scene_play_endtime - props.sceneInfo.scene_play_starttime

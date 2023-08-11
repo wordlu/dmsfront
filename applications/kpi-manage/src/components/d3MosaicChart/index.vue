@@ -36,7 +36,6 @@ export default {
               }
               return [{x: it[0], y: 0, h: 0, t: i}]
             })
-            console.log(arrs.flat())
             return arrs.flat()
           }
           return []
@@ -130,7 +129,6 @@ export default {
 
             // d3.selectAll('.xAxis .tick')
             //     .each(function(d, i){
-            //             console.log(d)
             //         // if (config.ShowGridX.indexOf(d) > -1){
             //             d3.select(this).append('line')
             //                 .attr('class','grid')

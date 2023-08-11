@@ -113,7 +113,6 @@ export default {
       this.allData1.activeContent.x = "time_bins"
       this.allData1.activeContent.y = "obj_count"
       this.allData1.activeContent.z = "obj_class_dut"
-      console.log(overviewParams.allData1Params)
       func_charts_adapter(overviewParams.allData1Params).then(res=>{
         res.data.forEach(it => {it.time_bins = String(it.time_bins)})
         this.allData1.data = res.data

@@ -102,7 +102,6 @@ import { getCurrentInstance } from 'vue';
 
 const { proxy } = getCurrentInstance()
 const $filter = proxy.$filter
-console.log(proxy.$filter,'$filter')
 const router = useRouter()
 
 const handleCommand = (command) => {
@@ -288,9 +287,6 @@ export default {
     },
     pageChange() {
       this.getList()
-    },
-    toDataInfo(row){
-      console.log(row,'toDataInfo')
     },
     // 获取持续时间
     getDuration(start, end) {

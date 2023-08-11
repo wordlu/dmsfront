@@ -251,8 +251,6 @@ export default class PhBarChartPolicy extends policy{
         const cellItem = cell.selectAll(".cell-item")
             .data((function(d, i, v) {
               const list = d.list.map(it => { return {...it, index: d.index, x: d.x, y: d.y}})
-              console.log(list)
-              console.log("list")
               return list
             }))
             .enter().append("g")

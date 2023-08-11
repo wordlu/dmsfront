@@ -113,12 +113,10 @@ const querySearch = (queryString, cb) => {
 }
 
 const handleSelect = (item) => {
-  console.log(item,'选择')
   search.value.input = item.id
 }
 
 const clearInput = ()=>{
-  console.log('被清理了')
   search.value.input = null
 }
 
