@@ -250,6 +250,22 @@ const classifyParams = {
         }
     }
   },
+  timeAllData2TotalParams: {
+    "dataSource": {"db_type": "mongo", "table_name": "kpi_ts_matrix"},
+    "chartsType": "count_chart",
+    "xAxisLabels": ["frame_id"],
+    "yAxisLabels": [
+        {"column": "recall", "agg": "sum","key": "recall"},
+        {"column": "precision", "agg": "sum","key": "precision"},
+        {"column": "marco_r", "agg": "sum","key": "marco_r"},
+        {"column": "marco_p", "agg": "sum","key": "marco_p"},
+        {"column": "marco_f1", "agg": "sum","key": "marco_f1"}],
+    "customParams": {
+        "match": [{"runid": ""}],
+        "sort": {"frame_id":1},
+        "count": "total",
+    }
+  },
   timeAllData2Params: {
     "dataSource": {"db_type": "mongo", "table_name": "kpi_ts_matrix"},
     "chartsType": "normal_chart",
@@ -262,7 +278,11 @@ const classifyParams = {
         {"column": "marco_f1", "agg": "sum","key": "marco_f1"}],
     "customParams": {
         "match": [{"runid": ""}],
-        "sort": {"frame_id":1}
+        "sort": {"frame_id":1},
+        "paging": {
+          "limit": 10,
+          "offset": 0
+        },
     }
   },
   timeAllData3Params: {
@@ -276,6 +296,21 @@ const classifyParams = {
         "sort": {"frame_id":1}
     }
   },
+  distanceAllData1TotalParams: {
+    "dataSource": {"db_type": "mongo", "table_name": "kpi_pos_df"},
+    "chartsType": "count_chart",
+    "xAxisLabels": ["dis_bins"],
+    "yAxisLabels": [
+        {"column": "tp", "agg": "sum","key": "tp"},
+        {"column": "fp", "agg": "sum","key": "fp"},
+        {"column": "fn", "agg": "sum","key": "fn"}
+        ],
+    "customParams": {
+        "match": [{"runid": ""}],
+        "sort": {"dis_bins":1},
+        "count": "total",
+    }
+  },
   distanceAllData1Params: {
     "dataSource": {"db_type": "mongo", "table_name": "kpi_pos_df"},
     "chartsType": "normal_chart",
@@ -287,7 +322,27 @@ const classifyParams = {
         ],
     "customParams": {
         "match": [{"runid": ""}],
-        "sort": {"dis_bins":1}
+        "sort": {"dis_bins":1},
+        "paging": {
+          "limit": 10,
+          "offset": 0
+        },
+    }
+  },
+  distanceAllData2TotalParams: {
+    "dataSource": {"db_type": "mongo", "table_name": "kpi_pos_df"},
+    "chartsType": "count_chart",
+    "xAxisLabels": ["dis_bins"],
+    "yAxisLabels": [
+        {"column": "recall", "agg": "sum","key": "recall"},
+        {"column": "precision", "agg": "sum","key": "precision"},
+        {"column": "marco_r", "agg": "sum","key": "marco_r"},
+        {"column": "marco_p", "agg": "sum","key": "marco_p"},
+        {"column": "marco_f1", "agg": "sum","key": "marco_f1"}],
+    "customParams": {
+        "match": [{"runid": ""}],
+        "sort": {"dis_bins":1},
+        "count": "total",
     }
   },
   distanceAllData2Params: {
@@ -302,7 +357,11 @@ const classifyParams = {
         {"column": "marco_f1", "agg": "sum","key": "marco_f1"}],
     "customParams": {
         "match": [{"runid": ""}],
-        "sort": {"dis_bins":1}
+        "sort": {"dis_bins":1},
+        "paging": {
+          "limit": 10,
+          "offset": 0
+        },
     }
   },
   distanceAllData3Params: {
