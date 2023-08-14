@@ -76,6 +76,20 @@
           {{ formatter(scope.row.attributes.startdate,"yyyy-MM-dd hh:mm:ss") }} - {{ formatter(scope.row.attributes.enddate,"yyyy-MM-dd hh:mm:ss") }}
         </template>
       </el-table-column>
+      <!--  'failed': '失败',
+      'running': '进行中',
+      'success': '已通过',
+      'queued': '排队中' -->
+      <el-table-column >
+        <template slot-scope="scope">
+        <span style="color: red;" v-if="scope.row.attributes?.status=='failed'">失败</span>
+        <span style="color: blue;" v-else-if="scope.row.attributes?.status=='running'">进行中</span> 
+        <span style="color: green;" v-else-if="scope.row.attributes?.status=='success'">已通过</span> 
+        <span style="color: yellow;" v-else-if="scope.row.attributes?.status=='queued'">排队中</span>
+        <span v-else >{{scope.row.attributes?.status}}</span>  
+
+        </template>
+      </el-table-column>
 
       <el-table-column v-if="this.activeIndex == 'single'" 
         label="真值标签" align="center">
@@ -94,6 +108,7 @@
           <tags :icons="filterTags(scope.row.attributes.dut_input.tags)" :hasClear="false"/>
         </template>
       </el-table-column>
+      
       <!-- 算法版本 -->
       <el-table-column  v-if="this.activeIndex == 'single'">
         <template slot-scope="scope">
