@@ -565,6 +565,22 @@ const errorIndicatorParams = {
           },
       }
   },
+  distanceAllData1TotalParams: {
+    "dataSource": {"db_type": "mongo", "table_name": "kpi_pos_df"},
+    "chartsType": "count_chart",
+    "xAxisLabels": ["dis_bins"],
+    "yAxisLabels": [
+        {"column": "avg_dimension_error", "agg": "sum","key": "avg_dimension_error"},
+        {"column": "ase_x", "agg": "sum","key": "ase_x"},
+        {"column": "ase_z", "agg": "sum","key": "ase_z"},
+        {"column": "ase_y", "agg": "sum","key": "ase_y"}
+        ],
+    "customParams": {
+        "match": [{"runid": ""}],
+        "sort": {"dis_bins":1},
+        "count": "total",
+    }
+  },
   distanceAllData1Params: {
       "dataSource": {"db_type": "mongo", "table_name": "kpi_pos_df"},
       "chartsType": "normal_chart",
@@ -577,7 +593,27 @@ const errorIndicatorParams = {
           ],
       "customParams": {
           "match": [{"runid": ""}],
-          "sort": {"dis_bins":1}
+          "sort": {"dis_bins":1},
+          "paging": {
+            "limit": 10,
+            "offset": 0
+          },
+      }
+  },
+  distanceAllData2TotalParams: {
+      "dataSource": {"db_type": "mongo", "table_name": "kpi_pos_df"},
+      "chartsType": "count_chart",
+      "xAxisLabels": ["dis_bins"],
+      "yAxisLabels": [
+          {"column": "avg_position_error", "agg": "sum","key": "avg_position_error"},
+          {"column": "ate_x", "agg": "sum","key": "ate_x"},
+          {"column": "ate_y", "agg": "sum","key": "ate_y"},
+          {"column": "ate_y", "agg": "sum","key": "ate_y"}
+          ],
+      "customParams": {
+          "match": [{"runid": ""}],
+          "sort": {"dis_bins":1},
+          "count": "total",
       }
   },
   distanceAllData2Params: {
@@ -592,7 +628,25 @@ const errorIndicatorParams = {
           ],
       "customParams": {
           "match": [{"runid": ""}],
-          "sort": {"dis_bins":1}
+          "sort": {"dis_bins":1},
+          "paging": {
+            "limit": 10,
+            "offset": 0
+          },
+      }
+  },
+  distanceAllData3TotalParams: {
+      "dataSource": {"db_type": "mongo", "table_name": "kpi_pos_df"},
+      "chartsType": "count_chart",
+      "xAxisLabels": ["dis_bins"],
+      "yAxisLabels": [
+          {"column": "avg_velocity_error", "agg": "sum","key": "avg_velocity_error"},
+          {"column": "std_velocity_error", "agg": "sum","key": "std_velocity_error"}
+          ],
+      "customParams": {
+          "match": [{"runid": ""}],
+          "sort": {"dis_bins":1},
+          "count": "total",
       }
   },
   distanceAllData3Params: {
@@ -605,7 +659,25 @@ const errorIndicatorParams = {
           ],
       "customParams": {
           "match": [{"runid": ""}],
-          "sort": {"dis_bins":1}
+          "sort": {"dis_bins":1},
+          "paging": {
+            "limit": 10,
+            "offset": 0
+          },
+      }
+  },
+  distanceAllData4TotalParams: {
+      "dataSource": {"db_type": "mongo", "table_name": "kpi_pos_df"},
+      "chartsType": "count_chart",
+      "xAxisLabels": ["dis_bins"],
+      "yAxisLabels": [
+          {"column": "avg_yaw_error", "agg": "sum","key": "avg_yaw_error"},
+          {"column": "std_yaw_error", "agg": "sum","key": "std_yaw_error"}
+          ],
+      "customParams": {
+          "match": [{"runid": ""}],
+          "sort": {"dis_bins":1},
+          "count": "total",
       }
   },
   distanceAllData4Params: {
@@ -618,7 +690,11 @@ const errorIndicatorParams = {
           ],
       "customParams": {
           "match": [{"runid": ""}],
-          "sort": {"dis_bins":1}
+          "sort": {"dis_bins":1},
+          "paging": {
+            "limit": 10,
+            "offset": 0
+          },
       }
   },
 }

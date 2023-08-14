@@ -128,17 +128,89 @@
       <div class="chart-area">
         <div class="chart-item ">
           <insightpage :allData="allData.distanceAllData1" />
+          <div class="slider">
+            <el-select v-model="distanceAllData1Config.stepsValue" placeholder="步长">
+              <el-option
+                v-for="item in distanceSteps"
+                :key="item"
+                :label="item"
+                :value="item">
+              </el-option>
+            </el-select>
+            <el-slider
+              v-model="distanceAllData1Config.slider"
+              @change="(val) => sliderChange(val, 'distanceAllData1Config')"
+              range
+              :step="1"
+              :min="0"
+              :max="distanceAllData1Config.total">
+            </el-slider>
+          </div>
         </div>
         <div class="chart-item ">
           <insightpage :allData="allData.distanceAllData2" />
+          <div class="slider">
+            <el-select v-model="distanceAllData2Config.stepsValue" placeholder="步长">
+              <el-option
+                v-for="item in distanceSteps"
+                :key="item"
+                :label="item"
+                :value="item">
+              </el-option>
+            </el-select>
+            <el-slider
+              v-model="distanceAllData2Config.slider"
+              @change="(val) => sliderChange(val, 'distanceAllData2Config')"
+              range
+              :step="1"
+              :min="0"
+              :max="distanceAllData2Config.total">
+            </el-slider>
+          </div>
         </div>
       </div>
       <div class="chart-area">
         <div class="chart-item ">
           <insightpage :allData="allData.distanceAllData3" />
+          <div class="slider">
+            <el-select v-model="distanceAllData3Config.stepsValue" placeholder="步长">
+              <el-option
+                v-for="item in distanceSteps"
+                :key="item"
+                :label="item"
+                :value="item">
+              </el-option>
+            </el-select>
+            <el-slider
+              v-model="distanceAllData3Config.slider"
+              @change="(val) => sliderChange(val, 'distanceAllData3Config')"
+              range
+              :step="1"
+              :min="0"
+              :max="distanceAllData3Config.total">
+            </el-slider>
+          </div>
         </div>
         <div class="chart-item ">
           <insightpage :allData="allData.distanceAllData4" />
+          <div class="slider">
+            <el-select v-model="distanceAllData4Config.stepsValue" placeholder="步长">
+              <el-option
+                v-for="item in distanceSteps"
+                :key="item"
+                :label="item"
+                :value="item">
+              </el-option>
+            </el-select>
+            <el-slider
+              v-model="distanceAllData4Config.slider"
+              @change="(val) => sliderChange(val, 'distanceAllData4Config')"
+              range
+              :step="1"
+              :min="0"
+              :max="distanceAllData4Config.total">
+            </el-slider>
+          </div>
         </div>
       </div>
     </div>
@@ -348,6 +420,34 @@ export default {
         total: 0, // 数据总数
         start: 0, //滑块上一步起点
         end: 10, //滑块上一步终点
+      },
+      distanceAllData1Config: {
+        stepsValue: 7, //步长
+        slider: [0, 7], //slide范围
+        total: 0, // 数据总数
+        start: 0, //滑块上一步起点
+        end: 7, //滑块上一步终点
+      },
+      distanceAllData2Config: {
+        stepsValue: 7, //步长
+        slider: [0, 7], //slide范围
+        total: 0, // 数据总数
+        start: 0, //滑块上一步起点
+        end: 7, //滑块上一步终点
+      },
+      distanceAllData3Config: {
+        stepsValue: 7, //步长
+        slider: [0, 7], //slide范围
+        total: 0, // 数据总数
+        start: 0, //滑块上一步起点
+        end: 7, //滑块上一步终点
+      },
+      distanceAllData4Config: {
+        stepsValue: 7, //步长
+        slider: [0, 7], //slide范围
+        total: 0, // 数据总数
+        start: 0, //滑块上一步起点
+        end: 7, //滑块上一步终点
       },
       allData: {
         classifyAllData1: {
@@ -1361,6 +1461,30 @@ export default {
       },
       deep: true
     },
+    'distanceAllData1Config.stepsValue': {
+      handler(n, o) {
+        this.stepsChange(n, 'distanceAllData1Config')
+      },
+      deep: true
+    },
+    'distanceAllData2Config.stepsValue': {
+      handler(n, o) {
+        this.stepsChange(n, 'distanceAllData2Config')
+      },
+      deep: true
+    },
+    'distanceAllData3Config.stepsValue': {
+      handler(n, o) {
+        this.stepsChange(n, 'distanceAllData3Config')
+      },
+      deep: true
+    },
+    'distanceAllData4Config.stepsValue': {
+      handler(n, o) {
+        this.stepsChange(n, 'distanceAllData4Config')
+      },
+      deep: true
+    },
   },
   methods: {
     sliderChange(val, type) {
@@ -1394,6 +1518,10 @@ export default {
         this.getDistanceAllData1Data()
       } else if (type === 'distanceAllData2Config') {
         this.getDistanceAllData2Data()
+      } else if (type === 'distanceAllData3Config') {
+        this.getDistanceAllData3Data()
+      } else if (type === 'distanceAllData4Config') {
+        this.getDistanceAllData4Data()
       }
     }, 
     setRunid(paramObject, runid) {
@@ -1506,30 +1634,81 @@ export default {
         this['timeAllData4Config']['slider'][1] = this['timeAllData4Config']['stepsValue']
       })
     },
-
+    getDistanceAllData1Data() {
+      errorIndicatorParams.distanceAllData1Params.customParams.paging.limit = this.distanceAllData1Config.stepsValue
+      errorIndicatorParams.distanceAllData1Params.customParams.paging.offset = this.distanceAllData1Config.slider[0]
+      func_charts_adapter(errorIndicatorParams.distanceAllData1Params).then(res=>{
+        this.allData.distanceAllData1.data = res.data
+      })
+    },
+    getDistanceAllData2Data() {
+      errorIndicatorParams.distanceAllData2Params.customParams.paging.limit = this.distanceAllData2Config.stepsValue
+      errorIndicatorParams.distanceAllData2Params.customParams.paging.offset = this.distanceAllData2Config.slider[0]
+      func_charts_adapter(errorIndicatorParams.distanceAllData2Params).then(res=>{
+        this.allData.distanceAllData2.data = res.data
+      })
+    },
+    getDistanceAllData3Data() {
+      errorIndicatorParams.distanceAllData3Params.customParams.paging.limit = this.distanceAllData3Config.stepsValue
+      errorIndicatorParams.distanceAllData3Params.customParams.paging.offset = this.distanceAllData3Config.slider[0]
+      func_charts_adapter(errorIndicatorParams.distanceAllData3Params).then(res=>{
+        this.allData.distanceAllData3.data = res.data
+      })
+    },
+    getDistanceAllData4Data() {
+      errorIndicatorParams.distanceAllData4Params.customParams.paging.limit = this.distanceAllData4Config.stepsValue
+      errorIndicatorParams.distanceAllData4Params.customParams.paging.offset = this.distanceAllData4Config.slider[0]
+      func_charts_adapter(errorIndicatorParams.distanceAllData4Params).then(res=>{
+        this.allData.distanceAllData4.data = res.data
+      })
+    },
     getDistanceChart() {
       this.allData.distanceAllData1.activeContent.x = "dis_bins"
       this.allData.distanceAllData1.activeContent.y = "ase_x"
+      errorIndicatorParams.distanceAllData1Params.customParams.paging.limit = this.distanceAllData1Config.stepsValue
       func_charts_adapter(errorIndicatorParams.distanceAllData1Params).then(res=>{
         this.allData.distanceAllData1.data = res.data
+      })
+      //请求distanceAllData1总数量
+      func_charts_adapter(errorIndicatorParams.distanceAllData1TotalParams).then(res=>{
+        this.distanceAllData1Config.total = res.data ? res.data.total : 0
+        this['distanceAllData1Config']['slider'][1] = this['distanceAllData1Config']['stepsValue']
       })
 
       this.allData.distanceAllData2.activeContent.x = "dis_bins"
       this.allData.distanceAllData2.activeContent.y = "ate_x"
+      errorIndicatorParams.distanceAllData2Params.customParams.paging.limit = this.distanceAllData2Config.stepsValue
       func_charts_adapter(errorIndicatorParams.distanceAllData2Params).then(res=>{
         this.allData.distanceAllData2.data = res.data
+      })
+      //请求distanceAllData2总数量
+      func_charts_adapter(errorIndicatorParams.distanceAllData2TotalParams).then(res=>{
+        this.distanceAllData2Config.total = res.data ? res.data.total : 0
+        this['distanceAllData2Config']['slider'][1] = this['distanceAllData2Config']['stepsValue']
       })
 
       this.allData.distanceAllData3.activeContent.x = "dis_bins"
       this.allData.distanceAllData3.activeContent.y = "avg_velocity_error"
+      errorIndicatorParams.distanceAllData3Params.customParams.paging.limit = this.distanceAllData3Config.stepsValue
       func_charts_adapter(errorIndicatorParams.distanceAllData3Params).then(res=>{
         this.allData.distanceAllData3.data = res.data
+      })
+      //请求distanceAllData3总数量
+      func_charts_adapter(errorIndicatorParams.distanceAllData3TotalParams).then(res=>{
+        this.distanceAllData3Config.total = res.data ? res.data.total : 0
+        this['distanceAllData3Config']['slider'][1] = this['distanceAllData3Config']['stepsValue']
       })
 
       this.allData.distanceAllData4.activeContent.x = "dis_bins"
       this.allData.distanceAllData4.activeContent.y = "avg_yaw_error"
+      errorIndicatorParams.distanceAllData4Params.customParams.paging.limit = this.distanceAllData4Config.stepsValue
       func_charts_adapter(errorIndicatorParams.distanceAllData4Params).then(res=>{
         this.allData.distanceAllData4.data = res.data
+      })
+      //请求distanceAllData4总数量
+      func_charts_adapter(errorIndicatorParams.distanceAllData4TotalParams).then(res=>{
+        this.distanceAllData4Config.total = res.data ? res.data.total : 0
+        this['distanceAllData4Config']['slider'][1] = this['distanceAllData4Config']['stepsValue']
       })
     },
     handleCheckAllChange (val) {
