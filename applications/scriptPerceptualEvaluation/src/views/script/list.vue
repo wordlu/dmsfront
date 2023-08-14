@@ -42,8 +42,7 @@
         @reFilter="reFilter"
         @setShowFilterContent="setShowFilterContent" />
       <tagsVue style="height: 32px;margin-top: 4px;" :icons="search.icons" @clearTag="clearTag"/>
-
-      <div class="search-input" v-if="activeIndex =='single'"> 
+      <!-- <div class="search-input" v-if="activeIndex =='single'"> 
         <el-input
           placeholder="搜索算法版本"
           prefix-icon="el-icon-search"
@@ -51,7 +50,7 @@
           clearable
           v-model="search.alt">
         </el-input>
-      </div>
+      </div> -->
     </div>
 
     <!-- 列表 单任务 多任务-->

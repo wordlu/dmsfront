@@ -162,12 +162,10 @@
     </div>
   </div>
 </template>
-
 <script>
 import { func_alt_kpi_tasks,func_alt_kpi_merge } from '@/api/script'
 import tags from '@/components/tags/tags.vue'
 import Cookies from 'js-cookie'
-import { Message } from 'element-ui'
 export default {
   components:{
     tags
@@ -179,6 +177,7 @@ export default {
   },
   data(){
     return{
+      runArridList:[],//标记已执行的 id列表
       // activeIndex:'single',
       tableData:[],
       currentPage:0,
@@ -216,6 +215,10 @@ export default {
     this.getList()
   },
   methods: {
+    //数组差异检测
+    arraysEqual(array1, array2) {
+      return array1.length === array2.length && array1.every((value, index) => value === array2[index]);
+    },
     toggleSelection(rows) {
       console.log(rows);
       if (rows) {
@@ -254,7 +257,7 @@ export default {
       return fmt
     },
     filterTags(tags){
-      console.log(this.iconsall.length,tags,'filterTags');
+      // console.log(this.iconsall.length,tags,'filterTags');
       if (tags ==undefined) {
         return []
       }
@@ -282,7 +285,8 @@ export default {
         'project_id':this.params.project,
         'page[limit]':this.params.limit,
         'page[offset]':this.params.offset,
-        'task_type':task_type||this.activeIndex
+        'task_type':task_type||this.activeIndex,
+        'search_text':this.search.input||undefined
       }
       func_alt_kpi_tasks(params)
       // this.$api['findAll']('datasets',this.params).then(res=>{
@@ -295,14 +299,23 @@ export default {
         this.tableData = JSON.parse(JSON.stringify(res.data))
         // this.tableData.shift()
         console.log(this.tableData,'tableData');
+        this.multipleSelection = []
       }).catch(err=>{
 
       })
     },
     mergeTask(){
+      if (this.multipleSelection.length<2) {
+        this.$message('需要选中一个以上的任务');
+        return
+      }
+      // 设置一个防抖
       let arrid = []
+      let single_task_ids = []
       try {
         arrid  = this.multipleSelection.map(item=>item.attributes.output.id)
+        single_task_ids = this.multipleSelection.map(item=>item.id)
+        
       } catch (error) {
         this.$message('存在没有id的项,无法合并');
         console.log(error);
@@ -311,18 +324,27 @@ export default {
       let data={
         'owner':Cookies.get('account'),
         'project_id':this.params.project,
-        'input_datasets':arrid
+        'input_datasets':arrid,
+        'single_task_ids':single_task_ids
       }
+      if (this.arraysEqual(arrid, this.runArridList)) {
+          this.$message('选中的id组合已经执行合并操作,无法再次合并');
+          return
+      }
+      // console.log(data,'ddd',this.arraysEqual(arrid, this.runArridList));
+      // this.runArridList = data.input_datasets;//标记已执行的 id列表
 
+      this.$message('合并任务执行中');
       func_alt_kpi_merge(data).then(res=>{
+        this.$message(arrid+'已经执行合并');
+        this.runArridList = data.input_datasets;//标记已执行的 id列表
         let data =  JSON.parse(JSON.stringify(res))
         console.log(res,'func_alt_kpi_tasks');
         this.total = res.meta.count
-        
         this.tableData = JSON.parse(JSON.stringify(res.data))
         // console.log(this.tableData.length,'tableData');
       }).catch(err=>{
-
+        
       })
     },
     handleSizeChange(val) {
