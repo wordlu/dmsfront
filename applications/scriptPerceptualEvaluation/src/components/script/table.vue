@@ -26,7 +26,17 @@
         label="时间" width="330px">
         <template slot-scope="scope">
           <!-- 时间 -->
-          {{ formatter(scope.row.attributes.startdate,"yyyy-MM-dd hh:mm:ss") }} - {{ formatter(scope.row.attributes.enddate,"yyyy-MM-dd hh:mm:ss") }}
+          {{ formatter(scope.row.attributes?.startdate,"yyyy-MM-dd hh:mm:ss") }} - {{ formatter(scope.row.attributes?.enddate,"yyyy-MM-dd hh:mm:ss") }}
+        </template>
+      </el-table-column>
+      <el-table-column >
+        <template slot-scope="scope">
+        <span style="color: red;" v-if="scope.row.attributes?.status=='failed'">失败</span>
+        <span style="color: blue;" v-else-if="scope.row.attributes?.status=='running'">进行中</span> 
+        <span style="color: green;" v-else-if="scope.row.attributes?.status=='success'">已通过</span> 
+        <span style="color: yellow;" v-else-if="scope.row.attributes?.status=='queued'">排队中</span>
+        <span v-else >{{scope.row.attributes?.status}}</span>  
+
         </template>
       </el-table-column>
 
@@ -42,8 +52,8 @@
               <el-button type="text" size="small" icon="el-icon-more"></el-button>
             </span>
             <el-dropdown-menu slot="dropdown">
-              <el-dropdown-item  v-if="scope.row.attributes.output" command="KPI" icon="el-icon-more"><a target="_blank" :href="`/api/func_alt_kpi_download?dataset_id=${scope.row.attributes.output?scope.row.attributes.output.id:''}&file_type=csv`">下载KPI结果</a></el-dropdown-item>
-              <el-dropdown-item  v-if="scope.row.attributes.output" command="KPI" icon="el-icon-more"><a target="_blank" :href="`/api/func_alt_kpi_download?dataset_id=${scope.row.attributes.output?scope.row.attributes.output.id:''}&file_type=pdf`">下载PDF报告</a></el-dropdown-item>
+              <el-dropdown-item  v-if="scope.row.attributes?.output" command="KPI" icon="el-icon-more"><a target="_blank" :href="`/api/func_alt_kpi_download?dataset_id=${scope.row.attributes?.output?scope.row.attributes?.output.id:''}&file_type=csv`">下载KPI结果</a></el-dropdown-item>
+              <el-dropdown-item  v-if="scope.row.attributes?.output" command="KPI" icon="el-icon-more"><a target="_blank" :href="`/api/func_alt_kpi_download?dataset_id=${scope.row.attributes?.output?scope.row.attributes?.output.id:''}&file_type=pdf`">下载PDF报告</a></el-dropdown-item>
             </el-dropdown-menu>
           </el-dropdown>
         </template>
@@ -73,7 +83,7 @@
         label="时间" width="330px">
         <template slot-scope="scope">
           <!-- 时间 -->
-          {{ formatter(scope.row.attributes.startdate,"yyyy-MM-dd hh:mm:ss") }} - {{ formatter(scope.row.attributes.enddate,"yyyy-MM-dd hh:mm:ss") }}
+          {{ formatter(scope.row.attributes?.startdate,"yyyy-MM-dd hh:mm:ss") }} - {{ formatter(scope.row.attributes?.enddate,"yyyy-MM-dd hh:mm:ss") }}
         </template>
       </el-table-column>
       <!--  'failed': '失败',
@@ -95,8 +105,8 @@
         label="真值标签" align="center">
         <template slot-scope="scope">
           <!-- 标签 -->
-          {{scope.row.attributes.ref_input?scope.row.attributes.ref_input.name:''}}
-          <tags :icons="filterTags(scope.row.attributes.ref_input.tags)" :hasClear="false"/>
+          {{scope.row.attributes?.ref_input?scope.row.attributes?.ref_input.name:''}}
+          <tags :icons="filterTags(scope.row.attributes?.ref_input?.tags)" :hasClear="false"/>
         </template>
       </el-table-column>
       <!-- header-align="center" -->
@@ -104,21 +114,21 @@
         label="时空同步后标签" align="center">
         <template slot-scope="scope">
           <!-- 标签 -->
-          {{scope.row.attributes.dut_input?scope.row.attributes.dut_input.name:''}}
-          <tags :icons="filterTags(scope.row.attributes.dut_input.tags)" :hasClear="false"/>
+          {{scope.row.attributes?.dut_input?scope.row.attributes?.dut_input.name:''}}
+          <tags :icons="filterTags(scope.row.attributes?.dut_input?.tags)" :hasClear="false"/>
         </template>
       </el-table-column>
       
       <!-- 算法版本 -->
       <el-table-column  v-if="this.activeIndex == 'single'">
         <template slot-scope="scope">
-          {{scope.row.attributes.alt_version}}
+          {{scope.row.attributes?.alt_version}}
         </template>
       </el-table-column>
       <!-- 算法同步版本 -->
       <el-table-column  v-if="this.activeIndex == 'single'">
         <template slot-scope="scope" >
-          {{scope.row.attributes.config_version}}
+          {{scope.row.attributes?.config_version}}
         </template>
       </el-table-column>
     
@@ -132,8 +142,8 @@
               <el-button type="text" size="small" icon="el-icon-more"></el-button>
             </span>
             <el-dropdown-menu slot="dropdown">
-              <el-dropdown-item  v-if="scope.row.attributes.output" command="KPI" icon="el-icon-more"><a target="_blank" :href="`/api/func_alt_kpi_download?dataset_id=${scope.row.attributes.output?scope.row.attributes.output.id:''}&file_type=csv`">下载KPI结果</a></el-dropdown-item>
-              <el-dropdown-item  v-if="scope.row.attributes.output" command="KPI" icon="el-icon-more"><a target="_blank" :href="`/api/func_alt_kpi_download?dataset_id=${scope.row.attributes.output?scope.row.attributes.output.id:''}&file_type=pdf`">下载PDF报告</a></el-dropdown-item>
+              <el-dropdown-item  v-if="scope.row.attributes?.output" command="KPI" icon="el-icon-more"><a target="_blank" :href="`/api/func_alt_kpi_download?dataset_id=${scope.row.attributes?.output?scope.row.attributes?.output.id:''}&file_type=csv`">下载KPI结果</a></el-dropdown-item>
+              <el-dropdown-item  v-if="scope.row.attributes?.output" command="KPI" icon="el-icon-more"><a target="_blank" :href="`/api/func_alt_kpi_download?dataset_id=${scope.row.attributes?.output?scope.row.attributes?.output.id:''}&file_type=pdf`">下载PDF报告</a></el-dropdown-item>
             </el-dropdown-menu>
           </el-dropdown>
         </template>
@@ -169,7 +179,7 @@ export default {
   },
   data(){
     return{
-      activeIndex:'single',
+      // activeIndex:'single',
       tableData:[],
       currentPage:0,
       total:0,
@@ -244,9 +254,14 @@ export default {
       return fmt
     },
     filterTags(tags){
+      console.log(this.iconsall.length,tags,'filterTags');
+      if (tags ==undefined) {
+        return []
+      }
       let tagsArr = []
       let iconsall = this.iconsall;
       for(let i=0;i<tags.length;i++){
+
         for(let j=0;j<iconsall.length;j++){
           if(iconsall[j].id == tags[i]){
             tagsArr.push(iconsall[j])
@@ -305,7 +320,7 @@ export default {
         this.total = res.meta.count
         
         this.tableData = JSON.parse(JSON.stringify(res.data))
-        console.log(this.tableData.length,'tableData');
+        // console.log(this.tableData.length,'tableData');
       }).catch(err=>{
 
       })
