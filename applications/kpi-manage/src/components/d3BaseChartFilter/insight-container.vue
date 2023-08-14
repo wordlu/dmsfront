@@ -14,7 +14,8 @@
                         :size="small"
                         label-position="left"
                       >
-                        <el-form-item label="图表类型" >
+                        <!-- 筛选图表类型 -->
+                        <!-- <el-form-item label="图表类型" >
                           <el-select v-model="tmpPolicyName" class="m-1" placeholder="Select" :size="small">
                             <el-option
                               v-for="(item,index) in policyCandidate"
@@ -23,7 +24,9 @@
                               :value="item.value"
                             />
                           </el-select>
-                        </el-form-item>
+                        </el-form-item> -->
+                        
+                        <!-- 筛选图表x轴 -->
                         <!-- <el-form-item label="X轴" >
                           <el-select 
                             v-model="XAxisArray" 

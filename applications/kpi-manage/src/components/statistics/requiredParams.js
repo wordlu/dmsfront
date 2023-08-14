@@ -166,6 +166,15 @@ const classifyParams = {
       }
     }
   },
+  timeAllData1TotalParams: {
+    "dataSource": {"db_type": "mongo", "table_name": "kpi_matching_df"},
+    "chartsType": "normal_chart",
+    "xAxisLabels": [],
+    "yAxisLabels": [{"column": "total", "agg": "count"}],
+    "customParams": {
+        "match": [{"runid": ""}]
+    }
+  },
   timeAllData1Params: {
     "dataSource": {"db_type": "mongo", "table_name": "kpi_matching_df"},
     "chartsType": "normal_chart",
@@ -174,6 +183,10 @@ const classifyParams = {
     "customParams": {
         "match": [{"runid": ""}],
         "sort": {"obj_frame_index":1},
+        "paging": {
+          "limit": 0,
+          "offset": 0
+        },
         "project": {
             "match_tp": {
                 "$cond": {

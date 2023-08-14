@@ -29,9 +29,9 @@
         <div class="chart-item ">
           <insightpage :allData="allData.classifyAllData2" />
         </div>
-        <div class="chart-item ">
+        <!-- <div class="chart-item ">
           <insightpage :allData="allData.classifyAllData4" />
-        </div>
+        </div> -->
       </div>
       <!-- <div class="chart-area">
         <div class="chart-item ">
@@ -43,6 +43,24 @@
       <div class="chart-area">
         <div class="chart-item" ref="chartItem">
           <insightpage :allData="allData.timeAllData1" />
+          <div class="slider">
+            <el-select v-model="timeAllData1Config.stepsValue" placeholder="步长">
+              <el-option
+                v-for="item in timeSteps"
+                :key="item"
+                :label="item"
+                :value="item">
+              </el-option>
+            </el-select>
+            <el-slider
+              v-model="timeAllData1Config.slider"
+              @change="(val) => sliderChange(val, 'timeAllData1Config')"
+              range
+              :step="1"
+              :min="0"
+              :max="timeAllData1Config.total">
+            </el-slider>
+          </div>
         </div>
         <div class="chart-item ">
           <insightpage :allData="allData.timeAllData2" />
@@ -250,6 +268,14 @@ export default {
       typeArray: ["按分类统计", "按时间分段统计", "按距离分段统计"],
       checkedTypes: ["按分类统计"],
       isIndeterminate: false,
+      timeSteps: [1, 10, 30, 60, 90],
+      timeAllData1Config: {
+        stepsValue: 30, //步长
+        slider: [0, 30], //slide范围
+        total: 0, // 数据总数
+        start: 0, //滑块上一步起点
+        end: 30, //滑块上一步终点
+      },
       allData: {
         classifyAllData1: {
           data: [],
@@ -1218,8 +1244,6 @@ export default {
           initTitle: "按分类按帧统计marco-f1"
         },
       },
-      
-      
     }
   },
   props: {
@@ -1236,13 +1260,35 @@ export default {
           }
         }
       }
+    },
+    'timeAllData1Config.stepsValue': {
+      handler(n, o) {
+        this.stepsChange(n, 'timeAllData1Config')
+      },
+      deep: true
     }
   },
-  async mounted() {
-  },
-  updated() {
+  mounted() {
   },
   methods: {
+    sliderChange(val, type) {
+      if (this[type]['slider'][0] !== this[type]['start']) {
+        // 滑动左边
+        this[type]['slider'][1] = this[type]['slider'][0] + this[type]['stepsValue'] - 1
+      } else if (this[type]['slider'][1] !== this[type]['end']) {
+        // 滑动右边
+        this[type]['slider'][0] = this[type]['slider'][1] - this[type]['stepsValue'] + 1
+      }
+      this[type]['start'] =  this[type]['slider'][0]
+      this[type]['end'] =  this[type]['slider'][1]
+      this.getTimeAllData1Data()
+    },
+    stepsChange(n, type) {
+      this[type]['slider'][1] = this[type]['slider'][0] + this[type]['stepsValue'] - 1
+      this[type]['start'] =  this[type]['slider'][0]
+      this[type]['end'] =  this[type]['slider'][1]
+      this.getTimeAllData1Data()
+    },
     setRunid(paramObject, runid) {
       paramObject = classifyParams
       for (let key in paramObject) {
@@ -1277,12 +1323,24 @@ export default {
         this.allData.classifyAllData4.data = res.data
       })
     },
-
+    getTimeAllData1Data() {
+      classifyParams.timeAllData1Params.customParams.paging.limit = this.timeAllData1Config.stepsValue
+      classifyParams.timeAllData1Params.customParams.paging.offset = this.timeAllData1Config.slider[0]
+      func_charts_adapter(classifyParams.timeAllData1Params).then(res=>{
+        this.allData.timeAllData1.data = res.data
+      })
+    },
     getTimeChart() {
       this.allData.timeAllData1.activeContent.x = "obj_frame_index"
       this.allData.timeAllData1.activeContent.y = "match_tp_sum"
+      classifyParams.timeAllData1Params.customParams.paging.limit = this.timeAllData1Config.stepsValue
       func_charts_adapter(classifyParams.timeAllData1Params).then(res=>{
         this.allData.timeAllData1.data = res.data
+      })
+      //请求总数量
+      func_charts_adapter(classifyParams.timeAllData1TotalParams).then(res=>{
+        this.timeAllData1Config.total = res.data[0] ? res.data[0].total : 0
+        this['timeAllData1Config']['slider'][1] = this['timeAllData1Config']['stepsValue']
       })
 
       this.allData.timeAllData2.activeContent.x = "frame_id"
@@ -1403,6 +1461,30 @@ export default {
         padding: 0 24px 24px;
         flex: 1;
         margin-right: 24px;
+
+        .slider {
+          display: flex;
+          position: relative;
+          top: 75px;
+
+          .el-select {
+            width: 100px;
+            margin-right: 20px;
+          }
+
+          .el-slider {
+            
+            .el-slider__bar {
+              background-color: #ff7900;
+            }
+
+            .el-slider__button {
+              border: solid 2px #ff7900;
+              
+            }
+           
+          }
+        }
       }
     }
  }
