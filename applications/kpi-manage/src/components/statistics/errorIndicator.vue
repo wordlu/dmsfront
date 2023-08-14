@@ -38,17 +38,89 @@
       <div class="chart-area">
         <div class="chart-item ">
           <insightpage :allData="allData.timeAllData1" />
+          <div class="slider">
+            <el-select v-model="timeAllData1Config.stepsValue" placeholder="步长">
+              <el-option
+                v-for="item in timeSteps"
+                :key="item"
+                :label="item"
+                :value="item">
+              </el-option>
+            </el-select>
+            <el-slider
+              v-model="timeAllData1Config.slider"
+              @change="(val) => sliderChange(val, 'timeAllData1Config')"
+              range
+              :step="1"
+              :min="0"
+              :max="timeAllData1Config.total">
+            </el-slider>
+          </div>
         </div>
         <div class="chart-item ">
           <insightpage :allData="allData.timeAllData2" />
+          <div class="slider">
+            <el-select v-model="timeAllData2Config.stepsValue" placeholder="步长">
+              <el-option
+                v-for="item in timeSteps"
+                :key="item"
+                :label="item"
+                :value="item">
+              </el-option>
+            </el-select>
+            <el-slider
+              v-model="timeAllData2Config.slider"
+              @change="(val) => sliderChange(val, 'timeAllData2Config')"
+              range
+              :step="1"
+              :min="0"
+              :max="timeAllData2Config.total">
+            </el-slider>
+          </div>
         </div>
       </div>
       <div class="chart-area">
         <div class="chart-item ">
           <insightpage :allData="allData.timeAllData3" />
+          <div class="slider">
+            <el-select v-model="timeAllData3Config.stepsValue" placeholder="步长">
+              <el-option
+                v-for="item in timeSteps"
+                :key="item"
+                :label="item"
+                :value="item">
+              </el-option>
+            </el-select>
+            <el-slider
+              v-model="timeAllData3Config.slider"
+              @change="(val) => sliderChange(val, 'timeAllData3Config')"
+              range
+              :step="1"
+              :min="0"
+              :max="timeAllData3Config.total">
+            </el-slider>
+          </div>
         </div>
         <div class="chart-item ">
           <insightpage :allData="allData.timeAllData4" />
+          <div class="slider">
+            <el-select v-model="timeAllData4Config.stepsValue" placeholder="步长">
+              <el-option
+                v-for="item in timeSteps"
+                :key="item"
+                :label="item"
+                :value="item">
+              </el-option>
+            </el-select>
+            <el-slider
+              v-model="timeAllData4Config.slider"
+              @change="(val) => sliderChange(val, 'timeAllData4Config')"
+              range
+              :step="1"
+              :min="0"
+              :max="timeAllData4Config.total">
+            </el-slider>
+          </div>
         </div>
       </div>
     </div>
@@ -247,6 +319,36 @@ export default {
       typeArray: ["按分类统计", "按时间分段统计", "按距离分段统计"],
       checkedTypes: ["按分类统计"],
       isIndeterminate: false,
+      timeSteps: [1, 10, 30, 60, 90],
+      distanceSteps: [1, 7, 14],
+      timeAllData1Config: {
+        stepsValue: 30, //步长
+        slider: [0, 30], //slide范围
+        total: 0, // 数据总数
+        start: 0, //滑块上一步起点
+        end: 30, //滑块上一步终点
+      },
+      timeAllData2Config: {
+        stepsValue: 10, //步长
+        slider: [0, 10], //slide范围
+        total: 0, // 数据总数
+        start: 0, //滑块上一步起点
+        end: 10, //滑块上一步终点
+      },
+      timeAllData3Config: {
+        stepsValue: 30, //步长
+        slider: [0, 30], //slide范围
+        total: 0, // 数据总数
+        start: 0, //滑块上一步起点
+        end: 30, //滑块上一步终点
+      },
+      timeAllData4Config: {
+        stepsValue: 10, //步长
+        slider: [0, 10], //slide范围
+        total: 0, // 数据总数
+        start: 0, //滑块上一步起点
+        end: 10, //滑块上一步终点
+      },
       allData: {
         classifyAllData1: {
           data: [ ],
@@ -1234,9 +1336,66 @@ export default {
           this.allData[key]["initWidth"] = val
         }
       }
-    }
+    },
+    'timeAllData1Config.stepsValue': {
+      handler(n, o) {
+        this.stepsChange(n, 'timeAllData1Config')
+      },
+      deep: true
+    },
+    'timeAllData2Config.stepsValue': {
+      handler(n, o) {
+        this.stepsChange(n, 'timeAllData2Config')
+      },
+      deep: true
+    },
+    'timeAllData3Config.stepsValue': {
+      handler(n, o) {
+        this.stepsChange(n, 'timeAllData3Config')
+      },
+      deep: true
+    },
+    'timeAllData4Config.stepsValue': {
+      handler(n, o) {
+        this.stepsChange(n, 'timeAllData4Config')
+      },
+      deep: true
+    },
   },
   methods: {
+    sliderChange(val, type) {
+      if (this[type]['slider'][0] !== this[type]['start']) {
+        // 滑动左边
+        this[type]['slider'][1] = this[type]['slider'][0] + this[type]['stepsValue'] - 1
+      } else if (this[type]['slider'][1] !== this[type]['end']) {
+        // 滑动右边
+        this[type]['slider'][0] = this[type]['slider'][1] - this[type]['stepsValue'] + 1
+      }
+      this[type]['start'] =  this[type]['slider'][0]
+      this[type]['end'] =  this[type]['slider'][1]
+      this.refreshGetChart(type)
+    },
+    stepsChange(n, type) {
+      this[type]['slider'][1] = this[type]['slider'][0] + this[type]['stepsValue'] - 1
+      this[type]['start'] =  this[type]['slider'][0]
+      this[type]['end'] =  this[type]['slider'][1]
+      this.refreshGetChart(type)
+    },
+    refreshGetChart(type) {
+      if (type === 'timeAllData1Config') {
+        this.getTimeAllData1Data()
+      } else if (type === 'timeAllData2Config') {
+        this.getTimeAllData2Data()
+      }  else if (type === 'timeAllData3Config') {
+        this.getTimeAllData3Data()
+      }  else if (type === 'timeAllData4Config') {
+        this.getTimeAllData4Data()
+      } else if (type === 'distanceAllData1Config') {
+        this.getDistanceAllData1Data()
+      } else if (type === 'distanceAllData2Config') {
+        this.getDistanceAllData2Data()
+      }
+    }, 
     setRunid(paramObject, runid) {
       paramObject = errorIndicatorParams
       for (let key in paramObject) {
@@ -1270,30 +1429,81 @@ export default {
         this.allData.classifyAllData4.data = res.data
       })
     },
-
+    getTimeAllData1Data() {
+      errorIndicatorParams.timeAllData1Params.customParams.paging.limit = this.timeAllData1Config.stepsValue
+      errorIndicatorParams.timeAllData1Params.customParams.paging.offset = this.timeAllData1Config.slider[0]
+      func_charts_adapter(errorIndicatorParams.timeAllData1Params).then(res=>{
+        this.allData.timeAllData1.data = res.data
+      })
+    },
+    getTimeAllData2Data() {
+      errorIndicatorParams.timeAllData2Params.customParams.paging.limit = this.timeAllData2Config.stepsValue
+      errorIndicatorParams.timeAllData2Params.customParams.paging.offset = this.timeAllData2Config.slider[0]
+      func_charts_adapter(errorIndicatorParams.timeAllData2Params).then(res=>{
+        this.allData.timeAllData2.data = res.data
+      })
+    },
+    getTimeAllData3Data() {
+      errorIndicatorParams.timeAllData3Params.customParams.paging.limit = this.timeAllData3Config.stepsValue
+      errorIndicatorParams.timeAllData3Params.customParams.paging.offset = this.timeAllData3Config.slider[0]
+      func_charts_adapter(errorIndicatorParams.timeAllData3Params).then(res=>{
+        this.allData.timeAllData3.data = res.data
+      })
+    },
+    getTimeAllData4Data() {
+      errorIndicatorParams.timeAllData4Params.customParams.paging.limit = this.timeAllData4Config.stepsValue
+      errorIndicatorParams.timeAllData4Params.customParams.paging.offset = this.timeAllData4Config.slider[0]
+      func_charts_adapter(errorIndicatorParams.timeAllData4Params).then(res=>{
+        this.allData.timeAllData4.data = res.data
+      })
+    },
     getTimeChart() {
       this.allData.timeAllData1.activeContent.x = "frame_id"
       this.allData.timeAllData1.activeContent.y = "ase_x"
+      errorIndicatorParams.timeAllData1Params.customParams.paging.limit = this.timeAllData1Config.stepsValue
       func_charts_adapter(errorIndicatorParams.timeAllData1Params).then(res=>{
         this.allData.timeAllData1.data = res.data
+      })
+      //请求timeAllData1总数量
+      func_charts_adapter(errorIndicatorParams.timeAllData1TotalParams).then(res=>{
+        this.timeAllData1Config.total = res.data ? res.data.total : 0
+        this['timeAllData1Config']['slider'][1] = this['timeAllData1Config']['stepsValue']
       })
 
       this.allData.timeAllData2.activeContent.x = "frame_id"
       this.allData.timeAllData2.activeContent.y = "ate_x"
+      errorIndicatorParams.timeAllData2Params.customParams.paging.limit = this.timeAllData2Config.stepsValue
       func_charts_adapter(errorIndicatorParams.timeAllData2Params).then(res=>{
         this.allData.timeAllData2.data = res.data
+      })
+      //请求timeAllData2总数量
+      func_charts_adapter(errorIndicatorParams.timeAllData2TotalParams).then(res=>{
+        this.timeAllData2Config.total = res.data ? res.data.total : 0
+        this['timeAllData2Config']['slider'][1] = this['timeAllData2Config']['stepsValue']
       })
 
       this.allData.timeAllData3.activeContent.x = "frame_id"
       this.allData.timeAllData3.activeContent.y = "avg_velocity_error"
+      errorIndicatorParams.timeAllData3Params.customParams.paging.limit = this.timeAllData3Config.stepsValue
       func_charts_adapter(errorIndicatorParams.timeAllData3Params).then(res=>{
         this.allData.timeAllData3.data = res.data
+      })
+      //请求timeAllData3总数量
+      func_charts_adapter(errorIndicatorParams.timeAllData3TotalParams).then(res=>{
+        this.timeAllData3Config.total = res.data ? res.data.total : 0
+        this['timeAllData3Config']['slider'][1] = this['timeAllData3Config']['stepsValue']
       })
 
       this.allData.timeAllData4.activeContent.x = "frame_id"
       this.allData.timeAllData4.activeContent.y = "avg_yaw_error"
+      errorIndicatorParams.timeAllData4Params.customParams.paging.limit = this.timeAllData4Config.stepsValue
       func_charts_adapter(errorIndicatorParams.timeAllData4Params).then(res=>{
         this.allData.timeAllData4.data = res.data
+      })
+      //请求timeAllData4总数量
+      func_charts_adapter(errorIndicatorParams.timeAllData4TotalParams).then(res=>{
+        this.timeAllData4Config.total = res.data ? res.data.total : 0
+        this['timeAllData4Config']['slider'][1] = this['timeAllData4Config']['stepsValue']
       })
     },
 

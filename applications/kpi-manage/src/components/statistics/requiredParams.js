@@ -433,6 +433,22 @@ const errorIndicatorParams = {
           "sort": {"class_type":1}
       }
   },
+  timeAllData1TotalParams: {
+      "dataSource": {"db_type": "mongo", "table_name": "kpi_ts_matrix"},
+      "chartsType": "count_chart",
+      "xAxisLabels": ["frame_id"],
+      "yAxisLabels": [
+          {"column": "avg_dimension_error", "agg": "sum","key": "avg_dimension_error"},
+          {"column": "ase_x", "agg": "sum","key": "ase_x"},
+          {"column": "ase_z", "agg": "sum","key": "ase_z"},
+          {"column": "ase_y", "agg": "sum","key": "ase_y"}
+          ],
+      "customParams": {
+          "match": [{"runid": ""}],
+          "sort": {"frame_id":1},
+          "count": "total",
+      }
+  },
   timeAllData1Params: {
       "dataSource": {"db_type": "mongo", "table_name": "kpi_ts_matrix"},
       "chartsType": "normal_chart",
@@ -445,7 +461,27 @@ const errorIndicatorParams = {
           ],
       "customParams": {
           "match": [{"runid": ""}],
-          "sort": {"frame_id":1}
+          "sort": {"frame_id":1},
+          "paging": {
+            "limit": 10,
+            "offset": 0
+        },
+      }
+  },
+  timeAllData2TotalParams: {
+      "dataSource": {"db_type": "mongo", "table_name": "kpi_ts_matrix"},
+      "chartsType": "count_chart",
+      "xAxisLabels": ["frame_id"],
+      "yAxisLabels": [
+          {"column": "avg_position_error", "agg": "sum","key": "avg_position_error"},
+          {"column": "ate_x", "agg": "sum","key": "ate_x"},
+          {"column": "ate_y", "agg": "sum","key": "ate_y"},
+          {"column": "ate_y", "agg": "sum","key": "ate_y"}
+          ],
+      "customParams": {
+          "match": [{"runid": ""}],
+          "sort": {"frame_id":1},
+          "count": "total",
       }
   },
   timeAllData2Params: {
@@ -460,7 +496,25 @@ const errorIndicatorParams = {
           ],
       "customParams": {
           "match": [{"runid": ""}],
-          "sort": {"frame_id":1}
+          "sort": {"frame_id":1},
+          "paging": {
+            "limit": 10,
+            "offset": 0
+          },
+      }
+  },
+  timeAllData3TotalParams: {
+      "dataSource": {"db_type": "mongo", "table_name": "kpi_ts_matrix"},
+      "chartsType": "count_chart",
+      "xAxisLabels": ["frame_id"],
+      "yAxisLabels": [
+          {"column": "avg_velocity_error", "agg": "sum","key": "avg_velocity_error"},
+          {"column": "std_velocity_error", "agg": "sum","key": "std_velocity_error"}
+          ],
+      "customParams": {
+          "match": [{"runid": ""}],
+          "sort": {"frame_id":1},
+          "count": "total",
       }
   },
   timeAllData3Params: {
@@ -473,7 +527,25 @@ const errorIndicatorParams = {
           ],
       "customParams": {
           "match": [{"runid": ""}],
-          "sort": {"frame_id":1}
+          "sort": {"frame_id":1},
+          "paging": {
+            "limit": 10,
+            "offset": 0
+          },
+      }
+  },
+  timeAllData4TotalParams: {
+      "dataSource": {"db_type": "mongo", "table_name": "kpi_ts_matrix"},
+      "chartsType": "count_chart",
+      "xAxisLabels": ["frame_id"],
+      "yAxisLabels": [
+          {"column": "avg_yaw_error", "agg": "sum","key": "avg_yaw_error"},
+          {"column": "std_yaw_error", "agg": "sum","key": "std_yaw_error"}
+          ],
+      "customParams": {
+          "match": [{"runid": ""}],
+          "sort": {"frame_id":1},
+          "count": "total",
       }
   },
   timeAllData4Params: {
@@ -486,7 +558,11 @@ const errorIndicatorParams = {
           ],
       "customParams": {
           "match": [{"runid": ""}],
-          "sort": {"frame_id":1}
+          "sort": {"frame_id":1},
+          "paging": {
+            "limit": 10,
+            "offset": 0
+          },
       }
   },
   distanceAllData1Params: {
