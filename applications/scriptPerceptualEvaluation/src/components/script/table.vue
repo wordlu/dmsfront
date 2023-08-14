@@ -40,6 +40,12 @@
         </template>
       </el-table-column>
 
+      <el-table-column >
+        <template slot-scope="scope">
+          <span >{{scope.row.attributes?.parameters?.single_task_ids.join(', ')}}</span>
+        </template>
+      </el-table-column>
+
 
     
       <el-table-column
