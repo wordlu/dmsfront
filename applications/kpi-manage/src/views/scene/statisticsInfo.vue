@@ -39,7 +39,7 @@
           </template>
           <errorScenarioVue :runid="runid" ref="errorScenario"/>
         </el-tab-pane>
-        <el-tab-pane label="帧数分布图" name="frameDistribute">
+        <!-- <el-tab-pane label="帧数分布图" name="frameDistribute">
           <template #label>
             <span class="custom-tabs-label">
               <img src="/icon/default/kpi/帧数分布.svg" alt="" class="tab-icon">
@@ -47,7 +47,7 @@
             </span>
           </template>
           <frameDistributeVue :chartRowWidth="chartRowWidth" ref="frameDistribute"/>
-        </el-tab-pane>
+        </el-tab-pane> -->
       </el-tabs>
         <paramsContainer
           @createReport="createReport"  

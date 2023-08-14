@@ -166,13 +166,44 @@ const classifyParams = {
       }
     }
   },
-  timeAllData1TotalParams: {
+  timeAllData1TotalParams:{
     "dataSource": {"db_type": "mongo", "table_name": "kpi_matching_df"},
-    "chartsType": "normal_chart",
-    "xAxisLabels": [],
-    "yAxisLabels": [{"column": "total", "agg": "count"}],
+    "chartsType": "count_chart",
+    "xAxisLabels": ["obj_frame_index"],
+    "yAxisLabels": [{"column": "match_tp_sum", "agg": "sum","key": "match_tp"}, {"column": "match_fp_sum", "agg": "sum","key": "match_fp"}, {"column": "match_fn_sum", "agg": "sum","key": "match_fn"}],
     "customParams": {
-        "match": [{"runid": ""}]
+        "match": [{"runid": ""}],
+        "count": "total",
+        "project": {
+            "match_tp": {
+                "$cond": {
+                    "if": {
+                        "$eq": ["$match", "tp"]
+                    },
+                    "then": 1,
+                    "else": 0
+                }
+            },
+            "match_fp": {
+                "$cond": {
+                    "if": {
+                        "$eq": ["$match", "fp"]
+                    },
+                    "then": 1,
+                    "else": 0
+                }
+            },
+            "match_fn": {
+                "$cond": {
+                    "if": {
+                        "$eq": ["$match", "fn"]
+                    },
+                    "then": 1,
+                    "else": 0
+                }
+            },
+            "obj_frame_index": 1
+        }
     }
   },
   timeAllData1Params: {

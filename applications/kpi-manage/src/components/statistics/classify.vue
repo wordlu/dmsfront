@@ -29,9 +29,9 @@
         <div class="chart-item ">
           <insightpage :allData="allData.classifyAllData2" />
         </div>
-        <!-- <div class="chart-item ">
+        <div class="chart-item ">
           <insightpage :allData="allData.classifyAllData4" />
-        </div> -->
+        </div>
       </div>
       <!-- <div class="chart-area">
         <div class="chart-item ">
@@ -1339,7 +1339,7 @@ export default {
       })
       //请求总数量
       func_charts_adapter(classifyParams.timeAllData1TotalParams).then(res=>{
-        this.timeAllData1Config.total = res.data[0] ? res.data[0].total : 0
+        this.timeAllData1Config.total = res.data ? res.data.total : 0
         this['timeAllData1Config']['slider'][1] = this['timeAllData1Config']['stepsValue']
       })
 
