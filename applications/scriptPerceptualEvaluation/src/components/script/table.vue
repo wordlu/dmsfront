@@ -1,26 +1,37 @@
 <template>
   <div class="script_table">
-    <el-table
+    <!-- 合并任务 -->
+    <el-table v-if="activeIndex == 'merge'"
+      ref="multipleTable"
       :data="tableData"
       stripe
-      style="width: 100%;height: calc(100% - 70px);overflow: auto;">
-      <el-table-column
-        prop="title"
-        label="数据集名称">
+      style="width: 100%;height: calc(100% - 70px);overflow: auto;"
+      @selection-change="handleSelectionChange">
+
+      <el-table-column  v-if="this.activeIndex !== 'merge'"
+        type="selection"
+        width="55"
+      >
       </el-table-column>
+
       <el-table-column
-        label="标签">
+        prop="id"
+        label="id" >
         <template slot-scope="scope">
-          <tags :icons="filterTags(scope.row.tags)" :hasClear="false"/>
+        {{scope.row.id}}
         </template>
       </el-table-column>
-      <el-table-column
-        prop="updated"
-        label="时间">
+
+      <el-table-column 
+        label="时间" width="330px">
         <template slot-scope="scope">
-          {{ formatter(scope.row.updated,"yyyy-MM-dd hh:mm:ss") }}
+          <!-- 时间 -->
+          {{ formatter(scope.row.attributes.startdate,"yyyy-MM-dd hh:mm:ss") }} - {{ formatter(scope.row.attributes.enddate,"yyyy-MM-dd hh:mm:ss") }}
         </template>
       </el-table-column>
+
+
+    
       <el-table-column
         prop="name"
         label="操作"
@@ -31,9 +42,83 @@
               <el-button type="text" size="small" icon="el-icon-more"></el-button>
             </span>
             <el-dropdown-menu slot="dropdown">
-              <el-dropdown-item command="detail" icon="el-icon-more">算法详情</el-dropdown-item>
-              <el-dropdown-item command="编辑" icon="el-icon-more">编辑</el-dropdown-item>
-              <el-dropdown-item command="删除" icon="el-icon-more">删除</el-dropdown-item>
+              <el-dropdown-item  v-if="scope.row.attributes.output" command="KPI" icon="el-icon-more"><a target="_blank" :href="`/api/func_alt_kpi_download?dataset_id=${scope.row.attributes.output?scope.row.attributes.output.id:''}&file_type=csv`">下载KPI结果</a></el-dropdown-item>
+              <el-dropdown-item  v-if="scope.row.attributes.output" command="KPI" icon="el-icon-more"><a target="_blank" :href="`/api/func_alt_kpi_download?dataset_id=${scope.row.attributes.output?scope.row.attributes.output.id:''}&file_type=pdf`">下载PDF报告</a></el-dropdown-item>
+            </el-dropdown-menu>
+          </el-dropdown>
+        </template>
+      </el-table-column>
+    </el-table>
+    <!-- 单任务 -->
+    <el-table v-else
+      ref="multipleTable"
+      :data="tableData"
+      stripe
+      style="width: 100%;height: calc(100% - 70px);overflow: auto;"
+      @selection-change="handleSelectionChange">
+      <el-table-column  v-if="this.activeIndex !== 'merge'"
+        type="selection"
+        width="55"
+        :disable="this.activeIndex == 'single'">
+      </el-table-column>
+      <el-table-column
+        prop="id"
+        label="id" >
+        <template slot-scope="scope">
+        {{scope.row.id}}
+        </template>
+      </el-table-column>
+
+      <el-table-column 
+        label="时间" width="330px">
+        <template slot-scope="scope">
+          <!-- 时间 -->
+          {{ formatter(scope.row.attributes.startdate,"yyyy-MM-dd hh:mm:ss") }} - {{ formatter(scope.row.attributes.enddate,"yyyy-MM-dd hh:mm:ss") }}
+        </template>
+      </el-table-column>
+
+      <el-table-column v-if="this.activeIndex == 'single'" 
+        label="真值标签" align="center">
+        <template slot-scope="scope">
+          <!-- 标签 -->
+          {{scope.row.attributes.ref_input?scope.row.attributes.ref_input.name:''}}
+          <tags :icons="filterTags(scope.row.attributes.ref_input.tags)" :hasClear="false"/>
+        </template>
+      </el-table-column>
+      <!-- header-align="center" -->
+      <el-table-column v-if="this.activeIndex == 'single'"
+        label="时空同步后标签" align="center">
+        <template slot-scope="scope">
+          <!-- 标签 -->
+          {{scope.row.attributes.dut_input?scope.row.attributes.dut_input.name:''}}
+          <tags :icons="filterTags(scope.row.attributes.dut_input.tags)" :hasClear="false"/>
+        </template>
+      </el-table-column>
+      <!-- 算法版本 -->
+      <el-table-column  v-if="this.activeIndex == 'single'">
+        <template slot-scope="scope">
+          {{scope.row.attributes.alt_version}}
+        </template>
+      </el-table-column>
+      <!-- 算法同步版本 -->
+      <el-table-column  v-if="this.activeIndex == 'single'">
+        <template slot-scope="scope" >
+          {{scope.row.attributes.config_version}}
+        </template>
+      </el-table-column>
+    
+      <el-table-column
+        prop="name"
+        label="操作"
+        width="50">
+        <template slot-scope="scope">
+          <el-dropdown @command="(val) => handleCommand(val, scope.row)">
+            <span class="el-dropdown-link">
+              <el-button type="text" size="small" icon="el-icon-more"></el-button>
+            </span>
+            <el-dropdown-menu slot="dropdown">
+              <el-dropdown-item  v-if="scope.row.attributes.output" command="KPI" icon="el-icon-more"><a target="_blank" :href="`/api/func_alt_kpi_download?dataset_id=${scope.row.attributes.output?scope.row.attributes.output.id:''}&file_type=csv`">下载KPI结果</a></el-dropdown-item>
+              <el-dropdown-item  v-if="scope.row.attributes.output" command="KPI" icon="el-icon-more"><a target="_blank" :href="`/api/func_alt_kpi_download?dataset_id=${scope.row.attributes.output?scope.row.attributes.output.id:''}&file_type=pdf`">下载PDF报告</a></el-dropdown-item>
             </el-dropdown-menu>
           </el-dropdown>
         </template>
@@ -54,17 +139,22 @@
 </template>
 
 <script>
+import { func_alt_kpi_tasks,func_alt_kpi_merge } from '@/api/script'
 import tags from '@/components/tags/tags.vue'
+import Cookies from 'js-cookie'
+import { Message } from 'element-ui'
 export default {
   components:{
     tags
   },
   props:{
     search:Object,
-    iconsall:Array
+    iconsall:Array,
+    activeIndex:String
   },
   data(){
     return{
+      activeIndex:'single',
       tableData:[],
       currentPage:0,
       total:0,
@@ -72,7 +162,9 @@ export default {
         offset:0,
         limit:10,
         project:this.$route.params.id
-      }
+      },
+      multipleSelection: [],
+
     }
   },
   watch:{
@@ -99,8 +191,22 @@ export default {
     this.getList()
   },
   methods: {
+    toggleSelection(rows) {
+      console.log(rows);
+      if (rows) {
+        rows.forEach(row => {
+          this.$refs.multipleTable.toggleRowSelection(row);
+        });
+      } else {
+        this.$refs.multipleTable.clearSelection();
+      }
+    },
+    handleSelectionChange(val) {
+      console.log(val);
+      this.multipleSelection = val;
+    },
     formatter(thistime, fmt) {
-      if (!thistime) return '--'
+      if (!thistime) return 'null'
       const isUTC = thistime.indexOf('Z') > -1 ? 'UTC' : ''
       let $this = new Date(thistime)
       let o = {
@@ -133,11 +239,60 @@ export default {
         }
       }
       return tagsArr;
-    },  
-    getList(){
-      this.$api['findAll']('scripts',this.params).then(res=>{
-        this.total = res.count
-        this.tableData = res.data
+    },
+    getListInit(task_type){
+      this.activeIndex = task_type
+      // 
+      this.params.limit = 10
+      this.params.offset = 0
+      console.log(this.activeIndex,'xxx');
+    },
+    getList(task_type){
+      let params={
+        'project_id':this.params.project,
+        'page[limit]':this.params.limit,
+        'page[offset]':this.params.offset,
+        'task_type':task_type||this.activeIndex
+      }
+      func_alt_kpi_tasks(params)
+      // this.$api['findAll']('datasets',this.params).then(res=>{
+      // this.$api['findAll']('scripts',this.params)
+      .then(res=>{
+        let data =  JSON.parse(JSON.stringify(res))
+        console.log(res,'func_alt_kpi_tasks');
+        this.total = res.meta.count
+        
+        this.tableData = JSON.parse(JSON.stringify(res.data))
+        // this.tableData.shift()
+        console.log(this.tableData,'tableData');
+      }).catch(err=>{
+
+      })
+    },
+    mergeTask(){
+      let arrid = []
+      try {
+        arrid  = this.multipleSelection.map(item=>item.attributes.output.id)
+      } catch (error) {
+        this.$message('存在没有id的项,无法合并');
+        console.log(error);
+        return
+      }
+      let data={
+        'owner':Cookies.get('account'),
+        'project_id':this.params.project,
+        'input_datasets':arrid
+      }
+
+      func_alt_kpi_merge(data).then(res=>{
+        let data =  JSON.parse(JSON.stringify(res))
+        console.log(res,'func_alt_kpi_tasks');
+        this.total = res.meta.count
+        
+        this.tableData = JSON.parse(JSON.stringify(res.data))
+        console.log(this.tableData.length,'tableData');
+      }).catch(err=>{
+
       })
     },
     handleSizeChange(val) {
@@ -176,13 +331,15 @@ export default {
         }
     },
     handleCommand(command, row) {
-      if (command === 'detail') {
+      if (command === 'KPI') {
         // this.$router.push(`/script/scriptInfo/${row.id}`)
-        this.$router.push({path:`/project/scriptInfo/${row.id}`, query: {projectId: this.$route.params.id} });
-      } else if(command == '删除'){
-        this.$emit('contactDialog')
-      }else if(command == '编辑'){
-        this.$emit('contactDialog')
+        // this.$router.push({path:`/project/scriptInfo/${row.id}`, query: {projectId: this.$route.params.id} });
+
+         // 下载 kpi
+        console.log('KPI下载');
+      } else if(command == 'PDF'){
+        // 下载pdf
+        console.log('PDF下载');
       }
     },
   },
@@ -203,7 +360,7 @@ export default {
     padding-top: 20px;
   }
   .cell{
-    width: 240px;
+    // width: 240px;
     font-family: 'Noto Sans SC';
     font-style: normal;
     font-weight: 400;

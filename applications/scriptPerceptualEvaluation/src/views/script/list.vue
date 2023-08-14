@@ -15,6 +15,12 @@
       </div>
     </div>
 
+    <!-- 菜单切换 -->
+    <el-menu :default-active="activeIndex" class="el-menu-demo" mode="horizontal" @select="handleSelect">
+      <el-menu-item index="single">单任务</el-menu-item>
+      <el-menu-item index="merge">合并任务</el-menu-item>
+    </el-menu>
+
     <!-- 筛选 -->
     <div class="search">
       <div class="search-input">
@@ -36,11 +42,21 @@
         @reFilter="reFilter"
         @setShowFilterContent="setShowFilterContent" />
       <tagsVue style="height: 32px;margin-top: 4px;" :icons="search.icons" @clearTag="clearTag"/>
+
+      <div class="search-input" v-if="activeIndex =='single'"> 
+        <el-input
+          placeholder="搜索算法版本"
+          prefix-icon="el-icon-search"
+          style="height:40px;width:220px"
+          clearable
+          v-model="search.alt">
+        </el-input>
+      </div>
     </div>
 
-    <!-- 列表 -->
+    <!-- 列表 单任务 多任务-->
     <div class="table_list">
-      <scriptTable :iconsall="iconsall" :search="search" @contactDialog="addScript"/>
+      <scriptTable ref="scriptTable" :iconsall="iconsall" :activeIndex="activeIndex" :search="search" @contactDialog="addScript"/>
     </div>
   </div>
 </template>
@@ -57,6 +73,7 @@ export default {
   },
   data(){
     return{
+      activeIndex: 'single',
       search:{
         input:'',
         icons:[]
@@ -67,6 +84,15 @@ export default {
     }
   },
   methods:{
+    handleSelect(key, keyPath) {
+        console.log(key, keyPath);
+        this.activeIndex = key
+        console.log(this.activeIndex);
+
+        this.$refs.scriptTable.getListInit(key);
+        this.$refs.scriptTable.getList(key);
+        
+    },
     setAllTags(tags){
       this.iconsall = tags
     },
@@ -86,7 +112,7 @@ export default {
       contactMessageBox(h, (err) => console.log(err))
     },
     merge(){
-      alert(1)
+      this.$refs.scriptTable.mergeTask();
     }
   }
 }
@@ -172,7 +198,7 @@ export default {
   .search{
     width: 100%;
     padding: 12px;
-    margin-top: 40px;
+    // margin-top: 40px;
     background: #F9F9FB;
     border-radius: 12px;
     display: flex;
