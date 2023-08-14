@@ -1,6 +1,6 @@
 <template>
   <div class="overview-content">
-    <div class="chart-area" ref="chartAreaItem">
+    <!-- <div class="chart-area" ref="chartAreaItem">
       <div class="chart-item mr" >
         <insightpage :allData="allData1" />
       </div>
@@ -10,6 +10,14 @@
     </div>
     <div class="chart-area">
       <div class="chart-item mr">
+        <insightpage  :allData="allData3" />
+      </div>
+      <div class="chart-item">
+        <insightpage  :allData="allData4" />
+      </div>
+    </div> -->
+    <div class="chart-area" >
+      <div class="chart-item mr" ref="chartAreaItem">
         <insightpage  :allData="allData3" />
       </div>
       <div class="chart-item">
@@ -143,22 +151,29 @@ export default {
 </script>
 <style lang="scss">
  .overview-content {
-    display: flex;
+    // display: flex;
     overflow: auto;
     margin-right: 24px;
     height: calc(100vh - 430px);
+    // width: 100%;
+
     .chart-area {
-      flex: 1;
+      display: flex;
+      width: 100%;
+
       .chart-item {
         height: 400px;
         margin-bottom: 12px;
         border-radius: 12px;
         border: 1px solid var(--01-netural-n-040, #F3F4F7);
         padding: 0 24px 24px;
+        width: 50%;
       }
+
       .mr {
         margin-right: 24px;
       }
+
     }
  }
 </style>

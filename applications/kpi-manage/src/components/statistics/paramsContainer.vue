@@ -7,7 +7,7 @@
       <span class="Time-Line">系统参数</span>
     </div>
     <el-collapse class="collapse-area" v-model="activeNames" @change="handleChange">
-      <el-collapse-item title="时空同步前DUT" name="1">
+      <!-- <el-collapse-item title="时空同步前DUT" name="1">
         <div v-for="(item,index) in systemParamsInfo" :key="item.title+index">
           <span>{{ item.title }}</span>:
           <span> {{ item.value }}</span>
@@ -18,7 +18,7 @@
           <span>{{ item.title }}</span>:
           <span> {{ item.value }}</span>
         </div>
-      </el-collapse-item>
+      </el-collapse-item> -->
       <el-collapse-item title="时空同步match后的DUT和GT" name="3">
         <div v-for="(item,index) in systemParamsInfo" :key="item.title+index">
           <span>{{ item.title }}</span>:
