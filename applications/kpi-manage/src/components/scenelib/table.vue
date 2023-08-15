@@ -9,12 +9,6 @@
         label="任务ID">
         <template #default="scope">
           <div class="scene-name">
-            <!-- <el-tooltip class="item"  :key="index" effect="dark" :content="filterTags(scope.row.tag) ? filterTags(scope.row.tag).name : '--'" placement="top">
-              <img 
-                class="tag-icon scene-name-tag-icon"
-                :src="`/${filterTags(scope.row.tag)?.pattern}`" 
-                alt="">
-            </el-tooltip> -->
             <span>{{ scope.row.id }}</span>
           </div>
         </template>

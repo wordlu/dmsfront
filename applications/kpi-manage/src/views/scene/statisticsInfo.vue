@@ -58,6 +58,13 @@
           @createReport="createReport"  
           :overallParamsInfo="overallParamsInfo"
           v-if="tabActiveName === 'classify' || tabActiveName === 'errorIndicator'"/>
+
+        <!-- 创建报告 -->
+          <el-dialog v-model="createKpiVisible" 
+            :before-close="handleClose" title="创建KPI报告"
+            :width="800" :height="484">
+            <createKpiVue :createKpi="createKpi" :sceneInfo="sceneInfo" @closeDialog="handleClose" />
+          </el-dialog>
     </div>
   </div>
 </template>
@@ -73,6 +80,8 @@ import overview from "@/components/statistics/overview.vue";
 import errorIndicatorVue from "@/components/statistics/errorIndicator.vue";
 import errorScenarioVue from "@/components/statistics/errorScenario.vue";
 import frameDistributeVue from "@/components/statistics/frameDistribute.vue";
+import createKpiVue from "@/components/statistics/createKpi.vue";
+
 import { func_kpi_executions, func_kpi_detail_target_stat } from '@/api/scene'
 import jsCookie from 'js-cookie'
 import { ref, getCurrentInstance } from 'vue'
@@ -92,7 +101,8 @@ const isRender = ref(false)
 const chartItemWidth = ref(0)
 const chartRowWidth = ref(0)
 const overallParamsInfo = ref([])
-const timer = ref(null)
+const createKpiVisible = ref(false)
+const createKpi = ref({})
 
 let iconsallData = []
 const getIcons = () => {
@@ -100,19 +110,12 @@ const getIcons = () => {
     iconsallData = res.data
   })
 }
+const handleClose = () => {
+  createKpiVisible.value = false
+}
 
 const createReport = () => {
-  console.log('创建报告')
-  // timer = setTimeout(()=>{
-  //   fetchFlowHistory({runids:this.activeRunId}).then(res=>{
-  //     let data = (res.data || []).map(i => i.attributes)
-  //     if(data[0].status == 'failed'){
-        
-  //     }else{
-  //       this.updateStatus()
-  //     }
-  //   })
-  // },3000)
+  createKpiVisible.value = true
 }
 
 const getSceneInfo = () => {

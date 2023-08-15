@@ -69,3 +69,33 @@ export function func_charts_adapter(data) {
     data
   })
 }
+
+//创建报告
+export function func_kpi_pdf_create(data) {
+  let url = '/api/func_kpi_pdf'
+  return request({
+    url: url,
+    method:'POST',
+    data
+  })
+}
+
+//查询报告状态
+export function func_kpi_pdf(data) {
+  let url = '/api/func_kpi_pdf'
+  let matrix = Object.entries(data)
+  matrix.forEach((item,index)=>{
+    if(index == 0){
+      url+=`?${item[0]}=${item[1]}`
+    }else{
+      url+=`&${item[0]}=${item[1]}`
+    }
+  })
+  return request({
+    url: url,
+    method: 'get',
+    headers: {
+      'Content-Type':'application/vnd.api+json'
+    }
+  })
+}
