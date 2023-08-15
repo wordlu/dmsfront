@@ -5,11 +5,12 @@ export default class PhPieChartPolicy extends policy{
         super(id, datasource)
         this.width = 640            // the outer width of the chart, in pixels
         this.height = 400           // the outer height of the chart, in pixels
+        this.marginBottom = 40      // the bottom margin, in pixels
 
         this.colors = undefined
         this.format = ","           // a format specifier string for the y-axis
         this.innerRadius = 0,       // inner radius of pie, in pixels (non-zero for donut)
-        this.outerRadius = Math.min(this.width, this.height) / 2, // outer radius of pie, in pixels
+        this.outerRadius = Math.min(this.width-this.marginBottom, this.height-this.marginBottom) / 2, // outer radius of pie, in pixels
         this.labelRadius = (this.innerRadius * 0.2 + this.outerRadius * 0.8), // center radius of labels
         this.stroke = this.innerRadius > 0 ? "none" : "white", // stroke separating widths
         this.strokeWidth = 1,       // width of stroke separating wedges
@@ -33,12 +34,13 @@ export default class PhPieChartPolicy extends policy{
         this.title = option.title ? option.title : this.title
         this.width = option.width ? option.width : this.width
         this.height = option.height ? option.height : this.height
+        this.marginBottom = option.marginBottom ? option.marginBottom : this.marginBottom
 
         this.colors = option.colors ? option.colors : this.colors
         this.format = option.format ? option.format : this.format
 
         this.innerRadius = option.innerRadius ? option.innerRadius : this.innerRadius
-        this.outerRadius = Math.min(this.width, this.height) / 2
+        this.outerRadius = Math.min(this.width-this.marginBottom, this.height-this.marginBottom) / 2
         this.labelRadius = option.labelRadius ? option.labelRadius : this.labelRadius
 
         this.stroke = this.innerRadius > 0 ? "none" : "white"
@@ -61,6 +63,7 @@ export default class PhPieChartPolicy extends policy{
         ele.style = `width:auto`
         const width = this.width
         const height = this.height
+        const marginBottom = this.marginBottom
         const innerRadius = this.innerRadius
         const outerRadius = this.outerRadius
         const labelRadius = this.labelRadius
@@ -69,6 +72,7 @@ export default class PhPieChartPolicy extends policy{
         const strokeLinejoin = this.strokeLinejoin
         const padAngle = this.padAngle
         const colorArray = ['#FFA581', '#FEC929', '#44CB4A', '#619CDF', '#6C54FF', '#BD4DB9']
+        const legendArray = []
 
         const colorScale = d3.scaleOrdinal()
             .domain(d3.range(data.length))
@@ -106,7 +110,7 @@ export default class PhPieChartPolicy extends policy{
 
         // Construct arcs.
         const arcs = d3.pie().padAngle(padAngle).sort(null).value(i => V[i])(I);
-        const arc = d3.arc().innerRadius(outerRadius / 2).outerRadius(outerRadius);
+        const arc = d3.arc().innerRadius(outerRadius/2).outerRadius(outerRadius);
         const arcLabel = d3.arc().innerRadius(labelRadius).outerRadius(labelRadius);
 
         const svg = d3.select(ele).append("svg")
@@ -122,11 +126,64 @@ export default class PhPieChartPolicy extends policy{
             .selectAll("path")
             .data(arcs)
             .join("path")
+            .attr("fill", (d) => {
+              if (legendArray.filter(it => it.key === N[d.data]).length < 1) {
+                legendArray.push({key: N[d.data], value: colorScale(N[d.data])}) 
+              }
+              return colorScale(N[d.data])
+            })
             .attr("fill", d => colorScale(N[d.data]))
             .attr("d", arc)
             .append("title")
             .text(d => {
               return title(d.data)
+            });
+
+
+        // 图例
+        svg.append("foreignObject")//先往svg中塞个foreignObject
+            .attr('y', outerRadius+8)
+            .attr('x', -width/2)
+            .attr('width', width)
+            .attr('height', marginBottom)
+            .append("xhtml:div")//塞上支持flex布局的div container
+            .style("display", "flex")
+            .style("flex-wrap", "wrap")
+            .style("justify-content", "center")
+            .style("width", () => width+'px')
+            .selectAll(".legend")
+            .data(legendArray)
+            .enter()
+            .append("xhtml:div")//塞上flex布局的div，放置正方形和文字
+            .attr("class","legend")
+            .style("display", "flex")
+            .style("height", () => marginBottom+'px')
+            .each(function(){
+                let _svg = d3.select(this)
+                  .append("svg")
+
+                let g = _svg.append("g")
+
+                g.append("rect")
+                  .style("fill", (d, i) => {
+                    return d.value
+                  })
+                  .attr("width", 8)
+                  .attr("height", 8)
+                g.append("text")
+                  .text((d, i) => {
+                    return d.key
+                  })
+                  .style("fill", "#5A5E72")
+                  .style("text-anchor", "end")
+                  .style("font-size", "12px")
+                  .attr("transform", function(d, i, a) {
+                    const length = d.key ? d.key.length * 6 + 8 : 10
+                    
+                    return "translate("+ length +"," + 8 + ")"; 
+                  })
+
+                _svg.attr("width", g.node().getBBox().width + 10);
             });
     }
 
