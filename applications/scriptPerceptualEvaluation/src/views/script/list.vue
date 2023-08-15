@@ -11,7 +11,7 @@
       <div class="btn-add">
         <!-- <el-button @click="addScript" type="primary" icon="el-icon-plus">新增算法</el-button> -->
         <!-- <el-button type="info" icon="el-icon-plus" @click="clickAdd">新增算法</el-button> -->
-        <el-button @click="merge" type="primary">合并</el-button>
+        <el-button v-if="activeIndex =='single' " @click="merge" type="primary">合并</el-button>
       </div>
     </div>
 
