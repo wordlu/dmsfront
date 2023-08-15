@@ -1,47 +1,61 @@
 <template>
   <div id="dailyList">
+    <!-- <el-button @click="bulkReview" type="primary" size="mini" icon="el-icon-search">
+      批量审批通过
+    </el-button> -->
     <el-table
       :data="tableData"
-      style="width: 100%;height:calc(100% - 32px);"
+      style="width: 100%;"
       row-key="id"
       :height="tableHeight"
       border
+      default-expand-all
       :span-method="arraySpanMethod"
       lazy
-      :load="load"
+      v-loading="loading"
+      element-loading-text="拼命加载中"
+      element-loading-spinner="el-icon-loading"
       :header-cell-style="{ color:'#000000', 'line-hight':'50px', 'text-align': 'center'}"
-      :tree-props="{children: 'children', hasChildren: 'hasChildren'}">
+      :tree-props="{children: 'children', hasChildren: 'hasChildren'}"
+      :row-class-name="rowClassName"
+      @selection-change="handleSelectionChange"
+      :selectable="selectableFunc">
+
+      <el-table-column
+      type="selection"
+      width="55">
+      </el-table-column>
+
       <el-table-column
         fixed
-        prop="id"
-        label="序号"
         align="center"
-        width="150">
-      </el-table-column>
-      <el-table-column
-        prop="account"
-        label="名称 "
-        width="150">
+        width="50">
         <template slot-scope="scope">
-          <span v-if="scope.row.account">
-            {{ scope.row.account}}
-          </span>
-          <span v-else>
-            <b>任务名称:</b> {{ scope.row.summary }}
+          <span v-if="!scope.row.hasChildren">
+            <!-- ⌊_______ -->
           </span>
         </template>
       </el-table-column>
+
       <el-table-column
-        prop="department"
-        label="部门"
+        label="日报日期"
         align="center"
-        width="150">
+        width="130">
+        <template slot-scope="scope">
+          <span v-if="!scope.row.hasChildren">
+            <!-- {{ scope.row.summary }} -->
+          </span>
+          <span v-else>
+            {{ scope.row.date?dateFormat('YYYY-mm-dd',scope.row.date):'' }}
+          </span>
+        </template>
       </el-table-column>
+
       <el-table-column
         prop="status"
         label="状态"
         align="center"
-        width="150">
+        width="140">
         <template slot-scope="scope">
           <el-link :type="setReviewstatus(scope.row.reviewstatus).type" v-if="scope.row.reviewstatus">
             <i class="el-icon-success" v-if="setReviewstatus(scope.row.reviewstatus).status == '审核通过'" style="color:#13ce66"></i>
@@ -52,64 +66,99 @@
           <span v-else>{{ scope.row.status }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="任务详情">
+
+      <el-table-column
+        prop="account"
+        label="任务详情"
+        width="150">
         <el-table-column
           prop="projectkey"
           label="项目"
-          width="120">
+          align="center"
+          style="padding: 0;"
+          width="180">
           <template slot-scope="scope">
           <span v-if="scope.row.account">
-            <el-tag>{{scope.row.projects.toString()}}</el-tag>
+            <span>
+              {{ scope.row.account}}当天工作时长: <el-link type="primary">{{ scope.row.normaltime + scope.row.overtime }}</el-link> 小时 ,
+            </span>
+            <span>
+              <span v-if="!scope.row.writeup">
+                <el-link type="success">正常填写</el-link>
+              </span>
+              <span v-else>
+                于 <el-link type="warning">{{ ` ${dateFormat('YYYY-mm-dd',scope.row.created)} `}}</el-link> 日补填
+              </span>
+              ,
+            </span>
+            <span>
+              由 <el-link type="primary">{{ scope.row.reviewers?scope.row.reviewers.toString():'' }}</el-link> 审核 。
+            </span>
+            <!-- <el-tag v-for="(item,index) in scope.row.projects" :key="index" style="margin-right: 3px;" :type="filterName(item) == '售前项目'?'warning':''">{{filterName(item)}}</el-tag> -->
           </span>
           <span v-else>
-            {{ scope.row.projectkey}}
+            <el-tag :type="scope.row.projectkey == '售前项目'?'warning':''">{{ scope.row.projectkey == '售前项目'?scope.row.secprojectname:filterName(scope.row.projectkey)}}</el-tag>
+          </span>
+        </template>
+        </el-table-column>
+        <el-table-column
+          prop="worktype"
+          label="任务"
+          min-width="180">
+          <template slot-scope="scope">
+          <span v-if="!scope.row.hasChildren">
+            {{ scope.row.summary }}
           </span>
         </template>
         </el-table-column>
         <el-table-column
           prop="worktype"
           label="工时类型"
-          width="120">
+          width="150">
         </el-table-column>
         <el-table-column
-          prop="comments"
-          label="进展描述"
-          width="300">
+          prop="normaltime"
+          label="工时"
+          align="center"
+          min-width="140">
+          <template slot-scope="scope">
+            <span v-if="!scope.row.hasChildren">
+              <el-tag type="success" style="margin-bottom: 2px;">正常工时：{{ scope.row.normaltime }} 小时</el-tag>
+              <el-tag type="danger">加班工时：{{ scope.row.overtime }} 小时</el-tag>
+            </span>
+          </template>
         </el-table-column>
+        <el-table-column
+          label="描述"
+          width="50">
+          <template slot-scope="scope">
+            <el-popover
+              placement="right"
+              trigger="click">
+              <el-descriptions class="margin-top" title="详细信息" :column="2" size="mini" border>
+                <el-descriptions-item>
+                  <template slot="label">
+                    <i class="el-icon-tickets"></i>
+                    详情描述
+                  </template>
+                  {{ !scope.row.comments?'未填写':scope.row.comments }}
+                </el-descriptions-item>
+              </el-descriptions>
+              <svg-icon slot="reference" icon-class="详情" style="cursor: pointer;" />
+              <!-- <el-link type="info" slot="reference">详细信息</el-link> -->
+            </el-popover>
+
+          </template>
+        </el-table-column>
+
       </el-table-column>
-      <el-table-column
-        label="日期"
-        align="center"
-        width="150">
-        <template slot-scope="scope">
-          {{ scope.row.date?dateFormat('YYYY-mm-dd',scope.row.date):'' }}
-        </template>
-      </el-table-column>
-      <el-table-column
-        prop="normaltime"
-        label="正常工时(小时)"
-        align="center"
-        width="150">
-        <template slot-scope="scope">
-          <span v-if="isNaN(parseFloat(parseFloat(scope.row.normaltime).toFixed(1)))">0</span>
-          <span v-else>{{ parseFloat(parseFloat(scope.row.normaltime).toFixed(1)) }}</span>
-        </template>
-      </el-table-column>
-      <el-table-column
-        prop="overtime"
-        label="加班工时(小时)"
-        align="center"
-        width="150">
-        <template slot-scope="scope">
-          <span v-if="isNaN(parseFloat(parseFloat(scope.row.overtime).toFixed(1)))">0</span>
-          <span v-else>{{ parseFloat(parseFloat(scope.row.overtime).toFixed(1)) }}</span>
-        </template>
-      </el-table-column>
+
       <el-table-column
         fixed="right"
         align="center"
         label="操作"
-        width="200">
+        width="200"
+        >
         <template slot-scope="scope">
           <span v-if="scope.row.hasChildren && listType.name == 'dailyList'">
             <el-button @click="handleClick(scope.row)" type="text" size="small">查看</el-button>
@@ -117,16 +166,14 @@
           </span>
           <span v-if="scope.row.hasChildren && listType.name == 'dailyReview'">
             <el-button @click="handleClick(scope.row)" type="text" size="small">查看</el-button>
-
             <!-- 判断是不是审核人 -->
             <span v-if="isEgo(scope.row).isReviewers">
               <!-- 如果是审核人 -->
               <!-- 判断自己是否审核过 -->
-              <span v-if="!isEgo(scope.row).review"> 
+              <span v-if="!isEgo(scope.row).review">
                 <!-- 未审核过 -->
                 <el-link type="primary" @click="pass(scope.row)">通过</el-link>
                 <el-link type="primary" @click="noPass(scope.row)">不通过</el-link>
-                
                 <el-tooltip v-if="isEgo(scope.row).isNoPass" class="item" effect="dark" :content="`已被审核员 ${isEgo(scope.row).noPassName.toString()} 置为不通过`" placement="left">
                   <i class="el-icon-warning" style="color:#E6A23C"></i>
                 </el-tooltip>
@@ -143,12 +190,12 @@
         </template>
       </el-table-column>
     </el-table>
-    
+
     <el-pagination
       @size-change="handleSizeChange"
       @current-change="handleCurrentChange"
       :current-page="currentPage"
-      :page-sizes="[15, 20, 30, 40]"
+      :page-sizes="[10, 20, 30, 40]"
       :page-size="options.limit"
       layout="total, sizes, prev, pager, next, jumper"
       :total="total">
@@ -158,6 +205,7 @@
 
 <script>
 import Cookies from 'js-cookie'
+import { func_report_bulk_review } from '@/api/dailyReport'
 
 export default {
   props:{
@@ -174,7 +222,11 @@ export default {
       tableData: [],
       currentPage: 1,
       total:0,
-      tableHeight:0
+      tableHeight:0,
+      loading:false,
+      projects:[],
+      multipleSelection:[],
+
     }
   },
   watch:{
@@ -188,8 +240,13 @@ export default {
       deep: true
     }
   },
+  computed: {
+    func_reviewers_info() {
+      return this.$store.getters.func_reviewers_info
+    }
+  },
   created(){
-    
+    this.getProjects()
   },
   mounted() {
     this.$nextTick(()=>{
@@ -197,6 +254,83 @@ export default {
     })
   },
   methods: {
+    bulkReview(){
+      //批量审核
+      const report_ids = this.multipleSelection.map((obj) => obj.id);
+
+      func_report_bulk_review({
+        "report_ids":report_ids,
+        "review":1
+      }).then(res=>{
+        this.$message({
+            message: `批量审核通过`+this.multipleSelection.length+`条`,
+            type: 'success'
+          });
+        // this.$message({
+        //     message: '批量审批完成',
+        //     type: 'success'
+        //   });
+        this.getList(this.searchInfo)
+        this.multipleSelection= []
+
+      })
+      //
+    },
+    rowClassName({ row, rowIndex }) {
+      // 在此处根据条件来判断是否需要显示多选框，返回对应的类名
+      // 示例：根据 row 的某个属性来判断是否显示多选框
+      return (row.hasChildren&&row.status!=='审核通过') ? 'show-checkbox-row' : 'hidden-checkbox-row';
+    },
+    handleSelectionChange(val){
+      for (const item of val) {
+        if (item.selected) {
+          // 允许选中的逻辑
+          // 例如：
+          if (item.hasChildren&&item.status!=='审核通过') {
+          }else{
+            item.selected = false; // 不允许选中 id 为 1 的数据
+          }
+        }
+      }
+      const list = val.filter((item) => item.hasChildren&&item.status!=='审核通过');
+      this.multipleSelection = list;
+      console.log(list);
+    },
+    selectableFunc(row) {
+
+      // 自定义行是否可选的逻辑
+      // 返回 true 表示可选，返回 false 表示不可选
+      // 例如：
+      // return row.id !== 1; // 不允许选中 id 为 1 的数据
+      return (row.hasChildren&&row.status!=='审核通过') ? true : false;
+      //return true; // 允许选中所有数据
+    },
+    getProjects(){
+      this.$api['findAll']('projects',{level:2}).then(res=>{
+        this.projects = res.data;
+      })
+    },
+    filerProject(name){
+      let arr = this.projects.filter(item=>{
+        return item.name == name
+      })
+      if(arr.length >0){
+        return true
+      }else{
+        return false
+      }
+    },
+    filterName(projectkey){
+      let arr =  this.func_reviewers_info.projects.filter(item=>{
+        return item.projectkey == projectkey
+      })
+
+      if(arr.length>0){
+        return arr[0].name
+      }else{
+        return projectkey
+      }
+    },
     isEgo(row){
       let idx;
       let isNoPass = false
@@ -207,14 +341,14 @@ export default {
           idx = i
         }
       }
-     
+
       for(let i=0;i<row.reviewstatus.length;i++){
         if(row.reviewstatus[i] == -1){
           isNoPass=true;
           noPassName.push(row.reviewers[i])
         }
       }
-      
+
       //如果是审核人
       if(idx !== null){
         // 判断自己是否审核过 未审核 false  审核过 true
@@ -243,17 +377,21 @@ export default {
     },
     arraySpanMethod({ row, column, rowIndex, columnIndex }) {
       if(row.summary){
-        if(columnIndex == 1){
+        if(columnIndex == 2){
           return [1, 2];
-        }else if(columnIndex == 2){
+        }else if(columnIndex == 3){
           return [0, 0];
         }
       }else{
         if(columnIndex == 4){
-          return [1, 3];
+          return [1, 5];
         }else if(columnIndex == 5){
           return [0, 0];
         }else if(columnIndex == 6){
+          return [0, 0];
+        }else if(columnIndex == 7){
+          return [0, 0];
+        }else if(columnIndex == 8){
           return [0, 0];
         }
       }
@@ -337,7 +475,7 @@ export default {
           });
         }
       }).catch(() => {
-               
+
       });
     },
     noPass(row){
@@ -354,7 +492,7 @@ export default {
         }
         if(index !== null){
           row.reviewstatus[index] = -1;
-          
+
           this.$api['updateItem']('reports',row.id,{
             account:row.account,
             date:row.date,
@@ -375,7 +513,7 @@ export default {
           });
         }
       }).catch(() => {
-               
+
       });
     },
     rePass(row){
@@ -385,7 +523,7 @@ export default {
         type: 'error'
       }).then(() => {
         let index = null;
-        
+
         for(let i=0;i<row.reviewers.length;i++){
           if(row.reviewers[i] == Cookies.get('account')){
             index = i;
@@ -440,7 +578,7 @@ export default {
         }
         if(index !== null){
           row.reviewstatus[index] = -1;
-          
+
           this.$api['updateItem']('reports',row.id,{
             account:row.account,
             date:row.date,
@@ -478,10 +616,11 @@ export default {
     },
     getList(searchInfo){
       let self = this
+      self.loading = true
       let options={
         'page[limit]':self.options.limit,
         'page[offset]':self.options.offset,
-        "sort":"-updated",
+        "sort":"-date",
         "include":"tasks"
       }
       if(this.listType.name == 'dailyReview'){
@@ -498,20 +637,33 @@ export default {
           }
         }
       }
-      this.$api['findAll']('reports',options).then(res=>{
+      this.$api['findAll']('reports',options).then(async res=>{
         let list = JSON.parse(JSON.stringify(res.data))
+        self.total = res.count;
         for(let i=0;i<list.length;i++){
           list[i].hasChildren = true;
+          let relationships = list[i].relationships.tasks.data;
+          list[i].children = this.setChildren(relationships,res.included);
         }
         self.tableData = list;
-        self.total = res.count
+        self.loading = false;
       })
+    },
+    setChildren(relationships,included){
+      let arr = []
+      for(let i=0;i<relationships.length;i++){
+        for(let j=0;j<included.length;j++){
+          if(relationships[i].id == included[j].id){
+            arr.push(included[j])
+          }
+        }
+      }
+      return arr;
     },
     load(tree, treeNode, resolve) {
       this.$api['findAll'](`tasks`,{
         report:tree.id
       }).then(res=>{
-        console.log(res.data,'resresresresres zi ')
         resolve(res.data)
       })
     },
@@ -550,8 +702,24 @@ export default {
 }
 </script>
 
-<style lang="scss">
+<style lang="scss" >
 #dailyList{
-  // height: calc(100% - 150px);
+  height:67.5vh;
+  .el-table--medium .el-table__cell {
+      padding: 4px 0;
+  }
+}
+.el-descriptions-item__label{
+  width: 100px!important;
+}
+
+html body #dailyList .hidden-checkbox-row .el-checkbox__inner{
+  // background: pink;
+  display: none;
+}
+html body #dailyList .show-checkbox-row .el-checkbox__inner{
+  position: relative;
+  // background: pink;
+  left: 10px;
 }
 </style>

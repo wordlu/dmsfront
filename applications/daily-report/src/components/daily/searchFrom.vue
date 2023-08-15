@@ -1,44 +1,30 @@
 <template>
   <div id="searchFrom">
     <div class="from">
-      <span class="from-item">
-        <b>日期：</b>
-        <el-date-picker
-          v-model="searchs.date"
-          type="daterange"
-          align="right"
-          size="mini"
-          unlink-panels
-          range-separator="至"
-          start-placeholder="开始日期"
-          end-placeholder="结束日期"
-          value-format="yyyy-MM-dd"
-          :picker-options="pickerOptions">
-        </el-date-picker>
-      </span>
-      <span class="from-item">
-        <b>项目：</b>
-        <el-select v-model="searchs.projects" filterable placeholder="请选择" size="mini">
-          <el-option
-            v-for="item in projects"
-            :key="item.projectkey"
-            :label="item.projectkey"
-            :value="item.projectkey">
-          </el-option>
-        </el-select>
-      </span>
-      <span class="from-item">
-        <b>部门：</b>
-        <el-select v-model="searchs.department" filterable placeholder="请选择" size="mini">
-          <el-option
-            v-for="item in departments"
-            :key="item"
-            :label="item"
-            :value="item">
-          </el-option>
-        </el-select>
-      </span>
-      <span class="from-item">
+      <div>
+        <span class="from-item">
+          <b>项目：</b>
+          <el-select v-model="searchs.projects" filterable placeholder="请选择" size="mini">
+            <el-option
+              v-for="item in projects"
+              :key="item.projectkey"
+              :label="item.name"
+              :value="item.projectkey">
+            </el-option>
+          </el-select>
+        </span>
+        <span class="from-item">
+          <b>部门：</b>
+          <el-select v-model="searchs.department" filterable placeholder="请选择" size="mini">
+            <el-option
+              v-for="item in departments"
+              :key="item"
+              :label="item"
+              :value="item">
+            </el-option>
+          </el-select>
+        </span>
+        <span class="from-item">
         <b>用户名称：</b>
         <el-select v-model="searchs.account" filterable placeholder="请选择" size="mini">
           <el-option
@@ -49,42 +35,73 @@
           </el-option>
         </el-select>
       </span>
-      <span class="from-item">
-        <b>审核状态：</b>
-        <el-select v-model="searchs.status" placeholder="请选择" size="mini">
-          <el-option
-            v-for="item in auditStatus"
-            :key="item.value"
-            :label="item.label"
-            :value="item.value">
-          </el-option>
-        </el-select>
-      </span>
-      <span class="from-item">
-        <el-button @click="searchList" type="primary" size="mini" icon="el-icon-search">
-          搜索
-        </el-button>
-      </span>
-      <span class="from-item">
-        <el-button size="mini" @click="searchRefresh" icon="el-icon-refresh">重置</el-button>
-      </span>
-      <span class="from-item" v-if="listType.name == 'dailyList'">
-        <el-button type="primary" size="mini" icon="el-icon-edit" @click="openEditerDaily('write')" plain>填 写 日 报</el-button>
-        <el-button type="danger" size="mini" icon="el-icon-edit-outline" @click="openEditerDaily('writeUp')" plain>补 填 日 报</el-button>
-      </span>
+        <span class="from-item">
+          <b>审核状态：</b>
+          <el-select v-model="searchs.status" placeholder="请选择" size="mini">
+            <el-option
+              v-for="item in auditStatus"
+              :key="item.value"
+              :label="item.label"
+              :value="item.value">
+            </el-option>
+          </el-select>
+        </span>
+        <span class="from-item">
+          <el-button @click="searchList" type="primary" size="mini" icon="el-icon-search">
+            搜索
+          </el-button>
+        </span>
+        <span class="from-item">
+          <el-button size="mini" @click="searchRefresh" icon="el-icon-refresh">搜索重置</el-button>
+        </span>
+        <!-- <el-button v-if="listType.name == 'dailyReview'" style="width: auto;" @click="func_report_bulk_review()" type="primary" size="mini" icon="el-icon-search">
+      批量审批通过
+      </el-button> -->
+      </div>
+      <div>
+        <span class="from-item" v-if="listType.name == 'dailyList'">
+          <el-button type="primary" size="mini" icon="el-icon-edit" @click="openEditerDaily('write')" plain>填 写 日 报</el-button>
+          <!-- 日报导入 -->
+          <el-button type="primary" size="mini" icon="el-icon-upload" @click="updateFile()" plain>日 报 导 入</el-button>
+          <!-- 补填 -->
+          <el-button v-for="item in not_writeList.slice(0,1)" :key="item" type="danger" size="mini" icon="el-icon-edit-outline" @click="openEditerDaily('writeUp');setCookie('Fill_in_date', item, 7);" plain>
+            <span style="font-family:monospace;">  补填 {{item}}</span>
+          </el-button>
+          <el-dropdown v-if="not_writeList.length && not_writeList.length>2">
+            <span class="el-dropdown-link">
+              <i class="el-icon-arrow-down el-icon--right"></i>
+            </span>
+            <el-dropdown-menu slot="dropdown"  class="btn-wrapper">
+              <div >
+                <el-dropdown-item  v-for="item in not_writeList.slice(1,6)" :key="item" command="item">  <el-button type="danger" size="mini" icon="el-icon-edit-outline" @click="openEditerDaily('writeUp');setCookie('Fill_in_date', item, 7);" plain>
+                  <span  style="font-family:monospace;">  补填 {{item}}</span>
+                </el-button><br></el-dropdown-item>
+              </div>
+            </el-dropdown-menu>
+          </el-dropdown>
+        </span>
+      </div>
     </div>
+    <uploadFileVue :uploadFileProps="uploadFileProps" @reList="reList" v-if="uploadFileProps.dialogVisible"/>
   </div>
 </template>
 
 <script>
 import Cookies from 'js-cookie'
-
+import uploadFileVue from '@/components/projectManage/uploadFile2.vue'
 export default {
+  components:{
+    uploadFileVue
+  },
   props:{
-    listType:Object
+    listType:Object,
+    not_writeList:Array,
   },
   data(){
     return {
+      uploadFileProps:{
+        dialogVisible:false
+      },
       pickerOptions: {
         disabledDate(time) {
           return time.getTime() > Date.now();
@@ -163,7 +180,7 @@ export default {
   watch:{
     func_reviewers_info: {
       handler: function () {
-        
+
       },
       deep: true
     }
@@ -182,15 +199,18 @@ export default {
       }
 
       this.getDepartments()
+      let isSec =  this.isSecDepartments()
       if(this.func_reviewers_info){
         this.searchs.department = this.departments[0];
         if(this.listType.name == 'dailyReview'){
-          this.members = JSON.parse(JSON.stringify(this.func_reviewers_info.departments[this.departments[0]].members))
+          if(!isSec){
+            this.members = JSON.parse(JSON.stringify(this.func_reviewers_info.departments[this.departments[0]].members))
+          }
           this.members.unshift('全部')
         }else{
           this.members = [Cookies.get("account")]
         }
-        
+
         this.projects = JSON.parse(JSON.stringify(this.func_reviewers_info.projects));
       }
       this.projects.unshift({projectkey: "全部",projectlead: ""})
@@ -200,8 +220,45 @@ export default {
     })
   },
   methods:{
+    func_report_bulk_review(){
+      alert(1)
+      this.$emit('func_report_bulk_review');
+    },
+    reList(){
+      // this.getList()
+      //
+      this.searchList()
+
+    },
+    updateFile(){
+      this.uploadFileProps.dialogVisible = true;
+    },
+    setCookie(name, value, days) {
+      let expires = '';
+      if (days) {
+        const date = new Date();
+        date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+        expires = '; expires=' + date.toUTCString();
+      }
+      document.cookie = name + '=' + encodeURIComponent(value) + expires + '; path=/';
+    },
     searchList(){
       this.$emit('setSearchInfo',JSON.parse(JSON.stringify(this.searchs)))
+    },
+    isSecDepartments(){
+      if(this.$route.path == '/dailyReport/dailyReview'){
+        let arr = this.func_reviewers_info.roles.pre_sale_manager.filter((item)=>{
+          return item == Cookies.get("account");
+        })
+        if(arr.length > 0){
+          this.departments = []
+          return true
+        }else{
+          return false
+        }
+      }else{
+        return false
+      }
     },
     getDepartments(){
       if(this.func_reviewers_info.user_department.department == "rdvp"){
@@ -228,7 +285,7 @@ export default {
       date = date.toString().padStart(2, "0");
 
       let endDate = now.setTime(now.getTime() - 3600 * 1000 * 24 * 30);
-      
+
       let defaultDate = `${year}-${month}-${date}`;
       this.defaultDate = defaultDate
 
@@ -261,11 +318,19 @@ export default {
 </script>
 
 <style lang="scss">
+.btn-wrapper {
+  display: inline-block;
+  margin: 5px;
+}
+
 #searchFrom{
   .from-item{
     display: inline-block;
     margin-right: 15px;
     padding: 5px 0;
   }
+
+
+
 }
 </style>

@@ -15,20 +15,21 @@ export default {
   name: 'Login',
   data() {
     return {
-      
+
     }
   },
   created(){
-    console.log(process.env)
+    console.log(process.env,'process')
+    console.log(process.env.NODE_ENV,'process.ENV')
   },
   mounted() {
-    
+
   },
   computed: {
-    
+
   },
   methods: {
-    
+
   }
 }
 </script>

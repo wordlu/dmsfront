@@ -27,7 +27,6 @@ export default {
   watch:{
     activeData:{
       handler: function (val) {
-        console.log("activeData 更新了",val)
         this.getStatisicsInfo(true) 
       },
       deep: true

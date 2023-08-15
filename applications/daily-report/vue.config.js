@@ -60,6 +60,14 @@ module.exports = {
         pathRewrite:{
           '^/api':'/api'
         }
+      },
+      '/upload':{
+        target: 'http://daily-report.dms.liangdao.ai.10.86.14.200.nip.io',
+        changeOrigin: true,
+        ws: true,
+        pathRewrite:{
+          '^/upload':'/upload'
+        }
       }
     },
   },

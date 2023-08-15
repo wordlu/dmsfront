@@ -1,6 +1,6 @@
 <template>
   <div id="editerDaily">
-    <el-dialog
+    <el-dialog id="editerDaily1"
       :title="editerDailyProps.title"
       :visible.sync="editerDailyProps.dialogVisible"
       width="70%"
@@ -27,6 +27,7 @@
 
           <el-form-item label="日期" prop="date1">
             <el-date-picker
+              disabled
               v-model="ruleForm.date1"
               type="date"
               value-format="yyyy-MM-dd"
@@ -37,7 +38,10 @@
             </el-date-picker>
           </el-form-item>
 
-          <el-button type="success" size="mini" :disabled="ruleForm.date1 == defaultDate?false:true" @click="importJiraTask" v-if="!editerDailyProps.row">自动导入jira任务</el-button>
+          <el-button type="success" size="mini"
+            :disabled="ruleForm.date1 == defaultDate?false:true"
+            @click="importJiraTask"
+            v-if="!editerDailyProps.row && editerDailyProps.type !== 'writeUp'">自动导入jira任务</el-button>
 
           <br>
 
@@ -55,12 +59,28 @@
                 width="70">
               </el-table-column>
               <el-table-column
-                label="项目"
+                label="项目名称"
+                width="180">
+                <template slot-scope="scope">
+                  <el-select v-model="scope.row.projectkey" @change="changeProjectkey(scope.row)" placeholder="请选择项目" v-if="scope.row.type == 'add'" size="mini">
+                    <el-option
+                      v-for="item in filterProjects()"
+                      :key="item.projectkey"
+                      :label="item.name"
+                      :value="item.projectkey">
+                    </el-option>
+                  </el-select>
+                  <span v-else-if="scope.row.type == 'add-row'"></span>
+                  <span v-else>{{ scope.row.projectkey }}</span>
+                </template>
+              </el-table-column>
+              <el-table-column
+                label="项目缩写"
                 width="120">
                 <template slot-scope="scope">
-                  <el-select v-model="scope.row.projectkey" placeholder="请选择项目" v-if="scope.row.type == 'add'" size="mini">
+                  <el-select v-model="scope.row.projectkey" readonly @change="changeProjectkey(scope.row)" placeholder="请选择项目" v-if="scope.row.type == 'add'" size="mini">
                     <el-option
-                      v-for="item in func_reviewers_info.projects"
+                      v-for="item in filterProjects()"
                       :key="item.projectkey"
                       :label="item.projectkey"
                       :value="item.projectkey">
@@ -68,6 +88,24 @@
                   </el-select>
                   <span v-else-if="scope.row.type == 'add-row'"></span>
                   <span v-else>{{ scope.row.projectkey }}</span>
+                </template>
+              </el-table-column>
+              <el-table-column
+                label="售前项目名称"
+                width="180">
+                <template slot-scope="scope">
+                  <el-select v-model="scope.row.secprojectname" :disabled="!hassecprojectname(scope.row.projectkey)" placeholder="请选择项目" v-if="scope.row.type == 'add'" size="mini">
+                    <el-option
+                      v-for="item in secprojectList"
+                      :key="item.name"
+                      :label="item.name"
+                      :value="item.name">
+                    </el-option>
+                  </el-select>
+
+                  <!-- <el-input size="mini" v-model.trim="scope.row.secprojectname" :disabled="!hassecprojectname(scope.row.projectkey)" v-if="scope.row.type == 'add'" placeholder="请输入内容"></el-input> -->
+                  <span v-else-if="scope.row.type == 'add-row'"></span>
+                  <span v-else>{{ scope.row.secprojectname }}</span>
                 </template>
               </el-table-column>
               <el-table-column
@@ -142,25 +180,115 @@
                 width="120"
                 :formatter="formatter">
                 <template slot-scope="scope">
-                  <el-link 
+                  <el-link
                     type="primary"
                     v-if="scope.row.type == 'add-row'"
                     @click="handleAdd(scope.$index, scope.row)"
                   >新增一条</el-link>
-                  <el-link 
+                  <span v-else>
+                    <el-link
                     type="danger"
-                    v-else
                     @click="handleDelete(scope.$index, scope.row)"
                   >删除</el-link>
+                  <el-link
+                    type="primary"
+                    @click="handleEdit(scope.$index, scope.row)"
+                  >编辑</el-link>
+                  </span>
                 </template>
               </el-table-column>
             </el-table>
           </div>
-            
+
           <div class="submitForm">
             <span v-if="!notTodayTask && !editerDailyProps.row" style="font-size:10px;color:red;line-height: 28px;margin-right: 10px;">* 所选日期已经提交过日报</span>
             <el-button size="mini" :disabled="!notTodayTask && !editerDailyProps.row" type="primary" @click="submitForm('ruleForm')" :loading="btnloading">{{editerDailyProps.row?"提交编辑":"创建日报"}}</el-button>
             <el-button size="mini" @click="closeDialog">取消</el-button>
+          </div>
+        </el-form>
+      </span>
+    </el-dialog>
+    <!-- 弹窗中弹窗 -->
+    <el-dialog id="editerDaily" v-if="editer.dialogVisible"
+      title="填写日报详情"
+      :visible.sync="editer.dialogVisible"
+      width="1000px"
+      top="50px"
+      v-dialogDrag
+      :show-close="true"
+      :before-close="handleClose2">
+      <span>
+        <el-form :model="tableData[editerData.index]"  ref="ruleForm2" label-width="200" class="demo-ruleForm" size="mini">
+          <div style="display: flex;">
+              <el-form-item  style="flex: 1;" label="项目名称"  prop="projectkey" :rules="[{ required: true, message: '请选择项目', trigger: 'blur' }]">
+              <el-select v-model="tableData[editerData.index].projectkey" @change="changeProjectkey(tableData[editerData.index])" placeholder="请选择项目"  size="mini">
+                <el-option
+                  v-for="item in filterProjects()"
+                  :key="item.projectkey"
+                  :label="item.name"
+                  :value="item.projectkey">
+                </el-option>
+              </el-select>
+            </el-form-item>
+            <el-form-item   style="flex: 1;" label="项目缩写" :rules="[{ required: true, message: '请选择项目', trigger: 'blur' }]">
+              <el-select v-model="tableData[editerData.index].projectkey" @change="changeProjectkey(tableData[editerData.index])" placeholder="请选择项目"  size="mini">
+                <el-option
+                  v-for="item in filterProjects()"
+                  :key="item.projectkey"
+                  :label="item.projectkey"
+                  :value="item.projectkey">
+                </el-option>
+              </el-select>
+            </el-form-item>
+            <el-form-item style="flex: 1;" label="售前项目名称" prop="secprojectname" :rules="[{ required: hassecprojectname(tableData[editerData.index].projectkey), message: '请选择项目', trigger: 'blur' }]">
+              <el-select v-model="tableData[editerData.index].secprojectname" :disabled="!hassecprojectname(tableData[editerData.index].projectkey)" placeholder="请选择项目"  size="mini">
+                      <el-option
+                        v-for="item in secprojectList"
+                        :key="item.name"
+                        :label="item.name"
+                        :value="item.name">
+                      </el-option>
+                    </el-select>
+            </el-form-item>
+          </div>
+            <el-form-item label="任务" prop="summary"  :rules="[{ required: true, message: '请输入任务', trigger: 'blur' }]">
+              <!-- <el-input size="mini" type="textarea" :rows="5"  v-model="tableData[editerData.index].comments"  placeholder="请输入内容"></el-input> -->
+              <el-input size="mini" type="textarea" :rows="5"  v-model="tableData[editerData.index].summary"  placeholder="请输入内容"></el-input>
+            </el-form-item>
+          <div style="display: flex;">
+            <el-form-item  style="flex: 1;" label="工时类型" prop="worktype" :rules="[{ required: true, message: '请选择工时类型', trigger: 'blur' }]">
+              <el-select  v-model="tableData[editerData.index].worktype" placeholder="请选择工时类型" size="mini">
+                <el-option
+                  v-for="item in workTypes"
+                  :key="item"
+                  :label="item"
+                  :value="item">
+                </el-option>
+              </el-select>
+            </el-form-item>
+            <el-form-item  style="flex: 1;" label="正常工时(小时)" prop="normaltime" :rules="[{ required: this.is_workday, message: '正常工时工作日必填', trigger: 'blur' }]">
+              <el-input-number :disabled="this.is_workday==0"  v-model="tableData[editerData.index].normaltime" size="mini" :precision="1" :min="0.0" :step="0.5" :max="8"></el-input-number>
+            </el-form-item>
+            <el-form-item  style="flex: 1;" label="加班工时(小时)" min="0"  prop="overtime" :rules="[{ required: !this.is_workday, message: '加班工时节假日必填', trigger: 'blur' }]">
+              <el-input-number v-model="tableData[editerData.index].overtime" size="mini" :precision="1" :min="0.0" :step="0.5" :max="24"></el-input-number>
+            </el-form-item>
+          </div>
+          <el-form-item label="状态" prop="status" :rules="[{ required: true, message: '请选择任务状态', trigger: 'blur' }]">
+                  <el-select v-model="tableData[editerData.index].status" placeholder="请选择任务状态" size="mini">
+                    <el-option
+                      v-for="item in taskStatus"
+                      :key="item"
+                      :label="item"
+                      :value="item">
+                    </el-option>
+                  </el-select>
+          </el-form-item>
+          <el-form-item label="进展描述">
+            <el-input size="mini" type="textarea" :rows="5"  v-model="tableData[editerData.index].comments"  placeholder="请输入内容"></el-input>
+          </el-form-item>
+          <div class="submitForm">
+            <el-button size="mini" type="primary" @click="submitFormEdit('ruleForm2')" :loading="btnloading">确认</el-button>
+            <!-- <el-button size="mini" @click="editer.dialogVisible=false">取消</el-button> -->
           </div>
         </el-form>
       </span>
@@ -170,7 +298,7 @@
 
 <script>
 
-import { getJiraTasks } from '@/api/dailyReport'
+import { getJiraTasks,func_is_workday } from '@/api/dailyReport'
 import Cookies from 'js-cookie'
 var monthInfo = []
 export default {
@@ -179,6 +307,13 @@ export default {
   },
   data(){
     return{
+      is_workday:0,
+      editer:{
+        dialogVisible:false
+      },
+      editerData:{
+        index:'0'
+      },
       pickerOptions: {
         disabledDate(time) {
           return time.getTime() > (Date.now() - 3600 * 1000 * 24);
@@ -198,29 +333,6 @@ export default {
             picker.$emit('pick', date);
           }
         }],
-        // cellClassName:function(time){
-        //   const date = new Date(time.getTime())
-        //   var y = date.getFullYear() // 年份
-        //   var m = date.getMonth() + 1 // 月份，注意：js里的月要加1
-        //   var d = date.getDate() // 日
-
-        //   if(m < 10){
-        //     m = '0'+m
-        //   }
-        //   if(d < 10){
-        //     d = '0'+d
-        //   }
-
-        //   let c_time = y + '-' + m + '-' + d;
-          
-        //   for(let i=0;i<monthInfo.length;i++){
-        //     if(monthInfo[i].date){
-        //       if(monthInfo[i].date.split('T')[0] == c_time){
-        //         return 'complete'
-        //       }
-        //     }
-        //   }
-        // }
       },
       options:{
         limit:10,
@@ -237,7 +349,7 @@ export default {
         desc: '',
         department:""
       },
-      rules: {  
+      rules: {
       },
       tableData:[{type:"add-row",normaltime:0,overtime:0}],
       currentPage: 1,
@@ -250,7 +362,15 @@ export default {
       ],
       deleteIds:[],
       notTodayTask:false,
-      btnloading:false
+      btnloading:false,
+      secprojectnames:[
+        '售前项目'
+      ],
+      secprojectList:[],
+      secprojectoptions:{
+        sort:'-created',
+        level:2
+      }
     }
   },
   computed: {
@@ -259,6 +379,13 @@ export default {
     }
   },
   created(){
+    if (this.$store.getters.func_reviewers_info) {
+      sessionStorage.setItem('func_reviewers_info', JSON.stringify(this.$store.getters.func_reviewers_info));
+      // const userString = sessionStorage.getItem('func_reviewers_info');
+      // const storedUser = JSON.parse(userString);
+      // console.log(storedUser,'func_reviewers_info');
+    }
+
     if(this.editerDailyProps.row){
       this.defaultDate = this.dateFormat('YYYY-mm-dd',this.editerDailyProps.row.date)
       this.ruleForm.date1 = this.dateFormat('YYYY-mm-dd',this.editerDailyProps.row.date)
@@ -269,14 +396,83 @@ export default {
         this.getYesterDayTime()
       }
     }
-    
     this.getList()
     this.ruleForm.region = Cookies.get('account')
     this.ruleForm.department = this.func_reviewers_info.user_department.department
-    this.hastodayTask()
     // this.hasMonthTask()
+    this.$nextTick(()=>{
+      this.getSecprojectList()
+      this.hastodayTask()
+    })
+  },
+  mounted () {
+    if (this.editerDailyProps.title == '补填日报') {
+      this.ruleForm.date1 = this.getCookie("Fill_in_date")
+    }
+
   },
   methods:{
+    getWorkday(){
+      func_is_workday({'check_date':this.ruleForm.date1}).then(res=>{
+        console.log(res.check_date);
+        this.is_workday = res.check_date
+      })
+    },
+    submitFormEdit(formName) {
+        this.$refs[formName].validate((valid) => {
+          if (valid) {
+            // this.tableData = this.editerData
+            // this.tableData.splice(this.tableData.length - 1, 0, this.editerData);
+            this.editer.dialogVisible  = false
+          } else {
+            console.log('error submit!!');
+            return false;
+          }
+        });
+      },
+    getCookie(cookieName) {
+      const cookies = document.cookie.split("; ");
+      for (const cookie of cookies) {
+        const [name, value] = cookie.split("=");
+        if (name === cookieName) {
+          return decodeURIComponent(value);
+        }
+      }
+      return null;
+    },
+
+    getSecprojectList(){
+      this.$api['findAll']('projects',this.secprojectoptions).then(res=>{
+        this.secprojectList = this.filterSecproject(res.data,'已关闭');
+      })
+    },
+    filterSecproject(data,arg){
+      let arr = data.filter((item)=>{
+        return item.status !== arg
+      })
+      return arr;
+    },
+    filterProjects(){
+      let arr = this.func_reviewers_info.projects.filter((item)=>{
+        return item.status !== '已关闭'&&item.status !== '暂停'
+      })
+      return arr;
+    },
+    hassecprojectname(arg){
+      let arr = this.secprojectnames.filter((item)=>{
+        return arg == item
+      })
+      if(arr.length>0){
+        return true
+      }else{
+        return false
+      }
+    },
+    changeProjectkey(row){
+      if(row.projectkey !== '售前项目'){
+        delete row.secprojectname
+      }
+    },
     dateFormat(fmt, date) {
       let ret="";
       date = new Date(date);
@@ -319,8 +515,8 @@ export default {
       month = month.toString().padStart(2, "0");
       date = date.toString().padStart(2, "0");
       let defaultDate = `${year}-${month}-${date}`;
-      
-      
+
+
       options['date_min'] = defaultDate
       options['date_max'] = this.ruleForm.date1
 
@@ -337,7 +533,7 @@ export default {
         "include":"tasks",
         account:Cookies.get('account')
       }
-      
+
       options['date_min'] = this.ruleForm.date1
       options['date_max'] = this.ruleForm.date1
 
@@ -365,8 +561,30 @@ export default {
     getYesterDayTime() {
       const date = new Date();
       date.setTime(date.getTime() - 3600 * 1000 * 24);
-      this.defaultDate = date
-      this.ruleForm.date1 = date
+      this.defaultDate = this.dateFormat('YYYY-mm-dd',date)
+      this.ruleForm.date1 = this.dateFormat('YYYY-mm-dd',date)
+    },
+    dateFormat(fmt, date) {
+      let ret="";
+      date = new Date(date);
+      const opt = {
+        'Y+': date.getFullYear().toString(),
+        'm+': (date.getMonth() + 1).toString(),
+        'd+': date.getDate().toString(),
+        'H+': date.getHours().toString(),
+        'M+': date.getMinutes().toString(),
+        'S+': date.getSeconds().toString()
+      }
+      for (let k in opt) {
+        ret = new RegExp('(' + k + ')').exec(fmt)
+        if (ret) {
+          fmt = fmt.replace(
+            ret[1],
+            ret[1].length == 1 ? opt[k] : opt[k].padStart(ret[1].length, '0')
+          )
+        }
+      }
+      return fmt
     },
     async submitForm(){
       if(this.tableData.length == 1){
@@ -383,7 +601,10 @@ export default {
 
         let normaltime = 0;
         let overtime = 0;
+        if(this.ruleForm.department == ''){
 
+          this.ruleForm.department = this.func_reviewers_info.user_department.department
+        }
         for(let i=0;i<this.tableData.length;i++){
           if(i < this.tableData.length-1){
             //寻找审核人
@@ -397,12 +618,12 @@ export default {
                 // 若项目没有指定负责人，则直接指向自己的上级
                 if(itemReviewer[0].projectlead == '' || !itemReviewer[0].projectlead){
                   reviewers.push(this.func_reviewers_info.user_department.leader)
-                }else{ 
+                }else{
                   // 若项目负责人等于自己
                   if(itemReviewer[0].projectlead == Cookies.get('account')){
                     // 若账号是部门的负责人 则指向大部门vp
                     if(Cookies.get('account') == this.func_reviewers_info.user_department.leader){
-                      reviewers.push(this.func_reviewers_info.rdvp)
+                      reviewers.push(this.func_reviewers_info.rdvp[0])
                     }else{
                       // 否则指向自己的领导
                       reviewers.push(this.func_reviewers_info.user_department.leader)
@@ -431,7 +652,19 @@ export default {
               this.btnloading = false
               return;
             }
-            
+
+            if(this.hassecprojectname(this.tableData[i].projectkey)){
+              if(!this.tableData[i].secprojectname || this.tableData[i].secprojectname == ''){
+                this.$confirm('请填写售前项目名称', '提示', {
+                  confirmButtonText: '确定',
+                  showCancelButton:true,
+                  type: 'warning'
+                })
+                this.btnloading = false
+                return;
+              }
+            }
+
             //计算正常工时及加班工时
             if(this.tableData[i].normaltime !== null){
               if(this.tableData[i].normaltime == 0 && this.tableData[i].overtime == 0){
@@ -445,18 +678,19 @@ export default {
               }
               normaltime += parseFloat(this.tableData[i].normaltime)
             }
-            
+
             if(this.tableData[i].overtime !== null){
               overtime += parseFloat(this.tableData[i].overtime)
             }
-            
+
             //获取所有的项目
             projects.push(this.tableData[i].projectkey)
 
           }
-        } 
+        }
 
-        if(normaltime == 0){
+        if(this.is_workday ==1&&normaltime == 0){
+
           this.$confirm('正常工时不得为0小时', '提示', {
             confirmButtonText: '确定',
             showCancelButton:false,
@@ -476,8 +710,8 @@ export default {
           return;
         }
 
-        if(overtime > 4 ){
-          this.$confirm('加班工时不得超过四小时', '提示', {
+        if(overtime > 16 ){
+          this.$confirm('加班工时不得超过十六小时', '提示', {
             confirmButtonText: '确定',
             showCancelButton:false,
             type: 'warning'
@@ -489,7 +723,7 @@ export default {
         for(let i=0;i<Array.from(new Set(reviewers)).length;i++){
           reviewstatus.push(0)
         }
-        
+
         if(normaltime <= 8){
           this.$confirm(`正常工时为 ${normaltime} 小时，加班工时为 ${overtime} 小时 是否提交?`, '提示', {
             confirmButtonText: '确定',
@@ -497,13 +731,16 @@ export default {
             type: 'warning'
           }).then(async ()=>{
             if(this.editerDailyProps.row){
+              // 防止没有department数据 从sessionStorage获取数据
+              const func_reviewers_info = JSON.parse(sessionStorage.getItem('func_reviewers_info'));
+
               await this.$api['updateItem']('reports',this.editerDailyProps.row.id,{
                 account:Cookies.get('account'),
                 date:this.ruleForm.date1,
                 status:"未审核",
                 reviewers:Array.from(new Set(reviewers)),
                 reviewstatus:reviewstatus,
-                department:this.ruleForm.department,
+                department:this.ruleForm.department||func_reviewers_info.user_department.department,
                 normaltime:normaltime,
                 overtime:overtime,
                 projects:Array.from(new Set(projects))
@@ -527,20 +764,26 @@ export default {
                 for(let i=0;i<this.deleteIds.length;i++){
                   await this.$api['removeitem']('tasks',this.deleteIds[i])
                 }
-
               })
             }else{
-               await this.$api['addItem']('reports',{
+              // 防止没有department数据 从sessionStorage获取数据
+              const func_reviewers_info = JSON.parse(sessionStorage.getItem('func_reviewers_info'));
+
+              let options = {
                 account:Cookies.get('account'),
                 date:this.ruleForm.date1,
                 status:"未审核",
                 reviewers:Array.from(new Set(reviewers)),
                 reviewstatus:reviewstatus,
-                department:this.ruleForm.department,
+                department:this.ruleForm.department||func_reviewers_info.user_department.department,
                 normaltime:parseFloat(parseFloat(normaltime).toFixed(1)),
                 overtime:parseFloat(parseFloat(overtime).toFixed(1)),
                 projects:Array.from(new Set(projects))
-              }).then(async res=>{
+              }
+              if(this.editerDailyProps.type == 'writeUp'){
+                options.writeup = true
+              }
+              await this.$api['addItem']('reports',options).then(async res=>{
                 let id = res._jv.id
                 for(let i=0;i<this.tableData.length;i++){
                   if(i < this.tableData.length - 1){
@@ -555,36 +798,81 @@ export default {
             this.btnloading = false
             this.$emit('closeEditer')
             this.editerDailyProps.dialogVisible = false;
+            if(this.editerDailyProps.type == 'writeUp'){
+              // 补填成功刷新
+              this.$emit('writeUprefresh')
+            }
+
+
           }).catch(()=>{
             this.btnloading = false
           })
         }
       }
     },
+    handleEdit(index,row){
+      // 获取节假期状态
+      this.getWorkday()
+      // this.editerData = {}
+      this.editerData.index = index
+      this.editer.dialogVisible = true
+
+
+
+    },
     handleAdd(index,row){
+       // 获取节假期状态
+      this.getWorkday()
+      // this.editerData = {}
+      this.editerData.index = index
+
+
+      console.log('index',index,'this.tableData',this.tableData,row);
+      // 没有填
       if(index == 0){
         this.$set(this.tableData[index],"type","add")
         this.tableData.push({type:"add-row",normaltime:0,overtime:0});
         this.total = this.tableData.length;
+        console.log('index',index,'this.tableData',this.tableData,row,'没填');
+        this.editer.dialogVisible = true
+
       }else{
+        // 检测上一条填写了
         if(!this.tableData[index-1].summary || !this.tableData[index-1].worktype || !this.tableData[index-1].status){
           this.$confirm('请完善任务内容(任务名称、工时类型、正常工时及任务状态属于必填内容)', '提示', {
             confirmButtonText: '确定',
             showCancelButton:true,
             type: 'warning'
           })
+
         }else if(!this.tableData[index-1].normaltime && !this.tableData[index-1].overtime){
+          //检测时长规则
           this.$confirm('正常工时及加班工时不能同时为0小时(必须有一种工时不为0小时)', '提示', {
             confirmButtonText: '确定',
             showCancelButton:true,
             type: 'warning'
           })
         }else{
+
+          if(this.hassecprojectname(this.tableData[index-1].projectkey)){
+            if(!this.tableData[index-1].secprojectname || this.tableData[index-1].secprojectname == ''){
+              this.$confirm('请填写售前项目名称', '提示', {
+                confirmButtonText: '确定',
+                showCancelButton:true,
+                type: 'warning'
+              })
+              return;
+            }
+          }
           this.$set(this.tableData[index],"type","add")
           this.tableData.push({type:"add-row",normaltime:0,overtime:0});
           this.total = this.tableData.length;
+
+          this.editer.dialogVisible = true
         }
       }
+
+
       // if(!row.summary || !row.worktype || !row.normaltime  || !row.status){
       //   this.$confirm('请完善任务内容(任务名称、工时类型、正常工时及任务状态属于必填内容)', '提示', {
       //     confirmButtonText: '确定',
@@ -653,6 +941,13 @@ export default {
         })
         .catch(_ => {});
     },
+    handleClose2(){
+      this.$confirm('确认关闭？')
+        .then(_ => {
+          this.editer.dialogVisible = false;
+        })
+        .catch(_ => {});
+    },
     formatter(row, column) {
       return row.address;
     },
@@ -675,9 +970,9 @@ export default {
   color: azure!important;;
 }
 #editerDaily{
-  
+
   .el-form-item__label{
-    width: 60px !important;
+    width: 120px !important;
   }
   .submitForm{
     width: 100%;
@@ -685,5 +980,31 @@ export default {
     justify-content: right;
   }
 }
+
+#editerDaily1{
+
+.el-form-item__label{
+  width: 61px !important;
+}
+
+}
+
+
+#editerDaily2{
+
+  .el-form-item__label{
+    width: 120px !important;
+  }
+
+}
+.el-input--mini {
+    font-size: 12px;
+    max-width: max-content;
+    max-width: 600px;
+}
+
+
+
+
 
 </style>

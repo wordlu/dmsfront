@@ -49,6 +49,9 @@ import actions from './actions/actions'  // 多语言切换
 
 import * as d3 from 'd3'
 
+import Blob from '@/excel/Blob'
+import Export from '@/excel/Export2Excel'
+
 
 // 视频播放组件
 import VideoPlayer from 'vue-video-player'

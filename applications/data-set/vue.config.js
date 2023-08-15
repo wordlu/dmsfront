@@ -1,7 +1,7 @@
 const { defineConfig } = require('@vue/cli-service')
 const path = require('path')
 const packageName = require('./package.json').name;
-const port = process.env.port || process.env.npm_config_port || 8080 // dev port
+const port = process.env.port || process.env.npm_config_port || 9080 // dev port 
 var webpack = require('webpack');
 
 function resolve(dir) {
@@ -17,6 +17,7 @@ module.exports = defineConfig({
       'Access-Control-Allow-Origin': '*',
     },
     open: true,
+    
     proxy:{
       '/api': {
         target: 'http://ca.dms.10.86.46.254.nip.io',
@@ -26,7 +27,10 @@ module.exports = defineConfig({
           '^/api':'/api'
         }
       },
-    }
+    },
+    client:{
+      overlay: false
+    },
   },
   configureWebpack:{
     output: {

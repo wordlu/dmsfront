@@ -29,3 +29,130 @@ export function func_report_statistics(data){
     method: 'GET'
   })
 }
+
+export function func_report_compute(data){
+  let url = '/api/func_report_compute/'
+  let matrix = Object.entries(data)
+  matrix.forEach((item,index)=>{
+    if(index == 0){
+      url+=`?${item[0]}=${item[1]}`
+    }else{
+      url+=`&${item[0]}=${item[1]}`
+    }
+  })
+  return request({
+    url: url,
+    method: 'GET'
+  })
+}
+
+export function func_report_export(data){
+  let url = '/api/func_report_export/'
+  let matrix = Object.entries(data)
+  matrix.forEach((item,index)=>{
+    if(index == 0){
+      url+=`?${item[0]}=${item[1]}`
+    }else{
+      url+=`&${item[0]}=${item[1]}`
+    }
+  })
+  return request({
+    url: url,
+    method: 'GET'
+  })
+}
+
+// 导出部门/api/func_report_department_export/?start_date=2023-07-05&end_date=2023-07-14&department="数据解决方案"
+export function func_report_department_export(params){
+  return request({
+    url: `/api/func_report_department_export/`,
+    method: 'GET',
+    params
+  })
+}
+
+// 售前项目导出 `/api/func_report_presale_export/?project_name=&start_date=&end_date=
+export function func_report_presale_export(params){
+  return request({
+    url: `/api/func_report_presale_export/`,
+    method: 'GET',
+    params
+  })
+}
+
+export function func_users_import(data){
+  return request({
+    url: `/api/func_users_import/`,
+    method: 'POST',
+    data
+  })
+}
+
+export function updatePassword(data){
+  return request({
+    url: `/api/ld_user/users/${data.user_id}`,
+    method: 'PUT',
+    data
+  })
+}
+
+export function func_report_user(data){
+  return request({
+    url: `/api/func_report_user/`,
+    method: 'POST',
+    data
+  })
+}
+
+
+export function func_project_approval(data){
+  return request({
+    url: `/api/func_project_approval/`,
+    method: 'POST',
+    data
+  })
+}
+
+
+// http://daily-report.dms.liangdao.ai.10.86.14.200.nip.io/api/func_report_unwrite/?account=xuanyu.zhu
+// 获取补填日报日期列表
+export function func_report_unwrite(params){
+  return request({
+    url: `/api/func_report_unwrite/`,
+    method: 'GET',
+    params
+  })
+}
+
+// 日报导入
+export function func_report_import(data){
+  return request({
+    url: `/api/func_report_import/`,
+    method: 'POST',
+    data
+  })
+}
+
+
+//批量审核 http://daily-report.dms.liangdao.ai.10.86.14.200.nip.io/api/func_report_bulk_review/
+export function func_report_bulk_review(data){
+  return request({
+    url: `/api/func_report_bulk_review/`,
+    method: 'POST',
+    data
+  })
+}
+
+
+
+// 获取工作日情况 /api/func_is_workday/?check_date=2023-01-01
+export function func_is_workday(params){
+  return request({
+    url: `/api/func_is_workday/`,
+    method: 'GET',
+    params
+  })
+}
+
+
+

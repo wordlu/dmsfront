@@ -107,7 +107,11 @@ export default {
     addTags() {
       const { name } = this.$route
       if (name) {
-        this.$store.dispatch('tagsView/addView', this.$route)
+        if(name !== 'dailyReport-role'){
+          this.$store.dispatch('tagsView/addView', this.$route)
+        }else{
+          return false
+        }
       }
       return false
     },

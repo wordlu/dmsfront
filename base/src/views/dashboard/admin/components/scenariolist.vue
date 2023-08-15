@@ -32,9 +32,8 @@
         width="280">
         <template slot-scope="props">
           <el-form label-position="left" inline class="demo-table-expand">
-
             <div v-if="props.row.node !== 1">
-              {{ JSON.parse(props.row.desc_str).f }} <br/>
+              {{ JSON.parse(props.row.desc_str).f }}<br/>
               {{ JSON.parse(props.row.desc_str).ego }}<br/>
               {{ JSON.parse(props.row.desc_str).obj }}
             </div>
@@ -338,17 +337,17 @@ export default {
         statusVal:'',
       }
       parent_task_param().then(res=>{
-          res.message.forEach(item => {
-            item.hasChildren = true
-            item.children = []
-            item.node = 1
-          });
-          this.tableData = res.message
-          this.total = res.count
-          this.$set(this.tableData)
-        }).catch(err=>{
-          console.log(err)
-        })
+        res.message.forEach(item => {
+          item.hasChildren = true
+          item.children = []
+          item.node = 1
+        });
+        this.tableData = res.message
+        this.total = res.count
+        this.$set(this.tableData)
+      }).catch(err=>{
+        console.log(err)
+      })
     },
     formatter(thistime, fmt) {
       let test = new Date()

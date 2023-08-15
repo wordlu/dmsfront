@@ -1,8 +1,19 @@
 <template>
   <div id="review">
-    <el-card class="box-card">
-      <searchFrom @setSearchInfo="getSearchInfo"  :searchInfo="searchInfo" :listType="{name:'dailyReview'}" />
-      <dailyListVue :searchInfo="searchInfo" :listType="{name:'dailyReview'}" @openReViewDaily="openReViewDaily" />
+    <el-card class="box-card" style="margin-bottom: 4px;">
+      <div slot="header" class="clearfix">
+        <span class="icon-title">
+          <i class="el-icon-timer"></i>
+        </span>
+        <span class="title">近一月审核列表</span>
+      </div>
+      <searchFrom @setSearchInfo="getSearchInfo"  :searchInfo="searchInfo" :func_report_bulk_review="func_report_bulk_review"  :listType="{name:'dailyReview'}" />
+        <el-button style="width: 120px;" @click="func_report_bulk_review()" type="primary" size="mini" icon="el-icon-edit">
+      批量审批通过
+      </el-button>
+    </el-card>
+    <el-card class="box-card" style="height:76.5vh;display: flex;">
+      <dailyListVue ref="dailyListVue" :searchInfo="searchInfo" :listType="{name:'dailyReview'}" @openReViewDaily="openReViewDaily" />
       <reViewDaily :reViewDailyProps="reViewDailyProps" v-if="reViewDailyProps.dialogVisible"/>
     </el-card>
   </div>
@@ -25,6 +36,14 @@ export default {
     }
   },
   methods:{
+    // 批量审核
+    func_report_bulk_review(){
+      // alert(2)
+      // 获取子组件的实例
+      const childInstance = this.$refs.dailyListVue;
+
+      childInstance.bulkReview()
+    },
     getSearchInfo(e){
       this.searchInfo = e;
     },
@@ -46,11 +65,39 @@ export default {
   font-size: 14px;
   .el-card{
     width: 100%;
-    height: calc(100vh - 105px);
+    .el-card__header{
+      padding: 8px 20px;
+      .clearfix{
+        display: flex;
+        align-items: center;
+        .title{
+          font-family: Poppins;
+          font-style: normal;
+          font-weight: 600;
+          font-size: 16px;
+          line-height: 40px;
+          color: #2d2f39;
+          margin-left: 12px;
+        }
+        .icon-title{
+          width: 28px;
+          height: 28px;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          background: #ff7900;
+          color: aliceblue;
+          border-radius: 5px;
+          font-size: 16px;
+        }
+      }
+    }
     .el-card__body{
-      height: 100%;
+      flex: 1;
+      width: 100%;
       display: flex;
       flex-direction: column;
+      padding: 8px 20px;
       #dailyList{
         flex: 1;
       }

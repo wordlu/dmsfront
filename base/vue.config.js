@@ -17,14 +17,14 @@ const name = defaultSettings.title || 'LiangDao Data Management System' // page 
 // You can change the port by the following method:
 // port = 9527 npm run dev OR npm run dev --port = 9527
 const port = process.env.port || process.env.npm_config_port || 1024 // dev port
-
+console.log(process.env,'process.env')
 const time = new Date()
 const year = time.getFullYear()
 const month = time.getMonth() + 1 < 10 ? "0" + (time.getMonth() + 1) : time.getMonth() + 1;
 const day = time.getDate() < 10 ? "0" + time.getDate() : time.getDate();
 
 const version = `${year}.${month}${day}.${new Date().getTime()}`
-  // All configuration item explanations can be find in https://cli.vuejs.org/config/
+// All configuration item explanations can be find in https://cli.vuejs.org/config/
 module.exports = {
   /**
    * You will need to set publicPath if you plan to deploy your site under a sub path,
@@ -60,8 +60,14 @@ module.exports = {
         //日报管理系统
         // target: 'http://daily-report.dms.liangdao.ai.10.86.14.200.nip.io',
         //数据解决方案
-        target: 'http://cx.dms.ld.10.86.14.200.nip.io',
+
+
+        // 长安
         // target: 'http://ca.dms.ld.10.86.14.200.sslip.io',
+        // 测讯
+        // target: 'http://cx.dms.ld.10.86.14.200.nip.io',
+
+        // target: 'http://ca.dms.10.86.46.254.nip.io',
         //zhulu.dms
         // target: "http://zhulu.dms.liangdao.ai.10.86.14.200.nip.io",
         changeOrigin: true,
@@ -88,10 +94,18 @@ module.exports = {
           '^/icon':'/icon'
         }
       },
-      // ldp错误详情图片上传接口
-      '/upload/': {
-        // 接口
-        target: "http://zhulu.dms.liangdao.ai.10.86.14.200.nip.io",
+      // // ldp错误详情图片上传接口
+      // '/upload/': {
+      //   // 接口
+      //   target: "http://zhulu.dms.liangdao.ai.10.86.14.200.nip.io",
+      //   changeOrigin: true,
+      //   ws: true,
+      //   pathRewrite:{
+      //     '^/upload':'/upload'
+      //   }
+      // },
+      '/upload':{
+        target: 'http://daily-report.dms.liangdao.ai.10.86.14.200.nip.io',
         changeOrigin: true,
         ws: true,
         pathRewrite:{
@@ -113,7 +127,7 @@ module.exports = {
         pathRewrite:{
           '^/auth':'/auth'
         }
-      },
+      }
     }
   },
   configureWebpack: {
@@ -155,13 +169,13 @@ module.exports = {
       }
     },
     module: {
-        rules: [
-            {
-                test: /\.mjs$/,
-                include: /node_modules/,
-                type: "javascript/auto"
-            },
-        ]
+      rules: [
+        {
+          test: /\.mjs$/,
+          include: /node_modules/,
+          type: "javascript/auto"
+        },
+      ]
     }
   },
   chainWebpack(config) {

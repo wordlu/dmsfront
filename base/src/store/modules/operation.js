@@ -13,6 +13,7 @@ import i18n from '@/lang'
 import Vue from 'vue'
 import { error } from 'jquery';
 
+
 const state = {
   token: getToken(),
   name: '',
@@ -101,21 +102,21 @@ const state = {
     },
     {
       name: "project",
-      entry: "http://localhost:8081/apps/project",
+      entry: "http://localhost:9081/apps/project",
       container: "#Appmicro",
       activeRule: [],
       props:{}
     },
     {
       name: "dataSet",
-      entry: "http://localhost:8080/apps/dataSet",
+      entry: "http://localhost:9080/apps/dataSet",
       container: "#Appmicro",
       activeRule: [],
       props:{}
     },
     {
       name: "script",
-      entry: "http://localhost:8082/apps/script",
+      entry: "http://localhost:9082/apps/script",
       container: "#Appmicro",
       activeRule: [],
       props:{}
@@ -293,7 +294,6 @@ const actions = {
         location.reload()
         resolve(JSON.parse())
       }).catch(error => {
-        console.log('咋回事 catch')
         reject(error)
       })
     })
@@ -449,13 +449,13 @@ const actions = {
         }
 
         if(client.client_name == 'daily-report'){
-          accessRoutes[0].redirect = accessRoutes[0].children[2].path
-          accessRoutes[0].children[2].meta.affix = true
+          // accessRoutes[0].redirect = accessRoutes[0].children[2].path
+          // accessRoutes[0].children[2].meta.affix = true
           accessRoutes.push(
             {
               path: '/',
               component: layout,
-              redirect: accessRoutes[0].children[2].path,
+              redirect: '/dailyReport-role/index',
               hidden:true,
               name:'Dashboard'
             }
@@ -475,8 +475,6 @@ const actions = {
         //   )
         // }
         else{
-          console.log(client.client_name,'client_name');
-          console.log(accessRoutes[0].children[0].path,'patch1234');
           accessRoutes.push(
             {
               path: '/',

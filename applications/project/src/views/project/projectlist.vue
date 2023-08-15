@@ -93,9 +93,9 @@ export default {
       contactMessageBox((err)=>{console.log(err)})
     },
     formatter(thistime, fmt) {
-      if (!thistime) return '--'
-      const isUTC = thistime.indexOf('Z') > -1 ? 'UTC' : ''
-      let $this = new Date(thistime)
+      if (!thistime) return '--';
+      const isUTC = thistime.indexOf('Z') > -1 ? 'UTC' : '';
+      let $this = new Date(thistime);
       let o = {
         'M+': $this[`get${isUTC}Month`]() + 1,
         'd+': $this[`get${isUTC}Date`](),
@@ -113,7 +113,7 @@ export default {
           fmt = fmt.replace(RegExp.$1, (RegExp.$1.length === 1) ? (o[k]) : (('00' + o[k]).substr(('' + o[k]).length)))
         }
       }
-      return fmt
+      return fmt;
     },
     getList(){
       this.$api['findAll']('projects',{}).then(res=>{

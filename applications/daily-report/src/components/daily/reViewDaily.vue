@@ -31,7 +31,7 @@
                 label="项目"
                 width="120">
                 <template slot-scope="scope">
-                  <span>{{ scope.row.projectkey }}</span>
+                  <span>{{ filterName(scope.row.projectkey) }}</span>
                 </template>
               </el-table-column>
               <el-table-column
@@ -185,6 +185,17 @@ export default {
     this.ruleForm.department = this.func_reviewers_info.user_department.department
   },
   methods:{
+    filterName(projectkey){
+      let arr =  this.func_reviewers_info.projects.filter(item=>{
+        return item.projectkey == projectkey
+      })
+
+      if(arr.length>0){
+        return arr[0].name
+      }else{
+        returnprojectkey
+      }
+    },
     dateFormat(fmt, date) {
       let ret="";
       date = new Date(date);

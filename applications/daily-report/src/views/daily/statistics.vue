@@ -2,20 +2,31 @@
   <div id="statistics">
     <el-card class="box-card" style="margin-bottom:5px">
       <div class="date-picker">
-        <el-date-picker
+        <div class="statistics-title">
+          <span class="icon-title">
+            <i class="el-icon-s-data"></i>
+          </span>
+          <span class="title">近一月日报统计</span>
+        </div>
+
+        <div class="shu"></div>
+        <!-- <el-date-picker
           v-model="value2"
           type="daterange"
           align="right"
           unlink-panels
           size="mini"
+          readonly
           @change="getChangeValue(value2)"
           range-separator="至"
           start-placeholder="开始日期"
           end-placeholder="结束日期"
           value-format="yyyy-MM-dd"
           :picker-options="pickerOptions">
-        </el-date-picker>
-        
+        </el-date-picker> -->
+
+        <!-- <el-radio-group size="mini" v-model="tabPosition" style="margin-bottom: 30px;">
+
         <el-radio-group size="mini" v-model="tabPosition" style="margin-bottom: 30px;">
           <el-radio-button @click.native="defaultDate(0)" label="今天"></el-radio-button>
           <el-radio-button @click.native="defaultDate(7)" label="最近一周"></el-radio-button>
@@ -23,54 +34,120 @@
           <el-radio-button @click.native="defaultDate(60)" label="最近一季度"></el-radio-button>
           <el-radio-button @click.native="defaultDate(183)" label="最近半年"></el-radio-button>
           <el-radio-button @click.native="defaultDate(365)" label="最近一年"></el-radio-button>
-        </el-radio-group>
+        </el-radio-group> -->
 
-        <label style="margin:0px 15px;line-height: 31px;" v-if="tabPositionPage == 'projectlead'">
-          项目:
-        </label>
-        <label style="margin:0px 15px;line-height: 31px;" v-if="tabPositionPage == 'department_leader'">
-          部门:
-        </label>
-        <el-select v-model="project" size="mini" v-if="tabPositionPage == 'projectlead' || tabPositionPage == 'department_leader'" filterable placeholder="请选择项目">
-          <el-option
-            v-for="item in projects"
-            :key="item"
-            :label="item"
-            :value="item">
-          </el-option>
-        </el-select>
-        
+
+        <div style="display: flex;">
+          <label style="margin:0px 15px;line-height: 31px;" v-if="tabPositionPage == 'projectlead'">
+            项目选择:
+          </label>
+          <el-select v-model="project" @change="setprojectKey(project)" size="mini" v-if="tabPositionPage == 'projectlead'" filterable placeholder="请选择项目">
+            <el-option-group
+              label="进行中">
+              <el-option
+                v-for="item in projects.filter((item)=>{return item.status == '进行中'})"
+                :key="item.projectkey"
+                :label="item.name"
+                :value="item.name">
+              </el-option>
+            </el-option-group>
+            <el-option-group
+              label="延期">
+              <el-option
+                v-for="item in projects.filter((item)=>{return item.status == '延期'})"
+                :key="item.projectkey"
+                :label="item.name"
+                :value="item.name">
+              </el-option>
+            </el-option-group>
+            <el-option-group
+              label="暂停">
+              <el-option
+                v-for="item in projects.filter((item)=>{return item.status == '暂停'})"
+                :key="item.projectkey"
+                :label="item.name"
+                :value="item.name">
+              </el-option>
+            </el-option-group>
+            <el-option-group
+              label="已关闭">
+              <el-option
+                v-for="item in projects.filter((item)=>{return item.status == '已关闭'})"
+                :key="item.projectkey"
+                :label="item.name"
+                :value="item.name">
+              </el-option>
+            </el-option-group>
+
+
+
+
+          </el-select>
+
+
+          <label style="margin:0px 15px;line-height: 31px;" v-if="tabPositionPage == 'department_leader'">
+            部门选择:
+          </label>
+          <el-select v-model="project" size="mini" v-if="tabPositionPage == 'department_leader'" filterable placeholder="请选择部门">
+            <el-option
+              v-for="item in projects"
+              :key="item"
+              :label="item"
+              :value="item">
+            </el-option>
+          </el-select>
+
+          <div v-if="tabPositionPage == 'projectlead'">
+            <el-button @click="downData('project')" style="margin-left: 10px;" size="mini" type="primary">项目数据导出<i class="el-icon-download el-icon--right"></i></el-button>
+            <!-- 售前项目导出 -->
+            <el-button @click="downData('pre')" style="margin-left: 10px;" size="mini" type="primary">售前项目数据导出<i class="el-icon-download el-icon--right"></i></el-button>
+          </div>
+
+          <div v-if="tabPositionPage == 'department_leader'">
+            <el-button @click="downData('department')" style="margin-left: 10px;" size="mini" type="primary">部门数据导出<i class="el-icon-download el-icon--right"></i></el-button>
+          </div>
+
+          <div v-if="tabPositionPage == 'rdvp'">
+            <el-button @click="downData('all')" style="margin-left: 10px;" size="mini" type="primary">数据导出<i class="el-icon-download el-icon--right"></i></el-button>
+          </div>
+        </div>
       </div>
     </el-card>
-    <el-tabs type="border-card" v-model="tabPositionPage">
-      <el-tab-pane label="个人统计" name="member">
-        <personalVue :search="search" v-if="tabPositionPage == 'member'" />
-      </el-tab-pane>
+    <el-tabs type="border-card" v-model="tabPositionPage" style="overflow: auto;">
       <el-tab-pane label="项目统计" name="projectlead" v-if="isProjectlead">
-        <projectVue :search="search" :activeProject="project" @setProjects="getProjects" v-if="tabPositionPage == 'projectlead'"/>
+        <projectVue :search="search" :activeProject="project" :projectKey="projectKey" @setProjects="getProjects" v-if="tabPositionPage == 'projectlead'"/>
       </el-tab-pane>
       <el-tab-pane label="部门统计" name="department_leader" v-if="isDepartment_leader">
-        <department :search="search" :activeProject="project" :tabPosition="tabPosition" @setProjects="getProjects" v-if="tabPositionPage == 'department_leader'"/>
+        <department :search="search" :activeProject="project" :projectKey="projectKey" :tabPosition="tabPosition" @setProjects="getProjects" v-if="tabPositionPage == 'department_leader'"/>
       </el-tab-pane>
       <el-tab-pane label="研发中心" name="rdvp" v-if="rdvp">
-        <RDCenterVue :search="search" :activeProject="project" @setProjects="getProjects" v-if="tabPositionPage == 'rdvp'"/>
+        <RDCenterVue :search="search" :activeProject="project" :projectKey="projectKey" @setProjects="getProjects" v-if="tabPositionPage == 'rdvp'"/>
       </el-tab-pane>
     </el-tabs>
+
+    <downDataVue :downDataProps="downDataProps" v-if="downDataProps.dialogVisible"/>
   </div>
 </template>
 
 <script>
 import personalVue from '@/components/dailyStatistics/personal.vue'
-import projectVue from '@/components/dailyStatistics/project.vue';
-import department from '@/components/dailyStatistics/department.vue';
-import RDCenterVue from '@/components/dailyStatistics/RDCenter.vue';
+// import projectVue from '@/components/dailyStatistics/project.vue';
+// import department from '@/components/dailyStatistics/department.vue';
+// import RDCenterVue from '@/components/dailyStatistics/RDCenter.vue';
+import downDataVue from '@/components/daily/downData.vue'
+
+import projectVue from '@/components/dailyStatisticsNew/project'
+import department from '@/components/dailyStatisticsNew/department';
+import RDCenterVue from '@/components/dailyStatisticsNew/RDCenter'
+
 import Cookies from 'js-cookie'
 export default {
   components:{
     personalVue,
     projectVue,
     department,
-    RDCenterVue
+    RDCenterVue,
+    downDataVue
   },
   data(){
     return{
@@ -104,29 +181,35 @@ export default {
       },
       value2: [],
       search:{
-        stat_type:'member',
+        stat_type:'projectlead',
         start_date:null,
         end_date:null
       },
       projects:[],
       project:'',
-      tabPositionPage:'member',
+      projectKey:'',
+      tabPositionPage:'projectlead',
       isProjectlead:false,
       isDepartment_leader:false,
       rdvp:false,
-      clickIdx:1
+      clickIdx:1,
+      downDataProps:{
+        dialogVisible: false
+      },
+      projectOptions:{
+        level:1
+      },
+      activeProject:''
     }
   },
   watch:{
     tabPositionPage(newV){
-      this.project = []
+      if(newV == 'projectlead'){
+        this.getProjects()
+      }
+      this.project = this.projects[0].name
+      this.projectKey = this.projects[0].projectkey
       this.search.stat_type = newV
-    },
-    value2:{
-      handler: function (val) {
-        
-      },
-      deep: true
     }
   },
   computed: {
@@ -135,13 +218,14 @@ export default {
     }
   },
   created(){
+    this.getProjects()
+    this.defaultDate(30)
     if(this.func_reviewers_info.user_department.leader ==  Cookies.get("account")){
       this.isProjectlead = true
       this.isDepartment_leader = true
-      // this.rdvp = true
     }
 
-    if(this.func_reviewers_info.rdvp ==  Cookies.get("account")){
+    if(this.filterRdvp()){
       this.isProjectlead = true
       this.isDepartment_leader = true
       this.rdvp = true
@@ -153,24 +237,51 @@ export default {
       }
     }
   },
-  mounted(){
-    this.defaultDate(30)
-  },
   methods:{
+    setprojectKey(val){
+      this.projects.forEach(item => {
+        if(item.name == this.project){
+          this.projectKey = item.projectkey;
+        }
+      });
+    },
+    filterRdvp(){
+      let arr = this.func_reviewers_info.rdvp.filter((item)=>{
+        return item == Cookies.get("account")
+      })
+      if(arr.length > 0){
+        return true
+      }else{
+        return false
+      }
+    },
+    downData(type){
+      this.downDataProps.dialogVisible = true;
+      this.downDataProps.type = type
+    },
     getChangeValue(val){
       this.search.start_date = [val[0]]
       this.search.end_date = [val[1]]
     },
     getProjects(e){
-      this.projects = e
-      this.project = this.projects[0]
+      if(this.tabPositionPage == 'projectlead'){
+        let arr = this.func_reviewers_info.projects.filter((item)=>{
+          return item.level == 1
+        })
+        this.projects = arr
+        this.projectKey = this.projects[0].projectkey
+        this.project = this.projects[0].name
+      }else{
+        this.projects = e
+        this.project = this.projects[0]
+      }
     },
     defaultDate(day){
       if(this.clickIdx == 1){
         const end = new Date();
         const start = new Date();
         start.setTime(start.getTime() - 3600 * 1000 * 24 * day);
-        this.value2 = [this.dateFormat('YYYY-mm-dd',start),this.dateFormat('YYYY-mm-dd',end)] 
+        this.value2 = [this.dateFormat('YYYY-mm-dd',start),this.dateFormat('YYYY-mm-dd',end)]
         this.search = {
           stat_type:this.tabPositionPage,
           start_date:this.value2[0],
@@ -180,7 +291,6 @@ export default {
       }else{
         this.clickIdx++
       }
-      
     },
     dateFormat(fmt, date) {
       let ret="";
@@ -217,6 +327,15 @@ export default {
   .date-picker{
     width: 100%;
     display: flex;
+    align-items: center;
+    .shu{
+      height: 15px;
+      width: 2px;
+      background: #808083;
+      margin: 0 20px 0 25px;
+      border-radius: 1px;
+    }
+    // justify-content: space-between;
     .el-radio-group{
       margin-left: 10px;
       margin-bottom: 0px!important;
@@ -229,10 +348,36 @@ export default {
     flex-direction: column;
     .el-tabs__content{
       height: 100%;
+      overflow: auto;
       .el-tab-pane{
         width: 100%;
         height: 100%;
       }
+    }
+  }
+
+  .statistics-title{
+    display: flex;
+    align-items: center;
+    .title{
+      font-family: Poppins;
+      font-style: normal;
+      font-weight: 600;
+      font-size: 16px;
+      line-height: 40px;
+      color: #2d2f39;
+      margin-left: 12px;
+    }
+    .icon-title{
+      width: 28px;
+      height: 28px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #ff7900;
+      color: aliceblue;
+      border-radius: 5px;
+      font-size: 16px;
     }
   }
 }
