@@ -82,6 +82,7 @@ export default class PhBarChartPolicy extends policy{
         const yType = d3.scaleLinear
         const xLabel = this.xLabel
         const yLabel = this.yLabel
+        const legendArray = []
 
         const that = this
         const computeX = (item) => {
@@ -141,18 +142,18 @@ export default class PhBarChartPolicy extends policy{
         const xScale = d3.scaleBand(xDomain, xRange).padding(xPadding);
         const yScale = yType(yDomain, yRange);
         const xAxis = d3.axisBottom(xScale).tickSizeOuter(0);
-        const yAxis = d3.axisLeft(yScale).ticks(height / 40, yFormat);
+        const yAxis = d3.axisLeft(yScale).ticks((height-marginBottom) / 40, yFormat);
 
         // 绘图区域
         const svg = d3.select(ele)
             .append("svg")
             .attr("width", width)
             .attr("height", height)
-            .attr("viewBox", [0, 0, width, height])
+            .attr("viewBox", [0, 0, width, height-marginBottom])
             .attr("style", "max-width: 100%; height: auto; height: intrinsic;");
         // Y轴
         svg.append("g")
-            .attr("transform", `translate(${marginLeft},0)`)
+            .attr("transform", `translate(${marginLeft}, -${marginBottom})`)
             .call(yAxis)
             .call(g => g.selectAll(".tick line").clone()
                 .attr("x2", width - marginLeft - marginRight)
@@ -166,7 +167,7 @@ export default class PhBarChartPolicy extends policy{
                 .text(yLabel));
         // X轴       
         svg.append("g")
-            .attr("transform", `translate(0,${height - marginBottom})`)
+            .attr("transform", `translate(0,${height - marginBottom*2})`)
             .call(xAxis)
         
         // 数据
@@ -181,13 +182,18 @@ export default class PhBarChartPolicy extends policy{
           .enter()
           .append('rect')
           .attr('class', 'rectTool')
-          .style('fill', (d, i) => bColor[i])
+          .style('fill', (d, i) => {
+            if (legendArray.filter(it => it.key === d[2]).length < 1) {
+              legendArray.push({key: d[2], value: bColor[i]}) 
+            }
+            return bColor[i]
+          })
           .attr("x", (g, i) => {
             const val =  xScale(g[0]) + xScale.bandwidth() / 2 - (xScale.bandwidth() / items[0].length / 2) + (xScale.bandwidth() / items[0].length + 3) * g[3]
             return val
           })
           .attr('y', (g) => {
-            return yScale(g[1])
+            return yScale(g[1]) - marginBottom
           })
           .attr('width', xScale.bandwidth() / items[0].length)
           .attr('height', (g) => yScale(0) - yScale(g[1]))
@@ -195,6 +201,52 @@ export default class PhBarChartPolicy extends policy{
           .text((a, b, c) => {
             return a[0] + '-' + a[2] + '-' + a[1]
           })
+
+        // 图例
+        svg.append("foreignObject")//先往svg中塞个foreignObject
+            .attr('y', height-marginBottom)
+            // .attr('x', -width/2)
+            .attr('width', width)
+            .attr('height', marginBottom)
+            .append("xhtml:div")//塞上支持flex布局的div container
+            .style("display", "flex")
+            .style("flex-wrap", "wrap")
+            .style("justify-content", "center")
+            .style("width", () => width+'px')
+            .selectAll(".legend")
+            .data(legendArray)
+            .enter()
+            .append("xhtml:div")//塞上flex布局的div，放置正方形和文字
+            .attr("class","legend")
+            .style("display", "flex")
+            .style("height", () => marginBottom+'px')
+            .each(function(){
+                let _svg = d3.select(this)
+                  .append("svg")
+
+                let g = _svg.append("g")
+
+                g.append("rect")
+                  .style("fill", (d, i) => {
+                    return d.value
+                  })
+                  .attr("width", 8)
+                  .attr("height", 8)
+                g.append("text")
+                  .text((d, i) => {
+                    return d.key
+                  })
+                  .style("fill", "#5A5E72")
+                  .style("text-anchor", "end")
+                  .style("font-size", "12px")
+                  .attr("transform", function(d, i, a) {
+                    const length = d.key ? d.key.length * 6 + 8 : 10
+                    
+                    return "translate("+ length +"," + 8 + ")"; 
+                  })
+
+                _svg.attr("width", g.node().getBBox().width + 10);
+            });
     }
 
     refreshSchema(ele) {

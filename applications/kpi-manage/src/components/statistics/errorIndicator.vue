@@ -391,7 +391,7 @@ export default {
       typeArray: ["按分类统计", "按时间分段统计", "按距离分段统计"],
       checkedTypes: ["按分类统计"],
       isIndeterminate: false,
-      timeSteps: [1, 10, 30, 60, 90],
+      timeSteps: [1, 10, 30],
       distanceSteps: [1, 7, 14],
       timeAllData1Config: {
         stepsValue: 30, //步长
