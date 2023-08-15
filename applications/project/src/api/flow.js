@@ -72,3 +72,10 @@ export function func_flow_adapter(data) {
   })
 }
 
+export function func_flow_save(data){
+  return request({
+    url: '/api/func_flow_save',
+    method: 'PUT',
+    data
+  })
+}

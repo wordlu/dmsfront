@@ -1,22 +1,28 @@
 <script setup>
 // vue-flow
-import { VueFlow, useVueFlow , MarkerType, Position } from '@vue-flow/core'
+import { VueFlow, useVueFlow , MarkerType , Position } from '@vue-flow/core'
 import { Background } from '@vue-flow/background'
 import { Controls } from '@vue-flow/controls'
 import { MiniMap } from '@vue-flow/minimap'
-import '../flow/lib/flow.css'
 import menuBar from './menu/menu.vue'
+import './lib/flow.css'
+import { func_flow_adapter , func_flow_save } from '@/api/flow'
+import { saveFlowData } from './model/saveFlowData'
+import { ElMessage } from 'element-plus'
 
 // customNodes
-import taskNode from '../flow/customNodes/script.vue'
-import inputNode from '../flow/customNodes/input.vue'
-import outputNode from '../flow/customNodes/output.vue'
+import taskNode from './customNodes/script.vue'
+import inputNode from './customNodes/input.vue'
+import outputNode from './customNodes/output.vue'
+import CustomConnectionLine from './customNodes/CustomConnectionLine.vue'
+import ToolbarNode from './customNodes/ToolbarNode.vue'
 
-import { ref , watch } from 'vue'
+import { ref } from 'vue'
+import jsCookie from 'js-cookie'
 
 const emit = defineEmits(["setClickNode"])
 
-const { onConnect, addEdges } = useVueFlow()
+const { addEdges , onConnect } = useVueFlow()
 
 const openMenu = ref({
   open:false,
@@ -24,14 +30,42 @@ const openMenu = ref({
   offsetY:0
 })
 
-let elements = ref();
+const LineType = {
+  marker_type_arrow:MarkerType.Arrow,
+  position_right:Position.Right,
+  position_left:Position.Left
+}
 
-const props = defineProps({
-  
-})
+const elements = ref([]);
+
+const loading = ref(false)
+
 
 function nodeClick({connectedEdges,event,node}) {
   emit("setClickNode",{},node)
+}
+
+// 开始连接
+function onConnectStart({ nodeId, handleType }) {
+  return console.log('on connect start', { nodeId, handleType })
+}
+
+// 结束连接
+function onConnectEnd(event) {
+  setTimeout(()=>{
+    elements.value.forEach((item)=>{
+      if(item.type == 'smoothstep'){
+        item.type = ''
+      }
+    })
+  },100)
+
+  return console.log('on connect end', event)
+}
+
+// 线连接监听
+function onConnects(params) {
+  addEdges(params, elements.value)
 }
 
 function contextClick({connectedEdges,event,node}){
@@ -43,13 +77,96 @@ function contextClick({connectedEdges,event,node}){
   },200)
 }
 
+// 获取初始 flow 数据并渲染
+getFlowAdapter()
+
+function getFlowAdapter(){
+  func_flow_adapter({
+    flow:jsCookie.get('flowId'),
+    customization:1
+  }).then(res=>{
+    let data = res.data.node_adapter
+    for(let i=0;i<data.length;i++){
+      if(data[i].type == 'task'){
+        if(!data[i].data){
+          data[i].data = {};
+        }
+        data[i].data.pattern = '/'+data[i].pattern;
+        data[i].data.title = data[i].title;
+        data[i].data.point = data[i].point;
+      }
+      if(data[i].type == 'input'){
+        if(!data[i].data){
+          data[i].data = {};
+        }
+        data[i].type = 'inputCustom';
+      }
+      if(data[i].type == 'output'){
+        data[i].type = 'outputCustom';
+      }
+      if(data[i].hasOwnProperty('sourcePosition')){
+        data[i].sourcePosition = LineType[data[i].sourcePosition];
+      }
+      if(data[i].hasOwnProperty('targetPosition')){
+        data[i].targetPosition = LineType[data[i].targetPosition];
+      }
+      if(!data[i].hasOwnProperty('type')){
+        data[i].type = '';
+        if(data[i].source){
+          let source = data[i].source
+          data[i].source = `${source.split('.')[0]}`
+          data[i].sourceHandle = `${source.split('.')[1]}.source`
+        }
+        if(data[i].target){
+          let target = data[i].target
+          data[i].target = `${target.split('.')[0]}`
+          data[i].targetHandle = `${target.split('.')[1]}.target`
+        }
+        data[i].id = `${data[i].source}-${data[i].target}`;
+      }else{
+        data[i].data.toolbarPosition = Position.Right
+        console.log(data[i],'data[i]')
+      }
+      if(data[i].hasOwnProperty('markerEnd')){
+        data[i].markerEnd = LineType[data[i].markerEnd];
+      }
+      if(data[i].data && data[i].data.hasOwnProperty('left')){
+        data[i].data.position_left = data[i].data.left;
+      }
+      if(data[i].data && data[i].data.hasOwnProperty('right')){
+        data[i].data.position_right = data[i].data.right;
+      }
+    }
+    elements.value = data
+    onConnect((params) => addEdges(params))
+  })
+}
+
 document.oncontextmenu = function(e){
 	return false;
 }
 
+function saveData(){
+  loading.value = true
+  const data = {
+    flow:jsCookie.get('flowId'),
+    nodes: saveFlowData(elements.value)
+  }
+  func_flow_save(data).then(res=>{
+    loading.value = false
+    ElMessage({
+      message: '流程修改成功',
+      type: 'success',
+    })
+  })
+}
+
 </script>
 <template>
-  <div id="flowEdit-component">
+  <div id="flowEdit-component" v-loading="loading">
+    <div class="flowEdit-component-btns">
+      <el-button type="success" @click="saveData">保存</el-button>
+    </div>
     <VueFlow
       v-model="elements"
       class="basicflow"
@@ -59,6 +176,10 @@ document.oncontextmenu = function(e){
       :max-zoom="4"
       @node-click="nodeClick"
       @node-context-menu="contextClick"
+      @connect="onConnects"
+      @connect-start="onConnectStart"
+      @connect-end="onConnectEnd"
+      fit-view-on-init
     >
       <Background pattern-color="#aaa" gap="8" />
 
@@ -81,7 +202,7 @@ document.oncontextmenu = function(e){
         <div class="node-text">
           {{ data.text }}
         </div>
-        <inputNode :sourcePosition="sourcePosition" :data="data"/>
+        <inputNode :sourcePosition="sourcePosition" :data="data" />
       </template>
 
       <!-- 输出节点 -->
@@ -91,6 +212,16 @@ document.oncontextmenu = function(e){
         </div>
         <outputNode :sourcePosition="sourcePosition" :data="data"/>
       </template>
+
+      <template #connection-line="{ sourceX, sourceY, targetX, targetY }">
+        <CustomConnectionLine :source-x="sourceX" :source-y="sourceY" :target-x="targetX" :target-y="targetY" />
+      </template>
+
+      <template #node-toolbar="nodeProps">
+        {{ nodeProps }}
+        <ToolbarNode :data="nodeProps.data" :label="nodeProps.label" />
+      </template>
+
       <MiniMap />
 
       <Controls />
@@ -110,6 +241,13 @@ document.oncontextmenu = function(e){
     .vue-flow__minimap {
       transform: scale(75%);
       transform-origin: bottom right;
+    }
+
+    .flowEdit-component-btns{
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 999;
     }
     
     .node-text{

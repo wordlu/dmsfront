@@ -2,6 +2,7 @@
 import { ref , getCurrentInstance } from 'vue'
 import { Search } from '@element-plus/icons-vue'
 import nodeBox from './nodes/index.vue'
+import jsCookie from 'js-cookie';
 const { proxy } = getCurrentInstance()
 const search = ref('')
 const scripts = ref()
@@ -11,8 +12,7 @@ const handleChange = (val) => {
 }
 
 const getScript = () =>{
-  proxy.$api['findAll']('scripts', { sort:'-created' , "filter[created][min]":'2000-01-01 00:00:00' }).then(res=>{
-    console.log(res,'res')
+  proxy.$api['findAll']('scripts', { sort:'-created' , "filter[created][min]":'2000-01-01 00:00:00' , project: jsCookie.get('projectId')}).then(res=>{
     scripts.value = res.data
   })
 }

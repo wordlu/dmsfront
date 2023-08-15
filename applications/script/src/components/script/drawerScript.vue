@@ -147,7 +147,7 @@ export default {
       addTagsInnerVisible:false,
       addConnectorInnerVisible:false,
       iconsall:[],
-      showFilterContent:false,
+      showFilterContent:false
     };
   },
   watch:{

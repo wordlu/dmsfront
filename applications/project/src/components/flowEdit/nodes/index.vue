@@ -1,5 +1,6 @@
 <script setup>
 import { ref } from 'vue'
+
 const props = defineProps({
   type:{
     type:String
@@ -11,6 +12,7 @@ const props = defineProps({
     type:Object
   }
 })
+
 const enums = ref({
   input:'inputCustom',
   output:'outputCustom',
@@ -27,7 +29,6 @@ function onDragStart(event, nodeType) {
     event.dataTransfer.effectAllowed = 'move'
   }
 }
-
 </script>
 <template>
   <div :class="`node-box node-box-${nodeType}`">

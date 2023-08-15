@@ -7,7 +7,6 @@ const props = defineProps({
 })
 
 watch(()=>props.openMenu,(newValue)=>{
-  console.log(newValue,'newValue')
   let box = document.getElementById('flowEdit-menu');
   box.style.left = newValue.offsetX + 'px';
   box.style.top = newValue.offsetY + 'px';

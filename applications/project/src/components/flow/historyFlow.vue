@@ -80,9 +80,7 @@ function getFlowAdapter(){
       if(data[i].type == 'output'){
         data[i].type = 'outputCustom'
       }
-      // data[i].style = {}
-      // data[i].style.stroke = 'red'
-      // style: { stroke: 'red' }
+
       if(data[i].hasOwnProperty('sourcePosition')){
         data[i].sourcePosition = LineType[data[i].sourcePosition]
       }
@@ -111,7 +109,6 @@ function getFlowAdapter(){
 }
 
 function nodeClick({connectedEdges,event,node}) {
-  console.log(elements,'elements')
   click_node.value = node.id;
   for(let key in nodes_info.value){
     if(key == node.id){

@@ -375,6 +375,7 @@ export default {
         this.projectInfo = res.attributes
         this.flowId = res.relationships.flow.data.id
         jsCookie.set('flowId', res.relationships.flow.data.id)
+        jsCookie.set('customflow', res.attributes.customflow)
       })
     },
     getDataSet() {

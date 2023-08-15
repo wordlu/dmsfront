@@ -1,20 +1,20 @@
 <script setup>
 import flowEdit from '@/components/flowEdit/flowEdit.vue'
 import flowToolbar from '@/components/flowEdit/toolbar.vue'
-
 import { useVueFlow } from '@vue-flow/core'
-import { nextTick, watch } from 'vue'
+import { nextTick, watch , getCurrentInstance } from 'vue'
+import { createNode } from '@/components/flowEdit/model/createNode'
+const { proxy } = getCurrentInstance()
 
 let id = 0
-function getId() {
-  return `dndnode_${id++}`
+function getId(nodeInfo) {
+  return `${nodeInfo.id}`
 }
 
 const { findNode, onConnect, addEdges, addNodes, project, vueFlowRef } = useVueFlow()
 
 function onDragOver(event) {
   event.preventDefault()
-
   if (event.dataTransfer) {
     event.dataTransfer.dropEffect = 'move'
   }
@@ -22,29 +22,24 @@ function onDragOver(event) {
 
 onConnect((params) => addEdges(params))
 
-function onDrop(event) {
+async function onDrop(event) {
+  console.log(JSON.parse(event.dataTransfer?.getData('application/vueflow')),'123456')
   const { nodeType , nodeText , data } = JSON.parse(event.dataTransfer?.getData('application/vueflow'))
   const { left, top } = vueFlowRef.value.getBoundingClientRect()
   const position = project({
     x: event.clientX - left,
     y: event.clientY - top,
   })
-
-  let props;
   
-  if(nodeType == 'task'){
-    props = data
-  }else{
-    props = {
-      text: nodeText + id
-    }
-  }
-
+  const nodeInfo = await createNode(nodeType,nodeText,id,position,data,proxy.$api)
   const newNode = {
-    id: getId(),
+    id: getId(nodeInfo),
     type:nodeType,
     position,
-    data:props
+    data:nodeInfo,
+    script:nodeInfo.script,
+    point:nodeInfo.point,
+    name:data.name
   }
 
   addNodes([newNode])

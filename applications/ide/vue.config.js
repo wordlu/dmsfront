@@ -1,9 +1,7 @@
 const path = require('path')
 
 module.exports = {
-    devServer:{
-        port:8100
-    },
+    publicPath: `/idepath`,
     chainWebpack: (config) => {
         // config.output.filename("[name].[hash:8].js");
         // const types = ["vue-modules", "vue", "normal-modules", "normal"];
@@ -33,5 +31,3 @@ module.exports = {
         disableHostCheck: true
     }
 }
-
-
