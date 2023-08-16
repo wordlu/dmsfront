@@ -8,7 +8,7 @@ import $dailyReport from '@/jsonapi/dailyReport'
 import $systemApi from '@/jsonapi/system'
 import $dmsApi from '@/jsonapi/dms'
 import Layout1 from '@/layout'
-import Layout2 from '@/layouts/layout2'
+import Layout2 from '@/layouts/layout3'
 import i18n from '@/lang'
 import Vue from 'vue'
 import { error } from 'jquery';
