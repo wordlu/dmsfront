@@ -4,7 +4,7 @@
     <div class="header">
       <div class="title">
         <div class="Grey-Background-box">
-          <img src="/icon/default/算法首页小图标.svg" style="width: 40px;height: 40px;" alt="">
+          <img src="/icon/default/感知测评app.svg" style="width: 40px;height: 40px;" alt="">
         </div>
         <span>感知算法评测结果</span>
       </div>
