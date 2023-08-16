@@ -1,11 +1,10 @@
 import { QWebChannel } from './qwebchannel.js'
-// console.log(window.qt,'window.qt')
-// new QWebChannel(window.qt.webChannelTransport, function(channel)
-//   {
-//     context = channel.objects.context;
-//   }
-// );
-
+/**
+ * import QWebChannel to connect real-time communication between QT and the web
+ * 
+ * @function init Initialize the QWebChannel and get the Context
+ * @function sendMsg Call the qt method, to send params to qt
+ */
 class qwebMsg {
   init(){
     if (typeof qt != 'undefined')
@@ -13,16 +12,23 @@ class qwebMsg {
       new QWebChannel(qt.webChannelTransport, function(channel)
         {
           window.Context = channel.objects.Context;
+          return window.Context;
         }
       );
     }
     else
     {
       console.error("qt is not defined!!");
+      return false;
     }
   }
-  sendMsg(params){
-    window.Context.ctx_alfred_test(params);
+  /**
+   * 
+   * @param {*} fun 
+   * @param {*} params 
+   */
+  sendMsg(fun,params){
+    window.Context[fun](params);
   }
 }
 
