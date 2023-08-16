@@ -20,9 +20,33 @@
       <div class="chart-area">
         <div class="chart-item ">
           <insightpage :allData="allData.classifyAllData1" />
+          <div class="slider">
+            <el-form-item label="指标:">
+              <el-select v-model="classifyAllData1Config.typeValue" placeholder="指标">
+                <el-option
+                  v-for="item in dimensionOptions"
+                  :key="item.key"
+                  :label="item.value"
+                  :value="item.key">
+                </el-option>
+              </el-select>
+            </el-form-item>
+          </div>
         </div>
         <div class="chart-item ">
           <insightpage :allData="allData.classifyAllData3" />
+          <div class="slider">
+            <el-form-item label="指标:">
+              <el-select v-model="classifyAllData1Config.typeValue" placeholder="指标">
+                <el-option
+                  v-for="item in positionOptions"
+                  :key="item.key"
+                  :label="item.value"
+                  :value="item.key">
+                </el-option>
+              </el-select>
+            </el-form-item>
+          </div>
         </div>
       </div>
       <div class="chart-area">
@@ -392,7 +416,30 @@ export default {
       checkedTypes: ["按分类统计"],
       isIndeterminate: false,
       timeSteps: [1, 10, 30],
-      distanceSteps: [1, 7, 14],
+      distanceSteps: [7, 14],
+      dimensionOptions: [
+        {key:'avg_dimension_error', value: '平均轮廓误差'}, 
+        {key:'ase_x', value: '平均长度误差'},
+        {key:'ase_y', value: '平均宽度误差'},
+        {key:'ase_z', value: '平均高度误差'},
+      ],
+      positionOptions: [
+        {key:'avg_position_error', value: '平均位置误差'}, 
+        {key:'ate_x', value: '平均纵向位置误差'}, 
+        {key:'ate_y', value: '平均横向位置误差'}, 
+        {key:'ate_z', value: '平均垂直位置误差'},
+      ],
+      velocityOptions: [
+        {key:'avg_velocity_error', value: '平均速度误差'}, 
+        {key:'std_velocity_error', value: '速度误差标准差'}, 
+      ],
+      yawOptions: [
+        {key:'avg_yaw_error', value: '平均方向误差'}, 
+        {key:'std_yaw_error', value: '方向误差标准差'},
+      ],
+      classifyAllData1Config: {
+        typeValue: 'avg_dimension_error',
+      },
       timeAllData1Config: {
         stepsValue: 30, //步长
         slider: [0, 30], //slide范围
@@ -1485,6 +1532,12 @@ export default {
       },
       deep: true
     },
+    'classifyAllData1Config.typeValue': {
+      handler(n, o) {
+        this.refreshGetChart('classifyAllData1Config')
+      },
+      deep: true
+    },
   },
   methods: {
     sliderChange(val, type) {
@@ -1522,6 +1575,10 @@ export default {
         this.getDistanceAllData3Data()
       } else if (type === 'distanceAllData4Config') {
         this.getDistanceAllData4Data()
+      } else if (type === 'classifyAllData1Config') {
+        this.getClassifyAllData1Data()
+      } else if (type === 'classifyAllData3Config') {
+        this.getClassifyAllData3Data()
       }
     }, 
     setRunid(paramObject, runid) {
@@ -1531,6 +1588,17 @@ export default {
           paramObject[key].customParams.match[0]['runid'] = runid
         }
       }
+    },
+    getClassifyAllData1Data() {
+      const typeValue = this.classifyAllData1Config.typeValue
+      errorIndicatorParams.classifyAllData1Params.yAxisLabels = [{
+        "column": this.dimensionOptions.filter(it => it.key === typeValue)[0]['value'],
+        "agg": "sum",
+        "key": typeValue
+      }]
+      func_charts_adapter(errorIndicatorParams.classifyAllData1Params).then(res=>{
+        this.allData.classifyAllData1.data = res.data
+      })
     },
     getChart() {
       this.allData.classifyAllData1.activeContent.x = "class_type"

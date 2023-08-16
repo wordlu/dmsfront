@@ -418,9 +418,9 @@ const errorIndicatorParams = {
       "xAxisLabels": ["class_type"],
       "yAxisLabels": [
           {"column": "avg_dimension_error", "agg": "sum","key": "avg_dimension_error"},
-          {"column": "ase_x", "agg": "sum","key": "ase_x"},
-          {"column": "ase_z", "agg": "sum","key": "ase_z"},
-          {"column": "ase_y", "agg": "sum","key": "ase_y"}
+          // {"column": "ase_x", "agg": "sum","key": "ase_x"},
+          // {"column": "ase_z", "agg": "sum","key": "ase_z"},
+          // {"column": "ase_y", "agg": "sum","key": "ase_y"}
           ],
       "customParams": {
           "match": [{"runid": ""}],
