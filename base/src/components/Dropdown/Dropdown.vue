@@ -81,14 +81,14 @@ export default {
           openlevel:false,
           isShow:false
         },
-        {
-          name:"算法感知评测",
-          path:`/project/scriptPEList/`,
-          iconClass:'/icon/default/算法首页小图标.svg',
-          idType:'projectId',
-          openlevel:false,
-          isShow:false
-        },
+        // {
+        //   name:"算法感知评测",
+        //   path:`/project/scriptPEList/`,
+        //   iconClass:'/icon/default/算法首页小图标.svg',
+        //   idType:'projectId',
+        //   openlevel:false,
+        //   isShow:false
+        // },
         //
         // {
         //   name:"场景库",
@@ -104,6 +104,7 @@ export default {
     }
   },
   mounted() {
+    //获取
     $dmsApi.query('applications', { project: this.$route.params.id }).then(res => {
       const data = res.data[0] ? res.data[0]["attributes"] : {}
       if (data.name) {

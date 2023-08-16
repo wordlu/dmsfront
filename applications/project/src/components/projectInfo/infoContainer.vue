@@ -368,8 +368,8 @@ export default {
         this.$router.push(`/project/scriptList/${this.$route.params.id}`)
       } else if (item.label == "连接器") {
         this.$router.push(`/project/connectorList/${this.$route.params.id}`)
-      } else if (item.label == "算法感知评测") {
-        this.$router.push(`/project/scriptPEList/${this.$route.params.id}`)
+      // } else if (item.label == "算法感知评测") {
+      //   this.$router.push(`/project/scriptPEList/${this.$route.params.id}`)
       }
     },
     getprojectInfo(){
