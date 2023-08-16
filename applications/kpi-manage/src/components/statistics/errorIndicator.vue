@@ -87,14 +87,26 @@
         <div class="chart-item ">
           <insightpage :allData="allData.timeAllData1" />
           <div class="slider">
-            <el-select v-model="timeAllData1Config.stepsValue" placeholder="步长">
-              <el-option
-                v-for="item in timeSteps"
-                :key="item"
-                :label="item"
-                :value="item">
-              </el-option>
-            </el-select>
+            <el-form-item label="指标:">
+              <el-select v-model="timeAllData1Config.typeValue" placeholder="指标">
+                <el-option
+                  v-for="item in dimensionOptions"
+                  :key="item.key"
+                  :label="item.value"
+                  :value="item.key">
+                </el-option>
+              </el-select>
+            </el-form-item>
+            <el-form-item label="步长:">
+              <el-select v-model="timeAllData1Config.stepsValue" placeholder="步长">
+                <el-option
+                  v-for="item in timeSteps"
+                  :key="item"
+                  :label="item"
+                  :value="item">
+                </el-option>
+              </el-select>
+            </el-form-item>
             <el-slider
               v-model="timeAllData1Config.slider"
               @change="(val) => sliderChange(val, 'timeAllData1Config')"
@@ -108,14 +120,26 @@
         <div class="chart-item ">
           <insightpage :allData="allData.timeAllData2" />
           <div class="slider">
-            <el-select v-model="timeAllData2Config.stepsValue" placeholder="步长">
-              <el-option
-                v-for="item in timeSteps"
-                :key="item"
-                :label="item"
-                :value="item">
-              </el-option>
-            </el-select>
+            <el-form-item label="指标:">
+              <el-select v-model="timeAllData2Config.typeValue" placeholder="指标">
+                <el-option
+                  v-for="item in positionOptions"
+                  :key="item.key"
+                  :label="item.value"
+                  :value="item.key">
+                </el-option>
+              </el-select>
+            </el-form-item>
+            <el-form-item label="步长:">
+              <el-select v-model="timeAllData2Config.stepsValue" placeholder="步长">
+                <el-option
+                  v-for="item in timeSteps"
+                  :key="item"
+                  :label="item"
+                  :value="item">
+                </el-option>
+              </el-select>
+            </el-form-item>
             <el-slider
               v-model="timeAllData2Config.slider"
               @change="(val) => sliderChange(val, 'timeAllData2Config')"
@@ -131,14 +155,26 @@
         <div class="chart-item ">
           <insightpage :allData="allData.timeAllData3" />
           <div class="slider">
-            <el-select v-model="timeAllData3Config.stepsValue" placeholder="步长">
-              <el-option
-                v-for="item in timeSteps"
-                :key="item"
-                :label="item"
-                :value="item">
-              </el-option>
-            </el-select>
+            <el-form-item label="指标:">
+              <el-select v-model="timeAllData3Config.typeValue" placeholder="指标">
+                <el-option
+                  v-for="item in velocityOptions"
+                  :key="item.key"
+                  :label="item.value"
+                  :value="item.key">
+                </el-option>
+              </el-select>
+            </el-form-item>
+            <el-form-item label="步长:">
+              <el-select v-model="timeAllData3Config.stepsValue" placeholder="步长">
+                <el-option
+                  v-for="item in timeSteps"
+                  :key="item"
+                  :label="item"
+                  :value="item">
+                </el-option>
+              </el-select>
+            </el-form-item>
             <el-slider
               v-model="timeAllData3Config.slider"
               @change="(val) => sliderChange(val, 'timeAllData3Config')"
@@ -152,14 +188,26 @@
         <div class="chart-item ">
           <insightpage :allData="allData.timeAllData4" />
           <div class="slider">
-            <el-select v-model="timeAllData4Config.stepsValue" placeholder="步长">
-              <el-option
-                v-for="item in timeSteps"
-                :key="item"
-                :label="item"
-                :value="item">
-              </el-option>
-            </el-select>
+            <el-form-item label="指标:">
+              <el-select v-model="timeAllData4Config.typeValue" placeholder="指标">
+                <el-option
+                  v-for="item in yawOptions"
+                  :key="item.key"
+                  :label="item.value"
+                  :value="item.key">
+                </el-option>
+              </el-select>
+            </el-form-item>
+            <el-form-item label="步长:">
+              <el-select v-model="timeAllData4Config.stepsValue" placeholder="步长">
+                <el-option
+                  v-for="item in timeSteps"
+                  :key="item"
+                  :label="item"
+                  :value="item">
+                </el-option>
+              </el-select>
+            </el-form-item>
             <el-slider
               v-model="timeAllData4Config.slider"
               @change="(val) => sliderChange(val, 'timeAllData4Config')"
@@ -474,6 +522,7 @@ export default {
         typeValue: 'avg_yaw_error',
       },
       timeAllData1Config: {
+        typeValue: 'avg_dimension_error',
         stepsValue: 30, //步长
         slider: [0, 30], //slide范围
         total: 0, // 数据总数
@@ -481,6 +530,7 @@ export default {
         end: 30, //滑块上一步终点
       },
       timeAllData2Config: {
+        typeValue: 'avg_position_error',
         stepsValue: 10, //步长
         slider: [0, 10], //slide范围
         total: 0, // 数据总数
@@ -488,6 +538,7 @@ export default {
         end: 10, //滑块上一步终点
       },
       timeAllData3Config: {
+        typeValue: 'avg_velocity_error',
         stepsValue: 30, //步长
         slider: [0, 30], //slide范围
         total: 0, // 数据总数
@@ -495,6 +546,7 @@ export default {
         end: 30, //滑块上一步终点
       },
       timeAllData4Config: {
+        typeValue: 'avg_yaw_error',
         stepsValue: 10, //步长
         slider: [0, 10], //slide范围
         total: 0, // 数据总数
@@ -1589,6 +1641,30 @@ export default {
       },
       deep: true
     },
+    'timeAllData1Config.typeValue': {
+      handler(n, o) {
+        this.refreshGetChart('timeAllData1Config')
+      },
+      deep: true
+    },
+    'timeAllData2Config.typeValue': {
+      handler(n, o) {
+        this.refreshGetChart('timeAllData2Config')
+      },
+      deep: true
+    },
+    'timeAllData3Config.typeValue': {
+      handler(n, o) {
+        this.refreshGetChart('timeAllData3Config')
+      },
+      deep: true
+    },
+    'timeAllData4Config.typeValue': {
+      handler(n, o) {
+        this.refreshGetChart('timeAllData4Config')
+      },
+      deep: true
+    },
   },
   methods: {
     sliderChange(val, type) {
@@ -1714,6 +1790,12 @@ export default {
       })
     },
     getTimeAllData1Data() {
+      const typeValue = this.timeAllData1Config.typeValue
+      errorIndicatorParams.timeAllData1Params.yAxisLabels = [{
+        "column": this.dimensionOptions.filter(it => it.key === typeValue)[0]['value'],
+        "agg": "sum",
+        "key": typeValue
+      }]
       errorIndicatorParams.timeAllData1Params.customParams.paging.limit = this.timeAllData1Config.stepsValue
       errorIndicatorParams.timeAllData1Params.customParams.paging.offset = this.timeAllData1Config.slider[0]
       func_charts_adapter(errorIndicatorParams.timeAllData1Params).then(res=>{
@@ -1721,6 +1803,12 @@ export default {
       })
     },
     getTimeAllData2Data() {
+      const typeValue = this.timeAllData2Config.typeValue
+      errorIndicatorParams.timeAllData2Params.yAxisLabels = [{
+        "column": this.positionOptions.filter(it => it.key === typeValue)[0]['value'],
+        "agg": "sum",
+        "key": typeValue
+      }]
       errorIndicatorParams.timeAllData2Params.customParams.paging.limit = this.timeAllData2Config.stepsValue
       errorIndicatorParams.timeAllData2Params.customParams.paging.offset = this.timeAllData2Config.slider[0]
       func_charts_adapter(errorIndicatorParams.timeAllData2Params).then(res=>{
@@ -1728,6 +1816,12 @@ export default {
       })
     },
     getTimeAllData3Data() {
+      const typeValue = this.timeAllData3Config.typeValue
+      errorIndicatorParams.timeAllData3Params.yAxisLabels = [{
+        "column": this.velocityOptions.filter(it => it.key === typeValue)[0]['value'],
+        "agg": "sum",
+        "key": typeValue
+      }]
       errorIndicatorParams.timeAllData3Params.customParams.paging.limit = this.timeAllData3Config.stepsValue
       errorIndicatorParams.timeAllData3Params.customParams.paging.offset = this.timeAllData3Config.slider[0]
       func_charts_adapter(errorIndicatorParams.timeAllData3Params).then(res=>{
@@ -1735,6 +1829,12 @@ export default {
       })
     },
     getTimeAllData4Data() {
+      const typeValue = this.timeAllData4Config.typeValue
+      errorIndicatorParams.timeAllData4Params.yAxisLabels = [{
+        "column": this.yawOptions.filter(it => it.key === typeValue)[0]['value'],
+        "agg": "sum",
+        "key": typeValue
+      }]
       errorIndicatorParams.timeAllData4Params.customParams.paging.limit = this.timeAllData4Config.stepsValue
       errorIndicatorParams.timeAllData4Params.customParams.paging.offset = this.timeAllData4Config.slider[0]
       func_charts_adapter(errorIndicatorParams.timeAllData4Params).then(res=>{

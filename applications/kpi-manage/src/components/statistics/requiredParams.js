@@ -484,15 +484,16 @@ const errorIndicatorParams = {
           "count": "total",
       }
   },
+  // 按时间分段统计轮廓误差
   timeAllData1Params: {
       "dataSource": {"db_type": "mongo", "table_name": "kpi_ts_matrix"},
       "chartsType": "normal_chart",
       "xAxisLabels": ["frame_id"],
       "yAxisLabels": [
           {"column": "avg_dimension_error", "agg": "sum","key": "avg_dimension_error"},
-          {"column": "ase_x", "agg": "sum","key": "ase_x"},
-          {"column": "ase_z", "agg": "sum","key": "ase_z"},
-          {"column": "ase_y", "agg": "sum","key": "ase_y"}
+          // {"column": "ase_x", "agg": "sum","key": "ase_x"},
+          // {"column": "ase_z", "agg": "sum","key": "ase_z"},
+          // {"column": "ase_y", "agg": "sum","key": "ase_y"}
           ],
       "customParams": {
           "match": [{"runid": ""}],
@@ -519,15 +520,16 @@ const errorIndicatorParams = {
           "count": "total",
       }
   },
+  // 按时间分段统计位置误差
   timeAllData2Params: {
       "dataSource": {"db_type": "mongo", "table_name": "kpi_ts_matrix"},
       "chartsType": "normal_chart",
       "xAxisLabels": ["frame_id"],
       "yAxisLabels": [
           {"column": "avg_position_error", "agg": "sum","key": "avg_position_error"},
-          {"column": "ate_x", "agg": "sum","key": "ate_x"},
-          {"column": "ate_y", "agg": "sum","key": "ate_y"},
-          {"column": "ate_y", "agg": "sum","key": "ate_y"}
+          // {"column": "ate_x", "agg": "sum","key": "ate_x"},
+          // {"column": "ate_y", "agg": "sum","key": "ate_y"},
+          // {"column": "ate_y", "agg": "sum","key": "ate_y"}
           ],
       "customParams": {
           "match": [{"runid": ""}],
@@ -552,13 +554,14 @@ const errorIndicatorParams = {
           "count": "total",
       }
   },
+  // 按时间分段统计速度误差
   timeAllData3Params: {
       "dataSource": {"db_type": "mongo", "table_name": "kpi_ts_matrix"},
       "chartsType": "normal_chart",
       "xAxisLabels": ["frame_id"],
       "yAxisLabels": [
           {"column": "avg_velocity_error", "agg": "sum","key": "avg_velocity_error"},
-          {"column": "std_velocity_error", "agg": "sum","key": "std_velocity_error"}
+          // {"column": "std_velocity_error", "agg": "sum","key": "std_velocity_error"}
           ],
       "customParams": {
           "match": [{"runid": ""}],
@@ -583,13 +586,14 @@ const errorIndicatorParams = {
           "count": "total",
       }
   },
+  // 按时间分段统计方向误差
   timeAllData4Params: {
       "dataSource": {"db_type": "mongo", "table_name": "kpi_ts_matrix"},
       "chartsType": "normal_chart",
       "xAxisLabels": ["frame_id"],
       "yAxisLabels": [
           {"column": "avg_yaw_error", "agg": "sum","key": "avg_yaw_error"},
-          {"column": "std_yaw_error", "agg": "sum","key": "std_yaw_error"}
+          // {"column": "std_yaw_error", "agg": "sum","key": "std_yaw_error"}
           ],
       "customParams": {
           "match": [{"runid": ""}],
