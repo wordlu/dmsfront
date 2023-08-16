@@ -31,7 +31,7 @@
           clearable
           v-model="search.input">
         </el-input>
-        <div class="vertical"></div>
+        <div v-if="activeIndex =='single'" class="vertical"></div>
       </div>
       <!-- 筛选按钮 -->
       <filterTagsVue 
