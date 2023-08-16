@@ -20,9 +20,33 @@
       <div class="chart-area">
         <div class="chart-item " ref="chartItem">
           <insightpage :allData="allData.classifyAllData1" />
+          <div class="slider">
+            <el-form-item label="指标:">
+              <el-select v-model="classifyAllData1Config.typeValue" placeholder="指标">
+                <el-option
+                  v-for="item in tpfpfnOptions"
+                  :key="item.key"
+                  :label="item.value"
+                  :value="item.key">
+                </el-option>
+              </el-select>
+            </el-form-item>
+          </div>
         </div>
         <div class="chart-item ">
           <insightpage :allData="allData.classifyAllData3" />
+          <div class="slider">
+            <el-form-item label="指标:">
+              <el-select v-model="classifyAllData3Config.typeValue" placeholder="指标">
+                <el-option
+                  v-for="item in marcoOptions"
+                  :key="item.key"
+                  :label="item.value"
+                  :value="item.key">
+                </el-option>
+              </el-select>
+            </el-form-item>
+          </div>
         </div>
       </div>
       <div class="chart-area">
@@ -44,14 +68,26 @@
         <div class="chart-item" ref="chartItem">
           <insightpage :allData="allData.timeAllData1" />
           <div class="slider">
-            <el-select v-model="timeAllData1Config.stepsValue" placeholder="步长">
-              <el-option
-                v-for="item in timeSteps"
-                :key="item"
-                :label="item"
-                :value="item">
-              </el-option>
-            </el-select>
+            <el-form-item label="指标:">
+              <el-select v-model="timeAllData1Config.typeValue" placeholder="指标">
+                <el-option
+                  v-for="item in tpfpfnOptions"
+                  :key="item.key"
+                  :label="item.value"
+                  :value="item.key">
+                </el-option>
+              </el-select>
+            </el-form-item>
+            <el-form-item label="步长:">
+              <el-select v-model="timeAllData1Config.stepsValue" placeholder="步长">
+                <el-option
+                  v-for="item in timeSteps"
+                  :key="item"
+                  :label="item"
+                  :value="item">
+                </el-option>
+              </el-select>
+            </el-form-item>
             <el-slider
               v-model="timeAllData1Config.slider"
               @change="(val) => sliderChange(val, 'timeAllData1Config')"
@@ -65,14 +101,26 @@
         <div class="chart-item ">
           <insightpage :allData="allData.timeAllData2" />
           <div class="slider">
-            <el-select v-model="timeAllData2Config.stepsValue" placeholder="步长">
-              <el-option
-                v-for="item in timeSteps"
-                :key="item"
-                :label="item"
-                :value="item">
-              </el-option>
-            </el-select>
+            <el-form-item label="指标:">
+              <el-select v-model="timeAllData2Config.typeValue" placeholder="指标">
+                <el-option
+                  v-for="item in marcoOptions"
+                  :key="item.key"
+                  :label="item.value"
+                  :value="item.key">
+                </el-option>
+              </el-select>
+            </el-form-item>
+            <el-form-item label="步长:">
+              <el-select v-model="timeAllData2Config.stepsValue" placeholder="步长">
+                <el-option
+                  v-for="item in timeSteps"
+                  :key="item"
+                  :label="item"
+                  :value="item">
+                </el-option>
+              </el-select>
+            </el-form-item>
             <el-slider
               v-model="timeAllData2Config.slider"
               @change="(val) => sliderChange(val, 'timeAllData2Config')"
@@ -98,43 +146,67 @@
         <div class="chart-item ">
           <insightpage :allData="allData.distanceAllData1" />
           <div class="slider">
-            <el-select v-model="distanceAllData1Config.stepsValue" placeholder="步长">
-              <el-option
-                v-for="item in distanceSteps"
-                :key="item"
-                :label="item"
-                :value="item">
-              </el-option>
-            </el-select>
-            <el-slider
+            <el-form-item label="指标:">
+              <el-select v-model="distanceAllData1Config.typeValue" placeholder="指标">
+                <el-option
+                  v-for="item in tpfpfnOptions"
+                  :key="item.key"
+                  :label="item.value"
+                  :value="item.key">
+                </el-option>
+              </el-select>
+            </el-form-item>
+            <el-form-item label="步长:">
+              <el-select v-model="distanceAllData1Config.stepsValue" placeholder="步长">
+                <el-option
+                  v-for="item in distanceSteps"
+                  :key="item"
+                  :label="item"
+                  :value="item">
+                </el-option>
+              </el-select>
+            </el-form-item>
+            <!-- <el-slider
               v-model="distanceAllData1Config.slider"
               @change="(val) => sliderChange(val, 'distanceAllData1Config')"
               range
               :step="1"
               :min="0"
               :max="distanceAllData1Config.total">
-            </el-slider>
+            </el-slider> -->
           </div>
         </div>
         <div class="chart-item ">
           <insightpage :allData="allData.distanceAllData2" />
           <div class="slider">
-            <el-select v-model="distanceAllData2Config.stepsValue" placeholder="步长">
-              <el-option
-                v-for="item in distanceSteps"
-                :key="item"
-                :label="item"
-                :value="item">
-              </el-option>
-            </el-select>
-            <el-slider
+            <el-form-item label="指标:">
+              <el-select v-model="distanceAllData2Config.typeValue" placeholder="指标">
+                <el-option
+                  v-for="item in marcoOptions"
+                  :key="item.key"
+                  :label="item.value"
+                  :value="item.key">
+                </el-option>
+              </el-select>
+            </el-form-item>
+            <el-form-item label="步长:">
+              <el-select v-model="distanceAllData2Config.stepsValue" placeholder="步长">
+                <el-option
+                  v-for="item in distanceSteps"
+                  :key="item"
+                  :label="item"
+                  :value="item">
+                </el-option>
+              </el-select>
+            </el-form-item>
+            <!-- <el-slider
               v-model="distanceAllData2Config.slider"
               @change="(val) => sliderChange(val, 'distanceAllData2Config')"
               range
               :step="1"
               :min="0"
               :max="distanceAllData2Config.total">
-            </el-slider>
+            </el-slider> -->
           </div>
         </div>
       </div>
@@ -323,8 +395,23 @@ export default {
       checkedTypes: ["按分类统计"],
       isIndeterminate: false,
       timeSteps: [1, 10, 30],
-      distanceSteps: [1, 7, 14],
+      distanceSteps: [7, 14],
+      tpfpfnOptions: [{key:'tp', value: '正确识别'}, {key:'fp', value: '多识别'},{key:'fn', value: '漏识别'}],
+      marcoOptions: [
+        {key:'recall', value: '召回率'}, 
+        {key:'precision', value: '准确率'}, 
+        {key:'macro_p', value: '宏精度'}, 
+        {key:'macro_r', value: '宏召回'}, 
+        {key:'macro_f1', value: '宏平衡分数'},
+      ],
+      classifyAllData1Config: {
+        typeValue: 'tp',
+      },
+      classifyAllData3Config: {
+        typeValue: 'recall',
+      },
       timeAllData1Config: {
+        typeValue: 'tp',
         stepsValue: 30, //步长
         slider: [0, 30], //slide范围
         total: 0, // 数据总数
@@ -332,6 +419,7 @@ export default {
         end: 30, //滑块上一步终点
       },
       timeAllData2Config: {
+        typeValue: 'recall',
         stepsValue: 10, //步长
         slider: [0, 10], //slide范围
         total: 0, // 数据总数
@@ -339,6 +427,7 @@ export default {
         end: 10, //滑块上一步终点
       },
       distanceAllData1Config: {
+        typeValue: 'tp',
         stepsValue: 7, //步长
         slider: [0, 7], //slide范围
         total: 0, // 数据总数
@@ -346,6 +435,7 @@ export default {
         end: 7, //滑块上一步终点
       },
       distanceAllData2Config: {
+        typeValue: 'recall',
         stepsValue: 7, //步长
         slider: [0, 7], //slide范围
         total: 0, // 数据总数
@@ -1361,6 +1451,18 @@ export default {
       },
       deep: true
     },
+    'classifyAllData1Config.typeValue': {
+      handler(n, o) {
+        this.refreshGetChart('classifyAllData1Config')
+      },
+      deep: true
+    },
+    'classifyAllData3Config.typeValue':{
+      handler(n, o) {
+        this.refreshGetChart('classifyAllData3Config')
+      },
+      deep: true
+    }
   },
   mounted() {
   },
@@ -1392,6 +1494,10 @@ export default {
         this.getDistanceAllData1Data()
       } else if (type === 'distanceAllData2Config') {
         this.getDistanceAllData2Data()
+      } else if (type === 'classifyAllData1Config') {
+        this.getClassifyAllData1Data()
+      } else if (type === 'classifyAllData3Config') {
+        this.getClassifyAllData3Data()
       }
     }, 
     setRunid(paramObject, runid) {
@@ -1401,6 +1507,28 @@ export default {
           paramObject[key].customParams.match[0]['runid'] = runid
         }
       }
+    },
+    getClassifyAllData3Data() {
+      const typeValue = this.classifyAllData3Config.typeValue
+      classifyParams.classifyAllData3Params.yAxisLabels = [{
+        "column": this.marcoOptions.filter(it => it.key === typeValue)[0]['value'],
+        "agg": "sum",
+        "key": typeValue
+      }]
+      func_charts_adapter(classifyParams.classifyAllData3Params).then(res=>{
+        this.allData.classifyAllData3.data = res.data
+      })
+    },
+    getClassifyAllData1Data() {
+      const typeValue = this.classifyAllData1Config.typeValue
+      classifyParams.classifyAllData1Params.yAxisLabels = [{
+        "column": this.tpfpfnOptions.filter(it => it.key === typeValue)[0]['value'],
+        "agg": "sum",
+        "key": typeValue
+      }]
+      func_charts_adapter(classifyParams.classifyAllData1Params).then(res=>{
+        this.allData.classifyAllData1.data = res.data
+      })
     },
     getChart() {
       this.allData.classifyAllData1.activeContent.x = "class_type"
@@ -1429,6 +1557,12 @@ export default {
       })
     },
     getTimeAllData1Data() {
+      const typeValue = this.timeAllData1Config.typeValue
+      classifyParams.timeAllData1Params.yAxisLabels = [{
+        "column": this.tpfpfnOptions.filter(it => it.key === typeValue)[0]['value'],
+        "agg": "sum",
+        "key": typeValue
+      }]
       classifyParams.timeAllData1Params.customParams.paging.limit = this.timeAllData1Config.stepsValue
       classifyParams.timeAllData1Params.customParams.paging.offset = this.timeAllData1Config.slider[0]
       func_charts_adapter(classifyParams.timeAllData1Params).then(res=>{
@@ -1443,7 +1577,7 @@ export default {
       })
     },
     getTimeChart() {
-      this.allData.timeAllData1.activeContent.x = "obj_frame_index"
+      this.allData.timeAllData1.activeContent.x = "frame_id"
       this.allData.timeAllData1.activeContent.y = "match_tp_sum"
       classifyParams.timeAllData1Params.customParams.paging.limit = this.timeAllData1Config.stepsValue
       func_charts_adapter(classifyParams.timeAllData1Params).then(res=>{
@@ -1552,6 +1686,11 @@ export default {
 
     .check-type {
       display: flex;
+      position: absolute;
+      background: #fff;
+      z-index: 2;
+      width: 100%;
+      height: 50px;
 
       .el-checkbox__input.is-indeterminate .el-checkbox__inner {
         background-color: #FF7900 !important;
@@ -1590,7 +1729,7 @@ export default {
     .chart-content {
       display: flex;
       flex-direction: column;
-      margin-top: 24px;
+      margin-top: 54px;
     }
 
     .chart-area {
@@ -1611,7 +1750,7 @@ export default {
           top: 75px;
 
           .el-select {
-            width: 100px;
+            width: 120px;
             margin-right: 20px;
           }
 

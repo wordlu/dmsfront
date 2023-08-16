@@ -58,18 +58,21 @@ const classifyParams = {
     "chartsType": "normal_chart",
     "xAxisLabels": ["class_type"],
     "yAxisLabels": [{
-      "column": "fn",
+      "column": "漏识别",
       "agg": "sum",
       "key": "fn"
-    }, {
-      "column": "fp",
-      "agg": "sum",
-      "key": "fp"
-    }, {
-      "column": "tp",
-      "agg": "sum",
-      "key": "tp"
-    }],
+    }, 
+    // {
+    //   "column": "多识别",
+    //   "agg": "sum",
+    //   "key": "fp"
+    // },
+    // {
+    //   "column": "正确识别",
+    //   "agg": "sum",
+    //   "key": "tp"
+    // }
+  ],
     "customParams": {
       "match": [{
         "runid": ""
@@ -105,23 +108,25 @@ const classifyParams = {
       "column": "recall",
       "agg": "sum",
       "key": "recall"
-    }, {
-      "column": "precision",
-      "agg": "sum",
-      "key": "precision"
-    }, {
-      "column": "macro_p",
-      "agg": "sum",
-      "key": "macro_p"
-    }, {
-      "column": "macro_r",
-      "agg": "sum",
-      "key": "macro_r"
-    }, {
-      "column": "macro_f1",
-      "agg": "sum",
-      "key": "macro_f1"
-    }],
+    }, 
+    // {
+    //   "column": "precision",
+    //   "agg": "sum",
+    //   "key": "precision"
+    // }, {
+    //   "column": "macro_p",
+    //   "agg": "sum",
+    //   "key": "macro_p"
+    // }, {
+    //   "column": "macro_r",
+    //   "agg": "sum",
+    //   "key": "macro_r"
+    // }, {
+    //   "column": "macro_f1",
+    //   "agg": "sum",
+    //   "key": "macro_f1"
+    // }
+  ],
     "customParams": {
       "match": [{
         "runid": ""
@@ -207,49 +212,67 @@ const classifyParams = {
     }
   },
   timeAllData1Params: {
-    "dataSource": {"db_type": "mongo", "table_name": "kpi_matching_df"},
-    "chartsType": "normal_chart",
-    "xAxisLabels": ["obj_frame_index"],
-    "yAxisLabels": [{"column": "match_tp_sum", "agg": "sum","key": "match_tp"}, {"column": "match_fp_sum", "agg": "sum","key": "match_fp"}, {"column": "match_fn_sum", "agg": "sum","key": "match_fn"}],
-    "customParams": {
-        "match": [{"runid": ""}],
-        "sort": {"obj_frame_index":1},
-        "paging": {
-          "limit": 0,
-          "offset": 0
-        },
-        "project": {
-            "match_tp": {
-                "$cond": {
-                    "if": {
-                        "$eq": ["$match", "tp"]
-                    },
-                    "then": 1,
-                    "else": 0
-                }
-            },
-            "match_fp": {
-                "$cond": {
-                    "if": {
-                        "$eq": ["$match", "fp"]
-                    },
-                    "then": 1,
-                    "else": 0
-                }
-            },
-            "match_fn": {
-                "$cond": {
-                    "if": {
-                        "$eq": ["$match", "fn"]
-                    },
-                    "then": 1,
-                    "else": 0
-                }
-            },
-            "obj_frame_index": 1
-        }
-    }
+      "dataSource": {"db_type": "mongo", "table_name": "kpi_ts_matrix"},
+      "chartsType": "normal_chart",
+      "xAxisLabels": ["frame_id"],
+      "yAxisLabels": [
+          // {"column": "tp", "agg": "sum","key": "tp"},
+          //{"column": "fp", "agg": "sum","key": "fp"},
+          {"column": "fn", "agg": "sum","key": "fn"}
+      ],
+      "customParams": {
+          "match": [{"runid": ""}],
+          "sort": {"frame_id":1},
+          "paging": {
+              "limit": 10,
+              "offset": 0
+          }
+      }
   },
+  // {
+  //   "dataSource": {"db_type": "mongo", "table_name": "kpi_matching_df"},
+  //   "chartsType": "normal_chart",
+  //   "xAxisLabels": ["obj_frame_index"],
+  //   "yAxisLabels": [{"column": "match_tp_sum", "agg": "sum","key": "match_tp"}, {"column": "match_fp_sum", "agg": "sum","key": "match_fp"}, {"column": "match_fn_sum", "agg": "sum","key": "match_fn"}],
+  //   "customParams": {
+  //       "match": [{"runid": ""}],
+  //       "sort": {"obj_frame_index":1},
+  //       "paging": {
+  //         "limit": 0,
+  //         "offset": 0
+  //       },
+  //       "project": {
+  //           "match_tp": {
+  //               "$cond": {
+  //                   "if": {
+  //                       "$eq": ["$match", "tp"]
+  //                   },
+  //                   "then": 1,
+  //                   "else": 0
+  //               }
+  //           },
+  //           "match_fp": {
+  //               "$cond": {
+  //                   "if": {
+  //                       "$eq": ["$match", "fp"]
+  //                   },
+  //                   "then": 1,
+  //                   "else": 0
+  //               }
+  //           },
+  //           "match_fn": {
+  //               "$cond": {
+  //                   "if": {
+  //                       "$eq": ["$match", "fn"]
+  //                   },
+  //                   "then": 1,
+  //                   "else": 0
+  //               }
+  //           },
+  //           "obj_frame_index": 1
+  //       }
+  //   }
+  // },
   timeAllData2TotalParams: {
     "dataSource": {"db_type": "mongo", "table_name": "kpi_ts_matrix"},
     "chartsType": "count_chart",

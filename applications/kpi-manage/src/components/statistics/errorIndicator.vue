@@ -1782,7 +1782,7 @@ export default {
     .chart-content {
       display: flex;
       flex-direction: column;
-      margin-top: 24px;
+      margin-top: 54px;
     }
 
     .chart-area {
