@@ -58,7 +58,7 @@
               <el-button type="text" size="small" icon="el-icon-more"></el-button>
             </span>
             <el-dropdown-menu slot="dropdown">
-              <el-dropdown-item  v-if="scope.row.attributes?.output" command="KPI" icon="el-icon-more"><a target="_blank" :href="`/api/func_alt_kpi_download?dataset_id=${scope.row.attributes?.output?scope.row.attributes?.output.id:''}&file_type=csv`">下载KPI结果</a></el-dropdown-item>
+              <el-dropdown-item  v-if="((scope.row.attributes?.output)&&(activeIndex =='single'))" command="KPI" icon="el-icon-more"><a target="_blank" :href="`/api/func_alt_kpi_download?dataset_id=${scope.row.attributes?.output?scope.row.attributes?.output.id:''}&file_type=csv`">下载KPI结果</a></el-dropdown-item>
               <el-dropdown-item  v-if="scope.row.attributes?.output" command="KPI" icon="el-icon-more"><a target="_blank" :href="`/api/func_alt_kpi_download?dataset_id=${scope.row.attributes?.output?scope.row.attributes?.output.id:''}&file_type=pdf`">下载PDF报告</a></el-dropdown-item>
             </el-dropdown-menu>
           </el-dropdown>
