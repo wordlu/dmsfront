@@ -626,17 +626,25 @@ const errorIndicatorParams = {
       "xAxisLabels": ["dis_bins"],
       "yAxisLabels": [
           {"column": "avg_dimension_error", "agg": "sum","key": "avg_dimension_error"},
-          {"column": "ase_x", "agg": "sum","key": "ase_x"},
-          {"column": "ase_z", "agg": "sum","key": "ase_z"},
-          {"column": "ase_y", "agg": "sum","key": "ase_y"}
+          // {"column": "ase_x", "agg": "sum","key": "ase_x"},
+          // {"column": "ase_z", "agg": "sum","key": "ase_z"},
+          // {"column": "ase_y", "agg": "sum","key": "ase_y"}
           ],
       "customParams": {
           "match": [{"runid": ""}],
           "sort": {"dis_bins":1},
-          "paging": {
-            "limit": 10,
-            "offset": 0
-          },
+          // "paging": {
+          //   "limit": 10,
+          //   "offset": 0
+          // },
+          "project": {
+            "avg_dimension_error": 1,
+            //"ase_x": 1,
+            //"ase_z": 1,
+            "dis_bins": {
+                "$multiply": [{"$trunc": { "$divide": ["$dis_bins", 7] }}, 7]
+            }
+          }
       }
   },
   distanceAllData2TotalParams: {
@@ -661,17 +669,19 @@ const errorIndicatorParams = {
       "xAxisLabels": ["dis_bins"],
       "yAxisLabels": [
           {"column": "avg_position_error", "agg": "sum","key": "avg_position_error"},
-          {"column": "ate_x", "agg": "sum","key": "ate_x"},
-          {"column": "ate_y", "agg": "sum","key": "ate_y"},
-          {"column": "ate_y", "agg": "sum","key": "ate_y"}
+          // {"column": "ate_x", "agg": "sum","key": "ate_x"},
+          // {"column": "ate_y", "agg": "sum","key": "ate_y"},
+          // {"column": "ate_y", "agg": "sum","key": "ate_y"}
           ],
       "customParams": {
           "match": [{"runid": ""}],
           "sort": {"dis_bins":1},
-          "paging": {
-            "limit": 10,
-            "offset": 0
-          },
+          "project": {
+            "avg_position_error": 1,
+            "dis_bins": {
+                "$multiply": [{"$trunc": { "$divide": ["$dis_bins", 7] }}, 7]
+            }
+          }
       }
   },
   distanceAllData3TotalParams: {
@@ -694,15 +704,17 @@ const errorIndicatorParams = {
       "xAxisLabels": ["dis_bins"],
       "yAxisLabels": [
           {"column": "avg_velocity_error", "agg": "sum","key": "avg_velocity_error"},
-          {"column": "std_velocity_error", "agg": "sum","key": "std_velocity_error"}
+          // {"column": "std_velocity_error", "agg": "sum","key": "std_velocity_error"}
           ],
       "customParams": {
           "match": [{"runid": ""}],
           "sort": {"dis_bins":1},
-          "paging": {
-            "limit": 10,
-            "offset": 0
-          },
+          "project": {
+            "avg_velocity_error": 1,
+            "dis_bins": {
+                "$multiply": [{"$trunc": { "$divide": ["$dis_bins", 7] }}, 7]
+            }
+          }
       }
   },
   distanceAllData4TotalParams: {
@@ -725,15 +737,17 @@ const errorIndicatorParams = {
       "xAxisLabels": ["dis_bins"],
       "yAxisLabels": [
           {"column": "avg_yaw_error", "agg": "sum","key": "avg_yaw_error"},
-          {"column": "std_yaw_error", "agg": "sum","key": "std_yaw_error"}
+          // {"column": "std_yaw_error", "agg": "sum","key": "std_yaw_error"}
           ],
       "customParams": {
           "match": [{"runid": ""}],
           "sort": {"dis_bins":1},
-          "paging": {
-            "limit": 10,
-            "offset": 0
-          },
+          "project": {
+            "avg_yaw_error": 1,
+            "dis_bins": {
+                "$multiply": [{"$trunc": { "$divide": ["$dis_bins", 7] }}, 7]
+            }
+          }
       }
   },
 }
