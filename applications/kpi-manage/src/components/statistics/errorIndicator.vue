@@ -37,7 +37,7 @@
           <insightpage :allData="allData.classifyAllData3" />
           <div class="slider">
             <el-form-item label="指标:">
-              <el-select v-model="classifyAllData1Config.typeValue" placeholder="指标">
+              <el-select v-model="classifyAllData3Config.typeValue" placeholder="指标">
                 <el-option
                   v-for="item in positionOptions"
                   :key="item.key"
@@ -52,9 +52,33 @@
       <div class="chart-area">
         <div class="chart-item ">
           <insightpage :allData="allData.classifyAllData2" />
+          <div class="slider">
+            <el-form-item label="指标:">
+              <el-select v-model="classifyAllData2Config.typeValue" placeholder="指标">
+                <el-option
+                  v-for="item in velocityOptions"
+                  :key="item.key"
+                  :label="item.value"
+                  :value="item.key">
+                </el-option>
+              </el-select>
+            </el-form-item>
+          </div>
         </div>
         <div class="chart-item ">
           <insightpage :allData="allData.classifyAllData4" />
+          <div class="slider">
+            <el-form-item label="指标:">
+              <el-select v-model="classifyAllData4Config.typeValue" placeholder="指标">
+                <el-option
+                  v-for="item in yawOptions"
+                  :key="item.key"
+                  :label="item.value"
+                  :value="item.key">
+                </el-option>
+              </el-select>
+            </el-form-item>
+          </div>
         </div>
       </div>
     </div>
@@ -439,6 +463,15 @@ export default {
       ],
       classifyAllData1Config: {
         typeValue: 'avg_dimension_error',
+      },
+      classifyAllData3Config: {
+        typeValue: 'avg_position_error',
+      },
+      classifyAllData2Config: {
+        typeValue: 'avg_velocity_error',
+      },
+      classifyAllData4Config: {
+        typeValue: 'avg_yaw_error',
       },
       timeAllData1Config: {
         stepsValue: 30, //步长
@@ -1538,6 +1571,24 @@ export default {
       },
       deep: true
     },
+    'classifyAllData2Config.typeValue': {
+      handler(n, o) {
+        this.refreshGetChart('classifyAllData2Config')
+      },
+      deep: true
+    },
+    'classifyAllData3Config.typeValue': {
+      handler(n, o) {
+        this.refreshGetChart('classifyAllData3Config')
+      },
+      deep: true
+    },
+    'classifyAllData4Config.typeValue': {
+      handler(n, o) {
+        this.refreshGetChart('classifyAllData4Config')
+      },
+      deep: true
+    },
   },
   methods: {
     sliderChange(val, type) {
@@ -1579,6 +1630,10 @@ export default {
         this.getClassifyAllData1Data()
       } else if (type === 'classifyAllData3Config') {
         this.getClassifyAllData3Data()
+      }  else if (type === 'classifyAllData2Config') {
+        this.getClassifyAllData2Data()
+      } else if (type === 'classifyAllData4Config') {
+        this.getClassifyAllData4Data()
       }
     }, 
     setRunid(paramObject, runid) {
@@ -1598,6 +1653,39 @@ export default {
       }]
       func_charts_adapter(errorIndicatorParams.classifyAllData1Params).then(res=>{
         this.allData.classifyAllData1.data = res.data
+      })
+    },
+    getClassifyAllData3Data() {
+      const typeValue = this.classifyAllData3Config.typeValue
+      errorIndicatorParams.classifyAllData3Params.yAxisLabels = [{
+        "column": this.positionOptions.filter(it => it.key === typeValue)[0]['value'],
+        "agg": "sum",
+        "key": typeValue
+      }]
+      func_charts_adapter(errorIndicatorParams.classifyAllData3Params).then(res=>{
+        this.allData.classifyAllData3.data = res.data
+      })
+    },
+    getClassifyAllData2Data() {
+      const typeValue = this.classifyAllData2Config.typeValue
+      errorIndicatorParams.classifyAllData2Params.yAxisLabels = [{
+        "column": this.velocityOptions.filter(it => it.key === typeValue)[0]['value'],
+        "agg": "sum",
+        "key": typeValue
+      }]
+      func_charts_adapter(errorIndicatorParams.classifyAllData2Params).then(res=>{
+        this.allData.classifyAllData2.data = res.data
+      })
+    },
+    getClassifyAllData4Data() {
+      const typeValue = this.classifyAllData4Config.typeValue
+      errorIndicatorParams.classifyAllData4Params.yAxisLabels = [{
+        "column": this.yawOptions.filter(it => it.key === typeValue)[0]['value'],
+        "agg": "sum",
+        "key": typeValue
+      }]
+      func_charts_adapter(errorIndicatorParams.classifyAllData4Params).then(res=>{
+        this.allData.classifyAllData4.data = res.data
       })
     },
     getChart() {
