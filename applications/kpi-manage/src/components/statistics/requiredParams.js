@@ -57,21 +57,22 @@ const classifyParams = {
     },
     "chartsType": "normal_chart",
     "xAxisLabels": ["class_type"],
-    "yAxisLabels": [{
-      "column": "漏识别",
-      "agg": "sum",
-      "key": "fn"
-    }, 
-    // {
-    //   "column": "多识别",
-    //   "agg": "sum",
-    //   "key": "fp"
-    // },
-    // {
-    //   "column": "正确识别",
-    //   "agg": "sum",
-    //   "key": "tp"
-    // }
+    "yAxisLabels": [
+      // {
+      // "column": "漏识别",
+      // "agg": "sum",
+      // "key": "fn"
+      // }, 
+      // {
+      //   "column": "多识别",
+      //   "agg": "sum",
+      //   "key": "fp"
+      // },
+      {
+        "column": "正确识别",
+        "agg": "sum",
+        "key": "tp"
+      }
   ],
     "customParams": {
       "match": [{
@@ -216,9 +217,9 @@ const classifyParams = {
       "chartsType": "normal_chart",
       "xAxisLabels": ["frame_id"],
       "yAxisLabels": [
-          // {"column": "tp", "agg": "sum","key": "tp"},
+          {"column": "tp", "agg": "sum","key": "tp"},
           //{"column": "fp", "agg": "sum","key": "fp"},
-          {"column": "fn", "agg": "sum","key": "fn"}
+          // {"column": "fn", "agg": "sum","key": "fn"}
       ],
       "customParams": {
           "match": [{"runid": ""}],
@@ -282,7 +283,8 @@ const classifyParams = {
         {"column": "precision", "agg": "sum","key": "precision"},
         {"column": "marco_r", "agg": "sum","key": "marco_r"},
         {"column": "marco_p", "agg": "sum","key": "marco_p"},
-        {"column": "marco_f1", "agg": "sum","key": "marco_f1"}],
+        {"column": "marco_f1", "agg": "sum","key": "marco_f1"}
+    ],
     "customParams": {
         "match": [{"runid": ""}],
         "sort": {"frame_id":1},
@@ -295,10 +297,11 @@ const classifyParams = {
     "xAxisLabels": ["frame_id"],
     "yAxisLabels": [
         {"column": "recall", "agg": "sum","key": "recall"},
-        {"column": "precision", "agg": "sum","key": "precision"},
-        {"column": "marco_r", "agg": "sum","key": "marco_r"},
-        {"column": "marco_p", "agg": "sum","key": "marco_p"},
-        {"column": "marco_f1", "agg": "sum","key": "marco_f1"}],
+        // {"column": "precision", "agg": "sum","key": "precision"},
+        // {"column": "marco_r", "agg": "sum","key": "marco_r"},
+        // {"column": "marco_p", "agg": "sum","key": "marco_p"},
+        // {"column": "marco_f1", "agg": "sum","key": "marco_f1"}
+      ],
     "customParams": {
         "match": [{"runid": ""}],
         "sort": {"frame_id":1},
@@ -340,16 +343,20 @@ const classifyParams = {
     "xAxisLabels": ["dis_bins"],
     "yAxisLabels": [
         {"column": "tp", "agg": "sum","key": "tp"},
-        {"column": "fp", "agg": "sum","key": "fp"},
-        {"column": "fn", "agg": "sum","key": "fn"}
+        // {"column": "fp", "agg": "sum","key": "fp"},
+        // {"column": "fn", "agg": "sum","key": "fn"}
         ],
     "customParams": {
         "match": [{"runid": ""}],
         "sort": {"dis_bins":1},
-        "paging": {
-          "limit": 10,
-          "offset": 0
-        },
+        "project": {
+          "tp": 1,
+          //"fp": 1,
+          //"fn": 1,
+          "dis_bins": {
+              "$multiply": [{"$trunc": { "$divide": ["$dis_bins", 7] }}, 7]
+          }
+      }
     }
   },
   distanceAllData2TotalParams: {
@@ -374,17 +381,22 @@ const classifyParams = {
     "xAxisLabels": ["dis_bins"],
     "yAxisLabels": [
         {"column": "recall", "agg": "sum","key": "recall"},
-        {"column": "precision", "agg": "sum","key": "precision"},
-        {"column": "marco_r", "agg": "sum","key": "marco_r"},
-        {"column": "marco_p", "agg": "sum","key": "marco_p"},
-        {"column": "marco_f1", "agg": "sum","key": "marco_f1"}],
+        // {"column": "precision", "agg": "sum","key": "precision"},
+        // {"column": "marco_r", "agg": "sum","key": "marco_r"},
+        // {"column": "marco_p", "agg": "sum","key": "marco_p"},
+        // {"column": "marco_f1", "agg": "sum","key": "marco_f1"}
+      ],
     "customParams": {
         "match": [{"runid": ""}],
         "sort": {"dis_bins":1},
-        "paging": {
-          "limit": 10,
-          "offset": 0
-        },
+        "project": {
+          "recall": 1,
+          //"marco_r": 1,
+          //"marco_p": 1,
+          "dis_bins": {
+              "$multiply": [{"$trunc": { "$divide": ["$dis_bins", 7] }}, 7]
+          }
+      }
     }
   },
   distanceAllData3Params: {

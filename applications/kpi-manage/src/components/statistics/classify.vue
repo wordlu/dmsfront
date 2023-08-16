@@ -1433,9 +1433,21 @@ export default {
       },
       deep: true
     },
+    'timeAllData1Config.typeValue': {
+      handler(n, o) {
+        this.refreshGetChart('timeAllData1Config')
+      },
+      deep: true
+    },
     'timeAllData2Config.stepsValue': {
       handler(n, o) {
         this.stepsChange(n, 'timeAllData2Config')
+      },
+      deep: true
+    },
+    'timeAllData2Config.typeValue': {
+      handler(n, o) {
+        this.refreshGetChart('timeAllData2Config')
       },
       deep: true
     },
@@ -1445,9 +1457,21 @@ export default {
       },
       deep: true
     },
+    'distanceAllData1Config.typeValue': {
+      handler(n, o) {
+        this.refreshGetChart('distanceAllData1Config')
+      },
+      deep: true
+    },
     'distanceAllData2Config.stepsValue': {
       handler(n, o) {
         this.stepsChange(n, 'distanceAllData2Config')
+      },
+      deep: true
+    },
+    'distanceAllData2Config.typeValue': {
+      handler(n, o) {
+        this.refreshGetChart('distanceAllData2Config')
       },
       deep: true
     },
@@ -1570,6 +1594,12 @@ export default {
       })
     },
     getTimeAllData2Data() {
+      const typeValue = this.timeAllData2Config.typeValue
+      classifyParams.timeAllData2Params.yAxisLabels = [{
+        "column": this.marcoOptions.filter(it => it.key === typeValue)[0]['value'],
+        "agg": "sum",
+        "key": typeValue
+      }]
       classifyParams.timeAllData2Params.customParams.paging.limit = this.timeAllData2Config.stepsValue
       classifyParams.timeAllData2Params.customParams.paging.offset = this.timeAllData2Config.slider[0]
       func_charts_adapter(classifyParams.timeAllData2Params).then(res=>{
@@ -1607,16 +1637,42 @@ export default {
         this.allData.timeAllData3.data = res.data
       })
     },
+    // 按距离分段统计统计TP、FP、FN
     getDistanceAllData1Data() {
-      classifyParams.distanceAllData1Params.customParams.paging.limit = this.distanceAllData1Config.stepsValue
-      classifyParams.distanceAllData1Params.customParams.paging.offset = this.distanceAllData1Config.slider[0]
+      const typeValue = this.distanceAllData1Config.typeValue
+      classifyParams.distanceAllData1Params.yAxisLabels = [{
+        "column": this.tpfpfnOptions.filter(it => it.key === typeValue)[0]['value'],
+        "agg": "sum",
+        "key": typeValue
+      }]
+      // classifyParams.distanceAllData1Params.customParams.project.limit = this.distanceAllData1Config.stepsValue
+      // classifyParams.distanceAllData1Params.customParams.paging.offset = this.distanceAllData1Config.slider[0]
+      classifyParams.distanceAllData1Params.customParams.project = {
+          "dis_bins": {
+              "$multiply": [{"$trunc": { "$divide": ["$dis_bins", this.distanceAllData1Config.stepsValue] }}, this.distanceAllData1Config.stepsValue]
+          }
+      }
+      classifyParams.distanceAllData1Params.customParams.project[typeValue] = 1
       func_charts_adapter(classifyParams.distanceAllData1Params).then(res=>{
         this.allData.distanceAllData1.data = res.data
       })
     },
+    // 按距离分段统计recall、precision、marco-p、marco-r、marco-f1
     getDistanceAllData2Data() {
-      classifyParams.distanceAllData2Params.customParams.paging.limit = this.distanceAllData2Config.stepsValue
-      classifyParams.distanceAllData2Params.customParams.paging.offset = this.distanceAllData2Config.slider[0]
+      const typeValue = this.distanceAllData2Config.typeValue
+      classifyParams.distanceAllData2Params.yAxisLabels = [{
+        "column": this.marcoOptions.filter(it => it.key === typeValue)[0]['value'],
+        "agg": "sum",
+        "key": typeValue
+      }]
+      // classifyParams.distanceAllData2Params.customParams.paging.limit = this.distanceAllData2Config.stepsValue
+      // classifyParams.distanceAllData2Params.customParams.paging.offset = this.distanceAllData2Config.slider[0]
+      classifyParams.distanceAllData2Params.customParams.project = {
+          "dis_bins": {
+              "$multiply": [{"$trunc": { "$divide": ["$dis_bins", this.distanceAllData2Config.stepsValue] }}, this.distanceAllData2Config.stepsValue]
+          }
+      }
+      classifyParams.distanceAllData2Params.customParams.project[typeValue] = 1
       func_charts_adapter(classifyParams.distanceAllData2Params).then(res=>{
         this.allData.distanceAllData2.data = res.data
       })
@@ -1624,7 +1680,7 @@ export default {
     getDistanceChart() {
       this.allData.distanceAllData1.activeContent.x = "dis_bins"
       this.allData.distanceAllData1.activeContent.y = "tp"
-      classifyParams.distanceAllData1Params.customParams.paging.limit = this.distanceAllData1Config.stepsValue
+      // classifyParams.distanceAllData1Params.customParams.paging.limit = this.distanceAllData1Config.stepsValue
       func_charts_adapter(classifyParams.distanceAllData1Params).then(res=>{
         this.allData.distanceAllData1.data = res.data
       })
@@ -1636,7 +1692,7 @@ export default {
 
       this.allData.distanceAllData2.activeContent.x = "dis_bins"
       this.allData.distanceAllData2.activeContent.y = "precision"
-      classifyParams.distanceAllData2Params.customParams.paging.limit = this.distanceAllData2Config.stepsValue
+      // classifyParams.distanceAllData2Params.customParams.paging.limit = this.distanceAllData2Config.stepsValue
       func_charts_adapter(classifyParams.distanceAllData2Params).then(res=>{
         this.allData.distanceAllData2.data = res.data
       })
