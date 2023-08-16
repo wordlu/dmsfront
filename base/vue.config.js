@@ -17,7 +17,6 @@ const name = defaultSettings.title || 'LiangDao Data Management System' // page 
 // You can change the port by the following method:
 // port = 9527 npm run dev OR npm run dev --port = 9527
 const port = process.env.port || process.env.npm_config_port || 1024 // dev port
-console.log(process.env,'process.env')
 const time = new Date()
 const year = time.getFullYear()
 const month = time.getMonth() + 1 < 10 ? "0" + (time.getMonth() + 1) : time.getMonth() + 1;
@@ -65,10 +64,14 @@ module.exports = {
         // 长安
         // target: 'http://ca.dms.ld.10.86.14.200.sslip.io',
         // 测讯
+<<<<<<< HEAD
         // target: 'http://cx.dms.ld.10.86.14.200.nip.io',
         // alt+kpi
         target: 'http://cx.dms.ld-altkpi.10.86.14.200.nip.io',
 
+=======
+        target: 'http://cx.dms.ld.10.86.14.200.nip.io',
+>>>>>>> 3.9.14
 
         // target: 'http://ca.dms.10.86.46.254.nip.io',
         //zhulu.dms
