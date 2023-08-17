@@ -579,8 +579,8 @@ export default {
           activeContent: {
             policyName: 'multiBar',
             index: 1,
-            x: 'scenes_name',
-            y: 'count_num'
+            x: '',
+            y: ''
           },
           initHeight: 280,
           initWidth: 600,
@@ -592,8 +592,8 @@ export default {
           activeContent: {
             policyName: 'lines',
             index: 1,
-            x: 'scenes_name',
-            y: 'count_num'
+            x: '',
+            y: ''
           },
           initHeight: 280,
           initWidth: 600,
@@ -1703,7 +1703,7 @@ export default {
       })
 
       this.allData.distanceAllData3.activeContent.x = "dis_bins"
-      this.allData.distanceAllData3.activeContent.y = "precision"
+      this.allData.distanceAllData3.activeContent.y = "class_precision"
       func_charts_adapter(classifyParams.distanceAllData3Params).then(res=>{
         this.allData.distanceAllData3.data = res.data
       })

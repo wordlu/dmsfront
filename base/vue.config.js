@@ -68,7 +68,7 @@ module.exports = {
         target: 'http://cx.dms.ld.10.86.14.200.nip.io',
 
         // alt+kpi
-        target: 'http://cx.dms.ld-altkpi.10.86.14.200.nip.io',
+        // target: 'http://cx.dms.ld-altkpi.10.86.14.200.nip.io',
 
         // target: 'http://ca.dms.10.86.46.254.nip.io',
         //zhulu.dms
