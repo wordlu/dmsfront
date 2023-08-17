@@ -168,6 +168,14 @@ const state = {
       activeRule: [],
       props:{}
     },
+    {
+      // 标注 人员管理
+      name: "manpowerSet",
+      entry: "http://localhost:8089/apps/manpowerSet",
+      container: "#Appmicro",
+      activeRule: [],
+      props:{}
+    },
   ],
   localeData_route_zh:{
     route:{}
