@@ -4,6 +4,9 @@
       <span :class="`icon-item ${item.show?'icon-item-show':''}`" :style="{'background':'#F56C6C'}">
         <span class="icon-item-Clearday" @click="clickTag(item,index)" >
           <img :src="'/'+item.pattern" alt="" style="width:32px;height:32px">
+          <span class="icon-item-Clearday-custom" v-if="item.sub == 'custom'">
+            {{ item.name }}
+          </span>
         </span>
         <div class="clearTag" v-if="item.show && hasClear" @click="clearTag(index,item)">
           <svg-icon icon-class="dataSetListClear" class="dataSetListClear" style="width:16px;height:16px"/>
@@ -26,11 +29,16 @@ export default {
       origin
     }
   },
+  watch:{
+    icons(newVal,oldVal){
+      // console.log(newVal,'newVal')
+    }
+  },
   created(){
     this.origin = location.origin;
   },
   mounted(){
-    
+    // console.log(this.icons,'icons')
   },
   methods:{
     clickTag(row,index){
@@ -78,6 +86,19 @@ export default {
       height: 32px;
       display: flex;
       align-items: center;
+      position: relative;
+      &-custom{
+        width: 32px;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: absolute;
+        top: 0;
+        font-size: 12px;
+        font-weight: 500;
+        color: #ffffff;
+      }
     }
     .clearTag{
       width: 24px;

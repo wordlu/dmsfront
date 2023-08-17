@@ -20,7 +20,7 @@
               <el-option label="批次" value="批次"></el-option>
             </el-select>
           </el-form-item>
-          <el-form-item label="tag标签" prop="pattern">
+          <el-form-item label="tag标签样式" prop="pattern">
             <tags :icons="tripIcons" style="min-height: 34px;width:100%;padding-bottom:2px;margin-bottom:12px;border-bottom:1px solid #dad5d5"/>
           </el-form-item>
           <el-form-item label="备注" prop="notes">
@@ -52,6 +52,7 @@ export default {
         name: '',
         category: '',
         notes: '',
+        sub: 'custom',
         project:this.$route.params.id
       },
       rules: {
