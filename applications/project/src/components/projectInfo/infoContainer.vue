@@ -2,7 +2,8 @@
   <div class="infoContainer">
     <div class="header">
       <div class="projectSVG">
-        <img src="/icon/default/场景挖掘项目.svg" alt="" style="width:96px;height:96px">
+        <img v-if="projectInfo.avatar" :src="'/'+projectInfo.avatar" alt="" style="width:96px;height:96px">
+        <img v-else src="/icon/default/场景挖掘项目.svg" alt="" style="width:96px;height:96px">
       </div>
 
       <div class="project-desc">
@@ -37,7 +38,8 @@
     </div>
 
     <div v-if="projectInfo.name === 'KPI' || projectInfo.name === '测迅自动化真值处理'">
-      <div class="md-content" v-html="descriptionMData"></div>
+      <!-- <div class="md-content" v-html="descriptionMData"></div> -->
+      <div class="md-content" v-html="descriptionMData"></div> 
     </div>
     <div class="charts" v-else>
       <div class="charts-title">
@@ -389,11 +391,13 @@ export default {
         this.flowId = res.relationships.flow.data ? res.relationships.flow.data.id : ''
         jsCookie.set('flowId', this.flowId)
         if (this.projectInfo.name === 'KPI') {
-          getMdData({ path: 'mnt/ssh36fs/dms-cx/nginx-html/icon/default/kpi.md'}).then(data => {
+          getMdData({ path: 'icon/default/kpi.md'}).then(data => {
             this.descriptionMData = this.mdToHtml(data)
           })
         } else if (this.projectInfo.name === '测迅自动化真值处理') {
-
+          getMdData({ path: 'icon/default/alt.md'}).then(data => {
+            this.descriptionMData = this.mdToHtml(data)
+          })
         } else {
           this.getAllChart()
         }
@@ -448,9 +452,9 @@ export default {
   .md-content {
     color: #5A5E72;
     overflow: auto;
-    // height: 200px;
     line-height: 22px;
     padding: 12px 24px;
+    margin-top: 20px;
     h1, h2, h3, h4 {
       color: #2D2F39;
       line-height: 28px;
