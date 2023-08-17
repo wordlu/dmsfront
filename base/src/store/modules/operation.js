@@ -169,6 +169,14 @@ const state = {
       props:{}
     },
     {
+      // 步骤列表
+      name: "stepList",
+      entry: "http://localhost:8088/apps/stepList",
+      container: "#Appmicro",
+      activeRule: [],
+      props:{}
+    },
+    {
       // 标注 人员管理
       name: "manpowerSet",
       entry: "http://localhost:8089/apps/manpowerSet",
