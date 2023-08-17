@@ -172,6 +172,7 @@ export default {
               this.runids.push(this.historyData[i].runid)
             }
           }
+          
           this.activeDag = this.historyData[0]
           this.selectedId = this.activeDag._id
           this.updateStatus()
