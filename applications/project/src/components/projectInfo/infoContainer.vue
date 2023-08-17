@@ -36,7 +36,10 @@
       </div>
     </div>
 
-    <div class="charts">
+    <div v-if="projectInfo.name === 'KPI' || projectInfo.name === '测迅自动化真值处理'">
+      <div class="md-content" v-html="descriptionMData"></div>
+    </div>
+    <div class="charts" v-else>
       <div class="charts-title">
         <span>
           统计数据
@@ -57,15 +60,15 @@
         </div>
       </div>
     </div>
-
   </div>
 </template>
 
 <script>
 import jsCookie from 'js-cookie'
+import showdown from 'showdown'
 import barChartVue from './charts/barChart.vue'
 import * as d3 from "d3";
-import { fetchProjectSceneStatistics } from '@/api/flow';
+import { fetchProjectSceneStatistics, getMdData } from '@/api/flow';
 import insightpage from '@/components/d3BaseChartFilter/insightpage.vue'
 export default {
   components: {
@@ -74,6 +77,7 @@ export default {
   },
   data() {
     return {
+      descriptionMData: '',
       projectInfo: {},
       allData: {
         data: [],
@@ -103,18 +107,11 @@ export default {
     }
   },
   async created() {
-    this.getprojectInfo()
+    await this.getprojectInfo()
     this.getDataSet()
     this.getScripts()
     this.getConnectors()
-    const pieData = await fetchProjectSceneStatistics({ project: this.$route.params.id, statistics_name: 'scene_durations' })
-    const barData = await fetchProjectSceneStatistics({ project: this.$route.params.id, statistics_name: 'scene_count' })
-    this.allData.data = barData.data.stat_data
-    this.allData.activeContent.x = 'scenes_name'
-    this.allData.activeContent.y = 'count_num'
-    this.clearChart()
-    this.getlist(barData)
-    this.getPie(pieData)
+   
   },
   methods: {
     getPie(listData) {
@@ -372,11 +369,34 @@ export default {
       //   this.$router.push(`/project/scriptPEList/${this.$route.params.id}`)
       }
     },
+    async getAllChart() {
+      const pieData = await fetchProjectSceneStatistics({ project: this.$route.params.id, statistics_name: 'scene_durations' })
+      const barData = await fetchProjectSceneStatistics({ project: this.$route.params.id, statistics_name: 'scene_count' })
+      this.allData.data = barData.data.stat_data
+      this.allData.activeContent.x = 'scenes_name'
+      this.allData.activeContent.y = 'count_num'
+      this.clearChart()
+      this.getlist(barData)
+      this.getPie(pieData)
+    },
+    mdToHtml(text) {
+      const converter = new showdown.Converter()
+      return converter.makeHtml(text);
+    },
     getprojectInfo(){
       this.$api['findItem']('projects',this.$route.params.id).then(res=>{
         this.projectInfo = res.attributes
-        this.flowId = res.relationships.flow.data.id
-        jsCookie.set('flowId', res.relationships.flow.data.id)
+        this.flowId = res.relationships.flow.data ? res.relationships.flow.data.id : ''
+        jsCookie.set('flowId', this.flowId)
+        if (this.projectInfo.name === 'KPI') {
+          getMdData({ path: 'mnt/ssh36fs/dms-cx/nginx-html/icon/default/kpi.md'}).then(data => {
+            this.descriptionMData = this.mdToHtml(data)
+          })
+        } else if (this.projectInfo.name === '测迅自动化真值处理') {
+
+        } else {
+          this.getAllChart()
+        }
       })
     },
     getDataSet() {
@@ -424,6 +444,21 @@ export default {
 .infoContainer {
   width: 77%;
   padding-right: 24px;
+
+  .md-content {
+    color: #5A5E72;
+    overflow: auto;
+    // height: 200px;
+    line-height: 22px;
+    padding: 12px 24px;
+    h1, h2, h3, h4 {
+      color: #2D2F39;
+      line-height: 28px;
+    }
+    * {
+      white-space: pre-wrap;
+    }
+  }
 
   .header {
     width: 100%;
