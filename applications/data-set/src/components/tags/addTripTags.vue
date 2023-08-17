@@ -57,7 +57,8 @@ export default {
       },
       rules: {
         name: [
-          { required: true, message: '请输入标签名称', trigger: 'blur' }
+          { required: true, message: '请输入标签名称', trigger: 'blur' },
+          { min: 1, max: 5, message: "名称长度在1到5个字符", trigger: "change" }
         ],
         category: [
           { required: true, message: '请选择标签分类', trigger: 'change' }
