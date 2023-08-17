@@ -181,9 +181,12 @@ export default {
         this.showFlow = true
       })
     },
-    getSelectedId(id){
+    getSelectedId(id,runid,item){
+      this.activeDag = item
       this.selectedId = id
       this.execution = id
+      this.logData = null
+      this.clickNode = {}
     },
     getLog(item) {
       this.activeDag = item
