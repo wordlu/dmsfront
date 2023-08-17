@@ -117,10 +117,15 @@ export default {
     this.flowId = this.$route.params.id
   },
   methods: {  
+    toAppPage(application_id){
+      this.$api['findItem']('applications',application_id).then(res=>{
+        this.$router.push(`${res.attributes.path}${jsCookie.get('projectId')}`)
+      })
+    },
     async getClickNode(info,node){
       if(node.type == 'outputCustom'){
         if(this.activeDag.status == 'success'){
-          this.$router.push(`/project/sceneLibList/${jsCookie.get('projectId')}`)
+          this.toAppPage(info.application)
         }else if(this.activeDag.status == 'failed'){
 
         }

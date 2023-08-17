@@ -154,6 +154,13 @@ const state = {
       container: "#Appmicro",
       activeRule: [],
       props:{}
+    },{
+      // 算法感知评测
+      name: "scriptPerceptualEvaluation",
+      entry: "http://localhost:8087/apps/scriptPerceptualEvaluation",
+      container: "#Appmicro",
+      activeRule: [],
+      props:{}
     },
   ],
   localeData_route_zh:{
