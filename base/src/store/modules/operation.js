@@ -135,6 +135,13 @@ const state = {
       props:{}
     },
     {
+      name: "kpiManage",
+      entry: "http://localhost:8084/apps/kpiManage/",
+      container: "#Appmicro",
+      activeRule: [],
+      props:{}
+    },
+    {
       name: "connector",
       entry: "http://localhost:8085/apps/connector",
       container: "#Appmicro",
@@ -143,6 +150,13 @@ const state = {
     },{
       name: "tagLibrary",
       entry: "http://localhost:8086/apps/tagLibrary",
+      container: "#Appmicro",
+      activeRule: [],
+      props:{}
+    },{
+      // 算法感知评测
+      name: "scriptPerceptualEvaluation",
+      entry: "http://localhost:8087/apps/scriptPerceptualEvaluation",
       container: "#Appmicro",
       activeRule: [],
       props:{}
