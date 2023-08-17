@@ -15,7 +15,7 @@ const overviewParams = {
       "db_type": "mongo",
       "table_name": "kpi_matching_df"
     },
-    "chartsType": "normal_chart",
+    "chartsType": "pie_chart",
     "xAxisLabels": ["obj_class_dut", "time_bins"],
     "yAxisLabels": [{
       "column": "obj_count",
@@ -29,21 +29,21 @@ const overviewParams = {
   },
   allData2Params: {
     "dataSource": {"db_type": "mongo", "table_name": "kpi_matching_df"},
-    "chartsType": "normal_chart",
+    "chartsType": "pie_chart",
     "xAxisLabels": ["obj_class_ref", "time_bins"],
     "yAxisLabels": [{"column": "obj_count", "agg": "count"}],
     "customParams": {"match": [{"runid": ""}]}
   },
   allData3Params: {
     "dataSource": {"db_type": "mongo", "table_name": "kpi_matching_df"},
-    "chartsType": "normal_chart",
+    "chartsType": "pie_chart",
     "xAxisLabels": ["obj_class_dut"],
     "yAxisLabels": [{"column": "obj_count", "agg": "count"}],
     "customParams": {"match": [{"runid": ""}]}
   },
   allData4Params: {
     "dataSource": {"db_type": "mongo", "table_name": "kpi_matching_df"},
-    "chartsType": "normal_chart",
+    "chartsType": "pie_chart",
     "xAxisLabels": ["obj_class_ref"],
     "yAxisLabels": [{"column": "obj_count", "agg": "count"}],
     "customParams": {"match": [{"runid": ""}]}
@@ -342,7 +342,7 @@ const classifyParams = {
     "chartsType": "continue_chart",
     "xAxisLabels": ["dis_bins"],
     "yAxisLabels": [
-        {"column": "tp", "agg": "sum","key": "tp"},
+        {"column": "tp", "agg": "avg","key": "tp"},
         // {"column": "fp", "agg": "sum","key": "fp"},
         // {"column": "fn", "agg": "sum","key": "fn"}
         ],
@@ -364,14 +364,16 @@ const classifyParams = {
     "chartsType": "count_chart",
     "xAxisLabels": ["dis_bins"],
     "yAxisLabels": [
-        {"column": "recall", "agg": "sum","key": "recall"},
-        {"column": "precision", "agg": "sum","key": "precision"},
-        {"column": "marco_r", "agg": "sum","key": "marco_r"},
-        {"column": "marco_p", "agg": "sum","key": "marco_p"},
-        {"column": "marco_f1", "agg": "sum","key": "marco_f1"}],
+        {"column": "recall", "agg": "avg","key": "recall"}],
     "customParams": {
         "match": [{"runid": ""}],
         "sort": {"dis_bins":1},
+        "project": {
+          "recall": 1,
+          "dis_bins": {
+              "$multiply": [{"$trunc": { "$divide": ["$dis_bins", 7] }}, 7]
+          }
+        },
         "count": "total",
     }
   },
@@ -380,7 +382,7 @@ const classifyParams = {
     "chartsType": "continue_chart",
     "xAxisLabels": ["dis_bins"],
     "yAxisLabels": [
-        {"column": "recall", "agg": "sum","key": "recall"},
+        {"column": "recall", "agg": "avg","key": "recall"},
         // {"column": "precision", "agg": "sum","key": "precision"},
         // {"column": "marco_r", "agg": "sum","key": "marco_r"},
         // {"column": "marco_p", "agg": "sum","key": "marco_p"},
@@ -609,10 +611,7 @@ const errorIndicatorParams = {
     "chartsType": "count_chart",
     "xAxisLabels": ["dis_bins"],
     "yAxisLabels": [
-        {"column": "avg_dimension_error", "agg": "sum","key": "avg_dimension_error"},
-        {"column": "ase_x", "agg": "sum","key": "ase_x"},
-        {"column": "ase_z", "agg": "sum","key": "ase_z"},
-        {"column": "ase_y", "agg": "sum","key": "ase_y"}
+        {"column": "avg_dimension_error", "agg": "avg","key": "avg_dimension_error"}
         ],
     "customParams": {
         "match": [{"runid": ""}],
@@ -625,7 +624,7 @@ const errorIndicatorParams = {
       "chartsType": "normal_chart",
       "xAxisLabels": ["dis_bins"],
       "yAxisLabels": [
-          {"column": "avg_dimension_error", "agg": "sum","key": "avg_dimension_error"},
+          {"column": "avg_dimension_error", "agg": "avg","key": "avg_dimension_error"},
           // {"column": "ase_x", "agg": "sum","key": "ase_x"},
           // {"column": "ase_z", "agg": "sum","key": "ase_z"},
           // {"column": "ase_y", "agg": "sum","key": "ase_y"}
@@ -652,10 +651,7 @@ const errorIndicatorParams = {
       "chartsType": "count_chart",
       "xAxisLabels": ["dis_bins"],
       "yAxisLabels": [
-          {"column": "avg_position_error", "agg": "sum","key": "avg_position_error"},
-          {"column": "ate_x", "agg": "sum","key": "ate_x"},
-          {"column": "ate_y", "agg": "sum","key": "ate_y"},
-          {"column": "ate_y", "agg": "sum","key": "ate_y"}
+          {"column": "avg_position_error", "agg": "avg","key": "avg_position_error"}
           ],
       "customParams": {
           "match": [{"runid": ""}],
@@ -668,7 +664,7 @@ const errorIndicatorParams = {
       "chartsType": "normal_chart",
       "xAxisLabels": ["dis_bins"],
       "yAxisLabels": [
-          {"column": "avg_position_error", "agg": "sum","key": "avg_position_error"},
+          {"column": "avg_position_error", "agg": "avg","key": "avg_position_error"},
           // {"column": "ate_x", "agg": "sum","key": "ate_x"},
           // {"column": "ate_y", "agg": "sum","key": "ate_y"},
           // {"column": "ate_y", "agg": "sum","key": "ate_y"}
@@ -689,8 +685,7 @@ const errorIndicatorParams = {
       "chartsType": "count_chart",
       "xAxisLabels": ["dis_bins"],
       "yAxisLabels": [
-          {"column": "avg_velocity_error", "agg": "sum","key": "avg_velocity_error"},
-          {"column": "std_velocity_error", "agg": "sum","key": "std_velocity_error"}
+          {"column": "avg_velocity_error", "agg": "avg","key": "avg_velocity_error"}
           ],
       "customParams": {
           "match": [{"runid": ""}],
@@ -703,7 +698,7 @@ const errorIndicatorParams = {
       "chartsType": "normal_chart",
       "xAxisLabels": ["dis_bins"],
       "yAxisLabels": [
-          {"column": "avg_velocity_error", "agg": "sum","key": "avg_velocity_error"},
+          {"column": "avg_velocity_error", "agg": "avg","key": "avg_velocity_error"},
           // {"column": "std_velocity_error", "agg": "sum","key": "std_velocity_error"}
           ],
       "customParams": {
@@ -722,8 +717,7 @@ const errorIndicatorParams = {
       "chartsType": "count_chart",
       "xAxisLabels": ["dis_bins"],
       "yAxisLabels": [
-          {"column": "avg_yaw_error", "agg": "sum","key": "avg_yaw_error"},
-          {"column": "std_yaw_error", "agg": "sum","key": "std_yaw_error"}
+          {"column": "avg_yaw_error", "agg": "avg","key": "avg_yaw_error"}
           ],
       "customParams": {
           "match": [{"runid": ""}],
@@ -736,7 +730,7 @@ const errorIndicatorParams = {
       "chartsType": "normal_chart",
       "xAxisLabels": ["dis_bins"],
       "yAxisLabels": [
-          {"column": "avg_yaw_error", "agg": "sum","key": "avg_yaw_error"},
+          {"column": "avg_yaw_error", "agg": "avg","key": "avg_yaw_error"},
           // {"column": "std_yaw_error", "agg": "sum","key": "std_yaw_error"}
           ],
       "customParams": {

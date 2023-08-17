@@ -1972,7 +1972,7 @@ export default {
       const typeValue = this.distanceAllData1Config.typeValue
       errorIndicatorParams.distanceAllData1Params.yAxisLabels = [{
         "column": this.dimensionOptions.filter(it => it.key === typeValue)[0]['value'],
-        "agg": "sum",
+        "agg": "avg",
         "key": typeValue
       }]
       errorIndicatorParams.distanceAllData1Params.customParams.project = {
@@ -1991,7 +1991,7 @@ export default {
       const typeValue = this.distanceAllData2Config.typeValue
       errorIndicatorParams.distanceAllData2Params.yAxisLabels = [{
         "column": this.positionOptions.filter(it => it.key === typeValue)[0]['value'],
-        "agg": "sum",
+        "agg": "avg",
         "key": typeValue
       }]
       errorIndicatorParams.distanceAllData2Params.customParams.project = {
@@ -2010,7 +2010,7 @@ export default {
       const typeValue = this.distanceAllData3Config.typeValue
       errorIndicatorParams.distanceAllData3Params.yAxisLabels = [{
         "column": this.velocityOptions.filter(it => it.key === typeValue)[0]['value'],
-        "agg": "sum",
+        "agg": "avg",
         "key": typeValue
       }]
       errorIndicatorParams.distanceAllData3Params.customParams.project = {
@@ -2029,7 +2029,7 @@ export default {
       const typeValue = this.distanceAllData4Config.typeValue
       errorIndicatorParams.distanceAllData4Params.yAxisLabels = [{
         "column": this.yawOptions.filter(it => it.key === typeValue)[0]['value'],
-        "agg": "sum",
+        "agg": "avg",
         "key": typeValue
       }]
       errorIndicatorParams.distanceAllData4Params.customParams.project = {
