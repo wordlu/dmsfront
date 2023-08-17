@@ -12,10 +12,12 @@ import zhCn from 'element-plus/dist/locale/zh-cn.mjs'
 let instance = null
 let router = null
 function render(props) {
-  const { dmsApi, filter } = props
+  const { dmsApi, filter , menuList } = props
   router = routers
   instance = createApp(App).component('svg-icon', SvgIcon).use(store).use(router).use(ElementPlus, { locale: zhCn })
   instance.config.globalProperties.$api = dmsApi
+  instance.config.globalProperties.$menuList = menuList
+  
   instance.config.globalProperties.$filter = filter
   instance.mount('#project')
 }

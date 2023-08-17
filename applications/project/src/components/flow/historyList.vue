@@ -66,7 +66,7 @@ export default {
       return this.statusMap[status]
     },
     itemClick(item) {
-      this.$emit('setSelectedId',item._id)
+      this.$emit('setSelectedId',item._id,item.runid,item)
     },
     loadData() {
       this.$emit('loadMore')

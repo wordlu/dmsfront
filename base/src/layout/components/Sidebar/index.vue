@@ -44,7 +44,6 @@ export default {
         pageUrl:path
       }
       this.$store.dispatch('operation/pageCounter', ruleForm)
-     
     },
     showLogo() {
       return this.$store.state.settings.sidebarLogo

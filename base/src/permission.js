@@ -75,7 +75,6 @@ router.beforeEach(async(to, from, next) => {
             // await store.dispatch('icons/getIcons')
             // await store.dispatch('icons/getTags')
           }
-
           await store.dispatch('operation/getInfo')
           const systemId = Cookies.get('systemId')
           //获取组件信息
