@@ -13,7 +13,6 @@ import i18n from '@/lang'
 import Vue from 'vue'
 import { error } from 'jquery';
 
-
 const state = {
   token: getToken(),
   name: '',
@@ -304,7 +303,6 @@ const actions = {
         //同步到全局变量
         commit('SET_ROLES', JSON.parse(roles))
         commit('SET_TOKEN', data.token)
-        console.log(JSON.parse(roles),'JSON.parse(roles)')
         location.reload()
         resolve(JSON.parse())
       }).catch(error => {
@@ -386,6 +384,7 @@ const actions = {
           setApps[i].props.api = $api;
           setApps[i].props.dailyReport = $dailyReport;
           setApps[i].props.dmsApi = $dmsApi;
+          setApps[i].props.menuList = state.menuList;
           setApps[i].props.icons = Vue.prototype.$icons;
           setApps[i].props.filter = Vue.prototype.$filter;
           // 增加显示隐藏设置的config
@@ -424,10 +423,11 @@ const actions = {
                 path:`/${menu[i].menu_code}`,
                 meta: {
                   title: menu[i].menu_code,
-                  icon: menu[i].menu_code
+                  icon: menu[i].menu_code,
+                  cat:menu[i].cat
                 },
                 name:menu[i].menu_code,
-                children:setPage(menu[i].page,menu[i].menu_code)
+                children:setPage(menu[i].page,menu[i].menu_code,menu[i].cat)
               }
               state.localeData_route_zh.route[menu[i].menu_code] = menu[i].menu_cn_name
               state.localeData_route_en.route[menu[i].menu_code] = menu[i].menu_name
@@ -442,9 +442,12 @@ const actions = {
           for(let i=0;i<tmp.children.length;i++){
             delete tmp.children[i].component;
           }
+          if(tmp.meta.cat == 'menu'){
+            state.menuList.push(tmp)
+          }
           accessRoutes.push(tmp)
         }
-        function setPage(pages,menu_code){
+        function setPage(pages,menu_code,cat){
           let pageRouter = []
           for(let i=0;i<pages.length;i++){
             pageRouter.push(
@@ -452,7 +455,7 @@ const actions = {
                 path:`/${menu_code}${pages[i].route}`,
                 component_path: `@${pages[i].uri}`,
                 name: `${pages[i].page_code}`,
-                meta: { title: pages[i].page_code, icon: pages[i].page_code, affix: false },
+                meta: { title: pages[i].page_code, icon: pages[i].page_code, affix: false , cat:cat },
                 hidden:pages[i].hidden == 1?false:true,
               }
             )
@@ -503,6 +506,7 @@ const actions = {
         await i18n.mergeLocaleMessage('zh', state.localeData_route_zh)
         await i18n.mergeLocaleMessage('en', state.localeData_route_en)
         console.log(accessRoutes,'accessRoutes')
+        console.log(state.menuList,'menuList')
         resolve(accessRoutes)
       }).catch((err)=>{
         Cookies.remove('Token')

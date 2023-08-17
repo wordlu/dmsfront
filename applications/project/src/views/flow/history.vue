@@ -172,6 +172,7 @@ export default {
               this.runids.push(this.historyData[i].runid)
             }
           }
+          
           this.activeDag = this.historyData[0]
           this.selectedId = this.activeDag._id
           this.updateStatus()
@@ -181,9 +182,12 @@ export default {
         this.showFlow = true
       })
     },
-    getSelectedId(id){
+    getSelectedId(id,runid,item){
+      this.activeDag = item
       this.selectedId = id
       this.execution = id
+      this.logData = null
+      this.clickNode = {}
     },
     getLog(item) {
       this.activeDag = item
