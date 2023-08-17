@@ -30,6 +30,9 @@
           <el-badge :value="item.hasItem?'已选':''" class="item" type="primary">
             <span @click="seticons(item)" :key="index" class="icon-item" >
               <img :src="'/'+item.pattern" alt="" style="width:32px;height:32px">
+              <span class="icon-item-custom" v-if="item.sub == 'custom'">
+                {{ item.name }}
+              </span>
             </span>
           </el-badge>
         </el-tooltip>
@@ -44,6 +47,11 @@ export default {
     showFilterContent:Boolean,
     icons:Array,
     oneClearTag:Object,
+    categoryStr:String,
+    iconName:{
+      type: String,
+      default: ''
+    },
     reAllTags:Number
   },
   data(){
@@ -102,7 +110,8 @@ export default {
   },
   methods:{
     getIcons(){
-      this.$api['findAll']('tags',{project:this.$route.params.id, category: '环境,道路,车辆,trip'}).then(res=>{
+      // console.log("~~~~~~"+this.iconName)
+      this.$api['findAll']('tags',{project:this.$route.params.id, category: this.categoryStr, name: this.iconName}).then(res=>{
         this.icons_all = res.data
         this.$emit('setAllTags',this.icons_all)
         this.setIconsAllStatus()
@@ -300,6 +309,19 @@ export default {
         align-items: center;
         cursor:pointer;
         margin-bottom: 12px;
+        position: relative;
+        &-custom{
+          width: 32px;
+          height: 100%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          position: absolute;
+          top: 0;
+          font-size: 12px;
+          font-weight: 500;
+          color: #ffffff;
+        }
       }
     }
   }

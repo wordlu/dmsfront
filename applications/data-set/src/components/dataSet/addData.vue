@@ -56,15 +56,33 @@
               :oneClearTag="oneClearTag" 
               :icons="search.icons"
               :reAllTags="reAllTags"
+              :categoryStr="'环境,道路,车辆'"
               @setAllTags="setAllTags"
               @reFilter="reFilter"
               @setShowFilterContent="setShowFilterContent" />
               <el-button type="primary" @click="openAddtags" icon="el-icon-plus" style="margin-left:10px" size="mini" plain>新增标签</el-button>
             </div>
           </el-form-item>
+          <!-- 新增trip相关标签的筛选 -->
+          <el-form-item label="自定义标签" prop="tagsTrip">
+            <tags :icons="searchTrip.icons" :hasClear="true" @clearTag="clearTagTrip" style="min-height: 34px;width:100%;padding-bottom:2px;margin-bottom:12px;border-bottom:1px solid #dad5d5"/>
+            <div class="tagsFromBtn">
+              <filterTags 
+              :showFilterContent="showFilterContentTrip" 
+              :oneClearTag="oneClearTagTrip" 
+              :icons="searchTrip.icons"
+              :reAllTags="reAllTagsTrip"
+              :categoryStr="'trip,项目,批次'"
+              @setAllTags="setAllTagsTrip"
+              @reFilter="reFilterTrip"
+              @setShowFilterContent="setShowFilterContentTrip" />
+              <el-button type="primary" @click="openAddtagsTrip" icon="el-icon-plus" style="margin-left:10px" size="mini" plain>新增自定义标签</el-button>
+            </div>
+          </el-form-item>
         </el-form>
         <fileManager @setPath="getPath" :fileManagerProps="fileManagerProps" v-if="fileManagerProps.dialogVisible" />
         <addTagsVue @setAddTagsInnerVisible="setAddTagsInnerVisible" :innerVisible="addTagsInnerVisible" v-if="addTagsInnerVisible"/>
+        <addTripTags @setAddTagsInnerVisible="setAddTagsInnerVisibleTrip" :innerVisible="addTagsInnerVisibleTrip" v-if="addTagsInnerVisibleTrip"/>
         <addConnector :connectorconfigs="connectorconfigs" @closeConnector="closeConnector" @setAddConnectorInnerVisible="setAddConnectorInnerVisible" :innerVisible="addConnectorInnerVisible" v-if="addConnectorInnerVisible"/>
       </span>
       <span slot="footer" class="dialog-footer">
@@ -77,6 +95,7 @@
 
 <script>
 import addTagsVue from '../tags/addTags.vue';
+import addTripTags from '../tags/addTripTags.vue';
 import filterTags from '../tags/filterTags.vue';
 import tags from '../tags/tags.vue';
 import addConnector from './addConnector.vue';
@@ -85,7 +104,7 @@ import { contactMessageBox } from "@/utils/messageBox"
 
 export default {
   components:{
-    filterTags , tags , addTagsVue , addConnector , fileManager
+    filterTags , tags , addTagsVue , addConnector , fileManager, addTripTags
   },
   props:{
     addDataProps:Object
@@ -142,6 +161,19 @@ export default {
       addConnectorInnerVisible:false,
       iconsall:[],
       showFilterContent:false,
+
+      // 新增trip相关标签的筛选
+      reAllTagsTrip:0,
+      oneClearTagTrip:{},
+      searchTrip:{
+        input:'',
+        icons:[]
+      },
+      addTagsInnerVisibleTrip:false,
+      addConnectorInnerVisibleTrip:false,
+      iconsallTrip:[],
+      showFilterContentTrip:false,
+
       loading: true,
       ruleForm: {
         name: '',
@@ -185,6 +217,18 @@ export default {
         this.ruleForm.tags = []
         for(let i=0;i<newVal.length;i++){
           this.ruleForm.tags.push(newVal[i].id)
+        }
+      },
+      deep: true
+    },
+    'searchTrip.icons': {
+      handler(newVal){
+        if (newVal && newVal.length > 0) {
+          this.$refs.ruleForm.clearValidate(['tagsTrip']);
+        }
+        this.ruleForm.tagsTrip = []
+        for(let i=0;i<newVal.length;i++){
+          this.ruleForm.tagsTrip.push(newVal[i].id)
         }
       },
       deep: true
@@ -309,6 +353,7 @@ export default {
           } else if(this.connectorObj.connecttype=='对象存储'){
             this.ruleForm.prefix = this.ruleForm.prefix.charAt(0) == "/" ? this.ruleForm.prefix.substring(1) : this.ruleForm.prefix;  // 兼容s3不需要/开头
           }
+          this.ruleForm.tags = this.ruleForm.tags.concat(this.ruleForm.tagsTrip)  // 把trip相关标签与环境标签合并
           console.log(this.ruleForm,'this.ruleForm')
           this.$api['addItem']('datasets',this.ruleForm).then(res=>{
             this.$message({
@@ -332,6 +377,7 @@ export default {
     },
     setShowFilterContent(bool){
       this.showFilterContent = bool
+      this.showFilterContentTrip = false
     },
     clearTag(item){
       this.oneClearTag = {}
@@ -358,6 +404,29 @@ export default {
     setAddTagsInnerVisible(){
       this.addTagsInnerVisible = false
       this.reAllTags++
+    },
+    // 新增trip相关标签的筛选
+    clearTagTrip(item){
+      this.oneClearTagTrip = {}
+      this.oneClearTagTrip = item
+    },
+    reFilterTrip(){
+      this.searchTrip.icons = []
+    },
+    openAddtagsTrip(){
+      const h = this.$createElement;
+      this.addTagsInnerVisibleTrip = true
+    },
+    setAllTagsTrip(tags){
+      this.iconsallTrip = tags
+    },
+    setShowFilterContentTrip(bool){
+      this.showFilterContentTrip = bool
+      this.showFilterContent = false  // 两个filter框不同时显示
+    },
+    setAddTagsInnerVisibleTrip(){
+      this.addTagsInnerVisibleTrip = false
+      this.reAllTagsTrip++
     }
   }
 }

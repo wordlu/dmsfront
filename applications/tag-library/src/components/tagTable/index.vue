@@ -8,7 +8,12 @@
         label="标签"
         width="100px">
         <template #default="scope">
-          <img :src="'/'+scope.row.pattern" style="width: 32px;height: 32px;" alt="">
+          <div class="table-icon">
+            <img :src="'/'+scope.row.pattern" style="width: 32px;height: 32px;" alt="" >
+            <span class="icon-item-custom" v-if="scope.row.sub == 'custom'">
+              {{ scope.row.name }}
+            </span>
+          </div>
         </template>
       </el-table-column>
       <el-table-column
@@ -262,6 +267,21 @@ export default {
   padding-top: 15px;
   .el-table__header-wrapper{
     display: none;
+  }
+  .table-icon{
+    position: relative;
+    .icon-item-custom{
+      width: 32px;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: absolute;
+      top: -2.5px;
+      font-size: 12px;
+      font-weight: 500;
+      color: #ffffff;
+    }
   }
   .paging{
     display: flex;
