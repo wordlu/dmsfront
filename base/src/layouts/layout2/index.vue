@@ -2,7 +2,7 @@
   <div id="Layout2">
     <div id="topBar">
       <img class="login" :src="require('@/assets/images/Union.png')" alt="">
-      <Dropdown v-if="activeRouter !== '/project/projectlist'"/>
+      <Dropdown v-if="activeRouter !== '/project/projectlist' && navMenutype == 'Dropdown'"/>
       <div class="userSet" @click="clickAccount">
         <img class="userImg" :src="require('@/assets/images/Ellipse 1.png')" alt="">
         <span class="account">
@@ -19,8 +19,11 @@
     <div class="breadcrumb">
       <Breadcrumb id="breadcrumb-container" class="breadcrumb-container" v-show="activeRouter !== '/project/projectlist'"/>
     </div>
-    <section id="Appmicro"></section>
-    <router-view />
+    <div class="main">
+      <navMenu v-if="navMenutype == 'navMenu'"></navMenu>
+      <section id="Appmicro"></section>
+      <router-view />
+    </div>
   </div>
 </template>
 
@@ -28,23 +31,37 @@
 import Cookies from 'js-cookie'
 import Breadcrumb from '@/components/Breadcrumb'
 import Dropdown from '@/components/Dropdown/Dropdown.vue'
+import navMenu from './navMenu/navMenu.vue'
 export default {
   components:{
-    Breadcrumb , Dropdown
+    Breadcrumb , Dropdown , navMenu
   },
   data(){
     return{
       account:'',
       activeRouter:null,
-      showDropdown:false
+      showDropdown:false,
+      navMenutype:'Dropdown'
     }
   },
   watch:{
     $route(to,from){
+      // console.log(to.meta.cat,'to.meta.cat')
+      if(to.meta.cat == 'menu'){
+        this.navMenutype = 'navMenu'
+      }else{
+        this.navMenutype = 'Dropdown'
+      }
       this.activeRouter = to.path
     }
   },
   created(){
+    console.log(this.$route,'$route')
+    if(this.$route.meta.cat == 'menu'){
+      this.navMenutype = 'navMenu'
+    }else{
+      this.navMenutype = 'Dropdown'
+    }
     this.activeRouter = this.$route.path;
     this.account = Cookies.get('account');
   },
@@ -152,6 +169,9 @@ export default {
         }
       }
     }
+  }
+  .main{
+    display: flex;
   }
   #Appmicro,#__qiankun_microapp_wrapper_for_project__,#__qiankun_microapp_wrapper_for_scene_library__{
     width: 100%;

@@ -29,10 +29,11 @@ export default {
   display: flex;
   position: relative;
   .ld-main-container{
-    width: 100%;
+    width: calc(100% - 200px);
     height: 100%;
     overflow: hidden;
     position: absolute;
+    margin-left: 200px;
   }
 }
 </style>
