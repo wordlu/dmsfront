@@ -82,6 +82,15 @@ export default {
           isShow:false
         },
         // {
+        //   name:"算法感知评测",
+        //   path:`/project/scriptPEList/`,
+        //   iconClass:'/icon/default/算法首页小图标.svg',
+        //   idType:'projectId',
+        //   openlevel:false,
+        //   isShow:false
+        // },
+        //
+        // {
         //   name:"场景库",
         //   path:`/project/sceneLibList/`,
         //   iconClass:'/icon/default/场景库首页.svg',
@@ -138,7 +147,7 @@ export default {
           }else{
             this.$router.push(item.path)
           }
-          
+
         }
       }
     }
@@ -238,7 +247,7 @@ export default {
             background: #F9F9FB;
           }
         }
-        
+
       }
 
       .list-item-info{

@@ -118,12 +118,26 @@ export default class PhBarChartPolicy extends policy{
           ]
         }
         const that = this
-        const labelsData = data[0] ?  data[0].map(it => it[that.yProperty]) : []
-        labelsData.unshift("")
+        const dataArray = data.map(item => {
+          const itemArray = item.filter(it => it[that.yProperty] && (it[that.yProperty].toLowerCase() !== 'fn' && it[that.yProperty].toLowerCase() !== 'fp'))
+          const specialItem = item.filter(it => it[that.yProperty] && (it[that.yProperty].toLowerCase() === 'fn' || it[that.yProperty].toLowerCase() === 'fp'))[0]
+          if (specialItem) itemArray.push(specialItem)
+          return itemArray
+        })
+        const dataArraySort = dataArray.filter(it => it[0] && it[0][that.xProperty] && (it[0][that.xProperty].toLowerCase() !== 'fn' && it[0][that.xProperty].toLowerCase() !== 'fp'))
+        const dataArraySpecialItem = dataArray.filter(it => it[0] && it[0][that.xProperty] && (it[0][that.xProperty].toLowerCase() === 'fn' || it[0][that.xProperty].toLowerCase() === 'fp'))[0]
+        if (dataArraySpecialItem) dataArraySort.push(dataArraySpecialItem)
+        console.log("最终数据", dataArraySort)
+
+        const labelsDatax = dataArraySort[0] ?  dataArraySort[0].map(it => it[that.yProperty]) : []
+        labelsDatax.unshift("")
+        const labelsDatay = dataArraySort.map(it => it[0] ? it[0][that.xProperty] : '')
+        labelsDatay.unshift("")
+        console.log(labelsDatax, labelsDatay)
         const legned = ["正确"]
 
-        const numrows = data.length;
-        const numcols = data[0] ? data[0].length : 0
+        const numrows = dataArraySort.length;
+        const numcols = dataArraySort[0] ? dataArraySort[0].length : 0
 
         let title = this.title
         const marginTop = this.marginTop
@@ -162,8 +176,8 @@ export default class PhBarChartPolicy extends policy{
         }
 
         // Compute values.
-        const X = d3.map(data, computeX);
-        const Y = d3.map(data, computeY);
+        const X = d3.map(dataArraySort, computeX);
+        const Y = d3.map(dataArraySort, computeY);
 
         // Compute default domains, and unique the x-domain.
         const xDomain = computeXDomain(d3, X)
@@ -186,9 +200,9 @@ export default class PhBarChartPolicy extends policy{
             const formatValue = yScale.tickFormat(100, yFormat);
             title = i => `${X[i]}\n${formatValue(Y[i])}`;
         } else {
-            const O = d3.map(data, d => d);
+            const O = d3.map(dataArraySort, d => d);
             const T = title;
-            title = i => T(O[i], i, data);
+            title = i => T(O[i], i, dataArraySort);
         }
 
         
@@ -217,7 +231,7 @@ export default class PhBarChartPolicy extends policy{
             .rangeRound([0, height - marginTop - marginBottom]);
 
         var row = svg.selectAll(".row")
-            .data(data)
+            .data(dataArraySort)
             .enter().append("g")
             .attr("class", "row")
             .attr("transform", function(d, i) { return "translate(0," + y(i) + ")"; });
@@ -245,7 +259,7 @@ export default class PhBarChartPolicy extends policy{
             .text(function(d, i) { return d[that.zProperty]; });
         
         row.selectAll(".cell")
-            .data(function(d, i) { return data[i]; })
+            .data(function(d, i) { return dataArraySort[i]; })
             .style("fill", (d, x, y) => {
               if (d[that.xProperty] === d[that.yProperty]) return '#50BBAE'
               return '#ffffff'
@@ -258,7 +272,7 @@ export default class PhBarChartPolicy extends policy{
 
         //X轴
         const columnLabels = labels.selectAll(".column-label")
-            .data(labelsData)
+            .data(labelsDatax)
             .enter().append("g")
             .attr("class", "column-label")
             .attr("transform", function(d, i) { 
@@ -283,7 +297,7 @@ export default class PhBarChartPolicy extends policy{
       
         //Y轴
         const rowLabels = labels.selectAll(".row-label")
-            .data(labelsData.filter(it => it))
+            .data(labelsDatay.filter(it => it))
             .enter().append("g")
             .attr("class", "row-label")
             .attr("transform", function(d, i) { return "translate(" + 0 + "," + y(i) + ")"; });
@@ -307,17 +321,17 @@ export default class PhBarChartPolicy extends policy{
             .data(legned)
             .enter().append("g")
             .attr("class", "legned")
-            .attr("transform", function(d, i) { return "translate(" + 0  + "," + (y.bandwidth() * (data.length)) + ")"; });
+            .attr("transform", function(d, i) { return "translate(" + 0  + "," + (y.bandwidth() * (dataArraySort.length)) + ")"; });
 
         legneds.append('circle')
             .attr('r', 7)
             .attr('cy', (v, i) => { return i*20+5 })
             .attr("fill", "#50BBAE")
-            .attr("transform", function(d, i) { return "translate(" + ((x.bandwidth() * (labelsData.length - 1) - marginLeft) / 2 - marginLeft - d.length * 9)  + "," + 14 + ")"; });
+            .attr("transform", function(d, i) { return "translate(" + ((x.bandwidth() * (labelsDatax.length - 1) - marginLeft) / 2 - marginLeft - d.length * 9)  + "," + 14 + ")"; });
         
         legneds.append("text")
             .attr("x", (d, i) => {
-              return (x.bandwidth() * (labelsData.length - 1) - marginLeft) / 2 - marginLeft
+              return (x.bandwidth() * (labelsDatax.length - 1) - marginLeft) / 2 - marginLeft
             })
             .attr("y", marginBottom / 2)
             .attr("dy", ".32em")

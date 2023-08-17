@@ -57,19 +57,23 @@ const classifyParams = {
     },
     "chartsType": "normal_chart",
     "xAxisLabels": ["class_type"],
-    "yAxisLabels": [{
-      "column": "fn",
-      "agg": "sum",
-      "key": "fn"
-    }, {
-      "column": "fp",
-      "agg": "sum",
-      "key": "fp"
-    }, {
-      "column": "tp",
-      "agg": "sum",
-      "key": "tp"
-    }],
+    "yAxisLabels": [
+      // {
+      // "column": "漏识别",
+      // "agg": "sum",
+      // "key": "fn"
+      // }, 
+      // {
+      //   "column": "多识别",
+      //   "agg": "sum",
+      //   "key": "fp"
+      // },
+      {
+        "column": "正确识别",
+        "agg": "sum",
+        "key": "tp"
+      }
+  ],
     "customParams": {
       "match": [{
         "runid": ""
@@ -105,23 +109,25 @@ const classifyParams = {
       "column": "recall",
       "agg": "sum",
       "key": "recall"
-    }, {
-      "column": "precision",
-      "agg": "sum",
-      "key": "precision"
-    }, {
-      "column": "macro_p",
-      "agg": "sum",
-      "key": "macro_p"
-    }, {
-      "column": "macro_r",
-      "agg": "sum",
-      "key": "macro_r"
-    }, {
-      "column": "macro_f1",
-      "agg": "sum",
-      "key": "macro_f1"
-    }],
+    }, 
+    // {
+    //   "column": "precision",
+    //   "agg": "sum",
+    //   "key": "precision"
+    // }, {
+    //   "column": "macro_p",
+    //   "agg": "sum",
+    //   "key": "macro_p"
+    // }, {
+    //   "column": "macro_r",
+    //   "agg": "sum",
+    //   "key": "macro_r"
+    // }, {
+    //   "column": "macro_f1",
+    //   "agg": "sum",
+    //   "key": "macro_f1"
+    // }
+  ],
     "customParams": {
       "match": [{
         "runid": ""
@@ -207,49 +213,67 @@ const classifyParams = {
     }
   },
   timeAllData1Params: {
-    "dataSource": {"db_type": "mongo", "table_name": "kpi_matching_df"},
-    "chartsType": "normal_chart",
-    "xAxisLabels": ["obj_frame_index"],
-    "yAxisLabels": [{"column": "match_tp_sum", "agg": "sum","key": "match_tp"}, {"column": "match_fp_sum", "agg": "sum","key": "match_fp"}, {"column": "match_fn_sum", "agg": "sum","key": "match_fn"}],
-    "customParams": {
-        "match": [{"runid": ""}],
-        "sort": {"obj_frame_index":1},
-        "paging": {
-          "limit": 0,
-          "offset": 0
-        },
-        "project": {
-            "match_tp": {
-                "$cond": {
-                    "if": {
-                        "$eq": ["$match", "tp"]
-                    },
-                    "then": 1,
-                    "else": 0
-                }
-            },
-            "match_fp": {
-                "$cond": {
-                    "if": {
-                        "$eq": ["$match", "fp"]
-                    },
-                    "then": 1,
-                    "else": 0
-                }
-            },
-            "match_fn": {
-                "$cond": {
-                    "if": {
-                        "$eq": ["$match", "fn"]
-                    },
-                    "then": 1,
-                    "else": 0
-                }
-            },
-            "obj_frame_index": 1
-        }
-    }
+      "dataSource": {"db_type": "mongo", "table_name": "kpi_ts_matrix"},
+      "chartsType": "normal_chart",
+      "xAxisLabels": ["frame_id"],
+      "yAxisLabels": [
+          {"column": "tp", "agg": "sum","key": "tp"},
+          //{"column": "fp", "agg": "sum","key": "fp"},
+          // {"column": "fn", "agg": "sum","key": "fn"}
+      ],
+      "customParams": {
+          "match": [{"runid": ""}],
+          "sort": {"frame_id":1},
+          "paging": {
+              "limit": 10,
+              "offset": 0
+          }
+      }
   },
+  // {
+  //   "dataSource": {"db_type": "mongo", "table_name": "kpi_matching_df"},
+  //   "chartsType": "normal_chart",
+  //   "xAxisLabels": ["obj_frame_index"],
+  //   "yAxisLabels": [{"column": "match_tp_sum", "agg": "sum","key": "match_tp"}, {"column": "match_fp_sum", "agg": "sum","key": "match_fp"}, {"column": "match_fn_sum", "agg": "sum","key": "match_fn"}],
+  //   "customParams": {
+  //       "match": [{"runid": ""}],
+  //       "sort": {"obj_frame_index":1},
+  //       "paging": {
+  //         "limit": 0,
+  //         "offset": 0
+  //       },
+  //       "project": {
+  //           "match_tp": {
+  //               "$cond": {
+  //                   "if": {
+  //                       "$eq": ["$match", "tp"]
+  //                   },
+  //                   "then": 1,
+  //                   "else": 0
+  //               }
+  //           },
+  //           "match_fp": {
+  //               "$cond": {
+  //                   "if": {
+  //                       "$eq": ["$match", "fp"]
+  //                   },
+  //                   "then": 1,
+  //                   "else": 0
+  //               }
+  //           },
+  //           "match_fn": {
+  //               "$cond": {
+  //                   "if": {
+  //                       "$eq": ["$match", "fn"]
+  //                   },
+  //                   "then": 1,
+  //                   "else": 0
+  //               }
+  //           },
+  //           "obj_frame_index": 1
+  //       }
+  //   }
+  // },
   timeAllData2TotalParams: {
     "dataSource": {"db_type": "mongo", "table_name": "kpi_ts_matrix"},
     "chartsType": "count_chart",
@@ -259,7 +283,8 @@ const classifyParams = {
         {"column": "precision", "agg": "sum","key": "precision"},
         {"column": "marco_r", "agg": "sum","key": "marco_r"},
         {"column": "marco_p", "agg": "sum","key": "marco_p"},
-        {"column": "marco_f1", "agg": "sum","key": "marco_f1"}],
+        {"column": "marco_f1", "agg": "sum","key": "marco_f1"}
+    ],
     "customParams": {
         "match": [{"runid": ""}],
         "sort": {"frame_id":1},
@@ -272,10 +297,11 @@ const classifyParams = {
     "xAxisLabels": ["frame_id"],
     "yAxisLabels": [
         {"column": "recall", "agg": "sum","key": "recall"},
-        {"column": "precision", "agg": "sum","key": "precision"},
-        {"column": "marco_r", "agg": "sum","key": "marco_r"},
-        {"column": "marco_p", "agg": "sum","key": "marco_p"},
-        {"column": "marco_f1", "agg": "sum","key": "marco_f1"}],
+        // {"column": "precision", "agg": "sum","key": "precision"},
+        // {"column": "marco_r", "agg": "sum","key": "marco_r"},
+        // {"column": "marco_p", "agg": "sum","key": "marco_p"},
+        // {"column": "marco_f1", "agg": "sum","key": "marco_f1"}
+      ],
     "customParams": {
         "match": [{"runid": ""}],
         "sort": {"frame_id":1},
@@ -317,16 +343,20 @@ const classifyParams = {
     "xAxisLabels": ["dis_bins"],
     "yAxisLabels": [
         {"column": "tp", "agg": "sum","key": "tp"},
-        {"column": "fp", "agg": "sum","key": "fp"},
-        {"column": "fn", "agg": "sum","key": "fn"}
+        // {"column": "fp", "agg": "sum","key": "fp"},
+        // {"column": "fn", "agg": "sum","key": "fn"}
         ],
     "customParams": {
         "match": [{"runid": ""}],
         "sort": {"dis_bins":1},
-        "paging": {
-          "limit": 10,
-          "offset": 0
-        },
+        "project": {
+          "tp": 1,
+          //"fp": 1,
+          //"fn": 1,
+          "dis_bins": {
+              "$multiply": [{"$trunc": { "$divide": ["$dis_bins", 7] }}, 7]
+          }
+      }
     }
   },
   distanceAllData2TotalParams: {
@@ -351,17 +381,22 @@ const classifyParams = {
     "xAxisLabels": ["dis_bins"],
     "yAxisLabels": [
         {"column": "recall", "agg": "sum","key": "recall"},
-        {"column": "precision", "agg": "sum","key": "precision"},
-        {"column": "marco_r", "agg": "sum","key": "marco_r"},
-        {"column": "marco_p", "agg": "sum","key": "marco_p"},
-        {"column": "marco_f1", "agg": "sum","key": "marco_f1"}],
+        // {"column": "precision", "agg": "sum","key": "precision"},
+        // {"column": "marco_r", "agg": "sum","key": "marco_r"},
+        // {"column": "marco_p", "agg": "sum","key": "marco_p"},
+        // {"column": "marco_f1", "agg": "sum","key": "marco_f1"}
+      ],
     "customParams": {
         "match": [{"runid": ""}],
         "sort": {"dis_bins":1},
-        "paging": {
-          "limit": 10,
-          "offset": 0
-        },
+        "project": {
+          "recall": 1,
+          //"marco_r": 1,
+          //"marco_p": 1,
+          "dis_bins": {
+              "$multiply": [{"$trunc": { "$divide": ["$dis_bins", 7] }}, 7]
+          }
+      }
     }
   },
   distanceAllData3Params: {
@@ -383,9 +418,9 @@ const errorIndicatorParams = {
       "xAxisLabels": ["class_type"],
       "yAxisLabels": [
           {"column": "avg_dimension_error", "agg": "sum","key": "avg_dimension_error"},
-          {"column": "ase_x", "agg": "sum","key": "ase_x"},
-          {"column": "ase_z", "agg": "sum","key": "ase_z"},
-          {"column": "ase_y", "agg": "sum","key": "ase_y"}
+          // {"column": "ase_x", "agg": "sum","key": "ase_x"},
+          // {"column": "ase_z", "agg": "sum","key": "ase_z"},
+          // {"column": "ase_y", "agg": "sum","key": "ase_y"}
           ],
       "customParams": {
           "match": [{"runid": ""}],
@@ -398,7 +433,7 @@ const errorIndicatorParams = {
       "xAxisLabels": ["class_type"],
       "yAxisLabels": [
           {"column": "avg_velocity_error", "agg": "sum","key": "avg_velocity_error"},
-          {"column": "std_velocity_error", "agg": "sum","key": "std_velocity_error"}
+          // {"column": "std_velocity_error", "agg": "sum","key": "std_velocity_error"}
           ],
       "customParams": {
           "match": [{"runid": ""}],
@@ -411,9 +446,9 @@ const errorIndicatorParams = {
       "xAxisLabels": ["class_type"],
       "yAxisLabels": [
           {"column": "avg_position_error", "agg": "sum","key": "avg_position_error"},
-          {"column": "ate_x", "agg": "sum","key": "ate_x"},
-          {"column": "ate_y", "agg": "sum","key": "ate_y"},
-          {"column": "ate_y", "agg": "sum","key": "ate_y"}
+          // {"column": "ate_x", "agg": "sum","key": "ate_x"},
+          // {"column": "ate_y", "agg": "sum","key": "ate_y"},
+          // {"column": "ate_y", "agg": "sum","key": "ate_y"}
           ],
       "customParams": {
           "match": [{"runid": ""}],
@@ -426,7 +461,7 @@ const errorIndicatorParams = {
       "xAxisLabels": ["class_type"],
       "yAxisLabels": [
           {"column": "avg_yaw_error", "agg": "sum","key": "avg_yaw_error"},
-          {"column": "std_yaw_error", "agg": "sum","key": "std_yaw_error"}
+          // {"column": "std_yaw_error", "agg": "sum","key": "std_yaw_error"}
           ],
       "customParams": {
           "match": [{"runid": ""}],
@@ -449,15 +484,16 @@ const errorIndicatorParams = {
           "count": "total",
       }
   },
+  // 按时间分段统计轮廓误差
   timeAllData1Params: {
       "dataSource": {"db_type": "mongo", "table_name": "kpi_ts_matrix"},
       "chartsType": "normal_chart",
       "xAxisLabels": ["frame_id"],
       "yAxisLabels": [
           {"column": "avg_dimension_error", "agg": "sum","key": "avg_dimension_error"},
-          {"column": "ase_x", "agg": "sum","key": "ase_x"},
-          {"column": "ase_z", "agg": "sum","key": "ase_z"},
-          {"column": "ase_y", "agg": "sum","key": "ase_y"}
+          // {"column": "ase_x", "agg": "sum","key": "ase_x"},
+          // {"column": "ase_z", "agg": "sum","key": "ase_z"},
+          // {"column": "ase_y", "agg": "sum","key": "ase_y"}
           ],
       "customParams": {
           "match": [{"runid": ""}],
@@ -484,15 +520,16 @@ const errorIndicatorParams = {
           "count": "total",
       }
   },
+  // 按时间分段统计位置误差
   timeAllData2Params: {
       "dataSource": {"db_type": "mongo", "table_name": "kpi_ts_matrix"},
       "chartsType": "normal_chart",
       "xAxisLabels": ["frame_id"],
       "yAxisLabels": [
           {"column": "avg_position_error", "agg": "sum","key": "avg_position_error"},
-          {"column": "ate_x", "agg": "sum","key": "ate_x"},
-          {"column": "ate_y", "agg": "sum","key": "ate_y"},
-          {"column": "ate_y", "agg": "sum","key": "ate_y"}
+          // {"column": "ate_x", "agg": "sum","key": "ate_x"},
+          // {"column": "ate_y", "agg": "sum","key": "ate_y"},
+          // {"column": "ate_y", "agg": "sum","key": "ate_y"}
           ],
       "customParams": {
           "match": [{"runid": ""}],
@@ -517,13 +554,14 @@ const errorIndicatorParams = {
           "count": "total",
       }
   },
+  // 按时间分段统计速度误差
   timeAllData3Params: {
       "dataSource": {"db_type": "mongo", "table_name": "kpi_ts_matrix"},
       "chartsType": "normal_chart",
       "xAxisLabels": ["frame_id"],
       "yAxisLabels": [
           {"column": "avg_velocity_error", "agg": "sum","key": "avg_velocity_error"},
-          {"column": "std_velocity_error", "agg": "sum","key": "std_velocity_error"}
+          // {"column": "std_velocity_error", "agg": "sum","key": "std_velocity_error"}
           ],
       "customParams": {
           "match": [{"runid": ""}],
@@ -548,13 +586,14 @@ const errorIndicatorParams = {
           "count": "total",
       }
   },
+  // 按时间分段统计方向误差
   timeAllData4Params: {
       "dataSource": {"db_type": "mongo", "table_name": "kpi_ts_matrix"},
       "chartsType": "normal_chart",
       "xAxisLabels": ["frame_id"],
       "yAxisLabels": [
           {"column": "avg_yaw_error", "agg": "sum","key": "avg_yaw_error"},
-          {"column": "std_yaw_error", "agg": "sum","key": "std_yaw_error"}
+          // {"column": "std_yaw_error", "agg": "sum","key": "std_yaw_error"}
           ],
       "customParams": {
           "match": [{"runid": ""}],
@@ -587,17 +626,25 @@ const errorIndicatorParams = {
       "xAxisLabels": ["dis_bins"],
       "yAxisLabels": [
           {"column": "avg_dimension_error", "agg": "sum","key": "avg_dimension_error"},
-          {"column": "ase_x", "agg": "sum","key": "ase_x"},
-          {"column": "ase_z", "agg": "sum","key": "ase_z"},
-          {"column": "ase_y", "agg": "sum","key": "ase_y"}
+          // {"column": "ase_x", "agg": "sum","key": "ase_x"},
+          // {"column": "ase_z", "agg": "sum","key": "ase_z"},
+          // {"column": "ase_y", "agg": "sum","key": "ase_y"}
           ],
       "customParams": {
           "match": [{"runid": ""}],
           "sort": {"dis_bins":1},
-          "paging": {
-            "limit": 10,
-            "offset": 0
-          },
+          // "paging": {
+          //   "limit": 10,
+          //   "offset": 0
+          // },
+          "project": {
+            "avg_dimension_error": 1,
+            //"ase_x": 1,
+            //"ase_z": 1,
+            "dis_bins": {
+                "$multiply": [{"$trunc": { "$divide": ["$dis_bins", 7] }}, 7]
+            }
+          }
       }
   },
   distanceAllData2TotalParams: {
@@ -622,17 +669,19 @@ const errorIndicatorParams = {
       "xAxisLabels": ["dis_bins"],
       "yAxisLabels": [
           {"column": "avg_position_error", "agg": "sum","key": "avg_position_error"},
-          {"column": "ate_x", "agg": "sum","key": "ate_x"},
-          {"column": "ate_y", "agg": "sum","key": "ate_y"},
-          {"column": "ate_y", "agg": "sum","key": "ate_y"}
+          // {"column": "ate_x", "agg": "sum","key": "ate_x"},
+          // {"column": "ate_y", "agg": "sum","key": "ate_y"},
+          // {"column": "ate_y", "agg": "sum","key": "ate_y"}
           ],
       "customParams": {
           "match": [{"runid": ""}],
           "sort": {"dis_bins":1},
-          "paging": {
-            "limit": 10,
-            "offset": 0
-          },
+          "project": {
+            "avg_position_error": 1,
+            "dis_bins": {
+                "$multiply": [{"$trunc": { "$divide": ["$dis_bins", 7] }}, 7]
+            }
+          }
       }
   },
   distanceAllData3TotalParams: {
@@ -655,15 +704,17 @@ const errorIndicatorParams = {
       "xAxisLabels": ["dis_bins"],
       "yAxisLabels": [
           {"column": "avg_velocity_error", "agg": "sum","key": "avg_velocity_error"},
-          {"column": "std_velocity_error", "agg": "sum","key": "std_velocity_error"}
+          // {"column": "std_velocity_error", "agg": "sum","key": "std_velocity_error"}
           ],
       "customParams": {
           "match": [{"runid": ""}],
           "sort": {"dis_bins":1},
-          "paging": {
-            "limit": 10,
-            "offset": 0
-          },
+          "project": {
+            "avg_velocity_error": 1,
+            "dis_bins": {
+                "$multiply": [{"$trunc": { "$divide": ["$dis_bins", 7] }}, 7]
+            }
+          }
       }
   },
   distanceAllData4TotalParams: {
@@ -686,15 +737,17 @@ const errorIndicatorParams = {
       "xAxisLabels": ["dis_bins"],
       "yAxisLabels": [
           {"column": "avg_yaw_error", "agg": "sum","key": "avg_yaw_error"},
-          {"column": "std_yaw_error", "agg": "sum","key": "std_yaw_error"}
+          // {"column": "std_yaw_error", "agg": "sum","key": "std_yaw_error"}
           ],
       "customParams": {
           "match": [{"runid": ""}],
           "sort": {"dis_bins":1},
-          "paging": {
-            "limit": 10,
-            "offset": 0
-          },
+          "project": {
+            "avg_yaw_error": 1,
+            "dis_bins": {
+                "$multiply": [{"$trunc": { "$divide": ["$dis_bins", 7] }}, 7]
+            }
+          }
       }
   },
 }
