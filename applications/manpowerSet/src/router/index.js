@@ -1,7 +1,7 @@
 import Vue from 'vue'
 import VueRouter from 'vue-router'
 import layout from '../layout'
-import stepList from '../views/script/list'
+import manpowerSet from '../views/script/list'
 import scriptInfo from '../views/script/scriptInfo.vue'
 Vue.use(VueRouter)
 
@@ -15,9 +15,9 @@ const routes = [
     component: layout,
     children:[
       {
-        path: 'stepShowList/:id',
-        name: 'stepList',
-        component: stepList
+        path: 'manpowerSet/:id',
+        name: 'manpowerSet',
+        component: manpowerSet
       },
       {
         path: 'scriptInfo/:id',

@@ -1,13 +1,13 @@
 const { defineConfig } = require('@vue/cli-service')
 const path = require('path')
 const packageName = require('./package.json').name;
-const port = process.env.port || process.env.npm_config_port || 8088 // dev port
+const port = process.env.port || process.env.npm_config_port || 8089 // dev port
 
 function resolve(dir) {
   return path.join(__dirname, dir)
 }
 module.exports = defineConfig({
-  publicPath: `/apps/stepList`,
+  publicPath: `/apps/manpowerSet`,
   transpileDependencies: true,
   lintOnSave:false,
   devServer:{
