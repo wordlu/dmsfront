@@ -214,7 +214,7 @@ const classifyParams = {
   },
   timeAllData1Params: {
       "dataSource": {"db_type": "mongo", "table_name": "kpi_ts_matrix"},
-      "chartsType": "continue_chart",
+      "chartsType": "normal_chart",
       "xAxisLabels": ["frame_id"],
       "yAxisLabels": [
           {"column": "tp", "agg": "sum","key": "tp"},
@@ -293,7 +293,7 @@ const classifyParams = {
   },
   timeAllData2Params: {
     "dataSource": {"db_type": "mongo", "table_name": "kpi_ts_matrix"},
-    "chartsType": "continue_chart",
+    "chartsType": "normal_chart",
     "xAxisLabels": ["frame_id"],
     "yAxisLabels": [
         {"column": "recall", "agg": "sum","key": "recall"},
@@ -313,7 +313,7 @@ const classifyParams = {
   },
   timeAllData3Params: {
     "dataSource": {"db_type": "mongo", "table_name": "kpi_ts_matrix"},
-    "chartsType": "continue_chart",
+    "chartsType": "normal_chart",
     "xAxisLabels": ["frame_id"],
     "yAxisLabels": [
         {"column": "class_precision", "agg": "sum","key": "class_precision"}],
@@ -621,7 +621,7 @@ const errorIndicatorParams = {
   },
   distanceAllData1Params: {
       "dataSource": {"db_type": "mongo", "table_name": "kpi_pos_df"},
-      "chartsType": "normal_chart",
+      "chartsType": "continue_chart",
       "xAxisLabels": ["dis_bins"],
       "yAxisLabels": [
           {"column": "avg_dimension_error", "agg": "avg","key": "avg_dimension_error"},
@@ -661,7 +661,7 @@ const errorIndicatorParams = {
   },
   distanceAllData2Params: {
       "dataSource": {"db_type": "mongo", "table_name": "kpi_pos_df"},
-      "chartsType": "normal_chart",
+      "chartsType": "continue_chart",
       "xAxisLabels": ["dis_bins"],
       "yAxisLabels": [
           {"column": "avg_position_error", "agg": "avg","key": "avg_position_error"},
@@ -695,7 +695,7 @@ const errorIndicatorParams = {
   },
   distanceAllData3Params: {
       "dataSource": {"db_type": "mongo", "table_name": "kpi_pos_df"},
-      "chartsType": "normal_chart",
+      "chartsType": "continue_chart",
       "xAxisLabels": ["dis_bins"],
       "yAxisLabels": [
           {"column": "avg_velocity_error", "agg": "avg","key": "avg_velocity_error"},
@@ -727,7 +727,7 @@ const errorIndicatorParams = {
   },
   distanceAllData4Params: {
       "dataSource": {"db_type": "mongo", "table_name": "kpi_pos_df"},
-      "chartsType": "normal_chart",
+      "chartsType": "continue_chart",
       "xAxisLabels": ["dis_bins"],
       "yAxisLabels": [
           {"column": "avg_yaw_error", "agg": "avg","key": "avg_yaw_error"},
