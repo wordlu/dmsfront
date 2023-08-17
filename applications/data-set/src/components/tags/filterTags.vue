@@ -44,6 +44,11 @@ export default {
     showFilterContent:Boolean,
     icons:Array,
     oneClearTag:Object,
+    categoryStr:String,
+    iconName:{
+      type: String,
+      default: ''
+    },
     reAllTags:Number
   },
   data(){
@@ -102,7 +107,8 @@ export default {
   },
   methods:{
     getIcons(){
-      this.$api['findAll']('tags',{project:this.$route.params.id, category: '环境,道路,车辆,trip'}).then(res=>{
+      // console.log("~~~~~~"+this.iconName)
+      this.$api['findAll']('tags',{project:this.$route.params.id, category: this.categoryStr, name: this.iconName}).then(res=>{
         this.icons_all = res.data
         this.$emit('setAllTags',this.icons_all)
         this.setIconsAllStatus()
