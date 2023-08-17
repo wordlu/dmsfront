@@ -66,6 +66,38 @@ export default class PhBarChartPolicy extends policy{
         if (!data || data.length === 0) {
           data = [{}]
         }
+      //   this.xProperty = 'frame_id'
+      //   this.yProperty = '多识别'
+      //   data = [
+      //     {
+      //         "多识别": -1,
+      //         "frame_id": 0
+      //     },
+      //     {
+      //         "多识别": 2,
+      //         "frame_id": 1
+      //     },
+      //     {
+      //         "多识别": 0,
+      //         "frame_id": 2
+      //     },
+      //     {
+      //         "多识别": 0,
+      //         "frame_id": 3
+      //     },
+      //     {
+      //         "多识别": 1,
+      //         "frame_id": 4
+      //     },
+      //     {
+      //         "多识别": 0,
+      //         "frame_id": 5
+      //     },
+      //     {
+      //         "多识别": 0,
+      //         "frame_id": 6
+      //     }
+      // ]
         
         // const bColor = ['#4385F4', '#34A853', '#FBBC05', '#E94335', '#01ACC2', '#AAACC2']
         const bColor = ['#FFC999', '#FC9F3A', '#FC870A', '#F70', '#CC5F00']
@@ -193,10 +225,23 @@ export default class PhBarChartPolicy extends policy{
             return val
           })
           .attr('y', (g) => {
-            return yScale(g[1]) - marginBottom
+            if (g[1] === 0) {
+              return yScale(0.05) - marginBottom
+            } else {
+              return yScale(g[1]) - marginBottom
+            }
           })
           .attr('width', xScale.bandwidth() / items[0].length)
-          .attr('height', (g) => yScale(0) - yScale(g[1]))
+          .attr('height', (g) => {
+            if (g[1] < 0) {
+              return 0
+            } else if (g[1] === 0) {
+              return yScale(0) - yScale(0.05)
+            } else {
+              return  yScale(0) - yScale(g[1])
+            }
+            // return  yScale(0) - yScale(g[1])
+          })
           .append("title")
           .text((a, b, c) => {
             return a[0] + '-' + a[2] + '-' + a[1]

@@ -214,7 +214,7 @@ const classifyParams = {
   },
   timeAllData1Params: {
       "dataSource": {"db_type": "mongo", "table_name": "kpi_ts_matrix"},
-      "chartsType": "normal_chart",
+      "chartsType": "continue_chart",
       "xAxisLabels": ["frame_id"],
       "yAxisLabels": [
           {"column": "tp", "agg": "sum","key": "tp"},
@@ -293,7 +293,7 @@ const classifyParams = {
   },
   timeAllData2Params: {
     "dataSource": {"db_type": "mongo", "table_name": "kpi_ts_matrix"},
-    "chartsType": "normal_chart",
+    "chartsType": "continue_chart",
     "xAxisLabels": ["frame_id"],
     "yAxisLabels": [
         {"column": "recall", "agg": "sum","key": "recall"},
@@ -313,7 +313,7 @@ const classifyParams = {
   },
   timeAllData3Params: {
     "dataSource": {"db_type": "mongo", "table_name": "kpi_ts_matrix"},
-    "chartsType": "normal_chart",
+    "chartsType": "continue_chart",
     "xAxisLabels": ["frame_id"],
     "yAxisLabels": [
         {"column": "class_precision", "agg": "sum","key": "class_precision"}],
@@ -339,7 +339,7 @@ const classifyParams = {
   },
   distanceAllData1Params: {
     "dataSource": {"db_type": "mongo", "table_name": "kpi_pos_df"},
-    "chartsType": "normal_chart",
+    "chartsType": "continue_chart",
     "xAxisLabels": ["dis_bins"],
     "yAxisLabels": [
         {"column": "tp", "agg": "sum","key": "tp"},
@@ -377,7 +377,7 @@ const classifyParams = {
   },
   distanceAllData2Params: {
     "dataSource": {"db_type": "mongo", "table_name": "kpi_pos_df"},
-    "chartsType": "normal_chart",
+    "chartsType": "continue_chart",
     "xAxisLabels": ["dis_bins"],
     "yAxisLabels": [
         {"column": "recall", "agg": "sum","key": "recall"},
