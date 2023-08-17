@@ -72,3 +72,11 @@ export function func_flow_adapter(data) {
   })
 }
 
+
+export function getMdData(query) {
+  return request({
+    url: `/${query.path}`,
+    method: 'get',
+    params: {}
+  })
+}
