@@ -7,6 +7,7 @@ import $api from '@/jsonapi/api'
 import $dailyReport from '@/jsonapi/dailyReport'
 import $systemApi from '@/jsonapi/system'
 import $dmsApi from '@/jsonapi/dms'
+import $labelApi from '@/jsonapi/labelDms'
 import Layout1 from '@/layout'
 import Layout2 from '@/layouts/layout2'
 import i18n from '@/lang'
@@ -367,6 +368,7 @@ const actions = {
         const accessRoutes = [];
         const micro_app = res.client.micro_app;
         let setApps=[]
+        console.log(micro_app,'micro_app');
         let special=[]
         let layout;
 
@@ -400,6 +402,8 @@ const actions = {
           setApps[i].props.api = $api;
           setApps[i].props.dailyReport = $dailyReport;
           setApps[i].props.dmsApi = $dmsApi;
+          setApps[i].props.labelApi = $labelApi;
+
           setApps[i].props.menuList = state.menuList;
           setApps[i].props.icons = Vue.prototype.$icons;
           setApps[i].props.filter = Vue.prototype.$filter;
