@@ -100,7 +100,7 @@ export default class PhBarChartPolicy extends policy{
       // ]
         
         // const bColor = ['#4385F4', '#34A853', '#FBBC05', '#E94335', '#01ACC2', '#AAACC2']
-        const bColor = ['#FFC999', '#FC9F3A', '#FC870A', '#F70', '#CC5F00']
+        const bColor = ['#FC9F3A', '#FFC999', '#FC870A', '#F70', '#CC5F00']
         let title = this.title
         const marginTop = this.marginTop
         const marginRight = this.marginRight
