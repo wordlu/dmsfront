@@ -41,6 +41,7 @@ export async function mount(props) {
   Vue.prototype.$CommandInfoIsVisible = setting //显示隐藏方法共享
   Vue.prototype.$api = dmsApi //api方法共享
   Vue.prototype.$labelApi = labelApi //label api方法共享
+  render(props)
 }
 
 export async function unmount(props) {

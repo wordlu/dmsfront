@@ -1,5 +1,12 @@
 <template>
   <div class="script_table">
+    <el-menu :default-active="activeIndex" class="el-menu-demo" mode="horizontal" @select="handleSelect">
+      <el-menu-item index="标注中">标注</el-menu-item>
+      <el-menu-item index="审核中">审核</el-menu-item>
+      <el-menu-item index="质检中">质检</el-menu-item>
+      <!-- <el-menu-item index="4">审核</el-menu-item> -->
+    </el-menu>
+    <!--  -->
     <!-- task -->
     <el-table 
       ref="multipleTable"
@@ -18,7 +25,7 @@
       <el-table-column
         label="taskname" >
         <template slot-scope="scope">
-        {{scope.row.attributes?.taskname}}
+        {{scope.row.taskname}}
         </template>
       </el-table-column>
       <!-- 时间 -->
@@ -26,7 +33,7 @@
         label="时间" width="330px">
         <template slot-scope="scope">
           <!-- 时间 -->
-          {{ formatter(scope.row.attributes?.startdate,"yyyy-MM-dd hh:mm:ss") }} - {{ formatter(scope.row.attributes?.enddate,"yyyy-MM-dd hh:mm:ss") }}
+          {{ formatter(scope.row.startdate,"yyyy-MM-dd hh:mm:ss") }} - {{ formatter(scope.row.enddate,"yyyy-MM-dd hh:mm:ss") }}
         </template>
       </el-table-column>
       <!-- 数据集名称 -->
@@ -37,30 +44,30 @@
       </el-table-column>
      
       <!-- 标注数据集 tag-->
-      <el-table-column v-if="this.activeIndex == 'single'" 
+      <el-table-column  
         label="标签" align="center">
         <template slot-scope="scope">
           <!-- 标签 -->
-          {{scope.row.attributes?.ref_input?scope.row.attributes?.ref_input.name:''}}
-          <tags :icons="filterTags(scope.row.attributes?.ref_input?.tags)" :hasClear="false"/>
+          {{scope.row.ref_input?scope.row.ref_input.name:''}}
+          <tags :icons="filterTags(scope.row.ref_input?.tags)" :hasClear="false"/>
         </template>
       </el-table-column>
       <!-- 数据集地址 -->
       <el-table-column >
         <template slot-scope="scope">
           数据集地址
-          <!-- <span >{{scope.row.attributes?.parameters?.single_task_ids.join(', ')}}</span> -->
+          <!-- <span >{{scope.row.parameters?.single_task_ids.join(', ')}}</span> -->
         </template>
       </el-table-column>
       <!-- 状态 -->
       <el-table-column >
         <template slot-scope="scope">
           <!-- ||'Processing' -->
-        <span style="color: red;" v-if="scope.row.attributes?.status=='failed'">失败</span>
-        <span style="color: blue;" v-else-if="scope.row.attributes?.status=='running'">进行中</span> 
-        <span style="color: green;" v-else-if="scope.row.attributes?.status=='success'">已通过</span> 
-        <span style="color: yellow;" v-else-if="scope.row.attributes?.status=='queued'">排队中</span>
-        <span v-else >{{scope.row.attributes?.status}}</span>  
+        <span style="color: red;" v-if="scope.row.status=='failed'">失败</span>
+        <span style="color: blue;" v-else-if="scope.row.status=='running'">进行中</span> 
+        <span style="color: green;" v-else-if="scope.row.status=='success'">已通过</span> 
+        <span style="color: yellow;" v-else-if="scope.row.status=='queued'">排队中</span>
+        <span v-else >{{scope.row.status}}</span>  
         </template>
       </el-table-column>
 
@@ -76,9 +83,9 @@
               <el-button type="text" size="small" icon="el-icon-more"></el-button>
             </span>
             <el-dropdown-menu slot="dropdown">
-              <el-dropdown-item   command="KPI" icon="el-icon-more">开始任务</el-dropdown-item>
-              <el-dropdown-item   command="KPI" icon="el-icon-more">提交任务</el-dropdown-item>
-              <el-dropdown-item   command="KPI" icon="el-icon-more">暂停任务</el-dropdown-item>
+              <el-dropdown-item   command="start" icon="el-icon-more">开始任务</el-dropdown-item>
+              <el-dropdown-item   command="submit" icon="el-icon-more">提交任务</el-dropdown-item>
+              <el-dropdown-item   command="pause" icon="el-icon-more">暂停任务</el-dropdown-item>
               <el-dropdown-item   command="KPI" icon="el-icon-more">查看详情</el-dropdown-item>
             </el-dropdown-menu>
           </el-dropdown>
@@ -113,6 +120,8 @@ export default {
   },
   data(){
     return{
+      activeIndex: '标注中',
+
       runArridList:[],//标记已执行的 id列表
       // activeIndex:'single',
       tableData:[],
@@ -121,6 +130,7 @@ export default {
       params:{
         offset:0,
         limit:10,
+        status:'标注中',
         // project:this.$route.params.id
         // type:'标注'
       },
@@ -148,9 +158,16 @@ export default {
     }
   },
   created(){
+    this.params.status= '标注中'
     this.getList()
+    
   },
   methods: {
+    handleSelect(key, keyPath) {
+        this.params.status = key
+        console.log(key, keyPath);
+        this.getList()
+    },
     //数组差异检测
     arraysEqual(array1, array2) {
       return array1.length === array2.length && array1.every((value, index) => value === array2[index]);
@@ -216,18 +233,22 @@ export default {
         // 'project_id':this.params.project,
         'page[limit]':this.params.limit,
         'page[offset]':this.params.offset,
+        'fifter[status]':this.activeIndex
         // 'task_type':task_type||this.activeIndex,
         // 'search_text':this.search.input||undefined
       }
 
-      label_tasks(params)
+
+      this.$labelApi['findAll']('tasks',this.params)
+    
+      // label_tasks(params)
       // this.$api['findAll']('tasks',this.params)
       // this.$api['findAll']('datasets',this.params).then(res=>{
       // this.$api['findAll']('scripts',this.params)
       .then(res=>{
         let data =  JSON.parse(JSON.stringify(res))
         console.log(res,'func_alt_kpi_tasks');
-        this.total = res.meta.count
+        this.total = res.count
         
         this.tableData = JSON.parse(JSON.stringify(res.data))
       }).catch(err=>{
@@ -271,15 +292,45 @@ export default {
         }
     },
     handleCommand(command, row) {
-      if (command === 'KPI') {
-        // this.$router.push(`/script/scriptInfo/${row.id}`)
-        // this.$router.push({path:`/project/scriptInfo/${row.id}`, query: {projectId: this.$route.params.id} });
+      if (command === 'start') {
+        let status 
+        if (row.status =='标注') {
+          status = '标注中'
+        }else if (row.status =='质检') {
+          status = '质检中'
+        }else if (row.status =='审核') {
+          status = '审核中'
+        }
 
-         // 下载 kpi
-        console.log('KPI下载');
-      } else if(command == 'PDF'){
-        // 下载pdf
-        console.log('PDF下载');
+        this.$labelApi['updateItem']('tasks',row.id,{
+          status:status,
+        }).then(res=>{
+          this.getList()
+        })
+
+
+      } else if(command == 'submit'){
+        console.log(row);
+        // 提交
+        // if (row.) {
+          
+        // }
+        // this.$labelApi['updateItem']('tasks',this.params)
+        let status 
+        if (row.status =='标注中') {
+          status = '质检中'
+        }else if (row.status =='质检中') {
+          status = '审核中'
+        }else if (row.status =='审核中') {
+          status = '标注中'
+        }
+        
+        this.$labelApi['updateItem']('tasks',row.id,{
+          status:status,
+        }).then(res=>{
+          this.getList()
+        })
+        
       }
     },
   },
