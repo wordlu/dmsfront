@@ -127,7 +127,7 @@ export default {
         if(this.activeDag.status == 'success'){
           this.toAppPage(info.application)
         }else if(this.activeDag.status == 'failed'){
-
+          
         }
         return;
       }
