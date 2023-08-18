@@ -19,10 +19,12 @@
     <div class="breadcrumb">
       <Breadcrumb id="breadcrumb-container" class="breadcrumb-container" v-show="activeRouter !== '/project/projectlist'"/>
     </div>
-    <div class="main">
-      <navMenu v-if="navMenutype == 'navMenu'"></navMenu>
-      <section id="Appmicro"></section>
-      <router-view />
+    <div id="main">
+      <navMenu :activeRouter="activeRouter" v-if="navMenutype == 'navMenu'"></navMenu>
+      <div :id="navMenutype == 'navMenu'?'containerMenu':'container'">
+        <section id="Appmicro"></section>
+        <router-view />
+      </div>
     </div>
   </div>
 </template>
@@ -46,7 +48,6 @@ export default {
   },
   watch:{
     $route(to,from){
-      // console.log(to.meta.cat,'to.meta.cat')
       if(to.meta.cat == 'menu'){
         this.navMenutype = 'navMenu'
       }else{
@@ -56,7 +57,6 @@ export default {
     }
   },
   created(){
-    console.log(this.$route,'$route')
     if(this.$route.meta.cat == 'menu'){
       this.navMenutype = 'navMenu'
     }else{
@@ -170,14 +170,27 @@ export default {
       }
     }
   }
-  .main{
+  #main{
     display: flex;
     width: 100%;
     height: calc(100% - 130px);
-  }
-  #Appmicro,#__qiankun_microapp_wrapper_for_project__,#__qiankun_microapp_wrapper_for_scene_library__{
-    width: 100%;
-    height: 100%;
+    overflow: hidden;
+    #container{
+      width: 100vw;
+      #Appmicro,#__qiankun_microapp_wrapper_for_project__,#__qiankun_microapp_wrapper_for_scene_library__{
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+      }
+    }
+    #containerMenu{
+      width: calc(100vw - 200px);
+      #Appmicro,#__qiankun_microapp_wrapper_for_project__,#__qiankun_microapp_wrapper_for_scene_library__{
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+      }
+    }
   }
 }
 

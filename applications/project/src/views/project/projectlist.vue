@@ -73,8 +73,7 @@ function toProjectInfo(row){
   jsCookie.set('projectName',row.name);
   jsCookie.set('projectId',row.id);
   if(row.type == 'navMenu'){
-    console.log(proxy.$menuList,'$menuList')
-    window.history.pushState(null,'',`${proxy.$menuList[0].path}/${proxy.$menuList[0].children[0].name}/${row.id}`)
+    window.history.pushState(null,'',`${proxy.$menuList[0].path}/${proxy.$menuList[0].children[0].name}/:id`)
   }else{
     window.history.pushState(null,'',`/project/projectInfo/${row.id}`)
   }
