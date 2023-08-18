@@ -400,9 +400,9 @@ export default {
       marcoOptions: [
         {key:'recall', value: '召回率'}, 
         {key:'precision', value: '准确率'}, 
-        {key:'macro_p', value: '宏精度'}, 
-        {key:'macro_r', value: '宏召回'}, 
-        {key:'macro_f1', value: '宏平衡分数'},
+        {key:'marco_p', value: '宏精度'}, 
+        {key:'marco_r', value: '宏召回'}, 
+        {key:'marco_f1', value: '宏平衡分数'},
       ],
       classifyAllData1Config: {
         typeValue: 'tp',
@@ -1662,7 +1662,7 @@ export default {
       const typeValue = this.distanceAllData2Config.typeValue
       classifyParams.distanceAllData2Params.yAxisLabels = [{
         "column": this.marcoOptions.filter(it => it.key === typeValue)[0]['value'],
-        "agg": "sum",
+        "agg": "avg",
         "key": typeValue
       }]
       // classifyParams.distanceAllData2Params.customParams.paging.limit = this.distanceAllData2Config.stepsValue
