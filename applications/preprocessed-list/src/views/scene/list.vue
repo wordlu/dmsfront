@@ -12,7 +12,7 @@
     <!-- 筛选 -->
     <div class="search">
       <div class="search-input">
-        <el-autocomplete
+        <!-- <el-autocomplete
           v-model="state"
           :fetch-suggestions="querySearch"
           :trigger-on-focus="false"
@@ -22,16 +22,13 @@
           placeholder="搜索数据集名称"
           @select="handleSelect"
           @clear="clearInput"
-        />
-        <!-- <el-date-picker
-          v-model="startEndDate"
-          type="datetimerange"
-          style="width:373px; height: 37px; margin-left: 10px;"
-          range-separator="-"
-          start-placeholder="开始时间"
-          end-placeholder="结束时间"
-          @change="startEndDateChange"
         /> -->
+        <el-input
+          placeholder="搜索数据集名称"
+          style="height:40px;width:320px"
+          clearable
+          v-model="search.input">
+        </el-input>
         <div class="vertical"></div>
       </div>
       <!-- 筛选按钮 -->

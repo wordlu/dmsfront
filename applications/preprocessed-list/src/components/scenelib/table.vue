@@ -205,6 +205,9 @@ export default {
         offset:0,
         limit:10,
         project:this.$route.params.id,
+        sort:'-created',
+        'filter[category]': '前处理',
+        "filter[created][min]":'2000-01-01 00:00:00'
       }
     }
   },
@@ -214,7 +217,19 @@ export default {
     // },
     search:{
       handler(newVal){
-        this.getFilterTags(newVal)
+        let tags = []
+        newVal.icons.forEach(item => {
+          tags.push(item.id)
+        });
+        if(newVal.input !== '' || newVal.input){
+          this.params.fuzzyMatch = [
+            'name',newVal.input
+          ]
+        }else{
+          delete this.params.fuzzyMatch
+        }
+        this.params.tags = tags.toString()
+        this.getList(newVal)
       },
       deep: true
     }
@@ -265,77 +280,19 @@ export default {
     },
     getList(){
       // /api/ca_dms/models/datasets?filter[category]=前处理
-      let params = {
-        'page[offset]': this.params.offset,
-        'page[limit]': this.params.limit,
-        'filter[project]':this.$route.params.id,
-        'sort':'-created',
-        'filter[category]': '前处理',
-        "filter[created][min]":'2000-01-01 00:00:00'
-      }
-
-      if (this.params.input){
-        params['filter[dataset]'] = this.params.input
-      }
-      if (this.params.tags){
-        params['filter[tag]'] = this.params.tags
-      }
+      // let params = {
+      //   'page[offset]': this.params.offset,
+      //   'page[limit]': this.params.limit,
+      //   'filter[project]':this.$route.params.id,
+      //   'sort':'-created',
+      //   'filter[category]': '前处理',
+      //   "filter[created][min]":'2000-01-01 00:00:00'
+      // }
       
-      this.$api['findAll']('datasets', params).then(res=>{
+      this.$api['findAll']('datasets', this.params).then(res=>{
         this.total = res.count
         this.tableData = res.data
       })
-    },
-    async getFilterTags(props) {
-      // let tags;
-      // if (props.icons.length > 0){
-      //   tags = props.icons.filter(it => it.category === '行为交互').map(item => item.id).join(',')
-      //   this.params.tags = tags
-      // } else{
-      //   delete this.params.tags;
-      // }
-      
-      // if (props.input){
-      //   this.params.input = props.input
-      // } else{
-      //   delete this.params.input;
-      // }
-
-      // if (props.startEndDate) {
-      //   this.params.startEndDate = props.startEndDate
-      // } else {
-      //   delete this.params.startEndDate
-      // }
-
-      // const datasetTags = props.icons.filter(it => it.category !== '行为交互').map(item => item.id).join(',')
-
-      // let dsIds = '';
-      // if (datasetTags) {
-      //   const dsData = await this.$api['findAll']('datasets',{
-      //     "offset": 0,
-      //     "limit": 100,
-      //     "project": this.$route.params.id,
-      //     "filter[created][min]": "2000-01-01 00:00:00",
-      //     "tags": datasetTags
-      //   })
-      //   dsIds = dsData ? dsData.data.map(it => it.id).join(',') : ''
-      // }
-      // if (!dsIds && !this.params.tags) {
-      //   this.findAll_result["count"] = 0;
-      //   this.findAll_result["limit"] = 0;
-      //   this.findAll_result["offset"] = 0;
-      //   this.tableData = []
-      //   this.total = 0
-      // }
-      // //有ds并且有tag
-      // if (dsIds) {
-      //   if (this.params.input && dsIds.indexOf(this.params.input) === -1) {
-      //     this.params.input = dsIds + ',' + this.params.input
-      //   } else if (!this.params.input || (this.params.input && dsIds.indexOf(this.params.input) !== -1)) {
-      //     this.params.input = dsIds
-      //   }
-      // }
-      this.getList()
     },
     pageChange() {
       this.getList()
