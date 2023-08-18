@@ -38,14 +38,14 @@
         </el-date-picker>
       </div>
       <!-- 筛选按钮 -->
-      <filterTagsVue 
+      <!-- <filterTagsVue 
         :showFilterContent="showFilterContent" 
         :oneClearTag="oneClearTag" 
         :icons="search.icons"
         @setAllTags="setAllTags"
         @reFilter="reFilter"
         @setShowFilterContent="setShowFilterContent" />
-      <tagsVue style="height: 32px;margin-top: 4px;" :icons="search.icons" @clearTag="clearTag"/>
+      <tagsVue style="height: 32px;margin-top: 4px;" :icons="search.icons" @clearTag="clearTag"/> -->
       <!-- <div class="search-input" v-if="activeIndex =='single'"> 
         <el-input
           placeholder="搜索算法版本"

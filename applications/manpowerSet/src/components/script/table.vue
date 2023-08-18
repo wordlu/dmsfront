@@ -5,7 +5,26 @@
       ref="multipleTable"
       :data="tableData"
       stripe
-      style="width: 100%;height: calc(100% - 0px);overflow: auto;">
+      style="width: calc(100%-56px);height: calc(100% - 0px);overflow: auto;">
+
+
+      <!-- 公司名称 -->
+      <el-table-column
+        label="taskname" >
+        <template slot-scope="scope">
+        {{scope.row?.tenant}}
+        </template>
+      </el-table-column>
+
+      <!-- 用户名称 -->
+      <el-table-column
+        label="用户名称" >
+        <template slot-scope="scope">
+        {{scope.row?.name}}
+        </template>
+      </el-table-column>
+
+
 
       <el-table-column
         prop="id"
@@ -14,44 +33,21 @@
         {{scope.row.id}}
         </template>
       </el-table-column>
-      <!-- 任务名称 -->
-      <el-table-column
-        label="taskname" >
-        <template slot-scope="scope">
-        {{scope.row.attributes?.taskname}}
-        </template>
-      </el-table-column>
       <!-- 时间 -->
-      <el-table-column 
+      <!-- <el-table-column 
         label="时间" width="330px">
         <template slot-scope="scope">
-          <!-- 时间 -->
           {{ formatter(scope.row.attributes?.startdate,"yyyy-MM-dd hh:mm:ss") }} - {{ formatter(scope.row.attributes?.enddate,"yyyy-MM-dd hh:mm:ss") }}
         </template>
-      </el-table-column>
+      </el-table-column> -->
+
       <!-- 数据集名称 -->
       <el-table-column >
         <template slot-scope="scope">
-          数据集名称{{}}
+          作业组
         </template>
       </el-table-column>
-     
-      <!-- 标注数据集 tag-->
-      <el-table-column v-if="this.activeIndex == 'single'" 
-        label="标签" align="center">
-        <template slot-scope="scope">
-          <!-- 标签 -->
-          {{scope.row.attributes?.ref_input?scope.row.attributes?.ref_input.name:''}}
-          <tags :icons="filterTags(scope.row.attributes?.ref_input?.tags)" :hasClear="false"/>
-        </template>
-      </el-table-column>
-      <!-- 数据集地址 -->
-      <el-table-column >
-        <template slot-scope="scope">
-          数据集地址
-          <!-- <span >{{scope.row.attributes?.parameters?.single_task_ids.join(', ')}}</span> -->
-        </template>
-      </el-table-column>
+
       <!-- 状态 -->
       <el-table-column >
         <template slot-scope="scope">
@@ -220,14 +216,14 @@ export default {
         // 'search_text':this.search.input||undefined
       }
 
-      label_tasks(params)
-      // this.$api['findAll']('tasks',this.params)
+      // label_tasks(params)
+      this.$labelApi['findAll']('users',this.params)
       // this.$api['findAll']('datasets',this.params).then(res=>{
       // this.$api['findAll']('scripts',this.params)
       .then(res=>{
         let data =  JSON.parse(JSON.stringify(res))
         console.log(res,'func_alt_kpi_tasks');
-        this.total = res.meta.count
+        this.total = res.count
         
         this.tableData = JSON.parse(JSON.stringify(res.data))
       }).catch(err=>{
