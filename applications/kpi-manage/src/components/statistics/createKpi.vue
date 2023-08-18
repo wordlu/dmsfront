@@ -73,6 +73,8 @@
               range-separator="-"
               start-placeholder="开始时间"
               end-placeholder="结束时间"
+              format="YYYY-MM-DD HH:mm:ss"
+              value-format="YYYY-MM-DD HH:mm:ss"
               @change="startEndDateChange"
               >
             </el-date-picker>
@@ -124,6 +126,7 @@ export default {
   },
   data() {
     return {
+      startEndDate:[],
       dagRunId: '',
       // 可选时间 交集
       startTime: "",
@@ -185,12 +188,7 @@ export default {
 
   methods: {
     startEndDateChange(value) {
-      startEndDate.value = value
-      if (startEndDate.value) {
-        search.value.startEndDate = [Number(value[0].getTime() + '000000'), Number(value[1].getTime() + '000000')]
-      } else {
-        search.value.startEndDate = null
-      }
+      this.startEndDate = value
     },
     addMcpClassify() {
       this.ruleForm.mcp_classify.push([])
