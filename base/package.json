@@ -70,7 +70,7 @@
     "pinyin": "2.9.0",
     "qiankun": "^2.7.2",
     "screenfull": "4.2.0",
-    "showdown": "1.9.0",
+    "showdown": "^1.9.1",
     "single-spa": "^5.9.3",
     "single-spa-vue": "^2.5.1",
     "socket.io-client": "^4.0.1",
