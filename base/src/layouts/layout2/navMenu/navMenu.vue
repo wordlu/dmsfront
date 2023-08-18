@@ -1,6 +1,6 @@
 <template>
   <div id="ld-navMenu">
-    <el-menu default-active="1-4-1" class="el-menu-vertical-demo" @open="handleOpen" @close="handleClose" :collapse="isCollapse">
+    <el-menu :default-active="defaultActive" :router="true" class="el-menu-vertical-demo" @open="handleOpen" @close="handleClose" :collapse="isCollapse">
       <el-submenu v-for="(item,index) in menuList" :key="index" :index="item.path">
         <template slot="title">
           <i class="el-icon-location"></i>
@@ -19,9 +19,15 @@
 import { mapGetters } from 'vuex'
 import { generateTitle } from '@/utils/i18n'
 export default {
+  props:{
+    activeRouter:{
+      type:String
+    }
+  },
   data() {
     return {
-      isCollapse: false
+      isCollapse: false,
+      defaultActive:''
     };
   },
   computed: {
@@ -29,8 +35,14 @@ export default {
       'menuList'
     ])
   },
+  watch:{
+    activeRouter(newVal,oldVal){
+      console.log(newVal,'newValnewValnewVal')
+    }
+  },
   created(){
-    console.log(this.menuList,'menuList')
+    this.defaultActive = this.activeRouter
+    console.log(this.$route,this.activeRouter,'sasasasasaa12121')
   },
   methods: {
     handleOpen(key, keyPath) {

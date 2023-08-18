@@ -185,6 +185,14 @@ const state = {
       activeRule: [],
       props:{}
     },
+    {
+      // 标注 任务管理
+      name: "manpowerSet",
+      entry: "http://localhost:8090/apps/taskManage",
+      container: "#Appmicro",
+      activeRule: [],
+      props:{}
+    },
   ],
   localeData_route_zh:{
     route:{}
