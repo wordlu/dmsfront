@@ -1,9 +1,9 @@
 <template>
   <div class="tags">
     <el-tooltip class="item" v-for="(item,index) in icons" :key="index" effect="dark" :content="item.name" placement="top">
-      <span :class="`icon-item ${item.show?'icon-item-show':''}`" :style="{'background':'#F56C6C'}">
+      <span :class="`icon-item ${item.show?'icon-item-show':''}`" :style="{'background':item.color}">
         <span class="icon-item-Clearday" @click="clickTag(item,index)" >
-          <img :src="'/'+item.pattern" alt="" style="width:32px;height:32px">
+          <img v-if="item.sub != 'custom'" :src="'/'+item.pattern" alt="" style="width:32px;height:32px">
           <span class="icon-item-Clearday-custom" v-if="item.sub == 'custom'">
             {{ item.name }}
           </span>
@@ -86,15 +86,14 @@ export default {
       height: 32px;
       display: flex;
       align-items: center;
-      position: relative;
       &-custom{
-        width: 32px;
+        min-width: 32px;
         height: 100%;
         display: flex;
+        padding-left: 3px;
+        padding-right: 3px;
         align-items: center;
         justify-content: center;
-        position: absolute;
-        top: 0;
         font-size: 12px;
         font-weight: 500;
         color: #ffffff;

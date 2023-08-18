@@ -28,8 +28,8 @@
       <div class="filter-icons">
         <el-tooltip class="item" v-for="(item,index) in restaurants" :key="index" effect="dark" :content="item.name" placement="bottom">
           <el-badge :value="item.hasItem?'已选':''" class="item" type="primary">
-            <span @click="seticons(item)" :key="index" class="icon-item" >
-              <img :src="'/'+item.pattern" alt="" style="width:32px;height:32px">
+            <span @click="seticons(item)" :key="index" class="icon-item"  :style="{'background':item.color}">
+              <img v-if="item.sub != 'custom'" :src="'/'+item.pattern" alt="" style="width:32px;height:32px">
               <span class="icon-item-custom" v-if="item.sub == 'custom'">
                 {{ item.name }}
               </span>
@@ -298,7 +298,7 @@ export default {
       flex-wrap: wrap;
       padding: 16px 0px 12px;
       .icon-item{
-        width: 32px;
+        min-width: 32px;
         height: 32px;
         border-radius: 8px;
         margin-left: 12px;
@@ -308,15 +308,14 @@ export default {
         align-items: center;
         cursor:pointer;
         margin-bottom: 12px;
-        position: relative;
         &-custom{
-          width: 32px;
+          min-width: 32px;
           height: 100%;
           display: flex;
+          padding-left: 3px;
+          padding-right: 3px;
           align-items: center;
           justify-content: center;
-          position: absolute;
-          top: 0;
           font-size: 12px;
           font-weight: 500;
           color: #ffffff;
