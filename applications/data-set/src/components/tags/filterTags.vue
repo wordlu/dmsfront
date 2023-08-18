@@ -50,7 +50,7 @@ export default {
     categoryStr:String,
     iconName:{
       type: String,
-      default: ''
+      default: () =>  ''
     },
     reAllTags:Number
   },
@@ -109,8 +109,7 @@ export default {
     
   },
   methods:{
-    getIcons(){
-      // console.log("~~~~~~"+this.iconName)
+    getIcons(){   
       this.$api['findAll']('tags',{project:this.$route.params.id, category: this.categoryStr, name: this.iconName}).then(res=>{
         this.icons_all = res.data
         this.$emit('setAllTags',this.icons_all)
