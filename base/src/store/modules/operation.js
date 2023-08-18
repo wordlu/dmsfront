@@ -188,7 +188,7 @@ const state = {
     {
       // 标注 任务管理
       name: "manpowerSet",
-      entry: "http://localhost:8090/apps/manpowerSet",
+      entry: "http://localhost:8090/apps/taskManage",
       container: "#Appmicro",
       activeRule: [],
       props:{}
