@@ -1,25 +1,50 @@
 <template>
   <div class="tags">
-    <el-tooltip class="item" v-for="(item,index) in icons" :key="index" effect="dark" :content="item.name" placement="top">
-      <span :class="`icon-item ${item.show?'icon-item-show':''}`" :style="{'background':'#F56C6C'}">
+    <el-tooltip class="item" v-for="(item,index) in getArrangeIcons(icons)" :key="index" effect="dark" :content="item.name" placement="top">
+      <span :class="`icon-item ${item.show?'icon-item-show':''}`" :style="{'background':item.color}">
         <span class="icon-item-Clearday" @click="clickTag(item,index)" >
-          <img :src="'/'+item.pattern" alt="" style="width:32px;height:32px">
+          <img v-if="item.sub != 'custom'" :src="'/'+item.pattern" alt="" style="width:32px;height:32px">
+          <span v-if="item.sub == 'custom'" class="icon-item-Clearday-custom">
+            {{ item.name }}
+          </span>
         </span>
-        <div class="clearTag" v-if="item.show && hasClear" @click="clearTag(index,item)">
-          <svg-icon icon-class="dataSetListClear" class="dataSetListClear" style="width:16px;height:16px"/>
-        </div>
       </span>
     </el-tooltip>
+    <el-dropdown v-show="icons.length > 6">
+      <span class="el-dropdown-link">
+        <el-icon class="el-icon--right"><MoreFilled /></el-icon>
+      </span>
+      <template #dropdown>
+        <el-dropdown-menu>
+          <div class="more-icon-area">
+            <el-tooltip class="item" v-for="(item,index) in getMoreIcons(icons)" :key="index" effect="dark" :content="item.name" placement="top">
+              <span :class="`icon-item ${item.show?'icon-item-show':''}`" :style="{'background':item.color}">
+                <span class="icon-item-Clearday" @click="clickTag(item,index)" >
+                  <img v-if="item.sub != 'custom'" :src="'/'+item.pattern" alt="" style="width:32px;height:32px">
+                  <span v-if="item.sub == 'custom'" class="icon-item-Clearday-custom">
+                    {{ item.name }}
+                  </span>
+                </span>
+              </span>
+            </el-tooltip> 
+          </div>
+                     
+        </el-dropdown-menu>
+      </template>
+    </el-dropdown>
   </div>
 </template>
-
+<script setup>
+  import { More, MoreFilled } from '@element-plus/icons-vue'
+</script>
 <script>
-
 export default {
   props:{
     icons:Array,
-    hasClear:Boolean
+    hasClear:Boolean,
+    arrangeNumber: Number
   },
+  components: { More, MoreFilled },
   data(){
     return{
       origin
@@ -32,6 +57,15 @@ export default {
     
   },
   methods:{
+    getMoreIcons(icons) {
+      return icons.slice(this.arrangeNumber, icons.length+1)
+    },
+    getArrangeIcons(icons) {
+      if (icons.length > this.arrangeNumber) {
+        return icons.slice(0, this.arrangeNumber)
+      }
+      return icons
+    },
     clickTag(row,index){
       if(this.hasClear){
         if(row.show){
@@ -48,49 +82,70 @@ export default {
           this.$set(item,'show',false)
         }
       });
-    },
-    clearTag(index,item){
-      this.icons.splice(index,1)
-      this.$emit('clearTag',item)
     }
   }
 }
 </script>
 
 <style lang="scss">
+.more-icon-area {
+  width: 196px;
+  display: flex;
+  flex-wrap: wrap;
+  padding: 6px;
+}
 .tags{
   display: flex;
   // justify-content: center;
-  // align-items: center;
+  align-items: center;
   flex-wrap: wrap;
-  .icon-item{
-    border-radius: 8px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin-left: 4px;
-    cursor:pointer;
+
+  .more {
+    width: 32px;
+    cursor: pointer;
+  }
+}
+.icon-item{
+  border-radius: 8px;
+  min-width: 32px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-left: 4px;
+  cursor:pointer;
+  height: 32px;
+  margin-bottom: 1.5px;
+  .icon-item-Clearday{
+    // padding: 0px 6px;
     height: 32px;
-    margin-bottom: 1.5px;
-    .icon-item-Clearday{
-      // padding: 0px 6px;
-      height: 32px;
+    display: flex;
+    align-items: center;
+    &-custom{
+      height: 100%;
+      width: 100%;
       display: flex;
       align-items: center;
-    }
-    .clearTag{
-      width: 24px;
-      position: relative;
-      .dataSetListClear{
-        position: absolute;
-        right: 6px;
-        top: 50%;
-        margin-top: -8px;
-      }
+      padding-left: 3px;
+      padding-right: 3px;
+      justify-content: center;
+      top: 0;
+      font-size: 12px;
+      font-weight: 500;
+      color: #ffffff;
     }
   }
-  .icon-item-show{
-    border-radius: 8px 24px 24px 8px;
+  .clearTag{
+    width: 24px;
+    position: relative;
+    .dataSetListClear{
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      margin-top: -8px;
+    }
   }
+}
+.icon-item-show{
+  border-radius: 8px 24px 24px 8px;
 }
 </style>

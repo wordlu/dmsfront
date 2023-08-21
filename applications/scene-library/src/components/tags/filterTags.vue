@@ -32,7 +32,12 @@
       <div class="filter-icons">
         <el-tooltip class="item" v-for="(item,index) in restaurants" :key="index" effect="dark" :content="item.name" placement="bottom">
           <el-badge :value="icons.findIndex(i=>i.name === item.name) > -1 ? '已选' : '' " class="item" type="primary">
-            <img :key="index" class="icon-item" :src="'/' +item.pattern" @click="seticons(item)" alt="">
+            <span @click="seticons(item)" :key="index" class="icon-item"  :style="{'background':item.color}">
+              <img v-if="item.sub != 'custom'" :src="'/'+item.pattern" alt="" style="width:32px;height:32px">
+              <span class="icon-item-custom" v-if="item.sub == 'custom'">
+                {{ item.name }}
+              </span>
+            </span>
           </el-badge>
         </el-tooltip>
       </div>
@@ -63,7 +68,7 @@ export default {
   },
   methods:{
     getIcons(){
-      this.$api['findAll']('tags',{project:this.$route.params.id, category: '行为交互,环境,道路,车辆,trip'}).then(res=>{
+      this.$api['findAll']('tags',{project:this.$route.params.id, category: '行为交互,环境,道路,车辆,trip,项目,批次'}).then(res=>{
         this.icons_all = res.data
         this.$emit('setAllTags',this.icons_all)
         this.setIconsAllStatus()
@@ -220,7 +225,7 @@ export default {
       flex-wrap: wrap;
       padding: 16px 0px 12px;
       .icon-item{
-        width: 32px;
+        min-width: 32px;
         height: 32px;
         border-radius: 8px;
         margin-left: 12px;
@@ -230,6 +235,18 @@ export default {
         align-items: center;
         cursor:pointer;
         margin-bottom: 12px;
+        &-custom{
+          min-width: 32px;
+          height: 100%;
+          display: flex;
+          padding-left: 3px;
+          padding-right: 3px;
+          align-items: center;
+          justify-content: center;
+          font-size: 12px;
+          font-weight: 500;
+          color: #ffffff;
+        }
       }
     }
   }

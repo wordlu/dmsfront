@@ -29,6 +29,7 @@
         :showFilterContent="showFilterContent" 
         :oneClearTag="oneClearTag" 
         :icons="search.icons"
+        :categoryStr="'环境,道路,车辆,trip,项目,批次'"
         @setAllTags="setAllTags"
         @reFilter="reFilter"
         @setShowFilterContent="setShowFilterContent" />
@@ -83,6 +84,9 @@ export default {
       showDetailVisible: false,
       activeRow: null
     }
+  },
+  mounted(){
+    // console.log("search", this.search)
   },
   methods:{
     openEditDataDom(row){
