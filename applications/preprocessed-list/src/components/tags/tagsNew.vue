@@ -1,9 +1,12 @@
 <template>
   <div class="tags">
     <el-tooltip class="item" v-for="(item,index) in getArrangeIcons(icons)" :key="index" effect="dark" :content="item.name" placement="top">
-      <span :class="`icon-item ${item.show?'icon-item-show':''}`" :style="{'background':'#F56C6C'}">
+      <span :class="`icon-item ${item.show?'icon-item-show':''}`" :style="{'background':item.color}">
         <span class="icon-item-Clearday" @click="clickTag(item,index)" >
-          <img :src="'/'+item.pattern" alt="" style="width:32px;height:32px">
+          <img v-if="item.sub != 'custom'" :src="'/'+item.pattern" alt="" style="width:32px;height:32px">
+          <span v-if="item.sub == 'custom'" class="icon-item-Clearday-custom">
+            {{ item.name }}
+          </span>
         </span>
       </span>
     </el-tooltip>
@@ -15,9 +18,12 @@
         <el-dropdown-menu>
           <div class="more-icon-area">
             <el-tooltip class="item" v-for="(item,index) in getMoreIcons(icons)" :key="index" effect="dark" :content="item.name" placement="top">
-              <span :class="`icon-item ${item.show?'icon-item-show':''}`" :style="{'background':'#F56C6C'}">
+              <span :class="`icon-item ${item.show?'icon-item-show':''}`" :style="{'background':item.color}">
                 <span class="icon-item-Clearday" @click="clickTag(item,index)" >
-                  <img :src="'/'+item.pattern" alt="" style="width:32px;height:32px">
+                  <img v-if="item.sub != 'custom'" :src="'/'+item.pattern" alt="" style="width:32px;height:32px">
+                  <span v-if="item.sub == 'custom'" class="icon-item-Clearday-custom">
+                    {{ item.name }}
+                  </span>
                 </span>
               </span>
             </el-tooltip> 
@@ -101,6 +107,7 @@ export default {
 }
 .icon-item{
   border-radius: 8px;
+  min-width: 32px;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -113,6 +120,19 @@ export default {
     height: 32px;
     display: flex;
     align-items: center;
+    &-custom{
+      height: 100%;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      padding-left: 3px;
+      padding-right: 3px;
+      justify-content: center;
+      top: 0;
+      font-size: 12px;
+      font-weight: 500;
+      color: #ffffff;
+    }
   }
   .clearTag{
     width: 24px;

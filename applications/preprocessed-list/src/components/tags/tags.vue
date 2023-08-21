@@ -1,9 +1,12 @@
 <template>
   <div class="tags">
     <el-tooltip class="item" v-for="(item,index) in selIcons" :key="index" effect="dark" :content="item.name" placement="top">
-      <span :class="`icon-item ${item.show?'icon-item-show':''}`" :style="{'background':'#F56C6C'}">
+      <span :class="`icon-item ${item.show?'icon-item-show':''}`" :style="{'background':item.color}">
         <span class="icon-item-Clearday" @click="clickTag(item,index)" >
-          <img :src="'/' +item.pattern" alt="" style="width:32px;height:32px">
+          <img v-if="item.sub != 'custom'" :src="'/'+item.pattern" alt="" style="width:32px;height:32px">
+          <span v-if="item.sub == 'custom'" class="icon-item-Clearday-custom">
+            {{ item.name }}
+          </span>
         </span>
         <div class="clearTag" v-if="item.show" @click="clearTag(item.name)">
           <svg-icon icon-class="dataSetListClear" class="dataSetListClear" style="width:16px;height:16px"/>
@@ -60,6 +63,8 @@ export default {
     .icon-item-Clearday{
       height: 32px;
       display: flex;
+      padding-left: 3px;
+      padding-right: 3px;
       align-items: center;
     }
     .clearTag{
