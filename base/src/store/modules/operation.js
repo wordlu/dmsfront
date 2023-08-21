@@ -185,6 +185,14 @@ const state = {
       activeRule: [],
       props:{}
     },
+    {
+      // 标注 項目配置
+      name: "projectConfig",
+      entry: "http://localhost:8090/apps/projectConfig",
+      container: "#Appmicro",
+      activeRule: [],
+      props:{}
+    },
     // {
     //   // 标注 任务管理
     //   name: "manpowerSet",
