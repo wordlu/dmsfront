@@ -178,7 +178,19 @@ export default class PhPieChartPolicy extends policy{
                   .style("text-anchor", "end")
                   .style("font-size", "12px")
                   .attr("transform", function(d, i, a) {
-                    const length = d.key ? d.key.length * 6 + 8 : 10
+                    function getTextWidth(str) {
+                        let width = 0;
+                        const html = document.createElement('span');
+                        html.innerText = str;
+                        html.className = 'getTextWidth';
+                        html.style.fontSize = '12px'
+                        document.querySelector('body').appendChild(html);
+                        width = document.querySelector('.getTextWidth').offsetWidth;
+                        document.querySelector('.getTextWidth').remove();
+                        return width;
+                    }
+                    const length = d.key ? getTextWidth(d.key)+10: 10
+                    // const length = d.key ? d.key.length * 6 + 8 : 10
                     
                     return "translate("+ length +"," + 8 + ")"; 
                   })

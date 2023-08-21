@@ -7,6 +7,7 @@ import $api from '@/jsonapi/api'
 import $dailyReport from '@/jsonapi/dailyReport'
 import $systemApi from '@/jsonapi/system'
 import $dmsApi from '@/jsonapi/dms'
+import $labelApi from '@/jsonapi/labelDms'
 import Layout1 from '@/layout'
 import Layout2 from '@/layouts/layout2'
 import i18n from '@/lang'
@@ -168,6 +169,30 @@ const state = {
       activeRule: [],
       props:{}
     },
+    {
+      // 步骤列表
+      name: "stepList",
+      entry: "http://localhost:8088/apps/stepList",
+      container: "#Appmicro",
+      activeRule: [],
+      props:{}
+    },
+    {
+      // 标注 人员管理
+      name: "manpowerSet",
+      entry: "http://localhost:8089/apps/manpowerSet",
+      container: "#Appmicro",
+      activeRule: [],
+      props:{}
+    },
+    // {
+    //   // 标注 任务管理
+    //   name: "manpowerSet",
+    //   entry: "http://localhost:8090/apps/taskManage",
+    //   container: "#Appmicro",
+    //   activeRule: [],
+    //   props:{}
+    // },
   ],
   localeData_route_zh:{
     route:{}
@@ -351,6 +376,7 @@ const actions = {
         const accessRoutes = [];
         const micro_app = res.client.micro_app;
         let setApps=[]
+        console.log(micro_app,'micro_app');
         let special=[]
         let layout;
 
@@ -384,6 +410,8 @@ const actions = {
           setApps[i].props.api = $api;
           setApps[i].props.dailyReport = $dailyReport;
           setApps[i].props.dmsApi = $dmsApi;
+          setApps[i].props.labelApi = $labelApi;
+
           setApps[i].props.menuList = state.menuList;
           setApps[i].props.icons = Vue.prototype.$icons;
           setApps[i].props.filter = Vue.prototype.$filter;

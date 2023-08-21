@@ -645,7 +645,7 @@ export default {
           initHeight: 280,
           initWidth: 600,
           needTitle: true,
-          initTitle: "按分类统计轮廓误差"
+          initTitle: "按分类统计轮廓误差(单位:米)"
         },
         classifyAllData2: {
           data: [ ],
@@ -657,7 +657,7 @@ export default {
           },
           initHeight: 280,
           initWidth: 600,
-          initTitle: '按分类统计速度误差',
+          initTitle: '按分类统计速度误差(单位:米/秒)',
           needTitle: true,
         },
         classifyAllData3: {
@@ -670,7 +670,7 @@ export default {
           },
           initHeight: 280,
           initWidth: 600,
-          initTitle: '按分类统计位置误差',
+          initTitle: '按分类统计位置误差(单位:米)',
           needTitle: true,
         },
         classifyAllData4: {
@@ -683,7 +683,7 @@ export default {
           },
           initHeight: 280,
           initWidth: 600,
-          initTitle: '按分类统计方向误差',
+          initTitle: '按分类统计方向误差(单位:rad)',
           needTitle: true,
         },
         timeAllData1: {
@@ -697,7 +697,7 @@ export default {
           initHeight: 280,
           initWidth: 600,
           needTitle: true,
-          initTitle: "按时间分段统计轮廓误差"
+          initTitle: "按时间分段统计轮廓误差(单位:米)"
         },        
         timeAllData2: {
           data: [],
@@ -709,7 +709,7 @@ export default {
           },
           initHeight: 280,
           initWidth: 600,
-          initTitle: '按时间分段统计位置误差',
+          initTitle: '按时间分段统计位置误差(单位:米)',
           needTitle: true,
         },
         timeAllData3: {
@@ -722,7 +722,7 @@ export default {
           },
           initHeight: 280,
           initWidth: 600,
-          initTitle: '按时间分段统计速度误差',
+          initTitle: '按时间分段统计速度误差(单位:米/秒)',
           needTitle: true,
         },
         timeAllData4: {
@@ -735,7 +735,7 @@ export default {
           },
           initHeight: 280,
           initWidth: 600,
-          initTitle: '按时间分段统计方向误差',
+          initTitle: '按时间分段统计方向误差(单位:rad)',
           needTitle: true,
         },
         distanceAllData1: {
@@ -749,7 +749,7 @@ export default {
           initHeight: 280,
           initWidth: 600,
           needTitle: true,
-          initTitle: "按距离分段统计轮廓误差"
+          initTitle: "按距离分段统计轮廓误差(单位:米)"
         },
         distanceAllData2: {
           data: [],
@@ -761,7 +761,7 @@ export default {
           },
           initHeight: 280,
           initWidth: 600,
-          initTitle: '按距离分段统计位置误差',
+          initTitle: '按距离分段统计位置误差(单位:米)',
           needTitle: true,
         },
         distanceAllData3: {
@@ -774,7 +774,7 @@ export default {
           },
           initHeight: 280,
           initWidth: 600,
-          initTitle: '按距离分段统计速度误差',
+          initTitle: '按距离分段统计速度误差(单位:米/秒)',
           needTitle: true,
         },
         distanceAllData4: {
@@ -787,7 +787,7 @@ export default {
           },
           initHeight: 280,
           initWidth: 600,
-          initTitle: '按距离分段统计方向误差',
+          initTitle: '按距离分段统计方向误差(单位:rad)',
           needTitle: true,
         },
         classifyTimeAllData1: {

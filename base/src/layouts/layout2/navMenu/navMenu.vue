@@ -1,45 +1,48 @@
 <template>
   <div id="ld-navMenu">
-    <el-menu default-active="1-4-1" class="el-menu-vertical-demo" @open="handleOpen" @close="handleClose" :collapse="isCollapse">
-      <el-submenu index="1">
+    <el-menu :default-active="defaultActive" :router="true" class="el-menu-vertical-demo" @open="handleOpen" @close="handleClose" :collapse="isCollapse">
+      <el-submenu v-for="(item,index) in menuList" :key="index" :index="item.path">
         <template slot="title">
           <i class="el-icon-location"></i>
           <span slot="title">任务管理</span>
         </template>
+
         <el-menu-item-group>
-          <el-menu-item index="1-1">选项1</el-menu-item>
-          <el-menu-item index="1-2">选项2</el-menu-item>
+          <el-menu-item v-for="(sub_item,sub_index) in item.children" :key="sub_index" :index="sub_item.path">{{generateTitle(sub_item.meta.title,sub_item.meta)}}</el-menu-item>
         </el-menu-item-group>
-        <el-menu-item-group>
-          <el-menu-item index="1-3">选项3</el-menu-item>
-        </el-menu-item-group>
-        <el-submenu index="1-4">
-          <span slot="title">选项4</span>
-          <el-menu-item index="1-4-1">选项1</el-menu-item>
-        </el-submenu>
       </el-submenu>
-      <el-menu-item index="2">
-        <i class="el-icon-menu"></i>
-        <span slot="title">数据集</span>
-      </el-menu-item>
-      <el-menu-item index="3" disabled>
-        <i class="el-icon-document"></i>
-        <span slot="title">系统配置</span>
-      </el-menu-item>
-      <el-menu-item index="4">
-        <i class="el-icon-setting"></i>
-        <span slot="title">工效统计</span>
-      </el-menu-item>
     </el-menu>
   </div>
 </template>
 
 <script>
+import { mapGetters } from 'vuex'
+import { generateTitle } from '@/utils/i18n'
 export default {
+  props:{
+    activeRouter:{
+      type:String
+    }
+  },
   data() {
     return {
-      isCollapse: false
+      isCollapse: false,
+      defaultActive:''
     };
+  },
+  computed: {
+    ...mapGetters([
+      'menuList'
+    ])
+  },
+  watch:{
+    activeRouter(newVal,oldVal){
+      console.log(newVal,'newValnewValnewVal')
+    }
+  },
+  created(){
+    this.defaultActive = this.activeRouter
+    console.log(this.$route,this.activeRouter,'sasasasasaa12121')
   },
   methods: {
     handleOpen(key, keyPath) {
@@ -47,7 +50,8 @@ export default {
     },
     handleClose(key, keyPath) {
       console.log(key, keyPath);
-    }
+    },
+    generateTitle
   }
 }
 </script>

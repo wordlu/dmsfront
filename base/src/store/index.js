@@ -7,6 +7,7 @@ import commonAPI from '@/utils/commonAPI'
 import systemAPI from '@/utils/systemAPI'
 import dailyReportApi from '@/utils/dailyReportApi'
 import dmsApi from '@/utils/dmsAPI'
+import labelApi from '@/utils/label_dmsAPI '
 import { jsonapiModule } from 'jsonapi-vuex'
 
 Vue.use(Vuex);
@@ -21,11 +22,11 @@ let modules = modulesFiles.keys().reduce((modules, modulePath) => {
 }, {});
 
 //set api config in JsonApiService modules
-const config = { 
+const config = {
   preserveJson: true // Keep top-level structure
 }
 
-// common api 
+// common api
 modules.common = jsonapiModule(commonAPI,config);
 // system api
 modules.system = jsonapiModule(systemAPI,config);
@@ -33,6 +34,9 @@ modules.system = jsonapiModule(systemAPI,config);
 modules.dailyReport = jsonapiModule(dailyReportApi,config);
 // dms api
 modules.dms = jsonapiModule(dmsApi,config);
+
+// label dms
+modules.label = jsonapiModule(labelApi,config);
 
 const store = new Vuex.Store({
   modules,
