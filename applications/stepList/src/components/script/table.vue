@@ -1,9 +1,9 @@
 <template>
   <div class="script_table">
     <el-menu :default-active="activeIndex" class="el-menu-demo" mode="horizontal" @select="handleSelect">
-      <el-menu-item index="标注中">标注</el-menu-item>
-      <el-menu-item index="审核中">审核</el-menu-item>
-      <el-menu-item index="质检中">质检</el-menu-item>
+      <el-menu-item index="标注">标注</el-menu-item>
+      <el-menu-item index="质检">质检</el-menu-item>
+      <el-menu-item index="审核">审核</el-menu-item>
       <!-- <el-menu-item index="4">审核</el-menu-item> -->
     </el-menu>
     <!--  -->
@@ -83,10 +83,9 @@
               <el-button type="text" size="small" icon="el-icon-more"></el-button>
             </span>
             <el-dropdown-menu slot="dropdown">
-              <el-dropdown-item   command="start" icon="el-icon-more">开始任务</el-dropdown-item>
+              <el-dropdown-item disabled  command="start" icon="el-icon-more">开始任务</el-dropdown-item>
               <el-dropdown-item   command="submit" icon="el-icon-more">提交任务</el-dropdown-item>
-              <el-dropdown-item   command="pause" icon="el-icon-more">暂停任务</el-dropdown-item>
-              <el-dropdown-item   command="KPI" icon="el-icon-more">查看详情</el-dropdown-item>
+              <el-dropdown-item disabled  command="pause" icon="el-icon-more">跳过任务</el-dropdown-item>
             </el-dropdown-menu>
           </el-dropdown>
         </template>
@@ -120,7 +119,7 @@ export default {
   },
   data(){
     return{
-      activeIndex: '标注中',
+      activeIndex: '标注',
 
       runArridList:[],//标记已执行的 id列表
       // activeIndex:'single',
@@ -130,7 +129,7 @@ export default {
       params:{
         offset:0,
         limit:10,
-        status:'标注中',
+        status:'标注',
         // project:this.$route.params.id
         // type:'标注'
       },
@@ -158,7 +157,7 @@ export default {
     }
   },
   created(){
-    this.params.status= '标注中'
+
     this.getList()
     
   },
@@ -293,21 +292,20 @@ export default {
     },
     handleCommand(command, row) {
       if (command === 'start') {
-        let status 
-        if (row.status =='标注') {
-          status = '标注中'
-        }else if (row.status =='质检') {
-          status = '质检中'
-        }else if (row.status =='审核') {
-          status = '审核中'
-        }
+        // let status 
+        // if (row.status =='标注') {
+        //   status = '标注'
+        // }else if (row.status =='质检') {
+        //   status = '质检'
+        // }else if (row.status =='审核') {
+        //   status = '审核'
+        // }
 
-        this.$labelApi['updateItem']('tasks',row.id,{
-          status:status,
-        }).then(res=>{
-          this.getList()
-        })
-
+        // this.$labelApi['updateItem']('tasks',row.id,{
+        //   status:status,
+        // }).then(res=>{
+        //   this.getList()
+        // })
 
       } else if(command == 'submit'){
         console.log(row);
@@ -317,12 +315,12 @@ export default {
         // }
         // this.$labelApi['updateItem']('tasks',this.params)
         let status 
-        if (row.status =='标注中') {
-          status = '质检中'
-        }else if (row.status =='质检中') {
-          status = '审核中'
-        }else if (row.status =='审核中') {
-          status = '标注中'
+        if (row.status =='标注') {
+          status = '质检'
+        }else if (row.status =='质检') {
+          status = '审核'
+        }else if (row.status =='审核') {
+          status = '标注'
         }
         
         this.$labelApi['updateItem']('tasks',row.id,{
