@@ -221,7 +221,7 @@ export default {
         newVal.icons.forEach(item => {
           tags.push(item.id)
         });
-        if(newVal.input !== '' || newVal.input){
+        if(newVal.input && newVal.input !== '' ){
           this.params.fuzzyMatch = [
             'name',newVal.input
           ]
