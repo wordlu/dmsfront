@@ -126,18 +126,37 @@ export default {
   watch:{
     search:{
       handler(newVal){
-        let tags = []
-        newVal.icons.forEach(item => {
-          tags.push(item.id)
-        });
-        if(newVal.input !== '' || newVal.input){
-          this.params.fuzzyMatch = [
-            'title',newVal.input
-          ]
+
+        // this.params = newVal
+        // let tags = []
+        // newVal.icons.forEach(item => {
+        //   tags.push(item.id)
+        // });
+        if(newVal.name !== '' || newVal.name){
+          this.params.name = newVal.name
         }else{
-          delete this.params.fuzzyMatch
+          if (this.params.name) {
+            delete this.params.name
+          }
+          
         }
-        this.params.tags = tags.toString()
+
+        if(newVal.tenant !== '' || newVal.tenant){
+          this.params.tenant = newVal.tenant
+        }else{
+          if (this.params.tenant) {
+            delete this.params.tenant
+          }
+        }
+        if(newVal.groups !== '' || newVal.groups){
+          this.params.groups = newVal.groups
+        }else{
+          if (this.params.groups) {
+            delete this.params.groups
+          }
+        }
+        // this.params.tags = tags.toString()
+        this.getListInit()
         this.getList()
       },
       deep: true
@@ -148,9 +167,9 @@ export default {
   },
   methods: {
     //数组差异检测
-    arraysEqual(array1, array2) {
-      return array1.length === array2.length && array1.every((value, index) => value === array2[index]);
-    },
+    // arraysEqual(array1, array2) {
+    //   return array1.length === array2.length && array1.every((value, index) => value === array2[index]);
+    // },
     toggleSelection(rows) {
       console.log(rows);
       if (rows) {
@@ -185,23 +204,23 @@ export default {
       }
       return fmt
     },
-    filterTags(tags){
-      // console.log(this.iconsall.length,tags,'filterTags');
-      if (tags ==undefined) {
-        return []
-      }
-      let tagsArr = []
-      let iconsall = this.iconsall;
-      for(let i=0;i<tags.length;i++){
+    // filterTags(tags){
+    //   // console.log(this.iconsall.length,tags,'filterTags');
+    //   if (tags ==undefined) {
+    //     return []
+    //   }
+    //   let tagsArr = []
+    //   let iconsall = this.iconsall;
+    //   for(let i=0;i<tags.length;i++){
 
-        for(let j=0;j<iconsall.length;j++){
-          if(iconsall[j].id == tags[i]){
-            tagsArr.push(iconsall[j])
-          }
-        }
-      }
-      return tagsArr;
-    },
+    //     for(let j=0;j<iconsall.length;j++){
+    //       if(iconsall[j].id == tags[i]){
+    //         tagsArr.push(iconsall[j])
+    //       }
+    //     }
+    //   }
+    //   return tagsArr;
+    // },
     getListInit(){
       this.params.limit = 10
       this.params.offset = 0
@@ -210,14 +229,20 @@ export default {
       let params={
         // 'type':'标注'
         // 'project_id':this.params.project,
-        'page[limit]':this.params.limit,
-        'page[offset]':this.params.offset,
+        'limit':this.params.limit,        
+        'offset':this.params.offset,
+        // 'page[limit]':this.params.limit,        
+        // 'page[offset]':this.params.offset,
+        // '[created][min]':'',
+        'filter[name][fuzzy-match]':this.params.name,
+        'filter[tenant][fuzzy-match]':this.params.tenant,
+        'filter[groups][fuzzy-match]':this.params.groups
         // 'task_type':task_type||this.activeIndex,
         // 'search_text':this.search.input||undefined
       }
 
       // label_tasks(params)
-      this.$labelApi['findAll']('users',this.params)
+      this.$labelApi['findAll']('users',params)
       // this.$api['findAll']('datasets',this.params).then(res=>{
       // this.$api['findAll']('scripts',this.params)
       .then(res=>{

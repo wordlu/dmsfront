@@ -6,61 +6,30 @@
       <div class="search">
         <div class="search-input">
           <el-input
-            placeholder="搜索数据集名称"
+            placeholder="搜索用户名称"
             prefix-icon="el-icon-search"
             clearable
-            v-model="search.input">
+            v-model="search.name">
           </el-input>
-        </div>
-        <!-- 时间 -->
-        <div class="block">
-          <el-date-picker
-            v-model="search.time"
-            type="datetimerange"
-            :picker-options="pickerOptions"
-            range-separator="至"
-            start-placeholder="开始日期"
-            end-placeholder="结束日期"
-            align="right">
-          </el-date-picker>
         </div>
         <div class="search-input">
           <el-input
-            placeholder="搜索任务ID"
-            prefix-icon="el-icon-search"
-            
-            clearable
-            v-model="search.input">
-          </el-input>
-          <div class="vertical"></div>
-        </div>
-        <div class="search-input">
-          <el-input
-            placeholder="搜索任务名称"
+            placeholder="搜索公司名称"
             prefix-icon="el-icon-search"
 
             clearable
-            v-model="search.input">
+            v-model="search.tenant">
           </el-input>
           <div class="vertical"></div>
         </div>
         <div class="search-input">
           <el-input
-            placeholder="搜索任务状态"
-            prefix-icon="el-icon-search"
-            
-            clearable
-            v-model="search.input">
-          </el-input>
-          <div class="vertical"></div>
-        </div>
-        <div class="search-input">
-          <el-input
-            placeholder="搜索人员名称"
+            placeholder="搜索用户组"
             prefix-icon="el-icon-search"
             clearable
-            v-model="search.input">
+            v-model="search.groups">
           </el-input>
+          <!-- <div class="vertical"></div> -->
         </div>
       </div>
       <usersTable ref="usersTable" :iconsall="iconsall"  :search="search" @contactDialog="addScript"/>
@@ -111,8 +80,8 @@ export default {
         value2: '',
       // activeIndex: 'single',
       search:{
-        input:'',
-        icons:[]
+        name:'',
+        tenant:''
       },
       iconsall:[],
       showFilterContent:false,
