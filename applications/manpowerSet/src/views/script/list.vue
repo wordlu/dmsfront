@@ -63,7 +63,7 @@
           </el-input>
         </div>
       </div>
-      <scriptTable ref="scriptTable" :iconsall="iconsall"  :search="search" @contactDialog="addScript"/>
+      <usersTable ref="usersTable" :iconsall="iconsall"  :search="search" @contactDialog="addScript"/>
     </div>
   </div>
 </template>
@@ -71,13 +71,13 @@
 <script>
 import tagsVue from '@/components/tags/tags.vue'
 import filterTagsVue from '@/components/tags/filterTags.vue'
-import scriptTable from '@/components/script/table.vue'
+import usersTable from '@/components/users/table.vue'
 import { contactMessageBox } from "@/utils/messageBox"
 import zTreeVue from '@/components/ztree/index.vue'
 
 export default {
   components:{
-    tagsVue , filterTagsVue , scriptTable , zTreeVue
+    tagsVue , filterTagsVue , usersTable , zTreeVue
   },
   data(){
     return{
@@ -138,9 +138,6 @@ export default {
       const h = this.$createElement;
       contactMessageBox(h, (err) => console.log(err))
     },
-    // merge(){
-    //   this.$refs.scriptTable.mergeTask();
-    // }
   }
 }
 </script>
