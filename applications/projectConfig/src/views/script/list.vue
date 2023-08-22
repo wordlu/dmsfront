@@ -1,37 +1,61 @@
 <template>
   <div id="scriptList">
     <div class="step-area">
-      <div v-for="(item,index) in steplist" :key="item.title+index" class="step-content-item">
+      <div v-for="(item,index) in steplist" :key="item.id+index" class="step-content-item">
         <div class="step-item">
-          <div class="step-title">{{ item.title }}</div>
+          <div class="step-title">{{ item.name }}</div>
           <div class="step-groups">
             <div class="step-groups-list" >
-              <!-- <div class="group-item-name">{{ it.group.name }}：</div>
-              <div class="group-item-name" v-for="(name,index) in it.groups" :key="name+index">{{ name }}，</div> -->
               <el-collapse v-model="activeNames" @change="handleChange">
-                <el-collapse-item :title="it.group.name" :name="it.id" v-for="it in item.list" :key="it.id">
-                  <el-tag class="drag-tag"
-                    v-for="(name,index) in it.groups" :key="name+index"
-                    type="warning">{{ name }}</el-tag>
+                <el-collapse-item
+                  :name="it.id" 
+                  :title="it.name"
+                  v-for="it in item.hierarchies" 
+                  :key="it.id">
+                  <template slot="title">
+                    <span class="name">{{it.name}}</span>
+                    <el-button icon="el-icon-delete" size="mini" circle @click.stop="delHierarchies(it)"></el-button>
+                  </template>
+                  <div
+                    class="drop-area"
+                    @dragover="allowDrop" 
+                    @drop="fileDrop($event, it, item)"
+                  >
+                    <el-tag 
+                      @click="selectTag(group)"
+                      :closable="currentTag.id === group.id"
+                      @close="deleteTag(it, group)"
+                      class="drag-tag" effect="dark" color="#ff7700"
+                      v-for="(group,index) in it.groups" 
+                      :key="group.id+index"
+                      type="warning">
+                      {{ group.name }}
+                    </el-tag>
+                  </div>
+                <!-- <el-button type="danger" icon="el-icon-delete" size="mini" circle></el-button> -->
                 </el-collapse-item>
               </el-collapse>
             </div>
           </div>
           <div class="btn-area">
-            <el-button type="success" @click="addGroup" icon="el-icon-plus" size="mini" circle></el-button>
+            <el-button type="success" @click="addGroup(item)" icon="el-icon-plus" size="mini" circle></el-button>
           </div>
         </div>
       </div>
     </div>
     <div class="drag-area">
-      <div v-for="(item,index) in nameList" :key="item">
-        <el-tag class="drag-tag" 
-          type="warning" 
-          :draggable="true"
+      <div v-for="(groupsItem,index) in groupList" :key="groupsItem.cat+index" class="drag-area-item">
+        <div class="group-cat">{{ groupsItem.cat }} </div>
+        <div 
+          draggable="true"
           @dragover="allowDrop"
           @dragstart="dragStart($event, index, item)"
-          @drop="drop($event, index, item)"
-        >{{ item }}</el-tag>
+          v-for="(item,index) in groupsItem.groups" :key="item.id"
+        >
+          <el-tag class="drag-tag" type="warning" effect="dark" color="#ff7700">
+            {{ item.name }}
+          </el-tag>
+        </div>
       </div>
     </div>
   </div>
@@ -43,95 +67,128 @@ import filterTagsVue from '@/components/tags/filterTags.vue'
 import scriptTable from '@/components/script/table.vue'
 import { contactMessageBox } from "@/utils/messageBox"
 import zTreeVue from '@/components/ztree/index.vue'
-import draggable from 'vuedraggable'
+// import draggable from 'vuedraggable'
 
 export default {
   components:{
-    tagsVue , filterTagsVue , scriptTable , zTreeVue, draggable
+    tagsVue , filterTagsVue , scriptTable , zTreeVue
   },
   data(){
     return{
-      nameList:['xsdzfsdf','sdf','222','sadsadasd阿斯顿', '电视购物萨维'],
+      groupList:[],
       activeNames:  ['1'],
       dialogVisible: false,
-      options: [{
-          value: '选项1',
-          label: '黄金糕'
-        }, {
-          value: '选项2',
-          label: '双皮奶'
-      }],
-      steplist: [
-        {
-          title: '123', 
-          list: [{
-            id: '123_1',
-            group: {name: '作业组'},
-            groups: ['sadsadasd阿斯顿', '电视购物萨维']
-          },{
-            id: '123_2',
-            group: {name: '作业组'},
-            groups: ['szxd']
-          }]
-        },
-        {
-          title: '1asdas23', 
-          list: []
-        },
-        {
-          title: 'dsfd', 
-          list: []
-        },
-        {
-          title: '双方的', 
-          list: []
-        },
-      ]
+      steplist: [],
+      users:[],
+      currentTag: {},
     }
   },
+  created() {
+    this.getSteps()
+  },
   methods:{
-    allowDrop(e){
-      debugger
-      e.preventDefault()
+    deleteTag(data, group) {
+      const groups = data.groups.filter(it => it.id !== group.id)
+      data.groups = groups
+      this.updataGroup(data)
     },
-    drop(e, index,field){
-      debugger
-      // 取消默认行为
-      this.allowDrop(e);
-      // 判断拖起的元素是映射表中的数据，还是当前备选表中的数据
-      if(JSON.stringify(this.middleData)!=='{}'){
-      //  此处是映射表中的数据
-        // ... 此次写你们的逻辑
-        this.clearBakData()
-        
-        // 放置到当前的数组中
-        this.infoList.splice(index, 1, JSON.parse(JSON.stringify(this.middleData)))
-        // 清除当前拖动的在另一个表中的数据
-        if(this.middleIndex!==-1){
-          this.relativeList.splice(this.middleIndex, 1)
-        }
-      }else{
-      // 拖动的元素在当前张表时，交换两个数据的位置
-          this.clearBakData()
-        //使用一个新数组重新排序后赋给原变量
-        let arr = this.infoList.concat([])
-        let temp = arr[index];
-        arr[index] = arr[this.fileMddleIndex];
-        arr[this.fileMddleIndex] = temp;
+    selectTag(data) {
+      this.currentTag = data
+    },
+    delHierarchies(data) {
+      this.$confirm('是否确认删除？')
+      .then(_ => {
+        this.$labelApi['removeitem']('hierarchies',data.id).then(res=>{
+          this.$message({
+            type: 'success',
+            message: '删除成功!'
+          });
+          this.getSteps()
+        })
+      })
+      .catch(_ => {});
+    },
+    handleChange(data) {
+      console.log(data)
+    },
+    getSteps() {
+      this.$labelApi['findAll']('steps', {"include":"hierarchies"})
+      .then(res=>{
+        this.steplist = res.data.map(step => {
+          const hierarchiesIds = step.relationships.hierarchies.data.map(it => it.id)
+          const hierarchiesDatas = res.included.filter(it => hierarchiesIds.includes(it.id))
+          step.hierarchies = hierarchiesDatas
+          return step
+        })
+        this.$labelApi['findAll']('groups').then(res=>{
+          if (res.data.length > 0) {
+            const groups = Array.from(new Set(res.data.map(it => it.cat)))
+            //处理拖拽组
+            this.groupList = groups.map(it => {
+              return {
+                cat: it,
+                groups: res.data.filter(item => item.cat === it)
+              }
+            })
+            this.steplist = this.steplist.map(item => {
+              item.hierarchies = item.hierarchies.map(it => {
+                const groupIds = it.relationships.groups.data.map(it => it.id)
+                if (groups && groups.length > 0) {
+                  it.groups = res.data.filter(group => groupIds.includes(group.id))
+                }
+                return it
+              })
 
-        this.infoList = arr;
+              return item
+            })
+          }
+        })
+      })
+    },
+    
+    //拖拽结果
+    fileDrop(e, data, step){
+      this.allowDrop(e);
+      const groupIds = data.groups.map(it => it.id)
+      if (groupIds.includes(this.fileMiddleData.id)) {
+        this.$message({
+          type: 'warning',
+          message: this.fileMiddleData.name+'已经存在'
+        });
+      } else {
+        data.groups.push(this.fileMiddleData)
+        this.updataGroup(data)
       }
+      // this.relativeList.push(this.fileMiddleData)
+      // this.infoList.splice(this.fileMddleIndex,1,JSON.parse(JSON.stringify(this.fileMiddleData))
       this.clearBakData()
     },
     dragStart(e, index, field){
-      debugger
-      this.clearBakData() // 清空上一次拖动时保存的数据
-      e.dataTransfer.setData('Text', index);
-      this.fileMiddleData= field // 设置此次拖动时保存的数据
-      this.fileMddleIndex = index //设置此次拖动时保存的数据Index
+      this.clearBakData()
+      //设置中间数据
+      this.fileMiddleData= field
+      this.fileMddleIndex = index
+    },
+    //清除中间数据
+    clearBakData(){
+      this.middleData={}
+      this.middleIndex=-1
+      this.fileMiddleData={}
+      this.fileMddleIndex=-1
+    },
+    //取消默认行为
+    allowDrop(e){
+      e.preventDefault()
+    },
+    updataGroup(groupData) {
+      this.$labelApi['updateItem']('hierarchies',groupData.id, {
+        groups: groupData.groups.map(it => it.id)
+      }).then(res=>{
+        this.getSteps()
+      })
     },
     addGroup(data) {
-      this.$prompt('请输入组名称', '新增组', {
+      this.$prompt('请输入名称', '新增', {
         confirmButtonText: '确定',
         cancelButtonText: '取消'
       }).then(({ value }) => {
@@ -141,14 +198,21 @@ export default {
             message: '请输入名称'
           });  
         }
-        // this.$labelApi['addItem']('groups',{name:value}).then(res=>{
-        //   this.getGroups()
-        // })
-      }).catch(() => {
-        // this.$message({
-        //   type: 'info',
-        //   message: '取消输入'
-        // });       
+        // 添加新的hierarchies
+        this.$labelApi['addItem']('hierarchies',{
+          step: data.id,
+          name: value,
+          groups: []
+        }).then(res=>{
+          this.getSteps()
+        }).catch((err) => { 
+          this.$message({
+            type: 'error',
+            message: '添加失败'
+          });       
+        })
+      }).catch((err) => { 
+        console.log(err)      
       });
     },
   }
@@ -197,6 +261,19 @@ export default {
 
           .el-collapse {
             width: 100%;
+            border-top: none;
+            border-bottom: none;
+          }
+
+          .drop-area {
+            min-height: 40px;
+          }
+
+          .name {
+            // max-width: 100px;
+            // width: 100px;
+            // overflow: hidden;
+            margin-right: 20px;
           }
         }
       }
@@ -213,7 +290,7 @@ export default {
     }
   }
   .drag-tag {
-    margin: 0 4px;
+    margin: 4px;
     cursor: pointer;
   }
 
@@ -225,8 +302,23 @@ export default {
     bottom: 0;
     padding: 20px;
     border-top: 1px solid #eee;
-
+    flex-direction: column;
+    background: #fff;
+    overflow: auto;
     
+    .drag-area-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 10px;
+
+      .group-cat {
+        color: #2D2F39;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 600;
+        margin-right: 10px;
+      }
+    }
   }
 }
 
