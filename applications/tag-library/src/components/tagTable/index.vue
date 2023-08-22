@@ -6,12 +6,14 @@
       style="width: 100%;height: calc(100% - 70px);overflow: auto;">
       <el-table-column
         label="标签"
-        width="100px">
+        width="210px">
         <template #default="scope">
           <div class="table-icon">
-            <img :src="'/'+scope.row.pattern" style="width: 32px;height: 32px;" alt="" >
-            <span class="icon-item-custom" v-if="scope.row.sub == 'custom'">
-              {{ scope.row.name }}
+            <span class="icon-item" >
+              <img  v-if="scope.row.sub != 'custom'" :src="'/'+scope.row.pattern" style="width: 32px;height: 32px;" alt="" >
+              <span class="icon-item-custom" v-if="scope.row.sub == 'custom'" :style="{'background':scope.row.color}">
+                {{ scope.row.name }}
+              </span>
             </span>
           </div>
         </template>
@@ -269,18 +271,30 @@ export default {
     display: none;
   }
   .table-icon{
-    position: relative;
-    .icon-item-custom{
-      width: 32px;
-      height: 100%;
+    .icon-item{
+      min-width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      margin-left: 12px;
       display: flex;
-      align-items: center;
       justify-content: center;
-      position: absolute;
-      top: -2.5px;
-      font-size: 12px;
-      font-weight: 500;
-      color: #ffffff;
+      align-items: center;
+      cursor:pointer;
+      margin-bottom: 12px;
+      .icon-item-custom{
+        min-width: 32px;
+        border-radius: 6px;
+        padding-left: 3px;
+        padding-right: 3px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: absolute;
+        font-size: 12px;
+        font-weight: 500;
+        color: #ffffff;
+      }
     }
   }
   .paging{

@@ -64,7 +64,7 @@ function setValue(value,item){
 //清除数组空属性
 function filterArrayNull(arg){
   arg.forEach((item,index)=>{
-    if(item[1] === '' || item[1] === null){
+    if(item[1] === '' || item[1] === null || item[1] === undefined){
       delete arg[index]
     }
   })

@@ -58,7 +58,7 @@ export default {
       rules: {
         name: [
           { required: true, message: '请输入标签名称', trigger: 'blur' },
-          { min: 1, max: 5, message: "名称长度在1到5个字符", trigger: "change" }
+          { min: 1, max: 12, message: "名称长度在1到12个字符", trigger: "change" }
         ],
         category: [
           { required: true, message: '请选择标签分类', trigger: 'change' }
@@ -105,6 +105,7 @@ export default {
       // console.log("~~~~~~"+this.iconName)
       this.$api['findAll']('tags',{project:this.$route.params.id, category: this.ruleForm.category, name: this.ruleForm.category}).then(res=>{
         this.ruleForm.pattern = res.data[0].pattern
+        this.ruleForm.color = res.data[0].color
         this.tripIcons = res.data
       })
     },
