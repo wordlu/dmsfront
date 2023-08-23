@@ -1,6 +1,10 @@
 <template>
   <div class="script_table">
     <!-- task -->
+    <div style="text-align: right;position: relative;top:0px" >
+      <el-button type="success" @click="addUser" icon="el-icon-plus" size="mini" circle></el-button>
+    </div>
+    <!-- 列表 -->
     <el-table 
       ref="multipleTable"
       :data="tableData"
@@ -23,9 +27,6 @@
         {{scope.row?.name}}
         </template>
       </el-table-column>
-
-
-
       <el-table-column
         prop="id"
         label="id" >
@@ -33,14 +34,6 @@
         {{scope.row.id}}
         </template>
       </el-table-column>
-      <!-- 时间 -->
-      <!-- <el-table-column 
-        label="时间" width="330px">
-        <template slot-scope="scope">
-          {{ formatter(scope.row.attributes?.startdate,"yyyy-MM-dd hh:mm:ss") }} - {{ formatter(scope.row.attributes?.enddate,"yyyy-MM-dd hh:mm:ss") }}
-        </template>
-      </el-table-column> -->
-
       <!-- 数据集名称 -->
       <el-table-column >
         <template slot-scope="scope">
@@ -72,16 +65,15 @@
               <el-button type="text" size="small" icon="el-icon-more"></el-button>
             </span>
             <el-dropdown-menu slot="dropdown">
-              <el-dropdown-item   command="KPI" icon="el-icon-more">开始任务</el-dropdown-item>
-              <el-dropdown-item   command="KPI" icon="el-icon-more">提交任务</el-dropdown-item>
-              <el-dropdown-item   command="KPI" icon="el-icon-more">暂停任务</el-dropdown-item>
-              <el-dropdown-item   command="KPI" icon="el-icon-more">查看详情</el-dropdown-item>
+              <el-dropdown-item   command="changePwd" icon="el-icon-more">修改密码</el-dropdown-item>
+              <el-dropdown-item   command="edit" icon="el-icon-more">编辑</el-dropdown-item>
+              <el-dropdown-item   command="del" icon="el-icon-more">删除</el-dropdown-item>
             </el-dropdown-menu>
           </el-dropdown>
         </template>
       </el-table-column>
     </el-table>
-
+    <!-- 翻页 -->
     <div class="paging">
       <el-pagination
         @size-change="handleSizeChange"
@@ -92,10 +84,31 @@
         :total="total">
       </el-pagination>
     </div>
+    <!-- dialog -->
+    <el-dialog title="新建用户" width="500px" :visible.sync="addDialog">
+      <el-input v-model="addData.name" placeholder="姓名"></el-input>
+      <br>
+      <el-input v-model="addData.tenant" placeholder="公司"></el-input>
+      <span slot="footer" class="dialog-footer">
+        <el-button @click="addDialog = false">取 消</el-button>
+        <el-button type="primary" @click="addUserhandle">确 定</el-button>
+      </span>
+    </el-dialog>
+    <!-- 编辑 -->
+    <el-dialog title="编辑用户" width="500px" :visible.sync="editDialog">
+      <el-input v-model="editData.name" placeholder="姓名"></el-input>
+      <br>
+      <el-input v-model="editData.tenant" placeholder="公司"></el-input>
+      <span slot="footer" class="dialog-footer">
+        <el-button @click="editDialog = false">取 消</el-button>
+        <el-button type="primary" @click="editHandle()">确 定</el-button>
+        
+      </span>
+    </el-dialog>
   </div>
 </template>
 <script>
-import { label_tasks } from '@/api/label_dms'
+import { label_tasks,label_tasks_user_remove } from '@/api/label_dms'
 import tags from '@/components/tags/tags.vue'
 import Cookies from 'js-cookie'
 export default {
@@ -109,6 +122,14 @@ export default {
   },
   data(){
     return{
+      addDialog:false,
+      editDialog:false,
+      addData:{
+
+      },
+      editData:{
+
+      },
       runArridList:[],//标记已执行的 id列表
       // activeIndex:'single',
       tableData:[],
@@ -166,6 +187,71 @@ export default {
     this.getList()
   },
   methods: {
+    
+    editHandle(){
+      this.$labelApi['updateItem']('users',this.editData.id,this.editData).then(res=>{
+          this.getList()
+          this.$message({
+            message: '编辑成功',
+            type: 'success'
+          });
+        }).catch(err=>{
+          console.log(err);
+          this.$message({
+            message: '编辑失败',
+            type: 'warning'
+          });
+        })
+        this.editDialog = false
+
+
+        // this.$labelApi['addItem']('users',this.editData).then(res=>{
+        // // this.getGroups()
+        // this.getList()
+        // this.$message({
+        //     message: '编辑用户成功',
+        //     type: 'success'
+        //   });
+        //   this.editDialog= false
+
+        // })
+    },
+    addUserhandle(){
+       // alert('添加用户')
+        this.$labelApi['addItem']('users',this.addData).then(res=>{
+        // this.getGroups()
+        this.getList()
+        this.$message({
+            message: '新增用户成功',
+            type: 'success'
+          });
+          this.addDialog= false
+
+      })
+    },
+    editUserhandle(){
+       // alert('添加用户')
+        this.$labelApi['addItem']('users',this.addData).then(res=>{
+        // this.getGroups()
+        this.getList()
+        this.$message({
+            message: '新增用户成功',
+            type: 'success'
+          });
+          this.addDialog= false
+
+      })
+    },
+
+    
+    addUser(){
+      this.addDialog=true
+      this.addData={
+        name:'',
+        tenant:''
+      }
+    },
+
     //数组差异检测
     // arraysEqual(array1, array2) {
     //   return array1.length === array2.length && array1.every((value, index) => value === array2[index]);
@@ -248,7 +334,8 @@ export default {
       .then(res=>{
         let data =  JSON.parse(JSON.stringify(res))
         console.log(res,'func_alt_kpi_tasks');
-        this.total = res.count
+        this.total = res.meta?.count||res.count
+        console.log(res,'rrr');
         
         this.tableData = JSON.parse(JSON.stringify(res.data))
       }).catch(err=>{
@@ -292,15 +379,50 @@ export default {
         }
     },
     handleCommand(command, row) {
-      if (command === 'KPI') {
-        // this.$router.push(`/script/scriptInfo/${row.id}`)
-        // this.$router.push({path:`/project/scriptInfo/${row.id}`, query: {projectId: this.$route.params.id} });
+      if (command === 'changePwd') {
+        //修改密码
+        console.log('修改密码');
+      } else if(command == 'edit'){
+        // edit
+        console.log('编辑');
+        // this.$labelApi['addItem']('users', {name: "宋佳1修改", tenant: "1快讯信息有限公司修改"}).then(res=>{
+          // this.getGroups()
+          // })
+          this.editDialog = true
+          this.editData = row
+        
 
-         // 下载 kpi
-        console.log('KPI下载');
-      } else if(command == 'PDF'){
-        // 下载pdf
-        console.log('PDF下载');
+
+      }else if(command == 'del'){
+        // del
+
+        
+        
+        
+
+        this.$confirm('此操作将会永久删除用户信息，是否删除？')
+        .then(_ => {
+
+          label_tasks_user_remove(row)
+          // this.$emit('closeAddDataDom')
+          // this.$labelApi['removeitems']('users',row.id)
+          .then(res=>{
+            this.getList()
+            this.$message({
+              message: '删除用户成功',
+              type: 'success'
+            });
+          }).catch(err=>{
+            console.log(err);
+            this.$message({
+              message: '删除用户失败',
+              type: 'warning'
+            });
+          })
+          console.log('删除',row);
+          
+        })
+        .catch(_ => {});
       }
     },
   },

@@ -20,4 +20,12 @@ export function label_tasks(params){
   })
 }
 
+export function label_tasks_user_remove(params){
+  return request({
+    url: `/api/label_dms/models/users/${params.id}`,
+    method: 'DELETE',
+    params
+  })
+}
+
 

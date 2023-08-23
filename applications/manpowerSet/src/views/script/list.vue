@@ -1,11 +1,13 @@
 <template>
   <div id="scriptList">
+    <!-- 树 -->
     <zTreeVue />
+    <!-- <button>新增</button> -->
     <div class="table_list">
       <!-- 筛选 -->
       <div class="search">
         <div class="search-input">
-          <el-input
+          <el-input style="width: 200px;"
             placeholder="搜索用户名称"
             prefix-icon="el-icon-search"
             clearable
@@ -13,7 +15,7 @@
           </el-input>
         </div>
         <div class="search-input">
-          <el-input
+          <el-input style="width: 200px;"
             placeholder="搜索公司名称"
             prefix-icon="el-icon-search"
 
@@ -23,7 +25,7 @@
           <div class="vertical"></div>
         </div>
         <div class="search-input">
-          <el-input
+          <el-input style="width: 200px;"
             placeholder="搜索用户组"
             prefix-icon="el-icon-search"
             clearable
@@ -170,8 +172,8 @@ export default {
       border-radius: 12px;
       display: flex;
       .search-input{
-        width: 332px;
-        padding-right: 12px;
+        width: 220px;
+        padding-right: 22px;
         position: relative;
         .vertical{
           width: 2px;
