@@ -58,6 +58,28 @@
         </div>
       </div>
     </div>
+    <el-dialog
+      title="新增步骤"
+      :visible.sync="dialogVisible"
+      width="30%"
+      :before-close="handleClose">
+      <el-form :model="ruleForm" :rules="rules" size="mini" ref="ruleForm" label-width="100px" class="demo-ruleForm">
+        <el-form-item label="步骤名称" prop="name">
+          <el-input v-model="ruleForm.name" ></el-input>
+        </el-form-item>
+        <el-form-item label="所属组" prop="resource">
+          <el-radio-group v-model="ruleForm.resource">
+            <el-radio label="标注"></el-radio>
+            <el-radio label="质检"></el-radio>
+            <el-radio label="验收"></el-radio>
+          </el-radio-group>
+        </el-form-item>
+      </el-form>
+      <span slot="footer" class="dialog-footer">
+        <el-button @click="dialogVisible = false">取 消</el-button>
+        <el-button type="primary" @click="addGroupSubmit">确 定</el-button>
+      </span>
+    </el-dialog>
   </div>
 </template>
 
@@ -77,16 +99,32 @@ export default {
     return{
       groupList:[],
       activeNames:  ['1'],
-      dialogVisible: false,
       steplist: [],
       users:[],
       currentTag: {},
+      dialogVisible: false,
+      rules: {
+        name: [
+            { required: true, message: '请输入步骤名称', trigger: 'blur' }
+        ],
+        resource: [
+            { required: true, message: '请选择所属组', trigger: 'change' }
+        ],
+      },
+      ruleForm:{
+        name: '',
+        resource: '',
+      },
+      currentAddGroupData: {}
     }
   },
   created() {
     this.getSteps()
   },
   methods:{
+    handleClose() {
+
+    },
     deleteTag(data, group) {
       const groups = data.groups.filter(it => it.id !== group.id)
       data.groups = groups
@@ -187,33 +225,64 @@ export default {
         this.getSteps()
       })
     },
-    addGroup(data) {
-      this.$prompt('请输入名称', '新增', {
-        confirmButtonText: '确定',
-        cancelButtonText: '取消'
-      }).then(({ value }) => {
-        if (!value) {
-          this.$message({
-            type: 'info',
-            message: '请输入名称'
-          });  
+    addGroupSubmit() {
+      let maxLevel = 0
+      if (this.currentAddGroupData.hierarchies) {
+        const levels = this.currentAddGroupData.hierarchies.map(it => it.level ? parseInt(it.level) : 0)
+        maxLevel = Math.max(...levels)
+      }
+      this.$refs['ruleForm'].validate((valid) => {
+        if (valid) {
+          this.$labelApi['addItem']('hierarchies',{
+            step: this.currentAddGroupData.id,
+            name: this.ruleForm.name,
+            cat: this.ruleForm.resource,
+            level: maxLevel + 1
+          }).then(res=>{
+            this.getSteps()
+            this.$refs['ruleForm'].resetFields();
+            this.dialogVisible = false
+          }).catch((err) => { 
+            this.$message({
+              type: 'error',
+              message: '添加失败'
+            });       
+          })
+        } else {
+          console.log('请填写完整信息')  
+          return false;
         }
-        // 添加新的hierarchies
-        this.$labelApi['addItem']('hierarchies',{
-          step: data.id,
-          name: value,
-          groups: []
-        }).then(res=>{
-          this.getSteps()
-        }).catch((err) => { 
-          this.$message({
-            type: 'error',
-            message: '添加失败'
-          });       
-        })
-      }).catch((err) => { 
-        console.log(err)      
       });
+    },
+    addGroup(data) {
+      this.dialogVisible = true
+      this.currentAddGroupData= data
+      // this.$prompt('请输入名称', '新增', {
+      //   confirmButtonText: '确定',
+      //   cancelButtonText: '取消'
+      // }).then(({ value }) => {
+      //   if (!value) {
+      //     this.$message({
+      //       type: 'info',
+      //       message: '请输入名称'
+      //     });  
+      //   }
+      //   // 添加新的hierarchies
+      //   this.$labelApi['addItem']('hierarchies',{
+      //     step: data.id,
+      //     name: value,
+      //     groups: []
+      //   }).then(res=>{
+      //     this.getSteps()
+      //   }).catch((err) => { 
+      //     this.$message({
+      //       type: 'error',
+      //       message: '添加失败'
+      //     });       
+      //   })
+      // }).catch((err) => { 
+      //   console.log(err)      
+      // });
     },
   }
 }
@@ -230,14 +299,17 @@ export default {
   .step-area {
     width: 100%;
     display: flex;
+    height: calc(100vh - 360px);
     justify-content: space-between;
 
     .step-content-item {
       width: 100%;
+      height: 100%;
     }
 
     .step-item {
       width: 100%;
+      height: 100%;
       padding: 0 10px;
 
       .step-title {
@@ -250,6 +322,9 @@ export default {
       }
 
       .step-groups {
+        max-height: calc(100% - 100px);
+        overflow: auto;
+        margin-bottom: 26px;
 
         .step-groups-list {
           height: auto;
