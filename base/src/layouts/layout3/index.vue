@@ -1,9 +1,9 @@
 <template>
   <div id="Layout3">
-    <navMenuVue />
-    <div class="ld-main-container">
-      <navBarVue />
-      <div>
+    
+    <div id="main">
+      <navMenu :activeRouter="activeRouter" v-if="navMenutype == 'navMenu'"></navMenu>
+      <div :id="navMenutype == 'navMenu'?'containerMenu':'container'">
         <section id="Appmicro"></section>
         <router-view />
       </div>
@@ -12,12 +12,8 @@
 </template>
 
 <script>
-import navMenuVue from './navMenu/navMenu.vue'
-import navBarVue from './navBar/index.vue'
 export default {
-  components:{
-    navMenuVue , navBarVue
-  }
+  
 }
 </script>
 
@@ -28,12 +24,29 @@ export default {
   overflow: hidden;
   display: flex;
   position: relative;
-  .ld-main-container{
-    width: calc(100% - 200px);
-    height: 100%;
+  padding: 24px 0;
+
+  #main{
+    display: flex;
+    width: 100%;
+    height: calc(100% - 130px);
     overflow: hidden;
-    position: absolute;
-    margin-left: 200px;
+    #container{
+      width: 100vw;
+      #Appmicro,#__qiankun_microapp_wrapper_for_project__,#__qiankun_microapp_wrapper_for_scene_library__{
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+      }
+    }
+    #containerMenu{
+      width: calc(100vw - 200px);
+      #Appmicro,#__qiankun_microapp_wrapper_for_project__,#__qiankun_microapp_wrapper_for_scene_library__{
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+      }
+    }
   }
 }
 </style>

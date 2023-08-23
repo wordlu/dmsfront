@@ -10,6 +10,7 @@ import $dmsApi from '@/jsonapi/dms'
 import $labelApi from '@/jsonapi/labelDms'
 import Layout1 from '@/layout'
 import Layout2 from '@/layouts/layout2'
+import Layout3 from '@/layouts/layout3'
 import i18n from '@/lang'
 import Vue from 'vue'
 import { error } from 'jquery';
@@ -211,7 +212,8 @@ const state = {
   communicationInfo:[],//显示隐藏相关
   Layouts:{
     layout1:Layout1,
-    layout2:Layout2
+    layout2:Layout2,
+    layout3:Layout3
   }
 }
 
