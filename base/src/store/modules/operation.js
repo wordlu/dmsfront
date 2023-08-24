@@ -110,7 +110,7 @@ const state = {
     },
     {
       name: "dataSet",
-      entry: "http://localhost:9080/apps/dataSet",
+      entry: "http://10.86.24.55:9080/apps/dataSet",
       container: "#Appmicro",
       activeRule: [],
       props:{}

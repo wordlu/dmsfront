@@ -2,8 +2,7 @@
   <div id="Layout3">
     
     <div id="main">
-      <navMenu :activeRouter="activeRouter" v-if="navMenutype == 'navMenu'"></navMenu>
-      <div :id="navMenutype == 'navMenu'?'containerMenu':'container'">
+      <div style="width: 100%;">
         <section id="Appmicro"></section>
         <router-view />
       </div>
