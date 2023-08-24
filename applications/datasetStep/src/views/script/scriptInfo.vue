@@ -71,7 +71,7 @@
 import tags from '@/components/tags/tags.vue'
 import showdown from 'showdown'
 import JsonViewer from 'vue-json-viewer'
-import { getMdData } from '@/api/script';
+import { getMdData } from '@/api/datasetStep';
 // import * as readme from '../../../README.md'
 
 export default {
@@ -374,4 +374,4 @@ export default {
       white-space: pre-wrap;
     }
   }
-</style>
+</style>@/api/datasetStep

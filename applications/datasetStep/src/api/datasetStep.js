@@ -18,10 +18,10 @@ export function func_alt_kpi_tasks(params){
   })
 }
 
-// 算法感知评测 合并
-export function func_alt_kpi_merge(data){
+// 创建任务
+export function func_create_label_task(data){
   return request({
-    url: `/api/func_alt_kpi_tasks`,
+    url: `/api/func_create_label_task`,
     method: 'POST',
     data
   })

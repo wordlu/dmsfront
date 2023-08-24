@@ -1,64 +1,127 @@
 <template>
   <div id="scriptList">
     <!-- <el-button>创建任务</el-button> -->
-    <el-tabs v-model="activeName" class="tabs-area" @tab-click="handleClick">
-      <el-tab-pane label="step1" name="first">
-        <iframe 
-          id="frames"
-          frameborder="0"
-          sandbox="allow-forms allow-scripts allow-same-origin allow-popups"
-          class="iframe-area"
-          src="http://10.86.24.55:1025/project/dataSetList/LD93e755de">
-        </iframe>
-      </el-tab-pane>
-      <el-tab-pane label="step1" name="step2">
-        <iframe 
-          id="frames"
-          frameborder="0"
-          sandbox="allow-forms allow-scripts allow-same-origin allow-popups"
-          class="iframe-area"
-          src="http://10.86.24.55:1025/project/dataSetList/LD93e755de">
-        </iframe>
-      </el-tab-pane>
-      <el-tab-pane label="step3" name="step3">
-        <iframe 
-          id="frames"
-          frameborder="0"
-          sandbox="allow-forms allow-scripts allow-same-origin allow-popups"
-          class="iframe-area"
-          src="http://10.86.24.55:1025/project/dataSetList/LD93e755de">
-        </iframe>
-      </el-tab-pane>
-      <el-tab-pane label="step4" name="step4">
-        <iframe 
-          id="frames"
-          frameborder="0"
-          sandbox="allow-forms allow-scripts allow-same-origin allow-popups"
-          class="iframe-area"
-          src="http://10.86.24.55:1025/project/dataSetList/LD93e755de">
-        </iframe>
-      </el-tab-pane>
-    </el-tabs>
+    <div class="header-area">
+      <el-steps :active="active" finish-status="wait" process-status="finish" class="step-area">
+        <el-step 
+          v-for="(item, index) in steplist"
+          :key="item.id"
+          :title="item.name" 
+          icon="el-icon-share" 
+          @click.native="next(index, item)"></el-step>
+      </el-steps>
+    </div>
+    <div class="btn-area">
+      <el-button size="mini" @click="dialogVisible = true">创建任务</el-button>
+    </div>
+    <iframe 
+      id="frames"
+      frameborder="0"
+      sandbox="allow-forms allow-scripts allow-same-origin allow-popups"
+      class="iframe-area"
+      :src="url">
+    </iframe>
+    <el-dialog
+      title="创建任务"
+      :visible.sync="dialogVisible"
+      width="80%"
+      :before-close="handleClose">
+      <datasetList :projectId="projectId" ref="datasetList"/>
+      <span slot="footer" class="dialog-footer">
+        <el-button @click="dialogVisible = false">取 消</el-button>
+        <el-button type="primary" @click="createTask">确 定</el-button>
+      </span>
+    </el-dialog>
   </div>
 </template>
 
 <script>
-
+import jsCookie from 'js-cookie'
+import datasetList from '@/components/datasetList/list.vue'
+import { func_create_label_task } from '@/api/datasetStep';
+ 
 export default {
   components:{
-   
+    datasetList,
   },
   data(){
     return{
-      activeName: 'first'
+      activeName: 'first',
+      active: 0,
+      steplist: [],
+      iframeSrc: 'http://10.86.24.55:1025/project/dataSetList/',
+      projectId: '',
+      currentStep: {},
+      url: '',
+      dialogVisible: false
     }
   },
   created() {
+    this.getSteps()
+
   },
   methods:{
-    handleClick(tab, event) {
-        console.log(tab, event);
+    createTask() {
+      
+      const multipleSelection = this.$refs.datasetList.$refs.dataSetTable.multipleSelection
+      if (multipleSelection.length < 1) {
+        this.$message({
+          type: 'warning',
+          message: '请至少选择一条数据'
+        });
+        return
       }
+      this.createTaskSubmit(multipleSelection)
+      dialogVisible = false
+    },
+    createTaskSubmit(data) {
+      func_create_label_task({ 
+        "step_id": this.currentStep.id,
+        "owner": jsCookie.get('account'),
+        "input_dataset": data[0].id
+      }).then(data => {
+        this.$message({
+          type: 'success',
+          message: '创建任务失败'
+        });
+      }).catch(_ => {
+        this.$message({
+          type: 'error',
+          message: '创建任务失败'
+        });
+      })
+    },
+    next(i, data) {
+      this.active = i;
+      this.projectId = data['res-id']
+      this.getUrl(data)
+    },
+    getUrl(data) {
+      this.currentStep = data
+      this.url = this.iframeSrc + this.projectId
+    },
+    getSteps() {
+      this.$labelApi['findAll']('steps', {
+        "include":"hierarchies",
+        // 'filter[project]': jsCookie.get('projectId')
+        // TODO:
+        'filter[project]': 'LD1dbb5044'
+      })
+      .then(res=>{
+        this.steplist = res.data
+        if (this.steplist[0]) {
+          this.projectId = this.steplist[0]['res-id']
+          this.getUrl(this.steplist[0])
+        }
+      })
+    },
+    handleClose(done) {
+      this.$confirm('确认关闭？')
+        .then(_ => {
+          done();
+        })
+        .catch(_ => {});
+    }
   }
 }
 </script>
@@ -71,22 +134,32 @@ export default {
   // display: flex;
   padding: 20px;
 
-  .tabs-area {
-    height: 100%;
+  .btn-area {
+    display: flex;
+    justify-content: flex-end;
+    padding: 24px;
+  }
 
-    .el-tabs__content {
-      height: 100%;
+  .header-area {
+    width: 100%;
+    display: flex;
+    align-items: center;
 
-      .el-tab-pane {
-        height: 100%;
+    .step-area {
+
+      width: 100%;
+
+      .el-step {
+        cursor: pointer;
       }
     }
   }
-
   .iframe-area{
     width: 100%;
-    height: 100%;
+    height: calc(100vh - 320px);
   }
+
+  
 
 }
 

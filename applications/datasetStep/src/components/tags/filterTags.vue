@@ -1,11 +1,11 @@
 <template>
   <div class="search-filter">
     <div class="filter-btn" @click="openFilterContent">
-      <svg-icon icon-class="scriptListFilter" class="scriptListFilter" style="width:15px;height:15px"/>
+      <svg-icon icon-class="dataSetListFilter" class="dataSetListFilter" style="width:15px;height:15px"/>
       <span>
         筛选
       </span>
-      <svg-icon icon-class="scriptlistRight" class="scriptlistRight" style="width:12px;height:12px"/>
+      <svg-icon icon-class="dataSetlistRight" class="dataSetlistRight"  style="width:12px;height:12px"/>
     </div>
     <div class="filter-btn-content" v-if="showFilterContent">
       <div class="filter-bar">
@@ -20,7 +20,7 @@
           v-model="input">
         </el-autocomplete>
 
-        <button class="refilter-btn" @click="reFilter">
+        <button class="refilter-btn" type='button' @click="reFilter">
           重置筛选
         </button>
       </div>
@@ -28,15 +28,11 @@
       <div class="filter-icons">
         <el-tooltip class="item" v-for="(item,index) in restaurants" :key="index" effect="dark" :content="item.name" placement="bottom">
           <el-badge :value="item.hasItem?'已选':''" class="item" type="primary">
-            <!-- <span @click="seticons(item)" :key="index" class="icon-item" :style="{'background':item.color}" >
-              <svg-icon
-                icon-class="scriptListClear_day" 
-                class="scriptListClear_day" 
-                style="width:20px;height:20px"
-                />
-            </span> -->
-            <span @click="seticons(item)" :key="index" class="icon-item" >
-              <img :src="'/'+item.pattern" alt="" style="width:32px;height:32px">
+            <span @click="seticons(item)" :key="index" class="icon-item"  :style="{'background':item.color}">
+              <img v-if="item.sub != 'custom'" :src="'/'+item.pattern" alt="" style="width:32px;height:32px">
+              <span class="icon-item-custom" v-if="item.sub == 'custom'">
+                {{ item.name }}
+              </span>
             </span>
           </el-badge>
         </el-tooltip>
@@ -51,6 +47,12 @@ export default {
     showFilterContent:Boolean,
     icons:Array,
     oneClearTag:Object,
+    categoryStr:String,
+    iconName:{
+      type: String,
+      default: () =>  ''
+    },
+    projectId:String,
     reAllTags:Number
   },
   data(){
@@ -61,6 +63,26 @@ export default {
     }
   }, 
   watch:{
+    icons:{
+      handler(newVal){
+        for(let i=0;i<this.restaurants.length;i++){
+          for(let j=0;j<newVal.length;j++){
+            if(this.restaurants[i].name == newVal[j].name){
+              this.$set(this.restaurants[i],'hasItem',true)
+            }
+          }
+        }
+
+        for(let i=0;i<this.icons_all.length;i++){
+          for(let j=0;j<newVal.length;j++){
+            if(this.icons_all[i].name == newVal[j].name){
+              this.$set(this.icons_all[i],'hasItem',true)
+            }
+          }
+        }
+      },
+      deep: true
+    },
     reAllTags(newVal){
       this.getIcons()
     },
@@ -88,9 +110,9 @@ export default {
     
   },
   methods:{
-    getIcons(){
-      this.$api['findAll']('tags',{project:this.$route.params.id, category: '环境,道路,车辆,trip'}).then(res=>{
-      // this.$api['findAll']('tags',{project:this.$route.params.id, category: '算法'}).then(res=>{
+    getIcons(){ 
+      
+      this.$api['findAll']('tags',{project:this.projectId, category: this.categoryStr, name: this.iconName}).then(res=>{
         this.icons_all = res.data
         this.$emit('setAllTags',this.icons_all)
         this.setIconsAllStatus()
@@ -112,6 +134,11 @@ export default {
     reFilter(){
       this.input=''
       this.$emit('reFilter')
+      for(let j=0;j<this.icons_all.length;j++){
+        if(this.icons_all[j].hasItem){
+          this.$set(this.icons_all[j],'hasItem',false)
+        }
+      }
       this.restaurants = JSON.parse(JSON.stringify(this.icons_all))
     },
     showAllTags(){
@@ -158,7 +185,6 @@ export default {
     },
     querySearchAsync(queryString, cb) {
       var restaurants = JSON.parse(JSON.stringify(this.icons_all));
-
       restaurants.forEach(item => {
         item.value = item.name
       });
@@ -253,16 +279,10 @@ export default {
         font-size: 14px;
         line-height: 22px;
         /* identical to box height, or 157% */
-
         text-align: center;
-
         /* 01 Netural/N500 */
-
         color: #5A5E72;
-
-
         /* Inside auto layout */
-
         flex: none;
         order: 0;
         flex-grow: 0;
@@ -280,7 +300,7 @@ export default {
       flex-wrap: wrap;
       padding: 16px 0px 12px;
       .icon-item{
-        width: 32px;
+        min-width: 32px;
         height: 32px;
         border-radius: 8px;
         margin-left: 12px;
@@ -290,6 +310,18 @@ export default {
         align-items: center;
         cursor:pointer;
         margin-bottom: 12px;
+        &-custom{
+          min-width: 32px;
+          height: 100%;
+          display: flex;
+          padding-left: 3px;
+          padding-right: 3px;
+          align-items: center;
+          justify-content: center;
+          font-size: 12px;
+          font-weight: 500;
+          color: #ffffff;
+        }
       }
     }
   }
