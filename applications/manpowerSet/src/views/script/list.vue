@@ -1,69 +1,43 @@
 <template>
   <div id="scriptList">
-    <zTreeVue />
+    <!-- 树 -->
+    <zTreeVue  @child-event="handleChildEvent" :treesOptions="treesOptions" />
+    <!-- <button>新增</button> -->
     <div class="table_list">
       <!-- 筛选 -->
       <div class="search">
         <div class="search-input">
-          <el-input
-            placeholder="搜索数据集名称"
+          <el-input style="width: 200px;"
+            placeholder="搜索用户名称"
             prefix-icon="el-icon-search"
             clearable
-            v-model="search.input">
+            v-model="search.name">
           </el-input>
         </div>
-        <!-- 时间 -->
-        <div class="block">
-          <el-date-picker
-            v-model="search.time"
-            type="datetimerange"
-            :picker-options="pickerOptions"
-            range-separator="至"
-            start-placeholder="开始日期"
-            end-placeholder="结束日期"
-            align="right">
-          </el-date-picker>
-        </div>
         <div class="search-input">
-          <el-input
-            placeholder="搜索任务ID"
-            prefix-icon="el-icon-search"
-            
-            clearable
-            v-model="search.input">
-          </el-input>
-          <div class="vertical"></div>
-        </div>
-        <div class="search-input">
-          <el-input
-            placeholder="搜索任务名称"
+          <el-input style="width: 200px;"
+            placeholder="搜索公司名称"
             prefix-icon="el-icon-search"
 
             clearable
-            v-model="search.input">
+            v-model="search.tenant">
           </el-input>
           <div class="vertical"></div>
         </div>
         <div class="search-input">
-          <el-input
-            placeholder="搜索任务状态"
-            prefix-icon="el-icon-search"
-            
-            clearable
-            v-model="search.input">
-          </el-input>
-          <div class="vertical"></div>
-        </div>
-        <div class="search-input">
-          <el-input
-            placeholder="搜索人员名称"
-            prefix-icon="el-icon-search"
-            clearable
-            v-model="search.input">
-          </el-input>
+
+
+          <el-select v-model="search.groups" clearable filterable placeholder="搜索用户组">
+            <el-option
+              v-for="item in treesOptions"
+              :key="item.id"
+              :label="item.name"
+              :value="item.id">
+            </el-option>
+          </el-select>
         </div>
       </div>
-      <scriptTable ref="scriptTable" :iconsall="iconsall"  :search="search" @contactDialog="addScript"/>
+      <usersTable ref="usersTable" :iconsall="iconsall"  :dataFromZTREE="dataFromZTREE" :search="search" @contactDialog="addScript"/>
     </div>
   </div>
 </template>
@@ -71,16 +45,19 @@
 <script>
 import tagsVue from '@/components/tags/tags.vue'
 import filterTagsVue from '@/components/tags/filterTags.vue'
-import scriptTable from '@/components/script/table.vue'
+import usersTable from '@/components/users/table.vue'
 import { contactMessageBox } from "@/utils/messageBox"
 import zTreeVue from '@/components/ztree/index.vue'
 
 export default {
   components:{
-    tagsVue , filterTagsVue , scriptTable , zTreeVue
+    tagsVue , filterTagsVue , usersTable , zTreeVue
   },
   data(){
     return{
+      treesOptions:[],
+      dataFromZTREE:{},
+
       pickerOptions: {
           shortcuts: [{
             text: '最近一周',
@@ -111,15 +88,36 @@ export default {
         value2: '',
       // activeIndex: 'single',
       search:{
-        input:'',
-        icons:[]
+        name:'',
+        tenant:'',
+        groups:''
       },
       iconsall:[],
       showFilterContent:false,
       oneClearTag:{}
     }
   },
+  watch:{
+    dataFromZTREE(newValue, oldValue) {
+      console.log('dataFromZTREE:', newValue);
+      this.search.groups = newValue.id
+    }
+  },
+  created(){
+    this.getgroups1()
+  },
   methods:{
+    getgroups1(){
+      this.$labelApi['findAll']('groups',{index:2}).then(res=>{
+  
+        this.treesOptions = res.data;
+        
+        console.log(this.treesOptions,'所有二级')
+      })
+    },
+    handleChildEvent(dataFromChild) {
+      this.dataFromZTREE = dataFromChild;
+    },
     setAllTags(tags){
       this.iconsall = tags
     },
@@ -138,9 +136,6 @@ export default {
       const h = this.$createElement;
       contactMessageBox(h, (err) => console.log(err))
     },
-    // merge(){
-    //   this.$refs.scriptTable.mergeTask();
-    // }
   }
 }
 </script>
@@ -204,8 +199,8 @@ export default {
       border-radius: 12px;
       display: flex;
       .search-input{
-        width: 332px;
-        padding-right: 12px;
+        width: 220px;
+        padding-right: 22px;
         position: relative;
         .vertical{
           width: 2px;
