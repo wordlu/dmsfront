@@ -37,21 +37,21 @@
       <!-- 数据集名称 -->
       <el-table-column >
         <template slot-scope="scope">
-          作业组
+          <!-- {{scope.row.relationships.groups}} -->
+          <span v-for="item2 in (scope.row.relationships.groups?.data?scope.row.relationships.groups?.data:[])">{{groupsMap[item2.id]}} </span>
         </template>
       </el-table-column>
 
       <!-- 状态 -->
-      <el-table-column >
+      <!-- <el-table-column >
         <template slot-scope="scope">
-          <!-- ||'Processing' -->
         <span style="color: red;" v-if="scope.row.attributes?.status=='failed'">失败</span>
         <span style="color: blue;" v-else-if="scope.row.attributes?.status=='running'">进行中</span> 
         <span style="color: green;" v-else-if="scope.row.attributes?.status=='success'">已通过</span> 
         <span style="color: yellow;" v-else-if="scope.row.attributes?.status=='queued'">排队中</span>
         <span v-else >{{scope.row.attributes?.status}}</span>  
         </template>
-      </el-table-column>
+      </el-table-column> -->
 
 
     
@@ -99,6 +99,16 @@
       <el-input v-model="editData.name" placeholder="姓名"></el-input>
       <br>
       <el-input v-model="editData.tenant" placeholder="公司"></el-input>
+
+      <el-select v-model="editDataGroups" multiple  placeholder="用户组">
+            <el-option
+              v-for="item in treesOptions"
+              @change="$forceUpdate()"
+              :key="item.id"
+              :label="item.name"
+              :value="item.id">
+            </el-option>
+          </el-select>
       <span slot="footer" class="dialog-footer">
         <el-button @click="editDialog = false">取 消</el-button>
         <el-button type="primary" @click="editHandle()">确 定</el-button>
@@ -108,7 +118,7 @@
   </div>
 </template>
 <script>
-import { label_tasks,label_tasks_user_remove } from '@/api/label_dms'
+import { label_tasks,label_tasks_user_remove,groups_children } from '@/api/label_dms'
 import tags from '@/components/tags/tags.vue'
 import Cookies from 'js-cookie'
 export default {
@@ -118,17 +128,22 @@ export default {
   props:{
     search:Object,
     iconsall:Array,
+    dataFromZTREE:Object,
+    // treesOptions:Array,
     // activeIndex:String
   },
   data(){
     return{
+      editDataGroups:[],
+      editDataGroupsold:[],
+      editDataGroupsUserId:'',
+      treesOptions:[],
       addDialog:false,
       editDialog:false,
       addData:{
 
       },
       editData:{
-
       },
       runArridList:[],//标记已执行的 id列表
       // activeIndex:'single',
@@ -140,6 +155,9 @@ export default {
         limit:10,
         // project:this.$route.params.id
         // type:'标注'
+      },
+      groupsMap:{
+
       },
 
     }
@@ -181,14 +199,84 @@ export default {
         this.getList()
       },
       deep: true
+    },
+    dataFromZTREE(newValue, oldValue) {
+      console.log('dataFromZTREE:', newValue);
+      
+    },
+    treesOptions(newValue, oldValue){
+      console.log('treesOptions:', newValue);
     }
   },
   created(){
     this.getList()
+    this.getgroups1()
   },
   methods: {
-    
+    arraysHaveCommonElements(array1, array2) {
+      return array1.every(element => array2.includes(element));
+    },
+    compareArrays(array1, array2) {
+      const added = array2.filter(item => !array1.includes(item));
+      const removed = array1.filter(item => !array2.includes(item));
+      return { added, removed };
+    },
+    getgroups1(){
+      this.$labelApi['findAll']('groups',{index:2}).then(res=>{
+  
+        this.treesOptions = res.data;
+        
+        console.log(this.treesOptions,'所有二级')
+      })
+    },
     editHandle(){
+      // if (this.arraysHaveCommonElements(this.editDataGroups, this.editDataGroupsold)) {
+        
+      // }else{
+      //   const diff = this.compareArrays(this.editDataGroups, this.editDataGroupsold);
+      //   let Added = diff.added
+      //   let Removed = diff.removed
+      //   Added.forEach(number => {
+      //     alert(number,'Added')
+      //     this.$labelApi['updateItem']('groups',number,{
+
+      //     }).then(res=>{
+      //      console.log(res,'gggg');
+      //       // this.getList(this.searchInfo)
+      //     }).catch(err=>{
+      //       console.log(ree,'err');
+      //     })
+
+      //   });
+
+      //   Removed.forEach(number => {
+
+      //     alert(number,'Removed')
+
+      //     this.$labelApi['findAll']('groups',number,{
+      //     }).then(res=>{
+      //     console.log(res,'gggg');
+      //       // this.getList(this.searchInfo)
+      //     }).catch(err=>{
+      //       console.log(ree,'err');
+      //     })
+      //     return
+      //     this.$labelApi['updateItem']('groups',number,{
+
+      //     }).then(res=>{
+      //     console.log(res,'gggg');
+      //       // this.getList(this.searchInfo)
+      //     }).catch(err=>{
+      //       console.log(ree,'err');
+      //     })
+          
+      //   });
+
+      // }
+
+      // console.log(this.editDataGroups,'editHandle');
+      this.editData.groups = this.editDataGroups
+      // return
       this.$labelApi['updateItem']('users',this.editData.id,this.editData).then(res=>{
           this.getList()
           this.$message({
@@ -196,11 +284,12 @@ export default {
             type: 'success'
           });
         }).catch(err=>{
-          console.log(err);
-          this.$message({
-            message: '编辑失败',
-            type: 'warning'
-          });
+          this.getList()
+          // console.log(err);
+          // this.$message({
+          //   message: '编辑失败',
+          //   type: 'warning'
+          // });
         })
         this.editDialog = false
 
@@ -217,6 +306,7 @@ export default {
         // })
     },
     addUserhandle(){
+      
        // alert('添加用户')
         this.$labelApi['addItem']('users',this.addData).then(res=>{
         // this.getGroups()
@@ -322,7 +412,8 @@ export default {
         // '[created][min]':'',
         'filter[name][fuzzy-match]':this.params.name,
         'filter[tenant][fuzzy-match]':this.params.tenant,
-        'filter[groups][fuzzy-match]':this.params.groups
+        'filter[groups]':this.params.groups,
+        'include':'groups'//附加组信息
         // 'task_type':task_type||this.activeIndex,
         // 'search_text':this.search.input||undefined
       }
@@ -333,11 +424,48 @@ export default {
       // this.$api['findAll']('scripts',this.params)
       .then(res=>{
         let data =  JSON.parse(JSON.stringify(res))
+
         console.log(res,'func_alt_kpi_tasks');
         this.total = res.meta?.count||res.count
-        console.log(res,'rrr');
-        
+        console.log(res,'rrr,11111');
+        // res.included.
+
+
+        // const array1 = [
+        //   { id: 1, name: 'Alice' },
+        //   { id: 2, name: 'Bob' },
+        //   { id: 3, name: 'Charlie' }
+        // ];
+
+        // const array2 = [
+        //   { id: 2, age: 30 },
+        //   { id: 3, age: 25 },
+        //   { id: 4, age: 28 }
+        // ];
+
+        // const mergedArray = res.included.map(item1 => {
+        //   const matchingItem = res.data.find(item2 => item2.id === item1.id);
+        //   return matchingItem ? { ...item1, ...matchingItem } : item1;
+        // });
+
+        // console.log(mergedArray,'mergedArray');
         this.tableData = JSON.parse(JSON.stringify(res.data))
+
+        const resultObject = JSON.parse(JSON.stringify(res.included)).reduce((acc, current) => {
+          // console.log(acc, current,'------');
+          acc[current.id] = current.name;
+          return acc;
+        }, {});
+
+        // const resultObject = res.included.reduce((acc, current) => {
+        //   acc[current.id] = current.attributes.name;
+        //   console.log(current,'current');
+        //   return acc;
+        // }, {});
+        
+        this.groupsMap = resultObject
+        console.log(resultObject,'resultObject');
+
       }).catch(err=>{
 
       })
@@ -383,13 +511,21 @@ export default {
         //修改密码
         console.log('修改密码');
       } else if(command == 'edit'){
+        this.editDataGroups = []
+        this.editDataGroups = []
+        this.editDataGroupsUserId = ''
         // edit
         console.log('编辑');
         // this.$labelApi['addItem']('users', {name: "宋佳1修改", tenant: "1快讯信息有限公司修改"}).then(res=>{
           // this.getGroups()
           // })
           this.editDialog = true
+
           this.editData = row
+          this.editDataGroupsold = [...JSON.parse(JSON.stringify(row.relationships.groups?.data?row.relationships.groups?.data:[])).map(item => item.id)]
+          this.editDataGroups = [...JSON.parse(JSON.stringify(row.relationships.groups?.data?row.relationships.groups?.data:[])).map(item => item.id)]
+          this.editDataGroupsUserId = row.id
+          console.log(row,'edit111');
         
 
 

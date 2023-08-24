@@ -1,7 +1,7 @@
 <template>
   <div id="scriptList">
     <!-- 树 -->
-    <zTreeVue />
+    <zTreeVue  @child-event="handleChildEvent" :treesOptions="treesOptions" />
     <!-- <button>新增</button> -->
     <div class="table_list">
       <!-- 筛选 -->
@@ -25,16 +25,19 @@
           <div class="vertical"></div>
         </div>
         <div class="search-input">
-          <el-input style="width: 200px;"
-            placeholder="搜索用户组"
-            prefix-icon="el-icon-search"
-            clearable
-            v-model="search.groups">
-          </el-input>
-          <!-- <div class="vertical"></div> -->
+
+
+          <el-select v-model="search.groups" clearable filterable placeholder="搜索用户组">
+            <el-option
+              v-for="item in treesOptions"
+              :key="item.id"
+              :label="item.name"
+              :value="item.id">
+            </el-option>
+          </el-select>
         </div>
       </div>
-      <usersTable ref="usersTable" :iconsall="iconsall"  :search="search" @contactDialog="addScript"/>
+      <usersTable ref="usersTable" :iconsall="iconsall"  :dataFromZTREE="dataFromZTREE" :search="search" @contactDialog="addScript"/>
     </div>
   </div>
 </template>
@@ -52,6 +55,9 @@ export default {
   },
   data(){
     return{
+      treesOptions:[],
+      dataFromZTREE:{},
+
       pickerOptions: {
           shortcuts: [{
             text: '最近一周',
@@ -83,14 +89,35 @@ export default {
       // activeIndex: 'single',
       search:{
         name:'',
-        tenant:''
+        tenant:'',
+        groups:''
       },
       iconsall:[],
       showFilterContent:false,
       oneClearTag:{}
     }
   },
+  watch:{
+    dataFromZTREE(newValue, oldValue) {
+      console.log('dataFromZTREE:', newValue);
+      this.search.groups = newValue.id
+    }
+  },
+  created(){
+    this.getgroups1()
+  },
   methods:{
+    getgroups1(){
+      this.$labelApi['findAll']('groups',{index:2}).then(res=>{
+  
+        this.treesOptions = res.data;
+        
+        console.log(this.treesOptions,'所有二级')
+      })
+    },
+    handleChildEvent(dataFromChild) {
+      this.dataFromZTREE = dataFromChild;
+    },
     setAllTags(tags){
       this.iconsall = tags
     },

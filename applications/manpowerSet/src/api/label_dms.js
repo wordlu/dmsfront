@@ -20,10 +20,39 @@ export function label_tasks(params){
   })
 }
 
+// 删除用户
 export function label_tasks_user_remove(params){
   return request({
     url: `/api/label_dms/models/users/${params.id}`,
     method: 'DELETE',
+    params
+  })
+}
+// 删除组
+export function label_tasks_groups_remove(params){
+  return request({
+    url: `/api/label_dms/models/groups/${params.id}`,
+    method: 'DELETE',
+    params
+  })
+}
+// 
+// 获取大组下的小组
+//http://localhost:1024/api/label_dms/models/groups/LD18c69a7b/children
+export function groups_children(params){
+  return request({
+    url: `/api/label_dms/models/groups/${params.id}/children`,
+    method: 'GET',
+    // params
+  })
+}
+
+
+// api/label_dms/models/groups/LD146385b4
+export function addUserToGroups(params){
+  return request({
+    url: `/api/label_dms/models/groups/${params.id}`,
+    method: 'PATCH',
     params
   })
 }
