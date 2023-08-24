@@ -7,6 +7,7 @@ import commonAPI from '@/utils/commonAPI'
 import systemAPI from '@/utils/systemAPI'
 import dailyReportApi from '@/utils/dailyReportApi'
 import dmsApi from '@/utils/dmsAPI'
+import labelCaApi from '@/utils/label_ca_dmsAPI'
 import labelApi from '@/utils/label_dmsAPI '
 import { jsonapiModule } from 'jsonapi-vuex'
 
@@ -37,6 +38,9 @@ modules.dms = jsonapiModule(dmsApi,config);
 
 // label dms
 modules.label = jsonapiModule(labelApi,config);
+
+//label_ca_dms
+modules.labelCa = jsonapiModule(labelCaApi,config);
 
 const store = new Vuex.Store({
   modules,

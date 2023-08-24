@@ -7,6 +7,7 @@ import $api from '@/jsonapi/api'
 import $dailyReport from '@/jsonapi/dailyReport'
 import $systemApi from '@/jsonapi/system'
 import $dmsApi from '@/jsonapi/dms'
+import $labelCaApi from '@/jsonapi/labelCaDms'
 import $labelApi from '@/jsonapi/labelDms'
 import Layout1 from '@/layout'
 import Layout2 from '@/layouts/layout2'
@@ -429,6 +430,7 @@ const actions = {
           setApps[i].props.dailyReport = $dailyReport;
           setApps[i].props.dmsApi = $dmsApi;
           setApps[i].props.labelApi = $labelApi;
+          setApps[i].props.labelCaApi = $labelCaApi;
 
           setApps[i].props.menuList = state.menuList;
           setApps[i].props.icons = Vue.prototype.$icons;
