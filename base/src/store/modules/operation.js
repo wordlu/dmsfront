@@ -9,7 +9,7 @@ import $systemApi from '@/jsonapi/system'
 import $dmsApi from '@/jsonapi/dms'
 import $labelCaApi from '@/jsonapi/labelCaDms'
 import $labelApi from '@/jsonapi/labelDms'
-// import $pyQt from '@/pyQt/main'
+import $pyQt from '@/pyQt/main'
 import Layout1 from '@/layout'
 import Layout2 from '@/layouts/layout2'
 import Layout3 from '@/layouts/layout3'
@@ -432,7 +432,7 @@ const actions = {
           setApps[i].props.dmsApi = $dmsApi;
           setApps[i].props.labelApi = $labelApi;
           setApps[i].props.labelCaApi = $labelCaApi;
-          // setApps[i].props.pyQt = $pyQt;
+          setApps[i].props.pyQt = $pyQt;
 
           setApps[i].props.menuList = state.menuList;
           setApps[i].props.icons = Vue.prototype.$icons;
