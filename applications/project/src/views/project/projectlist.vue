@@ -72,8 +72,10 @@ const router = useRouter()
 function toProjectInfo(row){  
   jsCookie.set('projectName',row.name);
   jsCookie.set('projectId',row.id);
+  debugger
   if(row.type == 'navMenu'){
-    window.history.pushState(null,'',`${proxy.$menuList[0].path}/${proxy.$menuList[0].children[0].name}/:id`)
+    // window.history.pushState(null,'',`${proxy.$menuList[0].path}/${proxy.$menuList[0].children[0].name}/:id`)
+    window.history.pushState(null,'',`${proxy.$menuList[0].path}/${proxy.$menuList[0].children[0].name}`)
   }else{
     window.history.pushState(null,'',`/project/projectInfo/${row.id}`)
   }

@@ -183,7 +183,7 @@ const state = {
     {
       // 标注 人员管理
       name: "manpowerSet",
-      entry: "http://localhost:8092/apps/manpowerSet",
+      entry: "http://localhost:8089/apps/manpowerSet",
       container: "#Appmicro",
       activeRule: [],
       props:{}
