@@ -83,9 +83,9 @@
               <el-button type="text" size="small" icon="el-icon-more"></el-button>
             </span>
             <el-dropdown-menu slot="dropdown">
-              <el-dropdown-item disabled  command="start" icon="el-icon-more">开始任务</el-dropdown-item>
-              <el-dropdown-item   command="submit" icon="el-icon-more" >提交任务</el-dropdown-item>
-              <el-dropdown-item disabled  command="pause" icon="el-icon-more">跳过任务</el-dropdown-item>
+              <el-dropdown-item  command="start" icon="el-icon-more">开始任务</el-dropdown-item>
+              <el-dropdown-item  command="submit" icon="el-icon-more" >提交任务</el-dropdown-item>
+              <el-dropdown-item  command="pause" icon="el-icon-more">跳过任务</el-dropdown-item>
             </el-dropdown-menu>
           </el-dropdown>
         </template>
@@ -294,6 +294,7 @@ export default {
             return '0KB'
         }
     },
+    
     handleCommand(command, row) {
       if (command === 'start') {
         // let status 

@@ -1,13 +1,5 @@
 import request from '@/utils/request'
 
-export function getMdData(query) {
-  return request({
-    url: `/${query.path}`,
-    method: 'get',
-    params: {}
-  })
-}
-
 // 算法感知评测结果 列表
 
 export function func_alt_kpi_tasks(params){
