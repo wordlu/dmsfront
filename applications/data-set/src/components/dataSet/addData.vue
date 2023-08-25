@@ -267,7 +267,7 @@ export default {
       // console.log('监听到了2')
     },
     getConnectorConfig(){
-      this.$api['findAll']('connectors').then(res=>{
+      this.$api['findAll']('connectors', {project:this.$route.params.id}).then(res=>{
         this.connectors = res.data
         this.connectorconfigs = []
         this.$api['findAll']('connectorconfigs').then(res=>{
@@ -278,9 +278,11 @@ export default {
                 params:res.data[i].params,
                 connectors:this.filterConnectors(res.data[i].category)
               })
-              this.ruleForm.connector = this.connectorconfigs[0].connectors[0].id
-              this.ruleForm.prefix = this.connectorconfigs[0].connectors[0].params.path
-              this.connectorObj = this.connectorconfigs[0].connectors[0]
+              if (this.connectorconfigs[0].connectors.length > 0){
+                this.ruleForm.connector = this.connectorconfigs[0].connectors[0].id
+                this.ruleForm.prefix = this.connectorconfigs[0].connectors[0].params.path
+                this.connectorObj = this.connectorconfigs[0].connectors[0]
+              }
             }else{
               let hasItem = false
               for(let j=0;j<this.connectorconfigs.length;j++){
@@ -332,6 +334,7 @@ export default {
           for(let j=0;j<this.connectorconfigs[i].connectors.length;j++){
             if(this.connectorconfigs[i].connectors[j].id == this.ruleForm.connector){
               this.ruleForm.prefix = this.connectorconfigs[i].connectors[j].params.path
+              this.connectorObj = this.connectorconfigs[i].connectors[j]
             }
           }
         }

@@ -15,7 +15,7 @@ const routes = [
     component: layout,
     children:[
       {
-        path: 'manpowerSet',
+        path: 'manpowerSet/:id',
         name: 'manpowerSet',
         component: manpowerSet
       },
