@@ -105,9 +105,9 @@
   </div>
 </template>
 <script>
-import { label_tasks } from '@/api/label_dms'
+import { func_label_task_transition } from '@/api/stepList'
 import tags from '@/components/tags/tags.vue'
-import Cookies from 'js-cookie'
+import jsCookie from 'js-cookie'
 import qtwebMsg from '@/utils/pyQt/main'
 
 export default {
@@ -245,11 +245,6 @@ export default {
 
 
       this.$api['findAll']('labeltasks',this.params)
-    
-      // label_tasks(params)
-      // this.$api['findAll']('tasks',this.params)
-      // this.$api['findAll']('datasets',this.params).then(res=>{
-      // this.$api['findAll']('scripts',this.params)
       .then(res=>{
         let data =  JSON.parse(JSON.stringify(res))
         console.log(res,'func_alt_kpi_tasks');
@@ -296,41 +291,33 @@ export default {
             return '0KB'
         }
     },
-
+    getOpt(id, type) {
+      const params = { 
+        "owner": jsCookie.get('account'),
+        "labeltask_id": id,
+        "action": type,
+        "params": null
+      }
+      func_label_task_transition(params).then(data => {
+        this.$message({
+          type: 'success',
+          message: '操作成功'
+        });
+      }).catch(_ => {
+        this.$message({
+          type: 'error',
+          message: '操作失败'
+        });
+      })
+    },
     handleCommand(command, row) {
-      if (command === 'start') {
-        // let status 
-        // if (row.status =='标注') {
-        //   status = '标注'
-        // }else if (row.status =='质检') {
-        //   status = '质检'
-        // }else if (row.status =='审核') {
-        //   status = '审核'
-        // }
-
-        // this.$labelApi['updateItem']('tasks',row.id,{
-        //   status:status,
-        // }).then(res=>{
-        //   this.getList()
-        // })
-
+      if (command === 'pause') {
+        this.getOpt(row.id, '跳过')
+      }
+      else if (command === 'start') {
+        this.getOpt(row.id, '开始')
       } else if(command == 'submit'){
-        // let status 
-        // if (row.status =='标注') {
-        //   status = '质检'
-        // }else if (row.status =='质检') {
-        //   status = '审核'
-        // }else if (row.status =='审核') {
-        //   status = '标注'
-        // }
-        
-        // this.$labelApi['updateItem']('tasks',row.id,{
-        //   status:status,
-        // }).then(res=>{
-        //   this.getList()
-        // })
         this.sendMsg()
-        
       }
     },
   },

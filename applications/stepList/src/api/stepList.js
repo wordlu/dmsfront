@@ -11,10 +11,10 @@ export function func_alt_kpi_tasks(params){
 }
 
 // 算法感知评测 合并
-export function func_alt_kpi_merge(data){
+export function func_label_task_transition(data){
   return request({
-    url: `/api/func_alt_kpi_tasks`,
-    method: 'POST',
+    url: `/api/func_label_task_transition`,
+    method: 'PUT',
     data
   })
 }
