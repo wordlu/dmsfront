@@ -175,7 +175,7 @@ const state = {
     {
       // 步骤列表
       name: "stepList",
-      entry: "http://localhost:8088/apps/stepList",
+      entry: "http://10.86.24.55:8088/apps/stepList/",
       container: "#Appmicro",
       activeRule: [],
       props:{}
@@ -204,14 +204,14 @@ const state = {
       activeRule: [],
       props:{}
     },
-    // {
-    //   // 标注 任务管理
-    //   name: "manpowerSet",
-    //   entry: "http://localhost:8090/apps/taskManage",
-    //   container: "#Appmicro",
-    //   activeRule: [],
-    //   props:{}
-    // },
+    {
+      // 标注 任务管理
+      name: "taskManage",
+      entry: "http://10.86.24.55:8091/apps/taskManage",
+      container: "#Appmicro",
+      activeRule: [],
+      props:{}
+    },
   ],
   localeData_route_zh:{
     route:{}

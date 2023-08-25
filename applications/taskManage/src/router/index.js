@@ -15,7 +15,7 @@ const routes = [
     component: layout,
     children:[
       {
-        path: 'stepShowList/:id',
+        path: 'taskManage',
         name: 'taskManage',
         component: taskManage
       },
