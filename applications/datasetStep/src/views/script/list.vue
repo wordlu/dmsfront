@@ -49,7 +49,8 @@ export default {
       activeName: 'first',
       active: 0,
       steplist: [],
-      iframeSrc: 'http://10.86.24.55:1025/project/dataSetList/',
+      // iframeSrc: 'http://10.86.24.55:1025/project/dataSetList/',
+      iframeSrc: 'http://cx.dms.ld-base.10.86.14.200.nip.io/project/dataSetList/',
       projectId: '',
       currentStep: {},
       url: '',
@@ -82,7 +83,7 @@ export default {
       }).then(data => {
         this.$message({
           type: 'success',
-          message: '创建任务失败'
+          message: '创建任务成功'
         });
       }).catch(_ => {
         this.$message({
