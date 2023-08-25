@@ -108,6 +108,8 @@
 import { label_tasks } from '@/api/label_dms'
 import tags from '@/components/tags/tags.vue'
 import Cookies from 'js-cookie'
+import qtwebMsg from '@/utils/pyQt/main'
+
 export default {
   components:{
     tags
@@ -159,12 +161,12 @@ export default {
   created(){
 
     this.getList()
-    
+    qtwebMsg.init()
   },
   methods: {
     sendMsg(params) {
         // proxy.$qtwebMsg.sendMsg('ctx_alfred_test',{path: 'abc/'})
-        this.$pyQt.sendMsg('ctx_alfred_test',{path: 'abc/'})
+        qtwebMsg.sendMsg('ctx_alfred_test',{path: 'abc/'})
     },
     handleSelect(key, keyPath) {
         // this.params.status = key
@@ -294,7 +296,7 @@ export default {
             return '0KB'
         }
     },
-    
+
     handleCommand(command, row) {
       if (command === 'start') {
         // let status 
