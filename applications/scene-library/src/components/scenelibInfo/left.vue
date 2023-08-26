@@ -70,6 +70,11 @@
               <div>Openscenario</div>
               <el-icon style="width: 24px; height: 24px;"><Download /></el-icon>
             </div>
+            <div class="popover-export-btn" @click="ExportScene_click">
+              <div>导出场景</div>
+              <svg-icon v-if="exportStatus=='running'" icon-class="loading_1" class="loading_1" style="width: 18px; height: 18px;margin-right:4px"/>
+              <el-icon v-else style="width: 24px; height: 24px;"><Download /></el-icon>
+            </div>
           </div>
           
           <template #reference>
@@ -90,9 +95,9 @@
 import { ref, } from 'vue'
 import tagsVue from '../tags/tagsNew.vue'
 import d3MosaicChart from "@/components/d3MosaicChart/index.vue"
-import { Download } from '@element-plus/icons-vue'
+import { Download,  } from '@element-plus/icons-vue'
 import { contactMessageBox } from "@/utils/messageBox"
-
+import { func_get_scenes_export, func_create_scenes_export } from '@/api/scene'
 
 const dialogTableVisible = ref(false)
 const visible = ref(false)
@@ -161,6 +166,13 @@ const Openscenario_click = () => {
   contactMessageBox((err)=>{console.log(err)})
 }
 
+const ExportScene_click = () => {
+  if(exportStatus.value != 'running'){
+    func_scene_export()
+  }
+  console.log('its running')
+}
+
 const handleClose = () => {
   opentimeLine.value = false
   dialogTableVisible.value = false
@@ -168,6 +180,7 @@ const handleClose = () => {
 
 const sceneInfo = ref(props.sceneInfo)
 const opentimeLine = ref(false)
+const exportStatus = ref('')
 
 function formatter(thistime, fmt) {
   if (!thistime) return '--'
@@ -211,6 +224,73 @@ function opentimeLineModalBox() {
     dialogTableVisible.value = true
   }
 }
+
+function func_scene_export() {
+  let params = {scene: props.sceneInfo.id}
+  func_get_scenes_export(params).then(res=>{
+    console.log("func_get_scenes_export", res)
+    exportStatus.value = res.data.status
+    if (res.data.status == "running"){
+      getListRefresh()
+    } else if (res.data.status == "success"){
+      downLoadFile(res.data.exportpath)
+    } else if(res.data.status == "failed"){
+      console.log("EEEEEEEE")
+    } else{
+      func_create_scenes_export(params)
+      exportStatus.value = "running"
+      getListRefresh()
+    }
+  }).catch(err=>{
+    console.log(err)
+  })
+}
+
+function downLoadFile (url){
+  let fileName = url.slice(url.lastIndexOf('/') + 1); // 这里是通过从后端获取到的 url  地址中截出来原本的文件名
+  fetch(url)
+    .then((res) => res.blob())
+    .then((blob) => {
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      // 下载文件的名称及文件类型后缀
+      link.download = fileName;
+      document.body.appendChild(link);
+      link.click();
+      //在资源下载完成后 清除 占用的缓存资源
+      window.URL.revokeObjectURL(link.href);
+      document.body.removeChild(link);
+    });
+}
+
+function getListRefresh() {
+  //延时刷新
+  window.setTimeoutID =  setTimeout(() => {
+    let params = {scene: props.sceneInfo.id}
+    func_get_scenes_export(params).then(res => {
+      exportStatus.value = res.data.status
+      if (res.data.status === "running") {
+        console.log("this is running")
+        getListRefresh()
+      } else if (res.data.status === "success") {
+        downLoadFile(res.data.exportpath)
+        // 更新完毕清除
+        clearTime()
+      } else {
+        clearTime()
+      }
+    }).catch(err => {
+      // this.$message.error('创建报告失败');
+      console.log('创建报告失败')
+    })
+  }, 10000);
+  }
+// 销毁计时器
+function clearTime(){
+  window.clearTimeout(window.setTimeoutID);
+  window.setTimeoutID = null
+}
+
 </script>
 
 <style lang="scss">
