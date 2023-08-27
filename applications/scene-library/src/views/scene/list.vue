@@ -43,6 +43,8 @@
         @reFilter="reFilter"
         @setShowFilterContent="setShowFilterContent" />
       <tagsVue :icons="searchIcons" @clear-tag="clearTag"/>
+      <importTagging  ref="dialogRef" :taggingshow="dialogVisible"></importTagging>
+      <!-- <importTool  ref="dialogRef" :taggingshow="dialogVisible"></importTool> -->
     </div>
 
     <!-- 列表 -->
@@ -58,6 +60,9 @@ import { ref , onMounted , getCurrentInstance } from 'vue';
 import tagsVue from '@/components/tags/tags.vue'
 import filterTagsVue from '@/components/tags/filterTags.vue'
 import dataSetTable from '@/components/scenelib/table.vue'
+import importTagging from '@/components/importTaggingTool/dialog.vue'
+
+
 import jsCookie from 'js-cookie'
 
 const { proxy } = getCurrentInstance()
@@ -98,6 +103,8 @@ const querySearch = (queryString, cb) => {
   };
 
   proxy.$api['findAll']('datasets',params).then(res=>{
+    // alert(111)
+    console.log(params,'11');
     let data = []
     for(let i=0;i<res.data.length;i++){
       data.push({
