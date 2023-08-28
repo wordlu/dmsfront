@@ -112,7 +112,7 @@ const state = {
     },
     {
       name: "dataSet",
-      entry: "http://10.86.24.55:9080/apps/dataSet",
+      entry: "http://localhost:9080/apps/dataSet",
       container: "#Appmicro",
       activeRule: [],
       props:{}
@@ -175,7 +175,7 @@ const state = {
     {
       // 步骤列表
       name: "stepList",
-      entry: "http://10.86.24.55:8088/apps/stepList/",
+      entry: "http://localhost:8088/apps/stepList/",
       container: "#Appmicro",
       activeRule: [],
       props:{}
@@ -183,7 +183,7 @@ const state = {
     {
       // 标注 人员管理
       name: "manpowerSet",
-      entry: "http://10.86.24.55:8090/apps/manpowerSet",
+      entry: "http://localhost:8090/apps/manpowerSet",
       container: "#Appmicro",
       activeRule: [],
       props:{}
@@ -199,7 +199,7 @@ const state = {
     {
       // 标注 数据集
       name: "datasetStep",
-      entry: "http://localhost:8090/apps/datasetStep",
+      entry: " http://localhost:8092/apps/datasetStep",
       container: "#Appmicro",
       activeRule: [],
       props:{}
@@ -207,7 +207,7 @@ const state = {
     {
       // 标注 任务管理
       name: "taskManage",
-      entry: "http://10.86.24.55:8091/apps/taskManage",
+      entry: "http://localhost:8091/apps/taskManage",
       container: "#Appmicro",
       activeRule: [],
       props:{}
@@ -396,7 +396,7 @@ const actions = {
         const accessRoutes = [];
         const micro_app = res.client.micro_app;
         let setApps=[]
-        console.log(micro_app,'micro_app');
+        // console.log(micro_app,'micro_app');
         let special=[]
         let layout;
 
@@ -555,8 +555,8 @@ const actions = {
 
         await i18n.mergeLocaleMessage('zh', state.localeData_route_zh)
         await i18n.mergeLocaleMessage('en', state.localeData_route_en)
-        console.log(accessRoutes,'accessRoutes')
-        console.log(state.menuList,'menuList')
+        // console.log(accessRoutes,'accessRoutes')
+        // console.log(state.menuList,'menuList')
         resolve(accessRoutes)
       }).catch((err)=>{
         Cookies.remove('Token')

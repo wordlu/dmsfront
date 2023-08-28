@@ -131,6 +131,7 @@ export default {
       params:{
         offset:0,
         limit:10,
+        "include":"assignments",
         // status:'标注',
         // project:this.$route.params.id
         // type:'标注'
@@ -159,9 +160,8 @@ export default {
     }
   },
   created(){
-
-    this.getList()
     qtwebMsg.init()
+    this.getList()
   },
   methods: {
     sendMsg(params) {
@@ -228,22 +228,7 @@ export default {
       }
       return tagsArr;
     },
-    getListInit(){
-      this.params.limit = 10
-      this.params.offset = 0
-    },
     getList(task_type){
-      // let params={
-      //   // 'type':'标注'
-      //   // 'project_id':this.params.project,
-      //   'page[limit]':this.params.limit,
-      //   'page[offset]':this.params.offset,
-      //   // 'fifter[status]':this.activeIndex
-      //   // 'task_type':task_type||this.activeIndex,
-      //   // 'search_text':this.search.input||undefined
-      // }
-
-
       this.$api['findAll']('labeltasks',this.params)
       .then(res=>{
         let data =  JSON.parse(JSON.stringify(res))

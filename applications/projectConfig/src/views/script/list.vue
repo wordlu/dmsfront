@@ -89,6 +89,7 @@ import filterTagsVue from '@/components/tags/filterTags.vue'
 import scriptTable from '@/components/script/table.vue'
 import { contactMessageBox } from "@/utils/messageBox"
 import zTreeVue from '@/components/ztree/index.vue'
+import jsCookie from 'js-cookie'
 // import draggable from 'vuedraggable'
 
 export default {
@@ -150,7 +151,10 @@ export default {
       console.log(data)
     },
     getSteps() {
-      this.$labelApi['findAll']('steps', {"include":"hierarchies"})
+      this.$labelApi['findAll']('steps', {
+        "include":"hierarchies",
+        'filter[project]': jsCookie.get('projectId')
+      })
       .then(res=>{
         this.steplist = res.data.map(step => {
           const hierarchiesIds = step.relationships.hierarchies.data.map(it => it.id)

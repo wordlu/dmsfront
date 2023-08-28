@@ -21,17 +21,6 @@
       class="iframe-area"
       :src="url">
     </iframe>
-    <!-- <el-dialog
-      title="创建任务"
-      :visible.sync="dialogVisible"
-      width="80%"
-      :before-close="handleClose">
-      <datasetList :projectId="projectId" ref="datasetList"/>
-      <span slot="footer" class="dialog-footer">
-        <el-button @click="dialogVisible = false">取 消</el-button>
-        <el-button type="primary" @click="createTask">确 定</el-button>
-      </span>
-    </el-dialog> -->
   </div>
 </template>
 
@@ -49,7 +38,7 @@ export default {
       activeName: 'first',
       active: 0,
       steplist: [],
-      iframeSrc: 'http://10.86.24.55:1025/project/stepShowList/',
+      iframeSrc: 'http://localhost:1025/project/stepShowList/',
       // iframeSrc: 'http://cx.dms.ld-base.10.86.14.200.nip.io/project/dataSetList/',
       projectId: '',
       currentStep: {},
@@ -62,36 +51,6 @@ export default {
 
   },
   methods:{
-    createTask() {
-      
-      const multipleSelection = this.$refs.datasetList.$refs.dataSetTable.multipleSelection
-      if (multipleSelection.length < 1) {
-        this.$message({
-          type: 'warning',
-          message: '请至少选择一条数据'
-        });
-        return
-      }
-      this.createTaskSubmit(multipleSelection)
-      dialogVisible = false
-    },
-    createTaskSubmit(data) {
-      func_create_label_task({ 
-        "step_id": this.currentStep.id,
-        "owner": jsCookie.get('account'),
-        "input_dataset": data[0].id
-      }).then(data => {
-        this.$message({
-          type: 'success',
-          message: '创建任务成功'
-        });
-      }).catch(_ => {
-        this.$message({
-          type: 'error',
-          message: '创建任务失败'
-        });
-      })
-    },
     next(i, data) {
       this.active = i;
       this.projectId = data['res-id']
@@ -104,12 +63,16 @@ export default {
     getSteps() {
       this.$labelApi['findAll']('steps', {
         "include":"hierarchies",
-        // 'filter[project]': jsCookie.get('projectId')
-        // TODO:
-        'filter[project]': 'LD1dbb5044'
+        'filter[project]': jsCookie.get('projectId')
       })
       .then(res=>{
-        this.steplist = res.data
+        this.steplist = res.data.map(step => {
+          const hierarchiesIds = step.relationships.hierarchies.data.map(it => it.id)
+          const hierarchiesDatas = res.included.filter(it => hierarchiesIds.includes(it.id))
+          step.hierarchies = hierarchiesDatas
+          return step
+        })
+        console.log(this.steplist)
         if (this.steplist[0]) {
           this.projectId = this.steplist[0]['res-id']
           this.getUrl(this.steplist[0])
