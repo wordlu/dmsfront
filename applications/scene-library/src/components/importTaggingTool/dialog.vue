@@ -2,7 +2,7 @@
 <template>
     <div>
     <!-- 主页面显示 -->
-    <el-button text @click="dialogVisible = true">
+    <el-button text @click="importTAGJson();clearInput()">
         导入场景
     </el-button>
         <el-dialog v-model="dialogVisible" v-if="dialogVisible" title="添加场景" width="80%" height="80%" :before-close="handleClose" append-to-body destroy-on-close>
@@ -48,11 +48,18 @@
                         <el-table-column   label="icon">
                             <template #default="scope">
                                 <div class="scene-name">
-                                    <!-- {{scope.row.iconsall?.id}} -->
-                                    <span v-if="!filterTags(scope.row.class_item_name)?.pattern"><el-button type="primary" @click="openAddtagsTrip"   size="mini" plain>点此新增标签后才能导入场景</el-button></span>
+                                    <!-- {{scope.row.iconsall?.category}} -->
+                                    <span v-if="!filterTags(scope.row.class_item_name)?.pattern">
+                                        <!-- <el-button type="primary" @click="openAddtagsTrip"   size="mini" plain>新增图标</el-button>  -->
+
+                                        <el-link
+                                        type="primary"
+                                        @click="innerVisible = true;"
+                                        >新增标签</el-link>
+                                    </span>
                                     <el-tooltip class="item" v-else  :key="index" effect="dark" :content="filterTags(scope.row.class_item_name) ? filterTags(scope.row.class_item_name).name : '--'" placement="top">
 
-                                    <span   v-if="filterTags(scope.row.class_item_name)?.pattern ==='icon/default/dataset/trip.svg'||filterTags(scope.row.class_item_name)?.pattern ==='icon/default/dataset/项目.svg'||filterTags(scope.row.class_item_name)?.pattern ==='icon/default/dataset/批次.svg'||filterTags(scope.row.class_item_name)?.pattern =='icon/default/dataset/自定义.svg'">
+                                    <span   v-if="filterTags(scope.row.class_item_name)?.sub ==='custom'">
                                         <div class="tagclass" :style="{background:filterTags(scope.row.class_item_name)?.color }">{{ scope.row.class_item_name }}</div>
                                     </span>
                                     <img v-else
@@ -73,9 +80,6 @@
                         <el-table-column   prop="startTime" label="开始时间">
                         </el-table-column>
                         <el-table-column   prop="endTime" label="结束时间">
-                        </el-table-column>
-                        <el-table-column   prop="endTime" label="操作">
-
                         </el-table-column>
                         <el-table-column
                             fixed="right"
@@ -120,7 +124,7 @@
                             <el-option label="trip" value="trip"></el-option>
                             <el-option label="项目" value="项目"></el-option>
                             <el-option label="批次" value="批次"></el-option>
-                            <el-option label="自定义" value="自定义"></el-option>
+                            <el-option label="自定义场景" value="自定义场景"></el-option>
                             </el-select>
                         </el-form-item>
                         <el-form-item label="tag标签样式" prop="pattern">
@@ -151,13 +155,13 @@
                 <span class="dialog-footer">
                     <!-- <el-button @click="dialogVisible = false">取消</el-button> -->
                     <!-- dialogVisible = false; -->
-                    <el-button type="primary" @click="dialogVisible = false;addS()">
+                    <el-button type="primary" @click="addS()">
                         添加场景
                     </el-button>
 
-                    <el-button type="primary" @click="innerVisible = true;">
+                    <!-- <el-button type="primary" @click="innerVisible = true;">
                         添加标签
-                    </el-button>
+                    </el-button> -->
                 </span>
             </template>
         </el-dialog>
@@ -243,6 +247,7 @@
     const clearInput = ()=>{
     console.log('被清理了')
     search.value.input = null
+    state.value= null
        
     }
 
@@ -288,7 +293,7 @@
                 // catch error
             })
     }
-    const dialogVisible = ref(false)
+    // const dialogVisible = ref(false)
     //   const visible = ref(false);
     const show = () => {
         dialogVisible.value = true;
@@ -314,6 +319,7 @@ export default {
     },
     data() {
         return {
+            dialogVisible:false,
             dataset:'',
             upFile:'',//是否可以上传
             allTagg:[],//全部有tag
@@ -357,11 +363,38 @@ export default {
     },
 
     methods: {
+        importTAGJson(){
+            this.fileData = []
+            this.dialogVisible = true
+            // console.log(search,'search');
+            // search.value.input = ''
+            // alert(1)
+
+        },
         addS(){
+            let isReadly = true
+
             this.fileData.map((item,index,arr)=>{
-                        
+                        if (!item.iconsall?.id) {
+                            isReadly = false
+                            console.log('存在没有标签的',item.iconsall?.id);
+                            return
+                        }else{
+                            console.log('标签的',item.iconsall?.id);
+                        }
                         
 
+            })
+
+            if (!isReadly) {
+                this.$message({
+                    message: `存在没有标签的场景，请创建标签或者移除场景`,
+                    type: 'info'
+                });
+                
+                return
+            }
+            this.fileData.map((item,index,arr)=>{
                         let data={
                             "dataset": item.dataset,        
                             "project": item.iconsall?.project,
@@ -372,15 +405,23 @@ export default {
                             "tag": item.id
                         }
                         this.$api['addItem']('scenes',data).then(res=>{
-                            this.$message({
-                            message: `${item.class_item_name}场景创建成功`,
-                            type: 'success'
-                            });
+                            // this.$message({
+                            // message: `${item.class_item_name}场景创建成功`,
+                            // type: 'success'
+                            // });
                         })
                         //代码
                         // return item ;
 
             })
+            this.$message({
+                message: `场景导入中`,
+                type: 'success'
+            });
+            this.dialogVisible = false
+            this.fileData = []
+
+
 
             
             
@@ -477,9 +518,26 @@ export default {
         // this.addTagsInnerVisibleTrip = true
         // },
         setAllTags(tags) {
+
+            const arrayFilterHandler = {
+                get(target, property) {
+                    if (property === 'filter') {
+                    return (callback) => {
+                        return target.filter(callback);
+                    };
+                    }
+                    return target[property];
+                },
+            };
+            const filteredArrayProxy = new Proxy(tags, arrayFilterHandler);
+            const filteredArray = filteredArrayProxy.filter(item => item.category === 'action'||'自定义场景');
+
             // alert('setAllTags222')
             console.log(tags,'1111111');
-            this.iconsall = tags
+            // this.iconsall = tags.filter(item => ((item.category === 'action')||(item.category === '自定义场景')))
+            console.log(filteredArray,'222222');
+        
+            this.iconsall = filteredArray
         },
         filterTagsArray(tags){
 
@@ -498,10 +556,14 @@ export default {
             if (!tag) {
                 return
             }
+
+            
+            
             // console.log(tag,'当前tag');
             let iconsall = this.iconsall;
+            
             for(let j=0;j<iconsall.length;j++){
-                if(iconsall[j].name == tag){
+                if(iconsall[j].name == tag&&(iconsall[j].category=='action'||iconsall[j].category=='自定义场景')){
                     console.log(tag,'当前tag命中',iconsall[j]); 
                     this.allTagg.push(tag)
                     return iconsall[j]
@@ -685,13 +747,14 @@ export default {
 }
 .tagclass{
     height: 40px;
+    min-height: 40px;
     line-height: 40px;
     border-radius: 5px;
     min-width: 32px;
     height: 100%;
     display: flex;
-    padding-left: 3px;
-    padding-right: 3px;
+    padding-left: 4px;
+    padding-right: 4px;
     align-items: center;
     justify-content: center;
     font-size: 12px;
