@@ -55,9 +55,15 @@ export default {
   components: { Search },
   data(){
     return{
+      // search:{
+      //   input:null,
+      //   icons:[],
+      //   startEndDate: null
+      // },
       input:'',
       restaurants: [],
       icons_all:[],
+
     }
   }, 
   created(){

@@ -5,7 +5,7 @@
     <el-button text @click="importTAGJson();clearInput()">
         导入场景
     </el-button>
-        <el-dialog v-model="dialogVisible" v-if="dialogVisible" title="添加场景" width="80%" height="80%" :before-close="handleClose" append-to-body destroy-on-close>
+        <el-dialog v-model="dialogVisible" v-if="dialogVisible" title="添加场景" width="80%" height="80%" :before-close="open" append-to-body destroy-on-close>
             <!-- <div @click="submitS">上传</div> -->
             
             <template #default>
@@ -13,7 +13,7 @@
             <div  v-if="dialogVisible">
 
                 <el-autocomplete v-model="state" :fetch-suggestions="querySearch" :trigger-on-focus="false" clearable
-                    style="width:320px" class="inline-input w-50" placeholder="输入内容搜索数据集名称选择数据集导入" @select="handleSelect"
+                    style="width:320px" class="inline-input w-50" placeholder="搜索数据集名称" @select="handleSelect"
                     @clear="clearInput();upFile = 0;" 
                 />
                 <!-- 不显示区域 -->
@@ -30,6 +30,7 @@
                         <div class="vertical"></div>
                     <!-- 筛选按钮 -->
                     <filterTagsVue 
+                        ref="childRef"
                         :showFilterContent="showFilterContent" 
                         :icons="searchIcons"
                         @seticons="setIcons"
@@ -39,7 +40,12 @@
                     <tagsVue :icons="searchIcons" @clear-tag="clearTag"/>
                 </span>
                 <!-- 导入json -->
-                <input type="file" @change="handleFileChange" v-show="upFile>=1&&search.input">
+                <label v-show="upFile>=1&&search.input" for="fileInput" class="custom-file-input">
+                <span>选择文件上传</span>
+                <input id="fileInput" type="file" @change="handleFileChange">
+                </label>
+
+                <!-- <input type="file" @change="handleFileChange" v-show="upFile>=1&&search.input"> -->
                 <!-- <div>{{ fileContent }}</div> -->
 
                 <!-- 导入显示列表 -->
@@ -155,7 +161,7 @@
                 <span class="dialog-footer">
                     <!-- <el-button @click="dialogVisible = false">取消</el-button> -->
                     <!-- dialogVisible = false; -->
-                    <el-button type="primary" @click="addS()">
+                    <el-button :disabled="!fileData.length" type="primary" @click="addS()">
                         添加场景
                     </el-button>
 
@@ -174,7 +180,7 @@
 <script  setup>
     import tagsNew from '@/components/tags/tagsNew.vue'
     import { ref,getCurrentInstance } from 'vue'
-    import { ElMessageBox } from 'element-plus'
+    import { ElMessage, ElMessageBox } from 'element-plus'
 
     import tagsVue from '@/components/tags/tags.vue'
     import filterTagsVue from '@/components/tags/filterTags.vue'
@@ -183,7 +189,31 @@
 
     // const innerVisible = ref(false) //内部
    
-    
+    // const open = () => {
+    //     ElMessageBox.confirm(
+    //         '关闭将不保存当前内容?',
+    //         '是否关闭',
+    //         {
+    //         confirmButtonText: '确认',
+    //         cancelButtonText: '取消',
+    //         type: 'warning',
+    //         }
+    //     )
+    //         .then(() => {
+    //             // ElMessage({
+    //             //     type: 'success',
+    //             //     message: '已关闭',
+    //             // })
+    //             this.dialogVisible = false
+    //             alert(1)
+    //         })
+    //         .catch(() => {
+    //             // ElMessage({
+    //             //     type: 'info',
+    //             //     message: '关闭已取消',
+    //             // })
+    //         })
+    // }
 
 
     const { proxy } = getCurrentInstance()
@@ -283,16 +313,7 @@
     // this.reList++
     }
 
-    const handleClose = (done) => {
-        
-        ElMessageBox.confirm('是否关闭')
-            .then(() => {
-                done()
-            })
-            .catch(() => {
-                // catch error
-            })
-    }
+
     // const dialogVisible = ref(false)
     //   const visible = ref(false);
     const show = () => {
@@ -363,6 +384,32 @@ export default {
     },
 
     methods: {
+            callChildFunction() {
+          // 获取子组件引用
+          const childRef = this.$refs.childRef;
+              // 调用子组件内部的函数
+          if (childRef) {
+            childRef.getIcons();
+          }
+        },
+        open() {
+        this.$confirm('是否关闭?', '提示', {
+          confirmButtonText: '确定',
+          cancelButtonText: '取消',
+          type: 'warning'
+        }).then(() => {
+        //   this.$message({
+        //     type: 'success',
+        //     message: '删除成功!'
+        //   });
+        this.dialogVisible = false
+        }).catch(() => {
+        //   this.$message({
+        //     type: 'info',
+        //     message: '已取消删除'
+        //   });          
+        });
+      },
         importTAGJson(){
             this.fileData = []
             this.dialogVisible = true
@@ -462,6 +509,8 @@ export default {
                 });
                 this.resetForm('ruleForm')
                 this.innerVisible = false
+
+                this.callChildFunction()//刷新tag
             })
             } else {
             console.log('error submit!!');
@@ -472,13 +521,13 @@ export default {
         resetForm(formName) {
         this.$refs[formName].resetFields();
         },
-        handleClose(done) {
-        this.$confirm('确认关闭？')
-            .then(_ => {
-            this.$emit('setAddTagsInnerVisible')
-            })
-            .catch(_ => {});
-        },
+        // handleClose(done) {
+        // this.$confirm('确认关闭？')
+        //     .then(_ => {
+        //     this.$emit('setAddTagsInnerVisible')
+        //     })
+        //     .catch(_ => {});
+        // },
         getIcons(){
         // console.log("~~~~~~"+this.iconName)
         this.$api['findAll']('tags',{project:this.$route.params.id, category: this.ruleForm.category, name: this.ruleForm.category}).then(res=>{
@@ -571,13 +620,13 @@ export default {
             }
 
         },
-        handleClose(done) {
-            this.$confirm('确认关闭？')
-                .then(_ => {
-                    done();
-                })
-                .catch(_ => { });
-        },
+        // handleClose(done) {
+        //     this.$confirm('确认关闭？')
+        //         .then(_ => {
+        //             done();
+        //         })
+        //         .catch(_ => { });
+        // },
         // 时间格式化
         addLeadingZeros(dateString) {
             // const parts = dateString.split(/[-T:.Z]/);
@@ -896,6 +945,19 @@ export default {
   .el-dialog{
     border-radius: 12px;
   }
+}
+.custom-file-input {
+  display: inline-block;
+  border: 1px solid #ccc;
+  padding: 6px 12px;
+  cursor: pointer;
+  background-color: #f9f9f9;
+  border-radius: 4px;
+}
+
+/* 隐藏原始 input */
+.custom-file-input input[type="file"] {
+  display: none;
 }
 </style>
   
