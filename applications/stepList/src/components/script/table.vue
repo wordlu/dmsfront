@@ -1,10 +1,10 @@
 <template>
   <div class="script_table">
     <el-menu :default-active="activeIndex" class="el-menu-demo" mode="horizontal" @select="handleSelect">
-      <el-menu-item index="标注">标注</el-menu-item>
-      <el-menu-item index="质检">质检</el-menu-item>
-      <el-menu-item index="审核">审核</el-menu-item>
-      <!-- <el-menu-item index="4">审核</el-menu-item> -->
+      <el-menu-item
+        v-for="(item,i) in subSteps"
+        :key="item.sub_step_name+i"
+        :index="item.sub_step_name">{{ item.sub_step_name }}</el-menu-item>
     </el-menu>
     <!--  -->
     <!-- task -->
@@ -23,23 +23,23 @@
       </el-table-column>
       <!-- 任务名称 -->
       <el-table-column
+        show-overflow-tooltip
         label="taskname" >
         <template slot-scope="scope">
-        {{scope.row.taskname}}
+        {{getRowData(scope.row, 'taskname')}}
         </template>
       </el-table-column>
       <!-- 时间 -->
       <el-table-column 
         label="时间" width="330px">
         <template slot-scope="scope">
-          <!-- 时间 -->
-          {{ formatter(scope.row.startdate,"yyyy-MM-dd hh:mm:ss") }} - {{ formatter(scope.row.enddate,"yyyy-MM-dd hh:mm:ss") }}
+          {{ formatter(getRowData(scope.row, 'startdate'),"yyyy-MM-dd hh:mm:ss") }} - {{ formatter(getRowData(scope.row, 'enddate'),"yyyy-MM-dd hh:mm:ss") }}
         </template>
       </el-table-column>
       <!-- 数据集名称 -->
-      <el-table-column >
+      <el-table-column show-overflow-tooltip>
         <template slot-scope="scope">
-          数据集名称{{}}
+          {{getRowData(scope.row, 'datasetName')}}
         </template>
       </el-table-column>
      
@@ -48,26 +48,25 @@
         label="标签" align="center">
         <template slot-scope="scope">
           <!-- 标签 -->
-          {{scope.row.ref_input?scope.row.ref_input.name:''}}
-          <tags :icons="filterTags(scope.row.ref_input?.tags)" :hasClear="false"/>
+          <!-- {{scope.row.ref_input?scope.row.ref_input.name:''}} -->
+          <tags :icons="filterTags(getRowData(scope.row, 'dataseTags'))" :hasClear="false"/>
         </template>
       </el-table-column>
       <!-- 数据集地址 -->
-      <el-table-column >
+      <el-table-column show-overflow-tooltip>
         <template slot-scope="scope">
-          数据集地址
-          <!-- <span >{{scope.row.parameters?.single_task_ids.join(', ')}}</span> -->
+          {{getRowData(scope.row, 'datasetPrefix')}}
         </template>
       </el-table-column>
       <!-- 状态 -->
       <el-table-column >
         <template slot-scope="scope">
           <!-- ||'Processing' -->
-        <span style="color: red;" v-if="scope.row.status=='failed'">失败</span>
+        <!-- <span style="color: red;" v-if="scope.row.status=='failed'">失败</span>
         <span style="color: blue;" v-else-if="scope.row.status=='running'">进行中</span> 
         <span style="color: green;" v-else-if="scope.row.status=='success'">已通过</span> 
-        <span style="color: yellow;" v-else-if="scope.row.status=='queued'">排队中</span>
-        <span v-else >{{scope.row.status}}</span>  
+        <span style="color: yellow;" v-else-if="scope.row.status=='queued'">排队中</span> -->
+        {{getRowData(scope.row, 'status')}}
         </template>
       </el-table-column>
 
@@ -105,7 +104,7 @@
   </div>
 </template>
 <script>
-import { func_label_task_transition } from '@/api/stepList'
+import { func_label_task_transition, func_list_label_task } from '@/api/stepList'
 import tags from '@/components/tags/tags.vue'
 import jsCookie from 'js-cookie'
 import qtwebMsg from '@/utils/pyQt/main'
@@ -117,24 +116,18 @@ export default {
   props:{
     search:Object,
     iconsall:Array,
-    // activeIndex:String
   },
   data(){
     return{
-      activeIndex: '标注',
-
+      subSteps: [],
+      activeIndex: '',
       runArridList:[],//标记已执行的 id列表
-      // activeIndex:'single',
       tableData:[],
       currentPage:0,
       total:0,
       params:{
-        offset:0,
-        limit:10,
-        "include":"assignments",
-        // status:'标注',
-        // project:this.$route.params.id
-        // type:'标注'
+        'page[offset]': 0,
+        'page[limit]': 10,
       },
 
     }
@@ -161,17 +154,56 @@ export default {
   },
   created(){
     qtwebMsg.init()
-    this.getList()
+    this.getSteps()
+    // this.getList('人工标注')
   },
   methods: {
+    getRowData(row, type) {
+      const data = row.attributes ? row.attributes : {}
+      if (type === 'taskname' || type === 'status') {
+        return data[type]
+      } else if (type === 'startdate' || type === 'enddate') {
+        return data['current']['collection'][type]
+      } else if (type === 'datasetName') {
+        return data['current']['dataset']['name']
+      } else if (type === 'datasetPrefix') {
+        return data['current']['dataset']['prefix']
+      } else if (type === 'dataseTags') {
+        return data['current']['dataset']['tags']
+      }
+    },
+    getSteps() {
+      this.$api['findAll']('executions', {
+        'sort': '-startdate',
+        'page[limit]': 1,
+        'filter[flow]': 'LDcbbb60af'
+      })
+      .then(res=>{
+        const data = res.data[0]
+        if (data) {
+          this.getTasks(data)
+        }
+      })
+    },
+    getTasks(data) {
+      const [ firstItem ] = Object.values(data.parameters)
+      const [subSteps] = firstItem.params
+      if (subSteps) {
+        this.subSteps = JSON.parse(subSteps.value)
+        this.activeIndex = this.subSteps[0].sub_step_name
+        if (this.activeIndex) {
+          this.getList(this.activeIndex)
+        }
+      }
+    },
     sendMsg(params) {
         // proxy.$qtwebMsg.sendMsg('ctx_alfred_test',{path: 'abc/'})
         qtwebMsg.sendMsg('ctx_alfred_test',{path: 'abc/'})
     },
     handleSelect(key, keyPath) {
-        // this.params.status = key
         console.log(key, keyPath);
-        this.getList()
+        this.activeIndex = key
+        this.getList(this.activeIndex)
     },
     //数组差异检测
     arraysEqual(array1, array2) {
@@ -189,7 +221,7 @@ export default {
     },
    
     formatter(thistime, fmt) {
-      if (!thistime) return 'null'
+      if (!thistime) return '--'
       const isUTC = thistime.indexOf('Z') > -1 ? 'UTC' : ''
       let $this = new Date(thistime)
       let o = {
@@ -229,15 +261,18 @@ export default {
       return tagsArr;
     },
     getList(task_type){
-      this.$api['findAll']('labeltasks',this.params)
+      const params = {
+        'page[offset]': this.params.offset,
+        'page[limit]': this.params.limit,
+        'filter[project]': this.$route.params.id,
+        'filter[current.name]': task_type
+      }
+      func_list_label_task(params) 
       .then(res=>{
-        let data =  JSON.parse(JSON.stringify(res))
-        console.log(res,'func_alt_kpi_tasks');
-        this.total = res.count
-        
-        this.tableData = JSON.parse(JSON.stringify(res.data))
+        this.total = res.meta.count
+        this.tableData = res.data
       }).catch(err=>{
-
+        console.log(err)
       })
     },
 
@@ -251,30 +286,6 @@ export default {
     },
     handleClick(){
       
-    },
-    byteToTB(e){
-        let byte = e
-        if(byte > 0){
-            let kb = byte / 1024
-            if(kb >= 1024){
-                let mb = kb / 1024
-                if(mb >= 1024){
-                    let gb = mb / 1024
-                    if(gb >= 1024){
-                      let tb = gb / 1024
-                      return tb.toFixed(1) + 'TB'
-                    }else{
-                      return gb = gb.toFixed(1)+'GB'
-                    }
-                }else{
-                  return mb = mb.toFixed(1)+'MB'
-                }
-            }else{
-              return kb = kb.toFixed(1)+'KB'
-            }
-        }else{
-            return '0KB'
-        }
     },
     getOpt(id, type) {
       const params = { 

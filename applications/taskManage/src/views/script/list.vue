@@ -1,6 +1,5 @@
 <template>
   <div id="scriptList">
-    <!-- <el-button>创建任务</el-button> -->
     <div class="header-area">
       <el-steps :active="active" finish-status="wait" process-status="finish" class="step-area">
         <el-step 
@@ -11,9 +10,6 @@
           @click.native="next(index, item)"></el-step>
       </el-steps>
     </div>
-    <!-- <div class="btn-area">
-      <el-button size="mini" @click="dialogVisible = true">创建任务</el-button>
-    </div> -->
     <iframe 
       id="frames"
       frameborder="0"
@@ -26,12 +22,10 @@
 
 <script>
 import jsCookie from 'js-cookie'
-// import datasetList from '@/components/datasetList/list.vue'
 import { func_create_label_task } from '@/api/datasetStep';
  
 export default {
   components:{
-    // datasetList,
   },
   data(){
     return{
@@ -62,17 +56,11 @@ export default {
     },
     getSteps() {
       this.$labelApi['findAll']('steps', {
-        "include":"hierarchies",
+        // "include":"hierarchies",
         'filter[project]': jsCookie.get('projectId')
       })
       .then(res=>{
-        this.steplist = res.data.map(step => {
-          const hierarchiesIds = step.relationships.hierarchies.data.map(it => it.id)
-          const hierarchiesDatas = res.included.filter(it => hierarchiesIds.includes(it.id))
-          step.hierarchies = hierarchiesDatas
-          return step
-        })
-        console.log(this.steplist)
+        this.steplist = res.data
         if (this.steplist[0]) {
           this.projectId = this.steplist[0]['res-id']
           this.getUrl(this.steplist[0])
