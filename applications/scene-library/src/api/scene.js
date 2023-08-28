@@ -18,3 +18,31 @@ export function func_scenes(data) {
     }
   })
 }
+
+
+//创建scene导出任务
+export function func_create_scenes_export(data) {
+  let url = '/api/func_scenes_split'
+  return request({
+    url: url,
+    method:'POST',
+    data
+  })
+}
+
+//获取scene导出文件
+export function func_get_scenes_export(data) {
+  let url = '/api/func_scenes_split'
+  let matrix = Object.entries(data)
+  matrix.forEach((item,index)=>{
+    if(index == 0){
+      url+=`?${item[0]}=${item[1]}`
+    }else{
+      url+=`&${item[0]}=${item[1]}`
+    }
+  })
+  return request({
+    url: url,
+    method:'GET'
+  })
+}
