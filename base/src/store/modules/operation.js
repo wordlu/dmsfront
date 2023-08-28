@@ -199,7 +199,7 @@ const state = {
     {
       // 标注 数据集
       name: "datasetStep",
-      entry: " http://localhost:8092/apps/datasetStep",
+      entry: " http://localhost:8091/apps/datasetStep",
       container: "#Appmicro",
       activeRule: [],
       props:{}
@@ -207,7 +207,7 @@ const state = {
     {
       // 标注 任务管理
       name: "taskManage",
-      entry: "http://localhost:8091/apps/taskManage",
+      entry: "http://localhost:8092/apps/taskManage",
       container: "#Appmicro",
       activeRule: [],
       props:{}
