@@ -421,7 +421,13 @@ export default {
         addS(){
             let isReadly = true
 
-            this.fileData.map((item,index,arr)=>{
+           let d =this.fileData.map((item,index,arr)=>{
+                        item.iconsall = this.filterTags(item.class_item_name)
+                        item.dataset =  this.dataset
+
+
+
+
                         if (!item.iconsall?.id) {
                             isReadly = false
                             console.log('存在没有标签的',item.iconsall?.id);
@@ -442,15 +448,19 @@ export default {
                 return
             }
             this.fileData.map((item,index,arr)=>{
+                        item.iconsall = this.filterTags(item.class_item_name)
+                        // item.dataset =  this.dataset
                         let data={
-                            "dataset": item.dataset,        
+                            "dataset": this.dataset,        
                             "project": item.iconsall?.project,
                             "starttime":item.nanoseconds-5000000000,  
                             "endtime":item.nanoseconds+5000000000,
                             "triggertime":item.nanoseconds,
                             "durations":'10000000000',
-                            "tag": item.id
+                            "tag": item.iconsall.id
                         }
+                        console.log(item,index,arr,data,'kan');
+                        // return
                         this.$api['addItem']('scenes',data).then(res=>{
                             // this.$message({
                             // message: `${item.class_item_name}场景创建成功`,
@@ -748,6 +758,7 @@ export default {
                     // let res =  this.parseTaggingToolFile(event.target.result)
                     // this.fileData = JSON.parse(JSON.stringify(res)) 
                     let data = this.parseTaggingToolFile(event.target.result)
+
                     this.fileData =  data.map((item,index,arr)=>{
                         item.iconsall = this.filterTags(item.class_item_name)
                         item.dataset =  this.dataset
