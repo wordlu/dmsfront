@@ -378,7 +378,7 @@ export default {
     position: absolute;
     height: 200px;
     display: flex;
-    bottom: 0;
+    bottom: 20px;
     padding: 20px;
     border-top: 1px solid #eee;
     flex-direction: column;

@@ -44,7 +44,6 @@ export default {
   },
   created(){
     this.defaultActive = this.activeRouter
-    console.log(this.$route,this.activeRouter,'sasasasasaa12121')
     this.getAllMenu()
   },
   methods: {
