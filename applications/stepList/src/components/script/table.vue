@@ -82,9 +82,14 @@
               <el-button type="text" size="small" icon="el-icon-more"></el-button>
             </span>
             <el-dropdown-menu slot="dropdown">
-              <el-dropdown-item  command="start" icon="el-icon-more">开始任务</el-dropdown-item>
-              <el-dropdown-item  command="submit" icon="el-icon-more" >提交任务</el-dropdown-item>
-              <el-dropdown-item  command="pause" icon="el-icon-more">跳过任务</el-dropdown-item>
+              <el-dropdown-item  command="start" icon="el-icon-more" 
+                v-show="showDropdownMenu(scope.row, 'start')">开始任务</el-dropdown-item>
+              <el-dropdown-item  command="submit" icon="el-icon-more" 
+                v-show="showDropdownMenu(scope.row, 'submit')">提交任务</el-dropdown-item>
+              <el-dropdown-item  command="pause" icon="el-icon-more" 
+                v-show="showDropdownMenu(scope.row, 'pause')">跳过任务</el-dropdown-item>
+              <el-dropdown-item  command="back" icon="el-icon-more"
+                v-show="showDropdownMenu(scope.row, 'back')">退回任务 </el-dropdown-item>
             </el-dropdown-menu>
           </el-dropdown>
         </template>
@@ -155,12 +160,11 @@ export default {
   created(){
     qtwebMsg.init()
     this.getSteps()
-    // this.getList('人工标注')
   },
   methods: {
     getRowData(row, type) {
       const data = row.attributes ? row.attributes : {}
-      if (type === 'taskname' || type === 'status') {
+      if (type === 'taskname') {
         return data[type]
       } else if (type === 'startdate' || type === 'enddate') {
         return data['current']['collection'][type]
@@ -170,17 +174,43 @@ export default {
         return data['current']['dataset']['prefix']
       } else if (type === 'dataseTags') {
         return data['current']['dataset']['tags']
+      } else if (type === 'status' || type === 'cat') {
+        return data['current'][type]
       }
     },
-    getSteps() {
-      this.$api['findAll']('executions', {
+    showDropdownMenu(row, type) {
+      const data = row.attributes ? row.attributes : {}
+      const cat = data['current']['cat']
+      const status = data['current']['status']
+      const statusLimit = {
+        '未开始': ['start', 'submit', 'pause', 'back'],
+        '进行中': ['submit', 'pause', 'back'],
+        '已完成': [],
+        '已跳过': []
+      }
+      const catLimit = {
+        '标注': ['start', 'submit', 'pause'],
+        '质检': ['submit', 'start', 'back'],
+        '验收': ['submit', 'start', 'back'],
+      }
+      const statusShow = statusLimit[status].includes(type)
+      const catShow = catLimit[cat].includes(type)
+      return statusShow && catShow
+    },
+    async getSteps() {
+      const baseProjectId = this.$route.params.id
+      // 获取flowId
+      const flowData = await this.$api['findAll']('flows', {'filter[project]': baseProjectId})
+      const flowId = flowData.data[0] ? flowData.data[0]['id'] : ''
+      // 获取step name
+      flowId && this.$api['findAll']('executions', {
         'sort': '-startdate',
         'page[limit]': 1,
-        'filter[flow]': 'LDcbbb60af'
-      })
-      .then(res=>{
+        'filter[flow]': flowId
+      }).then(res=>{
         const data = res.data[0]
         if (data) {
+          // 获取任务列表
           this.getTasks(data)
         }
       })
@@ -299,6 +329,7 @@ export default {
           type: 'success',
           message: '操作成功'
         });
+        this.getList(this.activeIndex)
       }).catch(_ => {
         this.$message({
           type: 'error',
@@ -309,11 +340,12 @@ export default {
     handleCommand(command, row) {
       if (command === 'pause') {
         this.getOpt(row.id, '跳过')
-      }
-      else if (command === 'start') {
+      } else if (command === 'start') {
         this.getOpt(row.id, '开始')
-      } else if(command == 'submit'){
+      } else if(command === 'submit') {
         this.sendMsg()
+      } else if (command === 'back') {
+        // this.getOpt(row.id, '开始')
       }
     },
   },
