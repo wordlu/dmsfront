@@ -7,9 +7,12 @@ import $api from '@/jsonapi/api'
 import $dailyReport from '@/jsonapi/dailyReport'
 import $systemApi from '@/jsonapi/system'
 import $dmsApi from '@/jsonapi/dms'
+import $labelCaApi from '@/jsonapi/labelCaDms'
 import $labelApi from '@/jsonapi/labelDms'
+import $pyQt from '@/pyQt/main'
 import Layout1 from '@/layout'
 import Layout2 from '@/layouts/layout2'
+import Layout3 from '@/layouts/layout3'
 import i18n from '@/lang'
 import Vue from 'vue'
 import { error } from 'jquery';
@@ -109,7 +112,7 @@ const state = {
     },
     {
       name: "dataSet",
-      entry: "http://localhost:9080/apps/dataSet",
+      entry: "http://10.86.24.55:9080/apps/dataSet",
       container: "#Appmicro",
       activeRule: [],
       props:{}
@@ -172,7 +175,7 @@ const state = {
     {
       // 步骤列表
       name: "stepList",
-      entry: "http://localhost:8088/apps/stepList",
+      entry: "http://10.86.24.55:8088/apps/stepList/",
       container: "#Appmicro",
       activeRule: [],
       props:{}
@@ -180,19 +183,35 @@ const state = {
     {
       // 标注 人员管理
       name: "manpowerSet",
-      entry: "http://localhost:8090/apps/manpowerSet",
+      entry: "http://10.86.24.55:8090/apps/manpowerSet",
       container: "#Appmicro",
       activeRule: [],
       props:{}
     },
-    // {
-    //   // 标注 任务管理
-    //   name: "manpowerSet",
-    //   entry: "http://localhost:8090/apps/taskManage",
-    //   container: "#Appmicro",
-    //   activeRule: [],
-    //   props:{}
-    // },
+    {
+      // 标注 項目配置
+      name: "projectConfig",
+      entry: "http://localhost:8089/apps/projectConfig",
+      container: "#Appmicro",
+      activeRule: [],
+      props:{}
+    },
+    {
+      // 标注 数据集
+      name: "datasetStep",
+      entry: "http://localhost:8090/apps/datasetStep",
+      container: "#Appmicro",
+      activeRule: [],
+      props:{}
+    },
+    {
+      // 标注 任务管理
+      name: "taskManage",
+      entry: "http://10.86.24.55:8091/apps/taskManage",
+      container: "#Appmicro",
+      activeRule: [],
+      props:{}
+    },
   ],
   localeData_route_zh:{
     route:{}
@@ -203,7 +222,8 @@ const state = {
   communicationInfo:[],//显示隐藏相关
   Layouts:{
     layout1:Layout1,
-    layout2:Layout2
+    layout2:Layout2,
+    layout3:Layout3
   }
 }
 
@@ -411,6 +431,8 @@ const actions = {
           setApps[i].props.dailyReport = $dailyReport;
           setApps[i].props.dmsApi = $dmsApi;
           setApps[i].props.labelApi = $labelApi;
+          setApps[i].props.labelCaApi = $labelCaApi;
+          setApps[i].props.pyQt = $pyQt;
 
           setApps[i].props.menuList = state.menuList;
           setApps[i].props.icons = Vue.prototype.$icons;

@@ -73,7 +73,8 @@ function toProjectInfo(row){
   jsCookie.set('projectName',row.name);
   jsCookie.set('projectId',row.id);
   if(row.type == 'navMenu'){
-    window.history.pushState(null,'',`${proxy.$menuList[0].path}/${proxy.$menuList[0].children[0].name}/:id`)
+    window.history.pushState(null,'',`${proxy.$menuList[0].path}/${proxy.$menuList[0].children[0].name}/${row.id}`)
+    // window.history.pushState(null,'',`${proxy.$menuList[0].path}/${proxy.$menuList[0].children[0].name}`)
   }else{
     window.history.pushState(null,'',`/project/projectInfo/${row.id}`)
   }
@@ -123,7 +124,7 @@ export default {
       return fmt;
     },
     getList(){
-      this.$api['findAll']('projects',{}).then(res=>{
+      this.$labelCaApi['findAll']('projects',{}).then(res=>{
         this.projectList = res.data
       }).catch(error=>{
         console.log(error)

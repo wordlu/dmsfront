@@ -1,317 +1,167 @@
 <template>
   <div id="scriptList">
-    <!-- 头部 -->
-    <div class="header">
-      <div class="title">
-        <!-- <div class="Grey-Background-box">
-          <img src="/icon/default/算法首页小图标.svg" style="width: 40px;height: 40px;" alt="">
-        </div>
-        <span>感知算法评测结果</span> -->
-      </div>
-      <div class="btn-add">
-        <!-- <el-button @click="addScript" type="primary" icon="el-icon-plus">新增算法</el-button> -->
-        <!-- <el-button type="info" icon="el-icon-plus" @click="clickAdd">新增算法</el-button> -->
-        <!-- <el-button v-if="activeIndex =='single' " @click="merge" type="primary">合并</el-button> -->
-      </div>
+    <!-- <el-button>创建任务</el-button> -->
+    <div class="header-area">
+      <el-steps :active="active" finish-status="wait" process-status="finish" class="step-area">
+        <el-step 
+          v-for="(item, index) in steplist"
+          :key="item.id"
+          :title="item.name" 
+          icon="el-icon-share" 
+          @click.native="next(index, item)"></el-step>
+      </el-steps>
     </div>
-    <!-- 筛选 -->
-    <div class="search">
-      <div class="search-input">
-        <el-input
-          placeholder="搜索数据集名称"
-          prefix-icon="el-icon-search"
-          clearable
-          v-model="search.input">
-        </el-input>
-        <!-- <div class="vertical"></div> -->
-      </div>
-      <!-- 时间 -->
-      <div class="block">
-        <el-date-picker
-          v-model="search.time"
-          type="datetimerange"
-          :picker-options="pickerOptions"
-          range-separator="至"
-          start-placeholder="开始日期"
-          end-placeholder="结束日期"
-          align="right">
-        </el-date-picker>
-      </div>
-      <!-- 筛选按钮 -->
-      <filterTagsVue 
-        :showFilterContent="showFilterContent" 
-        :oneClearTag="oneClearTag" 
-        :icons="search.icons"
-        @setAllTags="setAllTags"
-        @reFilter="reFilter"
-        @setShowFilterContent="setShowFilterContent" />
-      <tagsVue style="height: 32px;margin-top: 4px;" :icons="search.icons" @clearTag="clearTag"/>
-      <!-- <div class="search-input" v-if="activeIndex =='single'"> 
-        <el-input
-          placeholder="搜索算法版本"
-          prefix-icon="el-icon-search"
-          style="height:40px;width:220px"
-          clearable
-          v-model="search.alt">
-        </el-input>
-      </div> -->
-      <div class="search-input">
-        <el-input
-          placeholder="搜索任务ID"
-          prefix-icon="el-icon-search"
-           
-          clearable
-          v-model="search.input">
-        </el-input>
-        <div class="vertical"></div>
-      </div>
-      <!--  -->
-      <div class="search-input">
-        <el-input
-          placeholder="搜索任务名称"
-          prefix-icon="el-icon-search"
-
-          clearable
-          v-model="search.input">
-        </el-input>
-        <div class="vertical"></div>
-      </div>
-      <!--  -->
-      <div class="search-input">
-        <el-input
-          placeholder="搜索任务状态"
-          prefix-icon="el-icon-search"
-           
-          clearable
-          v-model="search.input">
-        </el-input>
-        <div class="vertical"></div>
-      </div>
-      <!--  -->
-      <div class="search-input">
-        <el-input
-          placeholder="搜索人员名称"
-          prefix-icon="el-icon-search"
-          clearable
-          v-model="search.input">
-        </el-input>
-        <!-- <div class="vertical"></div> -->
-      </div>
-      <!--  -->
-    
-    </div>
-
-    <!-- 列表-->
-    <div class="table_list">
-      <scriptTable ref="scriptTable" :iconsall="iconsall"  :search="search" @contactDialog="addScript"/>
-    </div>
+    <!-- <div class="btn-area">
+      <el-button size="mini" @click="dialogVisible = true">创建任务</el-button>
+    </div> -->
+    <iframe 
+      id="frames"
+      frameborder="0"
+      sandbox="allow-forms allow-scripts allow-same-origin allow-popups"
+      class="iframe-area"
+      :src="url">
+    </iframe>
+    <!-- <el-dialog
+      title="创建任务"
+      :visible.sync="dialogVisible"
+      width="80%"
+      :before-close="handleClose">
+      <datasetList :projectId="projectId" ref="datasetList"/>
+      <span slot="footer" class="dialog-footer">
+        <el-button @click="dialogVisible = false">取 消</el-button>
+        <el-button type="primary" @click="createTask">确 定</el-button>
+      </span>
+    </el-dialog> -->
   </div>
 </template>
 
 <script>
-import tagsVue from '@/components/tags/tags.vue'
-import filterTagsVue from '@/components/tags/filterTags.vue'
-import scriptTable from '@/components/script/table.vue'
-import { contactMessageBox } from "@/utils/messageBox"
-
+import jsCookie from 'js-cookie'
+// import datasetList from '@/components/datasetList/list.vue'
+import { func_create_label_task } from '@/api/datasetStep';
+ 
 export default {
   components:{
-    tagsVue , filterTagsVue , scriptTable
+    // datasetList,
   },
   data(){
     return{
-      pickerOptions: {
-          shortcuts: [{
-            text: '最近一周',
-            onClick(picker) {
-              const end = new Date();
-              const start = new Date();
-              start.setTime(start.getTime() - 3600 * 1000 * 24 * 7);
-              picker.$emit('pick', [start, end]);
-            }
-          }, {
-            text: '最近一个月',
-            onClick(picker) {
-              const end = new Date();
-              const start = new Date();
-              start.setTime(start.getTime() - 3600 * 1000 * 24 * 30);
-              picker.$emit('pick', [start, end]);
-            }
-          }, {
-            text: '最近三个月',
-            onClick(picker) {
-              const end = new Date();
-              const start = new Date();
-              start.setTime(start.getTime() - 3600 * 1000 * 24 * 90);
-              picker.$emit('pick', [start, end]);
-            }
-          }]
-        },
-        value2: '',
-      // activeIndex: 'single',
-      search:{
-        input:'',
-        icons:[]
-      },
-      iconsall:[],
-      showFilterContent:false,
-      oneClearTag:{}
+      activeName: 'first',
+      active: 0,
+      steplist: [],
+      iframeSrc: 'http://10.86.24.55:1025/project/stepShowList/',
+      // iframeSrc: 'http://cx.dms.ld-base.10.86.14.200.nip.io/project/dataSetList/',
+      projectId: '',
+      currentStep: {},
+      url: '',
+      dialogVisible: false
     }
   },
-  methods:{
-    setAllTags(tags){
-      this.iconsall = tags
-    },
-    setShowFilterContent(bool){
-      this.showFilterContent = bool
-    },
-    clearTag(item){
-      this.oneClearTag = {}
-      this.oneClearTag = item
-    },
-    reFilter(){
-      this.search.icons = []
-    },
-    addScript(){
+  created() {
+    this.getSteps()
 
-      const h = this.$createElement;
-      contactMessageBox(h, (err) => console.log(err))
+  },
+  methods:{
+    createTask() {
+      
+      const multipleSelection = this.$refs.datasetList.$refs.dataSetTable.multipleSelection
+      if (multipleSelection.length < 1) {
+        this.$message({
+          type: 'warning',
+          message: '请至少选择一条数据'
+        });
+        return
+      }
+      this.createTaskSubmit(multipleSelection)
+      dialogVisible = false
     },
-    // merge(){
-    //   this.$refs.scriptTable.mergeTask();
-    // }
+    createTaskSubmit(data) {
+      func_create_label_task({ 
+        "step_id": this.currentStep.id,
+        "owner": jsCookie.get('account'),
+        "input_dataset": data[0].id
+      }).then(data => {
+        this.$message({
+          type: 'success',
+          message: '创建任务成功'
+        });
+      }).catch(_ => {
+        this.$message({
+          type: 'error',
+          message: '创建任务失败'
+        });
+      })
+    },
+    next(i, data) {
+      this.active = i;
+      this.projectId = data['res-id']
+      this.getUrl(data)
+    },
+    getUrl(data) {
+      this.currentStep = data
+      this.url = this.iframeSrc + this.projectId
+    },
+    getSteps() {
+      this.$labelApi['findAll']('steps', {
+        "include":"hierarchies",
+        // 'filter[project]': jsCookie.get('projectId')
+        // TODO:
+        'filter[project]': 'LD1dbb5044'
+      })
+      .then(res=>{
+        this.steplist = res.data
+        if (this.steplist[0]) {
+          this.projectId = this.steplist[0]['res-id']
+          this.getUrl(this.steplist[0])
+        }
+      })
+    },
+    handleClose(done) {
+      this.$confirm('确认关闭？')
+        .then(_ => {
+          done();
+        })
+        .catch(_ => {});
+    }
   }
 }
 </script>
 
 <style lang="scss">
-.el-message-box{
-  width: 480px;
-  // height: 192px;
-  font-size: 14px;
-  box-shadow: 0px 0px 1px rgba(0, 0, 0, 0.04), 0px 4px 8px rgba(0, 0, 0, 0.08);
-  border-radius: 12px!important;
-  .el-message-box__title{
-    font-family: 'Noto Sans SC';
-    font-style: normal;
-    font-weight: 600;
-    font-size: 18px;
-    line-height: 28px;
-    color: #313235;
-  }
-  .el-message-box__btns{
-    padding-top: 16px;
-    .el-button--primary{
-      background-color: #FF7900!important;
-      border-color: #FF7900!important;
-      color: #ffffff!important;
-    }
-    .el-button{
-      background: #F3F4F7;
-      color: #2D2F39;
-    }
-    .el-button:hover{
-      color: #2D2F39;
-      border-color: #DCDFE6;
-    }
-    .el-button--primary:hover{
-      color: #ffffff;
-    }
-  }
-}
 #scriptList{
-  width: 100%;
   height: 100%;
   overflow: auto;
   padding: 0 24px;
-  // 头部
-  .header{
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    .btn-add{
-      .el-button--primary{
-        background: #FF7900;
-        border-color: #FF7900;
-        border-radius: 8px;
-      }
-    }
-    .title{
-      display: flex;
-      align-items: center;
-      .Grey-Background-box{
-        width: 40px;
-        height: 40px;
-        background: #F3F4F7;
-        border-radius: 8px;
-      }
-      span{
-        /* Header/text-3xl/I-EL-Medium */
-        font-family: 'Poppins';
-        font-style: normal;
-        font-weight: 600;
-        font-size: 28px;
-        line-height: 40px;
-        /* identical to box height, or 143% */
-        /* 01 Netural/N700 */
-        color: #2D2F39;
-        margin-left: 12px;
-      }
-    }
-  }
-  // 搜索
-  .search{
-    width: 100%;
-    padding: 12px;
-    // margin-top: 40px;
-    background: #F9F9FB;
-    border-radius: 12px;
-    display: flex;
-    .search-input{
-      width: 332px;
-      padding-right: 12px;
-      position: relative;
-      .vertical{
-        width: 2px;
-        height: 28px;
-        background: #E1E3EB;
-        border-radius: 99px;
-        position: absolute;
-        top: 50%;
-        margin-top: -14px;
-        right: -1px;
-      }
-    }
-  }
-  .tags{
-    margin-left: 8px;
-  }
-  .table_list{
-    height: calc(100% - 144px);
+  // display: flex;
+  padding: 20px;
 
-    .el-table::before {
-      background-color: transparent;
+  .btn-area {
+    display: flex;
+    justify-content: flex-end;
+    padding: 24px;
+  }
+
+  .header-area {
+    width: 100%;
+    display: flex;
+    align-items: center;
+
+    .step-area {
+
+      width: 100%;
+
+      .el-step {
+        cursor: pointer;
+      }
     }
   }
+  .iframe-area{
+    width: 100%;
+    height: calc(100vh - 320px);
+  }
+
+  
+
 }
-.el-message-box__btns{
-    padding-top: 16px;
-    .el-button--primary{
-      background-color: #FF7900!important;
-      border-color: #FF7900!important;
-      color: #ffffff!important;
-    }
-    .el-button{
-      background: #F3F4F7;
-      color: #2D2F39;
-    }
-    .el-button:hover{
-      color: #2D2F39;
-      border-color: #DCDFE6;
-    }
-    .el-button--primary:hover{
-      color: #ffffff;
-    }
-  }
+
 </style>

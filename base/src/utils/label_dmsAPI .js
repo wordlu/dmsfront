@@ -12,6 +12,7 @@ const JsonApiService = axios.create({
     'Content-Type':'application/vnd.api+json'
   },
   baseURL:"/api/label_dms/models",
+  // baseURL:"/api/label_ca_dms/models",
   withCredentials: true, // send cookies when cross-domain requests
   timeout: 5000 // request timeout
 })
