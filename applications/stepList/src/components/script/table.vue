@@ -345,7 +345,7 @@ export default {
       } else if(command === 'submit') {
         this.sendMsg()
       } else if (command === 'back') {
-        // this.getOpt(row.id, '开始')
+        this.getOpt(row.id, '打回')
       }
     },
   },
