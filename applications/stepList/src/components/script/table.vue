@@ -84,7 +84,7 @@
             </span>
             <el-dropdown-menu slot="dropdown">
               <el-dropdown-item disabled  command="start" icon="el-icon-more">开始任务</el-dropdown-item>
-              <el-dropdown-item   command="submit" icon="el-icon-more">提交任务</el-dropdown-item>
+              <el-dropdown-item   command="submit" icon="el-icon-more" >提交任务</el-dropdown-item>
               <el-dropdown-item disabled  command="pause" icon="el-icon-more">跳过任务</el-dropdown-item>
             </el-dropdown-menu>
           </el-dropdown>
@@ -129,7 +129,7 @@ export default {
       params:{
         offset:0,
         limit:10,
-        status:'标注',
+        // status:'标注',
         // project:this.$route.params.id
         // type:'标注'
       },
@@ -162,8 +162,12 @@ export default {
     
   },
   methods: {
+    sendMsg(params) {
+        // proxy.$qtwebMsg.sendMsg('ctx_alfred_test',{path: 'abc/'})
+        this.$pyQt.sendMsg('ctx_alfred_test',{path: 'abc/'})
+    },
     handleSelect(key, keyPath) {
-        this.params.status = key
+        // this.params.status = key
         console.log(key, keyPath);
         this.getList()
     },
@@ -227,18 +231,18 @@ export default {
       this.params.offset = 0
     },
     getList(task_type){
-      let params={
-        // 'type':'标注'
-        // 'project_id':this.params.project,
-        'page[limit]':this.params.limit,
-        'page[offset]':this.params.offset,
-        'fifter[status]':this.activeIndex
-        // 'task_type':task_type||this.activeIndex,
-        // 'search_text':this.search.input||undefined
-      }
+      // let params={
+      //   // 'type':'标注'
+      //   // 'project_id':this.params.project,
+      //   'page[limit]':this.params.limit,
+      //   'page[offset]':this.params.offset,
+      //   // 'fifter[status]':this.activeIndex
+      //   // 'task_type':task_type||this.activeIndex,
+      //   // 'search_text':this.search.input||undefined
+      // }
 
 
-      this.$labelApi['findAll']('tasks',this.params)
+      this.$api['findAll']('labeltasks',this.params)
     
       // label_tasks(params)
       // this.$api['findAll']('tasks',this.params)
@@ -308,26 +312,21 @@ export default {
         // })
 
       } else if(command == 'submit'){
-        console.log(row);
-        // 提交
-        // if (row.) {
-          
+        // let status 
+        // if (row.status =='标注') {
+        //   status = '质检'
+        // }else if (row.status =='质检') {
+        //   status = '审核'
+        // }else if (row.status =='审核') {
+        //   status = '标注'
         // }
-        // this.$labelApi['updateItem']('tasks',this.params)
-        let status 
-        if (row.status =='标注') {
-          status = '质检'
-        }else if (row.status =='质检') {
-          status = '审核'
-        }else if (row.status =='审核') {
-          status = '标注'
-        }
         
-        this.$labelApi['updateItem']('tasks',row.id,{
-          status:status,
-        }).then(res=>{
-          this.getList()
-        })
+        // this.$labelApi['updateItem']('tasks',row.id,{
+        //   status:status,
+        // }).then(res=>{
+        //   this.getList()
+        // })
+        this.sendMsg()
         
       }
     },

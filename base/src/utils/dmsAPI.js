@@ -8,10 +8,11 @@ if(Cookies.get('SET_SYSTEM_PREFIX')){
 }
 
 const JsonApiService = axios.create({
-  headers: {
+  headers:{
     'Content-Type':'application/vnd.api+json'
   },
   baseURL:"/api/ca_dms/models",
+  // baseURL:"/api/label_ca_dms/models",
   withCredentials: true, // send cookies when cross-domain requests
   timeout: 5000 // request timeout
 })

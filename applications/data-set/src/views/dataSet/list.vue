@@ -86,6 +86,7 @@ export default {
     }
   },
   mounted(){
+    document.domain='cx.dms.ld-label.10.86.14.200.nip.io'
     // console.log("search", this.search)
   },
   methods:{

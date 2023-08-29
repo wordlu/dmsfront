@@ -37,10 +37,12 @@ export async function bootstrap(props) {
 // to do
 export async function mount(props) {
   // 新增 labelApi 
-  const { dmsApi,labelApi,setting } = props 
+  const { dmsApi, labelApi, setting, pyQt } = props 
+  // const { dmsApi, labelApi, setting } = props 
   Vue.prototype.$CommandInfoIsVisible = setting //显示隐藏方法共享
   Vue.prototype.$api = dmsApi //api方法共享
   Vue.prototype.$labelApi = labelApi //label api方法共享
+  Vue.prototype.$pyQt = pyQt //pyQt方法
   render(props)
 }
 
