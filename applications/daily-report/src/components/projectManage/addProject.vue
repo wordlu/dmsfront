@@ -4,6 +4,7 @@
       :title="addProjectProps.type == 'edit'?'编辑项目':'新建项目'"
       :visible.sync="addProjectProps.dialogVisible"
       width="550px"
+      top="50px"
       v-dialogDrag
       :before-close="handleClose">
       <span>
@@ -42,6 +43,11 @@
               <el-option v-for="(item,index) in status" :key="index" :label="item" :value="item"></el-option>
             </el-select>
           </el-form-item>
+          <el-form-item label="是否已立项" prop="approve">
+            <el-select v-model="ruleForm.approve" placeholder="请选择项目状态">
+              <el-option v-for="(item,index) in approves" :label="item.label" :value="item.value" :key="index"></el-option>
+            </el-select>
+          </el-form-item>
           <el-form-item label="起止日期" prop="dates" required>
             <el-date-picker
               v-model="ruleForm.dates"
@@ -54,6 +60,22 @@
               value-format="yyyy-MM-dd"
               :picker-options="pickerOptions">
             </el-date-picker>
+          </el-form-item>
+          <el-form-item label="实际起止日期" prop="actuaDates">
+            <el-date-picker
+              v-model="ruleForm.actuaDates"
+              type="daterange"
+              align="right"
+              unlink-panels
+              range-separator="至"
+              start-placeholder="开始日期"
+              end-placeholder="结束日期"
+              value-format="yyyy-MM-dd"
+              :picker-options="pickerOptions">
+            </el-date-picker>
+          </el-form-item>
+          <el-form-item label="备注" prop="remark">
+            <el-input type="textarea" v-model="ruleForm.remark"></el-input>
           </el-form-item>
           <el-form-item>
             <el-button v-if="addProjectProps.type == 'add'" type="primary" @click="submitForm('ruleForm')">立即创建</el-button>
@@ -92,7 +114,10 @@ export default {
         manager: null, // 项目经理
         status: null, // 项目状态(进行中、暂停、已关闭）
         dates:[],
-        level:1
+        actuaDates:[],
+        level:1,
+        approve:false,
+        remark:null
       },
       rules: {
         name: [
@@ -128,13 +153,22 @@ export default {
       ],
       departments:[],
       projecttypes:[
-        '研发','客户交付类','管理类'
+        'SA-客户交付项目','RD-研发项目','MA-售前支持项目','MNG-内部管理项目'
       ],
       status:[
         '进行中',
         '暂停',
         '已关闭',
         '延期'
+      ],
+      approves:[
+        {
+          value:false,
+          label:'否'
+        },{
+          value:true,
+          label:'是'
+        }
       ],
       pickerOptions: {
         shortcuts: [{
@@ -184,11 +218,17 @@ export default {
         projecttype: this.addProjectProps.row.projecttype,
         manager: this.addProjectProps.row.manager,
         status: this.addProjectProps.row.status,
-        level:1
+        level:1,
+        approve:this.addProjectProps.row.approve,
+        remark:this.addProjectProps.row.remark
       }
 
       if(this.addProjectProps.row.startdate){
         this.ruleForm.dates = [this.addProjectProps.row.startdate,this.addProjectProps.row.enddate]
+      }
+
+      if(this.addProjectProps.row.actualstartdate){
+        this.ruleForm.actuaDates = [this.addProjectProps.row.actualstartdate,this.addProjectProps.row.actualenddate]
       }
     }
 
@@ -228,7 +268,13 @@ export default {
             projecttype: this.ruleForm.projecttype,
             manager: this.ruleForm.manager,
             status: this.ruleForm.status,
-            level:1
+            level:1,
+            approve:this.ruleForm.approve,
+            remark:this.ruleForm.remark
+          }
+          if(this.ruleForm.actuaDates.length > 0){
+            options.actualstartdate = this.ruleForm.actuaDates[0]
+            options.actualenddate = this.ruleForm.actuaDates[1]
           }
 
           if(this.addProjectProps.type == 'add'){

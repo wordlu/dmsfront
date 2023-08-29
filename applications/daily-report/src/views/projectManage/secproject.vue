@@ -31,6 +31,7 @@
         <span class="from-item">
           <el-button @click="search" type="success" icon="el-icon-search" size="mini">搜索</el-button>
           <el-button icon="el-icon-plus" @click="addProject" size="mini" type="primary">新建售前机会</el-button>
+          <el-button icon="el-icon-download" @click="exportList" size="mini" type="warning">售前项目列表导出</el-button>
         </span>
       </div>
       <div class="projectList">
@@ -123,6 +124,8 @@
 <script>
 import addProject from '../../components/projectManage/addsecproject.vue'
 import projectApprovalVue from '@/components/projectManage/projectApproval.vue'
+const { export_json_to_excel } = require('@/excel/Export2Excel');
+
 export default {
   components:{
     addProject , projectApprovalVue
@@ -165,7 +168,20 @@ export default {
       ],
       projectApprovalProps:{
         dialogVisible:false
-      }
+      },
+      headers:[
+        {"projectnumber":"项目编号"},
+        {"name":"项目名称"},
+        {"shortname":"缩写"},
+        {"department":"部门"},
+        {"projecttype":"项目类型"},
+        {"manager":"项目经理"},
+        {"status":"项目状态"},
+        {"created":"创建时间"},
+        {"updated":"更新时间"},
+        {"startdate":"开始时间"},
+        {"enddate":"结束时间"}
+      ]
     }
   },
   computed: {
@@ -178,6 +194,31 @@ export default {
     this.getManager()
   },
   methods:{
+    exportList(){
+      this.$api['findAll']('projects',{sort:'-created',level:2}).then(res=>{
+        if(res.data.length > 0){
+          let headers = []
+          let headers_key = []
+          for(let i=0;i<this.headers.length;i++){
+            for(let key in this.headers[i]){
+              headers.push(this.headers[i][key])
+              headers_key.push(key)
+            }
+          }
+          export_json_to_excel({
+            header:headers,
+            data:this.formatJson(headers_key,res.data),
+            filename:`售前项目列表集合`
+          })
+        }else{
+          this.$notify({
+            title: '警告',
+            message: '列表中没有可导出的项目',
+            type: 'warning'
+          });
+        }
+      })
+    },
     search(){
       for(let key in this.searchs){
         if(this.searchs[key] !== '' && this.searchs[key] !== null){
