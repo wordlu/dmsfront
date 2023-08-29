@@ -9,12 +9,13 @@
         <span>标签库</span>
       </div>
       <div class="btn-add">
-        <el-button type="primary" @click="openAddDataDom">
+        <el-button type="primary" @click="openAddtagsTrip()">
           <el-icon style="margin-right: 4px;"><Plus /></el-icon>
           新增标签
         </el-button>
       </div>
     </div>
+    
     <!-- 筛选 -->
     <div class="search">
       <div class="search-input">
@@ -32,21 +33,105 @@
     <div class="table_list">
       <tagTable :reList="reList" :search="search" @showDetailClick="showDetailClick" />
     </div>
+    <!-- <addTripTags @setAddTagsInnerVisible="setAddTagsInnerVisibleTrip" :innerVisible="addTagsInnerVisibleTrip" v-if="addTagsInnerVisibleTrip"/> -->
+    <!--  -->
+    <el-dialog
+      id="addTags"
+      width="30%"
+      title="新增标签"
+      v-model="addTagsInnerVisibleTrip"
+      :before-close="handleClose"
+      append-to-body>
+      <div>
+        <el-form :model="ruleForm" :rules="rules" ref="ruleForm" size="mini" label-width="100px" class="demo-ruleForm">
+          <el-form-item label="标签名称" prop="name">
+            <el-input v-model="ruleForm.name"></el-input>
+          </el-form-item>
+          <el-form-item label="标签分类" prop="category">
+            <el-select v-model="ruleForm.category" placeholder="请选择标签分类" @change="getIcons()">
+              <el-option label="trip" value="trip"></el-option>
+              <el-option label="项目" value="项目"></el-option>
+              <el-option label="批次" value="批次"></el-option>
+              <el-option label="自定义" value="自定义"></el-option>
+            </el-select>
+          </el-form-item>
+          <el-form-item label="tag标签样式" prop="pattern">
+            <tags :icons="tripIcons" style="min-height: 34px;width:100%;padding-bottom:2px;margin-bottom:12px;border-bottom:1px solid #dad5d5"/>
+          </el-form-item>
+          <el-form-item label="备注" prop="notes">
+            <el-input type="textarea" v-model="ruleForm.notes"></el-input>
+          </el-form-item>
+          <el-form-item>
+            <el-button type="primary" @click="submitForm('ruleForm')">立即创建</el-button>
+            <el-button @click="resetForm('ruleForm')">重置</el-button>
+          </el-form-item>
+        </el-form>
+      </div>
+    </el-dialog>
+    <!--  -->
   </div>
 </template>
 
+
+<script  setup>
+import { ref } from 'vue'
+import { ElMessageBox } from 'element-plus'
+
+const dialogVisible = ref(false)
+
+const handleClose = (done) => {
+  ElMessageBox.confirm('Are you sure to close this dialog?')
+    .then(() => {
+      done()
+    })
+    .catch(() => {
+      // catch error
+    })
+}
+</script>
 <script>
 
 import tagTable from '@/components/tagTable/index.vue'
 import { h, ref } from 'vue'
 import { contactMessageBox } from "@/utils/messageBox"
+import tags from '@/components/dialog/tags.vue';//
+// import addTripTags from '@/components/dialog/addTripTags.vue' ;
 
 export default {
   components:{
-    tagTable
+    tagTable,
+    tags
+    // addTripTags
   },
   data(){
     return{
+      // 
+      ruleForm: {
+        name: '',
+        category: '',
+        notes: '',
+        sub: 'custom',
+        project:this.$route.params.id
+      },
+      rules: {
+        name: [
+          { required: true, message: '请输入标签名称', trigger: 'blur' },
+          { min: 1, max: 12, message: "名称长度在1到12个字符", trigger: "change" }
+        ],
+        category: [
+          { required: true, message: '请选择标签分类', trigger: 'change' }
+        ],
+        // pattern: [
+        //   { required: true, message: '请选择标签样式' }
+        // ],
+        notes: [
+          { required: true, message: '请填写备注', trigger: 'blur' }
+        ]
+      },
+      tripIcons: [],
+      // 
+      innerVisible:false,
+      addTagsInnerVisibleTrip:false,
       search:{
         input:''
       },
@@ -61,6 +146,15 @@ export default {
     }
   },
   methods:{
+    openAddtagsTrip(){
+      console.log(this.addTagsInnerVisibleTrip,'this.addTagsInnerVisibleTrip');
+      const h = this.$createElement;
+      this.addTagsInnerVisibleTrip = true
+    },
+    setAddTagsInnerVisibleTrip(){
+      this.addTagsInnerVisibleTrip = false
+      this.reAllTagsTrip++
+    },
     openAddDataDom(){
       contactMessageBox((err)=>{console.log(err)})
     },
@@ -87,7 +181,46 @@ export default {
     },
     closeShowDetailDialog() {
       this.showDetailVisible = false
-    }
+    },
+    //
+    submitForm(formName) {
+      this.$refs[formName].validate((valid) => {
+        if (valid) {
+          console.log(this.ruleForm)
+           this.$api['addItem']('tags',this.ruleForm).then(res=>{
+            this.$emit('setAddTagsInnerVisible')
+            this.$message({
+              message: `标签 ${this.ruleForm.name} 创建成功`,
+              type: 'success'
+            });
+            this.addTagsInnerVisibleTrip = false  
+            this.reList++
+           })
+        } else {
+          console.log('error submit!!');
+          return false;
+        }
+      });
+    },
+    resetForm(formName) {
+      this.$refs[formName].resetFields();
+    },
+    handleClose(done) {
+      this.$confirm('确认关闭？')
+        .then(_ => {
+          this.$emit('setAddTagsInnerVisible')
+        })
+        .catch(_ => {});
+    },
+    getIcons(){
+      // console.log("~~~~~~"+this.iconName)
+      this.$api['findAll']('tags',{project:this.$route.params.id, category: this.ruleForm.category, name: this.ruleForm.category}).then(res=>{
+        this.ruleForm.pattern = res.data[0].pattern
+        this.ruleForm.color = res.data[0].color
+        this.tripIcons = res.data
+      })
+    }, 
+    // 
   }
 }
 </script>
