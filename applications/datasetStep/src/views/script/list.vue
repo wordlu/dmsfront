@@ -17,7 +17,6 @@
     <iframe 
       id="frames"
       frameborder="0"
-      sandbox="allow-forms allow-scripts allow-same-origin allow-popups"
       class="iframe-area"
       :src="url">
     </iframe>
@@ -49,8 +48,8 @@ export default {
       activeName: 'first',
       active: 0,
       steplist: [],
-      iframeSrc: 'http://localhost:1025/project/dataSetList/',
-      // iframeSrc: 'http://cx.dms.ld-base.10.86.14.200.nip.io/project/dataSetList/',
+      // iframeSrc: 'http://localhost:1025/project/dataSetList/',
+      iframeSrc: 'http://cx.dms.ld-base.10.86.14.200.nip.io/project/dataSetList/',
       projectId: '',
       currentStep: {},
       url: '',

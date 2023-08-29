@@ -13,7 +13,6 @@
     <iframe 
       id="frames"
       frameborder="0"
-      sandbox="allow-forms allow-scripts allow-same-origin allow-popups"
       class="iframe-area"
       :src="url">
     </iframe>

@@ -277,12 +277,21 @@ const actions = {
       login({ account: account,password:password,department:department
       }).then(response => {
         const data = response
-        Cookies.set('account',data.account)
-        Cookies.set('Token',data.token)
-        Cookies.set('refresh_token',data.refresh_token)
-        Cookies.set('systemId',systemId)
-        Cookies.set('roles',data.role_ids.join(','))
-        resolve(data)
+        const options = {
+          domain: ".10.86.14.200.nip.io",
+          path: "/",
+        }
+        Cookies.set('account', data.account, options)
+        Cookies.set('Token', data.token, options)
+        Cookies.set('refresh_token', data.refresh_token, options)
+        Cookies.set('systemId', systemId, options)
+        Cookies.set('roles', data.role_ids.join(','), options)
+        // Cookies.set('account', data.account)
+        // Cookies.set('Token', data.token)
+        // Cookies.set('refresh_token', data.refresh_token)
+        // Cookies.set('systemId', systemId)
+        // Cookies.set('roles', data.role_ids.join(','))
+        // resolve(data)
       }).catch(error => {
         reject(error)
       })
@@ -293,12 +302,16 @@ const actions = {
     let { code , redirect_uri , systemId } = params
     return new Promise((resolve, reject) => {
       login({ code: code,redirect_uri:redirect_uri }).then(response => {
+        const options = {
+          domain: ".10.86.14.200.nip.io",
+          path: "/",
+        }
         const data = response
-        Cookies.set('Token',data.token)
-        Cookies.set('refresh_token',data.refresh_token)
-        Cookies.set('systemId',systemId)
-        Cookies.set('account',data.account)
-        Cookies.set('roles',data.role_ids.join(','))
+        Cookies.set('Token',data.token,options)
+        Cookies.set('refresh_token',data.refresh_token,options)
+        Cookies.set('systemId',systemId,options)
+        Cookies.set('account',data.account,options)
+        Cookies.set('roles',data.role_ids.join(','),options)
         resolve(data)
       }).catch(error => {
         reject(error)
@@ -324,10 +337,14 @@ const actions = {
   // user logout
   logout({ commit, state, dispatch }) {
     return new Promise((resolve, reject) => {
-      Cookies.remove('Token')
-      Cookies.remove('refresh_token')
-      Cookies.remove('systemId')
-      Cookies.remove('roles')
+      const options = {
+        domain: ".10.86.14.200.nip.io",
+        path: "/",
+      }
+      Cookies.remove('Token',options)
+      Cookies.remove('refresh_token',options)
+      Cookies.remove('systemId',options)
+      Cookies.remove('roles',options)
     resolve('logout')
     })
   },
@@ -339,12 +356,16 @@ const actions = {
         //获取权限信息存入本地
         localStorage.setItem('roles',JSON.stringify({roles:data.functions}))
         const roles= localStorage.getItem('roles')
-        Cookies.set('name',data.name)
-        Cookies.set('creater_id',data.creater_id)
+        const options = {
+          domain: ".10.86.14.200.nip.io",
+          path: "/",
+        }
+        Cookies.set('name',data.name,options)
+        Cookies.set('creater_id',data.creater_id,options)
         //获取token
-        Cookies.set('Token', data.token)
-        Cookies.set('update_time',data.update_time)
-        Cookies.set('refresh_token', data.refresh_token)
+        Cookies.set('Token', data.token,options)
+        Cookies.set('update_time',data.update_time,options)
+        Cookies.set('refresh_token', data.refresh_token,options)
         //同步到全局变量
         commit('SET_ROLES', JSON.parse(roles))
         commit('SET_TOKEN', data.token)
@@ -381,7 +402,11 @@ const actions = {
     return new Promise(async (resolve,reject) => {
       axios('/front_end_configure/').then(res=>{
         commit('SET_WEB_CONFIGURE', res.data)
-        Cookies.set('WEB_CONFIGURE',JSON.stringify(res.data))
+        const options = {
+          domain: ".10.86.14.200.nip.io",
+          path: "/",
+        }
+        Cookies.set('WEB_CONFIGURE',JSON.stringify(res.data),options)
         resolve(res.data)
       }).catch(error => {
         reject(error)
@@ -559,10 +584,14 @@ const actions = {
         // console.log(state.menuList,'menuList')
         resolve(accessRoutes)
       }).catch((err)=>{
-        Cookies.remove('Token')
-        Cookies.remove('refresh_token')
-        Cookies.remove('systemId')
-        Cookies.remove('roles')
+        const options = {
+          domain: ".10.86.14.200.nip.io",
+          path: "/",
+        }
+        Cookies.remove('Token',options)
+        Cookies.remove('refresh_token',options)
+        Cookies.remove('systemId',options)
+        Cookies.remove('roles',options)
         // location.href = this.$keycloak.logout
       })
     })
