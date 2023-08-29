@@ -86,7 +86,7 @@ export default {
     }
   },
   mounted(){
-    document.domain='localhost'
+    document.domain='10.86.14.200.nip.io'
     // console.log("search", this.search)
   },
   methods:{
