@@ -45,7 +45,7 @@
     </div>
     <div class="drag-area">
       <div v-for="(groupsItem,index) in groupList" :key="groupsItem.cat+index" class="drag-area-item">
-        <div class="group-cat">{{ groupsItem.cat }} </div>
+        <div class="group-cat">{{ groupsItem.name }}: </div>
         <div 
           draggable="true"
           @dragover="allowDrop"
@@ -164,18 +164,24 @@ export default {
         })
         this.$labelApi['findAll']('groups').then(res=>{
           if (res.data.length > 0) {
-            const groups = Array.from(new Set(res.data.map(it => it.cat)))
-            //处理拖拽组
-            this.groupList = groups.map(it => {
-              return {
-                cat: it,
-                groups: res.data.filter(item => item.cat === it)
-              }
+            const groupsLevel1 = res.data.filter(it => it.index === 1)
+            this.groupList = groupsLevel1.map(it => {
+              const childs = it.relationships.children.data.map(child => child.id)
+              it.groups = res.data.filter(item => childs.includes(item.id))
+              return it
             })
+            // const groups = Array.from(new Set(res.data.map(it => it.cat)))
+            // //处理拖拽组
+            // this.groupList = groups.map(it => {
+            //   return {
+            //     cat: it,
+            //     groups: res.data.filter(item => item.cat === it)
+            //   }
+            // })
             this.steplist = this.steplist.map(item => {
               item.hierarchies = item.hierarchies.map(it => {
                 const groupIds = it.relationships.groups.data.map(it => it.id)
-                if (groups && groups.length > 0) {
+                if (groupsLevel1 && groupsLevel1.length > 0) {
                   it.groups = res.data.filter(group => groupIds.includes(group.id))
                 }
                 return it
