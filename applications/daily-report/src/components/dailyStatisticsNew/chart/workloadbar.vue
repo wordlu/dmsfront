@@ -153,11 +153,9 @@ export default {
       this.setLegend(this.svg,this.d3)
     },
     updateDraw(){
-      
       this.d3.select(".workloadbar").selectAll('*')
       .remove(); 
       this.draw();
-      
     },
     setxAxis(svg,d3,projectsList,rangeX){
       svg.selectAll('.r-yAxis .tick')
@@ -204,7 +202,6 @@ export default {
           return ''
         }
       });
-
 
 			svg.append('g')
       .attr('class', 'r-xAxis')
