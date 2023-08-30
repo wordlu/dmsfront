@@ -112,7 +112,7 @@
 import { func_label_task_transition, func_list_label_task } from '@/api/stepList'
 import tags from '@/components/tags/tags.vue'
 import jsCookie from 'js-cookie'
-import qtwebMsg from '@/utils/pyQt/main'
+// import qtwebMsg from '@/utils/pyQt/main'
 
 export default {
   components:{
@@ -158,7 +158,7 @@ export default {
     }
   },
   created(){
-    qtwebMsg.init()
+    // qtwebMsg.init()
     this.getSteps()
   },
   methods: {
@@ -183,7 +183,7 @@ export default {
       const cat = data['current']['cat']
       const status = data['current']['status']
       const statusLimit = {
-        '未开始': ['start', 'submit', 'pause', 'back'],
+        '待开始': ['start', 'submit', 'pause', 'back'],
         '进行中': ['submit', 'pause', 'back'],
         '已完成': [],
         '已跳过': []
@@ -227,7 +227,6 @@ export default {
       }
     },
     sendMsg(params) {
-        // proxy.$qtwebMsg.sendMsg('ctx_alfred_test',{path: 'abc/'})
         qtwebMsg.sendMsg('ctx_alfred_test',{path: 'abc/'})
     },
     handleSelect(key, keyPath) {
@@ -343,7 +342,12 @@ export default {
       } else if (command === 'start') {
         this.getOpt(row.id, '开始')
       } else if(command === 'submit') {
-        this.sendMsg()
+        window.parent.postMessage({
+          data: {
+            name:"提交任务",
+            test:"我是子页面的test！"
+          }
+        }, '*');
       } else if (command === 'back') {
         this.getOpt(row.id, '打回')
       }

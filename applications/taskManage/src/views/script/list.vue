@@ -10,7 +10,7 @@
           @click.native="next(index, item)"></el-step>
       </el-steps>
     </div>
-    <iframe 
+    <iframe
       id="frames"
       frameborder="0"
       class="iframe-area"
@@ -18,11 +18,11 @@
     </iframe>
   </div>
 </template>
-
 <script>
 import jsCookie from 'js-cookie'
 import { func_create_label_task } from '@/api/datasetStep';
- 
+import qtwebMsg from '@/utils/pyQt/main'
+
 export default {
   components:{
   },
@@ -40,13 +40,27 @@ export default {
     }
   },
   created() {
+    qtwebMsg.init()
     this.getSteps()
-
   },
   mounted(){
     document.domain='10.86.14.200.nip.io'
+    // document.domain='localhost'
+    window.addEventListener('message', this.handleMessage);
+
   },
   methods:{
+    handleMessage (event) {
+     const name = event.data.data ? event.data.data.name : ''
+     name && this.submitTask()
+    },
+    submitTask() {
+      qtwebMsg.sendMsg('ctx_alfred_test',"{path: 'abc/'}", (data) => this.test(data))
+    },
+    test(data) {
+      console.error("wdeawsdead")
+      alert(data)
+    },
     next(i, data) {
       this.active = i;
       this.projectId = data['res-id']
