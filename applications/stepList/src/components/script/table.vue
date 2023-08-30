@@ -10,6 +10,7 @@
     <!-- task -->
     <el-table 
       ref="multipleTable"
+      :key="subStep"
       :data="tableData"
       stripe
       style="width: 100%;height: calc(100% - 0px);overflow: auto;">
@@ -112,7 +113,6 @@
 import { func_label_task_transition, func_list_label_task } from '@/api/stepList'
 import tags from '@/components/tags/tags.vue'
 import jsCookie from 'js-cookie'
-// import qtwebMsg from '@/utils/pyQt/main'
 
 export default {
   components:{
@@ -158,8 +158,8 @@ export default {
     }
   },
   created(){
-    // qtwebMsg.init()
     this.getSteps()
+    window.addEventListener('message', this.handleMessage);
   },
   methods: {
     getRowData(row, type) {
@@ -171,11 +171,14 @@ export default {
       } else if (type === 'datasetName') {
         return data['current']['dataset']['name']
       } else if (type === 'datasetPrefix') {
+        console.log(row.id, data['current']['dataset']['prefix'])
         return data['current']['dataset']['prefix']
       } else if (type === 'dataseTags') {
         return data['current']['dataset']['tags']
       } else if (type === 'status' || type === 'cat') {
         return data['current'][type]
+      } else if (type === 'assignment') {
+        return data['current']['collection'][type]
       }
     },
     showDropdownMenu(row, type) {
@@ -183,18 +186,20 @@ export default {
       const cat = data['current']['cat']
       const status = data['current']['status']
       const statusLimit = {
-        '待开始': ['start', 'submit', 'pause', 'back'],
+        '待开始': ['start', 'pause', 'back'],
+        '待再次开始': ['start'],
         '进行中': ['submit', 'pause', 'back'],
         '已完成': [],
-        '已跳过': []
+        '已跳过': [],
+        '已驳回': []
       }
       const catLimit = {
         '标注': ['start', 'submit', 'pause'],
         '质检': ['submit', 'start', 'back'],
         '验收': ['submit', 'start', 'back'],
       }
-      const statusShow = statusLimit[status].includes(type)
-      const catShow = catLimit[cat].includes(type)
+      const statusShow = statusLimit[status] ? statusLimit[status].includes(type) : false
+      const catShow = catLimit[cat] ? catLimit[cat].includes(type) : false
       return statusShow && catShow
     },
     async getSteps() {
@@ -225,9 +230,6 @@ export default {
           this.getList(this.activeIndex)
         }
       }
-    },
-    sendMsg(params) {
-        qtwebMsg.sendMsg('ctx_alfred_test',{path: 'abc/'})
     },
     handleSelect(key, keyPath) {
         console.log(key, keyPath);
@@ -299,7 +301,8 @@ export default {
       func_list_label_task(params) 
       .then(res=>{
         this.total = res.meta.count
-        this.tableData = res.data
+        this.subStep = task_type
+        this.tableData = [...res.data]
       }).catch(err=>{
         console.log(err)
       })
@@ -313,17 +316,24 @@ export default {
       console.log(`当前页: ${val}`);
       this.getList()
     },
-    handleClick(){
-      
+    handleMessage (event) {
+      const cmd = event.data.cmd ? event.data.cmd : ''
+      let data = event.data.result ? event.data.result : {}
+      cmd === '提交任务回调' && this.submitTask(data)
     },
-    getOpt(id, type) {
-      const params = { 
+    submitTask(data) {
+      this.getOpt(data.row, data.type, data.qtData)
+    },
+    getOpt(row, type, qtData) {
+      let paramsData = { 
         "owner": jsCookie.get('account'),
-        "labeltask_id": id,
+        "labeltask_id": row.id,
+        "assignment_id": this.getRowData(row, 'assignment'),
         "action": type,
         "params": null
       }
-      func_label_task_transition(params).then(data => {
+      if (type === '完成' || type === '打回')  paramsData.params = qtData
+      func_label_task_transition(paramsData).then(() => {
         this.$message({
           type: 'success',
           message: '操作成功'
@@ -338,19 +348,27 @@ export default {
     },
     handleCommand(command, row) {
       if (command === 'pause') {
-        this.getOpt(row.id, '跳过')
+        this.getOpt(row, '跳过')
       } else if (command === 'start') {
-        this.getOpt(row.id, '开始')
-      } else if(command === 'submit') {
+        this.getOpt(row, '开始')
+      } else if (command === 'back') {
+        // this.getOpt(row, '打回')
         window.parent.postMessage({
-          data: {
-            name:"提交任务",
-            test:"我是子页面的test！"
+          cmd: "提交任务",
+          result: {
+            row,
+            type: '打回'
           }
         }, '*');
-      } else if (command === 'back') {
-        this.getOpt(row.id, '打回')
-      }
+      } else if(command === 'submit') {
+        window.parent.postMessage({
+          cmd: "提交任务",
+          result: {
+            row,
+            type: '完成'
+          }
+        }, '*');
+      } 
     },
   },
 }

@@ -11,6 +11,7 @@
       </el-steps>
     </div>
     <iframe
+      ref="iframe"
       id="frames"
       frameborder="0"
       class="iframe-area"
@@ -31,8 +32,8 @@ export default {
       activeName: 'first',
       active: 0,
       steplist: [],
-      iframeSrc: 'http://localhost:1025/project/stepShowList/',
-      // iframeSrc: 'http://cx.dms.ld-base.10.86.14.200.nip.io/project/stepShowList/',
+      // iframeSrc: 'http://localhost:1025/project/stepShowList/',
+      iframeSrc: 'http://cx.dms.ld-base.10.86.14.200.nip.io/project/stepShowList/',
       projectId: '',
       currentStep: {},
       url: '',
@@ -47,19 +48,31 @@ export default {
     document.domain='10.86.14.200.nip.io'
     // document.domain='localhost'
     window.addEventListener('message', this.handleMessage);
-
+    this.iframeWin = this.$refs.iframe.contentWindow;
   },
   methods:{
     handleMessage (event) {
-     const name = event.data.data ? event.data.data.name : ''
-     name && this.submitTask()
+     const cmd = event.data.cmd ? event.data.cmd : ''
+     let data = event.data.result ? event.data.result : {}
+     const qtData ={
+      path: '/label_data/task_output/label_step1_prepair__2023-08-25__11:32:18__TFCBwgTPPv5LjWwCt2ja8i/split_bag/LIDAR_LJ19537_20230421_013555_G320-PDX-007-002-231_000079-000082_syn_Ground_1682042574626886-1682042587612386.bag',
+      "frames":200,
+      "boxes": 100
+     }
+    //  name && this.submitTask()
+     cmd === '提交任务' && this.submitTaskStep(data, qtData)
     },
     submitTask() {
-      qtwebMsg.sendMsg('ctx_alfred_test',"{path: 'abc/'}", (data) => this.test(data))
+      qtwebMsg.sendMsg('ctx_alfred_test',"{path: 'abc/'}", (data) => this.submitTaskStep(data))
     },
-    test(data) {
-      console.error("wdeawsdead")
-      alert(data)
+    submitTaskStep(data, qtData) {
+      this.iframeWin.postMessage({
+        cmd: '提交任务回调',
+        result: {
+          ...data, 
+          qtData
+        }
+      }, '*')
     },
     next(i, data) {
       this.active = i;
