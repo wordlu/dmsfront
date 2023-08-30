@@ -73,6 +73,9 @@ function getFlowAdapter(){
 
       if(data[i].type == 'input'){
         const { dataSetName } = getDataSetname(res.data.nodes_info,data[i].id)
+        // console.log(dataSetName,'输入找输入的场景名称');
+        // 传值 用来跳转场景库搜索
+        emit('dataSetName',dataSetName);
         data[i].type = 'inputCustom'
         data[i].data.text = dataSetName
       }

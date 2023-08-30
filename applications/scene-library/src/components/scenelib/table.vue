@@ -182,7 +182,7 @@ export default {
       let iconsall = this.iconsall;
       for(let j=0;j<iconsall.length;j++){
         if(iconsall[j].id == tag){
-          console.log('命中',iconsall[j]);
+          // console.log('命中',iconsall[j]);
           return iconsall[j]
         }
       }

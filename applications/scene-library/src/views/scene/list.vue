@@ -56,6 +56,7 @@
 </template>
 
 <script setup>
+import { useRoute } from 'vue-router';
 import { ref , onMounted , getCurrentInstance } from 'vue';
 import tagsVue from '@/components/tags/tags.vue'
 import filterTagsVue from '@/components/tags/filterTags.vue'
@@ -64,7 +65,34 @@ import importTagging from '@/components/importTaggingTool/dialog.vue'
 
 
 import jsCookie from 'js-cookie'
+const route = useRoute();
 
+onMounted(() => {
+  // 默认搜索跳转过来的场景
+  if (!route.query?.dataSetName) {
+    return
+  }
+
+  let params = {
+    offset:0,
+    limit:200,
+    fuzzyMatch:[
+      'name',route.query?.dataSetName
+    ],
+    project: jsCookie.get('projectId'),
+    "filter[created][min]": "2000-01-01 00:00:00",
+  };
+
+  proxy.$api['findAll']('datasets',params).then(res=>{
+    
+    state.value= route.query?.dataSetName
+    search.value.input = res.data[0].id
+  })
+  
+
+  
+  
+});
 const { proxy } = getCurrentInstance()
 
 const search = ref({
@@ -115,6 +143,10 @@ const querySearch = (queryString, cb) => {
     }
     restaurants.value = data
     const results = restaurants.value
+    if (route.query.dataSetName) {
+      const foundElement = results.find(item => item.name === route.query.dataSetName);
+      console.log(foundElement,'foundElement');
+    }
     cb(results)
   })
 }
