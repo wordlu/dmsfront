@@ -1,6 +1,5 @@
-
 <template>
-    <div>
+    <div id="dialogIm">
     <!-- 主页面显示 -->
     <el-button text @click="importTAGJson();clearInput()">
         导入场景
@@ -40,7 +39,7 @@
                     <tagsVue :icons="searchIcons" @clear-tag="clearTag"/>
                 </span>
                 <!-- 导入json -->
-                <label v-show="upFile>=1&&search.input" for="fileInput" class="custom-file-input">
+                <label v-show="upFile>=1&&search.input" for="fileInput" class="custom-file-input styleOrange">
                 <span>选择文件上传</span>
                     <input id="fileInput" ref="fileInput" type="file" @change="handleFileChange">
                 </label>
@@ -140,8 +139,8 @@
                             <el-input type="textarea" v-model="ruleForm.notes"></el-input>
                         </el-form-item>
                         <el-form-item>
-                            <el-button type="primary" @click="submitForm('ruleForm')">立即创建</el-button>
-                            <el-button @click="resetForm('ruleForm')">重置</el-button>
+                            <el-button class="styleOrange" type="primary" @click="submitForm('ruleForm')">立即创建</el-button>
+                            <el-button class="styleOrange" @click="resetForm('ruleForm')">重置</el-button>
                         </el-form-item>
                         </el-form>
                     <!--  -->
@@ -161,7 +160,7 @@
                 <span class="dialog-footer">
                     <!-- <el-button @click="dialogVisible = false">取消</el-button> -->
                     <!-- dialogVisible = false; -->
-                    <el-button :disabled="!fileData.length" type="primary" @click="addS()">
+                    <el-button class="styleOrange" :disabled="!fileData.length" type="primary" @click="addS()">
                         确认
                     </el-button>
 
@@ -945,6 +944,11 @@ export default {
 /* 隐藏原始 input */
 .custom-file-input input[type="file"] {
   display: none;
+}
+#dialogIm button,.styleOrange{
+    background-color: #ff7900!important;
+    border-color: #ff7900!important;
+    color: #fff!important;
 }
 </style>
   
