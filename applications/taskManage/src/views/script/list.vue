@@ -32,8 +32,8 @@ export default {
       activeName: 'first',
       active: 0,
       steplist: [],
-      iframeSrc: 'http://localhost:1025/project/stepShowList/',
-      // iframeSrc: 'http://cx.dms.ld-base.10.86.14.200.nip.io/project/stepShowList/',
+      // iframeSrc: 'http://localhost:1025/project/stepShowList/',
+      iframeSrc: 'http://cx.dms.ld-base.10.86.14.200.nip.io/project/stepShowList/',
       projectId: '',
       currentStep: {},
       url: '',
@@ -45,8 +45,8 @@ export default {
     this.getSteps()
   },
   mounted(){
-    // document.domain='10.86.14.200.nip.io'
-    document.domain='localhost'
+    document.domain='10.86.14.200.nip.io'
+    // document.domain='localhost'
     window.addEventListener('message', this.handleMessage);
     this.iframeWin = this.$refs.iframe.contentWindow;
   },
@@ -132,6 +132,9 @@ export default {
 
       .el-step {
         cursor: pointer;
+      }
+      .el-step__head.is-finish, .el-step__title.is-finish {
+        color: #ff7900;
       }
     }
   }

@@ -47,8 +47,8 @@ export default {
       activeName: 'first',
       active: 0,
       steplist: [],
-      iframeSrc: 'http://localhost:1025/project/dataSetList/',
-      // iframeSrc: 'http://cx.dms.ld-base.10.86.14.200.nip.io/project/dataSetList/',
+      // iframeSrc: 'http://localhost:1025/project/dataSetList/',
+      iframeSrc: 'http://cx.dms.ld-base.10.86.14.200.nip.io/project/dataSetList/',
       projectId: '',
       currentStep: {},
       url: '',
@@ -60,7 +60,6 @@ export default {
   },
   mounted(){
     document.domain='10.86.14.200.nip.io'
-    // console.log("search", this.search)
   },
   methods:{
     createTask() {
@@ -159,6 +158,9 @@ export default {
 
       .el-step {
         cursor: pointer;
+      }
+      .el-step__head.is-finish, .el-step__title.is-finish {
+        color: #ff7900;
       }
     }
   }
