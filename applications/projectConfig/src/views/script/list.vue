@@ -72,6 +72,7 @@
             <el-radio label="标注"></el-radio>
             <el-radio label="质检"></el-radio>
             <el-radio label="验收"></el-radio>
+            <el-radio label="挑选"></el-radio>
           </el-radio-group>
         </el-form-item>
       </el-form>
