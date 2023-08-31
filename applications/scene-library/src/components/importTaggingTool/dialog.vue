@@ -42,7 +42,7 @@
                 <!-- 导入json -->
                 <label v-show="upFile>=1&&search.input" for="fileInput" class="custom-file-input">
                 <span>选择文件上传</span>
-                <input id="fileInput" type="file" @change="handleFileChange">
+                    <input id="fileInput" ref="fileInput" type="file" @change="handleFileChange">
                 </label>
 
                 <!-- <input type="file" @change="handleFileChange" v-show="upFile>=1&&search.input"> -->
@@ -187,33 +187,7 @@
     import dataSetTable from '@/components/scenelib/table2.vue'
     import jsCookie from 'js-cookie'
 
-    // const innerVisible = ref(false) //内部
-   
-    // const open = () => {
-    //     ElMessageBox.confirm(
-    //         '关闭将不保存当前内容?',
-    //         '是否关闭',
-    //         {
-    //         confirmButtonText: '确认',
-    //         cancelButtonText: '取消',
-    //         type: 'warning',
-    //         }
-    //     )
-    //         .then(() => {
-    //             // ElMessage({
-    //             //     type: 'success',
-    //             //     message: '已关闭',
-    //             // })
-    //             this.dialogVisible = false
-    //             alert(1)
-    //         })
-    //         .catch(() => {
-    //             // ElMessage({
-    //             //     type: 'info',
-    //             //     message: '关闭已取消',
-    //             // })
-    //         })
-    // }
+
 
 
     const { proxy } = getCurrentInstance()
@@ -746,6 +720,7 @@ export default {
         },
         // json处理
         handleFileChange(event) {
+            console.log('上传了');
             this.fileData = []
             const file = event.target.files[0];
             if (file) {
@@ -777,6 +752,7 @@ export default {
 
                 reader.readAsText(file);
             }
+            this.$refs.fileInput.value = '';
         },
         timeFormatYMD(timestamp){
              // 创建一个新的Date对象，传入时间戳
