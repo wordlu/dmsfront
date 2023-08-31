@@ -77,7 +77,7 @@
         </el-form-item>
       </el-form>
       <span slot="footer" class="dialog-footer">
-        <el-button @click="dialogVisible = false">取 消</el-button>
+        <el-button @click="handleClose">取 消</el-button>
         <el-button type="primary" @click="addGroupSubmit">确 定</el-button>
       </span>
     </el-dialog>
@@ -125,7 +125,8 @@ export default {
   },
   methods:{
     handleClose() {
-
+      this.$refs.ruleForm.resetFields()
+      this.dialogVisible = false
     },
     deleteTag(data, group) {
       const groups = data.groups.filter(it => it.id !== group.id)
