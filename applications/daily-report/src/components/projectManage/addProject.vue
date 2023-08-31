@@ -43,7 +43,7 @@
               <el-option v-for="(item,index) in status" :key="index" :label="item" :value="item"></el-option>
             </el-select>
           </el-form-item>
-          <el-form-item label="是否已立项" prop="approve">
+          <el-form-item label="公司是否已立项" prop="approve">
             <el-select v-model="ruleForm.approve" placeholder="请选择项目状态">
               <el-option v-for="(item,index) in approves" :label="item.label" :value="item.value" :key="index"></el-option>
             </el-select>
@@ -52,12 +52,13 @@
             <el-date-picker
               v-model="ruleForm.dates"
               type="daterange"
-              align="right"
+              align="center"
               unlink-panels
               range-separator="至"
               start-placeholder="开始日期"
               end-placeholder="结束日期"
               value-format="yyyy-MM-dd"
+              clearable
               :picker-options="pickerOptions">
             </el-date-picker>
           </el-form-item>
@@ -65,12 +66,13 @@
             <el-date-picker
               v-model="ruleForm.actuaDates"
               type="daterange"
-              align="right"
+              align="center"
               unlink-panels
               range-separator="至"
               start-placeholder="开始日期"
               end-placeholder="结束日期"
               value-format="yyyy-MM-dd"
+              clearable
               :picker-options="pickerOptions">
             </el-date-picker>
           </el-form-item>
@@ -207,36 +209,36 @@ export default {
   },
   created(){
     if(this.addProjectProps.type == 'edit'){
-      this.ruleForm = {
-        shortname:this.addProjectProps.row.shortname,
-        projectnumber: this.addProjectProps.row.projectnumber,
-        name: this.addProjectProps.row.name,
-        startdate: this.addProjectProps.row.startdate,
-        enddate: this.addProjectProps.row.enddate,
-        source: this.addProjectProps.row.source,
-        department: this.addProjectProps.row.department,
-        projecttype: this.addProjectProps.row.projecttype,
-        manager: this.addProjectProps.row.manager,
-        status: this.addProjectProps.row.status,
-        level:1,
-        approve:this.addProjectProps.row.approve,
-        remark:this.addProjectProps.row.remark
-      }
+      let row = JSON.parse(JSON.stringify(this.addProjectProps.row))
+      this.ruleForm.shortname = row.shortname;
+      this.ruleForm.projectnumber = row.projectnumber;
+      this.ruleForm.name = row.name
+      this.ruleForm.startdate = row.startdate
+      this.ruleForm.enddate = row.enddate
+      this.ruleForm.source = row.source
+      this.ruleForm.department = row.department
+      this.ruleForm.projecttype = row.projecttype
+      this.ruleForm.manager = row.manager
+      this.ruleForm.status = row.status
+      this.ruleForm.level = 1
+      this.ruleForm.approve = row.approve
+      this.ruleForm.remark = row.remark
 
-      if(this.addProjectProps.row.startdate){
-        this.ruleForm.dates = [this.addProjectProps.row.startdate,this.addProjectProps.row.enddate]
+      if(row.startdate){
+        this.ruleForm.dates = [row.startdate,row.enddate]
       }
-
-      if(this.addProjectProps.row.actualstartdate){
-        this.ruleForm.actuaDates = [this.addProjectProps.row.actualstartdate,this.addProjectProps.row.actualenddate]
+      if(row.actualstartdate){
+        this.ruleForm.actuaDates = [row.actualstartdate,row.actualenddate]
+      }else{
+        this.ruleForm.actuaDates = []
       }
     }
-
     for(let key in this.func_reviewers_info.departments){
       if(key !== '售前部门'){
         this.departments.push(key)
       }
     }
+    
     this.getManager()
   },
   methods: {
@@ -272,9 +274,13 @@ export default {
             approve:this.ruleForm.approve,
             remark:this.ruleForm.remark
           }
-          if(this.ruleForm.actuaDates.length > 0){
+          
+          if(this.ruleForm.actuaDates && this.ruleForm.actuaDates.length > 0){
             options.actualstartdate = this.ruleForm.actuaDates[0]
             options.actualenddate = this.ruleForm.actuaDates[1]
+          }else{
+            options.actualstartdate = null
+            options.actualenddate = null
           }
 
           if(this.addProjectProps.type == 'add'){

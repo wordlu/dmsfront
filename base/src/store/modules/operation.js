@@ -3,6 +3,7 @@ import { getToken } from '@/utils/auth'
 import router, { resetRouter } from '@/router'
 import Cookies from 'js-cookie'
 import axios from 'axios';
+import jsonApiStore from '@/jsonapi/lib/store'
 import $api from '@/jsonapi/api'
 import $dailyReport from '@/jsonapi/dailyReport'
 import $systemApi from '@/jsonapi/system'
@@ -427,6 +428,7 @@ const actions = {
           setApps[i].activeRule = await setRouterPrefix(micro_app[i].menu);
           setApps[i].props = new Object();
           setApps[i].props.router = await setMicroRouter(micro_app[i].menu,client.layout[0].layout_name);
+
           setApps[i].props.api = $api;
           setApps[i].props.dailyReport = $dailyReport;
           setApps[i].props.dmsApi = $dmsApi;

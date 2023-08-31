@@ -6,6 +6,8 @@ import ResultModel from './ResultModel'
 class api extends ResultModel{
   constructor(props){
     super(props);
+    // this.module = props.module
+    console.log(props,'props props props props')
   }
   /**
    * @param { get , post , delete , patch  } 基础查询
@@ -96,6 +98,26 @@ class api extends ResultModel{
       })
     })
   }
+  async removeitem(module,id){
+    return new Promise(async (resolve,rejecet)=>{
+      const url = {
+        _jv: {
+          type: module,
+          id:id
+        }
+      }
+      await store.dispatch(`dailyReport/delete`,url)
+      .then(res=>{
+        resolve('delete')
+      }).catch(error=>{
+        if(error.includes('deleteRecord: Missing')){
+          resolve('delete')
+        }else{
+          errors(error)
+        }
+      })
+    })
+  }
   //更新数据
   async updateItem(module,id,params){
     return new Promise(async (resolve,rejecet)=>{
@@ -123,6 +145,87 @@ class api extends ResultModel{
       resolve(res)
     }).catch(error=>{
       errors(error)
+    })
+  }
+  //查询所有的客户端
+  async findclient(module,params){
+    return new Promise(async (resolve,rejecet)=>{
+      module = setQuery(module,params)
+      await store.dispatch(`system/get`,module)
+      .then(res=>{
+        let result = this.setFindAllResult(res);
+        resolve(result)
+      }).catch(error=>{
+        errors(error)
+      })
+    })
+	}
+  // 获取前端配置
+  async findConfig(module,id,Related,roles){
+    return new Promise(async (resolve,rejecet)=>{
+      let option = Related?'system/get':`system/get`
+      let RelatedUrl="";
+      if(Related){
+        for(let i=0;i<Related.length;i++){
+          RelatedUrl+=`/${Related[i]}`
+        }
+      }
+      await store.dispatch(option,Related?`${module}/${id}${RelatedUrl}?role_ids=${roles}`:`${module}/${id}?role_ids=${roles}`)
+      .then(res=>{
+        resolve(res._jv.json.data)
+      }).catch(error=>{
+        errors(error)
+      })
+    })
+	}
+  // 获取对应权限的信息
+  async getRolePages(module,ego_roles,update_roles,client_id,Related){
+    return new Promise(async (resolve,rejecet)=>{
+      let option = Related?'system/get':`system/get`
+      let RelatedUrl="";
+      if(Related){
+        for(let i=0;i<Related.length;i++){
+          RelatedUrl+=`/${Related[i]}`
+        }
+      }
+      await store.dispatch(option,`${module}/micro_frontend_conf_manage_compare${RelatedUrl}?role_ids=${ego_roles}&modify_role_id=${update_roles}&client_id=${client_id}`)
+      .then(res=>{
+        resolve(res._jv.json.data)
+      }).catch(error=>{
+        errors(error)
+      })
+    })
+	}
+  // 设置对应权限信息
+  async setRolePages(module,params){
+    return new Promise(async (resolve,rejecet)=>{
+      const url = {
+        _jv: {
+          type: module,
+        },
+      }
+      for(let key in params){
+        url[key] = params[key]
+      }
+      await store.dispatch(`system/post`,url)
+      .then(res=>{
+        resolve(res)
+      }).catch(error=>{
+        errors(error)
+      })
+    })
+	}
+  // 获取组件信息 显示隐藏 接口
+  async getComponent(module,params){
+    return new Promise(async (resolve,rejecet)=>{
+      module = setQuery(module,params)
+      await store.dispatch(`system/get`,module)
+      .then(res=>{
+        let result = this.setFindAllResult(res);
+        resolve(result)
+      }).catch(error=>{
+        errors(error)
+      })
     })
   }
 }

@@ -75,7 +75,7 @@
           </el-table-column>
           <el-table-column
             prop="approve"
-            label="是否立项"
+            label="公司是否立项"
             width="180">
             <template slot-scope="scope">
               {{ scope.row.approve?'是':'否' }}
@@ -218,18 +218,17 @@ export default {
         {"projectnumber":"项目编号"},
         {"name":"项目名称"},
         {"shortname":"缩写"},
-        {"approve":"是否立项(TRUE-是，FALSE-否)"},
+        {"approve":"公司是否立项(TRUE-是，FALSE-否)"},
         {"department":"部门"},
         {"projecttype":"项目类型"},
+        {"source":"项目来源"},
         {"manager":"项目经理"},
         {"status":"项目状态"},
-        {"created":"创建时间"},
-        {"updated":"更新时间"},
-        {"startdate":"开始时间"},
-        {"enddate":"结束时间"},
+        {"startdate":"项目计划开始时间"},
+        {"enddate":"项目计划结束时间"},
         {"actualstartdate":"实际开始时间"},
         {"actualenddate":"实际结束时间"},
-        {"remark":"项目描述"}
+        {"remark":"备注"}
       ]
     }
   },
@@ -278,6 +277,21 @@ export default {
       })
     },
     formatJson(filterVal, jsonData) {
+      for(let i=0;i<jsonData.length;i++){
+        if(jsonData[i].startdate){
+          jsonData[i].startdate = this.dateFormat('YYYY-mm-dd',jsonData[i].startdate)
+        }
+        if(jsonData[i].enddate){
+          jsonData[i].enddate = this.dateFormat('YYYY-mm-dd',jsonData[i].enddate)
+        }
+        if(jsonData[i].actualstartdate){
+          jsonData[i].actualstartdate = this.dateFormat('YYYY-mm-dd',jsonData[i].actualstartdate)
+        }
+        if(jsonData[i].actualenddate){
+          jsonData[i].actualenddate = this.dateFormat('YYYY-mm-dd',jsonData[i].actualenddate)
+        }
+      }
+
       return jsonData.map(v => filterVal.map(j => {
         return v[j]
       }))
