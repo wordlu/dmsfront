@@ -60,7 +60,7 @@
 
                                         <el-link
                                         type="primary"
-                                        @click="innerVisible = true;"
+                                        @click="innerVisible = true;ruleForm.name = scope.row.class_item_name;"
                                         >新增标签</el-link>
                                     </span>
                                     <el-tooltip class="item" v-else  :key="index" effect="dark" :content="filterTags(scope.row.class_item_name) ? filterTags(scope.row.class_item_name).name : '--'" placement="top">
@@ -123,10 +123,10 @@
                     <!--  -->
                     <el-form :model="ruleForm" :rules="rules" ref="ruleForm" size="mini" label-width="100px" class="demo-ruleForm">
                         <el-form-item label="标签名称" prop="name">
-                            <el-input v-model="ruleForm.name"></el-input>
+                            <el-input disabled v-model="ruleForm.name"></el-input>
                         </el-form-item>
                         <el-form-item label="标签分类" prop="category">
-                            <el-select v-model="ruleForm.category" placeholder="请选择标签分类" @change="getIcons()">
+                            <el-select  v-model="ruleForm.category" placeholder="请选择标签分类" @change="getIcons()">
                             <el-option label="trip" value="trip"></el-option>
                             <el-option label="项目" value="项目"></el-option>
                             <el-option label="批次" value="批次"></el-option>
