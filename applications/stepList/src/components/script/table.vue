@@ -83,14 +83,14 @@
               <el-button type="text" size="small" icon="el-icon-more"></el-button>
             </span>
             <el-dropdown-menu slot="dropdown">
-              <el-dropdown-item  command="start" icon="el-icon-more" 
-                v-show="showDropdownMenu(scope.row, 'start')">开始任务</el-dropdown-item>
-              <el-dropdown-item  command="submit" icon="el-icon-more" 
-                v-show="showDropdownMenu(scope.row, 'submit')">提交任务</el-dropdown-item>
-              <el-dropdown-item  command="pause" icon="el-icon-more" 
-                v-show="showDropdownMenu(scope.row, 'pause')">跳过任务</el-dropdown-item>
-              <el-dropdown-item  command="back" icon="el-icon-more"
-                v-show="showDropdownMenu(scope.row, 'back')">退回任务 </el-dropdown-item>
+              <el-dropdown-item  command="开始" icon="el-icon-more" 
+                v-show="showDropdownMenu(scope.row, '开始')">开始任务</el-dropdown-item>
+              <el-dropdown-item  command="完成" icon="el-icon-more" 
+                v-show="showDropdownMenu(scope.row, '完成')">提交任务</el-dropdown-item>
+              <el-dropdown-item  command="跳过" icon="el-icon-more" 
+                v-show="showDropdownMenu(scope.row, '跳过')">跳过任务</el-dropdown-item>
+              <el-dropdown-item  command="打回" icon="el-icon-more"
+                v-show="showDropdownMenu(scope.row, '打回')">退回任务 </el-dropdown-item>
             </el-dropdown-menu>
           </el-dropdown>
         </template>
@@ -186,17 +186,18 @@ export default {
       const cat = data['current']['cat']
       const status = data['current']['status']
       const statusLimit = {
-        '待开始': ['start', 'pause', 'back'],
-        '待再次开始': ['start'],
-        '进行中': ['submit', 'pause', 'back'],
+        '待开始': ['开始', '跳过', '打回'],
+        '待再次开始': ['开始'],
+        '进行中': ['完成', '跳过', '打回'],
         '已完成': [],
         '已跳过': [],
         '已驳回': []
       }
       const catLimit = {
-        '标注': ['start', 'submit', 'pause'],
-        '质检': ['submit', 'start', 'back'],
-        '验收': ['submit', 'start', 'back'],
+        '挑选': ['完成', '开始', '打回'],
+        '标注': ['开始', '完成', '跳过'],
+        '质检': ['完成', '开始', '打回'],
+        '验收': ['完成', '开始', '打回'],
       }
       const statusShow = statusLimit[status] ? statusLimit[status].includes(type) : false
       const catShow = catLimit[cat] ? catLimit[cat].includes(type) : false
@@ -319,7 +320,7 @@ export default {
     handleMessage (event) {
       const cmd = event.data.cmd ? event.data.cmd : ''
       let data = event.data.result ? event.data.result : {}
-      cmd === '提交任务回调' && this.submitTask(data)
+      cmd === '请求QT回调' && this.submitTask(data)
     },
     submitTask(data) {
       this.getOpt(data.row, data.type, data.qtData)
@@ -347,25 +348,14 @@ export default {
       })
     },
     handleCommand(command, row) {
-      if (command === 'pause') {
-        this.getOpt(row, '跳过')
-      } else if (command === 'start') {
-        this.getOpt(row, '开始')
-      } else if (command === 'back') {
-        // this.getOpt(row, '打回')
+      if (command === '跳过' || command === '开始') {
+        this.getOpt(row, command)
+      } else if (command === '打回' || command === '完成') {
         window.parent.postMessage({
-          cmd: "提交任务",
+          cmd: "请求QT",
           result: {
             row,
-            type: '打回'
-          }
-        }, '*');
-      } else if(command === 'submit') {
-        window.parent.postMessage({
-          cmd: "提交任务",
-          result: {
-            row,
-            type: '完成'
+            type: command
           }
         }, '*');
       } 

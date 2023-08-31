@@ -119,8 +119,8 @@ export default {
     tagsVue , filterTagsVue , scriptTable
   },
   mounted() {
-    document.domain='10.86.14.200.nip.io'
-    // document.domain='localhost'
+    // document.domain='10.86.14.200.nip.io'
+    document.domain='localhost'
 
   },
   data(){

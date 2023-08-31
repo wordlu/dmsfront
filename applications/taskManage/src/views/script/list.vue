@@ -32,8 +32,8 @@ export default {
       activeName: 'first',
       active: 0,
       steplist: [],
-      // iframeSrc: 'http://localhost:1025/project/stepShowList/',
-      iframeSrc: 'http://cx.dms.ld-base.10.86.14.200.nip.io/project/stepShowList/',
+      iframeSrc: 'http://localhost:1025/project/stepShowList/',
+      // iframeSrc: 'http://cx.dms.ld-base.10.86.14.200.nip.io/project/stepShowList/',
       projectId: '',
       currentStep: {},
       url: '',
@@ -45,8 +45,8 @@ export default {
     this.getSteps()
   },
   mounted(){
-    document.domain='10.86.14.200.nip.io'
-    // document.domain='localhost'
+    // document.domain='10.86.14.200.nip.io'
+    document.domain='localhost'
     window.addEventListener('message', this.handleMessage);
     this.iframeWin = this.$refs.iframe.contentWindow;
   },
@@ -60,14 +60,14 @@ export default {
       "boxes": 100
      }
     //  name && this.submitTask()
-     cmd === '提交任务' && this.submitTaskStep(data, qtData)
+     cmd === '请求QT' && this.submitTaskStep(data, qtData)
     },
     submitTask() {
       qtwebMsg.sendMsg('ctx_alfred_test',"{path: 'abc/'}", (data) => this.submitTaskStep(data))
     },
     submitTaskStep(data, qtData) {
       this.iframeWin.postMessage({
-        cmd: '提交任务回调',
+        cmd: '请求QT回调',
         result: {
           ...data, 
           qtData
