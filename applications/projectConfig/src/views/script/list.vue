@@ -241,7 +241,9 @@ export default {
       let maxLevel = 0
       if (this.currentAddGroupData.hierarchies) {
         const levels = this.currentAddGroupData.hierarchies.map(it => it.level ? parseInt(it.level) : 0)
-        maxLevel = Math.max(...levels)
+        if (levels.length > 0) {
+          maxLevel = Math.max(...levels)
+        }
       }
       this.$refs['ruleForm'].validate((valid) => {
         if (valid) {

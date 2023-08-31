@@ -1,6 +1,5 @@
 <template>
   <div id="scriptList">
-    <!-- <el-button>创建任务</el-button> -->
     <div class="header-area">
       <el-steps :active="active" finish-status="wait" process-status="finish" class="step-area">
         <el-step 
@@ -12,7 +11,7 @@
       </el-steps>
     </div>
     <div class="btn-area">
-      <el-button size="mini" @click="dialogVisible = true">创建任务</el-button>
+      <el-button size="mini" class="create-task" @click="dialogVisible = true">创建任务</el-button>
     </div>
     <iframe 
       id="frames"
@@ -48,8 +47,8 @@ export default {
       activeName: 'first',
       active: 0,
       steplist: [],
-      // iframeSrc: 'http://localhost:1025/project/dataSetList/',
-      iframeSrc: 'http://cx.dms.ld-base.10.86.14.200.nip.io/project/dataSetList/',
+      iframeSrc: 'http://localhost:1025/project/dataSetList/',
+      // iframeSrc: 'http://cx.dms.ld-base.10.86.14.200.nip.io/project/dataSetList/',
       projectId: '',
       currentStep: {},
       url: '',
@@ -139,6 +138,14 @@ export default {
     display: flex;
     justify-content: flex-end;
     padding: 24px;
+
+    .create-task {
+      background: #FF7900;
+      border-color: #FF7900;
+      border-radius: 8px;
+      height: 40px;
+      color: #FFF;
+    }
   }
 
   .header-area {

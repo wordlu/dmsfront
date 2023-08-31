@@ -91,6 +91,7 @@
                 v-show="showDropdownMenu(scope.row, '跳过')">跳过任务</el-dropdown-item>
               <el-dropdown-item  command="打回" icon="el-icon-more"
                 v-show="showDropdownMenu(scope.row, '打回')">退回任务 </el-dropdown-item>
+              <el-dropdown-item  command="查看详情" icon="el-icon-more">查看详情 </el-dropdown-item>
             </el-dropdown-menu>
           </el-dropdown>
         </template>
