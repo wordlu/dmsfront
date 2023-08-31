@@ -44,8 +44,9 @@
 
     <!-- 列表 -->
     <div class="table_list">
-      <dataSetTable :reList="reList" :iconsall="iconsall" :search="search" />
+      <dataSetTable :reList="reList" :iconsall="iconsall" :search="search"   @showDetail="showDetail"/>
     </div>
+    <dataDetail v-if="detailShow" :detail="currentDetail" :show="detailShow" @hide="detailShow = false" />
 
   </div>
 </template>
@@ -238,3 +239,28 @@ function reFilter() {
   }
 }
 </style>
+
+<!--  -->
+<script>
+import dataDetail from '@/components/scenelib/dataDetail.vue' //真值库详情
+
+export default {
+  components:{  dataDetail },
+  data(){
+    return{
+      connectType: [],
+      detailShow: false, // 是否展示详情
+      currentDetail: {}, // 当前选中得详情
+    }
+  },
+  created() {
+  },
+  methods:{
+    showDetail(row) {
+      this.currentDetail = row
+      this.detailShow = true
+      console.log(row)
+    }
+  }
+}
+</script>

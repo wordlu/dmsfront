@@ -147,7 +147,7 @@ const state = {
     },
     {
       name: "preprocessed",
-      entry: "http://localhost:8085/apps/preprocessed/",
+      entry: "http://localhost:9085/apps/preprocessed/",
       container: "#Appmicro",
       activeRule: [],
       props:{}

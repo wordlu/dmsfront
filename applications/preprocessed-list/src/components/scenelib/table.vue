@@ -100,8 +100,9 @@
               </span>
               <template #dropdown>
                 <el-dropdown-menu>
+                  <el-dropdown-item  @click="toDataInfo(scope.row)" icon="el-icon-more">数据详情</el-dropdown-item>
                   <!-- <el-dropdown-item  :icon="MoreFilled">场景详情</el-dropdown-item> -->
-                  <el-dropdown-item :icon="MoreFilled">数据详情</el-dropdown-item>
+                  <!-- <el-dropdown-item :icon="MoreFilled">数据详情</el-dropdown-item> -->
                   <!-- <el-dropdown-item command="编辑" :icon="MoreFilled">在线查看</el-dropdown-item> -->
                 </el-dropdown-menu>
               </template>
@@ -131,6 +132,7 @@ import {
 } from '@element-plus/icons-vue'
 import { useRouter , useRoute } from 'vue-router'
 import { contactMessageBox } from "@/utils/messageBox"
+
 import jsCookie from 'js-cookie';
 import { getCurrentInstance } from 'vue';
 
@@ -138,15 +140,23 @@ const { proxy } = getCurrentInstance()
 const $filter = proxy.$filter
 const router = useRouter()
 
-const handleCommand = (command) => {
-  if(command.label === "统计分析"){
-    window.history.pushState(null,'',`/project/preprocessedInfo/${command.id}`)
-  } else if(command.label === "在线查看") {
-    window.history.pushState(null,'',`/project/preprocessedInfo/${command.id}`)
-  }
-  else{
-    contactMessageBox((err)=>{console.log(err)})
-  }
+const handleCommand = (command,row) => {
+  // if(command === 'detail'){
+  //   console.log(row,detail);
+  //       // this.$emit('showDetail', row)
+
+  //       // this.$router.push(`/dataShow/sceneView/${this.$route.params.id}`)
+  //     }
+
+  // return
+  // if(command.label === "统计分析"){
+  //   window.history.pushState(null,'',`/project/preprocessedInfo/${command.id}`)
+  // } else if(command.label === "在线查看") {
+  //   window.history.pushState(null,'',`/project/preprocessedInfo/${command.id}`)
+  // }
+  // else{
+  //   contactMessageBox((err)=>{console.log(err)})
+  // }
   
 }
 </script>
@@ -238,6 +248,11 @@ export default {
     this.getList()
   },
   methods: {
+    toDataInfo(row){
+      console.log(row,'toDataInfo')
+      this.$emit('showDetail', row)
+
+    },
     getTaskContent(data, type) {
       if (data) {
         return data[type] ? data[type] : '--'
