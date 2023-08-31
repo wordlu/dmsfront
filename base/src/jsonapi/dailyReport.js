@@ -1,6 +1,6 @@
 import store from '@/store'
 import { errors } from './error'
-import { setQuery } from './lib'
+import { setQuery } from './lib.js'
 import ResultModel from './ResultModel'
 
 class api extends ResultModel{
