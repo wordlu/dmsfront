@@ -124,7 +124,12 @@ export default {
       return fmt;
     },
     getList(){
-      this.$labelCaApi['findAll']('projects',{}).then(res=>{
+      // this.$labelCaApi['findAll']('projects',{}).then(res=>{
+      //   this.projectList = res.data
+      // }).catch(error=>{
+      //   console.log(error)
+      // })
+      this.$api['findAll']('projects',{}).then(res=>{
         this.projectList = res.data
       }).catch(error=>{
         console.log(error)

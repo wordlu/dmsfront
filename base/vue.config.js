@@ -57,7 +57,7 @@ module.exports = {
     proxy: {
       '/api': {
         //日报管理系统
-        target: 'http://daily-report.dms.liangdao.ai.10.86.14.200.nip.io',
+        // target: 'http://daily-report.dms.liangdao.ai.10.86.14.200.nip.io',
         //数据解决方案
 
         // 长安
@@ -85,7 +85,7 @@ module.exports = {
         }
       },
       '/icon': {
-        target: 'http://cx.dms.ld.10.86.14.200.nip.io',
+        target: 'http://cx.dms.ld-jf.10.86.14.200.nip.io',
         // target: 'http://ca.dms.ld.10.86.14.200.sslip.io',
         changeOrigin: true,
         ws: true,
@@ -95,11 +95,11 @@ module.exports = {
       },
       '/oss': {
         // target: 'http://ca.dms.ld.10.86.14.200.sslip.io',
-        target: 'http://cx.dms.ld.10.86.14.200.nip.io',
+        target: 'http://cx.dms.ld-jf.10.86.14.200.nip.io',
         changeOrigin: true,
         ws: true,
         pathRewrite:{
-          '^/icon':'/icon'
+          '^/oss':'/oss'
         }
       },
       // // ldp错误详情图片上传接口
