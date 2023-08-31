@@ -162,7 +162,7 @@
                     <!-- <el-button @click="dialogVisible = false">取消</el-button> -->
                     <!-- dialogVisible = false; -->
                     <el-button :disabled="!fileData.length" type="primary" @click="addS()">
-                        添加场景
+                        确认
                     </el-button>
 
                     <!-- <el-button type="primary" @click="innerVisible = true;">
