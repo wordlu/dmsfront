@@ -62,16 +62,22 @@
       <div class="btns">
         <el-popover :visible="visible" placement="top" :width="224">
           <div class="btns-popover">
-            <div class="popover-export-btn" @click="OpenDrive_click">
+            
+            <div class="popover-export-btn" @click="OpenX_click">
+              <div>OpenX</div>
+              <el-icon style="width: 24px; height: 24px;"><Download /></el-icon>
+            </div>
+            <!-- <div class="popover-export-btn" @click="OpenDrive_click">
               <div>OpenDrive</div>
               <el-icon style="width: 24px; height: 24px;"><Download /></el-icon>
             </div>
             <div class="popover-export-btn" @click="Openscenario_click">
               <div>Openscenario</div>
               <el-icon style="width: 24px; height: 24px;"><Download /></el-icon>
-            </div>
+            </div> -->
+
             <div class="popover-export-btn" @click="ExportScene_click">
-              <div>导出场景</div>
+              <div>场景数据</div>
               <svg-icon v-if="exportStatus=='running'" icon-class="loading_1" class="loading_1" style="width: 18px; height: 18px;margin-right:4px"/>
               <el-icon v-else style="width: 24px; height: 24px;"><Download /></el-icon>
             </div>
@@ -158,11 +164,15 @@ const filterTagsArray = (tags) => {
   return tagsArr;
 }
 
-const OpenDrive_click = () => {
-  contactMessageBox((err)=>{console.log(err)})
-}
+// const OpenDrive_click = () => {
+//   contactMessageBox((err)=>{console.log(err)})
+// }
 
-const Openscenario_click = () => {
+// const Openscenario_click = () => {
+//   contactMessageBox((err)=>{console.log(err)})
+// }
+const OpenX_click = () => {
+  
   contactMessageBox((err)=>{console.log(err)})
 }
 
