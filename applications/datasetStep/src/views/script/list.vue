@@ -166,7 +166,7 @@ export default {
   }
   .iframe-area{
     width: 100%;
-    height: calc(100vh - 320px);
+    height: calc(100vh - 250px);
   }
 
   

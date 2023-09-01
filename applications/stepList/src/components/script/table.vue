@@ -13,7 +13,7 @@
       :key="subStep"
       :data="tableData"
       stripe
-      style="width: 100%;height: calc(100% - 0px);overflow: auto;">
+      style="width: 100%;height: calc(100% - 80px);overflow: auto;">
 
       <el-table-column
         prop="id"
@@ -137,8 +137,8 @@ export default {
       currentPage:0,
       total:0,
       params:{
-        'page[offset]': 0,
-        'page[limit]': 10,
+        'offset': 0,
+        'limit': 10,
       },
       showDetailsDialog: false,
       DetailsDialogData: [],
@@ -317,12 +317,12 @@ export default {
     },
 
     handleSizeChange(val) {
-      console.log(`每页 ${val} 条`);
+      this.params.limit = val
+      this.getList(this.activeIndex)
     },
     handleCurrentChange(val) {
       this.params.offset = this.params.limit * (val - 1)
-      console.log(`当前页: ${val}`);
-      this.getList()
+      this.getList(this.activeIndex)
     },
     handleMessage (event) {
       const cmd = event.data.cmd ? event.data.cmd : ''
