@@ -90,7 +90,7 @@ export default {
         cmd: '请求QT回调',
         result: {
           ...data, 
-          qtData
+          qtData: JSON.parse(qtData)
         }
       }, '*')
     },
