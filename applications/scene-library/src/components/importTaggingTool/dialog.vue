@@ -47,7 +47,7 @@
 
                 <!-- 导入显示列表 -->
                 <div class="table_list">
-                    <el-table :data="fileData" stripe width="100%" :locale="zhCn">
+                    <el-table :data="fileData" stripe width="100%">
                         <el-table-column   label="icon">
                             <template #default="scope">
                                 <div class="scene-name">
@@ -211,16 +211,6 @@
     import dataSetTable from '@/components/scenelib/table2.vue'
     import jsCookie from 'js-cookie'
 
-    // import { computed, ref } from 'vue'
-    import zhCn from 'element-plus/dist/locale/zh-cn.mjs'
-    import en from 'element-plus/dist/locale/en.mjs'
-
-    // const language = ref('zh-cn')
-    // const locale = computed(() => (language.value === 'zh-cn' ? zhCn : en))
-
-    // const toggle = () => {
-    // language.value = language.value === 'zh-cn' ? 'en' : 'zh-cn'
-    // }
     const { proxy } = getCurrentInstance()
     const search = ref({
     input:null,
@@ -466,8 +456,8 @@ export default {
                     "project": item.iconsall?.project,
                     "starttime":this.timeInNanoseconds(item.startTime),  
                     "endtime":this.timeInNanoseconds(item.endTime),
-                    "triggertime":this.getDurations(item),
-                    "durations":'10000000000',
+                    "triggertime":item.nanoseconds,
+                    "durations":this.getDurations(item),
                     "tag": item.iconsall.id,
                     'videos':this.videos
                 }
@@ -649,8 +639,8 @@ export default {
                 item.nanoseconds = nanoseconds
                 // var timestamp = 1629876543;
 
-                item.startTime = this.timeFormatYMD(timestamp-5000)
-                item.endTime = this.timeFormatYMD(timestamp+5000)
+                item.startTime = this.timeFormatYMD(timestamp)
+                item.endTime = this.timeFormatYMD(timestamp)
 
                 // 现在 timeInNanoseconds 包含了时间戳的纳秒表示
                 const { className, class_item_ID, class_item_en_name, ...rest } = item; // 使用解构来删除 属性
@@ -668,7 +658,7 @@ export default {
         },
         // 持续时间 参数
         getDurations(item){
-            return this.timeInNanoseconds(item.endTime)-this.timeInNanoseconds(item.startTime)
+            return this.timeInNanoseconds(item.endTime) - this.timeInNanoseconds(item.startTime)
         },
         // json处理
         handleFileChange(event) {
