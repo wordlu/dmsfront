@@ -32,12 +32,14 @@ export default {
       activeName: 'first',
       active: 0,
       steplist: [],
-      // iframeSrc: 'http://localhost:1025/project/stepShowList/',
-      iframeSrc: 'http://cx.dms.ld-base.10.86.14.200.nip.io/project/stepShowList/',
+      iframeSrc: 'http://localhost:1025/project/stepShowList/',
+      // iframeSrc: 'http://cx.dms.ld-base.10.86.14.200.nip.io/project/stepShowList/',
       projectId: '',
       currentStep: {},
       url: '',
-      dialogVisible: false
+      dialogVisible: false,
+      currentStepData: {},
+      datasetPrefix: ''
     }
   },
   created() {
@@ -45,27 +47,42 @@ export default {
     this.getSteps()
   },
   mounted(){
-    document.domain='10.86.14.200.nip.io'
-    // document.domain='localhost'
+    // document.domain='10.86.14.200.nip.io'
+    document.domain='localhost'
     window.addEventListener('message', this.handleMessage);
     this.iframeWin = this.$refs.iframe.contentWindow;
   },
   methods:{
     handleMessage (event) {
      const cmd = event.data.cmd ? event.data.cmd : ''
-     let data = event.data.result ? event.data.result : {}
-     const qtData ={
-      path: '/label_data/task_output/label_step1_prepair__2023-08-25__11:32:18__TFCBwgTPPv5LjWwCt2ja8i/split_bag/LIDAR_LJ19537_20230421_013555_G320-PDX-007-002-231_000079-000082_syn_Ground_1682042574626886-1682042587612386.bag',
-      "frames":200,
-      "boxes": 100
+     const data = event.data.result ? event.data.result : {}
+     this.currentStepData = data
+     const rowData = data['row'] ? data['row']['attributes'] : null
+     this.datasetPrefix = ''
+     if (rowData) {
+      this.datasetPrefix = rowData['current']['dataset']['prefix']
      }
-    //  name && this.submitTask()
-     cmd === '请求QT' && this.submitTaskStep(data, qtData)
+    //  const qtData ={
+    //   path: this.datasetPrefix,
+    //   "frames":200,
+    //   "boxes": 100
+    //  }
+     cmd === '请求QT' && this.submitTask(this.currentStepData)
+    //  cmd === '请求QT' && this.submitTaskStep(data, qtData)
     },
-    submitTask() {
-      qtwebMsg.sendMsg('ctx_alfred_test',"{path: 'abc/'}", (data) => this.submitTaskStep(data))
+    submitTask(data) {
+      let cat = ''
+      const rowData = data['row'] ? data['row']['attributes'] : null
+      if (rowData) {
+        cat = rowData['current']['cat']
+      }
+      let methods = 'ctx_check'
+      if (cat === '标注') methods = 'ctx_label'
+      const params = {path: 'D:/Downloads/FM29_HS_C682616_20230223_105057_NA_RFLDR_000120-000131_ALT_OD_LDE_OD_MERGE_OPP_LDE.bag'}
+      qtwebMsg.sendMsg(methods,JSON.stringify(params), (qtData) => this.submitTaskStep(this.currentStepData, qtData))
     },
     submitTaskStep(data, qtData) {
+      console.error('qtData', qtData)
       this.iframeWin.postMessage({
         cmd: '请求QT回调',
         result: {
