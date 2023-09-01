@@ -3,10 +3,13 @@
     <div class="dataInfo">
       <div class="dataName">
         <el-tooltip class="item"  :key="index" effect="dark" :content="filterTags(sceneInfo.tag) ? filterTags(sceneInfo.tag).name : '--'" placement="top">
-          <img 
-            class="tag-icon scene-name-tag-icon"
-            :src="`/${filterTags(sceneInfo.tag).pattern}`" 
-            alt="">
+          <span v-if="filterTags(sceneInfo.tag)?.sub =='custom'">
+              <div class="tagclass" :style="{background:filterTags(sceneInfo.tag)?.color }">{{ filterTags(sceneInfo.tag).name }}</div>
+          </span>
+            <img v-else
+              class="tag-icon scene-name-tag-icon"
+              :src="`/${filterTags(sceneInfo.tag)?.pattern}`" 
+              alt="">
         </el-tooltip>
         <span>{{ filterTags(sceneInfo.tag) ? filterTags(sceneInfo.tag).name : '--' }}</span>
       </div>
@@ -135,10 +138,17 @@ const props = defineProps({
 
 const filterTags = (tag) => {
   let iconsall = props.iconsall
+  console.log(iconsall,'iconsall');
   for(let j=0;j<iconsall.length;j++){
-    if(iconsall[j].id == tag){
+
+    if(iconsall[j].id == tag){  
+      console.log(iconsall[j],'iconsall','命中');
+
       return iconsall[j]
+    }else{
+      console.log(iconsall[j].name,tag,'对比');
     }
+
   }
 }
 
@@ -559,6 +569,22 @@ function clearTime(){
     }
   }
 }
-
+.tagclass{
+    min-width: 40px;
+    height: 40px;
+    min-height: 40px;
+    line-height: 40px;
+    border-radius: 5px;
+    min-width: 32px;
+    height: 100%;
+    display: flex;
+    padding-left: 4px;
+    padding-right: 4px;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 500;
+    color: #ffffff;
+}
 
 </style>
