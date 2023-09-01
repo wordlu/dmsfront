@@ -101,6 +101,7 @@
               <template #dropdown>
                 <el-dropdown-menu>
                   <el-dropdown-item  @click="toDataInfo(scope.row)" icon="el-icon-more">数据详情</el-dropdown-item>
+                  <el-dropdown-item v-if="scope.row.datades?.map_path"  @click="trackOfTravel(scope.row)" icon="el-icon-more">行驶轨迹</el-dropdown-item>
                   <!-- <el-dropdown-item  :icon="MoreFilled">场景详情</el-dropdown-item> -->
                   <!-- <el-dropdown-item :icon="MoreFilled">数据详情</el-dropdown-item> -->
                   <!-- <el-dropdown-item command="编辑" :icon="MoreFilled">在线查看</el-dropdown-item> -->
@@ -251,7 +252,12 @@ export default {
     toDataInfo(row){
       console.log(row,'toDataInfo')
       this.$emit('showDetail', row)
-
+    },
+    trackOfTravel(row){
+      console.log(row,row.datades.map_path,'行驶轨迹');
+      const url = row.datades?.map_path; // 将URL替换为你想要打开的网页链接
+      const newTab = window.open(url, '_blank');
+      newTab.focus(); // 可选：将焦点切换到新标签页
     },
     getTaskContent(data, type) {
       if (data) {
