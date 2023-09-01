@@ -97,7 +97,6 @@
         </template>
       </el-table-column>
     </el-table>
-
     <div class="paging">
       <el-pagination
         @size-change="handleSizeChange"
@@ -108,6 +107,11 @@
         :total="total">
       </el-pagination>
     </div>
+    <el-dialog title="详细信息" :visible.sync="showDetailsDialog">
+      <el-table border :data="DetailsDialogData" class="show-detail-table">
+        <el-table-column v-for="(item,index) in tableHead" :key="item+index" :label="item" :property="item"></el-table-column>
+      </el-table>
+    </el-dialog>
   </div>
 </template>
 <script>
@@ -136,7 +140,9 @@ export default {
         'page[offset]': 0,
         'page[limit]': 10,
       },
-
+      showDetailsDialog: false,
+      DetailsDialogData: [],
+      tableHead: []
     }
   },
   watch:{
@@ -359,7 +365,13 @@ export default {
             type: command
           }
         }, '*');
-      } 
+      } else if (command === '查看详情') {
+        this.showDetailsDialog = true
+        this.DetailsDialogData = row.attributes.current.collection.params.data
+        if (this.DetailsDialogData[0]) {
+          this.tableHead = Object.keys(this.DetailsDialogData[0])
+        }
+      }
     },
   },
 }
@@ -371,6 +383,11 @@ export default {
   padding-top: 15px;
   .el-table__header-wrapper{
     display: none;
+  }
+  .show-detail-table {
+    .el-table__header-wrapper{
+      display: flex;
+    }
   }
   .paging{
     display: flex;

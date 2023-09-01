@@ -57,11 +57,11 @@ export default {
      const cmd = event.data.cmd ? event.data.cmd : ''
      const data = event.data.result ? event.data.result : {}
      this.currentStepData = data
-     const rowData = data['row'] ? data['row']['attributes'] : null
-     this.datasetPrefix = ''
-     if (rowData) {
-      this.datasetPrefix = rowData['current']['dataset']['prefix']
-     }
+    //  const rowData = data['row'] ? data['row']['attributes'] : null
+    //  this.datasetPrefix = ''
+    //  if (rowData) {
+    //   this.datasetPrefix = rowData['current']['dataset']['prefix']
+    //  }
     //  const qtData ={
     //   path: this.datasetPrefix,
     //   "frames":200,
@@ -72,14 +72,17 @@ export default {
     },
     submitTask(data) {
       let cat = ''
+      let datasetPrefix = ''
+      let methods = 'ctx_check'
+
       const rowData = data['row'] ? data['row']['attributes'] : null
       if (rowData) {
         cat = rowData['current']['cat']
+        datasetPrefix = rowData['current']['dataset']['prefix']
       }
-      let methods = 'ctx_check'
       if (cat === '标注') methods = 'ctx_label'
-      const params = {path: 'D:/Downloads/FM29_HS_C682616_20230223_105057_NA_RFLDR_000120-000131_ALT_OD_LDE_OD_MERGE_OPP_LDE.bag'}
-      qtwebMsg.sendMsg(methods,JSON.stringify(params), (qtData) => this.submitTaskStep(this.currentStepData, qtData))
+      const params = {path: datasetPrefix}
+      qtwebMsg.sendMsg(methods, JSON.stringify(params), (qtData) => this.submitTaskStep(this.currentStepData, qtData))
     },
     submitTaskStep(data, qtData) {
       console.error('qtData', qtData)
