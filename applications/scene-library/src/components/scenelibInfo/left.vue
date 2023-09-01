@@ -62,20 +62,11 @@
       <div class="btns">
         <el-popover :visible="visible" placement="top" :width="224">
           <div class="btns-popover">
-            
-            <div class="popover-export-btn" @click="OpenX_click">
-              <div>OpenX</div>
-              <el-icon style="width: 24px; height: 24px;"><Download /></el-icon>
+            <div class="popover-export-btn" @click="Openx_click">
+              <div>导出Openx</div>
+              <svg-icon v-if="isExportOpenxIng" icon-class="loading_1" class="loading_1" style="width: 18px; height: 18px;margin-right:4px"/>
+              <el-icon v-else style="width: 24px; height: 24px;"><Download /></el-icon>
             </div>
-            <!-- <div class="popover-export-btn" @click="OpenDrive_click">
-              <div>OpenDrive</div>
-              <el-icon style="width: 24px; height: 24px;"><Download /></el-icon>
-            </div>
-            <div class="popover-export-btn" @click="Openscenario_click">
-              <div>Openscenario</div>
-              <el-icon style="width: 24px; height: 24px;"><Download /></el-icon>
-            </div> -->
-
             <div class="popover-export-btn" @click="ExportScene_click">
               <div>场景数据</div>
               <svg-icon v-if="exportStatus=='running'" icon-class="loading_1" class="loading_1" style="width: 18px; height: 18px;margin-right:4px"/>
@@ -103,7 +94,7 @@ import tagsVue from '../tags/tagsNew.vue'
 import d3MosaicChart from "@/components/d3MosaicChart/index.vue"
 import { Download,  } from '@element-plus/icons-vue'
 import { contactMessageBox } from "@/utils/messageBox"
-import { func_get_scenes_export, func_create_scenes_export } from '@/api/scene'
+import { func_get_scenes_export, func_create_scenes_export, func_get_scenes_openx_export } from '@/api/scene'
 
 const dialogTableVisible = ref(false)
 const visible = ref(false)
@@ -164,17 +155,23 @@ const filterTagsArray = (tags) => {
   return tagsArr;
 }
 
-// const OpenDrive_click = () => {
-//   contactMessageBox((err)=>{console.log(err)})
-// }
+const Openx_click = () => {
+  let params = {scene: props.sceneInfo.id}
+  isExportOpenxIng.value = true
+  func_get_scenes_openx_export(params).then(res=>{
+    console.log("func_get_scenes_openx_export", res)
+    downLoadFile(res.data.openx_url)
+    isExportOpenxIng.value = false
+  }).catch(err=>{
+    console.log(err)
+  })
+  
+}
 
 // const Openscenario_click = () => {
 //   contactMessageBox((err)=>{console.log(err)})
 // }
-const OpenX_click = () => {
-  
-  contactMessageBox((err)=>{console.log(err)})
-}
+
 
 const ExportScene_click = () => {
   if(exportStatus.value != 'running'){
@@ -191,6 +188,7 @@ const handleClose = () => {
 const sceneInfo = ref(props.sceneInfo)
 const opentimeLine = ref(false)
 const exportStatus = ref('')
+const isExportOpenxIng = ref(false)
 
 function formatter(thistime, fmt) {
   if (!thistime) return '--'
