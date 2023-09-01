@@ -227,12 +227,9 @@ export default {
               h('i', { style: 'color: teal' }, ''),
             ]),
           })
-          this.$emit('list',res.data.length)
-
-        }else{
-          this.$emit('list',res.data.length)
         }
-        
+        this.$emit('list',res?.data)
+
         this.findAll_result.data = []
         for(let i=0;i<res.data.length;i++){
           if(res.data[i].id){

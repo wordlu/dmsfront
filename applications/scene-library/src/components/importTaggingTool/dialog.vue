@@ -313,6 +313,7 @@ export default {
     },
     data() {
         return {
+            videos:null,
             dialogVisible:false,
             dataset:'',
             upFile:'',//是否可以上传
@@ -430,7 +431,8 @@ export default {
                             "endtime":item.nanoseconds+5000000000,
                             "triggertime":item.nanoseconds,
                             "durations":'10000000000',
-                            "tag": item.iconsall.id
+                            "tag": item.iconsall.id,
+                            'videos':this.videos
                         }
                         console.log(item,index,arr,data,'kan');
                         // return
@@ -462,9 +464,13 @@ export default {
 
             this.dataset = search.input
         },
-        listFun(count){
-            console.log('listFun',count);
-            this.upFile = count
+        listFun(sceneTableData){
+
+            console.log('listFun',sceneTableData);
+            this.upFile = sceneTableData?.length
+            this.videos = sceneTableData[0]?.attributes?.videos;
+
+            
         },
         // noRepeat(arr){
         
