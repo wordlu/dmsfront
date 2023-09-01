@@ -67,8 +67,8 @@
                 <el-dropdown-menu>
                   <el-dropdown-item :command="{label:'场景详情',id:scope.row.id}" :icon="MoreFilled">场景详情</el-dropdown-item>
                   <!-- <el-dropdown-item :icon="MoreFilled">场景详情</el-dropdown-item> -->
-                  <el-dropdown-item command="编辑" :icon="MoreFilled">编辑</el-dropdown-item>
-                  <el-dropdown-item command="删除" :icon="MoreFilled">删除</el-dropdown-item>
+                  <!-- <el-dropdown-item command="编辑" :icon="MoreFilled">编辑</el-dropdown-item>
+                  <el-dropdown-item command="删除" :icon="MoreFilled">删除</el-dropdown-item> -->
                 </el-dropdown-menu>
               </template>
             </el-dropdown>

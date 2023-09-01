@@ -11,7 +11,7 @@
               :src="`/${filterTags(sceneInfo.tag)?.pattern}`" 
               alt="">
         </el-tooltip>
-        <span>{{ filterTags(sceneInfo.tag) ? filterTags(sceneInfo.tag).name : '--' }}</span>
+        <span v-if="filterTags(sceneInfo.tag)?.sub !=='custom'">{{ filterTags(sceneInfo.tag) ? filterTags(sceneInfo.tag).name : '--' }}</span>
       </div>
       <div class="dataTime">
         <svg-icon icon-class="dateTime" class="dateTime" style="width:15px;height:15px"/>
