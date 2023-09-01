@@ -32,8 +32,8 @@
             </span>
             <el-dropdown-menu slot="dropdown">
               <el-dropdown-item command="detail" icon="el-icon-more">算法详情</el-dropdown-item>
-              <el-dropdown-item command="编辑" icon="el-icon-more">编辑</el-dropdown-item>
-              <el-dropdown-item command="删除" icon="el-icon-more">删除</el-dropdown-item>
+              <!-- <el-dropdown-item command="编辑" icon="el-icon-more">编辑</el-dropdown-item> -->
+              <!-- <el-dropdown-item command="删除" icon="el-icon-more">删除</el-dropdown-item> -->
             </el-dropdown-menu>
           </el-dropdown>
         </template>
