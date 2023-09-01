@@ -255,20 +255,7 @@ function func_scene_export() {
 }
 
 function downLoadFile (url){
-  let fileName = url.slice(url.lastIndexOf('/') + 1); // 这里是通过从后端获取到的 url  地址中截出来原本的文件名
-  fetch(url)
-    .then((res) => res.blob())
-    .then((blob) => {
-      const link = document.createElement('a');
-      link.href = URL.createObjectURL(blob);
-      // 下载文件的名称及文件类型后缀
-      link.download = fileName;
-      document.body.appendChild(link);
-      link.click();
-      //在资源下载完成后 清除 占用的缓存资源
-      window.URL.revokeObjectURL(link.href);
-      document.body.removeChild(link);
-    });
+  window.open(url)
 }
 
 function getListRefresh() {
