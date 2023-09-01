@@ -4,9 +4,7 @@
     <el-button text @click="importTAGJson();clearInput()">
         导入场景
     </el-button>
-        <el-dialog v-model="dialogVisible" v-if="dialogVisible" title="添加场景" width="80%" height="80%" :before-close="open" append-to-body destroy-on-close>
-            <!-- <div @click="submitS">上传</div> -->
-            
+        <el-dialog v-model="dialogVisible" v-if="dialogVisible" title="添加场景" width="80%" height="80%" :before-close="open" append-to-body destroy-on-close> 
             <template #default>
                 <!-- 显示内容 -->
             <div  v-if="dialogVisible">
@@ -49,7 +47,7 @@
 
                 <!-- 导入显示列表 -->
                 <div class="table_list">
-                    <el-table :data="fileData" stripe width="100%">
+                    <el-table :data="fileData" stripe width="100%" :locale="zhCn">
                         <el-table-column   label="icon">
                             <template #default="scope">
                                 <div class="scene-name">
@@ -82,9 +80,36 @@
                         </el-table-column>
                         <el-table-column   prop="trigger_time" label="UTC触发时间">
                         </el-table-column>
-                        <el-table-column   prop="startTime" label="开始时间">
+                        <el-table-column    label="开始时间">
+                            <template #default="scope">
+                                <span>
+                                    <!-- <input type="text" v-model="scope.row.startTime"> -->
+                                    <el-date-picker
+                                        v-model="scope.row.startTime"
+                                        type="datetime"
+                                        placeholder="输入时间"
+                                        timezone="Asia/Shanghai"
+                                        size="small"
+                                    />
+                                    <!-- {{scope.row.startTime}} -->
+                                </span>
+                            </template>
                         </el-table-column>
                         <el-table-column   prop="endTime" label="结束时间">
+                            <template #default="scope">
+                                <span>
+                                    <!-- <input type="text" v-model="scope.row.endTime"> -->
+                                    <el-date-picker
+                                        v-model="scope.row.endTime"
+                                        type="datetime"
+                                        placeholder="输入时间"
+                                        timezone="Asia/Shanghai"
+                                        
+                                        size="small"
+                                    />
+                                    <!-- {{scope.row.startTime}} -->
+                                </span>
+                            </template>
                         </el-table-column>
                         <el-table-column
                             fixed="right"
@@ -186,9 +211,16 @@
     import dataSetTable from '@/components/scenelib/table2.vue'
     import jsCookie from 'js-cookie'
 
+    // import { computed, ref } from 'vue'
+    import zhCn from 'element-plus/dist/locale/zh-cn.mjs'
+    import en from 'element-plus/dist/locale/en.mjs'
 
+    // const language = ref('zh-cn')
+    // const locale = computed(() => (language.value === 'zh-cn' ? zhCn : en))
 
-
+    // const toggle = () => {
+    // language.value = language.value === 'zh-cn' ? 'en' : 'zh-cn'
+    // }
     const { proxy } = getCurrentInstance()
     const search = ref({
     input:null,
@@ -313,6 +345,17 @@ export default {
     },
     data() {
         return {
+            // selectedDateTime: null,
+            // pickerOptions: {
+            //     shortcuts: [
+            //     {
+            //         text: '现在',
+            //         onClick: () => {
+            //         this.selectedDateTime = new Date();
+            //         }
+            //     }
+            //     ]
+            // },
             videos:null,
             dialogVisible:false,
             dataset:'',
@@ -358,32 +401,32 @@ export default {
     },
 
     methods: {
-            callChildFunction() {
-          // 获取子组件引用
-          const childRef = this.$refs.childRef;
-              // 调用子组件内部的函数
-          if (childRef) {
-            childRef.getIcons();
-          }
+        callChildFunction() {
+            // 获取子组件引用
+            const childRef = this.$refs.childRef;
+                // 调用子组件内部的函数
+            if (childRef) {
+                childRef.getIcons();
+            }
         },
         open() {
-        this.$confirm('是否关闭?', '提示', {
-          confirmButtonText: '确定',
-          cancelButtonText: '取消',
-          type: 'warning'
-        }).then(() => {
-        //   this.$message({
-        //     type: 'success',
-        //     message: '删除成功!'
-        //   });
-        this.dialogVisible = false
-        }).catch(() => {
-        //   this.$message({
-        //     type: 'info',
-        //     message: '已取消删除'
-        //   });          
-        });
-      },
+            this.$confirm('是否关闭?', '提示', {
+                confirmButtonText: '确定',
+                cancelButtonText: '取消',
+                type: 'warning'
+            }).then(() => {
+                //   this.$message({
+                //     type: 'success',
+                //     message: '删除成功!'
+                //   });
+            this.dialogVisible = false
+            }).catch(() => {
+                //   this.$message({
+                //     type: 'info',
+                //     message: '已取消删除'
+                //   });          
+            });
+        },
         importTAGJson(){
             this.fileData = []
             this.dialogVisible = true
@@ -395,13 +438,9 @@ export default {
         addS(){
             let isReadly = true
 
-           let d =this.fileData.map((item,index,arr)=>{
+            let d =this.fileData.map((item,index,arr)=>{
                         item.iconsall = this.filterTags(item.class_item_name)
                         item.dataset =  this.dataset
-
-
-
-
                         if (!item.iconsall?.id) {
                             isReadly = false
                             console.log('存在没有标签的',item.iconsall?.id);
@@ -409,8 +448,6 @@ export default {
                         }else{
                             console.log('标签的',item.iconsall?.id);
                         }
-                        
-
             })
 
             if (!isReadly) {
@@ -422,28 +459,27 @@ export default {
                 return
             }
             this.fileData.map((item,index,arr)=>{
-                        item.iconsall = this.filterTags(item.class_item_name)
-                        // item.dataset =  this.dataset
-                        let data={
-                            "dataset": this.dataset,        
-                            "project": item.iconsall?.project,
-                            "starttime":item.nanoseconds-5000000000,  
-                            "endtime":item.nanoseconds+5000000000,
-                            "triggertime":item.nanoseconds,
-                            "durations":'10000000000',
-                            "tag": item.iconsall.id,
-                            'videos':this.videos
-                        }
-                        console.log(item,index,arr,data,'kan');
-                        // return
-                        this.$api['addItem']('scenes',data).then(res=>{
-                            // this.$message({
-                            // message: `${item.class_item_name}场景创建成功`,
-                            // type: 'success'
-                            // });
-                        })
-                        //代码
-                        // return item ;
+                item.iconsall = this.filterTags(item.class_item_name)
+                // item.dataset =  this.dataset
+                let data={
+                    "dataset": this.dataset,        
+                    "project": item.iconsall?.project,
+                    "starttime":this.timeInNanoseconds(item.startTime),  
+                    "endtime":this.timeInNanoseconds(item.endTime),
+                    "triggertime":this.getDurations(item),
+                    "durations":'10000000000',
+                    "tag": item.iconsall.id,
+                    'videos':this.videos
+                }
+                console.log(item,index,arr,data,'kan');
+                console.log(data,'kan');
+                // return
+                this.$api['addItem']('scenes',data).then(res=>{
+                    // this.$message({
+                    // message: `${item.class_item_name}场景创建成功`,
+                    // type: 'success'
+                    // });
+                })
 
             })
             this.$message({
@@ -452,11 +488,6 @@ export default {
             });
             this.dialogVisible = false
             this.fileData = []
-
-
-
-            
-            
         },
         
         getDataSit(search){
@@ -472,14 +503,6 @@ export default {
 
             
         },
-        // noRepeat(arr){
-        
-        // var newArr = [...new Set(arr)]; //利用了Set结构不能接收重复数据的特点
-
-        // return newArr
-
-        // },
-
         handleDelete(index,data){
             console.log(index,data,'删除');
             this.fileData.splice(index,1)
@@ -487,36 +510,29 @@ export default {
         },
         // add
         submitForm(formName) {
-        this.$refs[formName].validate((valid) => {
-            if (valid) {
-            console.log(this.ruleForm)
-            this.$api['addItem']('tags',this.ruleForm).then(res=>{
-                this.$emit('setAddTagsInnerVisible')
-                this.$message({
-                message: `标签 ${this.ruleForm.name} 创建成功`,
-                type: 'success'
-                });
-                this.resetForm('ruleForm')
-                this.innerVisible = false
+            this.$refs[formName].validate((valid) => {
+                if (valid) {
+                console.log(this.ruleForm)
+                this.$api['addItem']('tags',this.ruleForm).then(res=>{
+                    this.$emit('setAddTagsInnerVisible')
+                    this.$message({
+                    message: `标签 ${this.ruleForm.name} 创建成功`,
+                    type: 'success'
+                    });
+                    this.resetForm('ruleForm')
+                    this.innerVisible = false
 
-                this.callChildFunction()//刷新tag
-            })
-            } else {
-            console.log('error submit!!');
-            return false;
-            }
-        });
+                    this.callChildFunction()//刷新tag
+                })
+                } else {
+                console.log('error submit!!');
+                return false;
+                }
+            });
         },
         resetForm(formName) {
         this.$refs[formName].resetFields();
         },
-        // handleClose(done) {
-        // this.$confirm('确认关闭？')
-        //     .then(_ => {
-        //     this.$emit('setAddTagsInnerVisible')
-        //     })
-        //     .catch(_ => {});
-        // },
         getIcons(){
         // console.log("~~~~~~"+this.iconName)
         this.$api['findAll']('tags',{project:this.$route.params.id, category: this.ruleForm.category, name: this.ruleForm.category}).then(res=>{
@@ -532,31 +548,7 @@ export default {
             this.tripIcons = res.data
         })
         },
-        // add over
-        submitS(){
-            let data={
-                "dataset": "LDbc81f43c",        
-                "project": "LD4a93a9e8",
-                "starttime":'1675843503220000000',  
-                "endtime":'1675843508220000000',
-                "triggertime":'1675843513220000000',
-                "durations":'10000000000',
-                "tag": "LDee833211",
-            }
-            this.$api['addItem']('scenes',data).then(res=>{
-                this.$message({
-                message: `场景创建成功`,
-                type: 'success'
-                });
-            })
-        },
-        // openAddtagsTrip(){
-        //     console.log('openAddtagsTrip');
-        // // const h = this.$createElement;
-        // this.addTagsInnerVisibleTrip = true
-        // },
         setAllTags(tags) {
-
             const arrayFilterHandler = {
                 get(target, property) {
                     if (property === 'filter') {
@@ -594,10 +586,6 @@ export default {
             if (!tag) {
                 return
             }
-
-            
-            
-            // console.log(tag,'当前tag');
             let iconsall = this.iconsall;
             
             for(let j=0;j<iconsall.length;j++){
@@ -609,26 +597,8 @@ export default {
             }
 
         },
-        // handleClose(done) {
-        //     this.$confirm('确认关闭？')
-        //         .then(_ => {
-        //             done();
-        //         })
-        //         .catch(_ => { });
-        // },
         // 时间格式化
         addLeadingZeros(dateString) {
-            // const parts = dateString.split(/[-T:.Z]/);
-
-            // // 补全月份和日期的前导零
-            // const year = parts[0];
-            // const month = parts[1].length === 1 ? `0${parts[1]}` : parts[1];
-            // const day = parts[2].length === 1 ? `0${parts[2]}` : parts[2];
-            // const timePart = parts[3];
-
-            // // 组合成新的字符串
-            // const formattedDateString = `${year}-${month}-${day}T${timePart}Z`;
-            // return formattedDateString;
             const parts = dateString.split(/[-T:.Z]/);
             const year = parts[0];
             const month = String(parts[1]).padStart(2, '0');
@@ -657,9 +627,9 @@ export default {
                 } else {
                     if (params.Tag_type === 'double' && params.active_Status === 'end') {
 
-    console.log(`Ignore 'Tag_type==double && active_Status=end' params.index:${params.index}`);
-    console.log('不加入');
-    return;
+                        console.log(`Ignore 'Tag_type==double && active_Status=end' params.index:${params.index}`);
+                        console.log('不加入');
+                        return;
                     }
                     console.log('非environment加入');
                     sceneList.push(updateAttr);
@@ -668,15 +638,8 @@ export default {
             });
 
             console.log(`Load taggingTool file end! Total items:${sceneList.length}\n`);
-            // 
+            
             const simplifiedData = sceneList.map(item => {
-
-
-                // const formattedDateString = 
-                // console.log(formattedDateString);
-
-
-
                 item.trigger_time_utc = this.addLeadingZeros(item.trigger_time_utc);
 
                 // const iso8601String = "2023-02-08T08:05:08.220Z";
@@ -684,44 +647,28 @@ export default {
 
                 const nanoseconds = timestamp * 1000000; // 转换为纳秒
                 item.nanoseconds = nanoseconds
-
-                
-
                 // var timestamp = 1629876543;
 
                 item.startTime = this.timeFormatYMD(timestamp-5000)
                 item.endTime = this.timeFormatYMD(timestamp+5000)
 
-                
-
-
-                // dateObject+='' // 此时 dateObject 包含了解析后的日期
-                // dateObject*= 1e6
-
-                // 将日期对象转换为纳秒
-                // const timeInNanoseconds = dateObject.getTime() * 1e6; // 1 秒 = 1e9 纳秒，getTime() 返回毫秒
-                // item.trigger_time_utc = timeInNanoseconds
-
-
                 // 现在 timeInNanoseconds 包含了时间戳的纳秒表示
                 const { className, class_item_ID, class_item_en_name, ...rest } = item; // 使用解构来删除 属性
-
-                let dateObject
-
-                // if ( item.trigger_time_utc) {
-                //     dateObject = new Date();
-                //     // new Date().getTime()
-                // }else{
-                //     alert('没有时间')
-                // }
-                // console.log(item.trigger_time_utc,dateObject);
-
-                // trigger_time
 
                 return rest;
             });
             // 
             return simplifiedData;
+        },
+        // 时间转换纳秒
+        timeInNanoseconds(item){
+            const timestamp = new Date(item).getTime(); // 获取时间戳，单位毫秒
+            const nanoseconds = timestamp * 1000000; // 转换为纳秒
+            return nanoseconds
+        },
+        // 持续时间 参数
+        getDurations(item){
+            return this.timeInNanoseconds(item.endTime)-this.timeInNanoseconds(item.startTime)
         },
         // json处理
         handleFileChange(event) {
@@ -841,7 +788,7 @@ export default {
   }
 }
 
-  .scene-name {
+.scene-name {
     display: flex; 
     align-items: center;
 
