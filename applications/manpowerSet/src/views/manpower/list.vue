@@ -1,7 +1,7 @@
 <template>
   <div id="scriptList">
     <!-- 树 -->
-    <zTreeVue  @child-event="handleChildEvent" :treesOptions="treesOptions" />
+    <zTreeVue  @child-event="handleChildEvent" @reData="reData" :treesOptions="treesOptions" />
     <!-- <button>新增</button> -->
     <div class="table_list">
       <!-- 筛选 -->
@@ -11,6 +11,7 @@
             placeholder="搜索用户名称"
             prefix-icon="el-icon-search"
             clearable
+            size="small"
             v-model="search.name">
           </el-input>
         </div>
@@ -18,16 +19,14 @@
           <el-input style="width: 200px;"
             placeholder="搜索公司名称"
             prefix-icon="el-icon-search"
-
             clearable
+            size="small"
             v-model="search.tenant">
           </el-input>
           <div class="vertical"></div>
         </div>
         <div class="search-input">
-
-
-          <el-select v-model="search.groups" clearable filterable placeholder="搜索用户组">
+          <el-select v-model="search.groups" clearable filterable size="small" placeholder="搜索用户组">
             <el-option
               v-for="item in treesOptions"
               :key="item.id"
@@ -99,7 +98,6 @@ export default {
   },
   watch:{
     dataFromZTREE(newValue, oldValue) {
-      console.log('dataFromZTREE:', newValue);
       this.search.groups = newValue.id
     }
   },
@@ -107,12 +105,12 @@ export default {
     this.getgroups1()
   },
   methods:{
+    reData(){
+      this.getgroups1()
+    },
     getgroups1(){
       this.$labelApi['findAll']('groups',{index:2}).then(res=>{
-  
         this.treesOptions = res.data;
-        
-        console.log(this.treesOptions,'所有二级')
       })
     },
     handleChildEvent(dataFromChild) {

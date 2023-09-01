@@ -1,8 +1,8 @@
 <template>
   <div class="script_table">
     <!-- task -->
-    <div style="text-align: right;position: relative;top:0px" >
-      <el-button type="success" @click="addUser" icon="el-icon-plus" size="mini" circle></el-button>
+    <div class="addUser" >
+      <el-button type="success" @click="addUser" icon="el-icon-plus" size="small">新增用户</el-button>
     </div>
     <!-- 列表 -->
     <el-table 
@@ -10,8 +10,6 @@
       :data="tableData"
       stripe
       style="width: calc(100%-56px);height: calc(100% - 0px);overflow: auto;">
-
-
       <!-- 公司名称 -->
       <el-table-column
         label="taskname" >
@@ -19,7 +17,6 @@
         {{scope.row?.tenant}}
         </template>
       </el-table-column>
-
       <!-- 用户名称 -->
       <el-table-column
         label="用户名称" >
@@ -37,24 +34,9 @@
       <!-- 数据集名称 -->
       <el-table-column >
         <template slot-scope="scope">
-          <!-- {{scope.row.relationships.groups}} -->
-          <span v-for="item2 in (scope.row.relationships.groups?.data?scope.row.relationships.groups?.data:[])">{{groupsMap[item2.id]}} </span>
+          <span v-for="(item2,index) in (scope.row.relationships.groups?.data?scope.row.relationships.groups?.data:[])" :key="index">{{groupsMap[item2.id]}} </span>
         </template>
       </el-table-column>
-
-      <!-- 状态 -->
-      <!-- <el-table-column >
-        <template slot-scope="scope">
-        <span style="color: red;" v-if="scope.row.attributes?.status=='failed'">失败</span>
-        <span style="color: blue;" v-else-if="scope.row.attributes?.status=='running'">进行中</span> 
-        <span style="color: green;" v-else-if="scope.row.attributes?.status=='success'">已通过</span> 
-        <span style="color: yellow;" v-else-if="scope.row.attributes?.status=='queued'">排队中</span>
-        <span v-else >{{scope.row.attributes?.status}}</span>  
-        </template>
-      </el-table-column> -->
-
-
-    
       <el-table-column
         prop="name"
         label="操作"
@@ -65,9 +47,9 @@
               <el-button type="text" size="small" icon="el-icon-more"></el-button>
             </span>
             <el-dropdown-menu slot="dropdown">
-              <el-dropdown-item   command="changePwd" icon="el-icon-more">修改密码</el-dropdown-item>
-              <el-dropdown-item   command="edit" icon="el-icon-more">编辑</el-dropdown-item>
-              <el-dropdown-item   command="del" icon="el-icon-more">删除</el-dropdown-item>
+              <el-dropdown-item  command="changePwd" icon="el-icon-more">修改密码</el-dropdown-item>
+              <el-dropdown-item  command="edit" icon="el-icon-more">编辑</el-dropdown-item>
+              <el-dropdown-item  command="del" icon="el-icon-more">删除</el-dropdown-item>
             </el-dropdown-menu>
           </el-dropdown>
         </template>
@@ -86,7 +68,7 @@
     </div>
     <!-- dialog -->
     <el-dialog title="新建用户" width="500px" :visible.sync="addDialog">
-      <el-input v-model="addData.name" placeholder="姓名"></el-input>
+      <el-input v-model="addData.name" placeholder="姓名" style="margin-bottom: 10px;"></el-input>
       <br>
       <el-input v-model="addData.tenant" placeholder="公司"></el-input>
       <span slot="footer" class="dialog-footer">
@@ -96,41 +78,37 @@
     </el-dialog>
     <!-- 编辑 -->
     <el-dialog title="编辑用户" width="500px" :visible.sync="editDialog">
-      <el-input v-model="editData.name" placeholder="姓名"></el-input>
-      <br>
-      <el-input v-model="editData.tenant" placeholder="公司"></el-input>
-
+      <el-input v-model="editData.name" placeholder="姓名" style="margin-bottom: 10px;"></el-input>
+      <el-input v-model="editData.tenant" placeholder="公司" style="margin-bottom: 10px;"></el-input>
       <el-select v-model="editDataGroups" multiple  placeholder="用户组">
-            <el-option
-              v-for="item in treesOptions"
-              @change="$forceUpdate()"
-              :key="item.id"
-              :label="item.name"
-              :value="item.id">
-            </el-option>
-          </el-select>
+        <el-option
+          v-for="item in treesOptions"
+          @change="$forceUpdate()"
+          :key="item.id"
+          :label="item.name"
+          :value="item.id">
+        </el-option>
+      </el-select>
       <span slot="footer" class="dialog-footer">
         <el-button @click="editDialog = false">取 消</el-button>
         <el-button type="primary" @click="editHandle()">确 定</el-button>
-        
       </span>
     </el-dialog>
+    <changePasswordVue :changePasswordProps="changePasswordProps" v-if="changePasswordProps.dialogVisible" />
   </div>
 </template>
 <script>
-import { label_tasks,label_tasks_user_remove,groups_children } from '@/api/label_dms'
+import { label_tasks_user_remove } from '@/api/label_dms'
 import tags from '@/components/tags/tags.vue'
-import Cookies from 'js-cookie'
+import changePasswordVue from '../manpower/changePassword.vue'
 export default {
   components:{
-    tags
+    tags , changePasswordVue
   },
   props:{
     search:Object,
     iconsall:Array,
-    dataFromZTREE:Object,
-    // treesOptions:Array,
-    // activeIndex:String
+    dataFromZTREE:Object
   },
   data(){
     return{
@@ -146,20 +124,17 @@ export default {
       editData:{
       },
       runArridList:[],//标记已执行的 id列表
-      // activeIndex:'single',
       tableData:[],
       currentPage:0,
       total:0,
       params:{
         offset:0,
-        limit:10,
-        // project:this.$route.params.id
-        // type:'标注'
+        limit:10
       },
-      groupsMap:{
-
-      },
-
+      groupsMap:{},
+      changePasswordProps:{
+        dialogVisible:false
+      }
     }
   },
   watch:{
@@ -306,18 +281,15 @@ export default {
         // })
     },
     addUserhandle(){
-      
-       // alert('添加用户')
-        this.$labelApi['addItem']('users',this.addData).then(res=>{
-        // this.getGroups()
-        this.getList()
-        this.$message({
-            message: '新增用户成功',
-            type: 'success'
-          });
-          this.addDialog= false
-
-      })
+      this.addData
+      this.$labelApi['addItem']('users',this.addData).then(res=>{
+      this.getList()
+      this.$message({
+        message: '新增用户成功',
+        type: 'success'
+      });
+      this.addDialog= false
+    })
     },
     editUserhandle(){
        // alert('添加用户')
@@ -332,8 +304,6 @@ export default {
 
       })
     },
-
-    
     addUser(){
       this.addDialog=true
       this.addData={
@@ -341,11 +311,6 @@ export default {
         tenant:''
       }
     },
-
-    //数组差异检测
-    // arraysEqual(array1, array2) {
-    //   return array1.length === array2.length && array1.every((value, index) => value === array2[index]);
-    // },
     toggleSelection(rows) {
       console.log(rows);
       if (rows) {
@@ -356,7 +321,6 @@ export default {
         this.$refs.multipleTable.clearSelection();
       }
     },
-   
     formatter(thistime, fmt) {
       if (!thistime) return 'null'
       const isUTC = thistime.indexOf('Z') > -1 ? 'UTC' : ''
@@ -380,103 +344,39 @@ export default {
       }
       return fmt
     },
-    // filterTags(tags){
-    //   // console.log(this.iconsall.length,tags,'filterTags');
-    //   if (tags ==undefined) {
-    //     return []
-    //   }
-    //   let tagsArr = []
-    //   let iconsall = this.iconsall;
-    //   for(let i=0;i<tags.length;i++){
-
-    //     for(let j=0;j<iconsall.length;j++){
-    //       if(iconsall[j].id == tags[i]){
-    //         tagsArr.push(iconsall[j])
-    //       }
-    //     }
-    //   }
-    //   return tagsArr;
-    // },
     getListInit(){
       this.params.limit = 10
       this.params.offset = 0
     },
-    getList(task_type){
+    getList(){
       let params={
-        // 'type':'标注'
-        // 'project_id':this.params.project,
         'limit':this.params.limit,        
         'offset':this.params.offset,
-        // 'page[limit]':this.params.limit,        
-        // 'page[offset]':this.params.offset,
-        // '[created][min]':'',
         'filter[name][fuzzy-match]':this.params.name,
         'filter[tenant][fuzzy-match]':this.params.tenant,
         'filter[groups]':this.params.groups,
+        'sort':'-created',
         'include':'groups'//附加组信息
-        // 'task_type':task_type||this.activeIndex,
-        // 'search_text':this.search.input||undefined
       }
-
-      // label_tasks(params)
       this.$labelApi['findAll']('users',params)
-      // this.$api['findAll']('datasets',this.params).then(res=>{
-      // this.$api['findAll']('scripts',this.params)
       .then(res=>{
         let data =  JSON.parse(JSON.stringify(res))
-
-        console.log(res,'func_alt_kpi_tasks');
         this.total = res.meta?.count||res.count
-        console.log(res,'rrr,11111');
-        // res.included.
-
-
-        // const array1 = [
-        //   { id: 1, name: 'Alice' },
-        //   { id: 2, name: 'Bob' },
-        //   { id: 3, name: 'Charlie' }
-        // ];
-
-        // const array2 = [
-        //   { id: 2, age: 30 },
-        //   { id: 3, age: 25 },
-        //   { id: 4, age: 28 }
-        // ];
-
-        // const mergedArray = res.included.map(item1 => {
-        //   const matchingItem = res.data.find(item2 => item2.id === item1.id);
-        //   return matchingItem ? { ...item1, ...matchingItem } : item1;
-        // });
-
-        // console.log(mergedArray,'mergedArray');
-        this.tableData = JSON.parse(JSON.stringify(res.data))
-
+        this.tableData = data.data
         const resultObject = JSON.parse(JSON.stringify(res.included)).reduce((acc, current) => {
-          // console.log(acc, current,'------');
           acc[current.id] = current.name;
           return acc;
         }, {});
-
-        // const resultObject = res.included.reduce((acc, current) => {
-        //   acc[current.id] = current.attributes.name;
-        //   console.log(current,'current');
-        //   return acc;
-        // }, {});
-        
         this.groupsMap = resultObject
-        console.log(resultObject,'resultObject');
-
       }).catch(err=>{
 
       })
     },
-
     handleSizeChange(val) {
       console.log(`每页 ${val} 条`);
     },
     handleCurrentChange(val) {
       this.params.offset = this.params.limit * (val - 1)
-      console.log(`当前页: ${val}`);
       this.getList()
     },
     handleClick(){
@@ -509,39 +409,22 @@ export default {
     handleCommand(command, row) {
       if (command === 'changePwd') {
         //修改密码
-        console.log('修改密码');
+        this.changePasswordProps.row = row
+        this.changePasswordProps.dialogVisible = true
       } else if(command == 'edit'){
         this.editDataGroups = []
         this.editDataGroups = []
         this.editDataGroupsUserId = ''
         // edit
-        console.log('编辑');
-        // this.$labelApi['addItem']('users', {name: "宋佳1修改", tenant: "1快讯信息有限公司修改"}).then(res=>{
-          // this.getGroups()
-          // })
-          this.editDialog = true
-
-          this.editData = row
-          this.editDataGroupsold = [...JSON.parse(JSON.stringify(row.relationships.groups?.data?row.relationships.groups?.data:[])).map(item => item.id)]
-          this.editDataGroups = [...JSON.parse(JSON.stringify(row.relationships.groups?.data?row.relationships.groups?.data:[])).map(item => item.id)]
-          this.editDataGroupsUserId = row.id
-          console.log(row,'edit111');
-        
-
-
+        this.editDialog = true
+        this.editData = row
+        this.editDataGroupsold = [...JSON.parse(JSON.stringify(row.relationships.groups?.data?row.relationships.groups?.data:[])).map(item => item.id)]
+        this.editDataGroups = [...JSON.parse(JSON.stringify(row.relationships.groups?.data?row.relationships.groups?.data:[])).map(item => item.id)]
+        this.editDataGroupsUserId = row.id
       }else if(command == 'del'){
-        // del
-
-        
-        
-        
-
         this.$confirm('此操作将会永久删除用户信息，是否删除？')
         .then(_ => {
-
           label_tasks_user_remove(row)
-          // this.$emit('closeAddDataDom')
-          // this.$labelApi['removeitems']('users',row.id)
           .then(res=>{
             this.getList()
             this.$message({
@@ -549,14 +432,11 @@ export default {
               type: 'success'
             });
           }).catch(err=>{
-            console.log(err);
             this.$message({
               message: '删除用户失败',
               type: 'warning'
             });
           })
-          console.log('删除',row);
-          
         })
         .catch(_ => {});
       }
@@ -569,6 +449,46 @@ export default {
 .script_table{
   height: 100%;
   padding-top: 15px;
+  position: relative;
+  .el-dialog__body{
+    .el-button--primary{
+      color:#FF7900;
+      border-color: #FF7900;
+      background: #ffffff;
+    }
+    .el-button--primary:hover{
+      background-color: rgba($color: #FF7900, $alpha: .1);
+    }
+  }
+  
+  .el-dialog__title{
+    font-family: 'PingFang SC';
+    font-style: normal;
+    font-weight: 600;
+    font-size: 18px;
+    color: #313235;
+  }
+  .el-form-item__label{
+    color: #8D91A5;
+    font-family: 'Noto Sans SC';
+    font-style: normal;
+    font-weight: 600;
+    font-size: 12px;
+  }
+  .dialog-footer{
+    .el-button--primary{
+      background-color:#FF7900;
+      border-color: #FF7900;
+    }
+  }
+  .el-dialog{
+    border-radius: 12px;
+  }
+  .addUser{
+    position: absolute;
+    top:-45px;
+    right: 10px;
+  }
   .el-table__header-wrapper{
     display: none;
   }

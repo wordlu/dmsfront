@@ -57,4 +57,11 @@ export function addUserToGroups(params){
   })
 }
 
-
+//更新用户信息
+export function putUsers(data){
+  return request({
+    url: `/api/ld_user/users/${data.user_id}`,
+    method: 'PUT',
+    data
+  })
+}
