@@ -72,11 +72,12 @@
             <el-radio label="标注"></el-radio>
             <el-radio label="质检"></el-radio>
             <el-radio label="验收"></el-radio>
+            <el-radio label="挑选"></el-radio>
           </el-radio-group>
         </el-form-item>
       </el-form>
       <span slot="footer" class="dialog-footer">
-        <el-button @click="dialogVisible = false">取 消</el-button>
+        <el-button @click="handleClose">取 消</el-button>
         <el-button type="primary" @click="addGroupSubmit">确 定</el-button>
       </span>
     </el-dialog>
@@ -124,7 +125,8 @@ export default {
   },
   methods:{
     handleClose() {
-
+      this.$refs.ruleForm.resetFields()
+      this.dialogVisible = false
     },
     deleteTag(data, group) {
       const groups = data.groups.filter(it => it.id !== group.id)
@@ -239,7 +241,9 @@ export default {
       let maxLevel = 0
       if (this.currentAddGroupData.hierarchies) {
         const levels = this.currentAddGroupData.hierarchies.map(it => it.level ? parseInt(it.level) : 0)
-        maxLevel = Math.max(...levels)
+        if (levels.length > 0) {
+          maxLevel = Math.max(...levels)
+        }
       }
       this.$refs['ruleForm'].validate((valid) => {
         if (valid) {

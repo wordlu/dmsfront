@@ -342,10 +342,11 @@ const actions = {
         domain: ".10.86.14.200.nip.io",
         path: "/",
       }
-      // Cookies.remove('Token',options)
-      // Cookies.remove('refresh_token',options)
-      // Cookies.remove('systemId',options)
-      // Cookies.remove('roles',options)
+      Cookies.remove('Token',options)
+      Cookies.remove('refresh_token',options)
+      Cookies.remove('systemId',options)
+      Cookies.remove('roles',options)
+
       Cookies.remove('Token')
       Cookies.remove('refresh_token')
       Cookies.remove('systemId')
@@ -593,10 +594,11 @@ const actions = {
           domain: ".10.86.14.200.nip.io",
           path: "/",
         }
-        // Cookies.remove('Token',options)
-        // Cookies.remove('refresh_token',options)
-        // Cookies.remove('systemId',options)
-        // Cookies.remove('roles',options)
+        Cookies.remove('Token',options)
+        Cookies.remove('refresh_token',options)
+        Cookies.remove('systemId',options)
+        Cookies.remove('roles',options)
+        
         Cookies.remove('Token')
         Cookies.remove('refresh_token')
         Cookies.remove('systemId')
