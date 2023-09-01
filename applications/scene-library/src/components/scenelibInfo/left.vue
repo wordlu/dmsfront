@@ -63,7 +63,7 @@
         <el-popover :visible="visible" placement="top" :width="224">
           <div class="btns-popover">
             <div class="popover-export-btn" @click="Openx_click">
-              <div>导出Openx</div>
+              <div>Openx</div>
               <svg-icon v-if="isExportOpenxIng" icon-class="loading_1" class="loading_1" style="width: 18px; height: 18px;margin-right:4px"/>
               <el-icon v-else style="width: 24px; height: 24px;"><Download /></el-icon>
             </div>
