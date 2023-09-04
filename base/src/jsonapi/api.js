@@ -6,8 +6,7 @@ import ResultModel from './ResultModel'
 class api extends ResultModel{
   constructor(props){
     super(props);
-    // this.module = props.module
-    console.log(props,'props props props props')
+    this.alias = props.alias
   }
   /**
    * @param { get , post , delete , patch  } 基础查询
@@ -17,7 +16,7 @@ class api extends ResultModel{
   async query(module,params){
     return new Promise(async (resolve,rejecet)=>{
       module = setQuery(module,params)
-      await store.dispatch(`common/get`,module)
+      await store.dispatch(`${this.alias}/get`,module)
       .then(res=>{
         let result = {
           data:res._jv.json.data,
@@ -33,7 +32,7 @@ class api extends ResultModel{
   async findAll(module,params){
     return new Promise(async (resolve,rejecet)=>{
       module = setQuery(module,params)
-      await store.dispatch(`common/get`,module)
+      await store.dispatch(`${this.alias}/get`,module)
       .then(res=>{
         let result = this.setFindAllResult(res);
         resolve(result)
@@ -53,7 +52,7 @@ class api extends ResultModel{
       for(let key in params){
         url[key] = params[key]
       }
-      await store.dispatch(`common/post`,url)
+      await store.dispatch(`${this.alias}/post`,url)
       .then(res=>{
         resolve(res)
       }).catch(error=>{
@@ -64,7 +63,7 @@ class api extends ResultModel{
   //精准查询
   async findItem(module,id,Related){
     return new Promise(async (resolve,rejecet)=>{
-      let option = Related?'common/get':`common/get`
+      let option = Related?`${this.alias}/get`:`${this.alias}/get`
       let RelatedUrl="";
       if(Related){
         for(let i=0;i<Related.length;i++){
@@ -86,7 +85,7 @@ class api extends ResultModel{
    */
   async removeitems(module,params){
     return new Promise(async (resolve,rejecet)=>{
-      await store.dispatch(`common/delete`,[module,{params:params}])
+      await store.dispatch(`${this.alias}/delete`,[module,{params:params}])
       .then(res=>{
         resolve('delete')
       }).catch(error=>{
@@ -106,7 +105,7 @@ class api extends ResultModel{
           id:id
         }
       }
-      await store.dispatch(`dailyReport/delete`,url)
+      await store.dispatch(`${this.alias}/delete`,url)
       .then(res=>{
         resolve('delete')
       }).catch(error=>{
@@ -130,7 +129,7 @@ class api extends ResultModel{
       for(let key in params){
         url[key] = params[key]
       }
-      await store.dispatch(`common/patch`,[url])
+      await store.dispatch(`${this.alias}/patch`,[url])
       .then(res=>{
         resolve(res)
       }).catch(error=>{
@@ -140,7 +139,7 @@ class api extends ResultModel{
   }
   // link 查询
   async link(link){
-    await store.dispatch(`common/get`,link.self)
+    await store.dispatch(`${this.alias}/get`,link.self)
     .then(res=>{
       resolve(res)
     }).catch(error=>{
@@ -151,7 +150,7 @@ class api extends ResultModel{
   async findclient(module,params){
     return new Promise(async (resolve,rejecet)=>{
       module = setQuery(module,params)
-      await store.dispatch(`system/get`,module)
+      await store.dispatch(`${this.alias}/get`,module)
       .then(res=>{
         let result = this.setFindAllResult(res);
         resolve(result)
@@ -163,7 +162,7 @@ class api extends ResultModel{
   // 获取前端配置
   async findConfig(module,id,Related,roles){
     return new Promise(async (resolve,rejecet)=>{
-      let option = Related?'system/get':`system/get`
+      let option = Related?`${this.alias}/get`:`${this.alias}/get`
       let RelatedUrl="";
       if(Related){
         for(let i=0;i<Related.length;i++){
@@ -181,7 +180,7 @@ class api extends ResultModel{
   // 获取对应权限的信息
   async getRolePages(module,ego_roles,update_roles,client_id,Related){
     return new Promise(async (resolve,rejecet)=>{
-      let option = Related?'system/get':`system/get`
+      let option = Related?`${this.alias}/get`:`${this.alias}/get`
       let RelatedUrl="";
       if(Related){
         for(let i=0;i<Related.length;i++){
@@ -207,7 +206,7 @@ class api extends ResultModel{
       for(let key in params){
         url[key] = params[key]
       }
-      await store.dispatch(`system/post`,url)
+      await store.dispatch(`${this.alias}/post`,url)
       .then(res=>{
         resolve(res)
       }).catch(error=>{
@@ -219,7 +218,7 @@ class api extends ResultModel{
   async getComponent(module,params){
     return new Promise(async (resolve,rejecet)=>{
       module = setQuery(module,params)
-      await store.dispatch(`system/get`,module)
+      await store.dispatch(`${this.alias}/get`,module)
       .then(res=>{
         let result = this.setFindAllResult(res);
         resolve(result)
@@ -230,5 +229,5 @@ class api extends ResultModel{
   }
 }
 
-const apiModules = new api();
-export default apiModules;
+// const apiModules = new api();
+export { api };

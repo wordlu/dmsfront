@@ -4,7 +4,7 @@ import router, { resetRouter } from '@/router'
 import Cookies from 'js-cookie'
 import axios from 'axios';
 import jsonApiStore from '@/jsonapi/lib/store'
-import $api from '@/jsonapi/api'
+import { api } from '@/jsonapi/api'
 import $dailyReport from '@/jsonapi/dailyReport'
 import $systemApi from '@/jsonapi/system'
 import $dmsApi from '@/jsonapi/dms'
@@ -473,11 +473,12 @@ const actions = {
           setApps[i].props = new Object();
           setApps[i].props.router = await setMicroRouter(micro_app[i].menu,client.layout[0].layout_name);
 
-          setApps[i].props.api = $api;
-          setApps[i].props.dailyReport = $dailyReport;
-          setApps[i].props.dmsApi = $dmsApi;
-          setApps[i].props.labelApi = $labelApi;
-          setApps[i].props.labelCaApi = $labelCaApi;
+          // 动态生成共享 api
+          jsonApiStore.prefixs.forEach((item,index)=>{
+            setApps[i].props[`${item.api}`] = new api({alias:item.alias})
+          })
+          
+          // setApps[i].props.api = new api({alias:'common'});
           setApps[i].props.pyQt = $pyQt;
 
           setApps[i].props.menuList = state.menuList;
@@ -485,8 +486,10 @@ const actions = {
           setApps[i].props.filter = Vue.prototype.$filter;
           // 增加显示隐藏设置的config
           setApps[i].props.setting = state.communicationInfo; // 显示隐藏相关communicationInfo-》setting
-        }
 
+          console.log(setApps[i].props,'setApps[i].props')
+        }
+        
         for(let i=0;i<setApps.length;i++){
           for(let j=0;j<special.length;j++){
             if(setApps[i].name == special[j].page_code.split('_')[1]){
