@@ -1,6 +1,5 @@
 <template>
   <div id="scriptList">
-    <!-- <el-button>创建任务</el-button> -->
     <div class="header-area">
       <el-steps :active="active" finish-status="wait" process-status="finish" class="step-area">
         <el-step 
@@ -11,86 +10,89 @@
           @click.native="next(index, item)"></el-step>
       </el-steps>
     </div>
-    <!-- <div class="btn-area">
-      <el-button size="mini" @click="dialogVisible = true">创建任务</el-button>
-    </div> -->
-    <iframe 
+    <iframe
+      ref="iframe"
       id="frames"
       frameborder="0"
-      sandbox="allow-forms allow-scripts allow-same-origin allow-popups"
       class="iframe-area"
       :src="url">
     </iframe>
-    <!-- <el-dialog
-      title="创建任务"
-      :visible.sync="dialogVisible"
-      width="80%"
-      :before-close="handleClose">
-      <datasetList :projectId="projectId" ref="datasetList"/>
-      <span slot="footer" class="dialog-footer">
-        <el-button @click="dialogVisible = false">取 消</el-button>
-        <el-button type="primary" @click="createTask">确 定</el-button>
-      </span>
-    </el-dialog> -->
   </div>
 </template>
-
 <script>
 import jsCookie from 'js-cookie'
-// import datasetList from '@/components/datasetList/list.vue'
 import { func_create_label_task } from '@/api/datasetStep';
- 
+import qtwebMsg from '@/utils/pyQt/main'
+
 export default {
   components:{
-    // datasetList,
   },
   data(){
     return{
       activeName: 'first',
       active: 0,
       steplist: [],
-      iframeSrc: 'http://10.86.24.55:1025/project/stepShowList/',
-      // iframeSrc: 'http://cx.dms.ld-base.10.86.14.200.nip.io/project/dataSetList/',
+      iframeSrc: 'http://localhost:1025/project/stepShowList/',
+      // iframeSrc: 'http://cx.dms.ld-base.10.86.14.200.nip.io/project/stepShowList/',
       projectId: '',
       currentStep: {},
       url: '',
-      dialogVisible: false
+      dialogVisible: false,
+      currentStepData: {},
+      datasetPrefix: ''
     }
   },
   created() {
+    qtwebMsg.init()
     this.getSteps()
-
+  },
+  mounted(){
+    // document.domain='10.86.14.200.nip.io'
+    document.domain='localhost'
+    window.addEventListener('message', this.handleMessage);
+    this.iframeWin = this.$refs.iframe.contentWindow;
   },
   methods:{
-    createTask() {
-      
-      const multipleSelection = this.$refs.datasetList.$refs.dataSetTable.multipleSelection
-      if (multipleSelection.length < 1) {
-        this.$message({
-          type: 'warning',
-          message: '请至少选择一条数据'
-        });
-        return
-      }
-      this.createTaskSubmit(multipleSelection)
-      dialogVisible = false
+    handleMessage (event) {
+     const cmd = event.data.cmd ? event.data.cmd : ''
+     const data = event.data.result ? event.data.result : {}
+     this.currentStepData = data
+    //  const rowData = data['row'] ? data['row']['attributes'] : null
+    //  this.datasetPrefix = ''
+    //  if (rowData) {
+    //   this.datasetPrefix = rowData['current']['dataset']['prefix']
+    //  }
+    //  const qtData ={
+    //   path: this.datasetPrefix,
+    //   "frames":200,
+    //   "boxes": 100
+    //  }
+     cmd === '请求QT' && this.submitTask(this.currentStepData)
+    //  cmd === '请求QT' && this.submitTaskStep(data, qtData)
     },
-    createTaskSubmit(data) {
-      func_create_label_task({ 
-        "step_id": this.currentStep.id,
-        "owner": jsCookie.get('account'),
-        "input_dataset": data[0].id
-      }).then(data => {
-        this.$message({
-          type: 'success',
-          message: '创建任务成功'
-        });
-      }).catch(_ => {
-        this.$message({
-          type: 'error',
-          message: '创建任务失败'
-        });
-      })
+    submitTask(data) {
+      let cat = ''
+      let datasetPrefix = ''
+      let methods = 'ctx_check'
+
+      const rowData = data['row'] ? data['row']['attributes'] : null
+      if (rowData) {
+        cat = rowData['current']['cat']
+        datasetPrefix = rowData['current']['dataset']['prefix']
+      }
+      if (cat === '标注') methods = 'ctx_label'
+      const params = {path: datasetPrefix}
+      qtwebMsg.sendMsg(methods, JSON.stringify(params), (qtData) => this.submitTaskStep(this.currentStepData, qtData))
+    },
+    submitTaskStep(data, qtData) {
+      console.error('qtData', qtData)
+      this.iframeWin.postMessage({
+        cmd: '请求QT回调',
+        result: {
+          ...data, 
+          qtData: JSON.parse(qtData)
+        }
+      }, '*')
     },
     next(i, data) {
       this.active = i;
@@ -103,10 +105,8 @@ export default {
     },
     getSteps() {
       this.$labelApi['findAll']('steps', {
-        "include":"hierarchies",
-        // 'filter[project]': jsCookie.get('projectId')
-        // TODO:
-        'filter[project]': 'LD1dbb5044'
+        // "include":"hierarchies",
+        'filter[project]': jsCookie.get('projectId')
       })
       .then(res=>{
         this.steplist = res.data
@@ -153,11 +153,14 @@ export default {
       .el-step {
         cursor: pointer;
       }
+      .el-step__head.is-finish, .el-step__title.is-finish {
+        color: #ff7900;
+      }
     }
   }
   .iframe-area{
     width: 100%;
-    height: calc(100vh - 320px);
+    height: calc(100vh - 250px);
   }
 
   

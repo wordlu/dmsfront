@@ -1,18 +1,19 @@
 <template>
   <div class="script_table">
     <el-menu :default-active="activeIndex" class="el-menu-demo" mode="horizontal" @select="handleSelect">
-      <el-menu-item index="标注">标注</el-menu-item>
-      <el-menu-item index="质检">质检</el-menu-item>
-      <el-menu-item index="审核">审核</el-menu-item>
-      <!-- <el-menu-item index="4">审核</el-menu-item> -->
+      <el-menu-item
+        v-for="(item,i) in subSteps"
+        :key="item.sub_step_name+i"
+        :index="item.sub_step_name">{{ item.sub_step_name }}</el-menu-item>
     </el-menu>
     <!--  -->
     <!-- task -->
     <el-table 
       ref="multipleTable"
+      :key="subStep"
       :data="tableData"
       stripe
-      style="width: 100%;height: calc(100% - 0px);overflow: auto;">
+      style="width: 100%;height: calc(100% - 80px);overflow: auto;">
 
       <el-table-column
         prop="id"
@@ -23,23 +24,23 @@
       </el-table-column>
       <!-- 任务名称 -->
       <el-table-column
+        show-overflow-tooltip
         label="taskname" >
         <template slot-scope="scope">
-        {{scope.row.taskname}}
+        {{getRowData(scope.row, 'taskname')}}
         </template>
       </el-table-column>
       <!-- 时间 -->
       <el-table-column 
         label="时间" width="330px">
         <template slot-scope="scope">
-          <!-- 时间 -->
-          {{ formatter(scope.row.startdate,"yyyy-MM-dd hh:mm:ss") }} - {{ formatter(scope.row.enddate,"yyyy-MM-dd hh:mm:ss") }}
+          {{ formatter(getRowData(scope.row, 'startdate'),"yyyy-MM-dd hh:mm:ss") }} - {{ formatter(getRowData(scope.row, 'enddate'),"yyyy-MM-dd hh:mm:ss") }}
         </template>
       </el-table-column>
       <!-- 数据集名称 -->
-      <el-table-column >
+      <el-table-column show-overflow-tooltip>
         <template slot-scope="scope">
-          数据集名称{{}}
+          {{getRowData(scope.row, 'datasetName')}}
         </template>
       </el-table-column>
      
@@ -48,26 +49,25 @@
         label="标签" align="center">
         <template slot-scope="scope">
           <!-- 标签 -->
-          {{scope.row.ref_input?scope.row.ref_input.name:''}}
-          <tags :icons="filterTags(scope.row.ref_input?.tags)" :hasClear="false"/>
+          <!-- {{scope.row.ref_input?scope.row.ref_input.name:''}} -->
+          <tags :icons="filterTags(getRowData(scope.row, 'dataseTags'))" :hasClear="false"/>
         </template>
       </el-table-column>
       <!-- 数据集地址 -->
-      <el-table-column >
+      <el-table-column show-overflow-tooltip>
         <template slot-scope="scope">
-          数据集地址
-          <!-- <span >{{scope.row.parameters?.single_task_ids.join(', ')}}</span> -->
+          {{getRowData(scope.row, 'datasetPrefix')}}
         </template>
       </el-table-column>
       <!-- 状态 -->
       <el-table-column >
         <template slot-scope="scope">
           <!-- ||'Processing' -->
-        <span style="color: red;" v-if="scope.row.status=='failed'">失败</span>
+        <!-- <span style="color: red;" v-if="scope.row.status=='failed'">失败</span>
         <span style="color: blue;" v-else-if="scope.row.status=='running'">进行中</span> 
         <span style="color: green;" v-else-if="scope.row.status=='success'">已通过</span> 
-        <span style="color: yellow;" v-else-if="scope.row.status=='queued'">排队中</span>
-        <span v-else >{{scope.row.status}}</span>  
+        <span style="color: yellow;" v-else-if="scope.row.status=='queued'">排队中</span> -->
+        {{getRowData(scope.row, 'status')}}
         </template>
       </el-table-column>
 
@@ -83,15 +83,20 @@
               <el-button type="text" size="small" icon="el-icon-more"></el-button>
             </span>
             <el-dropdown-menu slot="dropdown">
-              <el-dropdown-item disabled  command="start" icon="el-icon-more">开始任务</el-dropdown-item>
-              <el-dropdown-item   command="submit" icon="el-icon-more" >提交任务</el-dropdown-item>
-              <el-dropdown-item disabled  command="pause" icon="el-icon-more">跳过任务</el-dropdown-item>
+              <el-dropdown-item  command="开始" icon="el-icon-more" 
+                v-show="showDropdownMenu(scope.row, '开始')">开始任务</el-dropdown-item>
+              <el-dropdown-item  command="完成" icon="el-icon-more" 
+                v-show="showDropdownMenu(scope.row, '完成')">提交任务</el-dropdown-item>
+              <el-dropdown-item  command="跳过" icon="el-icon-more" 
+                v-show="showDropdownMenu(scope.row, '跳过')">跳过任务</el-dropdown-item>
+              <el-dropdown-item  command="打回" icon="el-icon-more"
+                v-show="showDropdownMenu(scope.row, '打回')">退回任务 </el-dropdown-item>
+              <el-dropdown-item  command="查看详情" icon="el-icon-more">查看详情 </el-dropdown-item>
             </el-dropdown-menu>
           </el-dropdown>
         </template>
       </el-table-column>
     </el-table>
-
     <div class="paging">
       <el-pagination
         @size-change="handleSizeChange"
@@ -102,12 +107,18 @@
         :total="total">
       </el-pagination>
     </div>
+    <el-dialog title="详细信息" :visible.sync="showDetailsDialog">
+      <el-table border :data="DetailsDialogData" class="show-detail-table">
+        <el-table-column v-for="(item,index) in tableHead" :key="item+index" :label="item" :property="item"></el-table-column>
+      </el-table>
+    </el-dialog>
   </div>
 </template>
 <script>
-import { label_tasks } from '@/api/label_dms'
+import { func_label_task_transition, func_list_label_task } from '@/api/stepList'
 import tags from '@/components/tags/tags.vue'
-import Cookies from 'js-cookie'
+import jsCookie from 'js-cookie'
+
 export default {
   components:{
     tags
@@ -115,25 +126,23 @@ export default {
   props:{
     search:Object,
     iconsall:Array,
-    // activeIndex:String
   },
   data(){
     return{
-      activeIndex: '标注',
-
+      subSteps: [],
+      subStep: '',
+      activeIndex: '',
       runArridList:[],//标记已执行的 id列表
-      // activeIndex:'single',
       tableData:[],
       currentPage:0,
       total:0,
       params:{
-        offset:0,
-        limit:10,
-        // status:'标注',
-        // project:this.$route.params.id
-        // type:'标注'
+        'offset': 0,
+        'limit': 10,
       },
-
+      showDetailsDialog: false,
+      DetailsDialogData: [],
+      tableHead: []
     }
   },
   watch:{
@@ -157,19 +166,83 @@ export default {
     }
   },
   created(){
-
-    this.getList()
-    
+    this.getSteps()
+    window.addEventListener('message', this.handleMessage);
   },
   methods: {
-    sendMsg(params) {
-        // proxy.$qtwebMsg.sendMsg('ctx_alfred_test',{path: 'abc/'})
-        this.$pyQt.sendMsg('ctx_alfred_test',{path: 'abc/'})
+    getRowData(row, type) {
+      const data = row.attributes ? row.attributes : {}
+      if (type === 'taskname') {
+        return data[type]
+      } else if (type === 'startdate' || type === 'enddate') {
+        return data['current']['collection'][type]
+      } else if (type === 'datasetName') {
+        return data['current']['dataset']['name']
+      } else if (type === 'datasetPrefix') {
+        return data['current']['dataset']['prefix']
+      } else if (type === 'dataseTags') {
+        return data['current']['dataset']['tags']
+      } else if (type === 'status' || type === 'cat') {
+        return data['current'][type]
+      } else if (type === 'assignment') {
+        return data['current']['collection'][type]
+      }
+    },
+    showDropdownMenu(row, type) {
+      const data = row.attributes ? row.attributes : {}
+      const cat = data['current']['cat']
+      const status = data['current']['status']
+      const statusLimit = {
+        '待开始': ['开始', '跳过', '打回'],
+        '待再次开始': ['开始'],
+        '进行中': ['完成', '跳过', '打回'],
+        '已完成': [],
+        '已跳过': [],
+        '已驳回': []
+      }
+      const catLimit = {
+        '挑选': ['完成', '开始', '跳过'],
+        '标注': ['开始', '完成', '跳过'],
+        '质检': ['完成', '开始', '打回'],
+        '验收': ['完成', '开始', '打回'],
+      }
+      const statusShow = statusLimit[status] ? statusLimit[status].includes(type) : false
+      const catShow = catLimit[cat] ? catLimit[cat].includes(type) : false
+      return statusShow && catShow
+    },
+    async getSteps() {
+      const baseProjectId = this.$route.params.id
+      // 获取flowId
+      const flowData = await this.$api['findAll']('flows', {'filter[project]': baseProjectId})
+      const flowId = flowData.data[0] ? flowData.data[0]['id'] : ''
+      // 获取step name
+      flowId && this.$api['findAll']('executions', {
+        'sort': '-startdate',
+        'page[limit]': 1,
+        'filter[flow]': flowId
+      }).then(res=>{
+        const data = res.data[0]
+        if (data) {
+          // 获取任务列表
+          this.getTasks(data)
+        }
+      })
+    },
+    getTasks(data) {
+      const [ firstItem ] = Object.values(data.parameters)
+      const [subSteps] = firstItem.params
+      if (subSteps) {
+        this.subSteps = JSON.parse(subSteps.value)
+        this.activeIndex = this.subSteps[0].sub_step_name
+        if (this.activeIndex) {
+          this.getList(this.activeIndex)
+        }
+      }
     },
     handleSelect(key, keyPath) {
-        // this.params.status = key
         console.log(key, keyPath);
-        this.getList()
+        this.activeIndex = key
+        this.getList(this.activeIndex)
     },
     //数组差异检测
     arraysEqual(array1, array2) {
@@ -187,7 +260,7 @@ export default {
     },
    
     formatter(thistime, fmt) {
-      if (!thistime) return 'null'
+      if (!thistime) return '--'
       const isUTC = thistime.indexOf('Z') > -1 ? 'UTC' : ''
       let $this = new Date(thistime)
       let o = {
@@ -226,108 +299,78 @@ export default {
       }
       return tagsArr;
     },
-    getListInit(){
-      this.params.limit = 10
-      this.params.offset = 0
-    },
     getList(task_type){
-      // let params={
-      //   // 'type':'标注'
-      //   // 'project_id':this.params.project,
-      //   'page[limit]':this.params.limit,
-      //   'page[offset]':this.params.offset,
-      //   // 'fifter[status]':this.activeIndex
-      //   // 'task_type':task_type||this.activeIndex,
-      //   // 'search_text':this.search.input||undefined
-      // }
-
-
-      this.$api['findAll']('labeltasks',this.params)
-    
-      // label_tasks(params)
-      // this.$api['findAll']('tasks',this.params)
-      // this.$api['findAll']('datasets',this.params).then(res=>{
-      // this.$api['findAll']('scripts',this.params)
+      const params = {
+        'page[offset]': this.params.offset,
+        'page[limit]': this.params.limit,
+        'filter[project]': this.$route.params.id,
+        'filter[current.name]': task_type
+      }
+      func_list_label_task(params) 
       .then(res=>{
-        let data =  JSON.parse(JSON.stringify(res))
-        console.log(res,'func_alt_kpi_tasks');
-        this.total = res.count
-        
-        this.tableData = JSON.parse(JSON.stringify(res.data))
+        this.total = res.meta.count
+        this.subStep = task_type
+        this.tableData = [...res.data]
       }).catch(err=>{
-
+        console.log(err)
       })
     },
 
     handleSizeChange(val) {
-      console.log(`每页 ${val} 条`);
+      this.params.limit = val
+      this.getList(this.activeIndex)
     },
     handleCurrentChange(val) {
       this.params.offset = this.params.limit * (val - 1)
-      console.log(`当前页: ${val}`);
-      this.getList()
+      this.getList(this.activeIndex)
     },
-    handleClick(){
-      
+    handleMessage (event) {
+      const cmd = event.data.cmd ? event.data.cmd : ''
+      let data = event.data.result ? event.data.result : {}
+      cmd === '请求QT回调' && this.submitTask(data)
     },
-    byteToTB(e){
-        let byte = e
-        if(byte > 0){
-            let kb = byte / 1024
-            if(kb >= 1024){
-                let mb = kb / 1024
-                if(mb >= 1024){
-                    let gb = mb / 1024
-                    if(gb >= 1024){
-                      let tb = gb / 1024
-                      return tb.toFixed(1) + 'TB'
-                    }else{
-                      return gb = gb.toFixed(1)+'GB'
-                    }
-                }else{
-                  return mb = mb.toFixed(1)+'MB'
-                }
-            }else{
-              return kb = kb.toFixed(1)+'KB'
-            }
-        }else{
-            return '0KB'
-        }
+    submitTask(data) {
+      this.getOpt(data.row, data.type, data.qtData)
+    },
+    getOpt(row, type, qtData) {
+      let paramsData = { 
+        "owner": jsCookie.get('account'),
+        "labeltask_id": row.id,
+        "assignment_id": this.getRowData(row, 'assignment'),
+        "action": type,
+        "params": null
+      }
+      if (type === '完成' || type === '打回')  paramsData.params = qtData
+      func_label_task_transition(paramsData).then(() => {
+        this.$message({
+          type: 'success',
+          message: '操作成功'
+        });
+        this.getList(this.activeIndex)
+      }).catch(_ => {
+        this.$message({
+          type: 'error',
+          message: '操作失败'
+        });
+      })
     },
     handleCommand(command, row) {
-      if (command === 'start') {
-        // let status 
-        // if (row.status =='标注') {
-        //   status = '标注'
-        // }else if (row.status =='质检') {
-        //   status = '质检'
-        // }else if (row.status =='审核') {
-        //   status = '审核'
-        // }
-
-        // this.$labelApi['updateItem']('tasks',row.id,{
-        //   status:status,
-        // }).then(res=>{
-        //   this.getList()
-        // })
-
-      } else if(command == 'submit'){
-        // let status 
-        // if (row.status =='标注') {
-        //   status = '质检'
-        // }else if (row.status =='质检') {
-        //   status = '审核'
-        // }else if (row.status =='审核') {
-        //   status = '标注'
-        // }
-        
-        // this.$labelApi['updateItem']('tasks',row.id,{
-        //   status:status,
-        // }).then(res=>{
-        //   this.getList()
-        // })
-        this.sendMsg()
-        
+      if (command === '跳过' || command === '开始' || command === '挑选') {
+        this.getOpt(row, command)
+      } else if (command === '打回' || command === '完成') {
+        window.parent.postMessage({
+          cmd: "请求QT",
+          result: {
+            row,
+            type: command
+          }
+        }, '*');
+      } else if (command === '查看详情') {
+        this.showDetailsDialog = true
+        this.DetailsDialogData = row.attributes.current.collection.params.data
+        if (this.DetailsDialogData[0]) {
+          this.tableHead = Object.keys(this.DetailsDialogData[0])
+        }
       }
     },
   },
@@ -340,6 +383,11 @@ export default {
   padding-top: 15px;
   .el-table__header-wrapper{
     display: none;
+  }
+  .show-detail-table {
+    .el-table__header-wrapper{
+      display: flex;
+    }
   }
   .paging{
     display: flex;

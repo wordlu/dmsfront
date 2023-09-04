@@ -1,8 +1,8 @@
 import Vue from 'vue'
 import VueRouter from 'vue-router'
 import layout from '../layout'
-import manpowerSet from '../views/script/list'
-import scriptInfo from '../views/script/scriptInfo.vue'
+import manpowerSet from '../views/manpower/list'
+import scriptInfo from '../views/manpower/scriptInfo.vue'
 Vue.use(VueRouter)
 
 const routes = [
@@ -30,7 +30,6 @@ const routes = [
 
 const router = new VueRouter({
   mode: 'history',
-  // base: process.env.BASE_URL,
   routes
 })
 

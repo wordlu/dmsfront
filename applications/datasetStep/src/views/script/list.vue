@@ -1,6 +1,5 @@
 <template>
   <div id="scriptList">
-    <!-- <el-button>创建任务</el-button> -->
     <div class="header-area">
       <el-steps :active="active" finish-status="wait" process-status="finish" class="step-area">
         <el-step 
@@ -12,12 +11,11 @@
       </el-steps>
     </div>
     <div class="btn-area">
-      <el-button size="mini" @click="dialogVisible = true">创建任务</el-button>
+      <el-button size="mini" class="create-task" @click="dialogVisible = true">创建任务</el-button>
     </div>
     <iframe 
       id="frames"
       frameborder="0"
-      sandbox="allow-forms allow-scripts allow-same-origin allow-popups"
       class="iframe-area"
       :src="url">
     </iframe>
@@ -49,8 +47,8 @@ export default {
       activeName: 'first',
       active: 0,
       steplist: [],
-      iframeSrc: 'http://10.86.24.55:1025/project/dataSetList/',
-      // iframeSrc: 'http://cx.dms.ld-base.10.86.14.200.nip.io/project/dataSetList/',
+      // iframeSrc: 'http://localhost:1025/project/dataSetList/',
+      iframeSrc: 'http://cx.dms.ld-base.10.86.14.200.nip.io/project/dataSetList/',
       projectId: '',
       currentStep: {},
       url: '',
@@ -59,7 +57,9 @@ export default {
   },
   created() {
     this.getSteps()
-
+  },
+  mounted(){
+    document.domain='10.86.14.200.nip.io'
   },
   methods:{
     createTask() {
@@ -104,9 +104,7 @@ export default {
     getSteps() {
       this.$labelApi['findAll']('steps', {
         "include":"hierarchies",
-        // 'filter[project]': jsCookie.get('projectId')
-        // TODO:
-        'filter[project]': 'LD1dbb5044'
+        'filter[project]': jsCookie.get('projectId')
       })
       .then(res=>{
         this.steplist = res.data
@@ -139,6 +137,14 @@ export default {
     display: flex;
     justify-content: flex-end;
     padding: 24px;
+
+    .create-task {
+      background: #FF7900;
+      border-color: #FF7900;
+      border-radius: 8px;
+      height: 40px;
+      color: #FFF;
+    }
   }
 
   .header-area {
@@ -153,11 +159,14 @@ export default {
       .el-step {
         cursor: pointer;
       }
+      .el-step__head.is-finish, .el-step__title.is-finish {
+        color: #ff7900;
+      }
     }
   }
   .iframe-area{
     width: 100%;
-    height: calc(100vh - 320px);
+    height: calc(100vh - 250px);
   }
 
   

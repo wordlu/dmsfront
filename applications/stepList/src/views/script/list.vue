@@ -118,6 +118,11 @@ export default {
   components:{
     tagsVue , filterTagsVue , scriptTable
   },
+  mounted() {
+    document.domain='10.86.14.200.nip.io'
+    // document.domain='localhost'
+
+  },
   data(){
     return{
       pickerOptions: {

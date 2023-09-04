@@ -45,7 +45,7 @@
     </div>
     <div class="drag-area">
       <div v-for="(groupsItem,index) in groupList" :key="groupsItem.cat+index" class="drag-area-item">
-        <div class="group-cat">{{ groupsItem.cat }} </div>
+        <div class="group-cat">{{ groupsItem.name }}: </div>
         <div 
           draggable="true"
           @dragover="allowDrop"
@@ -72,11 +72,12 @@
             <el-radio label="标注"></el-radio>
             <el-radio label="质检"></el-radio>
             <el-radio label="验收"></el-radio>
+            <el-radio label="挑选"></el-radio>
           </el-radio-group>
         </el-form-item>
       </el-form>
       <span slot="footer" class="dialog-footer">
-        <el-button @click="dialogVisible = false">取 消</el-button>
+        <el-button @click="handleClose">取 消</el-button>
         <el-button type="primary" @click="addGroupSubmit">确 定</el-button>
       </span>
     </el-dialog>
@@ -89,6 +90,7 @@ import filterTagsVue from '@/components/tags/filterTags.vue'
 import scriptTable from '@/components/script/table.vue'
 import { contactMessageBox } from "@/utils/messageBox"
 import zTreeVue from '@/components/ztree/index.vue'
+import jsCookie from 'js-cookie'
 // import draggable from 'vuedraggable'
 
 export default {
@@ -123,7 +125,8 @@ export default {
   },
   methods:{
     handleClose() {
-
+      this.$refs.ruleForm.resetFields()
+      this.dialogVisible = false
     },
     deleteTag(data, group) {
       const groups = data.groups.filter(it => it.id !== group.id)
@@ -150,7 +153,10 @@ export default {
       console.log(data)
     },
     getSteps() {
-      this.$labelApi['findAll']('steps', {"include":"hierarchies"})
+      this.$labelApi['findAll']('steps', {
+        "include":"hierarchies",
+        'filter[project]': jsCookie.get('projectId')
+      })
       .then(res=>{
         this.steplist = res.data.map(step => {
           const hierarchiesIds = step.relationships.hierarchies.data.map(it => it.id)
@@ -160,18 +166,24 @@ export default {
         })
         this.$labelApi['findAll']('groups').then(res=>{
           if (res.data.length > 0) {
-            const groups = Array.from(new Set(res.data.map(it => it.cat)))
-            //处理拖拽组
-            this.groupList = groups.map(it => {
-              return {
-                cat: it,
-                groups: res.data.filter(item => item.cat === it)
-              }
+            const groupsLevel1 = res.data.filter(it => it.index === 1)
+            this.groupList = groupsLevel1.map(it => {
+              const childs = it.relationships.children.data.map(child => child.id)
+              it.groups = res.data.filter(item => childs.includes(item.id))
+              return it
             })
+            // const groups = Array.from(new Set(res.data.map(it => it.cat)))
+            // //处理拖拽组
+            // this.groupList = groups.map(it => {
+            //   return {
+            //     cat: it,
+            //     groups: res.data.filter(item => item.cat === it)
+            //   }
+            // })
             this.steplist = this.steplist.map(item => {
               item.hierarchies = item.hierarchies.map(it => {
                 const groupIds = it.relationships.groups.data.map(it => it.id)
-                if (groups && groups.length > 0) {
+                if (groupsLevel1 && groupsLevel1.length > 0) {
                   it.groups = res.data.filter(group => groupIds.includes(group.id))
                 }
                 return it
@@ -229,7 +241,9 @@ export default {
       let maxLevel = 0
       if (this.currentAddGroupData.hierarchies) {
         const levels = this.currentAddGroupData.hierarchies.map(it => it.level ? parseInt(it.level) : 0)
-        maxLevel = Math.max(...levels)
+        if (levels.length > 0) {
+          maxLevel = Math.max(...levels)
+        }
       }
       this.$refs['ruleForm'].validate((valid) => {
         if (valid) {
@@ -374,7 +388,7 @@ export default {
     position: absolute;
     height: 200px;
     display: flex;
-    bottom: 0;
+    bottom: 20px;
     padding: 20px;
     border-top: 1px solid #eee;
     flex-direction: column;
