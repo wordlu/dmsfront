@@ -286,7 +286,7 @@ const actions = {
         Cookies.set('refresh_token', data.refresh_token, options)
         Cookies.set('systemId', systemId, options)
         Cookies.set('roles', data.role_ids.join(','), options)
-        
+ 
         Cookies.set('account', data.account)
         Cookies.set('Token', data.token)
         Cookies.set('refresh_token', data.refresh_token)
