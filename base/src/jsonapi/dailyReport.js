@@ -1,6 +1,6 @@
 import store from '@/store'
 import { errors } from './error'
-import { setQuery } from './lib'
+import { setQuery } from './lib.js'
 import ResultModel from './ResultModel'
 
 class api extends ResultModel{
@@ -36,7 +36,6 @@ class api extends ResultModel{
         let result = this.setFindAllResult(res);
         resolve(result)
       }).catch(error=>{
-        console.log(error,'error')
         errors(error)
       })
     })

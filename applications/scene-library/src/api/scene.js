@@ -46,3 +46,20 @@ export function func_get_scenes_export(data) {
     method:'GET'
   })
 }
+
+//获取scene openx导出文件
+export function func_get_scenes_openx_export(data) {
+  let url = '/api/func_scenes_openx'
+  let matrix = Object.entries(data)
+  matrix.forEach((item,index)=>{
+    if(index == 0){
+      url+=`?${item[0]}=${item[1]}`
+    }else{
+      url+=`&${item[0]}=${item[1]}`
+    }
+  })
+  return request({
+    url: url,
+    method:'GET'
+  })
+}

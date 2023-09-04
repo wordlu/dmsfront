@@ -2,17 +2,13 @@ import Vue from 'vue'
 import Vuex from 'vuex'
 import getters from './getters'
 
-// import axios
-import commonAPI from '@/utils/commonAPI'
-import systemAPI from '@/utils/systemAPI'
-import dailyReportApi from '@/utils/dailyReportApi'
-import dmsApi from '@/utils/dmsAPI'
-import labelCaApi from '@/utils/label_ca_dmsAPI'
-import labelApi from '@/utils/label_dmsAPI '
+// import jsonApiConfig
 import { jsonapiModule } from 'jsonapi-vuex'
+import jsonApiConfig from '@/jsonapi/lib/main'
 
 Vue.use(Vuex);
 
+const apis = jsonApiConfig()
 const modulesFiles = require.context('./modules', true, /\.js$/);
 
 let modules = modulesFiles.keys().reduce((modules, modulePath) => {
@@ -27,20 +23,9 @@ const config = {
   preserveJson: true // Keep top-level structure
 }
 
-// common api
-modules.common = jsonapiModule(commonAPI,config);
-// system api
-modules.system = jsonapiModule(systemAPI,config);
-// dailyReport api
-modules.dailyReport = jsonapiModule(dailyReportApi,config);
-// dms api
-modules.dms = jsonapiModule(dmsApi,config);
-
-// label dms
-modules.label = jsonapiModule(labelApi,config);
-
-//label_ca_dms
-modules.labelCa = jsonapiModule(labelCaApi,config);
+for(let i=0;i<apis.requests.length;i++){
+  modules[apis.requests[i].alias] = jsonapiModule(apis.requests[i].request,config) 
+}
 
 const store = new Vuex.Store({
   modules,

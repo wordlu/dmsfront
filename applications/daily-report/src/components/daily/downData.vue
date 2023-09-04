@@ -125,7 +125,6 @@ export default {
     }
   },
   created(){
-    console.log('this.$store.getters.func_reviewers_info ',this.$store.getters.func_reviewers_info );
     if (this.downDataProps.type == 'project') {
       this.project = this.func_reviewers_info.projects[0].projectkey
     }
@@ -172,7 +171,6 @@ export default {
         // 新导出
         func_report_department_export(options).then(res=>{
           this.loading = false
-          console.log(res,'func_report_department_export');
 
           require.ensure([],() => {
             let data = [];

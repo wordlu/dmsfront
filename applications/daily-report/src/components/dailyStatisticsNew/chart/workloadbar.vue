@@ -153,14 +153,12 @@ export default {
       this.setLegend(this.svg,this.d3)
     },
     updateDraw(){
-      
       this.d3.select(".workloadbar").selectAll('*')
       .remove(); 
       this.draw();
-      
     },
     setxAxis(svg,d3,projectsList,rangeX){
-      svg.selectAll('.r-yAxis .tick')
+      svg.selectAll('.r-xAxis .tick')
         .append('line')
         .attr('class', 'row-grid')
         .attr('x1', 0)
@@ -180,6 +178,8 @@ export default {
       for(let i=0;i<idx;i++){
         newArr.push(i)
       }
+
+      // console.log(newArr,'newArr')
 
       for(let i=0;i<idx;i++){
         this.$set(rangeX,i,this.paddings.left + (i * intervalX))
@@ -204,7 +204,6 @@ export default {
           return ''
         }
       });
-
 
 			svg.append('g')
       .attr('class', 'r-xAxis')

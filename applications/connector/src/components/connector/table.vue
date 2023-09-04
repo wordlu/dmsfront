@@ -30,8 +30,8 @@
             </span>
             <el-dropdown-menu slot="dropdown">
               <el-dropdown-item command="detail" @click="toDataInfo(scope.row)" icon="el-icon-more">连接器详情</el-dropdown-item>
-              <el-dropdown-item command="edit" icon="el-icon-more">编辑</el-dropdown-item>
-              <el-dropdown-item command="delete" icon="el-icon-more">删除</el-dropdown-item>
+              <!-- <el-dropdown-item command="edit" icon="el-icon-more">编辑</el-dropdown-item> -->
+              <!-- <el-dropdown-item command="delete" icon="el-icon-more">删除</el-dropdown-item> -->
             </el-dropdown-menu>
           </el-dropdown>
         </template>

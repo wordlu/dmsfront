@@ -3,6 +3,7 @@ import { getToken } from '@/utils/auth'
 import router, { resetRouter } from '@/router'
 import Cookies from 'js-cookie'
 import axios from 'axios';
+import jsonApiStore from '@/jsonapi/lib/store'
 import $api from '@/jsonapi/api'
 import $dailyReport from '@/jsonapi/dailyReport'
 import $systemApi from '@/jsonapi/system'
@@ -147,7 +148,7 @@ const state = {
     },
     {
       name: "preprocessed",
-      entry: "http://localhost:8085/apps/preprocessed/",
+      entry: "http://localhost:9085/apps/preprocessed/",
       container: "#Appmicro",
       activeRule: [],
       props:{}
@@ -313,6 +314,12 @@ const actions = {
         Cookies.set('systemId',systemId,options)
         Cookies.set('account',data.account,options)
         Cookies.set('roles',data.role_ids.join(','),options)
+
+        Cookies.set('Token',data.token)
+        Cookies.set('refresh_token',data.refresh_token)
+        Cookies.set('systemId',systemId)
+        Cookies.set('account',data.account)
+        Cookies.set('roles',data.role_ids.join(','))
         resolve(data)
       }).catch(error => {
         reject(error)
@@ -372,6 +379,13 @@ const actions = {
         Cookies.set('Token', data.token,options)
         Cookies.set('update_time',data.update_time,options)
         Cookies.set('refresh_token', data.refresh_token,options)
+
+        Cookies.set('name',data.name)
+        Cookies.set('creater_id',data.creater_id)
+        //获取token
+        Cookies.set('Token', data.token)
+        Cookies.set('update_time',data.update_time)
+        Cookies.set('refresh_token', data.refresh_token)
         //同步到全局变量
         commit('SET_ROLES', JSON.parse(roles))
         commit('SET_TOKEN', data.token)
@@ -458,6 +472,7 @@ const actions = {
           setApps[i].activeRule = await setRouterPrefix(micro_app[i].menu);
           setApps[i].props = new Object();
           setApps[i].props.router = await setMicroRouter(micro_app[i].menu,client.layout[0].layout_name);
+
           setApps[i].props.api = $api;
           setApps[i].props.dailyReport = $dailyReport;
           setApps[i].props.dmsApi = $dmsApi;

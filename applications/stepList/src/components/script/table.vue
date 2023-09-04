@@ -13,7 +13,7 @@
       :key="subStep"
       :data="tableData"
       stripe
-      style="width: 100%;height: calc(100% - 0px);overflow: auto;">
+      style="width: 100%;height: calc(100% - 80px);overflow: auto;">
 
       <el-table-column
         prop="id"
@@ -97,7 +97,6 @@
         </template>
       </el-table-column>
     </el-table>
-
     <div class="paging">
       <el-pagination
         @size-change="handleSizeChange"
@@ -108,6 +107,11 @@
         :total="total">
       </el-pagination>
     </div>
+    <el-dialog title="详细信息" :visible.sync="showDetailsDialog">
+      <el-table border :data="DetailsDialogData" class="show-detail-table">
+        <el-table-column v-for="(item,index) in tableHead" :key="item+index" :label="item" :property="item"></el-table-column>
+      </el-table>
+    </el-dialog>
   </div>
 </template>
 <script>
@@ -126,16 +130,19 @@ export default {
   data(){
     return{
       subSteps: [],
+      subStep: '',
       activeIndex: '',
       runArridList:[],//标记已执行的 id列表
       tableData:[],
       currentPage:0,
       total:0,
       params:{
-        'page[offset]': 0,
-        'page[limit]': 10,
+        'offset': 0,
+        'limit': 10,
       },
-
+      showDetailsDialog: false,
+      DetailsDialogData: [],
+      tableHead: []
     }
   },
   watch:{
@@ -172,7 +179,6 @@ export default {
       } else if (type === 'datasetName') {
         return data['current']['dataset']['name']
       } else if (type === 'datasetPrefix') {
-        console.log(row.id, data['current']['dataset']['prefix'])
         return data['current']['dataset']['prefix']
       } else if (type === 'dataseTags') {
         return data['current']['dataset']['tags']
@@ -195,7 +201,7 @@ export default {
         '已驳回': []
       }
       const catLimit = {
-        '挑选': ['完成', '开始', '打回'],
+        '挑选': ['完成', '开始', '跳过'],
         '标注': ['开始', '完成', '跳过'],
         '质检': ['完成', '开始', '打回'],
         '验收': ['完成', '开始', '打回'],
@@ -308,12 +314,12 @@ export default {
     },
 
     handleSizeChange(val) {
-      console.log(`每页 ${val} 条`);
+      this.params.limit = val
+      this.getList(this.activeIndex)
     },
     handleCurrentChange(val) {
       this.params.offset = this.params.limit * (val - 1)
-      console.log(`当前页: ${val}`);
-      this.getList()
+      this.getList(this.activeIndex)
     },
     handleMessage (event) {
       const cmd = event.data.cmd ? event.data.cmd : ''
@@ -346,7 +352,7 @@ export default {
       })
     },
     handleCommand(command, row) {
-      if (command === '跳过' || command === '开始') {
+      if (command === '跳过' || command === '开始' || command === '挑选') {
         this.getOpt(row, command)
       } else if (command === '打回' || command === '完成') {
         window.parent.postMessage({
@@ -356,7 +362,13 @@ export default {
             type: command
           }
         }, '*');
-      } 
+      } else if (command === '查看详情') {
+        this.showDetailsDialog = true
+        this.DetailsDialogData = row.attributes.current.collection.params.data
+        if (this.DetailsDialogData[0]) {
+          this.tableHead = Object.keys(this.DetailsDialogData[0])
+        }
+      }
     },
   },
 }
@@ -368,6 +380,11 @@ export default {
   padding-top: 15px;
   .el-table__header-wrapper{
     display: none;
+  }
+  .show-detail-table {
+    .el-table__header-wrapper{
+      display: flex;
+    }
   }
   .paging{
     display: flex;
