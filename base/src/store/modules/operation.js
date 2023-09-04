@@ -313,6 +313,12 @@ const actions = {
         Cookies.set('systemId',systemId,options)
         Cookies.set('account',data.account,options)
         Cookies.set('roles',data.role_ids.join(','),options)
+
+        Cookies.set('Token',data.token)
+        Cookies.set('refresh_token',data.refresh_token)
+        Cookies.set('systemId',systemId)
+        Cookies.set('account',data.account)
+        Cookies.set('roles',data.role_ids.join(','))
         resolve(data)
       }).catch(error => {
         reject(error)
@@ -372,6 +378,13 @@ const actions = {
         Cookies.set('Token', data.token,options)
         Cookies.set('update_time',data.update_time,options)
         Cookies.set('refresh_token', data.refresh_token,options)
+
+        Cookies.set('name',data.name)
+        Cookies.set('creater_id',data.creater_id)
+        //获取token
+        Cookies.set('Token', data.token)
+        Cookies.set('update_time',data.update_time)
+        Cookies.set('refresh_token', data.refresh_token)
         //同步到全局变量
         commit('SET_ROLES', JSON.parse(roles))
         commit('SET_TOKEN', data.token)
