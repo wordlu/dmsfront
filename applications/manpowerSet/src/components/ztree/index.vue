@@ -111,12 +111,12 @@ export default {
           label_tasks_groups_remove(this.selectedNode)
           .then(res=>{
             this.getGroups()
+            this.$emit('reData')
             this.$message({
               message: '删除组成功',
               type: 'success'
             });
           }).catch(err=>{
-            console.log(err);
             this.$message({
               message: '删除用户失败',
               type: 'warning'
@@ -140,6 +140,7 @@ export default {
       }).then(({ value }) => {
         this.$labelApi['updateItem']('groups',this.selectedNode.id,{'name':value}).then(res=>{
           this.getGroups()
+          this.$emit('reData')
         })
       }).catch(() => {
         this.$message({

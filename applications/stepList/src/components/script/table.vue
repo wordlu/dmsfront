@@ -243,7 +243,6 @@ export default {
       return array1.length === array2.length && array1.every((value, index) => value === array2[index]);
     },
     toggleSelection(rows) {
-      console.log(rows);
       if (rows) {
         rows.forEach(row => {
           this.$refs.multipleTable.toggleRowSelection(row);
@@ -252,7 +251,6 @@ export default {
         this.$refs.multipleTable.clearSelection();
       }
     },
-   
     formatter(thistime, fmt) {
       if (!thistime) return '--'
       const isUTC = thistime.indexOf('Z') > -1 ? 'UTC' : ''
@@ -277,7 +275,6 @@ export default {
       return fmt
     },
     filterTags(tags){
-      // console.log(this.iconsall.length,tags,'filterTags');
       if (tags ==undefined) {
         return []
       }

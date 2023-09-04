@@ -27,11 +27,6 @@ export default {
       'menuList'
     ])
   },
-  watch:{
-    activeRouter(newVal,oldVal){
-      console.log(newVal,'newValnewValnewVal')
-    }
-  },
   created(){
     this.defaultActive = this.$route.path
     this.getAllMenu()
@@ -58,11 +53,9 @@ export default {
 #ld-navMenu{
   width: 200px;
   min-height: 400px;
-
   .el-menu-vertical-demo {
     height: 100%;
   }
-  
   .el-menu{
     width: 200px;
   }
