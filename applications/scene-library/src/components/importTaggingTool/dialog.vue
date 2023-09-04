@@ -346,6 +346,7 @@ export default {
     },
     data() {
         return {
+            output:null,
             videos:null,
             dialogVisible:false,
             dataset:'',
@@ -460,7 +461,8 @@ export default {
                     // "triggertime":item.nanoseconds,
                     "durations":this.getDurations(item),
                     "tag": item.iconsall.id,
-                    'videos':this.videos
+                    'videos':this.videos,
+                    'output':this.output,
                 }
                 console.log(item,index,arr,data,'kan');
                 console.log(data,'kan');
@@ -491,6 +493,7 @@ export default {
             console.log('listFun',sceneTableData);
             this.upFile = sceneTableData?.length
             this.videos = sceneTableData[0]?.attributes?.videos;
+            this.output = sceneTableData[0]?.attributes?.output;
 
             
         },
