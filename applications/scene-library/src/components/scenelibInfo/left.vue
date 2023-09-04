@@ -3,12 +3,15 @@
     <div class="dataInfo">
       <div class="dataName">
         <el-tooltip class="item"  :key="index" effect="dark" :content="filterTags(sceneInfo.tag) ? filterTags(sceneInfo.tag).name : '--'" placement="top">
-          <img 
-            class="tag-icon scene-name-tag-icon"
-            :src="`/${filterTags(sceneInfo.tag).pattern}`" 
-            alt="">
+          <span v-if="filterTags(sceneInfo.tag)?.sub =='custom'">
+              <div class="tagclass" :style="{background:filterTags(sceneInfo.tag)?.color }">{{ filterTags(sceneInfo.tag).name }}</div>
+          </span>
+            <img v-else
+              class="tag-icon scene-name-tag-icon"
+              :src="`/${filterTags(sceneInfo.tag)?.pattern}`" 
+              alt="">
         </el-tooltip>
-        <span>{{ filterTags(sceneInfo.tag) ? filterTags(sceneInfo.tag).name : '--' }}</span>
+        <span v-if="filterTags(sceneInfo.tag)?.sub !=='custom'">{{ filterTags(sceneInfo.tag) ? filterTags(sceneInfo.tag).name : '--' }}</span>
       </div>
       <div class="dataTime">
         <svg-icon icon-class="dateTime" class="dateTime" style="width:15px;height:15px"/>
@@ -62,16 +65,13 @@
       <div class="btns">
         <el-popover :visible="visible" placement="top" :width="224">
           <div class="btns-popover">
-            <div class="popover-export-btn" @click="OpenDrive_click">
-              <div>OpenDrive</div>
-              <el-icon style="width: 24px; height: 24px;"><Download /></el-icon>
-            </div>
-            <div class="popover-export-btn" @click="Openscenario_click">
-              <div>Openscenario</div>
-              <el-icon style="width: 24px; height: 24px;"><Download /></el-icon>
+            <div class="popover-export-btn" @click="Openx_click">
+              <div>Openx</div>
+              <svg-icon v-if="isExportOpenxIng" icon-class="loading_1" class="loading_1" style="width: 18px; height: 18px;margin-right:4px"/>
+              <el-icon v-else style="width: 24px; height: 24px;"><Download /></el-icon>
             </div>
             <div class="popover-export-btn" @click="ExportScene_click">
-              <div>导出场景</div>
+              <div>场景数据</div>
               <svg-icon v-if="exportStatus=='running'" icon-class="loading_1" class="loading_1" style="width: 18px; height: 18px;margin-right:4px"/>
               <el-icon v-else style="width: 24px; height: 24px;"><Download /></el-icon>
             </div>
@@ -97,7 +97,7 @@ import tagsVue from '../tags/tagsNew.vue'
 import d3MosaicChart from "@/components/d3MosaicChart/index.vue"
 import { Download,  } from '@element-plus/icons-vue'
 import { contactMessageBox } from "@/utils/messageBox"
-import { func_get_scenes_export, func_create_scenes_export } from '@/api/scene'
+import { func_get_scenes_export, func_create_scenes_export, func_get_scenes_openx_export } from '@/api/scene'
 
 const dialogTableVisible = ref(false)
 const visible = ref(false)
@@ -138,10 +138,17 @@ const props = defineProps({
 
 const filterTags = (tag) => {
   let iconsall = props.iconsall
+  console.log(iconsall,'iconsall');
   for(let j=0;j<iconsall.length;j++){
-    if(iconsall[j].id == tag){
+
+    if(iconsall[j].id == tag){  
+      console.log(iconsall[j],'iconsall','命中');
+
       return iconsall[j]
+    }else{
+      console.log(iconsall[j].name,tag,'对比');
     }
+
   }
 }
 
@@ -158,13 +165,23 @@ const filterTagsArray = (tags) => {
   return tagsArr;
 }
 
-const OpenDrive_click = () => {
-  contactMessageBox((err)=>{console.log(err)})
+const Openx_click = () => {
+  let params = {scene: props.sceneInfo.id}
+  isExportOpenxIng.value = true
+  func_get_scenes_openx_export(params).then(res=>{
+    console.log("func_get_scenes_openx_export", res)
+    downLoadFile(res.data.openx_url)
+    isExportOpenxIng.value = false
+  }).catch(err=>{
+    console.log(err)
+  })
+  
 }
 
-const Openscenario_click = () => {
-  contactMessageBox((err)=>{console.log(err)})
-}
+// const Openscenario_click = () => {
+//   contactMessageBox((err)=>{console.log(err)})
+// }
+
 
 const ExportScene_click = () => {
   if(exportStatus.value != 'running'){
@@ -181,6 +198,7 @@ const handleClose = () => {
 const sceneInfo = ref(props.sceneInfo)
 const opentimeLine = ref(false)
 const exportStatus = ref('')
+const isExportOpenxIng = ref(false)
 
 function formatter(thistime, fmt) {
   if (!thistime) return '--'
@@ -247,20 +265,7 @@ function func_scene_export() {
 }
 
 function downLoadFile (url){
-  let fileName = url.slice(url.lastIndexOf('/') + 1); // 这里是通过从后端获取到的 url  地址中截出来原本的文件名
-  fetch(url)
-    .then((res) => res.blob())
-    .then((blob) => {
-      const link = document.createElement('a');
-      link.href = URL.createObjectURL(blob);
-      // 下载文件的名称及文件类型后缀
-      link.download = fileName;
-      document.body.appendChild(link);
-      link.click();
-      //在资源下载完成后 清除 占用的缓存资源
-      window.URL.revokeObjectURL(link.href);
-      document.body.removeChild(link);
-    });
+  window.open(url)
 }
 
 function getListRefresh() {
@@ -564,6 +569,22 @@ function clearTime(){
     }
   }
 }
-
+.tagclass{
+    min-width: 40px;
+    height: 40px;
+    min-height: 40px;
+    line-height: 40px;
+    border-radius: 5px;
+    min-width: 32px;
+    height: 100%;
+    display: flex;
+    padding-left: 4px;
+    padding-right: 4px;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 500;
+    color: #ffffff;
+}
 
 </style>

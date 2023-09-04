@@ -9,8 +9,15 @@
           <span class="list-item-id" :title="item.runid">{{ item.runid }}</span>
           <span class="run-status" :class="getStatusClass(item.status)">{{ getStatus(item.status) }}</span>
         </div>
+        
         <!-- 执行时间 & 执行人 -->
-        <div class="list-item-line mt-4">
+        <div  v-if="getStatus(item.status) ==='进行中'" class="list-item-line mt-4">
+          <span class="list-item-time">{{ item.startdate || '--' }}</span>
+          <span class="list-item-user">
+            <span class="run-status" :class="getStatusClass('失败')"  @click="stopRuning(item)">停止</span>
+          </span>
+        </div>
+        <div v-else class="list-item-line mt-4">
           <span class="list-item-time">{{ item.startdate || '--' }}</span>
           <span class="list-item-user">
             <span>owner</span>
@@ -26,6 +33,7 @@
 </template>
 
 <script>
+import { stopFlowExecute  } from '@/api/flow'
 export default {
   props: {
     data: {
@@ -57,6 +65,14 @@ export default {
     }
   },
   methods: {
+    // 点击停止运行
+    stopRuning(item) {
+      const { runid, dagname } = item
+      
+      stopFlowExecute({ runid, dagname, state: "failed"}).then(res => {
+        this.isRuning = false
+      })
+    },
     getStatusClass(status) {
       if (!status) return 'queued' 
       return status

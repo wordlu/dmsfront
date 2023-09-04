@@ -52,7 +52,8 @@
         </span>
         <span class="from-item">
           <el-button @click="search" type="success" icon="el-icon-search" size="mini">搜索</el-button>
-          <el-button icon="el-icon-plus" @click="addProject" size="mini" type="primary">新建项目</el-button>
+          <el-button icon="el-icon-plus" @click="addProject" size="mini" :disabled="!isVp" type="primary">新建项目</el-button>
+          <el-button icon="el-icon-download" @click="exportList" size="mini" type="warning">项目列表导出</el-button>
         </span>
       </div>
       <div class="projectList">
@@ -71,6 +72,14 @@
             prop="name"
             label="项目名称"
             width="180">
+          </el-table-column>
+          <el-table-column
+            prop="approve"
+            label="公司是否立项"
+            width="180">
+            <template slot-scope="scope">
+              {{ scope.row.approve?'是':'否' }}
+            </template>
           </el-table-column>
           <el-table-column
             prop="manager"
@@ -114,12 +123,28 @@
             </template>
           </el-table-column>
           <el-table-column
+            prop="startdate"
+            label="实际开始时间"
+            width="150">
+            <template slot-scope="scope">
+              {{ scope.row.actualstartdate?dateFormat('YYYY-mm-dd',scope.row.actualstartdate):'' }}
+            </template>
+          </el-table-column>
+          <el-table-column
+            prop="enddate"
+            label="实际结束时间"
+            width="150">
+            <template slot-scope="scope">
+              {{ scope.row.actualenddate?dateFormat('YYYY-mm-dd',scope.row.actualenddate):'' }}
+            </template>
+          </el-table-column>
+          <el-table-column
             fixed="right"
             label="操作"
             width="140">
             <template slot-scope="scope">
-              <el-button type="text" @click="editObject(scope.row)" size="small">编辑</el-button>
-              <el-link type="danger" @click="deleteObject(scope.row)" size="small">删除</el-link>
+              <el-button type="text" @click="editObject(scope.row)" size="small" :disabled="!isVp">编辑</el-button>
+              <el-link type="danger" @click="deleteObject(scope.row)" size="small" :disabled="!isVp">删除</el-link>
             </template>
           </el-table-column>
         </el-table>
@@ -140,6 +165,9 @@
 </template>
 
 <script>
+const { export_json_to_excel } = require('@/excel/Export2Excel');
+import Cookies from 'js-cookie'
+
 import addProject from '../../components/projectManage/addProject.vue'
 import projectApprovalVue from '@/components/projectManage/projectApproval.vue'
 export default {
@@ -154,6 +182,7 @@ export default {
         sort:'-created',
         level:1
       },
+      isVp:false,
       tableData: [],
       currentPage: 1,
       total:0,
@@ -177,14 +206,30 @@ export default {
         '延期'
       ],
       projecttypes:[
-        '研发','客户交付类','管理类'
+        'SA-客户交付项目','RD-研发项目','MA-售前支持项目','MNG-内部管理项目'
       ],
       secprojectnames:[
         '数据方案售前项目','场端售前项目','车端售前项目','其他售前(数据解决方案)','其他售前(场端智能感知解决方案)','其他售前(车端智能感知解决方案)'
       ],
       projectApprovalProps:{
         dialogVisible:false
-      }
+      },
+      headers:[
+        {"projectnumber":"项目编号"},
+        {"name":"项目名称"},
+        {"shortname":"缩写"},
+        {"approve":"公司是否立项(TRUE-是，FALSE-否)"},
+        {"department":"部门"},
+        {"projecttype":"项目类型"},
+        {"source":"项目来源"},
+        {"manager":"项目经理"},
+        {"status":"项目状态"},
+        {"startdate":"项目计划开始时间"},
+        {"enddate":"项目计划结束时间"},
+        {"actualstartdate":"实际开始时间"},
+        {"actualenddate":"实际结束时间"},
+        {"remark":"备注"}
+      ]
     }
   },
   computed: {
@@ -196,11 +241,61 @@ export default {
     for(let key in this.func_reviewers_info.departments){
       this.departments.push(key)
     }
-
+    let account = Cookies.get('account')
+    for(let i=0;i<this.func_reviewers_info.rdvp.length;i++){
+      if(this.func_reviewers_info.rdvp[i] == account){
+        this.isVp = true
+      }
+    }
     this.getList()
     this.getManager()
   },
   methods:{
+    exportList(){
+      this.$api['findAll']('projects',{sort:'-created',level:1}).then(res=>{
+        if(res.data.length > 0){
+          let headers = []
+          let headers_key = []
+          for(let i=0;i<this.headers.length;i++){
+            for(let key in this.headers[i]){
+              headers.push(this.headers[i][key])
+              headers_key.push(key)
+            }
+          }
+          export_json_to_excel({
+            header:headers,
+            data:this.formatJson(headers_key,res.data),
+            filename:`项目列表集合`
+          })
+        }else{
+          this.$notify({
+            title: '警告',
+            message: '列表中没有可导出的项目',
+            type: 'warning'
+          });
+        }
+      })
+    },
+    formatJson(filterVal, jsonData) {
+      for(let i=0;i<jsonData.length;i++){
+        if(jsonData[i].startdate){
+          jsonData[i].startdate = this.dateFormat('YYYY-mm-dd',jsonData[i].startdate)
+        }
+        if(jsonData[i].enddate){
+          jsonData[i].enddate = this.dateFormat('YYYY-mm-dd',jsonData[i].enddate)
+        }
+        if(jsonData[i].actualstartdate){
+          jsonData[i].actualstartdate = this.dateFormat('YYYY-mm-dd',jsonData[i].actualstartdate)
+        }
+        if(jsonData[i].actualenddate){
+          jsonData[i].actualenddate = this.dateFormat('YYYY-mm-dd',jsonData[i].actualenddate)
+        }
+      }
+
+      return jsonData.map(v => filterVal.map(j => {
+        return v[j]
+      }))
+    },
     search(){
       for(let key in this.searchs){
         if(this.searchs[key] !== '' && this.searchs[key] !== null){

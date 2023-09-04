@@ -10,12 +10,17 @@
         <template #default="scope">
           <div class="scene-name">
             <el-tooltip class="item"  :key="index" effect="dark" :content="filterTags(scope.row.tag) ? filterTags(scope.row.tag).name : '--'" placement="top">
-              <img 
+              <!-- {{filterTags(scope.row.tag)}} -->
+              <span   v-if="filterTags(scope.row.tag)?.sub =='custom'">
+                <!-- {{filterTags(scope.row.tag)?.sub =='custom'}} -->
+                  <div class="tagclass" :style="{background:filterTags(scope.row.tag)?.color }">{{ filterTags(scope.row.tag).name }}</div>
+              </span>
+              <img v-else
                 class="tag-icon scene-name-tag-icon"
                 :src="`/${filterTags(scope.row.tag)?.pattern}`" 
                 alt="">
             </el-tooltip>
-            <span>{{ filterTags(scope.row.tag) ? filterTags(scope.row.tag).name : '--' }}</span>
+            <span v-if="filterTags(scope.row.tag)?.sub !=='custom'" >{{ filterTags(scope.row.tag) ? filterTags(scope.row.tag).name : '--' }}</span>
           </div>
         </template>
       </el-table-column>
@@ -62,8 +67,8 @@
                 <el-dropdown-menu>
                   <el-dropdown-item :command="{label:'场景详情',id:scope.row.id}" :icon="MoreFilled">场景详情</el-dropdown-item>
                   <!-- <el-dropdown-item :icon="MoreFilled">场景详情</el-dropdown-item> -->
-                  <el-dropdown-item command="编辑" :icon="MoreFilled">编辑</el-dropdown-item>
-                  <el-dropdown-item command="删除" :icon="MoreFilled">删除</el-dropdown-item>
+                  <!-- <el-dropdown-item command="编辑" :icon="MoreFilled">编辑</el-dropdown-item>
+                  <el-dropdown-item command="删除" :icon="MoreFilled">删除</el-dropdown-item> -->
                 </el-dropdown-menu>
               </template>
             </el-dropdown>
@@ -177,6 +182,7 @@ export default {
       let iconsall = this.iconsall;
       for(let j=0;j<iconsall.length;j++){
         if(iconsall[j].id == tag){
+          // console.log('命中',iconsall[j]);
           return iconsall[j]
         }
       }
@@ -445,5 +451,22 @@ export default {
   font-size: 14px;
   line-height: 44px;
   color: #2D2F39;
+}
+.tagclass{
+    min-width: 40px;
+    height: 40px;
+    min-height: 40px;
+    line-height: 40px;
+    border-radius: 5px;
+    min-width: 32px;
+    height: 100%;
+    display: flex;
+    padding-left: 4px;
+    padding-right: 4px;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 500;
+    color: #ffffff;
 }
 </style>

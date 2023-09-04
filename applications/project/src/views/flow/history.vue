@@ -2,7 +2,7 @@
   <div id="flowHistory">
     <div class="left">
       <div class="left-top">
-        <historyFlow :pollingNum="pollingNum" :execution="execution" @setClickNode="getClickNode" />
+        <historyFlow :pollingNum="pollingNum" :execution="execution" @setClickNode="getClickNode" @dataSetName="setDataSetName"/>
         <div class="legend">
           <div class="legend-item" v-for="(item,index) in statusLegend" :key="index">
             <div class="legend-item-color" :style="{background:item.color}"></div>
@@ -75,6 +75,7 @@ export default {
   data() {
     this.flowId = ''
     return {
+      dataSetName:'',//从子组件 historyFlow获取 dataSetName
       historyData: [],
       selectedLog: {
         name: '算法标题-算法1',
@@ -117,9 +118,20 @@ export default {
     this.flowId = this.$route.params.id
   },
   methods: {  
+    setDataSetName(val){
+      //flow 传值到场景库搜索
+      this.dataSetName = val;
+    },
     toAppPage(application_id){
       this.$api['findItem']('applications',application_id).then(res=>{
-        this.$router.push(`${res.attributes.path}${jsCookie.get('projectId')}`)
+        // this.$router.push(`${res.attributes.path}${jsCookie.get('projectId')}`)
+         //flow 传dataSetName值到场景库搜索
+        this.$router.push({
+          path:`${res.attributes.path}${jsCookie.get('projectId')}`,
+          query: {
+            dataSetName:this.dataSetName
+          }
+        });
       })
     },
     async getClickNode(info,node){
