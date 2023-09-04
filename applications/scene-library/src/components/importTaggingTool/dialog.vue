@@ -78,7 +78,18 @@
 
                         <el-table-column   prop="class_item_name" label="场景名称">
                         </el-table-column>
-                        <el-table-column   prop="trigger_time" label="UTC触发时间">
+                        <el-table-column    label="UTC触发时间">
+                            <template #default="scope">
+                                <span>
+                                    <el-date-picker
+                                        v-model="scope.row.trigger_time"
+                                        type="datetime"
+                                        placeholder="触发时间"
+                                        timezone="Asia/Shanghai"
+                                        size="small"
+                                    />
+                                </span>
+                            </template>
                         </el-table-column>
                         <el-table-column    label="开始时间">
                             <template #default="scope">
@@ -335,17 +346,6 @@ export default {
     },
     data() {
         return {
-            // selectedDateTime: null,
-            // pickerOptions: {
-            //     shortcuts: [
-            //     {
-            //         text: '现在',
-            //         onClick: () => {
-            //         this.selectedDateTime = new Date();
-            //         }
-            //     }
-            //     ]
-            // },
             videos:null,
             dialogVisible:false,
             dataset:'',
@@ -456,7 +456,8 @@ export default {
                     "project": item.iconsall?.project,
                     "starttime":this.timeInNanoseconds(item.startTime),  
                     "endtime":this.timeInNanoseconds(item.endTime),
-                    "triggertime":item.nanoseconds,
+                    "triggertime":this.timeInNanoseconds(item.trigger_time),
+                    // "triggertime":item.nanoseconds,
                     "durations":this.getDurations(item),
                     "tag": item.iconsall.id,
                     'videos':this.videos
