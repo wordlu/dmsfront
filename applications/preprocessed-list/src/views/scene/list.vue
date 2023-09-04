@@ -58,6 +58,16 @@ import filterTagsVue from '@/components/tags/filterTags.vue'
 import dataSetTable from '@/components/scenelib/table.vue'
 import jsCookie from 'js-cookie'
 
+import { useRoute } from 'vue-router';
+const route = useRoute();
+onMounted(() => {
+  // 默认搜索跳转过来的场景
+  if (!route.query?.dataSetName) {
+    return
+  }
+  search.value.input = route.query?.dataSetName
+});
+
 const { proxy } = getCurrentInstance()
 
 const search = ref({
