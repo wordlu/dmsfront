@@ -229,5 +229,4 @@ class api extends ResultModel{
   }
 }
 
-// const apiModules = new api();
 export { api };
