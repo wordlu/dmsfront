@@ -64,13 +64,13 @@ module.exports = {
         // target: 'http://ca.dms.ld.10.86.14.200.sslip.io',
 
         // 测讯
-        target: 'http://cx.dms.ld.10.86.14.200.nip.io',
+        // target: 'http://cx.dms.ld.10.86.14.200.nip.io',
         // 测讯 jf
         // target: 'http://cx.dms.ld-jf.10.86.14.200.nip.io',
+        
         // 标注
-        // target: 'http://cx.dms.ld-label.10.86.14.200.nip.io',
+        target: 'http://cx.dms.ld-label.10.86.14.200.nip.io',
         // target: 'http://cx.dms.ld-base.10.86.14.200.nip.io',
-        // target: 'http://cx.dms.ld.10.86.14.200.nip.io',
 
         // alt+kpi
         // target: 'http://cx.dms.ld-altkpi.10.86.14.200.nip.io',

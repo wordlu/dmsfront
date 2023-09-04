@@ -213,6 +213,14 @@ const state = {
       activeRule: [],
       props:{}
     },
+    {
+      // 标注 工效统计
+      name: "ergonomicStatistic",
+      entry: "http://localhost:8093/apps/ergonomicStatistic",
+      container: "#Appmicro",
+      activeRule: [],
+      props:{}
+    },
   ],
   localeData_route_zh:{
     route:{}
@@ -487,7 +495,7 @@ const actions = {
           // 增加显示隐藏设置的config
           setApps[i].props.setting = state.communicationInfo; // 显示隐藏相关communicationInfo-》setting
 
-          console.log(setApps[i].props,'setApps[i].props')
+          // console.log(setApps[i].props,'setApps[i].props')
         }
         
         for(let i=0;i<setApps.length;i++){
