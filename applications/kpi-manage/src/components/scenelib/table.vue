@@ -62,7 +62,8 @@
                 <el-dropdown-menu>
                   <!-- <el-dropdown-item  :icon="MoreFilled">场景详情</el-dropdown-item> -->
                   <el-dropdown-item :command="{label:'统计分析',id:scope.row.id}" :icon="MoreFilled">统计分析</el-dropdown-item>
-                  <el-dropdown-item command="编辑" :icon="MoreFilled">在线查看</el-dropdown-item>
+                  <!-- 不显示在线查看 联系亮道商务 -->
+                  <!-- <el-dropdown-item command="编辑" :icon="MoreFilled">在线查看</el-dropdown-item> -->
                 </el-dropdown-menu>
               </template>
             </el-dropdown>
