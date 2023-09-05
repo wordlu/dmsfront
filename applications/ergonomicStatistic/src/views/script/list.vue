@@ -16,6 +16,29 @@
             </el-card>
           </el-col>
         </el-row>
+        <el-form :inline="true" :model="formInline" class="demo-form-inline">
+          <el-form-item label="步骤">
+            <el-select v-model="formInline.step" placeholder="步骤">
+              <el-option label="区域一" value="shanghai"></el-option>
+              <el-option label="区域二" value="beijing"></el-option>
+            </el-select>
+          </el-form-item>
+          <el-form-item label="类型">
+            <el-select v-model="formInline.type" placeholder="类型">
+              <el-option label="区域一" value="shanghai"></el-option>
+              <el-option label="区域二" value="beijing"></el-option>
+            </el-select>
+          </el-form-item>
+          <el-form-item label="时间">
+            <el-date-picker
+              v-model="formInline.date"
+              type="daterange"
+              range-separator="-"
+              start-placeholder="开始日期"
+              end-placeholder="结束日期">
+            </el-date-picker>
+          </el-form-item>
+        </el-form>
         <div class="chart-item" ref="chartAreaItem">
           <insightpage  :allData="allData1" @doubleClickChart="doubleClickChart"/>
         </div>
@@ -320,7 +343,7 @@ export default {
   }
 
   .chart-item {
-    height: 380px;
+    height: 330px;
     margin: 12px 0;
     border-radius: 12px;
     border: 1px solid var(--01-netural-n-040, #F3F4F7);
