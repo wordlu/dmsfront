@@ -7,7 +7,8 @@
           :key="item.id"
           :title="item.name" 
           icon="el-icon-share" 
-          @click.native="next(index, item)"></el-step>
+          @click.native="next(index, item)">
+        </el-step>
       </el-steps>
     </div>
     <iframe
@@ -29,7 +30,6 @@ export default {
   },
   data(){
     return{
-      activeName: 'first',
       active: 0,
       steplist: [],
       iframeSrc: 'http://localhost:1025/project/stepShowList/',
@@ -39,7 +39,8 @@ export default {
       url: '',
       dialogVisible: false,
       currentStepData: {},
-      datasetPrefix: ''
+      datasetPrefix: '',
+      skipStep: '',
     }
   },
   created() {
@@ -51,8 +52,12 @@ export default {
     document.domain='localhost'
     window.addEventListener('message', this.handleMessage);
     this.iframeWin = this.$refs.iframe.contentWindow;
+    this.skipStep = this.getUrlKey('step')
   },
   methods:{
+    getUrlKey: function (name) {
+        return decodeURIComponent((new RegExp('[?|&]' + name + '=' + '([^&;]+?)(&|#|;|$)').exec(location.href) || [, ""])[1].replace(/\+/g, '%20')) || null
+    },
     handleMessage (event) {
      const cmd = event.data.cmd ? event.data.cmd : ''
      const data = event.data.result ? event.data.result : {}
@@ -114,7 +119,15 @@ export default {
           this.projectId = this.steplist[0]['res-id']
           this.getUrl(this.steplist[0])
         }
+        this.skipStep && this.skipToStep()
       })
+    },
+    skipToStep() {
+      const step = this.steplist.filter(it => it.name === this.skipStep)[0]
+      if (step) {
+        this.active = step.index
+        this.next(this.active, step)
+      }
     },
     handleClose(done) {
       this.$confirm('确认关闭？')

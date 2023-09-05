@@ -187,17 +187,17 @@ export default {
     this.allData2.initWidth = this.chartItemWidth
     this.allData1.data = [
         {
-            "x": "人工挑选",
+            "x": "博世标注质检",
             "y": 32,
             "z": "测试1"
         },
         {
-            "x": "人工挑选",
+            "x": "博世标注质检",
             "y": 55,
             "z": "测试2"
         },
         {
-            "x": "人工挑选",
+            "x": "博世标注质检",
             "y": 100,
             "z": "测试3"
         },
@@ -262,8 +262,7 @@ export default {
   },
   methods:{
     doubleClickChart(data) {
-      debugger
-      window.history.pushState(null,'',`/project/taskManage`)
+      window.history.pushState(null,'',`/project/taskManage?step=${data}`)
     },
     handleClick(tab, event) {
       console.log(tab, event);
@@ -344,7 +343,7 @@ export default {
 
   .chart-item {
     height: 330px;
-    margin: 12px 0;
+    margin: 10px 0;
     border-radius: 12px;
     border: 1px solid var(--01-netural-n-040, #F3F4F7);
     padding: 0 24px 24px;
