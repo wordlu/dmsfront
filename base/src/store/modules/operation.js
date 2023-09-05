@@ -436,17 +436,14 @@ const actions = {
         const client = res.client;
         const accessRoutes = [];
         const micro_app = res.client.micro_app;
-        let setApps=[]
-        // console.log(micro_app,'micro_app');
-        let special=[]
+        let setApps=[];
+        let special=[];
         let layout;
-
         for(let key in state.Layouts){
           if(key == client.layout[0].layout_name){
-            layout = state.Layouts[key]
+            layout = state.Layouts[key];
           }
         }
-
         for(let i=0;i<micro_app.length;i++){
           let development;
           let isfind = false;
@@ -468,22 +465,16 @@ const actions = {
           setApps[i].activeRule = await setRouterPrefix(micro_app[i].menu);
           setApps[i].props = new Object();
           setApps[i].props.router = await setMicroRouter(micro_app[i].menu,client.layout[0].layout_name);
-
-          // 动态生成共享 api
-          jsonApiStore.prefixs.forEach((item,index)=>{
+          // 动态生成共享api
+          jsonApiStore.prefixs.forEach((item)=>{
             setApps[i].props[`${item.api}`] = new api({alias:item.alias})
           })
-          
-          // setApps[i].props.api = new api({alias:'common'});
           setApps[i].props.pyQt = $pyQt;
-
           setApps[i].props.menuList = state.menuList;
           setApps[i].props.icons = Vue.prototype.$icons;
           setApps[i].props.filter = Vue.prototype.$filter;
           // 增加显示隐藏设置的config
           setApps[i].props.setting = state.communicationInfo; // 显示隐藏相关communicationInfo-》setting
-
-          console.log(setApps[i].props,'setApps[i].props')
         }
         
         for(let i=0;i<setApps.length;i++){
@@ -496,7 +487,7 @@ const actions = {
 
         commit('SET_MICROAPP', setApps)
 
-        function setRouterPrefix(menu){
+        async function setRouterPrefix(menu){
           let activeRule = []
           for(let i=0;i<menu.length;i++){
             for(let j=0;j<menu[i].page.length;j++){
@@ -510,7 +501,8 @@ const actions = {
           }
           return activeRule;
         }
-        function setMicroRouter(menu){
+
+        async function setMicroRouter(menu){
           let router = []
           for(let i=0;i<menu.length;i++){
             if(menu[i].page.length > 0){
@@ -532,6 +524,7 @@ const actions = {
           }
           return router;
         }
+
         function setAccessRoutes(tmp){
           tmp.component = layout
           for(let i=0;i<tmp.children.length;i++){
@@ -542,6 +535,7 @@ const actions = {
           }
           accessRoutes.push(tmp)
         }
+        
         function setPage(pages,menu_code,cat){
           let pageRouter = []
           for(let i=0;i<pages.length;i++){
@@ -561,8 +555,6 @@ const actions = {
         }
 
         if(client.client_name == 'daily-report'){
-          // accessRoutes[0].redirect = accessRoutes[0].children[2].path
-          // accessRoutes[0].children[2].meta.affix = true
           accessRoutes.push(
             {
               path: '/',
@@ -573,19 +565,6 @@ const actions = {
             }
           )
         }
-        // else if(client.client_name == 'daily-report'){
-        //   accessRoutes[0].redirect = accessRoutes[0].children[2].path
-        //   accessRoutes[0].children[2].meta.affix = true
-        //   accessRoutes.push(
-        //     {
-        //       path: '/',
-        //       component: layout,
-        //       redirect: accessRoutes[0].children[2].path,
-        //       hidden:true,
-        //       name:'Dashboard'
-        //     }
-        //   )
-        // }
         else{
           accessRoutes.push(
             {
@@ -600,8 +579,6 @@ const actions = {
 
         await i18n.mergeLocaleMessage('zh', state.localeData_route_zh)
         await i18n.mergeLocaleMessage('en', state.localeData_route_en)
-        // console.log(accessRoutes,'accessRoutes')
-        // console.log(state.menuList,'menuList')
         resolve(accessRoutes)
       }).catch((err)=>{
         const options = {
