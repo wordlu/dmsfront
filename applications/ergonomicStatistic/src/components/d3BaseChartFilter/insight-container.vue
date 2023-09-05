@@ -11,7 +11,7 @@
                       <el-form
                         ref="form"
                         :inline="true"
-                        :size="small"
+                        size="small"
                         label-position="left"
                       >
                         <!-- 筛选图表类型 -->

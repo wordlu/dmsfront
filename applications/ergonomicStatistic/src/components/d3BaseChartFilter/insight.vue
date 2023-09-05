@@ -38,8 +38,7 @@ export default {
             needRefresh: 0,
             // policy: null,
             width: 800,
-            height: 200,
-            showChart: false
+            height: 200
         }
     },
     components: {

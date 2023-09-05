@@ -66,184 +66,7 @@ export default class PhStackChartPolicy extends policy{
     }
 
     render (d3, data, ele) {
-      ele.style = `width:auto`
-    //   data = [
-    //     {
-    //       "scenes_name": "物体车切出",
-    //       "count_num": 10,
-    //       "zProperty": '测试1'
-    //     },
-    //     {
-    //       "scenes_name": "物体车切出",
-    //       "count_num": 34,
-    //       "zProperty": '测试2'
-    //     },
-    //     {
-    //       "scenes_name": "物体车切出",
-    //       "count_num": 60,
-    //       "zProperty": '测试3'
-    //     },
-    //     {
-    //       "scenes_name": "物体车切出",
-    //       "count_num": 20,
-    //       "zProperty": '测试4'
-    //     },
-    //     {
-    //       "scenes_name": "物体车切出",
-    //       "count_num": 20,
-    //       "zProperty": '测试5'
-    //     },
-    //     {
-    //       "scenes_name": "物体车切出",
-    //       "count_num": 20,
-    //       "zProperty": '测试6'
-    //     },
-    //     {
-    //       "scenes_name": "主车减速",
-    //       "count_num": 60,
-    //       "zProperty": '测试1'
-    //     },
-    //     {
-    //       "scenes_name": "主车减速",
-    //       "count_num": 90,
-    //       "zProperty": '测试2'
-    //     },
-    //     {
-    //       "scenes_name": "主车减速",
-    //       "count_num": 70,
-    //       "zProperty": '测试3'
-    //     },
-    //     {
-    //       "scenes_name": "主车减速",
-    //       "count_num": 60,
-    //       "zProperty": '测试4'
-    //     },
-    //     {
-    //       "scenes_name": "物体车切入",
-    //       "count_num": 32,
-    //       "zProperty": '测试1'
-    //     },
-    //     {
-    //       "scenes_name": "物体车切入",
-    //       "count_num": 55,
-    //       "zProperty": '测试2'
-    //     },
-    //     {
-    //       "scenes_name": "物体车切入",
-    //       "count_num": 78,
-    //       "zProperty": '测试3'
-    //     },
-    //     {
-    //       "scenes_name": "物体车切入",
-    //       "count_num": 67,
-    //       "zProperty": '测试4'
-    //     },
-    //     // {
-    //     //   "scenes_name": "主车跟随前车",
-    //     //   "count_num": 45,
-    //     //   "zProperty": '测试1'
-    //     // },
-    //     // {
-    //     //   "scenes_name": "主车跟随前车",
-    //     //   "count_num": 25,
-    //     //   "zProperty": '测试2'
-    //     // },
-    //     // {
-    //     //   "scenes_name": "主车跟随前车",
-    //     //   "count_num": 23,
-    //     //   "zProperty": '测试3'
-    //     // },
-    //     {
-    //       "scenes_name": "主车跟随前车",
-    //       "count_num": 300,
-    //       "zProperty": '测试5'
-    //     },
-    //     {
-    //       "scenes_name": "前方无车",
-    //       "count_num": 45,
-    //       "zProperty": '测试1'
-    //     },
-    //     {
-    //       "scenes_name": "前方无车",
-    //       "count_num": 25,
-    //       "zProperty": '测试2'
-    //     },
-    //     {
-    //       "scenes_name": "前方无车",
-    //       "count_num": 230,
-    //       "zProperty": '测试3'
-    //     },
-    //     {
-    //       "scenes_name": "前方无车",
-    //       "count_num": 120,
-    //       "zProperty": '测试4'
-    //     },
-    //     {
-    //       "scenes_name": "物体横穿",
-    //       "count_num": 45,
-    //       "zProperty": '测试1'
-    //     },
-    //     {
-    //       "scenes_name": "物体横穿",
-    //       "count_num": 24,
-    //       "zProperty": '测试2'
-    //     },
-    //     {
-    //       "scenes_name": "物体横穿",
-    //       "count_num": 34,
-    //       "zProperty": '测试3'
-    //     },
-    //     {
-    //       "scenes_name": "物体横穿",
-    //       "count_num": 54,
-    //       "zProperty": '测试4'
-    //     },
-    //     {
-    //       "scenes_name": "主车转弯",
-    //       "count_num": 56,
-    //       "zProperty": '测试1'
-    //     },
-    //     {
-    //       "scenes_name": "主车转弯",
-    //       "count_num": 234,
-    //       "zProperty": '测试2'
-    //     },
-    //     {
-    //       "scenes_name": "主车转弯",
-    //       "count_num": 45,
-    //       "zProperty": '测试3'
-    //     },
-    //     {
-    //       "scenes_name": "主车转弯",
-    //       "count_num": 24,
-    //       "zProperty": '测试4'
-    //     },
-    //     {
-    //       "scenes_name": "主车转弯1",
-    //       "count_num": 45,
-    //       "zProperty": '测试1'
-    //     },
-    //     {
-    //       "scenes_name": "主车转弯1",
-    //       "count_num": 34,
-    //       "zProperty": '测试2'
-    //     },
-    //     {
-    //       "scenes_name": "主车转弯1",
-    //       "count_num": 34,
-    //       "zProperty": '测试3'
-    //     },
-    //     {
-    //       "scenes_name": "主车转弯1",
-    //       "count_num": 12,
-    //       "zProperty": '测试4'
-    //     },
-    //     {
-    //       "scenes_name": "主车转弯1",
-    //       "count_num": 12,
-    //       "zProperty": '测试5'
-    //     },
-    // ]
+        ele.style = `width:auto`
         let title = this.title
         const marginTop = this.marginTop
         const marginRight = this.marginRight
@@ -442,8 +265,25 @@ export default class PhStackChartPolicy extends policy{
                   .style("fill", "#5A5E72")
                   .style("text-anchor", "end")
                   .style("font-size", "12px")
+                  // .attr("transform", function(d, i, a) {
+                  //   const length = d.key ? d.key.length * 6 + 8 : 10
+                    
+                  //   return "translate("+ length +"," + 8 + ")"; 
+                  // })
                   .attr("transform", function(d, i, a) {
-                    const length = d.key ? d.key.length * 6 + 8 : 10
+                    function getTextWidth(str) {
+                        let width = 0;
+                        const html = document.createElement('span');
+                        html.innerText = str;
+                        html.className = 'getTextWidth';
+                        html.style.fontSize = '12px'
+                        document.querySelector('body').appendChild(html);
+                        width = document.querySelector('.getTextWidth').offsetWidth;
+                        document.querySelector('.getTextWidth').remove();
+                        return width;
+                    }
+                    const length = d.key ? getTextWidth(d.key)+10: 10
+                    // const length = d.key ? d.key.length * 6 + 8 : 10
                     
                     return "translate("+ length +"," + 8 + ")"; 
                   })

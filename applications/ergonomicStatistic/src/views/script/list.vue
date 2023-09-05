@@ -1,77 +1,161 @@
 <template>
-  <div id="scriptList">
-    <div class="header-area">
-      <el-steps :active="active" finish-status="wait" process-status="finish" class="step-area">
-        <el-step 
-          v-for="(item, index) in steplist"
-          :key="item.id"
-          :title="item.name" 
-          icon="el-icon-share" 
-          @click.native="next(index, item)"></el-step>
-      </el-steps>
-    </div>
-    <div class="btn-area">
-      <el-button size="mini" class="create-task" @click="dialogVisible = true">创建任务</el-button>
-    </div>
-    <!-- <iframe 
-      id="frames"
-      frameborder="0"
-      class="iframe-area"
-      :src="url">
-    </iframe> -->
-    <el-dialog
-      title="创建任务"
-      :visible.sync="dialogVisible"
-      width="80%"
-      :before-close="handleClose">
-      <datasetList :projectId="projectId" ref="datasetList"/>
-      <span slot="footer" class="dialog-footer">
-        <el-button @click="dialogVisible = false">取 消</el-button>
-        <el-button type="primary" @click="createTask">确 定</el-button>
-      </span>
-    </el-dialog>
+  <div id="ergonomicStatistic">
+    <el-tabs v-model="activeName" @tab-click="handleClick">
+      <el-tab-pane label="任务进度" name="first">
+        <el-row :gutter="12">
+          <el-col :span="3" v-for="card in cardArray" :key="card.name" style="margin-bottom: 20px;">
+            <el-card shadow="always" :body-style="{ 'text-align':'center' }">
+              <div class="card-name">{{ card.name }}</div>
+              <div class="card-value">{{ card.value }}</div>
+            </el-card>
+          </el-col>
+        </el-row>
+        <div class="chart-item" ref="chartAreaItem">
+          <insightpage  :allData="allData" />
+        </div>
+      </el-tab-pane>
+      <el-tab-pane label="人员产出" name="second">配置管理</el-tab-pane>
+    </el-tabs>
+    
   </div>
 </template>
 
 <script>
 import jsCookie from 'js-cookie'
-import datasetList from '@/components/datasetList/list.vue'
+import insightpage from '@/components/d3BaseChartFilter/insightpage.vue'
+
 import { func_create_label_task } from '@/api/datasetStep';
  
 export default {
   components:{
-    datasetList,
+    insightpage,
   },
   data(){
     return{
       activeName: 'first',
-      active: 0,
-      steplist: [],
       projectId: '',
-      currentStep: {},
-      url: '',
-      dialogVisible: false
+      chartItemWidth: 0,
+      isRender: false,
+      cardArray: [{
+        name: "任务总量",
+        prop: 'prop1',
+        value: '29'
+      },{
+        name: "任务总量2",
+        prop: 'prop1',
+        value: '292'
+      },{
+        name: "任务总量3",
+        prop: 'prop1',
+        value: '292'
+      },{
+        name: "任务总量4",
+        prop: 'prop1',
+        value: '292'
+      },{
+        name: "任务总量5",
+        prop: 'prop1',
+        value: '292'
+      },{
+        name: "任务总量6",
+        prop: 'prop1',
+        value: '292'
+      },{
+        name: "任务总量7",
+        prop: 'prop1',
+        value: '292'
+      },{
+        name: "任务总量8",
+        prop: 'prop1',
+        value: '292'
+      },{
+        name: "任务总量9",
+        prop: 'prop1',
+        value: '292'
+      },{
+        name: "任务总量10",
+        prop: 'prop1',
+        value: '292'
+      },{
+        name: "任务总量11",
+        prop: 'prop1',
+        value: '292'
+      }],
+      allData: {
+        data: [],
+        activeContent: {
+          policyName: 'stack',
+          index: 1,
+          x: 'x',
+          y: 'y',
+          z: 'z'
+        },
+        initHeight: 280,
+        initWidth: 0,
+        initTitle: 'DUT物体个数',
+        needTitle: true,
+      },
     }
   },
   created() {
-    this.getSteps()
+    // this.getSteps()
   },
   mounted(){
     // document.domain='10.86.14.200.nip.io'
+    this.chartItemWidth = this.$refs.chartAreaItem.offsetWidth - 24 * 4
+    this.allData.initWidth = this.chartItemWidth
+    this.allData.data = [
+      {
+          "x": "人工挑选",
+          "y": 32,
+          "z": "测试1"
+      },
+      {
+          "x": "人工挑选",
+          "y": 55,
+          "z": "测试2"
+      },
+      {
+          "x": "人工挑选",
+          "y": 100,
+          "z": "测试3"
+      },
+      {
+          "x": "物体车切出",
+          "y": 10,
+          "z": "测试1"
+      },
+      {
+          "x": "物体车切出",
+          "y": 34,
+          "z": "测试2"
+      },
+      {
+          "x": "主车减速",
+          "y": 60,
+          "z": "测试1"
+      },
+      {
+          "x": "主车减速",
+          "y": 90,
+          "z": "测试2"
+      },
+      {
+          "x": "物体车切入",
+          "y": 32,
+          "z": "测试1"
+      },
+      {
+          "x": "物体车切入",
+          "y": 55,
+          "z": "测试2"
+      },
+  ]
+
   },
   methods:{
-    createTask() {
-      
-      const multipleSelection = this.$refs.datasetList.$refs.dataSetTable.multipleSelection
-      if (multipleSelection.length < 1) {
-        this.$message({
-          type: 'warning',
-          message: '请至少选择一条数据'
-        });
-        return
-      }
-      this.createTaskSubmit(multipleSelection)
-      dialogVisible = false
+    handleClick(tab, event) {
+      console.log(tab, event);
     },
     createTaskSubmit(data) {
       func_create_label_task({ 
@@ -124,50 +208,37 @@ export default {
 </script>
 
 <style lang="scss">
-#scriptList{
+#ergonomicStatistic{
   height: 100%;
   overflow: auto;
   padding: 0 24px;
   // display: flex;
   padding: 20px;
 
-  .btn-area {
-    display: flex;
-    justify-content: flex-end;
-    padding: 24px;
-
-    .create-task {
-      background: #FF7900;
-      border-color: #FF7900;
-      border-radius: 8px;
-      height: 40px;
-      color: #FFF;
-    }
+  .card-name {
+    color: var(--01-netural-n-700, #2D2F39);
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 24px; /* 150% */
   }
 
-  .header-area {
+  .card-value {
+    color: var(--01-netural-n-700, #2D2F39);
+    font-size: 32px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 48px; /* 150% */
+  }
+
+  .chart-item {
+    height: 400px;
+    margin: 12px 0;
+    border-radius: 12px;
+    border: 1px solid var(--01-netural-n-040, #F3F4F7);
+    padding: 0 24px 24px;
     width: 100%;
-    display: flex;
-    align-items: center;
-
-    .step-area {
-
-      width: 100%;
-
-      .el-step {
-        cursor: pointer;
-      }
-      .el-step__head.is-finish, .el-step__title.is-finish {
-        color: #ff7900;
-      }
-    }
   }
-  .iframe-area{
-    width: 100%;
-    height: calc(100vh - 250px);
-  }
-
-  
 
 }
 
