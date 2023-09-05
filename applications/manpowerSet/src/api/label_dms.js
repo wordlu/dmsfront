@@ -63,3 +63,20 @@ export function putUsers(data){
     data
   })
 }
+
+
+export function addUser(data){
+  return request({
+    url: `/api/ld_user/users`,
+    method: 'POST',
+    data
+  })
+}
+
+
+export function deleteUser(id){
+  return request({
+    url: `/api/ld_user/users/${id}`,
+    method: 'delete'
+  })
+}
