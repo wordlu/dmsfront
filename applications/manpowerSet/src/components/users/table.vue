@@ -95,15 +95,17 @@
       </span>
     </el-dialog>
     <changePasswordVue :changePasswordProps="changePasswordProps" v-if="changePasswordProps.dialogVisible" />
+    <addUserProps @setList="getList" :addUserProps="addUserProps" v-if="addUserProps.dialogVisible"/>
   </div>
 </template>
 <script>
-import { label_tasks_user_remove } from '@/api/label_dms'
+import { label_tasks_user_remove , deleteUser } from '@/api/label_dms'
 import tags from '@/components/tags/tags.vue'
 import changePasswordVue from '../manpower/changePassword.vue'
+import addUserProps from './components/addUser.vue'
 export default {
   components:{
-    tags , changePasswordVue
+    tags , changePasswordVue , addUserProps
   },
   props:{
     search:Object,
@@ -121,8 +123,7 @@ export default {
       addData:{
 
       },
-      editData:{
-      },
+      editData:{},
       runArridList:[],//标记已执行的 id列表
       tableData:[],
       currentPage:0,
@@ -133,6 +134,9 @@ export default {
       },
       groupsMap:{},
       changePasswordProps:{
+        dialogVisible:false
+      },
+      addUserProps:{
         dialogVisible:false
       }
     }
@@ -283,13 +287,13 @@ export default {
     addUserhandle(){
       this.addData
       this.$labelApi['addItem']('users',this.addData).then(res=>{
-      this.getList()
-      this.$message({
-        message: '新增用户成功',
-        type: 'success'
-      });
-      this.addDialog= false
-    })
+        this.getList()
+        this.$message({
+          message: '新增用户成功',
+          type: 'success'
+        });
+        this.addDialog= false
+      })
     },
     editUserhandle(){
        // alert('添加用户')
@@ -305,11 +309,13 @@ export default {
       })
     },
     addUser(){
-      this.addDialog=true
-      this.addData={
-        name:'',
-        tenant:''
-      }
+      this.addUserProps.dialogVisible = true
+
+      // this.addDialog=true
+      // this.addData={
+      //   name:'',
+      //   tenant:''
+      // }
     },
     toggleSelection(rows) {
       console.log(rows);
@@ -424,18 +430,20 @@ export default {
       }else if(command == 'del'){
         this.$confirm('此操作将会永久删除用户信息，是否删除？')
         .then(_ => {
-          label_tasks_user_remove(row)
-          .then(res=>{
-            this.getList()
-            this.$message({
-              message: '删除用户成功',
-              type: 'success'
-            });
-          }).catch(err=>{
-            this.$message({
-              message: '删除用户失败',
-              type: 'warning'
-            });
+          deleteUser(row.userid).then(res=>{
+            label_tasks_user_remove(row)
+            .then(res=>{
+              this.getList()
+              this.$message({
+                message: '删除用户成功',
+                type: 'success'
+              });
+            }).catch(err=>{
+              this.$message({
+                message: '删除用户失败',
+                type: 'warning'
+              });
+            })
           })
         })
         .catch(_ => {});
