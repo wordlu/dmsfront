@@ -1,3 +1,10 @@
+/**
+ * @attr { prefixs } 前缀信息
+ * @attr { prefix } 前缀
+ * @attr { alias } 别名 运用与vuex中jsonAPI的标识
+ * @attr { api } 服务间共享api的名称
+ * @attr { note } 注释
+ */
 const store = {
   prefixs:[
     {
