@@ -172,7 +172,7 @@ export default {
   methods: {
     getRowData(row, type) {
       const data = row.attributes ? row.attributes : {}
-      if (type === 'taskname') {
+      if (type === 'taskname' || type === 'status') {
         return data[type]
       } else if (type === 'startdate' || type === 'enddate') {
         return data['current']['collection'][type]
@@ -182,7 +182,7 @@ export default {
         return data['current']['dataset']['prefix']
       } else if (type === 'dataseTags') {
         return data['current']['dataset']['tags']
-      } else if (type === 'status' || type === 'cat') {
+      } else if (type === 'cat') {
         return data['current'][type]
       } else if (type === 'assignment') {
         return data['current']['collection'][type]

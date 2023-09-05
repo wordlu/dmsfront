@@ -209,6 +209,14 @@ const state = {
       activeRule: [],
       props:{}
     },
+    {
+      // 标注 工效统计
+      name: "ergonomicStatistic",
+      entry: "http://localhost:8093/apps/ergonomicStatistic",
+      container: "#Appmicro",
+      activeRule: [],
+      props:{}
+    },
   ],
   localeData_route_zh:{
     route:{}

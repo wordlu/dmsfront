@@ -78,13 +78,14 @@ export default {
       this.$refs[formName].validate((valid) => {
         if (valid) {
           console.log(this.ruleForm)
-           this.$api['addItem']('tags',this.ruleForm).then(res=>{
-            this.$emit('setAddTagsInnerVisible')
-            this.$message({
-              message: `标签 ${this.ruleForm.name} 创建成功`,
-              type: 'success'
-            });
-           })
+            // this.ruleForm.project = [this.ruleForm.project] //标注需要
+            this.$api['addItem']('tags',this.ruleForm).then(res=>{
+              this.$emit('setAddTagsInnerVisible')
+              this.$message({
+                message: `标签 ${this.ruleForm.name} 创建成功`,
+                type: 'success'
+              });
+            })
         } else {
           console.log('error submit!!');
           return false;
