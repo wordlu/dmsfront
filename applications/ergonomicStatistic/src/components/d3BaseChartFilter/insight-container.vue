@@ -46,7 +46,10 @@
                     </div>
                 </div>
                 <div class="content" ref="content">
-                    <histogram ref="histogram" :policy="policy" :initHeight="initHeight" :initWidth="initWidth"/>
+                    <histogram ref="histogram" :policy="policy" 
+                      :initHeight="initHeight" 
+                      :initWidth="initWidth" 
+                      @doubleClickChart="(data) => $emit('doubleClickChart', data)"/>
                 </div>
             </div>
         </div>

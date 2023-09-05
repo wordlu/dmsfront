@@ -27,6 +27,7 @@ export default class PhStackChartPolicy extends policy{
         this.xLabel = ""
         this.yLabel = ""
         this.color = "currentColor"
+        this.vueElement = null
 
         // this.data = null
         this.resetPolicyConstraints(option)
@@ -65,7 +66,7 @@ export default class PhStackChartPolicy extends policy{
         this.dataset = this.datasource.name
     }
 
-    render (d3, data, ele) {
+    render (d3, data, ele, element) {
         ele.style = `width:auto`
         let title = this.title
         const marginTop = this.marginTop
@@ -85,6 +86,7 @@ export default class PhStackChartPolicy extends policy{
         const legendArray = []
 
         const that = this
+        that.vueElement = element
         const computeX = (item) => {
             return item[that.xProperty]
         }
@@ -221,6 +223,12 @@ export default class PhStackChartPolicy extends policy{
                 }
             })
             .attr("width", xScale.bandwidth() / 2)
+            .on("dblclick",(e, d) => {
+              const name = d.data ? d.data[0] : ''
+              if (name) {
+                that.vueElement.$emit('doubleClickChart', name)
+              }
+            });
 
         if (title) bar.append("title")
             .text(({i}) => {

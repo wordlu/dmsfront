@@ -97,7 +97,7 @@ export default {
 
         render() {
             this.d3.select(this.$refs.chart).selectAll("svg").remove()
-            this.policy.render(this.d3, this.policy.datasource.data, this.$refs.chart)
+            this.policy.render(this.d3, this.policy.datasource.data, this.$refs.chart, this)
         }
     },
     watch: {

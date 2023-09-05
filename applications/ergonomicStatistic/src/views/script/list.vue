@@ -1,7 +1,13 @@
 <template>
   <div id="ergonomicStatistic">
-    <el-tabs v-model="activeName" @tab-click="handleClick">
-      <el-tab-pane label="任务进度" name="first">
+    <el-tabs v-model="activeName" @tab-click="handleClick" class="tabs">
+      <el-tab-pane name="first">
+        <template #label>
+          <span class="custom-tabs-label">
+            <img src="/icon/default/kpi/总览.svg" alt="" class="tab-icon">
+            <span>任务进度</span>
+          </span>
+        </template>
         <el-row :gutter="12">
           <el-col :span="3" v-for="card in cardArray" :key="card.name" style="margin-bottom: 20px;">
             <el-card shadow="always" :body-style="{ 'text-align':'center' }">
@@ -11,10 +17,43 @@
           </el-col>
         </el-row>
         <div class="chart-item" ref="chartAreaItem">
-          <insightpage  :allData="allData" />
+          <insightpage  :allData="allData1" @doubleClickChart="doubleClickChart"/>
         </div>
       </el-tab-pane>
-      <el-tab-pane label="人员产出" name="second">配置管理</el-tab-pane>
+      <el-tab-pane name="second">
+        <template #label>
+          <span class="custom-tabs-label">
+            <img src="/icon/default/kpi/误差统计.svg" alt="" class="tab-icon">
+            <span>人员产出</span>
+          </span>
+        </template>
+        <el-form :inline="true" :model="formInline" class="demo-form-inline">
+          <el-form-item label="步骤">
+            <el-select v-model="formInline.step" placeholder="步骤">
+              <el-option label="区域一" value="shanghai"></el-option>
+              <el-option label="区域二" value="beijing"></el-option>
+            </el-select>
+          </el-form-item>
+          <el-form-item label="类型">
+            <el-select v-model="formInline.type" placeholder="类型">
+              <el-option label="区域一" value="shanghai"></el-option>
+              <el-option label="区域二" value="beijing"></el-option>
+            </el-select>
+          </el-form-item>
+          <el-form-item label="时间">
+            <el-date-picker
+              v-model="formInline.date"
+              type="daterange"
+              range-separator="-"
+              start-placeholder="开始日期"
+              end-placeholder="结束日期">
+            </el-date-picker>
+          </el-form-item>
+        </el-form>
+        <div class="chart-item chart-item-max-height">
+          <insightpage  :allData="allData2" @doubleClickChart="doubleClickChart"/>
+        </div>
+      </el-tab-pane>
     </el-tabs>
     
   </div>
@@ -36,6 +75,11 @@ export default {
       projectId: '',
       chartItemWidth: 0,
       isRender: false,
+      formInline: {
+        step: '',
+        type: '',
+        date: ''
+      },
       cardArray: [{
         name: "任务总量",
         prop: 'prop1',
@@ -81,7 +125,7 @@ export default {
         prop: 'prop1',
         value: '292'
       }],
-      allData: {
+      allData1: {
         data: [],
         activeContent: {
           policyName: 'stack',
@@ -95,6 +139,19 @@ export default {
         initTitle: 'DUT物体个数',
         needTitle: true,
       },
+      allData2: {
+        data: [],
+        activeContent: {
+          policyName: 'bar',
+          index: 1,
+          x: 'x',
+          y: 'y1'
+        },
+        initHeight: 280,
+        initWidth: 0,
+        initTitle: '人员产出',
+        needTitle: true,
+      },
     }
   },
   created() {
@@ -103,57 +160,88 @@ export default {
   mounted(){
     // document.domain='10.86.14.200.nip.io'
     this.chartItemWidth = this.$refs.chartAreaItem.offsetWidth - 24 * 4
-    this.allData.initWidth = this.chartItemWidth
-    this.allData.data = [
-      {
-          "x": "人工挑选",
-          "y": 32,
-          "z": "测试1"
-      },
-      {
-          "x": "人工挑选",
-          "y": 55,
-          "z": "测试2"
-      },
-      {
-          "x": "人工挑选",
-          "y": 100,
-          "z": "测试3"
-      },
-      {
-          "x": "物体车切出",
-          "y": 10,
-          "z": "测试1"
-      },
-      {
-          "x": "物体车切出",
-          "y": 34,
-          "z": "测试2"
-      },
-      {
-          "x": "主车减速",
-          "y": 60,
-          "z": "测试1"
-      },
-      {
-          "x": "主车减速",
-          "y": 90,
-          "z": "测试2"
-      },
-      {
-          "x": "物体车切入",
-          "y": 32,
-          "z": "测试1"
-      },
-      {
-          "x": "物体车切入",
-          "y": 55,
-          "z": "测试2"
-      },
-  ]
+    this.allData1.initWidth = this.chartItemWidth
+    this.allData2.initWidth = this.chartItemWidth
+    this.allData1.data = [
+        {
+            "x": "人工挑选",
+            "y": 32,
+            "z": "测试1"
+        },
+        {
+            "x": "人工挑选",
+            "y": 55,
+            "z": "测试2"
+        },
+        {
+            "x": "人工挑选",
+            "y": 100,
+            "z": "测试3"
+        },
+        {
+            "x": "物体车切出",
+            "y": 10,
+            "z": "测试1"
+        },
+        {
+            "x": "物体车切出",
+            "y": 34,
+            "z": "测试2"
+        },
+        {
+            "x": "主车减速",
+            "y": 60,
+            "z": "测试1"
+        },
+        {
+            "x": "主车减速",
+            "y": 90,
+            "z": "测试2"
+        },
+        {
+            "x": "物体车切入",
+            "y": 32,
+            "z": "测试1"
+        },
+        {
+            "x": "物体车切入",
+            "y": 55,
+            "z": "测试2"
+        },
+    ]
+    this.allData2.data = [
+        {
+            "x": "物体车切出",
+            "y1": 800,
+        },
+        {
+            "x": "物体车切入1",
+            "y1": 800,
+        },
+        {
+            "x": "物体车切入2",
+            "y1": 800,
+        },
+        {
+            "x": "物体车切入3",
+            "y1": 800,
+        },
+        {
+            "x": "物体车切入4",
+            "y1": 800,
+        },
+        {
+            "x": "物体车切入5",
+            "y1": 800,
+        },
+    ]
 
   },
   methods:{
+    doubleClickChart(data) {
+      debugger
+      window.history.pushState(null,'',`/project/taskManage`)
+    },
     handleClick(tab, event) {
       console.log(tab, event);
     },
@@ -232,13 +320,58 @@ export default {
   }
 
   .chart-item {
-    height: 400px;
+    height: 380px;
     margin: 12px 0;
     border-radius: 12px;
     border: 1px solid var(--01-netural-n-040, #F3F4F7);
     padding: 0 24px 24px;
     width: 100%;
   }
+
+  .chart-item-max-height {
+    height: 400px;
+  }
+
+  .tabs {
+    flex: 1;
+  }
+
+  .el-tabs__item {
+      border-radius: 12px;
+      border: 1px solid var(--01-netural-n-080, #E1E3EB);
+      background: var(--01-netural-n-000, #FFF);
+      // width: 156px;
+      height: 70px;
+      margin-right: 16px;
+      padding: 16px;
+      font-weight: 600;
+      font-size: 20px;
+      color: #5A5E72;
+
+      .custom-tabs-label {
+        display: flex;
+        align-items: center;
+
+        .tab-icon {
+          width:32px;
+          height:32px;
+          margin-right: 12px;
+        }
+      }
+    }
+    
+    .el-tabs__nav-wrap::after {
+      display: none;
+    }
+
+    .el-tabs__active-bar.is-top {
+      display: none;
+    }
+    .el-tabs__item.is-active {
+      background: #FF7900;
+      color: #fff;
+      font-weight: bold;
+    }
 
 }
 

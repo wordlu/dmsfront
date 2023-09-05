@@ -16,6 +16,7 @@
             v-on:changePolicy="changePolicy"
             :needTitle="allData.needTitle" 
             :dashboardTitle="allData.initTitle"
+            @doubleClickChart="(data) => $emit('doubleClickChart', data)"
             ref="histogram"/>
       </div>
   </div>
