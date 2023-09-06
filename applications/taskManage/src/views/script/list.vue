@@ -99,14 +99,15 @@ export default {
         }
       }, '*')
     },
-    next(i, data) {
+    next(i, data, urlParam) {
       this.active = i;
       this.projectId = data['res-id']
-      this.getUrl(data)
+      this.getUrl(data, urlParam)
     },
-    getUrl(data) {
+    getUrl(data, urlParam) {
       this.currentStep = data
       this.url = this.iframeSrc + this.projectId
+      if (urlParam) this.url = this.url + urlParam
     },
     getSteps() {
       this.$labelApi['findAll']('steps', {
@@ -126,7 +127,7 @@ export default {
       const step = this.steplist.filter(it => it.name === this.skipStep)[0]
       if (step) {
         this.active = step.index
-        this.next(this.active, step)
+        this.next(this.active, step, '?chart=true')
       }
     },
     handleClose(done) {

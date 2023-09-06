@@ -1,19 +1,5 @@
 <template>
   <div id="scriptList">
-    <!-- 头部 -->
-    <div class="header">
-      <div class="title">
-        <!-- <div class="Grey-Background-box">
-          <img src="/icon/default/算法首页小图标.svg" style="width: 40px;height: 40px;" alt="">
-        </div>
-        <span>感知算法评测结果</span> -->
-      </div>
-      <div class="btn-add">
-        <!-- <el-button @click="addScript" type="primary" icon="el-icon-plus">新增算法</el-button> -->
-        <!-- <el-button type="info" icon="el-icon-plus" @click="clickAdd">新增算法</el-button> -->
-        <!-- <el-button v-if="activeIndex =='single' " @click="merge" type="primary">合并</el-button> -->
-      </div>
-    </div>
     <!-- 筛选 -->
     <div class="search">
       <div class="search-input">
@@ -293,7 +279,8 @@ export default {
     margin-left: 8px;
   }
   .table_list{
-    height: calc(100% - 144px);
+    // height: calc(100% - 144px);
+    height: calc(100% - 80px);
 
     .el-table::before {
       background-color: transparent;

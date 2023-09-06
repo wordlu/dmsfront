@@ -2,7 +2,6 @@ import Vue from 'vue'
 import VueRouter from 'vue-router'
 import layout from '../layout'
 import stepList from '../views/script/list'
-import scriptInfo from '../views/script/scriptInfo.vue'
 Vue.use(VueRouter)
 
 const routes = [
@@ -18,11 +17,6 @@ const routes = [
         path: 'stepShowList/:id',
         name: 'stepList',
         component: stepList
-      },
-      {
-        path: 'scriptInfo/:id',
-        name: 'scriptInfo',
-        component: scriptInfo
       },
     ]
   },
