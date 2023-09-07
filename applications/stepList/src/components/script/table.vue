@@ -192,27 +192,30 @@
         </el-col>
       </el-row>
       <el-form :inline="true" :model="formInline" class="demo-form-inline">
-        <el-form-item label="步骤">
-          <el-select v-model="formInline.step" placeholder="步骤">
-            <el-option label="区域一" value="shanghai"></el-option>
-            <el-option label="区域二" value="beijing"></el-option>
-          </el-select>
-        </el-form-item>
-        <el-form-item label="类型">
-          <el-select v-model="formInline.type" placeholder="类型">
-            <el-option label="区域一" value="shanghai"></el-option>
-            <el-option label="区域二" value="beijing"></el-option>
-          </el-select>
-        </el-form-item>
-        <el-form-item label="时间">
-          <el-date-picker
-            v-model="formInline.date"
-            type="daterange"
-            range-separator="-"
-            start-placeholder="开始日期"
-            end-placeholder="结束日期">
-          </el-date-picker>
-        </el-form-item>
+        <el-form-item>
+            <el-date-picker
+              v-model="formInline.date"
+              type="daterange"
+              range-separator="-"
+              start-placeholder="开始日期"
+              end-placeholder="结束日期">
+            </el-date-picker>
+          </el-form-item>
+          <el-form-item>
+            <el-select v-model="formInline.step" placeholder="请选择步骤" multiple collapse-tags>
+              <el-option v-for="step in stepList" :key="step.id" :label="step.name" :value="step.name"></el-option>
+            </el-select>
+          </el-form-item>
+          <el-form-item>
+            <el-select v-model="formInline.group" placeholder="请选择组" @change="changeUserList" clearable>
+              <el-option v-for="group in groupList" :key="group.id" :label="group.name" :value="group.id"></el-option>
+            </el-select>
+          </el-form-item>
+          <el-form-item>
+            <el-select v-model="formInline.user" placeholder="请选择人员" clearable>
+              <el-option v-for="user in userList" :key="user.id" :label="user.name" :value="user.id"></el-option>
+            </el-select>
+          </el-form-item>
       </el-form>
       <div class="chart-item" >
         <insightpage  :allData="allData1"/>
@@ -288,56 +291,16 @@ export default {
       tableHead: [],
       skipSubStep: '',
       chartStepName: '任务统计',
+      stepList: [],
+      groupList: [],
+      userList: [],
       formInline: {
         step: '',
-        type: '',
-        date: ''
+        date: '',
+        user: '',
+        group: ''
       },
-      cardArray: [{
-        name: "任务总量",
-        prop: 'prop1',
-        value: '29'
-      },{
-        name: "任务总量2",
-        prop: 'prop1',
-        value: '292'
-      },{
-        name: "任务总量3",
-        prop: 'prop1',
-        value: '292'
-      },{
-        name: "任务总量4",
-        prop: 'prop1',
-        value: '292'
-      },{
-        name: "任务总量5",
-        prop: 'prop1',
-        value: '292'
-      },{
-        name: "任务总量6",
-        prop: 'prop1',
-        value: '292'
-      },{
-        name: "任务总量7",
-        prop: 'prop1',
-        value: '292'
-      },{
-        name: "任务总量8",
-        prop: 'prop1',
-        value: '292'
-      },{
-        name: "任务总量9",
-        prop: 'prop1',
-        value: '292'
-      },{
-        name: "任务总量10",
-        prop: 'prop1',
-        value: '292'
-      },{
-        name: "任务总量11",
-        prop: 'prop1',
-        value: '292'
-      }],
+      cardArray: {},
       allData1: {
         data: [],
         activeContent: {
@@ -349,12 +312,18 @@ export default {
         },
         initHeight: 280,
         initWidth: 0,
-        initTitle: 'DUT物体个数',
+        initTitle: '按步骤统计任务个数',
         needTitle: true,
       },
     }
   },
   watch:{
+    formInline:{
+      handler(newVal){
+        this.getChartData()
+      },
+      deep: true
+    },
     search:{
       handler(newVal){
         let tags = []
@@ -378,8 +347,60 @@ export default {
     this.getSteps()
     window.addEventListener('message', this.handleMessage);
     this.skipSubStep = this.getUrlKey('chart')
+    this.getSteps() //获取步骤
+    this.getGroups() //获取组
+    this.getUserList() //获取用户
   },
   methods: {
+    getChartData() {
+      const params = {
+          "project.project":"LD5859ccb8",
+          "type": 'project', //project, step
+      }
+      if (this.formInline.step.length > 0) params['project.name'] = this.formInline.step.join(',')
+      if (this.formInline.group) params['project.groupsid'] = this.formInline.group
+      if (this.formInline.user) params['project.operator'] = this.formInline.user
+      func_collect_data(params).then(data => {
+        //图表数据
+        this.allData1.activeContent.x = 'x'
+        this.allData1.activeContent.y = 'y'
+        this.allData1.activeContent.z = 'z'
+        this.allData1.data = data.char_list
+        //卡片数据
+        this.cardArray = Object.keys(data)
+          .filter((key) => key !== 'char_list')
+          .reduce((obj, key) => {
+            return Object.assign(obj, {
+              [key]: data[key]
+            });
+          }, {});
+        }).catch(_ => {
+          console.log(_)
+        })
+    },
+    changeUserList() {
+      let params = {}
+      if (this.formInline.group) {
+        this.formInline.user = ''
+        params['filter[groups]'] = this.formInline.group
+      }
+      this.getUserList(params)
+    },
+    getUserList(data) {
+      const params={
+        ...data,
+        'sort':'-created',
+        'include':'groups'//附加组信息
+      }
+      this.$labelApi['findAll']('users',params).then(res=>{
+        this.userList = res.data
+      })
+    },
+    getGroups() {
+      this.$labelApi['findAll']('groups',{index:2}).then(res=>{
+        this.groupList = res.data
+      })
+    },
     setAllTags(tags){
       this.iconsall = tags
     },
@@ -513,6 +534,7 @@ export default {
     getTasks(data) {
       const [ firstItem ] = Object.values(data.parameters)
       const [subSteps] = firstItem.params
+      this.stepList = subSteps
       if (subSteps) {
         this.subSteps = JSON.parse(subSteps.value)
         if (this.skipSubStep) {

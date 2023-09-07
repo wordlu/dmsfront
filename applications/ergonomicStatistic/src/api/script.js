@@ -5,7 +5,7 @@ export function func_collect_data(params){
   return request({
     url: `/api/func_collect_data`,
     method: 'GET',
-    body: params
+    params
   })
 }
 
