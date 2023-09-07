@@ -10,6 +10,77 @@
     <!--  -->
     <!-- task -->
     <div v-if="activeIndex !== chartStepName">
+      <!-- 筛选 -->
+      <div class="search">
+        <div class="search-input">
+          <el-input
+            placeholder="搜索数据集名称"
+            prefix-icon="el-icon-search"
+            clearable
+            v-model="searchForm.input">
+          </el-input>
+          <!-- <div class="vertical"></div> -->
+        </div>
+        <!-- 时间 -->
+        <div class="block">
+          <el-date-picker
+            v-model="searchForm.time"
+            type="datetimerange"
+            :picker-options="pickerOptions"
+            range-separator="至"
+            start-placeholder="开始日期"
+            end-placeholder="结束日期"
+            align="right">
+          </el-date-picker>
+        </div>
+        <!-- 筛选按钮 -->
+        <filterTagsVue 
+          :showFilterContent="showFilterContent" 
+          :oneClearTag="oneClearTag" 
+          :icons="searchForm.icons"
+          @setAllTags="setAllTags"
+          @reFilter="reFilter"
+          @setShowFilterContent="setShowFilterContent" />
+        <tagsVue style="height: 32px;margin-top: 4px;" :icons="searchForm.icons" @clearTag="clearTag"/>
+        <div class="search-input">
+          <el-input
+            placeholder="搜索任务ID"
+            prefix-icon="el-icon-search"
+            
+            clearable
+            v-model="searchForm.input">
+          </el-input>
+          <div class="vertical"></div>
+        </div>
+        <div class="search-input">
+          <el-input
+            placeholder="搜索任务名称"
+            prefix-icon="el-icon-search"
+
+            clearable
+            v-model="searchForm.input">
+          </el-input>
+          <div class="vertical"></div>
+        </div>
+        <div class="search-input">
+          <el-input
+            placeholder="搜索任务状态"
+            prefix-icon="el-icon-search"
+            
+            clearable
+            v-model="searchForm.input">
+          </el-input>
+          <div class="vertical"></div>
+        </div>
+        <div class="search-input">
+          <el-input
+            placeholder="搜索人员名称"
+            prefix-icon="el-icon-search"
+            clearable
+            v-model="searchForm.input">
+          </el-input>
+        </div>
+      </div>
       <el-table 
         ref="multipleTable"
         :key="subStep"
@@ -166,6 +237,41 @@ export default {
   },
   data(){
     return{
+      pickerOptions: {
+          shortcuts: [{
+            text: '最近一周',
+            onClick(picker) {
+              const end = new Date();
+              const start = new Date();
+              start.setTime(start.getTime() - 3600 * 1000 * 24 * 7);
+              picker.$emit('pick', [start, end]);
+            }
+          }, {
+            text: '最近一个月',
+            onClick(picker) {
+              const end = new Date();
+              const start = new Date();
+              start.setTime(start.getTime() - 3600 * 1000 * 24 * 30);
+              picker.$emit('pick', [start, end]);
+            }
+          }, {
+            text: '最近三个月',
+            onClick(picker) {
+              const end = new Date();
+              const start = new Date();
+              start.setTime(start.getTime() - 3600 * 1000 * 24 * 90);
+              picker.$emit('pick', [start, end]);
+            }
+          }]
+      },
+      value2: '',
+      searchForm:{
+        input:'',
+        icons:[]
+      },
+      iconsall:[],
+      showFilterContent:false,
+      oneClearTag:{},
       subSteps: [],
       subStep: '',
       activeIndex: '',
@@ -274,6 +380,24 @@ export default {
     this.skipSubStep = this.getUrlKey('chart')
   },
   methods: {
+    setAllTags(tags){
+      this.iconsall = tags
+    },
+    setShowFilterContent(bool){
+      this.showFilterContent = bool
+    },
+    clearTag(item){
+      this.oneClearTag = {}
+      this.oneClearTag = item
+    },
+    reFilter(){
+      this.searchForm.icons = []
+    },
+    addScript(){
+
+      const h = this.$createElement;
+      contactMessageBox(h, (err) => console.log(err))
+    },
     getUrlKey: function (name) {
         return decodeURIComponent((new RegExp('[?|&]' + name + '=' + '([^&;]+?)(&|#|;|$)').exec(location.href) || [, ""])[1].replace(/\+/g, '%20')) || null
     },
@@ -336,7 +460,6 @@ export default {
       })
     },
     getChartData() {
-      debugger
       this.chartItemWidth = this.$refs.chartAreaItem.offsetWidth - 24 * 4
       this.allData1.initWidth = this.chartItemWidth
       this.allData1.data = [
@@ -547,7 +670,7 @@ export default {
 <style lang="scss">
 .script_table{
   height: 100%;
-  padding-top: 15px;
+  // padding-top: 15px;
   .el-table__header-wrapper{
     display: none;
   }

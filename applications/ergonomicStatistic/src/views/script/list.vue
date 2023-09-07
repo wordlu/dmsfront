@@ -86,7 +86,7 @@
 import jsCookie from 'js-cookie'
 import insightpage from '@/components/d3BaseChartFilter/insightpage.vue'
 
-import { func_create_label_task } from '@/api/datasetStep';
+import { func_collect_data } from '@/api/script';
  
 export default {
   components:{
@@ -185,53 +185,6 @@ export default {
     this.chartItemWidth = this.$refs.chartAreaItem.offsetWidth - 24 * 4
     this.allData1.initWidth = this.chartItemWidth
     this.allData2.initWidth = this.chartItemWidth
-    this.allData1.data = [
-        {
-            "x": "博世标注质检",
-            "y": 32,
-            "z": "测试1"
-        },
-        {
-            "x": "博世标注质检",
-            "y": 55,
-            "z": "测试2"
-        },
-        {
-            "x": "博世标注质检",
-            "y": 100,
-            "z": "测试3"
-        },
-        {
-            "x": "物体车切出",
-            "y": 10,
-            "z": "测试1"
-        },
-        {
-            "x": "物体车切出",
-            "y": 34,
-            "z": "测试2"
-        },
-        {
-            "x": "主车减速",
-            "y": 60,
-            "z": "测试1"
-        },
-        {
-            "x": "主车减速",
-            "y": 90,
-            "z": "测试2"
-        },
-        {
-            "x": "物体车切入",
-            "y": 32,
-            "z": "测试1"
-        },
-        {
-            "x": "物体车切入",
-            "y": 55,
-            "z": "测试2"
-        },
-    ]
     this.allData2.data = [
         {
             "x": "物体车切出",
@@ -258,7 +211,7 @@ export default {
             "y1": 800,
         },
     ]
-
+    this.getChartData()
   },
   methods:{
     doubleClickChart(data) {
@@ -267,21 +220,21 @@ export default {
     handleClick(tab, event) {
       console.log(tab, event);
     },
-    createTaskSubmit(data) {
-      func_create_label_task({ 
-        "step_id": this.currentStep.id,
-        "owner": jsCookie.get('account'),
-        "input_dataset": data[0].id
-      }).then(data => {
-        this.$message({
-          type: 'success',
-          message: '创建任务成功'
-        });
+    getChartData() {
+      const params = {
+          "project.project":"LD5859ccb8",
+          "project.name": "博世人工挑选",
+          "step.operator": "LDedb9be87",
+          "step.status": "待开始",
+          "type": 'project', //project, step
+      }
+      func_collect_data(params).then(data => {
+        this.allData1.activeContent.x = 'x'
+        this.allData1.activeContent.y = 'y'
+        this.allData1.activeContent.z = 'z'
+        this.allData1.data = data.char_list
       }).catch(_ => {
-        this.$message({
-          type: 'error',
-          message: '创建任务失败'
-        });
+        console.log(_)
       })
     },
     next(i, data) {
@@ -397,4 +350,4 @@ export default {
 
 }
 
-</style>
+</style>@/api/script
