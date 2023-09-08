@@ -34,14 +34,14 @@
           </el-date-picker>
         </div>
         <!-- 筛选按钮 -->
-        <filterTagsVue 
+        <!-- <filterTagsVue 
           :showFilterContent="showFilterContent" 
           :oneClearTag="oneClearTag" 
           :icons="searchForm.icons"
           @setAllTags="setAllTags"
           @reFilter="reFilter"
           @setShowFilterContent="setShowFilterContent" />
-        <tagsVue style="height: 32px;margin-top: 4px;" :icons="searchForm.icons" @clearTag="clearTag"/>
+        <tagsVue style="height: 32px;margin-top: 4px;" :icons="searchForm.icons" @clearTag="clearTag"/> -->
         <div class="search-input">
           <el-input
             placeholder="搜索任务ID"
@@ -177,7 +177,14 @@
         </el-pagination>
       </div>
       <el-dialog title="详细信息" :visible.sync="showDetailsDialog">
-        <el-table border :data="DetailsDialogData" class="show-detail-table">
+        <el-descriptions title="文件信息">
+            <el-descriptions-item 
+              v-for="(value,key) in DetailsDialogData" 
+              :key="key"
+              :label="key">{{ value }}</el-descriptions-item>
+        </el-descriptions>
+        <div class="errot-title">错误信息</div>
+        <el-table border :data="DetailsDialogComments" style="height: 200px;" class="show-detail-table">
           <el-table-column v-for="(item,index) in tableHead" :key="item+index" :label="item" :property="item"></el-table-column>
         </el-table>
       </el-dialog>
@@ -191,32 +198,6 @@
           </el-card>
         </el-col>
       </el-row>
-      <el-form :inline="true" :model="formInline" class="demo-form-inline">
-        <el-form-item>
-            <el-date-picker
-              v-model="formInline.date"
-              type="daterange"
-              range-separator="-"
-              start-placeholder="开始日期"
-              end-placeholder="结束日期">
-            </el-date-picker>
-          </el-form-item>
-          <el-form-item>
-            <el-select v-model="formInline.step" placeholder="请选择步骤" multiple collapse-tags>
-              <el-option v-for="step in stepList" :key="step.id" :label="step.name" :value="step.name"></el-option>
-            </el-select>
-          </el-form-item>
-          <el-form-item>
-            <el-select v-model="formInline.group" placeholder="请选择组" @change="changeUserList" clearable>
-              <el-option v-for="group in groupList" :key="group.id" :label="group.name" :value="group.id"></el-option>
-            </el-select>
-          </el-form-item>
-          <el-form-item>
-            <el-select v-model="formInline.user" placeholder="请选择人员" clearable>
-              <el-option v-for="user in userList" :key="user.id" :label="user.name" :value="user.id"></el-option>
-            </el-select>
-          </el-form-item>
-      </el-form>
       <div class="chart-item" >
         <insightpage  :allData="allData1"/>
       </div>
@@ -224,7 +205,7 @@
   </div>
 </template>
 <script>
-import { func_label_task_transition, func_list_label_task } from '@/api/stepList'
+import { func_label_task_transition, func_list_label_task, func_label_task_transition_get } from '@/api/stepList'
 import tags from '@/components/tags/tags.vue'
 import jsCookie from 'js-cookie'
 import insightpage from '@/components/d3BaseChartFilter/insightpage.vue'
@@ -272,7 +253,7 @@ export default {
         input:'',
         icons:[]
       },
-      iconsall:[],
+      // iconsall:[],
       showFilterContent:false,
       oneClearTag:{},
       subSteps: [],
@@ -287,7 +268,8 @@ export default {
         'limit': 10,
       },
       showDetailsDialog: false,
-      DetailsDialogData: [],
+      DetailsDialogData: {},
+      DetailsDialogComments: [],
       tableHead: [],
       skipSubStep: '',
       chartStepName: '任务统计',
@@ -347,9 +329,9 @@ export default {
     this.getSteps()
     window.addEventListener('message', this.handleMessage);
     this.skipSubStep = this.getUrlKey('chart')
-    this.getSteps() //获取步骤
-    this.getGroups() //获取组
-    this.getUserList() //获取用户
+    // this.getSteps() //获取步骤
+    // this.getGroups() //获取组
+    // this.getUserList() //获取用户
   },
   methods: {
     getChartData() {
@@ -662,7 +644,30 @@ export default {
       }).catch(_ => {
         this.$message({
           type: 'error',
-          message: '操作失败'
+          message: 'put操作失败'
+        });
+      })
+    },
+    getTaskTransition(row, command) {
+      func_label_task_transition_get({
+        assignment_id:row.attributes.current['_id'],
+        action: command,
+      }).then((data) => {
+        const target_path = data.data.target_path
+        if (target_path) {
+          window.parent.postMessage({
+            cmd: "请求QT",
+            result: {
+              row,
+              type: command,
+              targetPath: target_path
+            }
+          }, '*');
+        }
+      }).catch(_ => {
+        this.$message({
+          type: 'error',
+          message: '请求qt前操作失败'
         });
       })
     },
@@ -670,18 +675,14 @@ export default {
       if (command === '跳过' || command === '开始' || command === '挑选') {
         this.getOpt(row, command)
       } else if (command === '打回' || command === '完成') {
-        window.parent.postMessage({
-          cmd: "请求QT",
-          result: {
-            row,
-            type: command
-          }
-        }, '*');
+        this.getTaskTransition(row, command)
+        
       } else if (command === '查看详情') {
         this.showDetailsDialog = true
         this.DetailsDialogData = row.attributes.current.collection.params.data
-        if (this.DetailsDialogData[0]) {
-          this.tableHead = Object.keys(this.DetailsDialogData[0])
+        this.DetailsDialogComments = row.attributes.current.collection.params.comments
+        if (this.DetailsDialogComments[0]) {
+          this.tableHead = Object.keys(this.DetailsDialogComments[0])
         }
       }
     },
@@ -730,6 +731,12 @@ export default {
 
   .chart-area {
     margin-top: 20px;
+  }
+
+  .errot-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #303133;
   }
 }
 

@@ -26,7 +26,8 @@ export default {
     return{
       iconsall:[],
       showFilterContent:false,
-      oneClearTag:{}
+      oneClearTag:{},
+      search: {}
     }
   },
   methods:{

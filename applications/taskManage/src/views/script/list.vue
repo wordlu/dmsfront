@@ -24,6 +24,7 @@
 import jsCookie from 'js-cookie'
 import { func_create_label_task } from '@/api/datasetStep';
 import qtwebMsg from '@/utils/pyQt/main'
+import { Message } from 'element-ui';
 
 export default {
   components:{
@@ -32,8 +33,8 @@ export default {
     return{
       active: 0,
       steplist: [],
-      iframeSrc: 'http://localhost:1025/project/stepShowList/',
-      // iframeSrc: 'http://cx.dms.ld-base.10.86.14.200.nip.io/project/stepShowList/',
+      // iframeSrc: 'http://localhost:1025/project/stepShowList/',
+      iframeSrc: 'http://cx.dms.ld-base.10.86.14.200.nip.io/project/stepShowList/',
       projectId: '',
       currentStep: {},
       url: '',
@@ -48,8 +49,8 @@ export default {
     this.getSteps()
   },
   mounted(){
-    // document.domain='10.86.14.200.nip.io'
-    document.domain='localhost'
+    document.domain='10.86.14.200.nip.io'
+    // document.domain='localhost'
     window.addEventListener('message', this.handleMessage);
     this.iframeWin = this.$refs.iframe.contentWindow;
     this.skipStep = this.getUrlKey('step')
@@ -77,25 +78,37 @@ export default {
     },
     submitTask(data) {
       let cat = ''
-      let datasetPrefix = ''
-      let methods = 'ctx_check'
-
+      // let datasetPrefix = ''
+      let methods = 'ctx_upload'
       const rowData = data['row'] ? data['row']['attributes'] : null
       if (rowData) {
         cat = rowData['current']['cat']
-        datasetPrefix = rowData['current']['dataset']['prefix']
+        // datasetPrefix = rowData['current']['dataset']['prefix']
       }
-      if (cat === '标注') methods = 'ctx_label'
-      const params = {path: datasetPrefix}
+      // if (cat === '标注') methods = 'ctx_label'
+      const params = {
+          "path": data.targetPath,
+          "category": cat,
+          "action": data.type
+      }
+
       qtwebMsg.sendMsg(methods, JSON.stringify(params), (qtData) => this.submitTaskStep(this.currentStepData, qtData))
     },
     submitTaskStep(data, qtData) {
-      console.error('qtData', qtData)
+      console.error(qtData)
+      const qtd = JSON.parse(qtData)
+      if (qtd.error) {
+        this.$message({
+          type: 'error',
+          message: qtd.error
+        });
+        return;
+      }
       this.iframeWin.postMessage({
         cmd: '请求QT回调',
         result: {
           ...data, 
-          qtData: JSON.parse(qtData)
+          qtData: qtd
         }
       }, '*')
     },

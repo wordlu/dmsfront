@@ -17,3 +17,12 @@ export function func_label_task_transition(data){
     data
   })
 }
+
+// 获取assigment检查文件路径
+export function func_label_task_transition_get(params){
+  return request({
+    url: `/api/func_label_task_transition`,
+    method: 'GET',
+    params
+  })
+}
