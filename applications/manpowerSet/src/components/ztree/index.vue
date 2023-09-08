@@ -7,19 +7,24 @@
         <el-button type="success" v-if="!selectedFirstLevel" @click="addFirstLevel" icon="el-icon-plus" size="mini" circle></el-button>
         <!-- 二级 -->
         <el-button type="primary" v-if="selectedFirstLevel" @click="addGroup" icon="el-icon-plus" size="mini" circle></el-button>
-        <el-button type="primary" @click="updataGroups" icon="el-icon-edit" size="mini" circle></el-button>
+        <el-button type="primary" @click="updateGroup" icon="el-icon-edit" size="mini" circle></el-button>
         <el-button type="danger" @click="deleteLevel" v-if="this.selectedNode" icon="el-icon-delete" size="mini" circle></el-button>
       </div>
     </div>
     <div class="group-tree-box">
       <el-tree :data="trees" :props="treeProps" :lazy="true" :load="loadNode" @node-click="handleNodeClick"></el-tree>
     </div>
+    <addGropVue :addGropProps="addGropProps" @getGroups="getGroups" @reData="reData" v-if="addGropProps.dialogVisible" />
   </div>
 </template>
 
 <script>
-import {groups_children,label_tasks_groups_remove } from '@/api/label_dms'
+import { groups_children , label_tasks_groups_remove } from '@/api/label_dms'
+import addGropVue from './components/addGroup.vue'
 export default {
+  components:{
+    addGropVue
+  },
   data() {
     return {
       users:[],
@@ -29,6 +34,9 @@ export default {
       treeProps: {
         label: 'name',
         children: 'children'
+      },
+      addGropProps:{
+        dialogVisible:false
       }
     };
   },
@@ -43,8 +51,8 @@ export default {
         if (node.data?.id) {
           groups_children({'id':node.data.id}).then(res=>{
             const transformedArray = res.data.map(item => {
-              const { attributes, ...rest } = item;
-              return { ...rest, ...attributes };
+              const { attributes , ...rest } = item;
+              return { ...rest , ...attributes };
             });
             resolve(transformedArray);
           })
@@ -56,29 +64,34 @@ export default {
         this.trees = res.data;
       })
     },
+    reData(){
+      this.$emit('reData')
+    },
     addGroup(){
-      this.$prompt('请输入小组名称', '新增组', {
-        confirmButtonText: '确定',
-        cancelButtonText: '取消',
-        inputPattern: /^[^\s]+[\s]*.*$/,
-        inputErrorMessage: '名称不能为空'
-      }).then(({ value }) => {
-        let params = {
-          'type':'group',
-          'index':2,
-          'name':value,
-          'parent':this.selectedNode.id
-        }
-        this.$labelApi['addItem']('groups',params).then(res=>{
-          this.getGroups()
-          this.$emit('reData')
-        })
-      }).catch(() => {
-        this.$message({
-          type: 'info',
-          message: '取消输入'
-        });
-      });
+      this.addGropProps.parentId = this.selectedNode.id
+      this.addGropProps.dialogVisible = true
+      // this.$prompt('请输入小组名称', '新增组', {
+      //   confirmButtonText: '确定',
+      //   cancelButtonText: '取消',
+      //   inputPattern: /^[^\s]+[\s]*.*$/,
+      //   inputErrorMessage: '名称不能为空'
+      // }).then(({ value }) => {
+      //   let params = {
+      //     'type':'group',
+      //     'index':2,
+      //     'name':value,
+      //     'parent':this.selectedNode.id
+      //   }
+      //   this.$labelApi['addItem']('groups',params).then(res=>{
+      //     this.getGroups()
+      //     this.$emit('reData')
+      //   })
+      // }).catch(() => {
+      //   this.$message({
+      //     type: 'info',
+      //     message: '取消输入'
+      //   });
+      // });
     },
     // new
     addFirstLevel() {
@@ -131,23 +144,27 @@ export default {
         }
       }
     },
-    updataGroups() {
-      this.$prompt(this.selectedNode.name+'将更名为', '编辑组', {
-        confirmButtonText: '确定',
-        cancelButtonText: '取消',
-        inputPattern: /^[^\s]+[\s]*.*$/,
-        inputErrorMessage: '名称不能为空'
-      }).then(({ value }) => {
-        this.$labelApi['updateItem']('groups',this.selectedNode.id,{'name':value}).then(res=>{
-          this.getGroups()
-          this.$emit('reData')
-        })
-      }).catch(() => {
-        this.$message({
-          type: 'info',
-          message: '取消输入'
-        });       
-      });
+    updateGroup() {
+      this.addGropProps.parentId = this.selectedNode.id
+      this.addGropProps.type = 'edit'
+      this.addGropProps.row = this.selectedNode
+      this.addGropProps.dialogVisible = true
+      // this.$prompt(this.selectedNode.name+'将更名为', '编辑组', {
+      //   confirmButtonText: '确定',
+      //   cancelButtonText: '取消',
+      //   inputPattern: /^[^\s]+[\s]*.*$/,
+      //   inputErrorMessage: '名称不能为空'
+      // }).then(({ value }) => {
+      //   this.$labelApi['updateItem']('groups',this.selectedNode.id,{'name':value}).then(res=>{
+      //     this.getGroups()
+      //     this.$emit('reData')
+      //   })
+      // }).catch(() => {
+      //   this.$message({
+      //     type: 'info',
+      //     message: '取消输入'
+      //   });       
+      // });
     },
     findParentNode(nodes, targetNode) {
       for (const node of nodes) {

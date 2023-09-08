@@ -62,21 +62,35 @@ export function func_report_export(data){
   })
 }
 
-// 导出部门/api/func_report_department_export/?start_date=2023-07-05&end_date=2023-07-14&department="数据解决方案"
-export function func_report_department_export(params){
+export function func_report_department_export(data){
+  let url = '/api/func_report_department_export/'
+  let matrix = Object.entries(data)
+  matrix.forEach((item,index)=>{
+    if(index == 0){
+      url+=`?${item[0]}=${item[1]}`
+    }else{
+      url+=`&${item[0]}=${item[1]}`
+    }
+  })
   return request({
-    url: `/api/func_report_department_export/`,
-    method: 'GET',
-    params
+    url: url,
+    method: 'GET'
   })
 }
 
-// 售前项目导出 `/api/func_report_presale_export/?project_name=&start_date=&end_date=
-export function func_report_presale_export(params){
+export function func_report_presale_export(data){
+  let url = '/api/func_report_presale_export/'
+  let matrix = Object.entries(data)
+  matrix.forEach((item,index)=>{
+    if(index == 0){
+      url+=`?${item[0]}=${item[1]}`
+    }else{
+      url+=`&${item[0]}=${item[1]}`
+    }
+  })
   return request({
-    url: `/api/func_report_presale_export/`,
-    method: 'GET',
-    params
+    url: url,
+    method: 'GET'
   })
 }
 

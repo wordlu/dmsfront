@@ -69,7 +69,7 @@ export default {
       this.$refs[formName].validate((valid) => {
         if (valid) {
           let options={
-            user_id:this.changePasswordProps.row.id,
+            user_id:this.changePasswordProps.row.userid,
             password:this.ruleForm.pass
           }
           putUsers(options).then(res=>{
@@ -78,7 +78,7 @@ export default {
               message: '新密码修改成功',
               type: 'success'
             });
-            this.updatePasswordProps.dialogVisible = false
+            this.changePasswordProps.dialogVisible = false
           }).catch(err=>{
             this.$notify({
               title: '警告',

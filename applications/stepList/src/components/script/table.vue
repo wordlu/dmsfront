@@ -7,7 +7,6 @@
         :index="item.sub_step_name">{{ item.sub_step_name }}</el-menu-item>
       <el-menu-item :index="chartStepName">{{ chartStepName }}</el-menu-item>
     </el-menu>
-    <!--  -->
     <!-- task -->
     <div v-if="activeIndex !== chartStepName">
       <!-- 筛选 -->
@@ -89,15 +88,25 @@
         style="width: 100%;height: calc(100vh - 240px);overflow: auto;">
         <el-table-column
           prop="id"
-          label="id" >
+          width="120px">
           <template slot-scope="scope">
           {{scope.row.id}}
+          </template>
+        </el-table-column>
+         <!-- 用户名称 -->
+         <el-table-column
+          show-overflow-tooltip
+          label="用户名称"
+          width="120px">
+          <template slot-scope="scope">
+          {{scope.row.attributes.current.user_name}}
           </template>
         </el-table-column>
         <!-- 任务名称 -->
         <el-table-column
           show-overflow-tooltip
-          label="taskname" >
+          label="任务名称" 
+          width="160px">
           <template slot-scope="scope">
           {{getRowData(scope.row, 'taskname')}}
           </template>
@@ -110,11 +119,11 @@
           </template>
         </el-table-column>
         <!-- 数据集名称 -->
-        <el-table-column show-overflow-tooltip>
+        <!-- <el-table-column show-overflow-tooltip>
           <template slot-scope="scope">
             {{getRowData(scope.row, 'datasetName')}}
           </template>
-        </el-table-column>
+        </el-table-column> -->
       
         <!-- 标注数据集 tag-->
         <el-table-column  
@@ -126,24 +135,24 @@
           </template>
         </el-table-column>
         <!-- 数据集地址 -->
-        <el-table-column show-overflow-tooltip>
+        <el-table-column label="数据集地址" show-overflow-tooltip width="120px">
           <template slot-scope="scope">
             {{getRowData(scope.row, 'datasetPrefix')}}
           </template>
         </el-table-column>
-        <!-- 状态 -->
-        <el-table-column >
+        <el-table-column width="80px" label="作业状态" >
           <template slot-scope="scope">
-            <!-- ||'Processing' -->
-          <!-- <span style="color: red;" v-if="scope.row.status=='failed'">失败</span>
-          <span style="color: blue;" v-else-if="scope.row.status=='running'">进行中</span> 
-          <span style="color: green;" v-else-if="scope.row.status=='success'">已通过</span> 
-          <span style="color: yellow;" v-else-if="scope.row.status=='queued'">排队中</span> -->
+           {{ scope.row.attributes.current.status }}
+          </template>
+        </el-table-column>
+        <!-- 状态 -->
+        <el-table-column width="80px" label="任务状态" >
+          <template slot-scope="scope">
           {{getRowData(scope.row, 'status')}}
           </template>
         </el-table-column>
         <el-table-column
-          prop="name"
+            prop="name"
           label="操作"
           width="50">
           <template slot-scope="scope">
@@ -152,14 +161,16 @@
                 <el-button type="text" size="small" icon="el-icon-more"></el-button>
               </span>
               <el-dropdown-menu slot="dropdown">
-                <el-dropdown-item  command="开始" icon="el-icon-more" 
+                <el-dropdown-item  command="开始" icon="el-icon-more"
                   v-show="showDropdownMenu(scope.row, '开始')">开始任务</el-dropdown-item>
-                <el-dropdown-item  command="完成" icon="el-icon-more" 
+                <el-dropdown-item  command="完成" icon="el-icon-more"
                   v-show="showDropdownMenu(scope.row, '完成')">提交任务</el-dropdown-item>
-                <el-dropdown-item  command="跳过" icon="el-icon-more" 
+                <el-dropdown-item  command="跳过" icon="el-icon-more"
                   v-show="showDropdownMenu(scope.row, '跳过')">跳过任务</el-dropdown-item>
                 <el-dropdown-item  command="打回" icon="el-icon-more"
                   v-show="showDropdownMenu(scope.row, '打回')">退回任务 </el-dropdown-item>
+                  <el-dropdown-item  command="重新分配" icon="el-icon-more"
+                  v-show="is_owner && scope.row.attributes.status == '待开始'">重新分配 </el-dropdown-item>
                 <el-dropdown-item  command="查看详情" icon="el-icon-more">查看详情 </el-dropdown-item>
               </el-dropdown-menu>
             </el-dropdown>
@@ -199,9 +210,10 @@
         </el-col>
       </el-row>
       <div class="chart-item" >
-        <insightpage  :allData="allData1"/>
+        <insightpage :allData="allData1"/>
       </div>
     </div>
+    <reassignTaskVue :reassignTaskProps="reassignTaskProps" @getList="getList" v-if="reassignTaskProps.dialogVisible" />
   </div>
 </template>
 <script>
@@ -209,11 +221,13 @@ import { func_label_task_transition, func_list_label_task, func_label_task_trans
 import tags from '@/components/tags/tags.vue'
 import jsCookie from 'js-cookie'
 import insightpage from '@/components/d3BaseChartFilter/insightpage.vue'
+import reassignTaskVue from './reassignTask.vue'
 
 export default {
   components:{
     tags,
-    insightpage
+    insightpage,
+    reassignTaskVue
   },
   props:{
     search:Object,
@@ -297,6 +311,11 @@ export default {
         initTitle: '按步骤统计任务个数',
         needTitle: true,
       },
+      is_owner:false,
+      reassignTaskProps:{
+        dialogVisible:false
+      },
+      group_member:[]
     }
   },
   watch:{
@@ -534,12 +553,12 @@ export default {
       }
     },
     handleSelect(key, keyPath) {
-        this.activeIndex = key
-        if (this.activeIndex === this.chartStepName) {
-          this.getChartData()
-        } else {
-          this.getList(this.activeIndex)
-        }
+      this.activeIndex = key
+      if (this.activeIndex === this.chartStepName) {
+        this.getChartData()
+      } else {
+        this.getList(this.activeIndex)
+      }
     },
     //数组差异检测
     arraysEqual(array1, array2) {
@@ -584,7 +603,6 @@ export default {
       let tagsArr = []
       let iconsall = this.iconsall;
       for(let i=0;i<tags.length;i++){
-
         for(let j=0;j<iconsall.length;j++){
           if(iconsall[j].id == tags[i]){
             tagsArr.push(iconsall[j])
@@ -605,11 +623,12 @@ export default {
         this.total = res.meta.count
         this.subStep = task_type
         this.tableData = [...res.data]
+        this.is_owner = res.meta.is_owner
+        this.group_member = res.meta.group_member
       }).catch(err=>{
         console.log(err)
       })
     },
-
     handleSizeChange(val) {
       this.params.limit = val
       this.getList(this.activeIndex)
@@ -684,6 +703,11 @@ export default {
         if (this.DetailsDialogComments[0]) {
           this.tableHead = Object.keys(this.DetailsDialogComments[0])
         }
+      } else if(command === '重新分配'){
+        this.reassignTaskProps.dialogVisible = true
+        this.reassignTaskProps.row = row
+        this.reassignTaskProps.activeIndex = this.activeIndex
+        this.reassignTaskProps.group_member = this.group_member
       }
     },
   },
@@ -695,7 +719,7 @@ export default {
   height: 100%;
   // padding-top: 15px;
   .el-table__header-wrapper{
-    display: none;
+    // display: none;
   }
   .show-detail-table {
     .el-table__header-wrapper{
