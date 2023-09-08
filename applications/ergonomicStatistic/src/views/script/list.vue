@@ -26,11 +26,11 @@
               end-placeholder="结束日期">
             </el-date-picker>
           </el-form-item>
-          <el-form-item>
+          <!-- <el-form-item>
             <el-select v-model="formInline.step" placeholder="请选择步骤" multiple collapse-tags>
               <el-option v-for="step in stepList" :key="step.id" :label="step.name" :value="step.name"></el-option>
             </el-select>
-          </el-form-item>
+          </el-form-item> -->
           <el-form-item>
             <el-select v-model="formInline.group" placeholder="请选择组" @change="changeUserList" clearable>
               <el-option v-for="group in groupList" :key="group.id" :label="group.name" :value="group.id"></el-option>
