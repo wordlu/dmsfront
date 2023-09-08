@@ -33,14 +33,14 @@
           </el-date-picker>
         </div>
         <!-- 筛选按钮 -->
-        <!-- <filterTagsVue 
+        <filterTagsVue 
           :showFilterContent="showFilterContent" 
           :oneClearTag="oneClearTag" 
           :icons="searchForm.icons"
           @setAllTags="setAllTags"
           @reFilter="reFilter"
           @setShowFilterContent="setShowFilterContent" />
-        <tagsVue style="height: 32px;margin-top: 4px;" :icons="searchForm.icons" @clearTag="clearTag"/> -->
+        <tagsVue style="height: 32px;margin-top: 4px;" :icons="searchForm.icons" @clearTag="clearTag"/>
         <div class="search-input">
           <el-input
             placeholder="搜索任务ID"
@@ -222,12 +222,16 @@ import tags from '@/components/tags/tags.vue'
 import jsCookie from 'js-cookie'
 import insightpage from '@/components/d3BaseChartFilter/insightpage.vue'
 import reassignTaskVue from './reassignTask.vue'
+import tagsVue from '@/components/tags/tags.vue'
+import filterTagsVue from '@/components/tags/filterTags.vue'
 
 export default {
   components:{
     tags,
     insightpage,
-    reassignTaskVue
+    reassignTaskVue,
+    tagsVue,
+    filterTagsVue
   },
   props:{
     search:Object,
