@@ -144,12 +144,6 @@ export default {
   watch:{
     search:{
       handler(newVal){
-
-        // this.params = newVal
-        // let tags = []
-        // newVal.icons.forEach(item => {
-        //   tags.push(item.id)
-        // });
         if(newVal.name !== '' || newVal.name){
           this.params.name = newVal.name
         }else{
@@ -173,18 +167,10 @@ export default {
             delete this.params.groups
           }
         }
-        // this.params.tags = tags.toString()
         this.getListInit()
         this.getList()
       },
       deep: true
-    },
-    dataFromZTREE(newValue, oldValue) {
-      console.log('dataFromZTREE:', newValue);
-      
-    },
-    treesOptions(newValue, oldValue){
-      console.log('treesOptions:', newValue);
     }
   },
   created(){
@@ -202,10 +188,7 @@ export default {
     },
     getgroups1(){
       this.$labelApi['findAll']('groups',{index:2}).then(res=>{
-  
         this.treesOptions = res.data;
-        
-        console.log(this.treesOptions,'所有二级')
       })
     },
     editHandle(){
@@ -296,29 +279,19 @@ export default {
       })
     },
     editUserhandle(){
-       // alert('添加用户')
         this.$labelApi['addItem']('users',this.addData).then(res=>{
-        // this.getGroups()
         this.getList()
         this.$message({
-            message: '新增用户成功',
-            type: 'success'
-          });
-          this.addDialog= false
-
+          message: '新增用户成功',
+          type: 'success'
+        });
+        this.addDialog= false
       })
     },
     addUser(){
       this.addUserProps.dialogVisible = true
-
-      // this.addDialog=true
-      // this.addData={
-      //   name:'',
-      //   tenant:''
-      // }
     },
     toggleSelection(rows) {
-      console.log(rows);
       if (rows) {
         rows.forEach(row => {
           this.$refs.multipleTable.toggleRowSelection(row);
@@ -418,6 +391,7 @@ export default {
         this.changePasswordProps.row = row
         this.changePasswordProps.dialogVisible = true
       } else if(command == 'edit'){
+        this.getgroups1()
         this.editDataGroups = []
         this.editDataGroups = []
         this.editDataGroupsUserId = ''
