@@ -63,29 +63,15 @@ export default {
      const cmd = event.data.cmd ? event.data.cmd : ''
      const data = event.data.result ? event.data.result : {}
      this.currentStepData = data
-    //  const rowData = data['row'] ? data['row']['attributes'] : null
-    //  this.datasetPrefix = ''
-    //  if (rowData) {
-    //   this.datasetPrefix = rowData['current']['dataset']['prefix']
-    //  }
-    //  const qtData ={
-    //   path: this.datasetPrefix,
-    //   "frames":200,
-    //   "boxes": 100
-    //  }
      cmd === '请求QT' && this.submitTask(this.currentStepData)
-    //  cmd === '请求QT' && this.submitTaskStep(data, qtData)
     },
     submitTask(data) {
       let cat = ''
-      // let datasetPrefix = ''
       let methods = 'ctx_upload'
       const rowData = data['row'] ? data['row']['attributes'] : null
       if (rowData) {
         cat = rowData['current']['cat']
-        // datasetPrefix = rowData['current']['dataset']['prefix']
       }
-      // if (cat === '标注') methods = 'ctx_label'
       const params = {
           "path": data.targetPath,
           "category": cat,

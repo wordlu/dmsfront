@@ -1,6 +1,6 @@
 <template>
-  <div class="script_table" ref="chartAreaItem">
-    <el-menu :default-active="activeIndex" class="el-menu-demo" mode="horizontal" @select="handleSelect" >
+  <div class="script_table" ref="chartAreaItem" >
+    <el-menu :default-active="activeIndex" class="el-menu-demo" mode="horizontal" @select="handleSelect">
       <el-menu-item
         v-for="(item,i) in subSteps"
         :key="item.sub_step_name+i"
@@ -119,13 +119,6 @@
             {{ formatter(getRowData(scope.row, 'startdate'),"yyyy-MM-dd hh:mm:ss") }} - {{ formatter(getRowData(scope.row, 'enddate'),"yyyy-MM-dd hh:mm:ss") }}
           </template>
         </el-table-column>
-        <!-- 数据集名称 -->
-        <!-- <el-table-column show-overflow-tooltip>
-          <template slot-scope="scope">
-            {{getRowData(scope.row, 'datasetName')}}
-          </template>
-        </el-table-column> -->
-      
         <!-- 标注数据集 tag-->
         <el-table-column  
           label="标签" align="center">
@@ -203,10 +196,10 @@
     </div>
     <div v-else class="chart-area">
       <el-row :gutter="12">
-        <el-col :span="3" v-for="card in cardArray" :key="card.name" style="margin-bottom: 20px;">
+        <el-col :span="3" v-for="(value,keyName) in cardArray" :key="keyName" style="margin-bottom: 20px;">
           <el-card shadow="always" :body-style="{ 'text-align':'center' }">
-            <div class="card-name">{{ card.name }}</div>
-            <div class="card-value">{{ card.value }}</div>
+            <div class="card-name">{{ keyName }}</div>
+            <div class="card-value">{{ value }}</div>
           </el-card>
         </el-col>
       </el-row>
@@ -218,7 +211,12 @@
   </div>
 </template>
 <script>
-import { func_label_task_transition, func_list_label_task, func_label_task_transition_get } from '@/api/stepList'
+import { 
+  func_label_task_transition, 
+  func_list_label_task, 
+  func_label_task_transition_get, 
+  func_collect_data,
+} from '@/api/stepList'
 import tags from '@/components/tags/tags.vue'
 import jsCookie from 'js-cookie'
 import insightpage from '@/components/d3BaseChartFilter/insightpage.vue'
@@ -236,7 +234,7 @@ export default {
   },
   props:{
     search:Object,
-    iconsall:Array,
+    // iconsall:Array,
   },
   data(){
     return{
@@ -292,15 +290,6 @@ export default {
       tableHead: [],
       skipSubStep: '',
       chartStepName: '任务统计',
-      stepList: [],
-      groupList: [],
-      userList: [],
-      formInline: {
-        step: '',
-        date: '',
-        user: '',
-        group: ''
-      },
       cardArray: {},
       allData1: {
         data: [],
@@ -324,12 +313,6 @@ export default {
     }
   },
   watch:{
-    formInline:{
-      handler(newVal){
-        this.getChartData()
-      },
-      deep: true
-    },
     search:{
       handler(newVal){
         let tags = []
@@ -349,23 +332,23 @@ export default {
       deep: true
     }
   },
-  created(){
+  mounted(){
+    this.chartItemWidth = this.$refs.chartAreaItem.offsetWidth - 24 * 4
+    this.allData1.initWidth = this.chartItemWidth
     this.getSteps()
     window.addEventListener('message', this.handleMessage);
     this.skipSubStep = this.getUrlKey('chart')
-    // this.getSteps() //获取步骤
-    // this.getGroups() //获取组
-    // this.getUserList() //获取用户
+    this.getChartData()
+  },
+  created(){
   },
   methods: {
     getChartData() {
+      const baseProjectId = this.$route.params.id
       const params = {
-          "project.project":"LD5859ccb8",
-          "type": 'project', //project, step
+          "step.project": baseProjectId,
+          "type": 'step',
       }
-      if (this.formInline.step.length > 0) params['project.name'] = this.formInline.step.join(',')
-      if (this.formInline.group) params['project.groupsid'] = this.formInline.group
-      if (this.formInline.user) params['project.operator'] = this.formInline.user
       func_collect_data(params).then(data => {
         //图表数据
         this.allData1.activeContent.x = 'x'
@@ -383,29 +366,6 @@ export default {
         }).catch(_ => {
           console.log(_)
         })
-    },
-    changeUserList() {
-      let params = {}
-      if (this.formInline.group) {
-        this.formInline.user = ''
-        params['filter[groups]'] = this.formInline.group
-      }
-      this.getUserList(params)
-    },
-    getUserList(data) {
-      const params={
-        ...data,
-        'sort':'-created',
-        'include':'groups'//附加组信息
-      }
-      this.$labelApi['findAll']('users',params).then(res=>{
-        this.userList = res.data
-      })
-    },
-    getGroups() {
-      this.$labelApi['findAll']('groups',{index:2}).then(res=>{
-        this.groupList = res.data
-      })
     },
     setAllTags(tags){
       this.iconsall = tags
@@ -486,64 +446,12 @@ export default {
         }
       })
     },
-    getChartData() {
-      this.chartItemWidth = this.$refs.chartAreaItem.offsetWidth - 24 * 4
-      this.allData1.initWidth = this.chartItemWidth
-      this.allData1.data = [
-          {
-              "x": "博世标注质检",
-              "y": 32,
-              "z": "测试1"
-          },
-          {
-              "x": "博世标注质检",
-              "y": 55,
-              "z": "测试2"
-          },
-          {
-              "x": "博世标注质检",
-              "y": 100,
-              "z": "测试3"
-          },
-          {
-              "x": "物体车切出",
-              "y": 10,
-              "z": "测试1"
-          },
-          {
-              "x": "物体车切出",
-              "y": 34,
-              "z": "测试2"
-          },
-          {
-              "x": "主车减速",
-              "y": 60,
-              "z": "测试1"
-          },
-          {
-              "x": "主车减速",
-              "y": 90,
-              "z": "测试2"
-          },
-          {
-              "x": "物体车切入",
-              "y": 32,
-              "z": "测试1"
-          },
-          {
-              "x": "物体车切入",
-              "y": 55,
-              "z": "测试2"
-          },
-      ]
-    },
     getTasks(data) {
       const [ firstItem ] = Object.values(data.parameters)
       const [subSteps] = firstItem.params
-      this.stepList = subSteps
       if (subSteps) {
         this.subSteps = JSON.parse(subSteps.value)
-        if (this.skipSubStep) {
+        if (this.skipSubStep || !this.subSteps[0]) {
           // 跳到图表步骤
           this.activeIndex = this.chartStepName
           this.getChartData()
