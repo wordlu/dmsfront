@@ -170,7 +170,7 @@ export default {
     handleCommand(command, row) {
       if(command == '数据详情'){
         this.$emit('showDetailClick', row);
-        // this.$router.push(`/dataShow/sceneView/${this.$route.params.id}`)
+        // this.$router.push(`/project/sceneView/${this.$route.params.id}`)
       }else if(command == '删除'){
         this.$confirm('确认删除？')
         .then(_ => {
