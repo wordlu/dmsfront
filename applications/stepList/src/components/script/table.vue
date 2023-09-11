@@ -88,6 +88,7 @@
         style="width: 100%;height: calc(100vh - 240px);overflow: auto;">
         <el-table-column
           prop="id"
+          label="ID"
           width="120px">
           <template slot-scope="scope">
           {{scope.row.id}}

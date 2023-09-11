@@ -46,9 +46,22 @@ export default {
     this.origin = location.origin;
   },
   mounted(){
-    console.log(this.icons,'icons')
+    
   },
   methods:{
+    tagSort(){
+      return this.icons.sort(function(a, b){
+        var x = a.sub.toLowerCase();
+        var y = b.sub.toLowerCase();
+        if (x < y) {
+          return 1;
+        }
+        if (x > y) {
+          return -1;
+        }
+        return 0;
+      }); 
+    },
     clickTag(row,index){
       if(this.hasClear){
         if(row.show){

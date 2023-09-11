@@ -33,8 +33,8 @@ export default {
     return{
       active: 0,
       steplist: [],
-      // iframeSrc: 'http://localhost:1025/project/stepShowList/',
-      iframeSrc: 'http://cx.dms.ld-base.10.86.14.200.nip.io/project/stepShowList/',
+      iframeSrc: 'http://localhost:1025/project/stepShowList/',
+      // iframeSrc: 'http://cx.dms.ld-base.10.86.14.200.nip.io/project/stepShowList/',
       projectId: '',
       currentStep: {},
       url: '',

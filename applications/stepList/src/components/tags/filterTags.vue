@@ -89,8 +89,7 @@ export default {
   },
   methods:{
     getIcons(){
-      this.$api['findAll']('tags',{project:this.$route.params.id, category: '环境,道路,车辆,trip'}).then(res=>{
-      // this.$api['findAll']('tags',{project:this.$route.params.id, category: '算法'}).then(res=>{
+      this.$api['findAll']('tags',{project:this.$route.params.id, category: '环境,道路,车辆,trip,项目,批次,自定义场景'}).then(res=>{
         this.icons_all = res.data
         this.$emit('setAllTags',this.icons_all)
         this.setIconsAllStatus()
