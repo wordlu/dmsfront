@@ -236,7 +236,7 @@ export default {
 
 <style lang="scss">
 #group-tree{
-  width: 200px;
+  width: 245px;
   height: 100%;
   margin-right: 4px;
   padding: 8px;
