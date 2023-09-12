@@ -9,7 +9,7 @@
           </span>
         </template>
       </el-tab-pane>
-      <el-tab-pane :name="step.name" v-for="step in stepList" :key="step.id">
+      <el-tab-pane :name="step.name" v-for="step in stepList" :key="step.id" >
         <template #label>
           <span class="custom-tabs-label">
             <img src="/icon/default/kpi/总览.svg" alt="" class="tab-icon">
@@ -17,39 +17,6 @@
           </span>
         </template>
       </el-tab-pane>
-      <!-- <el-tab-pane name="second">
-        <template #label>
-          <span class="custom-tabs-label">
-            <img src="/icon/default/kpi/误差统计.svg" alt="" class="tab-icon">
-            <span>人员产出</span>
-          </span>
-        </template>
-        <el-form :inline="true" :model="allForm" class="demo-form-inline">
-          <el-form-item label="步骤">
-            <el-select v-model="allForm.step" placeholder="步骤">
-              <el-option v-for="step in stepList" :key="step.id" :label="step.name" :value="step.id"></el-option>
-            </el-select>
-          </el-form-item>
-          <el-form-item label="类型">
-            <el-select v-model="allForm.type" placeholder="类型">
-              <el-option label="区域一" value="shanghai"></el-option>
-              <el-option label="区域二" value="beijing"></el-option>
-            </el-select>
-          </el-form-item>
-          <el-form-item label="时间">
-            <el-date-picker
-              v-model="allForm.date"
-              type="daterange"
-              range-separator="-"
-              start-placeholder="开始日期"
-              end-placeholder="结束日期">
-            </el-date-picker>
-          </el-form-item>
-        </el-form>
-        <div class="chart-item chart-item-max-height">
-          <insightpage  :allData="allData2" @doubleClickChart="doubleClickChart"/>
-        </div>
-      </el-tab-pane> -->
     </el-tabs>
     <div v-show="activeName === 'first'">
       <el-form :inline="true" :model="allForm" class="demo-form-inline">
@@ -62,11 +29,6 @@
             end-placeholder="结束日期">
           </el-date-picker>
         </el-form-item>
-        <!-- <el-form-item>
-          <el-select v-model="allForm.step" placeholder="请选择步骤" multiple collapse-tags>
-            <el-option v-for="step in stepList" :key="step.id" :label="step.name" :value="step.name"></el-option>
-          </el-select>
-        </el-form-item> -->
         <el-form-item>
           <el-select v-model="allForm.group" placeholder="请选择组" @change="changeUserList" clearable>
             <el-option v-for="group in groupList" :key="group.id" :label="group.name" :value="group.id"></el-option>
@@ -96,20 +58,6 @@
           <el-radio-button label="chart">按统计图查看</el-radio-button>
           <el-radio-button label="table">按表格查看</el-radio-button>
         </el-radio-group>
-        <!-- <el-form-item>
-          <el-date-picker
-            v-model="stepForm.date"
-            type="daterange"
-            range-separator="-"
-            start-placeholder="开始日期"
-            end-placeholder="结束日期">
-          </el-date-picker>
-        </el-form-item>
-        <el-form-item>
-          <el-select v-model="stepForm.step" placeholder="请选择步骤" multiple collapse-tags>
-            <el-option v-for="step in stepList" :key="step.id" :label="step.name" :value="step.name"></el-option>
-          </el-select>
-        </el-form-item> -->
         <el-form-item>
           <el-select v-model="stepForm.group" placeholder="请选择组" @change="changeUserList" clearable>
             <el-option v-for="group in groupList" :key="group.id" :label="group.name" :value="group.id"></el-option>
@@ -121,11 +69,42 @@
           </el-select>
         </el-form-item>
       </el-form>
-      <div class="chart-area" v-show="stepForm.typeRadio === 'chart'">
-
+      <div class="chart-area" v-if="stepForm.typeRadio === 'chart'">
+        <div class="task-area">
+          <div class="chart-card rate-card" >
+            <div class="card-name">任务合格率</div>
+            <div class="card-value">{{ getTaskCardRate(stepChartData.total_data.task_data, "任务合格率") }}</div>
+          </div>
+          <div class="chart-card-list">
+            <div class="chart-card" v-for="(value,keyName) in getTaskCard(stepChartData.total_data.task_data, '任务合格率')" :key="keyName">
+              <div class="card-name">{{ keyName }}</div>
+              <div class="card-value">{{ value }}</div>
+            </div>
+          </div>
+        </div>
+        <div class="all-chart">
+          <div class="all-chart-item" style="flex-direction: column;">
+            <div class="chart-card rate-card" >
+              <div class="card-name">框数正确率</div>
+              <div class="card-value">{{ getTaskCardRate(stepChartData.total_data.label_data, "框数正确率") }}</div>
+            </div>
+            <div class="chart-card-list">
+              <div class="chart-card" v-for="(value,keyName) in getTaskCard(stepChartData.total_data.label_data, '框数正确率')" :key="keyName">
+                <div class="card-name">{{ keyName }}</div>
+                <div class="card-value">{{ value }}</div>
+              </div>
+            </div>
+          </div>
+          <div  class="all-chart-item">
+            <div class="chart-card" v-for="(value,keyName) in stepChartData.total_data.res" :key="keyName">
+              <div class="card-name">{{ keyName }}</div>
+              <div class="card-value">{{ value }}</div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="chart-area" v-show="stepForm.typeRadio === 'table'">
-
+      <div class="table-area" v-if="stepForm.typeRadio === 'table'">
+        <scriptTable  :search="search" :tableData="stepChartData.list_detail"/>
       </div>
     </div>
   </div>
@@ -134,15 +113,17 @@
 <script>
 import jsCookie from 'js-cookie'
 import insightpage from '@/components/d3BaseChartFilter/insightpage.vue'
-
+import scriptTable from '@/components/script/table.vue'
 import { func_collect_data } from '@/api/script';
  
 export default {
   components:{
     insightpage,
+    scriptTable
   },
   data(){
     return{
+      search: {},
       activeName: 'first',
       projectId: '',
       chartItemWidth: 0,
@@ -189,6 +170,8 @@ export default {
         initTitle: '人员产出',
         needTitle: true,
       },
+      stepChartData: {total_data: {}, list_detail: []},
+      stepResId: ''
     }
   },
   watch: {
@@ -200,7 +183,7 @@ export default {
     },
     stepForm: {
       handler(newVal){
-        this.getChartData()
+        this.getStepChartData()
       },
       deep: true
     },
@@ -243,6 +226,27 @@ export default {
     this.getChartData()
   },
   methods:{
+    getStepChartData() {
+      const params = {
+        step: this.stepResId, 
+        fork: 'workstat'
+      }
+      if (this.stepForm.group) params['project.groupsid'] = this.stepForm.group
+      if (this.stepForm.user) params['project.operator'] = this.stepForm.user
+      func_collect_data(params).then((data) => {
+        this.stepChartData = data
+      })
+    },
+    getTaskCard(data, type) {
+      if (!data) return '--'
+      const obj = JSON.parse(JSON.stringify(data));
+      delete obj[type]
+      return obj
+    },
+    getTaskCardRate(data, type) {
+      if (!data) return '--'
+      return data[type]
+    },
     changeUserList() {
       let params = {}
       if (this.allForm.group) {
@@ -271,22 +275,26 @@ export default {
       window.history.pushState(null,'',`/project/taskManage?step=${data}`)
     },
     handleClick(tab, event) {
-      console.log(tab, event);
+      const name = tab.name
+      if(name === "任务进度") return;
+      const tabData = this.stepList.find(it => it.name === name)
+      this.stepResId = tabData['res-id']
+      this.getStepChartData()
     },
     getChartData() {
       const params = {
           "project.project": jsCookie.get('projectId'),
           "type": 'project', //project, step
+          "fork": 'totalstat'
       }
-      if (this.allForm.step.length > 0) params['project.name'] = this.allForm.step.join(',')
+      if (this.allForm.step && this.allForm.step.length > 0) params['project.name'] = this.allForm.step.join(',')
       if (this.allForm.group) params['project.groupsid'] = this.allForm.group
       if (this.allForm.user) params['project.operator'] = this.allForm.user
-      if (this.allForm.date.length > 0) {
+      if (this.allForm.date && this.allForm.date.length > 0) {
         params['startdate'] = new Date(this.allForm.date[0]).getTime() / 1000
         params['enddate'] = new Date(this.allForm.date[1]).getTime() / 1000
       }
       func_collect_data(params).then(data => {
-        console.log(data)
         //图表数据
         this.allData1.activeContent.x = 'x'
         this.allData1.activeContent.y = 'y'
@@ -398,6 +406,66 @@ export default {
         color: #FFF;
         background-color: #FF7900;
         border-color: #FF7900;
+      }
+    }
+
+    .chart-area {
+      .task-area {
+        height: auto;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        background: #F9F9FB;
+
+        
+      }
+      .chart-card-list {
+        display: flex;
+      }
+
+      
+
+      .all-chart {
+        height: auto;
+        margin-top: 20px;
+        display: flex;
+
+        .all-chart-item {
+          height: auto;
+          flex: 1;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          background: #F9F9FB;
+          padding: 20px;
+        }
+        
+        .all-chart-item:first-child {
+          margin-right: 10px;
+        }
+        .all-chart-item:last-child {
+          margin-left: 10px;
+        }
+      }
+
+      .chart-card {
+        margin-bottom: 20px;
+        padding: 20px;
+        background: #fff;
+        width: 200px;
+        height: 112px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        box-shadow: 0 2px 12px 0 rgba(0,0,0,.1);
+        margin: 10px;
+      }
+
+      .rate-card {
+        background: #FFBB80;
       }
     }
 
