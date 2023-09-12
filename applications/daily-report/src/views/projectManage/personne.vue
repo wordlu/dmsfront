@@ -1,5 +1,7 @@
 <template>
   <div id="personne">
+    <!-- 组织架构树 -->
+    <zTreeVue  @child-event="handleChildEvent" @reData="reData" :treesOptions="treesOptions" />
     <el-card class="box-card">
       <div class="header">
         <span class="from-item">
@@ -91,15 +93,19 @@
 </template>
 
 <script>
+// import { get_departments } from '@/api/dailyReport'
 import addPersonneVue from '@/components/projectManage/addPersonne.vue'
 import uploadFileVue from '@/components/projectManage/uploadFile.vue'
 import updatePassWordProps from '@/components/projectManage/updatePassWord.vue'
+import zTreeVue from '@/components/ztree/index.vue'
 export default {
   components:{
-    addPersonneVue , uploadFileVue , updatePassWordProps
+    addPersonneVue , uploadFileVue , updatePassWordProps,
+    zTreeVue
   },
   data(){
     return{
+      treesOptions:[],
       departments:[],
       searchs:{
         account:null,
@@ -139,8 +145,44 @@ export default {
       this.departments.push(key)
     }
     this.getList()
+
+    // 部门
+    // this.getDepartments()
   },
   methods:{
+    reData(){
+      console.log('111');
+    },
+    handleChildEvent(dataFromChild) {
+      this.options.offset = 0
+
+
+      let options ={
+        ...this.options,...dataFromChild
+      }
+      this.$api['findAll']('users',options).then(res=>{
+        this.tableData = res.data;
+        this.total = res.count;
+      })
+      // this.dataFromZTREE = dataFromChild;
+    },
+    // getDepartments(){
+    //   this.$api['findAll']('departments')
+    //   // get_departments({'aa':'func'})
+    //   .then(res=>{
+    //     console.log(res,'getDepartments');
+    //     this.tableData = res.data;
+    //     // this.total = res.count;
+    //   })
+
+    //   this.$api['findAll']('groups')
+    //   // get_departments({'aa':'func'})
+    //   .then(res=>{
+    //     console.log(res,'groups');
+    //     // this.tableData = res.data;
+    //     // this.total = res.count;
+    //   })
+    // },
     updatePassWord(row){
       this.updatePassWordProps.row = row
       this.updatePassWordProps.dialogVisible = true
@@ -170,7 +212,7 @@ export default {
         this.$message({
           type: 'info',
           message: '已取消删除'
-        });          
+        });
       });
     },
     search(){
@@ -181,7 +223,7 @@ export default {
           delete this.options[key]
         }
       }
-      
+
       if(this.options.account && this.options.account !== ''){
         this.options.fuzzyMatch = [
           'account',this.options.account
@@ -245,6 +287,7 @@ export default {
   width: 100%;
   height: 100%;
   font-size: 14px;
+  display: flex;
   .el-card{
     width: 100%;
     height: calc(100vh - 105px);

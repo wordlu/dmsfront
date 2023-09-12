@@ -221,7 +221,7 @@ export default {
   },
   methods:{
     func_report_bulk_review(){
-      alert(1)
+      // alert(1)
       this.$emit('func_report_bulk_review');
     },
     reList(){
