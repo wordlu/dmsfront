@@ -140,6 +140,14 @@ export default {
       return this.$store.getters.func_reviewers_info
     }
   },
+  watch:{
+    searchs:{
+      handler(newVal){
+        this.search()
+      },
+      deep: true
+    },
+  },
   created(){
     for(let key in this.func_reviewers_info.departments){
       this.departments.push(key)

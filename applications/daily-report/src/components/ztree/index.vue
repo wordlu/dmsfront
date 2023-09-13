@@ -4,11 +4,11 @@
     组织架构
       <div>
         <!-- 一级二级 -->
-        <el-button type="success" v-if="!selectedFirstLevel" @click="addFirstLevel" icon="el-icon-plus" size="mini" circle></el-button>
+        <!-- <el-button type="success" v-if="!selectedFirstLevel" @click="addFirstLevel" icon="el-icon-plus" size="mini" circle></el-button>
 
         <el-button type="primary" v-if="selectedFirstLevel" @click="addGroup" icon="el-icon-plus" size="mini" circle></el-button>
         <el-button type="primary" @click="updataGroups" icon="el-icon-edit" size="mini" circle></el-button>
-        <el-button type="danger" @click="deleteLevel" v-if="this.selectedNode" icon="el-icon-delete" size="mini" circle></el-button>
+        <el-button type="danger" @click="deleteLevel" v-if="this.selectedNode" icon="el-icon-delete" size="mini" circle></el-button> -->
       </div>
     </div>
     <div class="group-tree-box">
