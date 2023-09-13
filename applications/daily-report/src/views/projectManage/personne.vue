@@ -233,7 +233,7 @@ export default {
         // if (item.relationships.department?.data.id) {
         //   return {...item, 'departmentid': item.relationships.department.data.id }; // 创建包含新属性值的新对象
         // }
-        console.log(item,departmentid,groupid,'11');
+
         return item; // 对于其他对象，保持不变
 
         });

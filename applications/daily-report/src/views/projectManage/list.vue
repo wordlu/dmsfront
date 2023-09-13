@@ -251,6 +251,19 @@ export default {
     this.getManager()
   },
   methods:{
+    getCurrentTime() {
+      const currentDate = new Date();
+      const year = currentDate.getFullYear(); // 获取年份
+      const month = (currentDate.getMonth() + 1).toString().padStart(2, '0'); // 获取月份，并确保是两位数
+      const day = currentDate.getDate().toString().padStart(2, '0'); // 获取日期，并确保是两位数
+      const hours = currentDate.getHours().toString().padStart(2, '0'); // 获取小时，并确保是两位数
+      const minutes = currentDate.getMinutes().toString().padStart(2, '0'); // 获取分钟，并确保是两位数
+      const seconds = currentDate.getSeconds().toString().padStart(2, '0'); // 获取秒钟，并确保是两位数
+      const milliseconds = currentDate.getMilliseconds().toString().padStart(3, '0'); // 获取毫秒，并确保是三位数
+
+      const currentDateTime = `${year}-${month}-${day} ${hours}:${minutes}:${seconds}.${milliseconds}`;
+      return currentDateTime;
+    },
     exportList(){
       this.$api['findAll']('projects',{sort:'-created',level:1}).then(res=>{
         if(res.data.length > 0){
@@ -265,7 +278,7 @@ export default {
           export_json_to_excel({
             header:headers,
             data:this.formatJson(headers_key,res.data),
-            filename:`项目列表集合`
+            filename:`项目列表集合`+this.getCurrentTime()
           })
         }else{
           this.$notify({
@@ -304,7 +317,7 @@ export default {
           delete this.options[key]
         }
       }
-      
+
       if(this.options.name && this.options.name !== ''){
         this.options.fuzzyMatch = [
           'name',this.options.name
@@ -360,7 +373,7 @@ export default {
         this.$message({
           type: 'info',
           message: '已取消删除'
-        });          
+        });
       });
     },
     reList(){
