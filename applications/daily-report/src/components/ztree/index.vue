@@ -40,6 +40,11 @@ export default {
       if (node.level === 2) {
         console.log(node,'2');
         if (node.data.cat == "departments") {
+          // let department  = node.data.name
+          // let data= {
+          //   "department":department
+          // }
+
           let departmentid  = node.data.relationships.department.data.id
           let data= {
             "departmentid":departmentid
@@ -54,9 +59,14 @@ export default {
         }
         resolve([]);
       } else if (node.level === 1) {
+        if (node.cat =="groups") {
+          alert('groupsload')
+        }
+
         console.log(node,'node');
         if (node.data) {
           this.$api['findAll']('structures',{parent:node.data.id}).then(res=>{
+            this.$emit('groupsList', res.data);
             resolve(res.data);
           })
 

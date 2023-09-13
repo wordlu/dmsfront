@@ -36,7 +36,7 @@
           </el-select>
         </div>
         <div style="margin-bottom: 10px;" v-if="downDataProps.type == 'department'">
-          <label style="width: 80px;display: inline-block;text-align: right;">部门：</label>
+          <label style="width: 80px;display: inline-block;text-align: right;">部门：1</label>
           <el-select v-model="department" size="mini" filterable placeholder="请选择">
             <el-option v-for="(value,key) in this.$store.getters.func_reviewers_info.departments" :key="key" :value="key">{{key}}</el-option>
           </el-select>

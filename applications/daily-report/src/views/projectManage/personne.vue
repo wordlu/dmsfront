@@ -1,7 +1,7 @@
 <template>
   <div id="personne">
     <!-- 组织架构树 -->
-    <zTreeVue  @child-event="handleChildEvent" @reData="reData" :treesOptions="treesOptions" />
+    <zTreeVue  @child-event="handleChildEvent" @reData="reData" :treesOptions="treesOptions" @groupsList="groupsList"/>
     <el-card class="box-card">
       <div class="header">
         <span class="from-item">
@@ -10,15 +10,28 @@
         </span>
         <span class="from-item">
           <b>部门：</b>
-          <el-select v-model="searchs.department" filterable placeholder="请选择部门" size="mini" clearable>
+          <el-select v-model="searchs.departmentid" filterable placeholder="请选择部门" size="mini" clearable>
             <el-option
-              v-for="item in departments"
-              :key="item"
-              :label="item"
-              :value="item">
+              v-for="item in departments.filter((item) => item.cat =='departments')"
+              :key="item.id"
+              :label="item.name"
+              :value="item.departmentid">
             </el-option>
           </el-select>
         </span>
+        <span class="from-item">
+          <b>临时组：</b>
+          <el-select v-model="searchs.groups" filterable placeholder="请选择临时组" size="mini" clearable>
+            <el-option
+              v-for="item in departments.filter((item) => item.cat =='groups')"
+              :key="item.id"
+              :label="item.name"
+              :value="item.groupid">
+            </el-option>
+          </el-select>
+        </span>
+
+
         <span class="from-item">
           <b>角色：</b>
           <el-select v-model="searchs.role" filterable placeholder="请选择角色" size="mini" clearable>
@@ -109,7 +122,9 @@ export default {
       departments:[],
       searchs:{
         account:null,
-        department:null,
+        // department:null,
+        departmentid:null,
+        groups:null,
         role:null
       },
       options:{
@@ -144,6 +159,7 @@ export default {
     searchs:{
       handler(newVal){
         this.search()
+        console.log(this.departments);
       },
       deep: true
     },
@@ -154,43 +170,87 @@ export default {
     }
     this.getList()
 
-    // 部门
-    // this.getDepartments()
+    // 部门 groups
+    this.getDepartments()
+    // console.log(this.departments[0],'getDepartmentsq211',);
   },
   methods:{
+    groupsList(data){
+      console.log(data,'dagroupsList');
+    },
     reData(){
       console.log('111');
     },
     handleChildEvent(dataFromChild) {
       this.options.offset = 0
 
-
-      let options ={
-        ...this.options,...dataFromChild
+      if (dataFromChild.departmentid) {
+        this.searchs.groups = '';
+        this.searchs.departmentid = dataFromChild.departmentid
       }
-      this.$api['findAll']('users',options).then(res=>{
-        this.tableData = res.data;
-        this.total = res.count;
-      })
+
+      // // 部门 中文
+      // if (dataFromChild.department) {
+      //   this.searchs.department = dataFromChild.department
+      // }
+      // groups
+      if (dataFromChild.groups) {
+        this.searchs.departmentid = '';
+        this.searchs.groups = dataFromChild.groups
+      }
+
+      // return
+
+
+
+      // this.$api['findAll']('users',this.options).then(res=>{
+      //   this.tableData = res.data;
+      //   this.total = res.count;
+      // })
+
+      // this.options ={
+      //   ...this.options,...dataFromChild
+      // }
+
       // this.dataFromZTREE = dataFromChild;
     },
-    // getDepartments(){
-    //   this.$api['findAll']('departments')
-    //   // get_departments({'aa':'func'})
-    //   .then(res=>{
-    //     console.log(res,'getDepartments');
-    //     this.tableData = res.data;
-    //     // this.total = res.count;
-    //   })
+    getDepartments(){
+      this.$api['findAll']('structures',{level:2})
+      .then(res=>{
 
-    //   this.$api['findAll']('groups')
-    //   // get_departments({'aa':'func'})
-    //   .then(res=>{
-    //     console.log(res,'groups');
-    //     // this.tableData = res.data;
-    //     // this.total = res.count;
-    //   })
-    // },
+        const departments = res.data.map(item => {
+          let departmentid = item.relationships.department.data?item.relationships.department.data.id:undefined
+          let groupid = item.relationships.group.data?item.relationships.group.data.id:undefined
+
+          item.departmentid = departmentid
+          item.groupid = groupid
+
+          // if (item.relationships[item.cat].data.id) {
+          //   return {...item, 'searchid': item.relationships[item.cat].data.id }; // 创建包含新属性值的新对象
+          // }
+
+
+        // if (item.relationships.department?.data.id) {
+        //   return {...item, 'departmentid': item.relationships.department.data.id }; // 创建包含新属性值的新对象
+        // }
+        console.log(item,departmentid,groupid,'11');
+        return item; // 对于其他对象，保持不变
+
+        });
+        this.departments = departments;
+        // this.total = res.count;
+
+      })
+
+
+      this.$api['findAll']('groups')
+      // get_departments({'aa':'func'})
+      .then(res=>{
+        console.log(res,'groups');
+        // this.tableData = res.data;
+        // this.total = res.count;
+      })
+    },
     updatePassWord(row){
       this.updatePassWordProps.row = row
       this.updatePassWordProps.dialogVisible = true
