@@ -140,7 +140,7 @@ export default {
     background: #F9F9FB;
     border-radius: 12px;
     display: flex;
-    .search-input{
+    .search-input, .el-select {
       width: 332px;
       padding-right: 12px;
       position: relative;

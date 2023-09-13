@@ -18,7 +18,11 @@
             clearable
             v-model="searchForm.input">
           </el-input>
-          <!-- <div class="vertical"></div> -->
+        </div>
+        <div class="search-input">
+          <el-select v-model="searchForm.status" placeholder="选择任务状态" clearable>
+            <el-option v-for="item in taskStatus" :key="item" :label="item" :value="item"></el-option>
+          </el-select>
         </div>
         <!-- 时间 -->
         <div class="block">
@@ -41,44 +45,6 @@
           @reFilter="reFilter"
           @setShowFilterContent="setShowFilterContent" />
         <tagsVue style="height: 32px;margin-top: 4px;" :icons="searchForm.icons" @clearTag="clearTag"/>
-        <div class="search-input">
-          <el-input
-            placeholder="搜索任务ID"
-            prefix-icon="el-icon-search"
-            
-            clearable
-            v-model="searchForm.input">
-          </el-input>
-          <div class="vertical"></div>
-        </div>
-        <div class="search-input">
-          <el-input
-            placeholder="搜索任务名称"
-            prefix-icon="el-icon-search"
-
-            clearable
-            v-model="searchForm.input">
-          </el-input>
-          <div class="vertical"></div>
-        </div>
-        <div class="search-input">
-          <el-input
-            placeholder="搜索任务状态"
-            prefix-icon="el-icon-search"
-            
-            clearable
-            v-model="searchForm.input">
-          </el-input>
-          <div class="vertical"></div>
-        </div>
-        <div class="search-input">
-          <el-input
-            placeholder="搜索人员名称"
-            prefix-icon="el-icon-search"
-            clearable
-            v-model="searchForm.input">
-          </el-input>
-        </div>
       </div>
       <el-table 
         ref="multipleTable"
@@ -106,10 +72,10 @@
         <!-- 任务名称 -->
         <el-table-column
           show-overflow-tooltip
-          label="任务名称" 
+          label="数据集名称" 
           width="160px">
           <template slot-scope="scope">
-          {{getRowData(scope.row, 'taskname')}}
+          {{getRowData(scope.row, 'datasetName')}}
           </template>
         </el-table-column>
         <!-- 时间 -->
@@ -265,10 +231,11 @@ export default {
             }
           }]
       },
-      value2: '',
       searchForm:{
         input:'',
-        icons:[]
+        icons:[],
+        status: '',
+        time: []
       },
       // iconsall:[],
       showFilterContent:false,
@@ -309,7 +276,8 @@ export default {
       reassignTaskProps:{
         dialogVisible:false
       },
-      group_member:[]
+      group_member:[],
+      taskStatus: ["进行中","待再次开始","待开始","已驳回","已完成","已跳过"]
     }
   },
   watch:{
@@ -330,7 +298,13 @@ export default {
         this.getList()
       },
       deep: true
-    }
+    },
+    searchForm: {
+      handler(newVal){
+        this.getList(this.activeIndex)
+      },
+      deep: true
+    },
   },
   mounted(){
     this.chartItemWidth = this.$refs.chartAreaItem.offsetWidth - 24 * 4
@@ -348,6 +322,8 @@ export default {
       const params = {
           "step.project": baseProjectId,
           "type": 'step',
+          "fork": 'totalstat'
+
       }
       func_collect_data(params).then(data => {
         //图表数据
@@ -394,10 +370,10 @@ export default {
         return data[type]
       } else if (type === 'startdate' || type === 'enddate') {
         return data['current']['collection'][type]
-      } else if (type === 'datasetName') {
-        return data['current']['dataset']['name']
       } else if (type === 'datasetPrefix') {
         return data['current']['dataset']['prefix']
+      } else if (type === 'datasetName') {
+        return data['current']['dataset']['origindataset']['name']
       } else if (type === 'dataseTags') {
         return data['current']['dataset']['tags']
       } else if (type === 'cat') {
@@ -530,6 +506,13 @@ export default {
         'page[limit]': this.params.limit,
         'filter[project]': this.$route.params.id,
         'filter[current.name]': task_type
+      }
+      if (this.searchForm.input) params['filter[current.dataset.origindataset.name]'] = this.searchForm.input
+      if (this.searchForm.icons && this.searchForm.icons.length > 0) params['filter[current.dataset.tags]'] = this.searchForm.icons
+      if (this.searchForm.status) params['filter[current.status]'] = this.searchForm.status
+      if (this.searchForm.time && this.searchForm.time.length > 0) {
+        params['filter[startdate]'] = new Date(this.searchForm.time[0]).getTime() / 1000
+        params['filter[enddate]'] = new Date(this.searchForm.time[1]).getTime() / 1000
       }
       func_list_label_task(params) 
       .then(res=>{
