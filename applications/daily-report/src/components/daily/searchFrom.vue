@@ -201,7 +201,8 @@ export default {
       this.getDepartments()
       let isSec =  this.isSecDepartments()
       if(this.func_reviewers_info){
-        this.searchs.department = this.departments[0];
+        // 取消 默认选中部门
+        // this.searchs.department = this.departments[0];
         if(this.listType.name == 'dailyReview'){
           if(!isSec){
             this.members = JSON.parse(JSON.stringify(this.func_reviewers_info.departments[this.departments[0]].members))
@@ -266,7 +267,13 @@ export default {
           this.departments.push(key)
         }
       }else{
-        this.departments.push(this.func_reviewers_info.user_department.department)
+        // 打开限制 不局限于自身部门
+        for(let key in this.func_reviewers_info.departments){
+          if (key !=='研发中心') {
+            this.departments.push(key)
+          }
+        }
+        //this.departments.push(this.func_reviewers_info.user_department.department)
       }
     },
     searchRefresh(){
