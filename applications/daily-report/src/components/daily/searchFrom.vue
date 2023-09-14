@@ -15,7 +15,7 @@
         </span>
         <span class="from-item">
           <b>部门：</b>
-          <el-select v-model="searchs.department" filterable placeholder="请选择" size="mini">
+          <el-select v-model="searchs.department" filterable placeholder="请选择" size="mini" clearable>
             <el-option
               v-for="item in departments"
               :key="item"
