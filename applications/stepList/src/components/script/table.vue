@@ -147,16 +147,17 @@
           :total="total">
         </el-pagination>
       </div>
+      <!-- 详细信息 -->
       <el-dialog title="详细信息" :visible.sync="showDetailsDialog">
-        <el-descriptions title="文件信息">
+        <el-descriptions title="基本信息">
             <el-descriptions-item 
-              v-for="(value,key) in DetailsDialogData" 
-              :key="key"
-              :label="key">{{ value }}</el-descriptions-item>
+              v-for="item in DetailsDialogDataHeader" 
+              :key="item.key"
+              :label="item.value">{{ DetailsDialogData[item.key] }}</el-descriptions-item>
         </el-descriptions>
-        <div class="errot-title">错误信息</div>
+        <div class="errot-title">质检详情</div>
         <el-table border :data="DetailsDialogComments" style="height: 200px;" class="show-detail-table">
-          <el-table-column v-for="(item,index) in tableHead" :key="item+index" :label="item" :property="item"></el-table-column>
+          <el-table-column v-for="item in DetailsDialogCommentsHeader" :key="item.key" :label="item.value"></el-table-column>
         </el-table>
       </el-dialog>
     </div>
@@ -254,7 +255,7 @@ export default {
       showDetailsDialog: false,
       DetailsDialogData: {},
       DetailsDialogComments: [],
-      tableHead: [],
+      // tableHead: [],
       skipSubStep: '',
       chartStepName: '任务统计',
       cardArray: {},
@@ -606,10 +607,12 @@ export default {
       } else if (command === '查看详情') {
         this.showDetailsDialog = true
         this.DetailsDialogData = row.attributes.current.collection.params.data
+        this.DetailsDialogDataHeader = row.attributes.current.collection.params.data_header
         this.DetailsDialogComments = row.attributes.current.collection.params.comments
-        if (this.DetailsDialogComments[0]) {
-          this.tableHead = Object.keys(this.DetailsDialogComments[0])
-        }
+        this.DetailsDialogCommentsHeader = row.attributes.current.collection.params.comments_header
+        // if (this.DetailsDialogComments[0]) {
+        //   this.tableHead = Object.keys(this.DetailsDialogComments[0])
+        // }
       } else if(command === '重新分配'){
         this.reassignTaskProps.dialogVisible = true
         this.reassignTaskProps.row = row
@@ -668,6 +671,8 @@ export default {
     font-size: 16px;
     font-weight: 700;
     color: #303133;
+    margin-bottom: 10px;
+    margin-top: 20px;
   }
 }
 
