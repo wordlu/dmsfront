@@ -5,8 +5,10 @@
         <el-step 
           v-for="(item, index) in steplist"
           :key="item.id"
-          :title="item.name" 
+          :title="item.name"
+          :description="currentHoverStepId === item.id ? stepDescription : ''"
           icon="el-icon-share" 
+          @mouseover.native="handleMouseOver(index,item)"
           @click.native="next(index, item)">
         </el-step>
       </el-steps>
@@ -42,6 +44,8 @@ export default {
       currentStepData: {},
       datasetPrefix: '',
       skipStep: '',
+      stepDescription: '',
+      currentHoverStepId: ''
     }
   },
   created() {
@@ -56,6 +60,23 @@ export default {
     this.skipStep = this.getUrlKey('step')
   },
   methods:{
+    async handleMouseOver(i, data) {
+      this.currentHoverStepId = data.id
+      const flowData = await this.$api['findAll']('flows', {
+        // "include":"hierarchies",
+        'filter[project]': data['res-id']
+      })
+      const flowId = flowData['data'][0] ? flowData['data'][0]['id'] : ''
+      flowId && this.getStepDescription(flowId)
+    },
+    getStepDescription(flowId) {
+      this.$api['findAll']('executions', {
+        'filter[flow]': flowId,
+        'filter[status]': 'running'
+      }).then((res) => {
+        this.stepDescription = res.count ? `当前有${res.count}个任务正在处理中，请耐心等待。` : '当前暂无任务正在处理。'
+      })
+    },
     getUrlKey: function (name) {
         return decodeURIComponent((new RegExp('[?|&]' + name + '=' + '([^&;]+?)(&|#|;|$)').exec(location.href) || [, ""])[1].replace(/\+/g, '%20')) || null
     },
@@ -67,17 +88,22 @@ export default {
     },
     submitTask(data) {
       let cat = ''
-      let methods = 'ctx_upload'
+      let methods = 'ctx_upload' // 提交、打回
       const rowData = data['row'] ? data['row']['attributes'] : null
       if (rowData) {
         cat = rowData['current']['cat']
       }
-      const params = {
+      let params = {
           "path": data.targetPath,
           "category": cat,
           "action": data.type
       }
-
+      if (data.type === '开始') {
+        methods = 'ctx_start' //开始
+        params = {
+            "path": rowData['current']['dataset']['prefix']
+        }
+      }
       qtwebMsg.sendMsg(methods, JSON.stringify(params), (qtData) => this.submitTaskStep(this.currentStepData, qtData))
     },
     submitTaskStep(data, qtData) {
@@ -165,9 +191,42 @@ export default {
 
       .el-step {
         cursor: pointer;
+
+        .el-step__head.is-finish, .el-step__title.is-finish {
+          color: #ff7900;
+        }
+
+        .el-step__description {
+          display: none;
+        }
       }
-      .el-step__head.is-finish, .el-step__title.is-finish {
-        color: #ff7900;
+
+      .el-step:hover {
+        .el-step__description {
+          display:block;
+        }
+      }
+      
+      .el-step__description  {
+          width: auto;
+          position: absolute;
+          top: -10px;
+          transform-origin: center top;
+          z-index: 2074;
+          // background: #fff;
+          // border-radius: 4px;
+          // border: 1px solid #666;
+          padding: 12px;
+          z-index: 2000;
+          // color: #666;
+          line-height: 1.4;
+          text-align: justify;
+          font-size: 14px;
+          // box-shadow: 0 2px 12px 0 rgba(0,0,0,.1);
+          word-break: break-all;
+          border-radius: 12px;
+          background: var(--n-900-transparency-n-90075, rgba(11, 12, 14, 0.75));
+          color: #fff;
       }
     }
   }

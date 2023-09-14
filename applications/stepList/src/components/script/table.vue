@@ -539,6 +539,7 @@ export default {
       cmd === '请求QT回调' && this.submitTask(data)
     },
     submitTask(data) {
+      if (data.type === '开始') return;
       this.getOpt(data.row, data.type, data.qtData)
     },
     getOpt(row, type, qtData) {
@@ -556,6 +557,16 @@ export default {
           message: '操作成功'
         });
         this.getList(this.activeIndex)
+        // 开始任务需要调用qt
+        if (type === '开始') {
+          window.parent.postMessage({
+            cmd: "请求QT",
+            result: {
+              row,
+              type
+            }
+          }, '*');
+        }
       }).catch(_ => {
         this.$message({
           type: 'error',
@@ -582,7 +593,7 @@ export default {
       }).catch(_ => {
         this.$message({
           type: 'error',
-          message: '请求qt前操作失败'
+          message: '请求qt操作失败'
         });
       })
     },
