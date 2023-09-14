@@ -12,7 +12,7 @@
             <el-input v-model="ruleForm.account" :disabled="addPersonneProps.type == 'edit'" @input="ruleForm.account = ruleForm.account.replace(/[\u4E00-\u9FA5]/g,'')"></el-input>
           </el-form-item>
           <el-form-item label="部门" prop="department">
-            <el-select v-model="ruleForm.department" placeholder="请选择部门">
+            <el-select v-model="ruleForm.department" placeholder="请选择部门" @change="setdepartments">
               <el-option v-for="(item,index) in departments" :key="index" :label="item" :value="item"></el-option>
             </el-select>
           </el-form-item>
@@ -45,6 +45,7 @@ export default {
       ruleForm: {
         account: '',
         department: '',
+        departmentid:'',//新增
         role: ''
       },
       roles:[
@@ -77,11 +78,25 @@ export default {
       this.ruleForm = {
         account: this.addPersonneProps.row.account,
         department: this.addPersonneProps.row.department,
+        departmentid: this.addPersonneProps.row.departmentid?this.addPersonneProps.row.departmentid:undefined, //增加departmentid
         role: this.addPersonneProps.row.role
       }
     }
   },
   methods: {
+    // 设置部门id
+    setdepartments(department){
+      if (!department) {
+        this.ruleForm.departmentid = ''
+      }else{
+        for(let key in this.func_reviewers_info.departments){
+          if (department == key) {
+            this.ruleForm.departmentid = this.func_reviewers_info.departments[key].id
+            console.log(this.func_reviewers_info.departments[key],'this.func_reviewers_info.departments[key]');
+          }
+        }
+      }
+    },
     handleClose(done) {
       this.$confirm('确认关闭？')
         .then(_ => {
@@ -132,7 +147,7 @@ export default {
             //   this.$emit('reList')
             // })
           }
-          
+
         } else {
           console.log('error submit!!');
           return false;
