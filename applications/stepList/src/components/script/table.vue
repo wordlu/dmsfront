@@ -44,7 +44,7 @@
           @setAllTags="setAllTags"
           @reFilter="reFilter"
           @setShowFilterContent="setShowFilterContent" />
-        <tagsVue style="height: 32px;margin-top: 4px;" :icons="searchForm.icons" @clearTag="clearTag"/>
+        <tagsVue style="height: 32px;margin-top: 4px;" :icons="searchForm.icons" @clearTag="clearTag" :hasClear="true"/>
       </div>
       <el-table 
         ref="multipleTable"
@@ -254,7 +254,9 @@ export default {
       },
       showDetailsDialog: false,
       DetailsDialogData: {},
+      DetailsDialogDataHeader: [],
       DetailsDialogComments: [],
+      DetailsDialogCommentsHeader: [],
       // tableHead: [],
       skipSubStep: '',
       chartStepName: '任务统计',
