@@ -4,11 +4,11 @@
     组织架构
       <div>
         <!-- 一级二级 -->
-        <!-- <el-button type="success" v-if="!selectedFirstLevel" @click="addFirstLevel" icon="el-icon-plus" size="mini" circle></el-button>
+        <!-- <el-button type="success" v-if="!selectedFirstLevel" @click="addFirstLevel" icon="el-icon-plus" size="mini" circle></el-button> -->
+        <el-button type="primary"  @click="addGroup" icon="el-icon-plus" size="mini" circle></el-button>
 
-        <el-button type="primary" v-if="selectedFirstLevel" @click="addGroup" icon="el-icon-plus" size="mini" circle></el-button>
         <el-button type="primary" @click="updataGroups" icon="el-icon-edit" size="mini" circle></el-button>
-        <el-button type="danger" @click="deleteLevel" v-if="this.selectedNode" icon="el-icon-delete" size="mini" circle></el-button> -->
+        <el-button type="danger" @click="deleteLevel" v-if="this.selectedNode" icon="el-icon-delete" size="mini" circle></el-button>
       </div>
     </div>
     <div class="group-tree-box">
@@ -79,21 +79,37 @@ export default {
       })
     },
     addGroup(){
-      this.$prompt('请输入小组名称', '新增组', {
+      this.$prompt('请输入临时组名称', '新增临时组', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
         inputPattern: /^[^\s]+[\s]*.*$/,
         inputErrorMessage: '名称不能为空'
       }).then(({ value }) => {
         let params = {
-          'type':'group',
-          'index':2,
+          'cat':'temp',
+          'users':[],
+          'participants':[],
           'name':value,
-          'parent':this.selectedNode.id
+          // 'parent':this.selectedNode.id
         }
         this.$api['addItem']('groups',params).then(res=>{
-          this.getGroups()
-          this.$emit('reData')
+
+          let data = JSON.parse(JSON.stringify(res))
+          console.log(data,'创建groups回调');
+          //   插入
+          this.$api['addItem']('structures',{
+            'name':value,
+            'group':res._jv.id,
+            // 'group':'LD771fe42f',
+            'level':2,
+            "cat":'groups',
+            // 'parent':this.selectedNode.id
+            'parent':'LDd8a9f5da' //临时组的id
+          }).then(res=>{
+          })
+
+          // this.getGroups()
+          // this.$emit('reData')
         })
       }).catch(() => {
         this.$message({
@@ -224,7 +240,7 @@ export default {
       }
 
 
-      // this.selectedNode = data;
+      this.selectedNode = node;
       // if (data?.index == 1) {
       //   this.selectedFirstLevel = data;
       // } else {
