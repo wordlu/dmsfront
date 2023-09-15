@@ -24,7 +24,7 @@
             </el-select>
           </el-form-item>
           <el-form-item label="所属部门" prop="department">
-            <el-select v-model="ruleForm.department" placeholder="请选择部门">
+            <el-select v-model="ruleForm.department" placeholder="请选择部门" @change="setdepartments">
               <el-option v-for="(item,index) in departments" :key="index" :label="item" :value="item"></el-option>
             </el-select>
           </el-form-item>
@@ -141,6 +141,7 @@ export default {
         enddate: null, // 结束时间
         source: null, // 项目来源(业务部、研发内部)
         department: null, // 部门
+        departmentid: null, // 部门
         projecttype: null, // 项目类型(交付项目、自研项目、售前项目、内部管理项目)
         manager: null, // 项目经理
         status: null, // 项目状态(进行中、暂停、已关闭）
@@ -286,6 +287,19 @@ export default {
     this.getManager()
   },
   methods: {
+    // 设置部门id
+    setdepartments(department){
+      if (!department) {
+        this.ruleForm.departmentid = ''
+      }else{
+        for(let key in this.func_reviewers_info.departments){
+          if (department == key) {
+            this.ruleForm.departmentid = this.func_reviewers_info.departments[key].id
+            console.log(this.func_reviewers_info.departments[key],'this.func_reviewers_info.departments[key]');
+          }
+        }
+      }
+    },
     getManager(){
       this.$api['findAll']('users',{
         role:'项目经理'
@@ -331,6 +345,7 @@ export default {
           // }
 
           if(this.addProjectProps.type == 'add'){
+            // console.log(this.ruleForm, 'ruleForm')
             this.$api['addItem']('projects',options).then(res=>{
               this.addProjectProps.dialogVisible = false;
               this.$message({
