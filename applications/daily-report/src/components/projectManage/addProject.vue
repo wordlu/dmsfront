@@ -62,7 +62,28 @@
               :picker-options="pickerOptions">
             </el-date-picker>
           </el-form-item>
-          <el-form-item label="实际起止日期" prop="actuaDates">
+
+          <el-form-item label="实际开始日期" prop="actuaDates">
+            <el-date-picker
+              v-model="ruleForm.actualstartdate"
+              align="right"
+              type="date"
+              placeholder="选择日期"
+              :picker-options="pickerOptions">
+            </el-date-picker>
+          </el-form-item>
+
+          <el-form-item label="实际结束时间" prop="actuaDates">
+            <el-date-picker
+              v-model="ruleForm.actualenddate"
+              align="right"
+              type="date"
+              placeholder="选择日期"
+              :picker-options="pickerOptions">
+            </el-date-picker>
+          </el-form-item>
+
+          <!-- <el-form-item label="实际起止日期" prop="actuaDates">
             <el-date-picker
               v-model="ruleForm.actuaDates"
               type="daterange"
@@ -75,7 +96,7 @@
               clearable
               :picker-options="pickerOptions">
             </el-date-picker>
-          </el-form-item>
+          </el-form-item> -->
           <el-form-item label="项目实施等级" prop="projectlevel">
             <el-select v-model="ruleForm.projectlevel" placeholder="请选择项目实施等级">
               <el-option label="标准" value="标准"></el-option>
@@ -281,16 +302,19 @@ export default {
             status: this.ruleForm.status,
             level:1,
             approve:this.ruleForm.approve,
-            remark:this.ruleForm.remark
+            projectlevel:this.ruleForm.projectlevel,
+            remark:this.ruleForm.remark,
+            actualstartdate:this.ruleForm.actualstartdate,
+            actualenddate:this.ruleForm.actualenddate,
           }
 
-          if(this.ruleForm.actuaDates && this.ruleForm.actuaDates.length > 0){
-            options.actualstartdate = this.ruleForm.actuaDates[0]
-            options.actualenddate = this.ruleForm.actuaDates[1]
-          }else{
-            options.actualstartdate = null
-            options.actualenddate = null
-          }
+          // if(this.ruleForm.actuaDates && this.ruleForm.actuaDates.length > 0){
+          //   options.actualstartdate = this.ruleForm.actuaDates[0]
+          //   options.actualenddate = this.ruleForm.actuaDates[1]
+          // }else{
+          //   options.actualstartdate = null
+          //   options.actualenddate = null
+          // }
 
           if(this.addProjectProps.type == 'add'){
             this.$api['addItem']('projects',options).then(res=>{
