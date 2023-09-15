@@ -5,23 +5,32 @@
       <div>
         <!-- 一级二级 -->
         <!-- <el-button type="success" v-if="!selectedFirstLevel" @click="addFirstLevel" icon="el-icon-plus" size="mini" circle></el-button> -->
-        <el-button type="primary"  @click="addGroup" icon="el-icon-plus" size="mini" circle></el-button>
+        <el-button type="primary" v-if="level1groupid"  @click="addGroup" icon="el-icon-plus" size="mini" circle></el-button>
 
-        <el-button type="primary" @click="updataGroups" icon="el-icon-edit" size="mini" circle></el-button>
-        <el-button type="danger" @click="deleteLevel" v-if="this.selectedNode" icon="el-icon-delete" size="mini" circle></el-button>
+        <el-button type="primary"  v-if="level2groupid" @click="updataGroups" icon="el-icon-edit" size="mini"  circle></el-button>
+        <!-- <el-button type="danger" @click="deleteLevel" v-if="level2groupid" icon="el-icon-delete" size="mini" circle></el-button> -->
       </div>
     </div>
     <div class="group-tree-box">
       <el-tree :data="trees" :props="treeProps" :lazy="true" :load="loadNode" @node-click="handleNodeClick"></el-tree>
     </div>
+    <!-- dialog -->
+    <addPTempGroupVue :addPTempGroupProps="addPTempGroupProps" @reList="reList" v-if="addPTempGroupProps.dialogVisible"/>
   </div>
 </template>
 
 <script>
 // import {groups_children,label_tasks_groups_remove } from '@/api/label_dms'
+import addPTempGroupVue from '@/components/projectManage/addPTempGroup.vue'
 export default {
+  components:{
+    addPTempGroupVue
+  },
   data() {
     return {
+      addPTempGroupProps:{
+        dialogVisible:false
+      },
       users:[],
       trees: [],
       selectedFirstLevel: null,
@@ -29,15 +38,31 @@ export default {
       treeProps: {
         label: 'name',
         children: 'children'
-      }
+      },
+      level2groupid:'',
+      level1groupid:''
     };
   },
   created(){
     this.getGroups()
   },
   methods: {
+    reList(){
+      this.getGroups()
+    },
+    //  新建
+    addPTempGroupProps:{
+      dialogVisible:false
+    },
+    // 编辑
+    editPersonne(row){
+      this.addPTempGroupProps.type = 'edit'
+      this.addPTempGroupProps.row = this.selectedNode
+      this.addPTempGroupProps.dialogVisible = true
+    },
     loadNode(node, resolve) {
       if (node.level === 2) {
+
         console.log(node,'2');
         if (node.data.cat == "departments") {
           // let department  = node.data.name
@@ -58,24 +83,50 @@ export default {
           this.$emit('child-event', data);
         }
         resolve([]);
+
       } else if (node.level === 1) {
-        if (node.cat =="groups") {
-          alert('groupsload')
-        }
+
+
 
         console.log(node,'node');
         if (node.data) {
-          this.$api['findAll']('structures',{parent:node.data.id}).then(res=>{
+          this.$api['findAll']('structures',{parent:node.data.id,include:'group'}).then(res=>{
+
             this.$emit('groupsList', res.data);
-            resolve(res.data);
+            console.log(res, "tttttt");
+
+
+            // 二级临时组打开 特殊处理
+            if(node.data.cat == "groups"){
+              // 覆盖name
+              let includedArr = [...res.included]
+              let dataArr = [...res.data]
+              const map = new Map();
+              includedArr.forEach(obj => map.set(obj.id, obj));
+              dataArr.forEach(obj => {
+                if (map.has(obj.relationships.group.data.id)) {
+                  const matchedObj = map.get(obj.relationships.group.data.id);
+                  obj.name = matchedObj.name;
+                  console.log(matchedObj.name,'matchedObj');
+                }
+              });
+              resolve(dataArr);
+            }else{
+              resolve(res.data);
+            }
+
+
           })
 
         }
       }
     },
+    // 组织架构一级
     getGroups(){
-      this.$api['findAll']('structures',{level:1}).then(res=>{
+      this.$api['findAll']('structures',{level:1,}).then(res=>{
+
         this.trees = res.data;
+        console.log(this.trees, "tttttt");
       })
     },
     addGroup(){
@@ -106,6 +157,7 @@ export default {
             // 'parent':this.selectedNode.id
             'parent':'LDd8a9f5da' //临时组的id
           }).then(res=>{
+            this.getGroups()
           })
 
           // this.getGroups()
@@ -187,13 +239,18 @@ export default {
       }
     },
     updataGroups() {
+      this.editPersonne()
+      return
       this.$prompt(this.selectedNode.name+'将更名为', '编辑组', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
         inputPattern: /^[^\s]+[\s]*.*$/,
         inputErrorMessage: '名称不能为空'
       }).then(({ value }) => {
-        this.$api['updateItem']('groups',this.selectedNode.id,{'name':value}).then(res=>{
+        this.$api['updateItem']('groups',this.selectedNode.relationships.group.data.id,{
+          'name':value
+        }).then(res=>{
+
           this.getGroups()
         })
       }).catch(() => {
@@ -216,8 +273,13 @@ export default {
       return null;
     },
     handleNodeClick(node) {
+      this.selectedNode = node;
 
-      console.log(node,'handleNodeClick');
+      this.level2groupid = null
+      this.level1groupid = null
+
+      console.log(node,'handleNodeClick',);
+
 
       if (node.level === 2) {
         console.log(node,'2');
@@ -229,18 +291,30 @@ export default {
           }
           this.$emit('child-event', data);
         }else if(node.cat == "groups") {
+          //显示编辑按钮
+
           console.log('groups',node);
           let group  = node.relationships.group.data.id
+          this.level2groupid = group
           let data= {
             "groups":group
           }
+          this.level2groupid = group
           this.$emit('child-event', data);
+          this.selectedNode.level2groupid = this.level2groupid;
         }
         // resolve([]);
+      }else{
+        if(node.cat == "groups"){
+          // console.log(node,'level1groupid');
+          let group  = node.id
+          this.level1groupid = group
+
+        }
       }
 
 
-      this.selectedNode = node;
+
       // if (data?.index == 1) {
       //   this.selectedFirstLevel = data;
       // } else {
