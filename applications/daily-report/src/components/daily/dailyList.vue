@@ -408,7 +408,7 @@ export default {
         return item == 0
       }).length == reviewstatus.length){
         return {
-          status:"待审核",
+          status:"未审核",
           type:'info'
         }
       }else if(reviewstatus.filter((item)=>{
