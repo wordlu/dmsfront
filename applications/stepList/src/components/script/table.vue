@@ -66,7 +66,7 @@
           label="用户名称"
           width="120px">
           <template slot-scope="scope">
-          {{scope.row.attributes.current.user_name}}
+          {{scope.row.attributes.current? scope.row.attributes.currentuser_name : '--'}}
           </template>
         </el-table-column>
         <!-- 任务名称 -->
@@ -102,7 +102,7 @@
         </el-table-column>
         <el-table-column width="80px" label="作业状态" >
           <template slot-scope="scope">
-           {{ scope.row.attributes.current.status }}
+           {{ scope.row.attributes.current ?  scope.row.attributes.current.status : '--'}}
           </template>
         </el-table-column>
         <!-- 状态 -->
@@ -378,21 +378,22 @@ export default {
       if (type === 'taskname' || type === 'status') {
         return data[type]
       } else if (type === 'startdate' || type === 'enddate') {
-        return data['current']['collection'][type]
+        return data['current'] ? data['current']['collection'][type] : ''
       } else if (type === 'datasetPrefix') {
-        return data['current']['dataset']['prefix']
+        return data['current'] ? data['current']['dataset']['prefix'] : ''
       } else if (type === 'datasetName') {
-        return data['current']['dataset']['origindataset']['name']
+        return data['current'] ? data['current']['dataset']['origindataset']['name'] : ''
       } else if (type === 'dataseTags') {
-        return data['current']['dataset']['tags']
+        return data['current'] ? data['current']['dataset']['tags'] : ''
       } else if (type === 'cat') {
-        return data['current'][type]
+        return data['current'] ? data['current'][type] : ''
       } else if (type === 'assignment') {
-        return data['current']['collection'][type]
+        return data['current'] ? data['current']['collection'][type] : ''
       }
     },
     showDropdownMenu(row, type) {
       const data = row.attributes ? row.attributes : {}
+      if (!data['current']) return;
       const cat = data['current']['cat']
       const status = data['current']['status']
       const statusLimit = {
@@ -534,7 +535,9 @@ export default {
         'filter[current.name]': task_type
       }
       if (this.searchForm.input) params['filter[current.dataset.origindataset.name]'] = this.searchForm.input
-      if (this.searchForm.icons && this.searchForm.icons.length > 0) params['filter[current.dataset.tags]'] = this.searchForm.icons
+      if (this.searchForm.icons && this.searchForm.icons.length > 0) {
+        params['filter[current.dataset.tags]'] = this.searchForm.icons.map(it => it.id).toString()
+      }
       if (this.searchForm.status) params['filter[current.status]'] = this.searchForm.status
       if (this.searchForm.time && this.searchForm.time.length > 0) {
         params['filter[startdate]'] = new Date(this.searchForm.time[0]).getTime() / 1000
