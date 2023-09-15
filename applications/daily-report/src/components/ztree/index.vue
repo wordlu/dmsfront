@@ -15,7 +15,7 @@
       <el-tree :data="trees" :props="treeProps" :lazy="true" :load="loadNode" @node-click="handleNodeClick"></el-tree>
     </div>
     <!-- dialog -->
-    <addPTempGroupVue :addPTempGroupProps="addPTempGroupProps" @reList="reList" v-if="addPTempGroupProps.dialogVisible"/>
+    <addPTempGroupVue :addPTempGroupProps="addPTempGroupProps" @reList="getUserList()" v-if="addPTempGroupProps.dialogVisible"/>
   </div>
 </template>
 
@@ -47,6 +47,10 @@ export default {
     this.getGroups()
   },
   methods: {
+    getUserList(){
+      this.$emit('getUserList')
+      console.log('编辑更新用户列表');
+    },
     reList(){
       this.getGroups()
     },
@@ -158,6 +162,8 @@ export default {
             'parent':'LDd8a9f5da' //临时组的id
           }).then(res=>{
             this.getGroups()
+            this.$emit('getUserList');
+
           })
 
           // this.getGroups()

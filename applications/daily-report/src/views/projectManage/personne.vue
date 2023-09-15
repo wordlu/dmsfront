@@ -1,7 +1,7 @@
 <template>
   <div id="personne">
     <!-- 组织架构树 -->
-    <zTreeVue  @child-event="handleChildEvent" @reData="reData" :treesOptions="treesOptions" @groupsList="groupsList"/>
+    <zTreeVue  @child-event="handleChildEvent" @reData="reData" :treesOptions="treesOptions" @groupsList="groupsList" @getUserList="getUserList()"/>
     <el-card class="box-card">
       <div class="header">
         <span class="from-item">
@@ -175,6 +175,10 @@ export default {
     // console.log(this.departments[0],'getDepartmentsq211',);
   },
   methods:{
+    getUserList(){
+      this.getList()
+      console.log('getUserList');
+    },
     groupsList(data){
       console.log(data,'dagroupsList');
     },
