@@ -76,6 +76,14 @@
               :picker-options="pickerOptions">
             </el-date-picker>
           </el-form-item>
+          <el-form-item label="项目实施等级" prop="projectlevel">
+            <el-select v-model="ruleForm.projectlevel" placeholder="请选择项目实施等级">
+              <el-option label="标准" value="标准"></el-option>
+              <el-option label="简化" value="简化"></el-option>
+              <el-option label="极简" value="极简"></el-option>
+              <el-option label="敏捷" value="敏捷"></el-option>
+            </el-select>
+          </el-form-item>
           <el-form-item label="备注" prop="remark">
             <el-input type="textarea" v-model="ruleForm.remark"></el-input>
           </el-form-item>
@@ -119,6 +127,7 @@ export default {
         actuaDates:[],
         level:1,
         approve:false,
+        projectlevel:'',
         remark:null
       },
       rules: {
@@ -238,7 +247,7 @@ export default {
         this.departments.push(key)
       }
     }
-    
+
     this.getManager()
   },
   methods: {
@@ -274,7 +283,7 @@ export default {
             approve:this.ruleForm.approve,
             remark:this.ruleForm.remark
           }
-          
+
           if(this.ruleForm.actuaDates && this.ruleForm.actuaDates.length > 0){
             options.actualstartdate = this.ruleForm.actuaDates[0]
             options.actualenddate = this.ruleForm.actuaDates[1]
