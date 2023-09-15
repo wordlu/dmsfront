@@ -425,7 +425,7 @@ export default {
     },
     async getSteps() {
       const baseProjectId = this.$route.params.id
-      func_list_label_task({'filter[project]': baseProjectId}).then(res=>{
+      func_list_label_task({'filter[project]': baseProjectId, 'page[limit]': 1}).then(res=>{
         this.getTasks(res.data)
       }).catch(err=>{
         console.log(err)

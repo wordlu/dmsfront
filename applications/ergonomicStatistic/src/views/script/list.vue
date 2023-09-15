@@ -59,6 +59,11 @@
           <el-radio-button label="table">按表格查看</el-radio-button>
         </el-radio-group>
         <el-form-item>
+          <el-select v-model="stepForm.stepValue" placeholder="请选择步骤" @change="changeUserList" clearable>
+            <el-option v-for="item in currentHierarchies" :key="item.id" :label="item.name" :value="item.name"></el-option>
+          </el-select>
+        </el-form-item>
+        <el-form-item>
           <el-select v-model="stepForm.group" placeholder="请选择组" @change="changeUserList" clearable>
             <el-option v-for="group in groupList" :key="group.id" :label="group.name" :value="group.id"></el-option>
           </el-select>
@@ -140,7 +145,8 @@ export default {
       stepForm: {
         user: '',
         group: '',
-        typeRadio: 'chart'
+        typeRadio: 'chart',
+        stepValue: ''
       },
       cardArray: {},
       allData1: {
@@ -171,7 +177,8 @@ export default {
         needTitle: true,
       },
       stepChartData: {total_data: {}, list_detail: []},
-      stepResId: ''
+      stepResId: '',
+      currentHierarchies: []
     }
   },
   watch: {
@@ -233,6 +240,7 @@ export default {
       }
       if (this.stepForm.group) params['project.groupsid'] = this.stepForm.group
       if (this.stepForm.user) params['project.operator'] = this.stepForm.user
+      if (this.stepForm.stepValue) params['step.assignmentname'] = this.stepForm.stepValue
       func_collect_data(params).then((data) => {
         this.stepChartData = data
       })
@@ -279,7 +287,17 @@ export default {
       if(name === "任务进度") return;
       const tabData = this.stepList.find(it => it.name === name)
       this.stepResId = tabData['res-id']
+      this.currentHierarchies = tabData.hierarchies
+      this.resetStepForm()
       this.getStepChartData()
+    },
+    resetStepForm() {
+      this.stepForm = {
+        user: '',
+        group: '',
+        typeRadio: 'chart',
+        stepValue: ''
+      }
     },
     getChartData() {
       const params = {
@@ -314,9 +332,15 @@ export default {
     },
     getSteps() {
       this.$labelApi['findAll']('steps', {
-        'filter[project]': jsCookie.get('projectId')
+        'filter[project]': jsCookie.get('projectId'),
+        "include":"hierarchies",
       }).then(res=>{
-        this.stepList = res.data
+        this.stepList = res.data.map(step => {
+          const hierarchiesIds = step.relationships.hierarchies.data.map(it => it.id)
+          const hierarchiesDatas = res.included.filter(it => hierarchiesIds.includes(it.id))
+          step.hierarchies = hierarchiesDatas
+          return step
+        })
       })
     },
   }
