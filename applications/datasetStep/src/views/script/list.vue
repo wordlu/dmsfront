@@ -63,7 +63,6 @@ export default {
   },
   methods:{
     createTask() {
-      
       const multipleSelection = this.$refs.datasetList.$refs.dataSetTable.multipleSelection
       if (multipleSelection.length < 1) {
         this.$message({
@@ -73,18 +72,18 @@ export default {
         return
       }
       this.createTaskSubmit(multipleSelection)
-      dialogVisible = false
     },
     createTaskSubmit(data) {
       func_create_label_task({ 
         "step_id": this.currentStep.id,
         "owner": jsCookie.get('account'),
-        "input_dataset": data[0].id
+        "input_dataset": data.map(it => it.id)
       }).then(data => {
         this.$message({
           type: 'success',
           message: '创建任务成功'
         });
+        this.dialogVisible = false
       }).catch(_ => {
         this.$message({
           type: 'error',
