@@ -156,7 +156,11 @@
               :label="item.value">{{ DetailsDialogData[item.key] }}</el-descriptions-item>
         </el-descriptions>
         <div class="errot-title">质检详情</div>
-        <el-table border :data="DetailsDialogComments" style="height: 200px;" class="show-detail-table">
+        <el-table border
+          height="250"
+          :data="DetailsDialogComments" 
+          style="width: 100%;overflow: auto;" 
+          class="show-detail-table">
           <el-table-column v-for="item in DetailsDialogCommentsHeader" :prop="item.key" :key="item.key" :label="item.value"></el-table-column>
         </el-table>
       </el-dialog>
