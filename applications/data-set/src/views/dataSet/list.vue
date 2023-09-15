@@ -26,6 +26,7 @@
       </div>
       <!-- 筛选按钮 -->
       <filterTagsVue 
+        :reAllTags="reAllTags"
         :showFilterContent="showFilterContent" 
         :oneClearTag="oneClearTag" 
         :icons="search.icons"
@@ -81,6 +82,7 @@ export default {
         row:{}
       },
       reList:0,
+      reAllTags: 0,
       showDetailVisible: false,
       activeRow: null
     }
@@ -104,6 +106,7 @@ export default {
     },
     closeAddDataDom(){
       this.reList ++;
+      this.reAllTags ++;
       this.addDataProps.dialogVisible = false
     },
     setAllTags(tags){
