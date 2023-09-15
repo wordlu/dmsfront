@@ -3,7 +3,7 @@
     <el-dialog
       :title="addProjectProps.type == 'edit'?'编辑项目':'新建项目'"
       :visible.sync="addProjectProps.dialogVisible"
-      width="550px"
+      width="650px"
       top="50px"
       v-dialogDrag
       :before-close="handleClose">
@@ -253,15 +253,29 @@ export default {
       this.ruleForm.level = 1
       this.ruleForm.approve = row.approve
       this.ruleForm.remark = row.remark
+      if (row.actualstartdate) {
+        this.ruleForm.actualstartdate = row.actualstartdate
+      }
+      if (row.actualenddate) {
+        this.ruleForm.actualenddate = row.actualenddate
+      }
+
+      if (row.projectlevel) {
+        this.ruleForm.projectlevel = row.projectlevel
+      }
+
+
+
 
       if(row.startdate){
         this.ruleForm.dates = [row.startdate,row.enddate]
       }
-      if(row.actualstartdate){
-        this.ruleForm.actuaDates = [row.actualstartdate,row.actualenddate]
-      }else{
-        this.ruleForm.actuaDates = []
-      }
+
+      // if(row.actualstartdate){
+      //   this.ruleForm.actualstartdate = [row.actualstartdate,row.actualenddate]
+      // }else{
+      //   this.ruleForm.actuaDates = []
+      // }
     }
     for(let key in this.func_reviewers_info.departments){
       if(key !== '售前部门'){

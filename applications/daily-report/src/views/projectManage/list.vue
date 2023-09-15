@@ -76,15 +76,14 @@
           <el-table-column
             prop="approve"
             label="公司是否立项"
-            width="180">
+           >
             <template slot-scope="scope">
-              {{ scope.row.approve?'是':'否' }}
+              {{ scope.row.approve?'公司立项':'公司未立项' }}
             </template>
           </el-table-column>
           <el-table-column
             prop="manager"
-            label="项目经理"
-            width="150">
+            label="项目经理">
           </el-table-column>
           <el-table-column
             prop="projecttype"
@@ -105,6 +104,11 @@
             prop="department"
             label="所属部门"
             width="150">
+          </el-table-column>
+          <el-table-column
+            prop="projectlevel"
+            label="项目实施等级"
+            width="120">
           </el-table-column>
           <el-table-column
             prop="startdate"
