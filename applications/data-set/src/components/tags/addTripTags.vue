@@ -78,7 +78,7 @@ export default {
       this.$refs[formName].validate((valid) => {
         if (valid) {
           console.log(this.ruleForm)
-            // this.ruleForm.project = [this.ruleForm.project] //标注需要
+            this.ruleForm.project = [this.ruleForm.project] //标注需要
             this.$api['addItem']('tags',this.ruleForm).then(res=>{
               this.$emit('setAddTagsInnerVisible')
               this.$message({

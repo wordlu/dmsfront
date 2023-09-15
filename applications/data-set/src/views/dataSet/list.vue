@@ -29,7 +29,7 @@
         :showFilterContent="showFilterContent" 
         :oneClearTag="oneClearTag" 
         :icons="search.icons"
-        :categoryStr="'环境,道路,车辆,trip,项目,批次'"
+        :categoryStr="'行为交互,环境,道路,车辆,trip,项目,批次'"
         @setAllTags="setAllTags"
         @reFilter="reFilter"
         @setShowFilterContent="setShowFilterContent" />
