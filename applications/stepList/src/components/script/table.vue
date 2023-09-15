@@ -3,8 +3,8 @@
     <el-menu :default-active="activeIndex" class="el-menu-demo" mode="horizontal" @select="handleSelect">
       <el-menu-item
         v-for="(item,i) in subSteps"
-        :key="item.sub_step_name+i"
-        :index="item.sub_step_name">{{ item.sub_step_name }}</el-menu-item>
+        :key="item.assignment_name+i"
+        :index="item.assignment_name">{{ item.assignment_name }}({{ item.count }})</el-menu-item>
       <el-menu-item :index="chartStepName">{{ chartStepName }}</el-menu-item>
     </el-menu>
     <!-- task -->
@@ -157,7 +157,7 @@
         </el-descriptions>
         <div class="errot-title">质检详情</div>
         <el-table border :data="DetailsDialogComments" style="height: 200px;" class="show-detail-table">
-          <el-table-column v-for="item in DetailsDialogCommentsHeader" :key="item.key" :label="item.value"></el-table-column>
+          <el-table-column v-for="item in DetailsDialogCommentsHeader" :prop="item.key" :key="item.key" :label="item.value"></el-table-column>
         </el-table>
       </el-dialog>
     </div>
@@ -312,9 +312,11 @@ export default {
   mounted(){
     this.chartItemWidth = this.$refs.chartAreaItem.offsetWidth - 24 * 4
     this.allData1.initWidth = this.chartItemWidth
-    this.getSteps()
     window.addEventListener('message', this.handleMessage);
     this.skipSubStep = this.getUrlKey('chart')
+    // 步骤
+    this.getSteps()
+    //图表
     this.getChartData()
   },
   created(){
@@ -409,40 +411,57 @@ export default {
     },
     async getSteps() {
       const baseProjectId = this.$route.params.id
-      // 获取flowId
-      const flowData = await this.$api['findAll']('flows', {'filter[project]': baseProjectId})
-      const flowId = flowData.data[0] ? flowData.data[0]['id'] : ''
-      // 获取step name
-      flowId && this.$api['findAll']('executions', {
-        'sort': '-startdate',
-        'page[limit]': 1,
-        'filter[flow]': flowId
-      }).then(res=>{
-        const data = res.data[0]
-        if (data) {
-          // 获取任务列表
-          this.getTasks(data)
-        }
+      func_list_label_task({'filter[project]': baseProjectId}).then(res=>{
+        this.getTasks(res.data)
+      }).catch(err=>{
+        console.log(err)
       })
+      // 获取flowId
+      // const flowData = await this.$api['findAll']('flows', {'filter[project]': baseProjectId})
+      // const flowId = flowData.data[0] ? flowData.data[0]['id'] : ''
+      // 获取step name
+      // flowId && this.$api['findAll']('executions', {
+      //   'sort': '-startdate',
+      //   'page[limit]': 1,
+      //   'filter[flow]': flowId
+      // }).then(res=>{
+      //   const data = res.data[0]
+      //   if (data) {
+      //     // 获取任务列表
+      //     this.getTasks(data)
+      //   }
+      // })
     },
     getTasks(data) {
-      const [ firstItem ] = Object.values(data.parameters)
-      const [subSteps] = firstItem.params
-      if (subSteps) {
-        this.subSteps = JSON.parse(subSteps.value)
-        if (this.skipSubStep || !this.subSteps[0]) {
-          // 跳到图表步骤
-          this.activeIndex = this.chartStepName
-          this.getChartData()
+      this.subSteps = data.map(it => it.attributes)
+      if (this.skipSubStep || !this.subSteps[0]) {
+        // 跳到图表步骤
+        this.activeIndex = this.chartStepName
+        this.getChartData()
 
-        } else {
-          this.activeIndex = this.subSteps[0].sub_step_name
-          if (this.activeIndex) {
-            this.getList(this.activeIndex)
-          }
+      } else {
+        this.activeIndex = this.subSteps[0].assignment_name
+        if (this.activeIndex) {
+          this.getList(this.activeIndex)
         }
-        
       }
+      // const [ firstItem ] = Object.values(data.parameters)
+      // const [subSteps] = firstItem.params
+      // if (subSteps) {
+      //   this.subSteps = JSON.parse(subSteps.value)
+      //   if (this.skipSubStep || !this.subSteps[0]) {
+      //     // 跳到图表步骤
+      //     this.activeIndex = this.chartStepName
+      //     this.getChartData()
+
+      //   } else {
+      //     this.activeIndex = this.subSteps[0].sub_step_name
+      //     if (this.activeIndex) {
+      //       this.getList(this.activeIndex)
+      //     }
+      //   }
+        
+      // }
     },
     handleSelect(key, keyPath) {
       this.activeIndex = key

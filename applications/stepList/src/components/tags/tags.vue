@@ -117,7 +117,8 @@ export default {
         // justify-content: center;
         font-size: 12px;
         font-weight: 500;
-        color: #ff7900;
+        // color: #ff7900;
+        color: #fff;
         font-weight: 600;
         font-family:"Microsoft YaHei",'微软雅黑';
       }
