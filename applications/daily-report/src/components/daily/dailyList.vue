@@ -59,7 +59,7 @@
         <template slot-scope="scope">
           <el-link :type="setReviewstatus(scope.row.reviewstatus).type" v-if="scope.row.reviewstatus">
             <i class="el-icon-success" v-if="setReviewstatus(scope.row.reviewstatus).status == '审核通过'" style="color:#13ce66"></i>
-            <i class="el-icon-error" v-if="setReviewstatus(scope.row.reviewstatus).status == '审核不通过'" style="color:#F56C6C"></i>
+            <i class="el-icon-error" v-if="setReviewstatus(scope.row.reviewstatus).status == '审核不通过'" style="color:#F56C6C"><span>{{scope.row.rejectreason}}</span></i>
             <i class="el-icon-edit-outline" v-if="setReviewstatus(scope.row.reviewstatus).status == '审核中'" style="color:#409EFF"></i>
             {{setReviewstatus(scope.row.reviewstatus).status}}
           </el-link>
@@ -80,6 +80,7 @@
           <template slot-scope="scope">
           <span v-if="scope.row.account">
             <span>
+              <!-- <span v-if="scope.row.rejectreason"><i class="el-icon-error" v-if="(setReviewstatus(scope.row.reviewstatus).status == '审核不通过'||'审核中')" style="color:#F56C6C">{{scope.row.rejectreason}}</i></span> -->
               {{ scope.row.account}}当天工作时长: <el-link type="primary">{{ scope.row.normaltime + scope.row.overtime }}</el-link> 小时 ,
             </span>
             <span>
@@ -484,34 +485,54 @@ export default {
         cancelButtonText: '取消',
         type: 'error'
       }).then(() => {
-        let index = null;
-        for(let i=0;i<row.reviewers.length;i++){
-          if(row.reviewers[i] == Cookies.get('account')){
-            index = i;
-          }
-        }
-        if(index !== null){
-          row.reviewstatus[index] = -1;
 
-          this.$api['updateItem']('reports',row.id,{
-            account:row.account,
-            date:row.date,
-            status:"审核不通过",
-            reviewers:row.reviewers,
-            reviewstatus:row.reviewstatus,
-            department:row.department,
-            normaltime:row.normaltime,
-            overtime:row.overtime,
-            projects:row.projects
-          }).then(res=>{
-            this.getList(this.searchInfo)
-          })
-        }else{
+
+        this.$prompt('请输入不通过原因', '输入原因', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        inputPattern: /^[^\s]+[\s]*.*$/,
+        inputErrorMessage: '不能为空'
+        }).then(({ value }) => {
+          // 审核
+          let index = null;
+          for(let i=0;i<row.reviewers.length;i++){
+            if(row.reviewers[i] == Cookies.get('account')){
+              index = i;
+            }
+          }
+          if(index !== null){
+            row.reviewstatus[index] = -1;
+            this.$api['updateItem']('reports',row.id,{
+              account:row.account,
+              date:row.date,
+              status:"审核不通过",
+              reviewers:row.reviewers,
+              reviewstatus:row.reviewstatus,
+              department:row.department,
+              normaltime:row.normaltime,
+              overtime:row.overtime,
+              projects:row.projects,
+              rejectreason:value
+            }).then(res=>{
+              this.getList(this.searchInfo)
+            })
+          }else{
+            this.$message({
+              message: '您没有审核权限',
+              type: 'warning'
+            });
+          }
+          // 审核
+        }).catch(() => {
           this.$message({
-            message: '您没有审核权限',
-            type: 'warning'
+            type: 'info',
+            message: '取消'
           });
-        }
+        });
+
+
+
+
       }).catch(() => {
 
       });
@@ -578,20 +599,32 @@ export default {
         }
         if(index !== null){
           row.reviewstatus[index] = -1;
-
-          this.$api['updateItem']('reports',row.id,{
-            account:row.account,
-            date:row.date,
-            status:"审核不通过",
-            reviewers:row.reviewers,
-            reviewstatus:row.reviewstatus,
-            department:row.department,
-            normaltime:row.normaltime,
-            overtime:row.overtime,
-            projects:row.projects
-          }).then(res=>{
-            this.getList(this.searchInfo)
+          // 审核不通过
+          this.$prompt('请输入不通过原因', '输入原因', {
+          confirmButtonText: '确定',
+          cancelButtonText: '取消',
+          inputPattern: /^[^\s]+[\s]*.*$/,
+          inputErrorMessage: '不能为空'
           })
+          .then(({ value }) => {
+            this.$api['updateItem']('reports',row.id,{
+              account:row.account,
+              date:row.date,
+              status:"审核不通过",
+              reviewers:row.reviewers,
+              reviewstatus:row.reviewstatus,
+              department:row.department,
+              normaltime:row.normaltime,
+              overtime:row.overtime,
+              projects:row.projects,
+              rejectreason:value
+            }).then(res=>{
+              this.getList(this.searchInfo)
+            })
+
+          })
+          // 审核不通过
+
         }else{
           this.$message({
             message: '您没有审核权限',
