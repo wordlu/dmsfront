@@ -3,7 +3,7 @@
     <el-dialog
       :title="addPTempGroupProps.type == 'edit'?'修改临时组':'新建临时组'"
       :visible.sync="addPTempGroupProps.dialogVisible"
-      width="60%"
+      width="50%"
       v-dialogDrag
       :before-close="handleClose">
       <span>

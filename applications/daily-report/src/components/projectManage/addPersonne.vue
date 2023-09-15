@@ -162,5 +162,7 @@ export default {
 </script>
 
 <style>
-
+#addPersonne .el-select,.el-select--mini {
+    width: 600px;
+}
 </style>
