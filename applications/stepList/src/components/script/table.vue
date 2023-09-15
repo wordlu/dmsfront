@@ -149,13 +149,21 @@
       </div>
       <!-- 详细信息 -->
       <el-dialog title="详细信息" :visible.sync="showDetailsDialog">
-        <el-descriptions title="基本信息">
+        <el-descriptions title="数据集信息">
+          <el-descriptions-item label="数据集名称">
+            {{getRowData(currentRow, 'datasetName')}}
+          </el-descriptions-item>
+          <el-descriptions-item label="数据集标签">
+            <tags :icons="filterTags(getRowData(currentRow, 'dataseTags'))" :hasClear="false"/>
+          </el-descriptions-item>
+      </el-descriptions>
+        <el-descriptions title="任务信息">
             <el-descriptions-item 
               v-for="item in DetailsDialogDataHeader" 
               :key="item.key"
               :label="item.value">{{ DetailsDialogData[item.key] }}</el-descriptions-item>
         </el-descriptions>
-        <div class="errot-title">质检详情</div>
+        <div class="errot-title">comments错误信息</div>
         <el-table border
           height="250"
           :data="DetailsDialogComments" 
@@ -284,7 +292,8 @@ export default {
         dialogVisible:false
       },
       group_member:[],
-      taskStatus: ["进行中","待再次开始","待开始","已驳回","已完成","已跳过"]
+      taskStatus: ["进行中","待再次开始","待开始","已驳回","已完成","已跳过"],
+      currentRow: {}
     }
   },
   watch:{
@@ -634,6 +643,7 @@ export default {
         
       } else if (command === '查看详情') {
         this.showDetailsDialog = true
+        this.currentRow = row
         this.DetailsDialogData = row.attributes.current.collection.params.data
         this.DetailsDialogDataHeader = row.attributes.current.collection.params.data_header
         this.DetailsDialogComments = row.attributes.current.collection.params.comments
