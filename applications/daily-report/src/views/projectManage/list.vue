@@ -218,7 +218,7 @@ export default {
         {"projectnumber":"项目编号"},
         {"name":"项目名称"},
         {"shortname":"缩写"},
-        {"approve":"公司是否立项(TRUE-是，FALSE-否)"},
+        {"approve":"公司是否立项"},
         {"department":"部门"},
         {"projecttype":"项目类型"},
         {"source":"项目来源"},
@@ -228,7 +228,9 @@ export default {
         {"enddate":"项目计划结束时间"},
         {"actualstartdate":"实际开始时间"},
         {"actualenddate":"实际结束时间"},
+        {"projectlevel":'项目实施等级'},
         {"remark":"备注"}
+
       ]
     }
   },
@@ -275,6 +277,14 @@ export default {
               headers_key.push(key)
             }
           }
+          console.log(headers_key,res.data,'headers_key,res.data');
+          res.data.forEach(function(item) {
+              if (item.approve) {
+                item.approve = '公司立项'
+              }else{
+                item.approve = '公司未立项'
+              }
+          })
           export_json_to_excel({
             header:headers,
             data:this.formatJson(headers_key,res.data),
