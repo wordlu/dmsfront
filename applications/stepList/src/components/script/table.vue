@@ -52,21 +52,22 @@
         :data="tableData"
         stripe
         style="width: 100%;height: calc(100vh - 240px);overflow: auto;">
-        <el-table-column
+        <!-- 任务ID -->
+        <!-- <el-table-column
           prop="id"
           label="ID"
           width="120px">
           <template slot-scope="scope">
           {{scope.row.id}}
           </template>
-        </el-table-column>
+        </el-table-column> -->
          <!-- 用户名称 -->
          <el-table-column
           show-overflow-tooltip
           label="用户名称"
           width="120px">
           <template slot-scope="scope">
-          {{scope.row.attributes.current? scope.row.attributes.currentuser_name : '--'}}
+          {{scope.row.attributes.current? scope.row.attributes.current.user_name : '--'}}
           </template>
         </el-table-column>
         <!-- 任务名称 -->
@@ -111,6 +112,19 @@
           {{getRowData(scope.row, 'status')}}
           </template>
         </el-table-column>
+        <!-- 帧数 -->
+        <el-table-column width="80px" label="帧数" >
+          <template slot-scope="scope">
+          {{getRowData(scope.row, 'framenum')}}
+          </template>
+        </el-table-column>
+        <!-- 框数 -->
+        <el-table-column width="80px" label="框数" >
+          <template slot-scope="scope">
+          {{getRowData(scope.row, 'labelcount')}}
+          </template>
+        </el-table-column>
+        <!-- 操作列 -->
         <el-table-column
             prop="name"
           label="操作"
@@ -128,10 +142,11 @@
                 <el-dropdown-item  command="跳过" icon="el-icon-more"
                   v-show="showDropdownMenu(scope.row, '跳过')">跳过任务</el-dropdown-item>
                 <el-dropdown-item  command="打回" icon="el-icon-more"
-                  v-show="showDropdownMenu(scope.row, '打回')">退回任务 </el-dropdown-item>
-                  <el-dropdown-item  command="重新分配" icon="el-icon-more"
-                  v-show="is_owner && scope.row.attributes.status == '待开始'">重新分配 </el-dropdown-item>
-                <el-dropdown-item  command="查看详情" icon="el-icon-more">查看详情 </el-dropdown-item>
+                  v-show="showDropdownMenu(scope.row, '打回')">驳回任务</el-dropdown-item>
+                <el-dropdown-item  command="重新分配" icon="el-icon-more"
+                  v-show="is_owner && scope.row.attributes.status == '待开始'">重新分配</el-dropdown-item>
+                <el-dropdown-item  command="查看详情" icon="el-icon-more"
+                  v-show="showDropdownMenu(scope.row, '查看详情')">查看详情</el-dropdown-item>
               </el-dropdown-menu>
             </el-dropdown>
           </template>
@@ -384,20 +399,26 @@ export default {
     },
     getRowData(row, type) {
       const data = row.attributes ? row.attributes : {}
+      const currentData = data['current']
       if (type === 'taskname' || type === 'status') {
         return data[type]
       } else if (type === 'startdate' || type === 'enddate') {
-        return data['current'] ? data['current']['collection'][type] : ''
+        return currentData ? currentData['collection'][type] : ''
       } else if (type === 'datasetPrefix') {
-        return data['current'] ? data['current']['dataset']['prefix'] : ''
+        return currentData ? currentData['dataset']['prefix'] : ''
       } else if (type === 'datasetName') {
-        return data['current'] ? data['current']['dataset']['origindataset']['name'] : ''
+        return currentData ? currentData['dataset']['origindataset']['name'] : ''
       } else if (type === 'dataseTags') {
-        return data['current'] ? data['current']['dataset']['tags'] : ''
+        return currentData ? currentData['dataset']['tags'] : ''
+      } else if (type === 'framenum') {
+        return currentData ? currentData['dataset']['framenum'] : ''
       } else if (type === 'cat') {
-        return data['current'] ? data['current'][type] : ''
+        return currentData ? currentData[type] : ''
       } else if (type === 'assignment') {
-        return data['current'] ? data['current']['collection'][type] : ''
+        return currentData ? currentData['collection'][type] : ''
+      } else if (type === 'labelcount') {
+        if (!currentData) return '--'
+        return currentData['collection']['params']['data'] ? currentData['collection']['params']['data']['labelcount'] : '--'
       }
     },
     showDropdownMenu(row, type) {
@@ -409,15 +430,15 @@ export default {
         '待开始': ['开始', '跳过', '打回'],
         '待再次开始': ['开始'],
         '进行中': ['完成', '跳过', '打回'],
-        '已完成': [],
+        '已完成': ['查看详情'],
         '已跳过': [],
-        '已驳回': []
+        '已驳回': [],
       }
       const catLimit = {
-        '挑选': ['完成', '开始', '跳过'],
-        '标注': ['开始', '完成', '跳过'],
-        '质检': ['完成', '开始', '打回'],
-        '验收': ['完成', '开始', '打回'],
+        '挑选': ['完成', '开始', '跳过', '查看详情'],
+        '标注': ['开始', '完成', '跳过', '查看详情'],
+        '质检': ['完成', '开始', '打回', '查看详情'],
+        '验收': ['完成', '开始', '打回', '查看详情'],
       }
       const statusShow = statusLimit[status] ? statusLimit[status].includes(type) : false
       const catShow = catLimit[cat] ? catLimit[cat].includes(type) : false
