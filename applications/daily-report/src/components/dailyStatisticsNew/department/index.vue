@@ -126,7 +126,10 @@ export default {
           })
         }
 
-        this.labelData = labels.sort(function(a, b){return b.sumovertime - a.sumovertime});
+        this.labelData = labels.sort(function(a, b){
+          return (b.sumovertime+b.sumnortime) - (a.sumovertime+a.sumnortime)
+          // return b.sumovertime - a.sumovertime
+        });
 
         this.Workinghours.pieData = [this.datas.normaltime,this.datas.overtime]
         this.Workinghours.legend = [

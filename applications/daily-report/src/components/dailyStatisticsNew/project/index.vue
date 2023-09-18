@@ -119,7 +119,9 @@ export default {
           if(res.data[i][this.activeProject]){
             let labelData = JSON.parse(JSON.stringify(res.data[i][this.activeProject]))
             this.labelData = labelData.sort(function(a, b){
-              return b.sumovertime - a.sumovertime});
+              // return b.sumovertime - a.sumovertime
+              return (b.sumovertime+b.sumnortime) - (a.sumovertime+a.sumnortime)
+            });
           }
         }
         this.projects = []
