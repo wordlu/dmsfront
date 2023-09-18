@@ -4,7 +4,11 @@
       :data="tableData"
       stripe
       style="width: 100%;height: calc(100% - 70px);overflow: auto;">
-      <el-table-column
+      <el-table-column v-for="(item,index) in tableHeadData" :key="item+index"
+        :prop="item"
+        :label="item">
+      </el-table-column>
+      <!-- <el-table-column
         prop="公司"
         label="公司名称">
       </el-table-column>
@@ -39,7 +43,7 @@
       <el-table-column
         prop="工效"
         label="工效">
-      </el-table-column>
+      </el-table-column> -->
     </el-table>
 
     <div class="paging">
@@ -62,7 +66,8 @@ export default {
   props:{
     search:Object,
     iconsall:Array,
-    tableData: Array
+    tableData: Array,
+    tableHeadData: Array,
   },
   data(){
     return{

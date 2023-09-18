@@ -59,7 +59,7 @@
           <el-radio-button label="table">按表格查看</el-radio-button>
         </el-radio-group>
         <el-form-item>
-          <el-select v-model="stepForm.stepValue" placeholder="请选择步骤" @change="changeUserList" clearable>
+          <el-select v-model="stepForm.stepValue" placeholder="请选择步骤" @change="changeUserList">
             <el-option v-for="item in currentHierarchies" :key="item.id" :label="item.name" :value="item.name"></el-option>
           </el-select>
         </el-form-item>
@@ -109,7 +109,7 @@
         </div>
       </div>
       <div class="table-area" v-if="stepForm.typeRadio === 'table'">
-        <scriptTable  :search="search" :tableData="stepChartData.list_detail"/>
+        <scriptTable  :search="search" :tableData="stepChartData.list_detail" :tableHeadData="stepChartData.head_list" />
       </div>
     </div>
   </div>
@@ -289,6 +289,9 @@ export default {
       this.stepResId = tabData['res-id']
       this.currentHierarchies = tabData.hierarchies
       this.resetStepForm()
+      if (this.currentHierarchies && this.currentHierarchies.length > 0) {
+        this.stepForm.stepValue = this.currentHierarchies[0]['name']
+      }
       this.getStepChartData()
     },
     resetStepForm() {
