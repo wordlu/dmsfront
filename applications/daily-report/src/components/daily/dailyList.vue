@@ -427,7 +427,7 @@ export default {
       }
     },
     pass(row){
-      this.$confirm(`通过账户 ${row.account} 序号为 ${row.id} 的日报(${this.dateFormat('YYYY-mm-dd',row.date)}日)`, '操作提示', {
+      this.$confirm(`通过账户 ${row.account}的日报(${this.dateFormat('YYYY-mm-dd',row.date)}日)`, '操作提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
         type: 'success'
@@ -480,7 +480,7 @@ export default {
       });
     },
     noPass(row){
-      this.$confirm(`不通过账户 ${row.account} 序号为 ${row.id} 的日报(${this.dateFormat('YYYY-mm-dd',row.date)}日)`, '操作提示', {
+      this.$confirm(`不通过账户 ${row.account}的日报(${this.dateFormat('YYYY-mm-dd',row.date)}日)`, '操作提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
         type: 'error'
@@ -538,7 +538,7 @@ export default {
       });
     },
     rePass(row){
-      this.$confirm(`重审账户 ${row.account} 序号为 ${row.id} 的日报(${this.dateFormat('YYYY-mm-dd',row.date)}日)`, '操作提示', {
+      this.$confirm(`重审账户 ${row.account}的日报(${this.dateFormat('YYYY-mm-dd',row.date)}日)`, '操作提示', {
         confirmButtonText: '通过',
         cancelButtonText: '不通过',
         type: 'error'
