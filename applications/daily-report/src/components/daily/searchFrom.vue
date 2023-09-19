@@ -67,7 +67,7 @@
           <el-button v-for="item in not_writeList.slice(0,1)" :key="item" type="danger" size="mini" icon="el-icon-edit-outline" @click="openEditerDaily('writeUp');setCookie('Fill_in_date', item, 7);" plain>
             <span style="font-family:monospace;">  补填 {{item}}</span>
           </el-button>
-          <el-dropdown v-if="not_writeList.length && not_writeList.length>2">
+          <el-dropdown v-if="not_writeList.length && not_writeList.length>1">
             <span class="el-dropdown-link">
               <i class="el-icon-arrow-down el-icon--right"></i>
             </span>
