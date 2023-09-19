@@ -120,7 +120,7 @@ export default {
       if (data.type === '复制路径' || data.type === '开始') {
         this.$message({
           type: 'success',
-          message: '复制成功'
+          message: '路径已复制到剪贴板'
         });
       }
       if(data.type === '复制路径') return;
