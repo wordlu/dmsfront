@@ -35,8 +35,8 @@ export default {
     return{
       active: 0,
       steplist: [],
-      iframeSrc: 'http://localhost:1025/project/stepShowList/',
-      // iframeSrc: 'http://cx.dms.ld-base.10.86.14.200.nip.io/project/stepShowList/',
+      // iframeSrc: 'http://localhost:1025/project/stepShowList/',
+      iframeSrc: 'http://cx.dms.ld-base.10.86.14.200.nip.io/project/stepShowList/',
       projectId: '',
       currentStep: {},
       url: '',
@@ -116,15 +116,14 @@ export default {
           message: qtd.error
         });
         return;
-      } else {
-        if (data.type === '复制路径') {
-          this.$message({
-            type: 'success',
-            message: '复制成功'
-          });
-          return;
-        }
       }
+      if (data.type === '复制路径' || data.type === '开始') {
+        this.$message({
+          type: 'success',
+          message: '复制成功'
+        });
+      }
+      if(data.type === '复制路径') return;
       this.iframeWin.postMessage({
         cmd: '请求QT回调',
         result: {

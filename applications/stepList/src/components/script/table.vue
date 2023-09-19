@@ -459,7 +459,7 @@ export default {
       const cat = data['current']['cat']
       const status = data['current']['status']
       const statusLimit = {
-        '待开始': ['开始', '跳过', '打回'],
+        '待开始': ['开始', '跳过'],
         '待再次开始': ['开始'],
         '进行中': ['完成', '跳过', '打回'],
         '已完成': ['查看详情'],
@@ -667,7 +667,7 @@ export default {
       }).catch(_ => {
         this.$message({
           type: 'error',
-          message: 'put操作失败'
+          message: '操作失败'
         });
       })
     },
