@@ -70,7 +70,7 @@
           </template>
         </el-table-column>
         <!-- bag名 -->
-        <el-table-column label="bag名" show-overflow-tooltip width="240px">
+        <el-table-column label="bag名" show-overflow-tooltip width="240px" class-name="cell-cursor">
           <template slot-scope="scope">
             {{getBagName(getRowData(scope.row, 'datasetPrefix'))}}
           </template>
@@ -363,7 +363,6 @@ export default {
   },
   methods: {
     bagCellClick(row, column, cell, event) {
-      const path = getRowData(row, 'datasetPrefix')
       if (column.label === "bag名") {
         // 发送qt消息，仅复制路径
         window.parent.postMessage({
@@ -721,6 +720,10 @@ export default {
 .script_table{
   height: 100%;
   // padding-top: 15px;
+  .cell-cursor {
+    cursor: pointer;
+  }
+  
   .el-table__header-wrapper{
     // display: none;
   }
