@@ -35,8 +35,8 @@ export default {
     return{
       active: 0,
       steplist: [],
-      iframeSrc: 'http://localhost:1025/project/stepShowList/',
-      // iframeSrc: 'http://cx.dms.ld-base.10.86.14.200.nip.io/project/stepShowList/',
+      // iframeSrc: 'http://localhost:1025/project/stepShowList/',
+      iframeSrc: 'http://cx.dms.ld-base.10.86.14.200.nip.io/project/stepShowList/',
       projectId: '',
       currentStep: {},
       url: '',
@@ -98,10 +98,11 @@ export default {
           "category": cat,
           "action": data.type
       }
-      if (data.type === '开始') {
+      if (data.type === '开始' || data.type === '复制路径') {
         methods = 'ctx_start' //开始
         params = {
-            "path": rowData['current']['dataset']['prefix']
+            "path": rowData['current']['dataset']['prefix'],
+            "only_copy": data.type === '复制路径'
         }
       }
       qtwebMsg.sendMsg(methods, JSON.stringify(params), (qtData) => this.submitTaskStep(this.currentStepData, qtData))

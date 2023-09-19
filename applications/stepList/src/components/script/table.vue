@@ -51,6 +51,7 @@
         :key="subStep"
         :data="tableData"
         stripe
+        @cell-click="bagCellClick"
         style="width: 100%;height: calc(100vh - 240px);overflow: auto;">
         <!-- 任务ID -->
         <!-- <el-table-column
@@ -61,6 +62,19 @@
           {{scope.row.id}}
           </template>
         </el-table-column> -->
+        <!-- trip tag-->
+        <el-table-column  
+          label="trip" align="center" width="180px">
+          <template slot-scope="scope">
+            <tags :icons="filterTags(getRowData(scope.row, 'dataseTags'), 'trip')" :hasClear="false"/>
+          </template>
+        </el-table-column>
+        <!-- bag名 -->
+        <el-table-column label="bag名" show-overflow-tooltip width="240px">
+          <template slot-scope="scope">
+            {{getBagName(getRowData(scope.row, 'datasetPrefix'))}}
+          </template>
+        </el-table-column>
          <!-- 用户名称 -->
          <el-table-column
           show-overflow-tooltip
@@ -90,17 +104,15 @@
         <el-table-column  
           label="标签" align="center">
           <template slot-scope="scope">
-            <!-- 标签 -->
-            <!-- {{scope.row.ref_input?scope.row.ref_input.name:''}} -->
-            <tags :icons="filterTags(getRowData(scope.row, 'dataseTags'))" :hasClear="false"/>
+            <tags :icons="filterTags(getRowData(scope.row, 'dataseTags'), 'noTrip')" :hasClear="false"/>
           </template>
         </el-table-column>
         <!-- 数据集地址 -->
-        <el-table-column label="数据集地址" show-overflow-tooltip width="120px">
+        <!-- <el-table-column label="数据集地址" show-overflow-tooltip width="120px">
           <template slot-scope="scope">
             {{getRowData(scope.row, 'datasetPrefix')}}
           </template>
-        </el-table-column>
+        </el-table-column> -->
         <el-table-column width="80px" label="作业状态" >
           <template slot-scope="scope">
            {{ scope.row.attributes.current ?  scope.row.attributes.current.status : '--'}}
@@ -119,11 +131,11 @@
           </template>
         </el-table-column>
         <!-- 框数 -->
-        <el-table-column width="80px" label="框数" >
+        <!-- <el-table-column width="80px" label="框数" >
           <template slot-scope="scope">
           {{getRowData(scope.row, 'labelcount')}}
           </template>
-        </el-table-column>
+        </el-table-column> -->
         <!-- 操作列 -->
         <el-table-column
             prop="name"
@@ -169,7 +181,7 @@
             {{getRowData(currentRow, 'datasetName')}}
           </el-descriptions-item>
           <el-descriptions-item label="数据集标签">
-            <tags :icons="filterTags(getRowData(currentRow, 'dataseTags'))" :hasClear="false"/>
+            <tags :icons="filterTags(getRowData(currentRow, 'dataseTags'), 'noTrip')" :hasClear="false"/>
           </el-descriptions-item>
       </el-descriptions>
         <el-descriptions title="任务信息">
@@ -350,6 +362,23 @@ export default {
   created(){
   },
   methods: {
+    bagCellClick(row, column, cell, event) {
+      const path = getRowData(row, 'datasetPrefix')
+      if (column.label === "bag名") {
+        // 发送qt消息，仅复制路径
+        window.parent.postMessage({
+            cmd: "请求QT",
+            result: {
+              row,
+              type: '复制路径'
+            }
+          }, '*');
+      }
+    },
+    getBagName(name) {
+      const arr = name.split('/')
+      return arr[arr.length - 1]
+    },
     getChartData() {
       const baseProjectId = this.$route.params.id
       const params = {
@@ -542,7 +571,7 @@ export default {
       }
       return fmt
     },
-    filterTags(tags){
+    filterTags(tags, showType){
       if (tags ==undefined) {
         return []
       }
@@ -554,6 +583,11 @@ export default {
             tagsArr.push(iconsall[j])
           }
         }
+      }
+      if (showType === 'trip') {
+        tagsArr = tagsArr.filter(it => it.category === "trip")
+      } else if (showType === 'noTrip') {
+        tagsArr = tagsArr.filter(it => it.category !== "trip")
       }
       return tagsArr;
     },
