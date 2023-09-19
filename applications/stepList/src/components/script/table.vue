@@ -21,7 +21,7 @@
         </div>
         <div class="search-input">
           <el-select v-model="searchForm.status" placeholder="选择任务状态" clearable>
-            <el-option v-for="item in taskStatus" :key="item" :label="item" :value="item"></el-option>
+            <el-option v-for="item in status_count" :key="item.status" :label="getStatusLabel(item.status, item.count)" :value="item.status"></el-option>
           </el-select>
         </div>
         <!-- 时间 -->
@@ -320,6 +320,7 @@ export default {
       },
       group_member:[],
       taskStatus: ["进行中","待再次开始","待开始","已驳回","已完成","已跳过"],
+      status_count: [],
       currentRow: {}
     }
   },
@@ -362,6 +363,9 @@ export default {
   created(){
   },
   methods: {
+    getStatusLabel(name, count) {
+      return `${name}（${count}）`
+    },
     bagCellClick(row, column, cell, event) {
       if (column.label === "bag名") {
         // 发送qt消息，仅复制路径
@@ -613,6 +617,7 @@ export default {
         this.tableData = [...res.data]
         this.is_owner = res.meta.is_owner
         this.group_member = res.meta.group_member
+        this.status_count = res.meta.status_count
       }).catch(err=>{
         console.log(err)
       })
