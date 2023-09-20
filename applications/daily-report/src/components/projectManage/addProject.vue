@@ -130,13 +130,13 @@
       </span> -->
     </el-dialog>
     <!-- user -->
-    <el-dialog
+    <el-dialog id="peopleEditP"
       :title="'配置项目人员'"
       :visible.sync="editUserProps.dialogVisible"
       width="800px"
       top="50px"
       v-dialogDrag
-      :before-close="handleClose">
+      :before-close="handleClose2">
       <span>
         <el-form :model="ruleForm" :rules="rules" size="mini" ref="ruleFormUser" label-width="80px" class="demo-ruleForm">
                   <!-- 导入显示列表 -->
@@ -145,7 +145,7 @@
                         <el-table-column   prop="user" label="人员">
                           <template #default="scope">
                                 <span>
-                                  <el-select v-model="scope.row.user" placeholder="请选择" disabled>
+                                  <el-select v-model="scope.row.user" placeholder="请选择" disabled  size="mini">
                                     <el-option v-for="(item,index) in userList" :key="index" :label="item.account" :value="item.id"></el-option>
                                   </el-select>
                                 </span>
@@ -160,7 +160,7 @@
                                         value-format="yyyy-MM-dd"
                                         placeholder="计划加入时间"
                                         timezone="Asia/Shanghai"
-                                        size="small"
+                                        size="mini"
                                     />
                                 </span>
                             </template>
@@ -174,7 +174,7 @@
                                         value-format="yyyy-MM-dd"
                                         placeholder="计划撤离时间"
                                         timezone="Asia/Shanghai"
-                                        size="small"
+                                        size="mini"
                                     />
                                 </span>
                             </template>
@@ -188,7 +188,7 @@
                                         value-format="yyyy-MM-dd"
                                         placeholder="实际加入时间"
                                         timezone="Asia/Shanghai"
-                                        size="small"
+                                        size="mini"
                                     />
                                 </span>
                             </template>
@@ -202,8 +202,15 @@
                                         value-format="yyyy-MM-dd"
                                         placeholder="实际撤离时间"
                                         timezone="Asia/Shanghai"
-                                        size="small"
+                                        size="mini"
                                     />
+                                </span>
+                            </template>
+                        </el-table-column>
+                        <el-table-column    label="备注">
+                            <template #default="scope">
+                                <span>
+                                  <el-input v-model="scope.row.notes" placeholder="请输入内容" size="mini"></el-input>
                                 </span>
                             </template>
                         </el-table-column>
@@ -224,6 +231,7 @@
 </template>
 
 <script>
+
 import { getProject_new ,addProject_new } from '@/api/dailyReport'
 export default {
   props:{
@@ -509,6 +517,13 @@ export default {
         })
         .catch(_ => {});
     },
+    handleClose2(done) {
+      this.$confirm('确认关闭？')
+        .then(_ => {
+          this.editUserProps.dialogVisible = false;
+        })
+        .catch(_ => {});
+    },
     submitForm(formName) {
       this.$refs[formName].validate((valid) => {
         if (valid) {
@@ -617,6 +632,8 @@ export default {
 }
 </script>
 
-<style>
-
+<style scoped>
+html body #peopleEditP input.el-input__inner {
+    width: 115px;
+}
 </style>
