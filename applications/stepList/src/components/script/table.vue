@@ -77,6 +77,7 @@
         </el-table-column>
          <!-- 用户名称 -->
          <el-table-column
+          v-if="is_owner"
           show-overflow-tooltip
           label="用户名称"
           width="120px">
@@ -148,15 +149,15 @@
               </span>
               <el-dropdown-menu slot="dropdown">
                 <el-dropdown-item  command="开始" icon="el-icon-more"
-                  v-show="showDropdownMenu(scope.row, '开始')">开始任务</el-dropdown-item>
+                  v-show="!is_admin && showDropdownMenu(scope.row, '开始')">开始任务</el-dropdown-item>
                 <el-dropdown-item  command="完成" icon="el-icon-more"
-                  v-show="showDropdownMenu(scope.row, '完成')">提交任务</el-dropdown-item>
+                  v-show="!is_admin && showDropdownMenu(scope.row, '完成')">提交任务</el-dropdown-item>
                 <el-dropdown-item  command="跳过" icon="el-icon-more"
-                  v-show="showDropdownMenu(scope.row, '跳过')">跳过任务</el-dropdown-item>
+                  v-show="!is_admin && showDropdownMenu(scope.row, '跳过')">跳过任务</el-dropdown-item>
                 <el-dropdown-item  command="打回" icon="el-icon-more"
-                  v-show="showDropdownMenu(scope.row, '打回')">驳回任务</el-dropdown-item>
+                  v-show="!is_admin && showDropdownMenu(scope.row, '打回')">驳回任务</el-dropdown-item>
                 <el-dropdown-item  command="重新分配" icon="el-icon-more"
-                  v-show="is_owner && scope.row.attributes.status == '待开始'">重新分配</el-dropdown-item>
+                  v-show="!is_admin && is_owner && scope.row.attributes.status == '待开始'">重新分配</el-dropdown-item>
                 <el-dropdown-item  command="查看详情" icon="el-icon-more"
                   v-show="showDropdownMenu(scope.row, '查看详情')">查看详情</el-dropdown-item>
               </el-dropdown-menu>
@@ -176,7 +177,7 @@
       </div>
       <!-- 详细信息 -->
       <el-dialog title="详细信息" :visible.sync="showDetailsDialog">
-        <el-descriptions title="数据集信息">
+        <el-descriptions title="数据集信息" v-show="is_admin">
           <el-descriptions-item label="数据集名称">
             {{getRowData(currentRow, 'datasetName')}}
           </el-descriptions-item>
@@ -184,11 +185,11 @@
             <tags :icons="filterTags(getRowData(currentRow, 'dataseTags'), 'noTrip')" :hasClear="false"/>
           </el-descriptions-item>
       </el-descriptions>
-        <el-descriptions title="任务信息">
+        <el-descriptions title="任务信息" v-show="is_admin">
             <el-descriptions-item 
               v-for="item in DetailsDialogDataHeader" 
               :key="item.key"
-              :label="item.value">{{ DetailsDialogData[item.key] }}</el-descriptions-item>
+              :label="item.value">{{ getTimeDate(DetailsDialogData[item.key], item.value) }}</el-descriptions-item>
         </el-descriptions>
         <div class="errot-title">comments错误信息</div>
         <el-table border
@@ -196,7 +197,11 @@
           :data="DetailsDialogComments" 
           style="width: 100%;overflow: auto;" 
           class="show-detail-table">
-          <el-table-column v-for="item in DetailsDialogCommentsHeader" :prop="item.key" :key="item.key" :label="item.value"></el-table-column>
+          <el-table-column v-for="item in DetailsDialogCommentsHeader" :prop="item.key" :key="item.key" :label="item.value">
+            <template slot-scope="scope">
+              {{ getTimeDate(scope.row[item.key], item.value) }}
+            </template>
+          </el-table-column>
         </el-table>
       </el-dialog>
     </div>
@@ -314,7 +319,8 @@ export default {
         initTitle: '按步骤统计任务个数',
         needTitle: true,
       },
-      is_owner:false,
+      is_owner: false,
+      is_admin: false,
       reassignTaskProps:{
         dialogVisible:false
       },
@@ -474,7 +480,7 @@ export default {
       }
       const statusShow = statusLimit[status] ? statusLimit[status].includes(type) : false
       const catShow = catLimit[cat] ? catLimit[cat].includes(type) : false
-      return statusShow && catShow
+      return statusShow && catShow && is_appointor
     },
     async getSteps() {
       const baseProjectId = this.$route.params.id
@@ -551,9 +557,30 @@ export default {
         this.$refs.multipleTable.clearSelection();
       }
     },
+    getTimeDate(value, key) {
+      if (key.indexOf('时间') > -1) {
+        return this.timeFormatYMD(value)
+      }
+      return value
+    },
+    timeFormatYMD(timestamp){
+      // 创建一个新的Date对象，传入时间戳
+      var date = new Date(timestamp * 1000);
+      // 获取年、月、日、时、分、秒
+      var year = date.getFullYear();
+      var month = ("0" + (date.getMonth() + 1)).slice(-2);
+      var day = ("0" + date.getDate()).slice(-2);
+      var hour = ("0" + date.getHours()).slice(-2);
+      var minute = ("0" + date.getMinutes()).slice(-2);
+      var second = ("0" + date.getSeconds()).slice(-2);
+
+      // 拼接成所需格式
+      var formattedDate = year + "-" + month + "-" + day + " " + hour + ":" + minute + ":" + second;
+      return formattedDate
+    },
     formatter(thistime, fmt) {
       if (!thistime) return '--'
-      const isUTC = thistime.indexOf('Z') > -1 ? 'UTC' : ''
+      const isUTC = thistime.indexOf ? (thistime.indexOf('Z') > -1 ? 'UTC' : '') : ''
       let $this = new Date(thistime)
       let o = {
         'M+': $this[`get${isUTC}Month`]() + 1,
@@ -615,7 +642,8 @@ export default {
         this.total = res.meta.count
         this.subStep = task_type
         this.tableData = [...res.data]
-        this.is_owner = res.meta.is_owner
+        this.is_owner = res.meta.is_owner //是否为管理人员(admin+组长)
+        this.is_admin = jsCookie.get('account') === 'admin'
         this.group_member = res.meta.group_member
         this.status_count = res.meta.status_count
       }).catch(err=>{
