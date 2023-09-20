@@ -3,12 +3,12 @@
     <el-dialog
       :title="addProjectProps.type == 'edit'?'编辑项目':'新建项目'"
       :visible.sync="addProjectProps.dialogVisible"
-      width="650px"
+      width="700px"
       top="50px"
       v-dialogDrag
       :before-close="handleClose">
       <span>
-        <el-form :model="ruleForm" :rules="rules" size="mini" ref="ruleForm" label-width="100px" class="demo-ruleForm">
+        <el-form :model="ruleForm" :rules="rules" size="mini" ref="ruleForm" label-width="120px" class="demo-ruleForm">
           <el-form-item label="项目名称" prop="name">
             <el-input v-model="ruleForm.name"></el-input>
           </el-form-item>
@@ -109,9 +109,17 @@
             <el-input type="textarea" v-model="ruleForm.remark"></el-input>
           </el-form-item>
           <el-form-item>
+            <el-select v-model="checkedUsers" placeholder="请选择参与人员" multiple filterable  @change="userChange">
+              <el-option v-for="(item,index) in userList" :key="index" :label="item.account" :value="item.id"></el-option>
+            </el-select>
+
+            <!-- <el-select v-model="ruleForm.department" placeholder="选择人员" @change="setdepartments">
+              <el-option v-for="(item,index) in departments" :key="index" :label="item" :value="item"></el-option>
+            </el-select> -->
+          <el-button type="primary" @click="editUser()">配置借调人员时间</el-button>
             <el-button v-if="addProjectProps.type == 'add'" type="primary" @click="submitForm('ruleForm')">立即创建</el-button>
             <el-button v-if="addProjectProps.type == 'add'" @click="resetForm('ruleForm')">重置</el-button>
-            <el-button v-if="addProjectProps.type == 'edit'" size="mini" type="primary" @click="submitForm('ruleForm')">确 定 修 改</el-button>
+            <el-button v-if="addProjectProps.type == 'edit'" size="mini" type="primary" @click="submitForm('ruleForm')">确定修改</el-button>
             <el-button type="danger" size="mini" @click="addProjectProps.dialogVisible = false" plain>取 消</el-button>
           </el-form-item>
         </el-form>
@@ -121,10 +129,102 @@
         <el-button size="mini" type="primary" @click="addProjectProps.dialogVisible = false">确 定</el-button>
       </span> -->
     </el-dialog>
+    <!-- user -->
+    <el-dialog
+      :title="'配置项目人员'"
+      :visible.sync="editUserProps.dialogVisible"
+      width="800px"
+      top="50px"
+      v-dialogDrag
+      :before-close="handleClose">
+      <span>
+        <el-form :model="ruleForm" :rules="rules" size="mini" ref="ruleFormUser" label-width="80px" class="demo-ruleForm">
+                  <!-- 导入显示列表 -->
+                  <div class="table_list">
+                    <el-table :data="users" stripe width="100%">
+                        <el-table-column   prop="user" label="人员">
+                          <template #default="scope">
+                                <span>
+                                  <el-select v-model="scope.row.user" placeholder="请选择" disabled>
+                                    <el-option v-for="(item,index) in userList" :key="index" :label="item.account" :value="item.id"></el-option>
+                                  </el-select>
+                                </span>
+                            </template>
+                        </el-table-column>
+                        <el-table-column    label="计划加入时间">
+                            <template #default="scope">
+                                <span>
+                                    <el-date-picker
+                                        v-model="scope.row.planjoindate"
+                                        type="date"
+                                        value-format="yyyy-MM-dd"
+                                        placeholder="计划加入时间"
+                                        timezone="Asia/Shanghai"
+                                        size="small"
+                                    />
+                                </span>
+                            </template>
+                        </el-table-column>
+                        <el-table-column    label="计划撤离时间">
+                            <template #default="scope">
+                                <span>
+                                    <el-date-picker
+                                        v-model="scope.row.planleavedate"
+                                        type="date"
+                                        value-format="yyyy-MM-dd"
+                                        placeholder="计划撤离时间"
+                                        timezone="Asia/Shanghai"
+                                        size="small"
+                                    />
+                                </span>
+                            </template>
+                        </el-table-column>
+                        <el-table-column    label="实际加入时间">
+                            <template #default="scope">
+                                <span>
+                                    <el-date-picker
+                                        v-model="scope.row.realjoindate"
+                                        type="date"
+                                        value-format="yyyy-MM-dd"
+                                        placeholder="实际加入时间"
+                                        timezone="Asia/Shanghai"
+                                        size="small"
+                                    />
+                                </span>
+                            </template>
+                        </el-table-column>
+                        <el-table-column    label="实际撤离时间">
+                            <template #default="scope">
+                                <span>
+                                    <el-date-picker
+                                        v-model="scope.row.realleavedate"
+                                        type="date"
+                                        value-format="yyyy-MM-dd"
+                                        placeholder="实际撤离时间"
+                                        timezone="Asia/Shanghai"
+                                        size="small"
+                                    />
+                                </span>
+                            </template>
+                        </el-table-column>
+                    </el-table>
+                </div>
+
+          <!--  -->
+
+        </el-form>
+      </span>
+
+      <span slot="footer" class="dialog-footer">
+            <el-button size="mini" type="primary" @click="editUserProps.dialogVisible = false">确 定</el-button>
+          </span>
+    </el-dialog>
+    <!--  -->
   </div>
 </template>
 
 <script>
+import { getProject_new ,addProject_new } from '@/api/dailyReport'
 export default {
   props:{
     addProjectProps:{
@@ -133,6 +233,13 @@ export default {
   },
   data() {
     return {
+      users:[],//编辑项目用户情况
+      checkedUsers:[],//选中用户列表
+      userList:[],//用户列表
+      editUserProps:{
+        dialogVisible:false,
+        type:'edit'
+      },
       ruleForm: {
         shortname:null, // 缩写
         projectnumber: null, // 项目编号
@@ -239,8 +346,11 @@ export default {
     }
   },
   created(){
+    let projectId =  ''
     if(this.addProjectProps.type == 'edit'){
       let row = JSON.parse(JSON.stringify(this.addProjectProps.row))
+      projectId = row.id
+      console.log(row,'rrr');
       this.ruleForm.shortname = row.shortname;
       this.ruleForm.projectnumber = row.projectnumber;
       this.ruleForm.name = row.name
@@ -254,6 +364,7 @@ export default {
       this.ruleForm.level = 1
       this.ruleForm.approve = row.approve
       this.ruleForm.remark = row.remark
+      this.ruleForm.departmentid = row.relationships.departmentid.data.id
       if (row.actualstartdate) {
         this.ruleForm.actualstartdate = row.actualstartdate
       }
@@ -285,8 +396,88 @@ export default {
     }
 
     this.getManager()
+
+    this.getUserList()//获取用户列表
+
+    // 获取当前项目借调人员
+    getProject_new({
+      'project':projectId
+    }).
+    then(res=>{
+      // this.users = res.data
+      console.log(res,'获取当前项目借调人员');
+
+
+      this.checkedUsers = res.data.map(item => {
+
+        return item.attributes.user
+      });
+      console.log(this.checkedUsers,'this.checkedUsers');
+
+      this.users = res.data.map(item => {
+
+        return {'user':item.attributes.user,
+            "notes":item.attributes.notes,
+            "planjoindate": item.attributes.planjoindate,
+            "planleavedate": item.attributes.planleavedate,
+            "realjoindate": item.attributes.realjoindate,
+            "realleavedate": item.attributes.realleavedate,
+        }; // 如果没有找到匹配的id，保持不变
+
+      });
+      console.log(this.users,'this.users');
+
+
+    })
+
   },
   methods: {
+    userChange(list){
+      console.log(list);
+      const updatedArrayTwo = [...this.users];
+
+    // 遍历新的数组一
+    this.users=list.map(user => {
+    // 检查是否在复制的数组二中已存在
+      const existingIndex = updatedArrayTwo.findIndex(obj => obj.user === user);
+      console.log(existingIndex,'nnn');
+
+
+
+    // 如果不存在，添加一个新的对象到复制的数组二中
+      if (existingIndex === -1) {
+
+        return {
+          user: user,
+        }
+
+      }else{
+        return updatedArrayTwo[existingIndex]
+      }
+    });
+
+
+      // this.users = list.map(userid => {
+
+      //   return {'user':userid,
+      //       // "notes": "tnotes",
+      //       // "planjoindate": "2023-09-19",
+      //       // "planleavedate": "2023-09-23",
+      //       // "realjoindate": "2023-09-19",
+      //       // "realleavedate": "2023-09-23"
+      //  }; // 如果没有找到匹配的id，保持不变
+      // });
+      console.log(this.users);
+    },
+    getUserList(){
+      this.$api['findAll']('users',{sort:'-created',}).then(res=>{
+        this.userList = res.data;
+        // this.total = res.count;
+      })
+    },
+    editUser(){
+      this.editUserProps.dialogVisible = true
+    },
     // 设置部门id
     setdepartments(department){
       if (!department) {
@@ -295,10 +486,12 @@ export default {
         for(let key in this.func_reviewers_info.departments){
           if (department == key) {
             this.ruleForm.departmentid = this.func_reviewers_info.departments[key].id
+            return this.ruleForm.departmentid
             console.log(this.func_reviewers_info.departments[key],'this.func_reviewers_info.departments[key]');
           }
         }
       }
+
     },
     getManager(){
       this.$api['findAll']('users',{
@@ -334,6 +527,7 @@ export default {
             remark:this.ruleForm.remark,
             actualstartdate:this.ruleForm.actualstartdate,
             actualenddate:this.ruleForm.actualenddate,
+            departmentid:this.ruleForm.departmentid||this.setdepartments(this.ruleForm.department)
           }
 
           // if(this.ruleForm.actuaDates && this.ruleForm.actuaDates.length > 0){
@@ -346,23 +540,66 @@ export default {
 
           if(this.addProjectProps.type == 'add'){
             // console.log(this.ruleForm, 'ruleForm')
-            this.$api['addItem']('projects',options).then(res=>{
-              this.addProjectProps.dialogVisible = false;
-              this.$message({
-                message: `${ options.name } 项目创建成功`,
-                type: 'success'
-              });
-              this.$emit('reList')
-            })
+            if (this.users.length>=1) {
+              // 新版提交
+              addProject_new({
+                project:options,
+                users:this.users
+              })
+              .then(res=>{
+                this.addProjectProps.dialogVisible = false;
+                this.$message({
+                  message: `${ options.name } 项目创建成功`,
+                  type: 'success'
+                });
+                this.$emit('reList')
+              })
+
+            }else{
+              // 老版本提交
+              this.$api['addItem']('projects',options).then(res=>{
+                this.addProjectProps.dialogVisible = false;
+                this.$message({
+                  message: `${ options.name } 项目创建成功`,
+                  type: 'success'
+                });
+                this.$emit('reList')
+              })
+            }
+
           }else if(this.addProjectProps.type == 'edit'){
-            this.$api['updateItem']('projects',this.addProjectProps.row.id,options).then(res=>{
-              this.addProjectProps.dialogVisible = false;
-              this.$message({
-                message: `${ options.name } 项目修改成功`,
-                type: 'success'
-              });
-              this.$emit('reList')
-            })
+            //
+            if (this.users.length>=1) {
+              // 新版编辑
+              addProject_new({
+                project_id:this.addProjectProps.row.id,
+                project:options,
+                users:this.users
+              })
+              .then(res=>{
+                this.addProjectProps.dialogVisible = false;
+                this.$message({
+                  message: `${ options.name } 项目编辑成功`,
+                  type: 'success'
+                });
+                this.$emit('reList')
+              })
+
+            }else{
+              // 老版本编辑
+              this.$api['updateItem']('projects',this.addProjectProps.row.id,options).then(res=>{
+                this.addProjectProps.dialogVisible = false;
+                this.$message({
+                  message: `${ options.name } 项目修改成功`,
+                  type: 'success'
+                });
+                this.$emit('reList')
+              })
+              //
+            }
+            //
+
+
           }
         } else {
           console.log('error submit!!');
@@ -370,6 +607,7 @@ export default {
         }
       });
     },
+    // 提交user
     resetForm(formName) {
       this.$refs[formName].resetFields();
     }

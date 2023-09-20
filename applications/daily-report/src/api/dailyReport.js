@@ -154,5 +154,20 @@ export function func_is_workday(params){
   })
 }
 
+export function getProject_new(params){
+  return request({
+    url: `/api/func_projectuserlog/`,
+    method: 'GET',
+    params
+  })
+}
+// 编辑&创建
+export function addProject_new(data){
+  return request({
+    url: `/api/func_projectuserlog/`,
+    method: 'POST',
+    data
+  })
+}
 
 
