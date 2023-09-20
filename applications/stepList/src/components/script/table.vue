@@ -327,7 +327,8 @@ export default {
       group_member:[],
       taskStatus: ["进行中","待再次开始","待开始","已驳回","已完成","已跳过"],
       status_count: [],
-      currentRow: {}
+      currentRow: {},
+      _user_id: ''
     }
   },
   watch:{
@@ -459,10 +460,10 @@ export default {
         return currentData['collection']['params']['data'] ? currentData['collection']['params']['data']['labelcount'] : '--'
       }
     },
-    isAppointor(row, type) {
+    isAppointor(row) {
       const data = row.attributes ? row.attributes : {}
-      const userName = data['current'] ? data['current']['user_name'] : ''
-      return jsCookie.get('account') === 'userName'
+      const userId = data['current'] ? data['current']['operator'] : ''
+      return this._user_id === userId
     },
     showDropdownMenu(row, type) {
       const data = row.attributes ? row.attributes : {}
@@ -623,6 +624,7 @@ export default {
         this.is_admin = jsCookie.get('account') === 'admin'
         this.group_member = res.meta.group_member
         this.status_count = res.meta.status_count
+        this._user_id = res.meta._user_id
       }).catch(err=>{
         console.log(err)
       })
@@ -669,10 +671,11 @@ export default {
             }
           }, '*');
         }
-      }).catch(_ => {
+      }).catch(err => {
+        const {errors: [{detail}]} = err
         this.$message({
           type: 'error',
-          message: '操作失败'
+          message: detail
         });
       })
     },
