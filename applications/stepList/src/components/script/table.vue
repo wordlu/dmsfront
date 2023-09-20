@@ -149,13 +149,13 @@
               </span>
               <el-dropdown-menu slot="dropdown">
                 <el-dropdown-item  command="开始" icon="el-icon-more"
-                  v-show="!is_admin && showDropdownMenu(scope.row, '开始')">开始任务</el-dropdown-item>
+                  v-show="!is_admin && showDropdownMenu(scope.row, '开始') && isAppointor(scope.row)">开始任务</el-dropdown-item>
                 <el-dropdown-item  command="完成" icon="el-icon-more"
-                  v-show="!is_admin && showDropdownMenu(scope.row, '完成')">提交任务</el-dropdown-item>
+                  v-show="!is_admin && showDropdownMenu(scope.row, '完成') && isAppointor(scope.row)">提交任务</el-dropdown-item>
                 <el-dropdown-item  command="跳过" icon="el-icon-more"
-                  v-show="!is_admin && showDropdownMenu(scope.row, '跳过')">跳过任务</el-dropdown-item>
+                  v-show="!is_admin && showDropdownMenu(scope.row, '跳过') && isAppointor(scope.row)">跳过任务</el-dropdown-item>
                 <el-dropdown-item  command="打回" icon="el-icon-more"
-                  v-show="!is_admin && showDropdownMenu(scope.row, '打回')">驳回任务</el-dropdown-item>
+                  v-show="!is_admin && showDropdownMenu(scope.row, '打回') && isAppointor(scope.row)">驳回任务</el-dropdown-item>
                 <el-dropdown-item  command="重新分配" icon="el-icon-more"
                   v-show="!is_admin && is_owner && scope.row.attributes.status == '待开始'">重新分配</el-dropdown-item>
                 <el-dropdown-item  command="查看详情" icon="el-icon-more"
@@ -459,6 +459,11 @@ export default {
         return currentData['collection']['params']['data'] ? currentData['collection']['params']['data']['labelcount'] : '--'
       }
     },
+    isAppointor(row, type) {
+      const data = row.attributes ? row.attributes : {}
+      const userName = data['current'] ? data['current']['user_name'] : ''
+      return jsCookie.get('account') === 'userName'
+    },
     showDropdownMenu(row, type) {
       const data = row.attributes ? row.attributes : {}
       if (!data['current']) return;
@@ -480,7 +485,7 @@ export default {
       }
       const statusShow = statusLimit[status] ? statusLimit[status].includes(type) : false
       const catShow = catLimit[cat] ? catLimit[cat].includes(type) : false
-      return statusShow && catShow && is_appointor
+      return statusShow && catShow
     },
     async getSteps() {
       const baseProjectId = this.$route.params.id
