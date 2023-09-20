@@ -673,9 +673,10 @@ export default {
         }
       }).catch(err => {
         const {errors: [{detail}]} = err
+        const str = detail ? detail : '操作失败'
         this.$message({
           type: 'error',
-          message: detail
+          message: str
         });
       })
     },

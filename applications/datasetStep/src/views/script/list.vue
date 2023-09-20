@@ -84,10 +84,12 @@ export default {
           message: '创建任务成功'
         });
         this.dialogVisible = false
-      }).catch(_ => {
+      }).catch(err => {
+        const {errors: [{detail}]} = err
+        const str = detail ? detail : '创建任务失败'
         this.$message({
           type: 'error',
-          message: '创建任务失败'
+          message: str
         });
       })
     },
