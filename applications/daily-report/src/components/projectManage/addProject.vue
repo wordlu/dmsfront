@@ -233,6 +233,7 @@ export default {
   },
   data() {
     return {
+      personNum:'',//编辑项目
       users:[],//编辑项目用户情况
       checkedUsers:[],//选中用户列表
       userList:[],//用户列表
@@ -406,6 +407,7 @@ export default {
     then(res=>{
       // this.users = res.data
       console.log(res,'获取当前项目借调人员');
+      this.personNum = res.data.length
 
 
       this.checkedUsers = res.data.map(item => {
@@ -569,7 +571,7 @@ export default {
 
           }else if(this.addProjectProps.type == 'edit'){
             //
-            if (this.users.length>=1) {
+            if (this.users.length>=1||this.personNum>=1) {
               // 新版编辑
               addProject_new({
                 project_id:this.addProjectProps.row.id,
