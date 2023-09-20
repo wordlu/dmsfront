@@ -154,6 +154,7 @@ export function func_is_workday(params){
   })
 }
 
+// 项目获取附带人员
 export function getProject_new(params){
   return request({
     url: `/api/func_projectuserlog/`,
@@ -161,12 +162,21 @@ export function getProject_new(params){
     params
   })
 }
-// 编辑&创建
+// 编辑&创建附带人员
 export function addProject_new(data){
   return request({
     url: `/api/func_projectuserlog/`,
     method: 'POST',
     data
+  })
+}
+
+// 项目人员调离导出
+export function func_projectuserlog_export(params){
+  return request({
+    url: `/api/func_projectuserlog_export/`,
+    method: 'GET',
+    params
   })
 }
 

@@ -54,6 +54,7 @@
           <el-button @click="search" type="success" icon="el-icon-search" size="mini">搜索</el-button>
           <el-button icon="el-icon-plus" @click="addProject" size="mini" :disabled="!isVp" type="primary">新建项目</el-button>
           <el-button icon="el-icon-download" @click="exportList" size="mini" type="warning">项目列表导出</el-button>
+          <!-- <el-button icon="el-icon-download" @click="exportList2" size="mini" type="warning">项目人员调离导出</el-button> -->
         </span>
       </div>
       <div class="projectList">
@@ -149,6 +150,7 @@
             <template slot-scope="scope">
               <el-button type="text" @click="editObject(scope.row)" size="small" :disabled="!isVp">编辑</el-button>
               <el-link type="danger" @click="deleteObject(scope.row)" size="small" :disabled="!isVp">删除</el-link>
+              <el-button type="text" @click="exportList2(scope.row)" size="small" :disabled="!isVp">人员调离导出</el-button>
             </template>
           </el-table-column>
         </el-table>
@@ -174,6 +176,7 @@ import Cookies from 'js-cookie'
 
 import addProject from '../../components/projectManage/addProject.vue'
 import projectApprovalVue from '@/components/projectManage/projectApproval.vue'
+import { func_projectuserlog_export  } from '@/api/dailyReport'
 export default {
   components:{
     addProject , projectApprovalVue
@@ -289,10 +292,41 @@ export default {
                 item.approve = '公司未立项'
               }
           })
+          console.log(headers,this.formatJson(headers_key,res.data),'导出数据合适');
           export_json_to_excel({
             header:headers,
             data:this.formatJson(headers_key,res.data),
             filename:`项目列表集合`+this.getCurrentTime()
+          })
+        }else{
+          this.$notify({
+            title: '警告',
+            message: '列表中没有可导出的项目',
+            type: 'warning'
+          });
+        }
+      })
+    },
+    exportList2(row){
+      console.log(row);
+      // return
+      func_projectuserlog_export({project:row.id})
+      .then(res=>{
+        console.log(res.data,'data');
+        if(res.data[1].length > 0){
+          // let headers = []
+          // let headers_key = []
+          // for(let i=0;i<this.headers.length;i++){
+          //   for(let key in this.headers[i]){
+          //     headers.push(this.headers[i][key])
+          //     headers_key.push(key)
+          //   }
+          // }
+
+          export_json_to_excel({
+            header:res.data[0],
+            data:res.data.slice(1),
+            filename:row.name+`人员调离导出`+this.getCurrentTime()
           })
         }else{
           this.$notify({
