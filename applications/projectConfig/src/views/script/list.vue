@@ -14,7 +14,7 @@
                   :key="it.id">
                   <template slot="title">
                     <span class="name">{{it.name}}</span>
-                    <el-button icon="el-icon-delete" size="mini" circle @click.stop="delHierarchies(it)"></el-button>
+                    <el-button icon="el-icon-delete" size="mini" circle @click.stop="delHierarchies(it, item)"></el-button>
                   </template>
                   <div
                     class="drop-area"
@@ -136,9 +136,16 @@ export default {
     selectTag(data) {
       this.currentTag = data
     },
-    delHierarchies(data) {
+    delHierarchies(data, step) {
       this.$confirm('是否确认删除？')
       .then(_ => {
+        if (step.hierarchies.length === 1) {
+          this.$message({
+            type: 'warning',
+            message: '请至少保留一个小步骤!'
+          });
+          return;
+        }
         this.$labelApi['removeitem']('hierarchies',data.id).then(res=>{
           this.$message({
             type: 'success',
