@@ -8,7 +8,8 @@
       v-dialogDrag
       :before-close="handleClose">
       <span>
-        <el-form :model="ruleForm" :rules="rules" size="mini" ref="ruleForm" label-width="120px" class="demo-ruleForm">
+        <el-form :model="ruleForm" :rules="rules" size="mini"
+                                        clearable ref="ruleForm" label-width="120px" class="demo-ruleForm">
           <el-form-item label="项目名称" prop="name">
             <el-input v-model="ruleForm.name"></el-input>
           </el-form-item>
@@ -119,25 +120,29 @@
           <el-button type="primary" @click="editUser()">配置借调人员时间</el-button>
             <el-button v-if="addProjectProps.type == 'add'" type="primary" @click="submitForm('ruleForm')">立即创建</el-button>
             <el-button v-if="addProjectProps.type == 'add'" @click="resetForm('ruleForm')">重置</el-button>
-            <el-button v-if="addProjectProps.type == 'edit'" size="mini" type="primary" @click="submitForm('ruleForm')">确定修改</el-button>
-            <el-button type="danger" size="mini" @click="addProjectProps.dialogVisible = false" plain>取 消</el-button>
+            <el-button v-if="addProjectProps.type == 'edit'" size="mini"
+                                        clearable type="primary" @click="submitForm('ruleForm')">确定修改</el-button>
+            <el-button type="danger" size="mini"
+                                        clearable @click="addProjectProps.dialogVisible = false" plain>取 消</el-button>
           </el-form-item>
         </el-form>
       </span>
       <!-- <span slot="footer" class="dialog-footer">
-        <el-button size="mini" @click="addProjectProps.dialogVisible = false">取 消</el-button>
-        <el-button size="mini" type="primary" @click="addProjectProps.dialogVisible = false">确 定</el-button>
+        <el-button size="mini"
+                                        clearable @click="addProjectProps.dialogVisible = false">取 消</el-button>
+        <el-button size="mini"
+                                        clearable type="primary" @click="addProjectProps.dialogVisible = false">确 定</el-button>
       </span> -->
     </el-dialog>
     <!-- user -->
-    <el-dialog id="peopleEditP"
+    <el-dialog
       :title="'配置项目人员'"
       :visible.sync="editUserProps.dialogVisible"
-      width="800px"
+      width="950px"
       top="50px"
       v-dialogDrag
       :before-close="handleClose2">
-      <span>
+      <span id="peopleEditP">
         <el-form :model="ruleForm" :rules="rules" size="mini" ref="ruleFormUser" label-width="80px" class="demo-ruleForm">
                   <!-- 导入显示列表 -->
                   <div class="table_list">
@@ -159,9 +164,11 @@
                                         type="date"
                                         value-format="yyyy-MM-dd"
                                         placeholder="计划加入时间"
-                                        timezone="Asia/Shanghai"
+
                                         size="mini"
-                                    />
+                                        clearable
+                                    >
+                                  </el-date-picker>
                                 </span>
                             </template>
                         </el-table-column>
@@ -173,9 +180,11 @@
                                         type="date"
                                         value-format="yyyy-MM-dd"
                                         placeholder="计划撤离时间"
-                                        timezone="Asia/Shanghai"
+
                                         size="mini"
-                                    />
+                                        clearable
+                                     >
+                                  </el-date-picker>
                                 </span>
                             </template>
                         </el-table-column>
@@ -187,9 +196,11 @@
                                         type="date"
                                         value-format="yyyy-MM-dd"
                                         placeholder="实际加入时间"
-                                        timezone="Asia/Shanghai"
+
                                         size="mini"
-                                    />
+                                        :clearable="true"
+                                     >
+                                  </el-date-picker>
                                 </span>
                             </template>
                         </el-table-column>
@@ -201,16 +212,19 @@
                                         type="date"
                                         value-format="yyyy-MM-dd"
                                         placeholder="实际撤离时间"
-                                        timezone="Asia/Shanghai"
+
                                         size="mini"
-                                    />
+                                        clearable
+                                     >
+                                  </el-date-picker>
                                 </span>
                             </template>
                         </el-table-column>
                         <el-table-column    label="备注">
                             <template #default="scope">
                                 <span>
-                                  <el-input v-model="scope.row.notes" placeholder="请输入内容" size="mini"></el-input>
+                                  <el-input v-model="scope.row.notes" placeholder="请输入内容" size="mini"
+                                        clearable></el-input>
                                 </span>
                             </template>
                         </el-table-column>
@@ -223,7 +237,8 @@
       </span>
 
       <span slot="footer" class="dialog-footer">
-            <el-button size="mini" type="primary" @click="editUserProps.dialogVisible = false">确 定</el-button>
+            <el-button size="mini"
+                                        clearable type="primary" @click="editUserProps.dialogVisible = false">确 定</el-button>
           </span>
     </el-dialog>
     <!--  -->
@@ -632,8 +647,8 @@ export default {
 }
 </script>
 
-<style scoped>
-html body #peopleEditP input.el-input__inner {
-    width: 115px;
+<style>
+#peopleEditP input.el-input__inner {
+    width: 135px !important;
 }
 </style>
