@@ -494,21 +494,6 @@ export default {
       }).catch(err=>{
         console.log(err)
       })
-      // 获取flowId
-      // const flowData = await this.$api['findAll']('flows', {'filter[project]': baseProjectId})
-      // const flowId = flowData.data[0] ? flowData.data[0]['id'] : ''
-      // 获取step name
-      // flowId && this.$api['findAll']('executions', {
-      //   'sort': '-startdate',
-      //   'page[limit]': 1,
-      //   'filter[flow]': flowId
-      // }).then(res=>{
-      //   const data = res.data[0]
-      //   if (data) {
-      //     // 获取任务列表
-      //     this.getTasks(data)
-      //   }
-      // })
     },
     getTasks(data) {
       this.subSteps = data.map(it => it.attributes)
@@ -523,23 +508,6 @@ export default {
           this.getList(this.activeIndex)
         }
       }
-      // const [ firstItem ] = Object.values(data.parameters)
-      // const [subSteps] = firstItem.params
-      // if (subSteps) {
-      //   this.subSteps = JSON.parse(subSteps.value)
-      //   if (this.skipSubStep || !this.subSteps[0]) {
-      //     // 跳到图表步骤
-      //     this.activeIndex = this.chartStepName
-      //     this.getChartData()
-
-      //   } else {
-      //     this.activeIndex = this.subSteps[0].sub_step_name
-      //     if (this.activeIndex) {
-      //       this.getList(this.activeIndex)
-      //     }
-      //   }
-        
-      // }
     },
     handleSelect(key, keyPath) {
       this.activeIndex = key
@@ -645,6 +613,10 @@ export default {
       func_list_label_task(params) 
       .then(res=>{
         this.total = res.meta.count
+        
+        this.subSteps.forEach(it => {
+          if (it.assignment_name === task_type) it.count = res.meta.count
+        })
         this.subStep = task_type
         this.tableData = [...res.data]
         this.is_owner = res.meta.is_owner //是否为管理人员(admin+组长)
