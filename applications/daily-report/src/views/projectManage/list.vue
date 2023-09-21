@@ -54,7 +54,9 @@
           <el-button @click="search" type="success" icon="el-icon-search" size="mini">搜索</el-button>
           <el-button icon="el-icon-plus" @click="addProject" size="mini" :disabled="!isVp" type="primary">新建项目</el-button>
           <el-button icon="el-icon-download" @click="exportList" size="mini" type="warning">项目列表导出</el-button>
+          <!-- exportList2 -->
           <!-- <el-button icon="el-icon-download" @click="exportList2" size="mini" type="warning">项目人员调离导出</el-button> -->
+          <el-button @click="downData('people')" style="margin-left: 10px;" size="mini" type="primary">项目人员调离导出<i class="el-icon-download el-icon--right"></i></el-button>
         </span>
       </div>
       <div class="projectList">
@@ -150,7 +152,7 @@
             <template slot-scope="scope">
               <el-button type="text" @click="editObject(scope.row)" size="small" :disabled="!isVp">编辑</el-button>
               <el-link type="danger" @click="deleteObject(scope.row)" size="small" :disabled="!isVp">删除</el-link>
-              <el-button type="text" @click="exportList2(scope.row)" size="small" :disabled="!isVp">人员调离导出</el-button>
+              <!-- <el-button type="text" @click="exportList2(scope.row)" size="small" :disabled="!isVp">人员调离导出</el-button> -->
             </template>
           </el-table-column>
         </el-table>
@@ -167,6 +169,8 @@
     </el-card>
     <addProject @reList="reList" :addProjectProps="addProjectProps" v-if="addProjectProps.dialogVisible"/>
     <projectApprovalVue @reList="reList" :projectApprovalProps="projectApprovalProps" v-if="projectApprovalProps.dialogVisible" />
+    <!-- 人员调离 -->
+    <downDataPeople :downDataProps="downDataProps" v-if="downDataProps.dialogVisible"/>
   </div>
 </template>
 
@@ -177,12 +181,18 @@ import Cookies from 'js-cookie'
 import addProject from '../../components/projectManage/addProject.vue'
 import projectApprovalVue from '@/components/projectManage/projectApproval.vue'
 import { func_projectuserlog_export  } from '@/api/dailyReport'
+
+import downDataPeople from '@/components/daily/downDataPeople.vue'
 export default {
   components:{
-    addProject , projectApprovalVue
+    addProject , projectApprovalVue,downDataPeople
+
   },
   data(){
     return{
+      downDataProps:{
+        dialogVisible: false
+      },
       options:{
         limit:15,
         offset:0,
@@ -259,7 +269,10 @@ export default {
     this.getList()
     this.getManager()
   },
-  methods:{
+  methods:{downData(type){
+      this.downDataProps.dialogVisible = true;
+      this.downDataProps.type = type
+    },
     getCurrentTime() {
       const currentDate = new Date();
       const year = currentDate.getFullYear(); // 获取年份
@@ -307,36 +320,36 @@ export default {
         }
       })
     },
-    exportList2(row){
-      console.log(row);
-      // return
-      func_projectuserlog_export({project:row.id})
-      .then(res=>{
-        console.log(res.data,'data');
-        if(res.data[1].length > 0){
-          // let headers = []
-          // let headers_key = []
-          // for(let i=0;i<this.headers.length;i++){
-          //   for(let key in this.headers[i]){
-          //     headers.push(this.headers[i][key])
-          //     headers_key.push(key)
-          //   }
-          // }
+    // exportList2(row){
+    //   console.log(row);
+    //   // return
+    //   func_projectuserlog_export({project:row.id})
+    //   .then(res=>{
+    //     console.log(res.data,'data');
+    //     if(res.data[1].length > 0){
+    //       // let headers = []
+    //       // let headers_key = []
+    //       // for(let i=0;i<this.headers.length;i++){
+    //       //   for(let key in this.headers[i]){
+    //       //     headers.push(this.headers[i][key])
+    //       //     headers_key.push(key)
+    //       //   }
+    //       // }
 
-          export_json_to_excel({
-            header:res.data[0],
-            data:res.data.slice(1),
-            filename:row.name+`人员调离导出`+this.getCurrentTime()
-          })
-        }else{
-          this.$notify({
-            title: '警告',
-            message: '列表中没有可导出的项目',
-            type: 'warning'
-          });
-        }
-      })
-    },
+    //       export_json_to_excel({
+    //         header:res.data[0],
+    //         data:res.data.slice(1),
+    //         filename:row.name+`人员调离导出`+this.getCurrentTime()
+    //       })
+    //     }else{
+    //       this.$notify({
+    //         title: '警告',
+    //         message: '列表中没有可导出的项目',
+    //         type: 'warning'
+    //       });
+    //     }
+    //   })
+    // },
     formatJson(filterVal, jsonData) {
       for(let i=0;i<jsonData.length;i++){
         if(jsonData[i].startdate){
