@@ -45,7 +45,7 @@
             <el-option-group
               label="进行中">
               <el-option
-                v-for="item in projects.filter((item)=>{return item.status == '进行中'})"
+                v-for="item in projects.filter(item => item.status == '进行中' && item.name!=='研发中心数据管理事务项目')"
                 :key="item.projectkey"
                 :label="item.name"
                 :value="item.name">
@@ -264,11 +264,12 @@ export default {
       this.search.end_date = [val[1]]
     },
     getProjects(e){
+
       if(this.tabPositionPage == 'projectlead'){
-        let arr = this.func_reviewers_info.projects.filter((item)=>{
-          return item.level == 1
-        })
+        let arr = this.func_reviewers_info.projects.filter(item => item.level == 1 && item.name!=='研发中心数据管理事务项目')
+
         this.projects = arr
+
         this.projectKey = this.projects[0].projectkey
         this.project = this.projects[0].name
       }else{
