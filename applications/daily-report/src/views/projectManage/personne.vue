@@ -1,7 +1,7 @@
 <template>
   <div id="personne">
     <!-- 组织架构树 -->
-    <zTreeVue  @child-event="handleChildEvent" @reData="reData" :treesOptions="treesOptions" @groupsList="groupsList" @getUserList="getUserList()"/>
+    <!-- <zTreeVue  @child-event="handleChildEvent" @reData="reData" :treesOptions="treesOptions" @groupsList="groupsList" @getUserList="getUserList()"/> -->
     <el-card class="box-card">
       <div class="header">
         <span class="from-item">
@@ -10,7 +10,7 @@
         </span>
         <span class="from-item">
           <b>部门：</b>
-          <el-select v-model="searchs.departmentid" filterable placeholder="请选择部门" size="mini" clearable>
+          <el-select v-model="searchs.departmentid" filterable placeholder="请选择部门" size="mini" :clearable="this.func_reviewers_info.user_department.department =='rdvp'">
             <el-option
               v-for="item in departments.filter((item) => item.cat =='departments')"
               :key="item.id"
@@ -19,7 +19,7 @@
             </el-option>
           </el-select>
         </span>
-        <span class="from-item">
+        <!-- <span class="from-item">
           <b>临时组：</b>
           <el-select v-model="searchs.groups" filterable placeholder="请选择临时组" size="mini" clearable>
             <el-option
@@ -29,9 +29,7 @@
               :value="item.groupid">
             </el-option>
           </el-select>
-        </span>
-
-
+        </span> -->
         <span class="from-item">
           <b>角色：</b>
           <el-select v-model="searchs.role" filterable placeholder="请选择角色" size="mini" clearable>
@@ -165,14 +163,17 @@ export default {
     },
   },
   created(){
-    for(let key in this.func_reviewers_info.departments){
-      this.departments.push(key)
-    }
-    this.getList()
+    // 老版本部门功能 getDepartments函数替代
+    // for(let key in this.func_reviewers_info.departments){
+    //   this.departments.push(key)
+    // }
+
+
 
     // 部门 groups
     this.getDepartments()
-    // console.log(this.departments[0],'getDepartmentsq211',);
+
+    this.getList()
   },
   methods:{
     getUserList(){
@@ -241,14 +242,21 @@ export default {
         return item; // 对于其他对象，保持不变
 
         });
-        this.departments = departments;
+        if (this.func_reviewers_info.user_department.department =='rdvp') {
+          this.departments = departments
+          console.log(departments,'departments');
+        }else{
+          this.departments = departments.filter((item) => item.name ==this.func_reviewers_info.user_department.department);
+          this.searchs.departmentid = this.departments[0].departmentid
+        }
+
+
         // this.total = res.count;
 
       })
 
 
       this.$api['findAll']('groups')
-      // get_departments({'aa':'func'})
       .then(res=>{
         console.log(res,'groups');
         // this.tableData = res.data;
@@ -359,7 +367,7 @@ export default {
   width: 100%;
   height: 100%;
   font-size: 14px;
-  display: flex;
+  // display: flex;
   .el-card{
     width: 100%;
     height: calc(100vh - 105px);
