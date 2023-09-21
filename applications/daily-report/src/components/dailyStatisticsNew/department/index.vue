@@ -9,7 +9,7 @@
       <el-card class="box-card" >
         <div class="table">
           <div style="color: red;font-size: 18px;">
-            加班排名 (人/时)
+            工时排名 (人/时)
           </div>
           <el-table
             :data="labelData"
@@ -85,7 +85,7 @@ export default {
   watch:{
     search: {
       handler: function (val) {
-        this.getStatisicsInfo(true) 
+        this.getStatisicsInfo(true)
       },
       deep: true
     },
@@ -104,7 +104,7 @@ export default {
         start_date:this.search.start_date,
         end_date:this.search.end_date
       }
-      
+
       func_report_compute(options).then(res=>{
         this.datas = res.data
         this.pieData = []
@@ -166,7 +166,7 @@ export default {
       await func_report_statistics(this.search).then(res=>{
         this.statisticsData = res.data
         this.projects = []
-        
+
         for(let i=0;i<this.statisticsData.length;i++){
           for(let key in this.statisticsData[i]){
             this.projects.push(key)
@@ -174,7 +174,7 @@ export default {
         }
         this.$emit('setProjects',this.projects)
         if(!this.activeProject){
-          
+
         }else{
           for(let i=0;i<this.statisticsData.length;i++){
             for(let key in this.statisticsData[i]){

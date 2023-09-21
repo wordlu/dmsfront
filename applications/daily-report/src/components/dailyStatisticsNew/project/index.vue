@@ -9,7 +9,7 @@
       <el-card class="box-card" >
       <div class="table">
         <div style="color: red;font-size: 18px;">
-          加班排名 (人/时)
+          工时排名 (人/时)
         </div>
         <el-table
           :data="labelData"
@@ -85,12 +85,12 @@ export default {
   watch:{
     search: {
       handler: function (val) {
-        this.getStatisicsInfo() 
+        this.getStatisicsInfo()
       },
       deep: true
     },
     activeProject(newV){
-      
+
     },
     projectKey(newV){
       this.loading = true
@@ -126,7 +126,7 @@ export default {
         }
         this.projects = []
         for(let i=0;i<this.statisticsData.length;i++){
-          
+
           for(let key in this.statisticsData[i]){
             this.projects.push(key)
           }
@@ -142,7 +142,7 @@ export default {
         }
         if(res.data){
           this.showWorkType2 = true
-        } 
+        }
         this.updated ++
       })
       // this.search.projectkey = this.projectKey
