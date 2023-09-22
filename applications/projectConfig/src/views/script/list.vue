@@ -153,15 +153,9 @@ export default {
           });
           return;
         }
-        this.$labelApi['removeitem']('hierarchies',data.id).then(res=>{
-          this.$message({
-            type: 'success',
-            message: '删除成功!'
-          });
-          this.getSteps()
-        })
+        this.getFlowId(step, 'delSubStep', data)
       })
-      .catch(_ => {});
+      .catch(_ => {console.log(_)});
     },
     handleChange(data) {
       console.log(data)
@@ -282,12 +276,21 @@ export default {
         }
       });
     },
-    getStepDescription(flowId) {
+    getStepDescription(flowId, type, subStep) {
       this.$api['findAll']('executions', {
         'filter[flow]': flowId
       }).then((res) => {
-        if (res.count === 0) {
+        if (res.count === 0 && type === 'addStep') {
           this.dialogVisible = true
+          return;
+        } else if (res.count === 0 && type === 'delSubStep') {
+          this.$labelApi['removeitem']('hierarchies',subStep.id).then(res=>{
+            this.$message({
+              type: 'success',
+              message: '删除成功!'
+            });
+            this.getSteps()
+          })
           return;
         }
         this.$message({
@@ -296,12 +299,12 @@ export default {
         });
       })
     },
-    async getFlowId(data) {
+    async getFlowId(data, type, subStep) {
       const flowData = await this.$api['findAll']('flows', {
         'filter[project]': data['res-id']
       })
       const flowId = flowData['data'][0] ? flowData['data'][0]['id'] : ''
-      flowId && this.getStepDescription(flowId)
+      flowId && this.getStepDescription(flowId, type, subStep)
     },
     addGroup(data) {
       this.currentAddGroupData= data
