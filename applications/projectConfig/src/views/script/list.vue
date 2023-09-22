@@ -130,6 +130,13 @@ export default {
     },
     deleteTag(data, group) {
       const groups = data.groups.filter(it => it.id !== group.id)
+      if (groups.length === 0) {
+        this.$message({
+            type: 'warning',
+            message: '每个小步骤至少保留一个组!'
+          });
+          return;
+      }
       data.groups = groups
       this.updataGroup(data)
     },
