@@ -328,7 +328,12 @@ export default {
       taskStatus: ["进行中","待再次开始","待开始","已驳回","已完成","已跳过"],
       status_count: [],
       currentRow: {},
-      _user_id: ''
+      _user_id: '',
+      removeWorkoffData: {
+        "remove_workoff": false, 
+        "on_working_time": "09:00",
+        "off_working_time": "18:00"
+      }
     }
   },
   watch:{
@@ -656,7 +661,14 @@ export default {
         "action": type,
         "params": null
       }
-      if (type === '完成' || type === '打回')  paramsData.params = qtData
+      if (type === '完成' || type === '打回')  {
+        paramsData.params = qtData
+        paramsData = {...paramsData, ...this.removeWorkoffData}
+      }
+      if (type === '跳过') {
+        paramsData = {...paramsData, ...this.removeWorkoffData}
+      }
+      
       func_label_task_transition(paramsData).then(() => {
         this.$message({
           type: 'success',
@@ -705,12 +717,11 @@ export default {
         });
       })
     },
-    handleCommand(command, row) {
-      if (command === '跳过' || command === '开始' || command === '挑选') {
+    handleCommandMethod(command, row) {
+      if (command === '跳过' || command === '开始') {
         this.getOpt(row, command)
       } else if (command === '打回' || command === '完成') {
         this.getTaskTransition(row, command)
-        
       } else if (command === '查看详情') {
         this.showDetailsDialog = true
         this.currentRow = row
@@ -718,15 +729,26 @@ export default {
         this.DetailsDialogDataHeader = row.attributes.current.collection.params.data_header
         this.DetailsDialogComments = row.attributes.current.collection.params.comments
         this.DetailsDialogCommentsHeader = row.attributes.current.collection.params.comments_header
-        // if (this.DetailsDialogComments[0]) {
-        //   this.tableHead = Object.keys(this.DetailsDialogComments[0])
-        // }
       } else if(command === '重新分配'){
         this.reassignTaskProps.dialogVisible = true
         this.reassignTaskProps.row = row
         this.reassignTaskProps.activeIndex = this.activeIndex
         this.reassignTaskProps.group_member = this.group_member
       }
+    },
+    async handleCommand(command, row) {
+      // 完成、驳回、跳过任务时增加是否剔除非工作时段
+      if (command === '跳过' || command === '完成' || command === '打回') {
+        await this.$confirm('是否剔除非工作时段?', '', {
+          confirmButtonText: '是',
+          cancelButtonText: '否',
+        }).then(() => {
+          this.removeWorkoffData['remove_workoff'] = true
+        }).catch(() => {
+          this.removeWorkoffData['remove_workoff'] = false
+        });
+      } 
+      this.handleCommandMethod(command, row)
     },
   },
 }
