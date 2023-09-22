@@ -293,9 +293,10 @@ export default {
           })
           return;
         }
+        const msg = type === 'addStep' ? '添加' : '删除'
         this.$message({
           type: 'error',
-          message: '当前项目存在未完成的作业，无法添加小步骤！'
+          message: `当前项目存在未完成的作业，无法${msg}小步骤！`
         });
       })
     },
