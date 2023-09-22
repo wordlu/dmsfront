@@ -153,7 +153,7 @@ export default {
 
       return null; // 未找到对应的 Cookie
     },
-    getCurrentDateTime() {
+    getCurrentTime() {
       const currentDate = new Date();
       const year = currentDate.getFullYear(); // 获取年份
       const month = (currentDate.getMonth() + 1).toString().padStart(2, '0'); // 获取月份，并确保是两位数
@@ -169,16 +169,20 @@ export default {
     download(){
       this.loading = true
 
-      let options = {}
-      if(this.down.start_date && this.down.start_date !== ''){
-        options.start_date = this.down.start_date
-        options.end_date = this.down.end_date
+      let options = {
+        start_date:this.value2[0],
+        end_date:this.value2[1]
       }
+      // if(this.down.start_date && this.down.start_date !== ''){
+      //   options.start_date = this.down.start_date
+      //   options.end_date = this.down.end_date
+      // }
+
 
       func_projectuserlog_export(options)
       .then(res=>{
         console.log(res.data,'data');
-        if(res.data[1].length > 0){
+        if(res.data[1]&&res.data[1].length > 0){
           export_json_to_excel({
             header:res.data[0],
             data:res.data.slice(1),
@@ -211,6 +215,7 @@ export default {
         .catch(_ => {});
     },
     getChangeValue(val){
+      console.log(val,'时间');
       this.down.start_date = [val[0]]
       this.down.end_date = [val[1]]
     },
