@@ -21,4 +21,15 @@ function setKeycloak(){
   keycloakInfo.logout = `${keycloakInfo.ip}/auth/realms/ld-user/protocol/openid-connect/logout?redirect_uri=${keycloakInfo.logout_redirect_uri}`;
 }
 
+
+//标注房山部署需要
+// let keycloakInfo = {
+//   ip:"http://keycloak.liangdao.com.192.168.2.30.nip.io",
+//   login:`http://keycloak.liangdao.com.192.168.2.30.nip.io/auth/realms/fangshan/protocol/openid-connect/auth?response_type=code&scope=openid+email+roles&client_id=dms-label&redirect_uri=${window.location.origin}/SystemSelection`,
+//   logout:`http://keycloak.liangdao.com.192.168.2.30.nip.io/auth/realms/fangshan/protocol/openid-connect/logout?redirect_uri=${window.location.origin}`,
+//   client:'dms-label',
+//   login_redirect_uri:`${window.location.origin}/SystemSelection`,
+//   logout_redirect_uri:window.location.origin
+// };
+
 export default keycloakInfo;
