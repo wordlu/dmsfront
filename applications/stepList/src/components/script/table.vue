@@ -116,7 +116,7 @@
         </el-table-column> -->
         <el-table-column width="80px" label="作业状态" >
           <template slot-scope="scope">
-           {{ scope.row.attributes.current ?  scope.row.attributes.current.status : '--'}}
+           {{ getRowData(scope.row, 'operatingStatus') }}
           </template>
         </el-table-column>
         <!-- 状态 -->
@@ -157,7 +157,7 @@
                 <el-dropdown-item  command="打回" icon="el-icon-more"
                   v-show="!is_admin && showDropdownMenu(scope.row, '打回') && isAppointor(scope.row)">驳回任务</el-dropdown-item>
                 <el-dropdown-item  command="重新分配" icon="el-icon-more"
-                  v-show="!is_admin && is_owner && scope.row.attributes.status == '待开始'">重新分配</el-dropdown-item>
+                  v-show="!is_admin && is_owner && getRowData(scope.row, 'operatingStatus') === '待开始'">重新分配</el-dropdown-item>
                 <el-dropdown-item  command="查看详情" icon="el-icon-more"
                   v-show="showDropdownMenu(scope.row, '查看详情')">查看详情</el-dropdown-item>
               </el-dropdown-menu>
@@ -453,6 +453,8 @@ export default {
         return currentData ? currentData['dataset']['framenum'] : ''
       } else if (type === 'cat') {
         return currentData ? currentData[type] : ''
+      } else if (type === 'operatingStatus') {
+        return currentData ? currentData['status'] : ''
       } else if (type === 'assignment') {
         return currentData ? currentData['collection'][type] : ''
       } else if (type === 'labelcount') {
