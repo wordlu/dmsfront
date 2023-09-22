@@ -467,6 +467,7 @@ export default {
           align-items: center;
           background: #F9F9FB;
           padding: 20px;
+          flex-wrap: wrap;
         }
         
         .all-chart-item:first-child {

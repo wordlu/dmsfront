@@ -282,35 +282,30 @@ export default {
         }
       });
     },
+    getStepDescription(flowId) {
+      this.$api['findAll']('executions', {
+        'filter[flow]': flowId
+      }).then((res) => {
+        if (res.count === 0) {
+          this.dialogVisible = true
+          return;
+        }
+        this.$message({
+          type: 'error',
+          message: '当前项目存在未完成的作业，无法添加小步骤！'
+        });
+      })
+    },
+    async getFlowId(data) {
+      const flowData = await this.$api['findAll']('flows', {
+        'filter[project]': data['res-id']
+      })
+      const flowId = flowData['data'][0] ? flowData['data'][0]['id'] : ''
+      flowId && this.getStepDescription(flowId)
+    },
     addGroup(data) {
-      this.dialogVisible = true
       this.currentAddGroupData= data
-      // this.$prompt('请输入名称', '新增', {
-      //   confirmButtonText: '确定',
-      //   cancelButtonText: '取消'
-      // }).then(({ value }) => {
-      //   if (!value) {
-      //     this.$message({
-      //       type: 'info',
-      //       message: '请输入名称'
-      //     });  
-      //   }
-      //   // 添加新的hierarchies
-      //   this.$labelApi['addItem']('hierarchies',{
-      //     step: data.id,
-      //     name: value,
-      //     groups: []
-      //   }).then(res=>{
-      //     this.getSteps()
-      //   }).catch((err) => { 
-      //     this.$message({
-      //       type: 'error',
-      //       message: '添加失败'
-      //     });       
-      //   })
-      // }).catch((err) => { 
-      //   console.log(err)      
-      // });
+      this.getFlowId(data, 'addStep')
     },
   }
 }
