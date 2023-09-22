@@ -70,7 +70,7 @@
       <el-table-column
         prop="account"
         label="任务详情"
-        width="150">
+        width="120">
         <el-table-column
           prop="projectkey"
           label="项目"
@@ -100,7 +100,40 @@
           <span v-else>
             <el-tag :type="scope.row.projectkey == '售前项目'?'warning':''">{{ scope.row.projectkey == '售前项目'?scope.row.secprojectname:filterName(scope.row.projectkey)}}</el-tag>
           </span>
-        </template>
+          </template>
+        </el-table-column>
+        <el-table-column
+          prop="projectkey"
+          label="审批人"
+          align="center"
+          style="padding: 0;"
+          width="120">
+          <template slot-scope="scope">
+          <span v-if="scope.row.account">
+            <span>
+              <!-- <span v-if="scope.row.rejectreason"><i class="el-icon-error" v-if="(setReviewstatus(scope.row.reviewstatus).status == '审核不通过'||'审核中')" style="color:#F56C6C">{{scope.row.rejectreason}}</i></span> -->
+              {{ scope.row.account}}当天工作时长: <el-link type="primary">{{ scope.row.normaltime + scope.row.overtime }}</el-link> 小时 ,
+            </span>
+            <span>
+              <span v-if="!scope.row.writeup">
+                <el-link type="success">正常填写</el-link>
+              </span>
+              <span v-else>
+                于 <el-link type="warning">{{ ` ${dateFormat('YYYY-mm-dd',scope.row.created)} `}}</el-link> 日补填
+              </span>
+              ,
+            </span>
+            <span>
+              由 <el-link type="primary">{{ scope.row.reviewers?scope.row.reviewers.toString():'' }}</el-link> 审核 。
+            </span>
+            <!-- <el-tag v-for="(item,index) in scope.row.projects" :key="index" style="margin-right: 3px;" :type="filterName(item) == '售前项目'?'warning':''">{{filterName(item)}}</el-tag> -->
+          </span>
+          <span v-else>
+            <!-- <el-tag :type="scope.row.projectkey == '售前项目'?'warning':''">{{ scope.row.projectkey == '售前项目'?scope.row.secprojectname:filterReviewer(scope.row.projectkey)}}</el-tag> -->
+            {{filterReviewer(scope.row.projectkey)}}
+          </span>
+
+          </template>
         </el-table-column>
         <el-table-column
           prop="worktype"
@@ -160,6 +193,9 @@
         label="操作"
         width="200"
         >
+        <!-- <template slot="header">
+          <el-switch v-model="globalSwitch" @change="handleGlobalSwitchChange" />
+        </template> -->
         <template slot-scope="scope">
           <span v-if="scope.row.hasChildren && listType.name == 'dailyList'">
             <el-button @click="handleClick(scope.row)" type="text" size="small">查看</el-button>
@@ -216,6 +252,8 @@ export default {
   },
   data() {
     return {
+      fiftertableData:[],
+      aboutMe:false,
       options:{
         limit:10,
         offset:0
@@ -267,15 +305,16 @@ export default {
             message: `批量审核通过`+this.multipleSelection.length+`条`,
             type: 'success'
           });
-        // this.$message({
-        //     message: '批量审批完成',
-        //     type: 'success'
-        //   });
         this.getList(this.searchInfo)
         this.multipleSelection= []
 
       })
       //
+    },
+    showAboutMe(val){
+      this.aboutMe = val
+      // alert(val)
+      //此处调用列表数据----------
     },
     rowClassName({ row, rowIndex }) {
       // 在此处根据条件来判断是否需要显示多选框，返回对应的类名
@@ -330,6 +369,17 @@ export default {
         return arr[0].name
       }else{
         return projectkey
+      }
+    },
+    filterReviewer(projectkey){
+      let arr =  this.func_reviewers_info.projects.filter(item=>{
+        return item.projectkey == projectkey
+      })
+
+      if(arr.length>0){
+        return arr[0].projectlead
+      }else{
+        return ''
       }
     },
     isEgo(row){
@@ -677,8 +727,14 @@ export default {
           list[i].hasChildren = true;
           let relationships = list[i].relationships.tasks.data;
           list[i].children = this.setChildren(relationships,res.included);
+
+          //list[i].children = list[i].children.filter(item => self.filterReviewer(item.projectkey) == self.func_reviewers_info.user_department.self_account);
+          // alert(this.func_reviewers_info.user_department.self_account)
+
         }
         self.tableData = list;
+        self.fiftertableData = list
+        console.log(this.fiftertableData,'fiftertableData');
         self.loading = false;
       })
     },
