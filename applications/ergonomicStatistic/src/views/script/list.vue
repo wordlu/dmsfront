@@ -240,7 +240,7 @@ export default {
       }
       if (this.stepForm.group) params['project.groupsid'] = this.stepForm.group
       if (this.stepForm.user) params['project.operator'] = this.stepForm.user
-      if (this.stepForm.stepValue) params['step.assignmentname'] = this.stepForm.stepValue
+      if (this.stepForm.stepValue) params['assignmentname'] = this.stepForm.stepValue
       func_collect_data(params).then((data) => {
         this.stepChartData = data
       })
