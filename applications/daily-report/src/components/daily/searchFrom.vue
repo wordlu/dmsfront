@@ -139,16 +139,24 @@ export default {
         {
           value:"全部",
           label:"全部"
-        },{
+        },
+        {
           value:"未审核",
           label:"未审核"
-        },{
+        },
+        {
           value:"审核中",
           label:"审核中"
-        },{
+        },
+        // {
+        //   value:["未审核",'审核中'],
+        //   label:"待审核"
+        // },
+        {
           value:"审核通过",
           label:"审核通过"
-        },{
+        },
+        {
           value:"审核不通过",
           label:"审核不通过"
         }
