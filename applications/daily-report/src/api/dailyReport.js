@@ -171,7 +171,7 @@ export function addProject_new(data){
   })
 }
 
-// 项目人员调离导出
+// 项目人员借调导出
 export function func_projectuserlog_export(params){
   return request({
     url: `/api/func_projectuserlog_export/`,

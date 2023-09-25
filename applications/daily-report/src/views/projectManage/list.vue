@@ -55,8 +55,8 @@
           <el-button icon="el-icon-plus" @click="addProject" size="mini" :disabled="!isVp" type="primary">新建项目</el-button>
           <el-button icon="el-icon-download" @click="exportList" size="mini" type="warning">项目列表导出</el-button>
           <!-- exportList2 -->
-          <!-- <el-button icon="el-icon-download" @click="exportList2" size="mini" type="warning">项目人员调离导出</el-button> -->
-          <el-button @click="downData('people')" style="margin-left: 10px;" size="mini" type="primary">项目人员调离导出<i class="el-icon-download el-icon--right"></i></el-button>
+          <!-- <el-button icon="el-icon-download" @click="exportList2" size="mini" type="warning">项目人员借调导出</el-button> -->
+          <el-button @click="downData('people')" style="margin-left: 10px;" size="mini" type="primary">项目人员借调导出<i class="el-icon-download el-icon--right"></i></el-button>
         </span>
       </div>
       <div class="projectList">
@@ -153,6 +153,7 @@
               <el-button type="text" @click="editObject(scope.row)" size="small" :disabled="!isVp">编辑</el-button>
               <el-link type="danger" @click="deleteObject(scope.row)" size="small" :disabled="!isVp">删除</el-link>
               <!-- <el-button type="text" @click="exportList2(scope.row)" size="small" :disabled="!isVp">人员调离导出</el-button> -->
+              <el-button type="text" @click="showPeopleSet(scope.row)" size="small" :disabled="!isVp">人员调离</el-button>
             </template>
           </el-table-column>
         </el-table>
@@ -168,6 +169,8 @@
       </el-pagination>
     </el-card>
     <addProject @reList="reList" :addProjectProps="addProjectProps" v-if="addProjectProps.dialogVisible"/>
+    <editPerson @reList="reList" :editPersonProps="editPersonProps" v-if="editPersonProps.dialogVisible"/>
+
     <projectApprovalVue @reList="reList" :projectApprovalProps="projectApprovalProps" v-if="projectApprovalProps.dialogVisible" />
     <!-- 人员调离 -->
     <downDataPeople :downDataProps="downDataProps" v-if="downDataProps.dialogVisible"/>
@@ -179,13 +182,15 @@ const { export_json_to_excel } = require('@/excel/Export2Excel');
 import Cookies from 'js-cookie'
 
 import addProject from '../../components/projectManage/addProject.vue'
+import editPerson from '@/components/projectManage/editPerson.vue'
+
 import projectApprovalVue from '@/components/projectManage/projectApproval.vue'
 import { func_projectuserlog_export  } from '@/api/dailyReport'
 
 import downDataPeople from '@/components/daily/downDataPeople.vue'
 export default {
   components:{
-    addProject , projectApprovalVue,downDataPeople
+    addProject , projectApprovalVue,downDataPeople,editPerson
 
   },
   data(){
@@ -205,6 +210,9 @@ export default {
       total:0,
       tableHeight:0,
       addProjectProps:{
+        dialogVisible:false
+      },
+      editPersonProps:{
         dialogVisible:false
       },
       searchs:{
@@ -269,7 +277,11 @@ export default {
     this.getList()
     this.getManager()
   },
-  methods:{downData(type){
+  methods:{
+    // showPeopleSet(row){
+    //   console.log(row,'showPeopleSet');
+    // },
+    downData(type){
       this.downDataProps.dialogVisible = true;
       this.downDataProps.type = type
     },
@@ -416,6 +428,11 @@ export default {
       this.addProjectProps.row = row;
       this.addProjectProps.type = 'edit';
       this.addProjectProps.dialogVisible = true;
+    },
+    showPeopleSet(row){
+      this.editPersonProps.row = row;
+      this.editPersonProps.type = 'edit';
+      this.editPersonProps.dialogVisible = true;
     },
     deleteObject(row){
       this.$confirm('此操作将永久删除该项目, 是否继续?', '提示', {
