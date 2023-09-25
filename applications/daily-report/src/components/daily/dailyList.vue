@@ -224,6 +224,9 @@
                   <i class="el-icon-warning" style="color:#E6A23C"></i>
                 </el-tooltip>
               </span>
+              <span v-if="isEgo(scope.row).review">
+                <i style="color:#13ce66" v-if="(scope.row.status == '未审核' || scope.row.status == '审核中')">我已审核</i>
+              </span>
             </span>
           </span>
         </template>
