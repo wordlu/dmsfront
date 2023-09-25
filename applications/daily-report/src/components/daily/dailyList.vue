@@ -103,7 +103,7 @@
           </template>
         </el-table-column>
         <el-table-column
-        v-if="$store.getters.func_reviewers_info.user_department.department !=='rdvp'"
+        v-if="$store.getters.func_reviewers_info.user_department.department !==''"
           prop="projectkey"
           label="审批人"
           align="center"
@@ -131,7 +131,8 @@
           </span>
           <span v-else>
             <!-- <el-tag :type="scope.row.projectkey == '售前项目'?'warning':''">{{ scope.row.projectkey == '售前项目'?scope.row.secprojectname:filterReviewer(scope.row.projectkey)}}</el-tag> -->
-            {{filterReviewer(scope.row.projectkey)}}
+            <!-- {{filterReviewer(scope.row.projectkey)}} -->
+            {{ scope.row.reviewer_account }}
           </span>
 
           </template>
@@ -254,7 +255,7 @@ export default {
   data() {
     return {
       fiftertableData:[],
-      aboutMe:false,
+      aboutMe:true,
       options:{
         limit:10,
         offset:0
@@ -729,14 +730,58 @@ export default {
           list[i].hasChildren = true;
           let relationships = list[i].relationships.tasks.data;
           list[i].children = this.setChildren(relationships,res.included);
-          if (this.func_reviewers_info.user_department.department =="rdvp") {
+          // if (this.func_reviewers_info.user_department.department =="rdvp") {
 
-          }else if(this.aboutMe){
-            list[i].children = list[i].children.filter(item => self.filterReviewer(item.projectkey) == self.func_reviewers_info.user_department.self_account);
+          // }else if(this.aboutMe){
+          //   list[i].children = list[i].children.filter(item => self.filterReviewer(item.projectkey) == self.func_reviewers_info.user_department.self_account);
+          // }
+          // 主要用来拼接每个任务的审核人员
+          if(this.aboutMe){
+            var task_children = []
+            // console.log(list[i])
+            for (let j=0;j < list[i].children.length;j++){
+              if (list[i].account == self.filterReviewer(list[i].children[j].projectkey)) {
+                // 项目经理写自己项目，于我相关展示上一级部门经理
+                for (var r_k in this.func_reviewers_info.departments){
+                  if (self.func_reviewers_info.departments[r_k].members.indexOf(list[i].account)>=0 
+                    && self.func_reviewers_info.user_department.self_account == self.func_reviewers_info.departments[r_k].leader){
+                      list[i].children[j].reviewer_account = self.func_reviewers_info.user_department.self_account
+                      task_children.push(list[i].children[j])
+                  }
+                }
+              }else if(self.func_reviewers_info.roles.department_manager.indexOf(list[i].account)>=0){
+                list[i].children[j].reviewer_account = self.func_reviewers_info.user_department.self_account
+                task_children.push(list[i].children[j])
+              }else if(self.filterReviewer(list[i].children[j].projectkey) == self.func_reviewers_info.user_department.self_account){
+                list[i].children[j].reviewer_account = self.func_reviewers_info.user_department.self_account
+                task_children.push(list[i].children[j])
+              }
+            }
+            list[i].children = task_children;
+            // list[i].children = list[i].children.filter(item => self.filterReviewer(item.projectkey) == self.func_reviewers_info.user_department.self_account);
+          }else{
+            // console.log(list[i])
+            for (let j=0;j < list[i].children.length;j++){
+              if (list[i].account == self.filterReviewer(list[i].children[j].projectkey)) {
+                // 项目经理写自己项目，于我相关展示上一级部门经理
+                for (var r_k in this.func_reviewers_info.departments){
+                  if (self.func_reviewers_info.departments[r_k].members.indexOf(list[i].account)>=0 
+                    && self.func_reviewers_info.user_department.self_account == self.func_reviewers_info.departments[r_k].leader){
+                    list[i].children[j].reviewer_account = self.func_reviewers_info.user_department.self_account
+                  }
+                }
+              }else if(self.func_reviewers_info.roles.department_manager.indexOf(list[i].account)>=0){
+                list[i].children[j].reviewer_account = self.func_reviewers_info.user_department.self_account
+                // task_children.push(list[i].children[j])
+              }else if(self.filterReviewer(list[i].children[j].projectkey) == self.func_reviewers_info.user_department.self_account){
+                list[i].children[j].reviewer_account = self.func_reviewers_info.user_department.self_account
+                // task_children.push(list[i].children[j])
+              }
+              else{
+                list[i].children[j].reviewer_account = self.filterReviewer(list[i].children[j].projectkey)
+              }
+            }
           }
-          //list[i].children = list[i].children.filter(item => self.filterReviewer(item.projectkey) == self.func_reviewers_info.user_department.self_account);
-          // alert(this.func_reviewers_info.user_department.self_account)
-
         }
         self.tableData = list;
         self.fiftertableData = list
