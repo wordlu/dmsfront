@@ -45,23 +45,38 @@
             width="180">
             <template slot-scope="scope">
               <!-- <el-button type="text" size="small" @click="editPersonne(scope.row)">编辑</el-button> -->
-              <el-link style="margin-left: 10px;" type="danger" size="small" @click="deletePersonne(scope.row)">删除</el-link>
+              <el-link style="margin-left: 10px;" type="danger" size="small" @click="deletePersonne(scope.row)">移出</el-link>
             </template>
           </el-table-column>
           </el-table>
         </span>
         <span slot="footer" class="dialog-footer">
-          <el-button size="mini"
-                                          clearable @click="editPersonProps.dialogVisible = false">取 消</el-button>
-          <el-button size="mini"
-                                          clearable type="primary" @click="editPersonProps.dialogVisible = false">确 定</el-button>
+          <el-button size="mini" type="primary" @click="openEditUser()">配置借调人员</el-button>
+          <el-button size="mini" type="primary" @click="editUser()">配置借调人员时间</el-button>
+          <el-button size="mini" clearable @click="editPersonProps.dialogVisible = false">取 消</el-button>
+
+          <el-button size="mini" clearable type="primary" @click="submitForm('ruleForm')">确 定</el-button>
         </span>
     </el-dialog>
     <!-- 配置人员 -->
-
-    <!-- 配置项目时间 -->
     <el-dialog
       :title="'配置项目人员'"
+      :visible.sync="editUserProps.dialogVisible2"
+      width="950px"
+      top="30px"
+      v-dialogDrag
+      :before-close="handleClose3">
+      <span id="peopleEdit">
+        <personneList :editPersonProps="true" @childEvent="addPerson2Project"></personneList>
+      </span>
+
+      <span slot="footer" class="dialog-footer">
+            <el-button size="mini" clearable type="primary" @click="editUserProps.dialogVisible = false">确 定</el-button>
+          </span>
+    </el-dialog>
+    <!-- 配置时间 -->
+    <el-dialog
+      :title="'配置项目调离时间'"
       :visible.sync="editUserProps.dialogVisible"
       width="950px"
       top="50px"
@@ -159,8 +174,7 @@
       </span>
 
       <span slot="footer" class="dialog-footer">
-            <el-button size="mini"
-                                        clearable type="primary" @click="editUserProps.dialogVisible = false">确 定</el-button>
+            <el-button size="mini" clearable type="primary" @click="editUserProps.dialogVisible = false">确 定</el-button>
           </span>
     </el-dialog>
     <!--  -->
@@ -168,13 +182,16 @@
 </template>
 
 <script>
-
+import personneList from '@/views/projectManage/personne'
 import { getProject_new ,addProject_new } from '@/api/dailyReport'
 export default {
   props:{
     editPersonProps:{
       type:Object
     }
+  },
+  components:{
+    personneList
   },
   data() {
     return {
@@ -184,13 +201,14 @@ export default {
       checkedUsers:[],//选中用户列表
       userList:[],//用户列表
       editUserProps:{
+        dialogVisible2:false,
         dialogVisible:false,
         type:'edit'
       },
-      openEditUserProps:{
-        dialogVisible:false,
-        // type:'edit'
-      },
+      // openEditUserProps:{
+      //   dialogVisible:false,
+      //   // type:'edit'
+      // },
       ruleForm: {
         shortname:null, // 缩写
         projectnumber: null, // 项目编号
@@ -341,6 +359,7 @@ export default {
       //   this.ruleForm.actuaDates = []
       // }
     }
+
     for(let key in this.func_reviewers_info.departments){
       if(key !== '售前部门'){
         this.departments.push(key)
@@ -351,11 +370,51 @@ export default {
 
     this.getUserList()//获取用户列表
 
-    this.getProject_person()
+    this.getProject_person(projectId)
 
   },
   methods: {
-    getProject_person(){
+    addPerson2Project(row){
+
+      const hasId =  this.users.some(item => item.user == row.id);
+
+      if (hasId) {
+        this.$message({
+              message: ` 当前人员已存在`,
+              type: 'success'
+            });
+      }else{
+        addProject_new({
+          project_id: this.editPersonProps.row.id,
+          // project:options,
+          users: [...this.users,{'user':row.id,
+              "planjoindate": null,
+              "planleavedate": null,
+              "realjoindate":  null,
+              "realleavedate":  null}]
+        })
+          .then(res => {
+            // this.editPersonProps.dialogVisible = false;
+            this.$message({
+              message: `增加成功`,
+              type: 'success'
+            });
+            this.$emit('reList')
+            this.editUserProps.dialogVisible2 = false
+            // this.checkedUsers = [...this.checkedUsers,row.id]
+            // this.userChange(this.checkedUsers)
+            this.getProject_person(this.editPersonProps.row.id)
+
+          })
+      }
+
+
+
+
+
+
+    },
+    getProject_person(projectId){
       // 获取当前项目借调人员
       getProject_new({
         'project':projectId
@@ -391,12 +450,11 @@ export default {
     deletePersonne(row){
       let usrId = row.attributes.user
 
-      MessageBox.confirm(+'确定要删除'+row.attributes.account+'吗？', '提示', {
-      confirmButtonText: '确定',
-      cancelButtonText: '取消',
-      type: 'warning'
-    })
-      .then(() => {
+      this.$confirm('确定要在项目中移出'+row.attributes.account+'吗？当前时间将作为人员实际撤离时间', '提示', {
+          confirmButtonText: '确定',
+          cancelButtonText: '取消',
+          type: 'warning'
+        }).then(() => {
         // 用户点击了确定按钮，执行删除操作
         // this.deleteItem(); // 调用删除操作的方法
         this.tableData = this.tableData.filter(item => item.attributes.user !== usrId);
@@ -406,18 +464,18 @@ export default {
         // 更新
         // 新版编辑
         addProject_new({
-                project_id:this.editPersonProps.row.id,
-                // project:options,
-                users:this.users
-              })
-              .then(res=>{
-                this.editPersonProps.dialogVisible = false;
-                this.$message({
-                  message: `${ options.name } 人员编辑成功`,
-                  type: 'success'
-                });
-                this.$emit('reList')
-              })
+          project_id: this.editPersonProps.row.id,
+          // project:options,
+          users: this.users
+        })
+          .then(res => {
+            // this.editPersonProps.dialogVisible = false;
+            this.$message({
+              message: `编辑成功`,
+              type: 'success'
+            });
+            this.$emit('reList')
+          })
 
 
       })
@@ -430,7 +488,7 @@ export default {
 
     },
     openEditUser(){
-      this.openEditUserProps.dialogVisible = true
+      this.editUserProps.dialogVisible2 = true
     },
     userChange(list){
       console.log(list);
@@ -512,105 +570,30 @@ export default {
         })
         .catch(_ => {});
     },
+    handleClose3(done) {
+      this.$confirm('确认关闭？')
+        .then(_ => {
+          this.editUserProps.dialogVisible2 = false;
+        })
+        .catch(_ => {});
+    },
     submitForm(formName) {
-      this.$refs[formName].validate((valid) => {
-        if (valid) {
-          let options = {
-            shortname: this.ruleForm.shortname,
-            projectnumber: this.ruleForm.projectnumber,
-            name: this.ruleForm.name,
-            startdate: this.ruleForm.dates[0],
-            enddate: this.ruleForm.dates[1],
-            source: this.ruleForm.source,
-            department: this.ruleForm.department,
-            projecttype: this.ruleForm.projecttype,
-            manager: this.ruleForm.manager,
-            status: this.ruleForm.status,
-            level:1,
-            approve:this.ruleForm.approve,
-            projectlevel:this.ruleForm.projectlevel,
-            remark:this.ruleForm.remark,
-            actualstartdate:this.ruleForm.actualstartdate,
-            actualenddate:this.ruleForm.actualenddate,
-            departmentid:this.ruleForm.departmentid||this.setdepartments(this.ruleForm.department)
-          }
-
-          // if(this.ruleForm.actuaDates && this.ruleForm.actuaDates.length > 0){
-          //   options.actualstartdate = this.ruleForm.actuaDates[0]
-          //   options.actualenddate = this.ruleForm.actuaDates[1]
-          // }else{
-          //   options.actualstartdate = null
-          //   options.actualenddate = null
-          // }
-
-          if(this.editPersonProps.type == 'add'){
-            // console.log(this.ruleForm, 'ruleForm')
-            if (this.users.length>=1) {
-              // 新版提交
-              addProject_new({
-                project:options,
-                users:this.users
-              })
-              .then(res=>{
-                this.editPersonProps.dialogVisible = false;
-                this.$message({
-                  message: `${ options.name } 项目创建成功`,
-                  type: 'success'
-                });
-                this.$emit('reList')
-              })
-
-            }else{
-              // 老版本提交
-              this.$api['addItem']('projects',options).then(res=>{
-                this.editPersonProps.dialogVisible = false;
-                this.$message({
-                  message: `${ options.name } 项目创建成功`,
-                  type: 'success'
-                });
-                this.$emit('reList')
-              })
-            }
-
-          }else if(this.editPersonProps.type == 'edit'){
-            //
-            if (this.users.length>=1||this.personNum>=1) {
-              // 新版编辑
-              addProject_new({
-                project_id:this.editPersonProps.row.id,
-                project:options,
-                users:this.users
-              })
-              .then(res=>{
-                this.editPersonProps.dialogVisible = false;
-                this.$message({
-                  message: `${ options.name } 项目编辑成功`,
-                  type: 'success'
-                });
-                this.$emit('reList')
-              })
-
-            }else{
-              // 老版本编辑
-              this.$api['updateItem']('projects',this.editPersonProps.row.id,options).then(res=>{
-                this.editPersonProps.dialogVisible = false;
-                this.$message({
-                  message: `${ options.name } 项目修改成功`,
-                  type: 'success'
-                });
-                this.$emit('reList')
-              })
-              //
-            }
-            //
 
 
-          }
-        } else {
-          console.log('error submit!!');
-          return false;
-        }
-      });
+
+       // 新版编辑
+      addProject_new({
+        project_id: this.editPersonProps.row.id,
+        // project:options,
+        users: this.users
+      }).then(res => {
+        this.editPersonProps.dialogVisible = false;
+        this.$message({
+          message: `编辑成功`,
+          type: 'success'
+        });
+        this.$emit('reList')
+      })
     },
     // 提交user
     resetForm(formName) {

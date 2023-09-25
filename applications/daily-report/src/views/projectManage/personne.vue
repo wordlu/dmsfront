@@ -30,7 +30,7 @@
             </el-option>
           </el-select>
         </span> -->
-        <span class="from-item">
+        <span class="from-item" >
           <b>角色：</b>
           <el-select v-model="searchs.role" filterable placeholder="请选择角色" size="mini" clearable>
             <el-option
@@ -41,7 +41,7 @@
             </el-option>
           </el-select>
         </span>
-        <span class="from-item">
+        <span class="from-item" v-if="!editPersonProps">
           <el-button @click="search" type="success" icon="el-icon-search" size="mini">搜索</el-button>
           <el-button icon="el-icon-edit" @click="addPersonne" size="mini" type="primary">人员录入</el-button>
           <el-button @click="updateFile" icon="el-icon-document-add" size="mini" type="success">批量导入</el-button>
@@ -75,7 +75,7 @@
             {{ scope.row.created?dateFormat('YYYY-mm-dd',scope.row.created):'' }}
           </template>
         </el-table-column>
-        <el-table-column
+        <el-table-column v-if="!editPersonProps"
           fixed="right"
           label="操作"
           width="180">
@@ -83,6 +83,14 @@
             <el-button type="text" size="small" @click="editPersonne(scope.row)">编辑</el-button>
             <el-button type="text" size="small" @click="updatePassWord(scope.row)">修改密码</el-button>
             <el-link style="margin-left: 10px;" type="danger" size="small" @click="deletePersonne(scope.row)">删除</el-link>
+          </template>
+        </el-table-column>
+        <el-table-column v-else
+          fixed="right"
+          label="操作"
+          width="180">
+          <template slot-scope="scope">
+            <el-button type="text" size="small" @click="addPerson2Project(scope.row)">调入</el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -108,11 +116,14 @@
 import addPersonneVue from '@/components/projectManage/addPersonne.vue'
 import uploadFileVue from '@/components/projectManage/uploadFile.vue'
 import updatePassWordProps from '@/components/projectManage/updatePassWord.vue'
-import zTreeVue from '@/components/ztree/index.vue'
+// import zTreeVue from '@/components/ztree/index.vue'
 export default {
+  props:{
+    editPersonProps:''
+  },
   components:{
     addPersonneVue , uploadFileVue , updatePassWordProps,
-    zTreeVue
+    // zTreeVue
   },
   data(){
     return{
@@ -176,6 +187,9 @@ export default {
     this.getList()
   },
   methods:{
+    addPerson2Project(row){
+      this.$emit('childEvent', row);
+    },
     getUserList(){
       this.getList()
       console.log('getUserList');

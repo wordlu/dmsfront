@@ -110,20 +110,14 @@
             <el-input type="textarea" v-model="ruleForm.remark"></el-input>
           </el-form-item>
           <el-form-item>
-            <el-select v-model="checkedUsers" placeholder="请选择参与人员" multiple filterable  @change="userChange">
+            <!-- <el-select v-model="checkedUsers" placeholder="请选择参与人员" multiple filterable  @change="userChange">
               <el-option v-for="(item,index) in userList" :key="index" :label="item.account" :value="item.id"></el-option>
             </el-select>
-
-            <!-- <el-select v-model="ruleForm.department" placeholder="选择人员" @change="setdepartments">
-              <el-option v-for="(item,index) in departments" :key="index" :label="item" :value="item"></el-option>
-            </el-select> -->
-          <el-button type="primary" @click="editUser()">配置借调人员时间</el-button>
+            <el-button type="primary" @click="editUser()">配置借调人员时间</el-button> -->
             <el-button v-if="addProjectProps.type == 'add'" type="primary" @click="submitForm('ruleForm')">立即创建</el-button>
             <el-button v-if="addProjectProps.type == 'add'" @click="resetForm('ruleForm')">重置</el-button>
-            <el-button v-if="addProjectProps.type == 'edit'" size="mini"
-                                        clearable type="primary" @click="submitForm('ruleForm')">确定修改</el-button>
-            <el-button type="danger" size="mini"
-                                        clearable @click="addProjectProps.dialogVisible = false" plain>取 消</el-button>
+            <el-button v-if="addProjectProps.type == 'edit'" size="mini" clearable type="primary" @click="submitForm('ruleForm')">确定修改</el-button>
+            <el-button type="danger" size="mini" clearable @click="addProjectProps.dialogVisible = false" plain>取 消</el-button>
           </el-form-item>
         </el-form>
       </span>
@@ -134,7 +128,9 @@
                                         clearable type="primary" @click="addProjectProps.dialogVisible = false">确 定</el-button>
       </span> -->
     </el-dialog>
-    <!-- user -->
+    <!-- 配置人员 -->
+
+    <!-- 配置项目时间 -->
     <el-dialog
       :title="'配置项目人员'"
       :visible.sync="editUserProps.dialogVisible"
@@ -263,6 +259,10 @@ export default {
       editUserProps:{
         dialogVisible:false,
         type:'edit'
+      },
+      openEditUserProps:{
+        dialogVisible:false,
+        // type:'edit'
       },
       ruleForm: {
         shortname:null, // 缩写
@@ -457,29 +457,28 @@ export default {
 
   },
   methods: {
+
     userChange(list){
       console.log(list);
       const updatedArrayTwo = [...this.users];
 
-    // 遍历新的数组一
-    this.users=list.map(user => {
-    // 检查是否在复制的数组二中已存在
-      const existingIndex = updatedArrayTwo.findIndex(obj => obj.user === user);
-      console.log(existingIndex,'nnn');
+      // 遍历新的数组一
+      this.users=list.map(user => {
+      // 检查是否在复制的数组二中已存在
+        const existingIndex = updatedArrayTwo.findIndex(obj => obj.user === user);
+        console.log(existingIndex,'nnn');
 
+      // 如果不存在，添加一个新的对象到复制的数组二中
+        if (existingIndex === -1) {
 
+          return {
+            user: user,
+          }
 
-    // 如果不存在，添加一个新的对象到复制的数组二中
-      if (existingIndex === -1) {
-
-        return {
-          user: user,
+        }else{
+          return updatedArrayTwo[existingIndex]
         }
-
-      }else{
-        return updatedArrayTwo[existingIndex]
-      }
-    });
+      });
 
 
       // this.users = list.map(userid => {
