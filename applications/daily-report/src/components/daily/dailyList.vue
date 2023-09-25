@@ -292,6 +292,9 @@ export default {
   },
   created(){
     this.getProjects()
+    if(this.listType.name == 'dailyList'){
+      this.showAboutMe(false)
+    }
   },
   mounted() {
     this.$nextTick(()=>{
@@ -606,7 +609,6 @@ export default {
         type: 'error'
       }).then(() => {
         let index = null;
-
         for(let i=0;i<row.reviewers.length;i++){
           if(row.reviewers[i] == Cookies.get('account')){
             index = i;
@@ -752,7 +754,7 @@ export default {
               if (list[i].account == self.filterReviewer(list[i].children[j].projectkey)) {
                 // 项目经理写自己项目，于我相关展示上一级部门经理
                 for (var r_k in this.func_reviewers_info.departments){
-                  if (self.func_reviewers_info.departments[r_k].members.indexOf(list[i].account)>=0 
+                  if (self.func_reviewers_info.departments[r_k].members.indexOf(list[i].account)>=0
                     && self.func_reviewers_info.user_department.self_account == self.func_reviewers_info.departments[r_k].leader){
                       list[i].children[j].reviewer_account = self.func_reviewers_info.user_department.self_account
                       task_children.push(list[i].children[j])
@@ -774,7 +776,7 @@ export default {
               if (list[i].account == self.filterReviewer(list[i].children[j].projectkey)) {
                 // 项目经理写自己项目，于我相关展示上一级部门经理
                 for (var r_k in this.func_reviewers_info.departments){
-                  if (self.func_reviewers_info.departments[r_k].members.indexOf(list[i].account)>=0 
+                  if (self.func_reviewers_info.departments[r_k].members.indexOf(list[i].account)>=0
                     && self.func_reviewers_info.user_department.self_account == self.func_reviewers_info.departments[r_k].leader){
                     list[i].children[j].reviewer_account = self.func_reviewers_info.user_department.self_account
                   }
