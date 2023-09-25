@@ -59,7 +59,7 @@
         <template slot-scope="scope">
           <el-link :type="setReviewstatus(scope.row.reviewstatus).type" v-if="scope.row.reviewstatus">
             <i class="el-icon-success" v-if="setReviewstatus(scope.row.reviewstatus).status == '审核通过'" style="color:#13ce66"></i>
-            <i class="el-icon-error" v-if="setReviewstatus(scope.row.reviewstatus).status == '审核不通过'" style="color:#F56C6C"><span>{{scope.row.rejectreason}}</span></i>
+            <i class="el-icon-error" v-if="setReviewstatus(scope.row.reviewstatus).status == '审核不通过'" style="color:#F56C6C"><span></span></i>
             <i class="el-icon-edit-outline" v-if="setReviewstatus(scope.row.reviewstatus).status == '审核中'" style="color:#409EFF"></i>
             {{setReviewstatus(scope.row.reviewstatus).status}}
           </el-link>
@@ -203,6 +203,9 @@
           <span v-if="scope.row.hasChildren && listType.name == 'dailyList'">
             <el-button @click="handleClick(scope.row)" type="text" size="small">查看</el-button>
             <el-button type="text" size="small" @click="editer(scope.row,'update')" :disabled="setReviewstatus(scope.row.reviewstatus).status == '已审核'?true:setReviewstatus(scope.row.reviewstatus).status == '审核不通过'?false:true">编辑</el-button>
+            <el-tooltip v-if="isEgo(scope.row).isNoPass" class="item" effect="dark" :content="`已被审核员 ${isEgo(scope.row).noPassName.toString()} 置为不通过，原因为：`+scope.row.rejectreason" placement="left">
+                  <i class="el-icon-warning" style="color:#E6A23C"></i>
+                </el-tooltip>
           </span>
           <span v-if="scope.row.hasChildren && listType.name == 'dailyReview'">
             <el-button @click="handleClick(scope.row)" type="text" size="small">查看</el-button>
@@ -212,16 +215,21 @@
               <!-- 判断自己是否审核过 -->
               <span v-if="!isEgo(scope.row).review">
                 <!-- 未审核过 -->
-                <el-link type="primary" @click="pass(scope.row)">通过</el-link>
-                <el-link type="primary" @click="noPass(scope.row)">不通过</el-link>
+                <!-- <el-link type="primary" @click="pass(scope.row)">通过</el-link> -->
+                <!-- <el-link type="primary" @click="noPass(scope.row)">不通过</el-link> -->
+                <el-link type="primary" @click="showReviewDialog(scope.row,'pass')">审批</el-link>
+
+
                 <el-tooltip v-if="isEgo(scope.row).isNoPass" class="item" effect="dark" :content="`已被审核员 ${isEgo(scope.row).noPassName.toString()} 置为不通过`" placement="left">
                   <i class="el-icon-warning" style="color:#E6A23C"></i>
                 </el-tooltip>
               </span>
               <span v-if="isEgo(scope.row).review">
                 <!-- 审核过 -->
-                <el-link type="primary" v-if="(scope.row.status == '已审核' || scope.row.status == '审核不通过' || scope.row.status == '审核中' || scope.row.status == '审核通过')" @click="rePass(scope.row)">重新审核</el-link>
-                <el-tooltip v-if="isEgo(scope.row).isNoPass" class="item" effect="dark" :content="`已被审核员 ${isEgo(scope.row).noPassName.toString()} 置为不通过`" placement="left">
+                <!-- <el-link type="primary" v-if="(scope.row.status == '已审核' || scope.row.status == '审核不通过' || scope.row.status == '审核中' || scope.row.status == '审核通过')" @click="rePass(scope.row)">重新审核</el-link> -->
+                <el-link type="primary" v-if="(scope.row.status == '已审核' || scope.row.status == '审核不通过' || scope.row.status == '审核中' || scope.row.status == '审核通过')" @click="showReviewDialog(scope.row,'rePass')">重新审核</el-link>
+
+                <el-tooltip v-if="isEgo(scope.row).isNoPass" class="item" effect="dark" :content="`已被审核员 ${isEgo(scope.row).noPassName.toString()} 置为不通过，原因为：`+scope.row.rejectreason" placement="left">
                   <i class="el-icon-warning" style="color:#E6A23C"></i>
                 </el-tooltip>
               </span>
@@ -243,6 +251,39 @@
       layout="total, sizes, prev, pager, next, jumper"
       :total="total">
     </el-pagination>
+    <!-- 审核弹窗 -->
+    <el-dialog
+      :visible.sync="dialogVisible"
+      title="审核日报"
+      width="400px"
+      :before-close="handleClose"
+      >
+      <span style="margin: 0px;"> {{`审核账户 ${this.rowReviewRow.account}的日报(${this.dateFormat('YYYY-mm-dd',this.rowReviewRow.date)}日)`}}</span>
+
+      <br>
+      <br>
+      <br>
+
+      <el-radio v-model="reviewStatus" label="通过">通过</el-radio>
+      <el-radio v-model="reviewStatus" label="不通过">不通过</el-radio>
+      <el-input
+        type="textarea"
+        :rows="3"
+        v-if="reviewStatus === '不通过'"
+        v-model="rejectReason"
+        placeholder="请输入不通过原因"
+        style="margin-top: 10px;"
+      ></el-input>
+
+
+
+      <span slot="footer" class="dialog-footer">
+        <el-button size="mini" @click="dialogVisible = false">取 消</el-button>
+        <el-button size="mini" type="primary" v-if="(this.rowReviewRow.status == '已审核' || this.rowReviewRow.status == '审核不通过' || this.rowReviewRow.status == '审核中' || this.rowReviewRow.status == '审核通过')" @click="reSubmitReview">重新审核</el-button>
+        <el-button size="mini" type="primary" v-else @click="submitReview" >确定</el-button>
+      </span>
+
+    </el-dialog>
   </div>
 </template>
 
@@ -258,6 +299,13 @@ export default {
   },
   data() {
     return {
+      // 新审核相关
+      rowReviewRow:{},
+      dialogVisible: false,
+      reviewStatus: '通过',
+      rejectReason: '',
+      // auditOpinion: '',
+      //
       fiftertableData:[],
       aboutMe:true,
       options:{
@@ -302,6 +350,213 @@ export default {
     })
   },
   methods: {
+    // 新审核相关
+    showReviewDialog(row,type) {
+
+      this.rowReviewRow = row
+      this.rowReviewRow.type = type  // pass rePass
+      this.dialogVisible = true;
+      this.rejectReason = ''
+      // reSubmitReview
+    },
+
+    handleClose(done) {
+
+      this.$confirm(`关闭审核`, '操作提示', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+      }).then(() => {
+        done(); // 关闭对话框
+      }).catch(() => {
+        done(false); // 阻止关闭对话框
+      });
+
+    },
+    // 新审核
+    submitReview() {
+      let row = this.rowReviewRow
+      if(this.reviewStatus === '不通过'){
+        // 审核
+          let index = null;
+          for(let i=0;i<row.reviewers.length;i++){
+            if(row.reviewers[i] == Cookies.get('account')){
+              index = i;
+            }
+          }
+          if(index !== null){
+            row.reviewstatus[index] = -1;
+            this.$api['updateItem']('reports',row.id,{
+              account:row.account,
+              date:row.date,
+              status:"审核不通过",
+              reviewers:row.reviewers,
+              reviewstatus:row.reviewstatus,
+              department:row.department,
+              normaltime:row.normaltime,
+              overtime:row.overtime,
+              projects:row.projects,
+              rejectreason:this.rejectReason
+            }).then(res=>{
+              this.getList(this.searchInfo)
+              this.dialogVisible = false;
+            })
+          }else{
+            this.$message({
+              message: '您没有审核权限',
+              type: 'warning'
+            });
+          }
+
+      }else{
+        // 通过
+        let index = null;
+        for(let i=0;i<row.reviewers.length;i++){
+          if(row.reviewers[i] == Cookies.get('account')){
+            index = i;
+          }
+        }
+        if(index !== null){
+          let status;
+          row.reviewstatus[index] = 1;
+          let idx = row.reviewstatus.filter((item)=>{
+            return item == 0
+          })
+          let noPass = row.reviewstatus.filter((item)=>{
+            return item == -1
+          })
+          if(noPass.length > 0){
+            status = "审核不通过"
+          }else{
+            if(idx.length > 0 ){
+              status = "审核中"
+            }else{
+              status = "审核通过"
+            }
+          }
+          this.$api['updateItem']('reports',row.id,{
+            account:row.account,
+            date:row.date,
+            status:status,
+            reviewers:row.reviewers,
+            reviewstatus:row.reviewstatus,
+            department:row.department,
+            normaltime:row.normaltime,
+            overtime:row.overtime,
+            projects:row.projects
+          }).then(res=>{
+            this.getList(this.searchInfo)
+            this.dialogVisible = false;
+          })
+        }else{
+          this.$message({
+            message: '您没有审核权限',
+            type: 'warning'
+          });
+        }
+
+      }
+
+
+      // 在这里处理审核提交逻辑，包括 reviewStatus、rejectReason 和 auditOpinion 的值
+      console.log('审核状态：', this.reviewStatus);
+      console.log('不通过原因：', this.rejectReason);
+
+
+      // 提交审核数据后，关闭对话框
+      this.dialogVisible = false;
+    },
+    reSubmitReview(){
+
+      let row = this.rowReviewRow
+      if(this.reviewStatus === '不通过'){
+        //
+        let index = null;
+        for(let i=0;i<row.reviewers.length;i++){
+          if(row.reviewers[i] == Cookies.get('account')){
+            index = i;
+          }
+        }
+        if(index !== null){
+          row.reviewstatus[index] = -1;
+
+          this.$api['updateItem']('reports',row.id,{
+              account:row.account,
+              date:row.date,
+              status:"审核不通过",
+              reviewers:row.reviewers,
+              reviewstatus:row.reviewstatus,
+              department:row.department,
+              normaltime:row.normaltime,
+              overtime:row.overtime,
+              projects:row.projects,
+              rejectreason:this.rejectReason
+            }).then(res=>{
+              this.getList(this.searchInfo)
+              this.dialogVisible = false;
+            })
+          // 审核不通过
+
+        }else{
+          this.$message({
+            message: '您没有审核权限',
+            type: 'warning'
+          });
+        }
+        //
+
+      }else{
+        // 通过
+        let index = null;
+        for(let i=0;i<row.reviewers.length;i++){
+          if(row.reviewers[i] == Cookies.get('account')){
+            index = i;
+          }
+        }
+
+        if(index !== null){
+          row.reviewstatus[index] = 1;
+          let status = ''
+          let idx = row.reviewstatus.filter((item)=>{
+            return item == 0
+          })
+          let noPass = row.reviewstatus.filter((item)=>{
+            return item == -1
+          })
+
+          if(noPass.length > 0){
+            status = "审核不通过"
+          }else{
+            if(idx.length > 0){
+              status = "审核中"
+            }else{
+              status = "审核通过"
+            }
+          }
+
+          this.$api['updateItem']('reports',row.id,{
+            account:row.account,
+            date:row.date,
+            status:status,
+            reviewers:row.reviewers,
+            reviewstatus:row.reviewstatus,
+            department:row.department,
+            normaltime:row.normaltime,
+            overtime:row.overtime,
+            projects:row.projects
+          }).then(res=>{
+            this.getList(this.searchInfo)
+            this.dialogVisible = false;
+          })
+        }else{
+          this.$message({
+            message: '您没有审核权限',
+            type: 'warning'
+          });
+        }
+
+      }
+    },
+
     bulkReview(){
       //批量审核
       const report_ids = this.multipleSelection.map((obj) => obj.id);
@@ -492,6 +747,10 @@ export default {
       }
     },
     pass(row){
+      // 新审核
+
+
+
       this.$confirm(`通过账户 ${row.account}的日报(${this.dateFormat('YYYY-mm-dd',row.date)}日)`, '操作提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
