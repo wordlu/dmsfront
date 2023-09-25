@@ -99,6 +99,7 @@
           </span>
           <span v-else>
             <el-tag :type="scope.row.projectkey == '售前项目'?'warning':''">{{ scope.row.projectkey == '售前项目'?scope.row.secprojectname:filterName(scope.row.projectkey)}}</el-tag>
+            <!-- <el-tag :type="scope.row.projectkey == '售前项目'?'warning':''">{{ scope.row.projectkey == '售前项目'?scope.row.secprojectname:filterName(scope.row.projectkey)}}</el-tag> -->
           </span>
           </template>
         </el-table-column>
@@ -374,7 +375,12 @@ export default {
       if(arr.length>0){
         return arr[0].name
       }else{
-        return projectkey
+        this.$api['findAll']('projects',{shortname:projectkey}).then(res=>{
+          // this.projects = res.data;
+          console.log('res.data', res.data)
+          return res.data[0].name
+        })
+        // return projectkey
       }
     },
     filterReviewer(projectkey){
