@@ -12,7 +12,8 @@
         <el-button style="width: 120px;" @click="func_report_bulk_review()" type="primary" size="mini" icon="el-icon-edit">
       批量审批通过
       </el-button>
-      <el-switch :disabled="$store.getters.func_reviewers_info.user_department.department =='rdvp'" style="vertical-align: middle;position: relative;top: 4px;left: 4px;"
+      <!-- <el-switch :disabled="$store.getters.func_reviewers_info.user_department.department =='rdvp'" style="vertical-align: middle;position: relative;top: 4px;left: 4px;" -->
+      <el-switch  style="vertical-align: middle;position: relative;top: 4px;left: 4px;"
         @change="showAllHandle"
         v-model="showAll"
         active-text="与我有关">
