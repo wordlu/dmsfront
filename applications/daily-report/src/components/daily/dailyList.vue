@@ -338,16 +338,19 @@ export default {
       return this.$store.getters.func_reviewers_info
     }
   },
+  beforeCreate(){
+
+  },
   created(){
     this.getProjects()
-    if(this.listType.name == 'dailyList'){
-      this.showAboutMe(false)
-    }
+
   },
   mounted() {
+    // this.getList(this.searchInfo)
     this.$nextTick(()=>{
       this.tableHeight = $('#dailyList').height() - 32-40;
     })
+
   },
   methods: {
     // 新审核相关
@@ -971,6 +974,10 @@ export default {
       this.getList(this.searchInfo)
     },
     getList(searchInfo){
+      if(this.listType.name == 'dailyList'){
+          this.aboutMe = false
+      }
+
       let self = this
       self.loading = true
       let options={
