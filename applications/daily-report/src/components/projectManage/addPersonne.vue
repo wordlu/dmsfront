@@ -135,7 +135,7 @@ export default {
               this.loading=false
             }).catch((err)=>{
               this.loading=false
-              this.$message.error(err.errors[0].title);
+              this.$message.error(err.errors[0].detail);
             })
 
             // this.$api['addItem']('users',this.ruleForm).then(res=>{
