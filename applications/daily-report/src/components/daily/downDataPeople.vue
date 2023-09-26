@@ -167,18 +167,22 @@ export default {
       return currentDateTime;
     },
     download(){
-      this.loading = true
-
-      let options = {
+      let options
+      if (this.value2) {
+        options = {
         start_date:this.value2[0],
         end_date:this.value2[1]
       }
+      }else{
+        options ={}
+      }
+
       // if(this.down.start_date && this.down.start_date !== ''){
       //   options.start_date = this.down.start_date
       //   options.end_date = this.down.end_date
       // }
 
-
+      this.loading = true
       func_projectuserlog_export(options)
       .then(res=>{
         this.loading = false
