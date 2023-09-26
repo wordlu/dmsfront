@@ -47,8 +47,9 @@ export default {
       activeName: 'first',
       active: 0,
       steplist: [],
-      iframeSrc: 'http://localhost:1025/project/dataSetList/',
+      // iframeSrc: 'http://localhost:1025/project/dataSetList/',
       // iframeSrc: 'http://cx.dms.ld-base.10.86.14.200.nip.io/project/dataSetList/',
+      iframeSrc: 'http://cx.dms.ld-base.192.168.2.30.nip.io/project/dataSetList/',
       projectId: '',
       currentStep: {},
       url: '',
@@ -59,7 +60,9 @@ export default {
     this.getSteps()
   },
   mounted(){
-    document.domain='10.86.14.200.nip.io'
+    // document.domain='10.86.14.200.nip.io'
+    document.domain='192.168.2.30.nip.io'
+    
   },
   methods:{
     createTask() {
