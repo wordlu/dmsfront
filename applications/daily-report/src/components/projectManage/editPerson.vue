@@ -53,7 +53,7 @@
         <span slot="footer" class="dialog-footer">
           <el-button size="mini" type="primary" @click="openEditUser()">配置借调人员</el-button>
           <el-button size="mini" type="primary" @click="editUser()">配置借调人员时间</el-button>
-          <el-button size="mini" clearable @click="editPersonProps.dialogVisible = false">取 消</el-button>
+          <!-- <el-button size="mini" clearable @click="editPersonProps.dialogVisible = false">取 消</el-button> -->
 
           <el-button size="mini" clearable type="primary" @click="submitForm('ruleForm')">确 定</el-button>
         </span>
@@ -71,7 +71,7 @@
       </span>
 
       <span slot="footer" class="dialog-footer">
-            <el-button size="mini" clearable type="primary" @click="editUserProps.dialogVisible = false">确 定</el-button>
+            <el-button size="mini" clearable type="primary" @click="editUserProps.dialogVisible2 = false">确 定</el-button>
           </span>
     </el-dialog>
     <!-- 配置时间 -->
