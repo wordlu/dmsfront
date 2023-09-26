@@ -45,7 +45,7 @@ function setValue(value,item){
     return value[1]
   }else if(typeof value === 'object'){
     let str;
-    if(value.batch){
+    if(Array.isArray(value.batch)){
       for(let i=0;i<value.batch.length;i++){
         if(i==0){
           str=value.batch[i]
@@ -53,6 +53,8 @@ function setValue(value,item){
           str+=`&filter[${item}]=${value.batch[i]}`
         }
       }
+    }else if (typeof value.batch === "string"){
+      str=value.batch
     }
     return str;
   }else{

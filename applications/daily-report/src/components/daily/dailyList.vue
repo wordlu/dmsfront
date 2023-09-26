@@ -1005,6 +1005,7 @@ export default {
           }
         }
       }
+      delete options.date;
       this.$api['findAll']('reports',options).then(async res=>{
         let list = JSON.parse(JSON.stringify(res.data))
         self.total = res.count;
