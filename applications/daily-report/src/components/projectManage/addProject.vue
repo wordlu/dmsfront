@@ -114,7 +114,7 @@
               <el-option v-for="(item,index) in userList" :key="index" :label="item.account" :value="item.id"></el-option>
             </el-select>
             <el-button type="primary" @click="editUser()">配置借调人员时间</el-button> -->
-            <el-button v-if="addProjectProps.type == 'add'" type="primary" @click="submitForm('ruleForm')">立即创建</el-button>
+            <el-button v-if="addProjectProps.type == 'add'" type="primary" @click="submitForm('ruleForm')">创建</el-button>
             <el-button v-if="addProjectProps.type == 'add'" @click="resetForm('ruleForm')">重置</el-button>
             <el-button v-if="addProjectProps.type == 'edit'" size="mini" clearable type="primary" @click="submitForm('ruleForm')">确定修改</el-button>
             <el-button type="danger" size="mini" clearable @click="addProjectProps.dialogVisible = false" plain>取 消</el-button>

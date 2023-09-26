@@ -50,7 +50,7 @@
             </el-date-picker>
           </el-form-item>
           <el-form-item>
-            <el-button v-if="addProjectProps.type == 'add'" type="primary" @click="submitForm('ruleForm')">立即创建</el-button>
+            <el-button v-if="addProjectProps.type == 'add'" type="primary" @click="submitForm('ruleForm')">创建</el-button>
             <el-button v-if="addProjectProps.type == 'add'" @click="resetForm('ruleForm')">重置</el-button>
             <el-button v-if="addProjectProps.type == 'edit'" size="mini" type="primary" @click="submitForm('ruleForm')">确 定 修 改</el-button>
             <el-button type="danger" size="mini" @click="addProjectProps.dialogVisible = false" plain>取 消</el-button>
