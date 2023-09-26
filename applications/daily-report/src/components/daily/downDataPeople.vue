@@ -1,7 +1,7 @@
 <template>
   <div id="downData">
     <el-dialog
-      title="请选择人员调离导出数据的时间范围"
+      title="请选择人员借调导出数据的时间范围"
       :visible.sync="downDataProps.dialogVisible"
       width="500px"
       v-dialogDrag
@@ -186,7 +186,7 @@ export default {
           export_json_to_excel({
             header:res.data[0],
             data:res.data.slice(1),
-            filename: options.start_date+options.end_date+`人员调离导出`+this.getCurrentTime()
+            filename: options.start_date+options.end_date+`人员借调导出`+this.getCurrentTime()
           })
         }else{
           this.$notify({

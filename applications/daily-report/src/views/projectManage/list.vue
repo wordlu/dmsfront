@@ -152,8 +152,8 @@
             <template slot-scope="scope">
               <el-button type="text" @click="editObject(scope.row)" size="small" :disabled="!isVp">编辑</el-button>
               <el-link type="danger" @click="deleteObject(scope.row)" size="small" :disabled="!isVp">删除</el-link>
-              <!-- <el-button type="text" @click="exportList2(scope.row)" size="small" :disabled="!isVp">人员调离导出</el-button> -->
-              <el-button type="text" @click="showPeopleSet(scope.row)" size="small">人员调离</el-button>
+              <!-- <el-button type="text" @click="exportList2(scope.row)" size="small" :disabled="!isVp">人员借调导出</el-button> -->
+              <el-button type="text" @click="showPeopleSet(scope.row)" size="small">人员借调</el-button>
             </template>
           </el-table-column>
         </el-table>
@@ -172,7 +172,7 @@
     <editPerson @reList="reList" :editPersonProps="editPersonProps" v-if="editPersonProps.dialogVisible"/>
 
     <projectApprovalVue @reList="reList" :projectApprovalProps="projectApprovalProps" v-if="projectApprovalProps.dialogVisible" />
-    <!-- 人员调离 -->
+    <!-- 人员借调 -->
     <downDataPeople :downDataProps="downDataProps" v-if="downDataProps.dialogVisible"/>
   </div>
 </template>
@@ -351,7 +351,7 @@ export default {
     //       export_json_to_excel({
     //         header:res.data[0],
     //         data:res.data.slice(1),
-    //         filename:row.name+`人员调离导出`+this.getCurrentTime()
+    //         filename:row.name+`人员借调导出`+this.getCurrentTime()
     //       })
     //     }else{
     //       this.$notify({
