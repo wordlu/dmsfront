@@ -181,6 +181,7 @@ export default {
 
       func_projectuserlog_export(options)
       .then(res=>{
+        this.loading = false
         console.log(res.data,'data');
         if(res.data[1]&&res.data[1].length > 0){
           export_json_to_excel({
@@ -188,6 +189,7 @@ export default {
             data:res.data.slice(1),
             filename: options.start_date+options.end_date+`人员借调导出`+this.getCurrentTime()
           })
+          this.downDataProps.dialogVisible = false
         }else{
           this.$notify({
             title: '警告',
@@ -195,6 +197,8 @@ export default {
             type: 'warning'
           });
         }
+      }).catch(err=>{
+        this.loading = false
       })
 
 

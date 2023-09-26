@@ -974,6 +974,7 @@ export default {
       this.getList(this.searchInfo)
     },
     getList(searchInfo){
+      // 日报列表页面 不过滤
       if(this.listType.name == 'dailyList'){
           this.aboutMe = false
       }
@@ -1017,6 +1018,8 @@ export default {
           //   list[i].children = list[i].children.filter(item => self.filterReviewer(item.projectkey) == self.func_reviewers_info.user_department.self_account);
           // }
           // 主要用来拼接每个任务的审核人员
+            // 过滤开关
+          // this.aboutMe = false
           if(this.aboutMe){
             var task_children = []
             // console.log(list[i])
