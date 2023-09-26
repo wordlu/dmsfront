@@ -995,6 +995,10 @@ export default {
           if(key == 'date'){
             options['date_min'] = searchInfo[key][0]
             options['date_max'] = searchInfo[key][1]
+          }if(key == 'status'){
+            options.status = {
+              batch:searchInfo[key]
+            }
           }else{
             options[key] = searchInfo[key]
           }

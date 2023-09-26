@@ -43,6 +43,18 @@ function filterQuery(arg,value){
 function setValue(value,item){
   if(Array.isArray(value)){
     return value[1]
+  }else if(typeof value === 'object'){
+    let str;
+    if(value.batch){
+      for(let i=0;i<value.batch.length;i++){
+        if(i==0){
+          str=value.batch[i]
+        }else{
+          str+=`&filter[${item}]=${value.batch[i]}`
+        }
+      }
+    }
+    return str;
   }else{
     if(isNaN(value) && value.indexOf(',') !== -1){
       let params = value.split(',')
