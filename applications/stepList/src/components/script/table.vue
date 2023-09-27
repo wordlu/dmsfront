@@ -177,7 +177,7 @@
       </div>
       <!-- 详细信息 -->
       <el-dialog title="详细信息" :visible.sync="showDetailsDialog">
-        <el-descriptions title="数据集信息" v-show="is_admin">
+        <el-descriptions title="数据集信息" v-show="is_owner">
           <el-descriptions-item label="数据集名称">
             {{getRowData(currentRow, 'datasetName')}}
           </el-descriptions-item>
@@ -185,11 +185,22 @@
             <tags :icons="filterTags(getRowData(currentRow, 'dataseTags'), 'noTrip')" :hasClear="false"/>
           </el-descriptions-item>
       </el-descriptions>
-        <el-descriptions title="任务信息" v-show="is_admin">
+        <el-descriptions title="任务信息" v-show="is_owner">
             <el-descriptions-item 
               v-for="item in DetailsDialogDataHeader" 
               :key="item.key"
-              :label="item.value">{{ getTimeDate(DetailsDialogData[item.key], item.value) }}</el-descriptions-item>
+              :label="item.value">
+              {{ getTimeDate(DetailsDialogData[item.key], item.value) }}
+            </el-descriptions-item>
+            <el-descriptions-item label="帧数">
+              {{getRowData(currentRow, 'framenum')}}
+            </el-descriptions-item>
+            <el-descriptions-item 
+              v-for="(val,key,index) in accuracyData" 
+              :key="key+index"
+              :label="key">
+              {{ val }}
+            </el-descriptions-item>
         </el-descriptions>
         <div class="errot-title">comments错误信息</div>
         <el-table border
@@ -333,7 +344,8 @@ export default {
         "remove_workoff": false, 
         "on_working_time": "09:00",
         "off_working_time": "18:00"
-      }
+      },
+      accuracyData: {}
     }
   },
   watch:{
@@ -717,7 +729,17 @@ export default {
         });
       })
     },
+    getAccuracy(data, callback) {
+      const params = {
+          "taskid": data.id,
+          "fork": 'radio'
+      }
+      func_collect_data(params).then(res => {
+        callback(res)
+      })
+    },
     handleCommandMethod(command, row) {
+      const currentParams = row.attributes.current.collection.params
       if (command === '跳过' || command === '开始') {
         this.getOpt(row, command)
       } else if (command === '打回' || command === '完成') {
@@ -725,10 +747,15 @@ export default {
       } else if (command === '查看详情') {
         this.showDetailsDialog = true
         this.currentRow = row
-        this.DetailsDialogData = row.attributes.current.collection.params.data
-        this.DetailsDialogDataHeader = row.attributes.current.collection.params.data_header
+        this.DetailsDialogData = currentParams.data ? currentParams.data : {}
+        this.DetailsDialogDataHeader = currentParams.data_header ? currentParams.data_header : []
+        // this.DetailsDialogData.framenum = this.getRowData(row, 'framenum')
+        // this.DetailsDialogDataHeader.push({key: "framenum", value: "帧数"})
         this.DetailsDialogComments = row.attributes.current.collection.params.comments
         this.DetailsDialogCommentsHeader = row.attributes.current.collection.params.comments_header
+        this.getAccuracy(row, (res) => {
+          this.accuracyData = res
+        })
       } else if(command === '重新分配'){
         this.reassignTaskProps.dialogVisible = true
         this.reassignTaskProps.row = row
@@ -739,14 +766,15 @@ export default {
     async handleCommand(command, row) {
       // 完成、驳回、跳过任务时增加是否剔除非工作时段
       if (command === '跳过' || command === '完成' || command === '打回') {
-        await this.$confirm('是否剔除非工作时段?', '', {
-          confirmButtonText: '是',
-          cancelButtonText: '否',
-        }).then(() => {
-          this.removeWorkoffData['remove_workoff'] = true
-        }).catch(() => {
-          this.removeWorkoffData['remove_workoff'] = false
-        });
+        // await this.$confirm('是否剔除非工作时段?', '', {
+        //   confirmButtonText: '是',
+        //   cancelButtonText: '否',
+        // }).then(() => {
+        //   this.removeWorkoffData['remove_workoff'] = true
+        // }).catch(() => {
+        //   this.removeWorkoffData['remove_workoff'] = false
+        // });
+        this.removeWorkoffData['remove_workoff'] = true
       } 
       this.handleCommandMethod(command, row)
     },
