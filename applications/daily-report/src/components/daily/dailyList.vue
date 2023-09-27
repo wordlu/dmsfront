@@ -133,6 +133,17 @@
             <!-- {{filterReviewer(scope.row.projectkey)}} -->
             {{ scope.row.reviewer_account }}
           </span>
+          <!--  -->
+          <span v-if="scope.row.hasChildren && listType.name == 'dailyReview'">
+            <!-- 判断是不是审核人 -->
+            <span v-if="isEgo(scope.row).isReviewers">
+              <!-- 如果是审核人 -->
+              <!-- 判断自己是否审核过 -->
+              <span v-if="isEgo(scope.row).review">
+                <i style="color:#13ce66" v-if="(scope.row.status == '未审核' || scope.row.status == '审核中')">我已审核</i>
+              </span>
+            </span>
+          </span>
 
           </template>
         </el-table-column>
@@ -207,7 +218,6 @@
             </el-tooltip>
           </span>
           <span v-if="scope.row.hasChildren && listType.name == 'dailyReview'">
-
             <!-- 判断是不是审核人 -->
             <span v-if="isEgo(scope.row).isReviewers">
               <!-- 如果是审核人 -->
@@ -233,9 +243,6 @@
                 </el-tooltip>
               </span>
 
-              <span v-if="isEgo(scope.row).review">
-                <i style="color:#13ce66" v-if="(scope.row.status == '未审核' || scope.row.status == '审核中')">我已审核</i>
-              </span>
             </span>
             <el-button @click="handleClick(scope.row)" type="text" size="small">详情</el-button>
           </span>
