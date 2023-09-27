@@ -227,8 +227,6 @@
                 <!-- <el-link type="primary" @click="pass(scope.row)">通过</el-link> -->
                 <!-- <el-link type="primary" @click="noPass(scope.row)">不通过</el-link> -->
                 <el-link type="primary" @click="showReviewDialog(scope.row,'pass')">审核</el-link>
-
-
                 <el-tooltip v-if="isEgo(scope.row).isNoPass" class="item" effect="dark" :content="`已被审核员 ${isEgo(scope.row).noPassName.toString()} 置为不通过`" placement="left">
                   <i class="el-icon-warning" style="color:#E6A23C"></i>
                 </el-tooltip>

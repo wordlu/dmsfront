@@ -7,40 +7,6 @@
       v-dialogDrag
       :before-close="handleClose">
       <span>
-        <!-- 项目 -->
-        <!-- <div style="margin-bottom: 10px;" v-if="downDataProps.type == 'project'">
-          <label style="width: 80px;display: inline-block;text-align: right;">项目：</label>
-          <el-select v-model="project" size="mini" filterable placeholder="请选择">
-            <el-option
-              v-for="item in func_reviewers_info.projects.filter((item)=>{return item.level == 1})"
-              :key="item.projectkey"
-              :label="item.name"
-              :value="item.projectkey">
-            </el-option>
-          </el-select>
-        </div> -->
-        <!-- 售前项目  projects.filter((item)=>{return item.level == 2}-->
-        <!-- <div style="margin-bottom: 10px;" v-if="downDataProps.type == 'pre'">
-          <label style="width: 80px;display: inline-block;text-align: right;">项目：</label>
-          <el-select v-model="project" size="mini" filterable placeholder="请选择">
-            <el-option
-              label="全部"
-              value="">
-            </el-option>
-            <el-option
-              v-for="item in func_reviewers_info.projects.filter((item)=>{return item.level == 2})"
-              :key="item.projectkey"
-              :label="item.name"
-              :value="item.projectkey">
-            </el-option>
-          </el-select>
-        </div> -->
-        <!-- <div style="margin-bottom: 10px;" v-if="downDataProps.type == 'department'">
-          <label style="width: 80px;display: inline-block;text-align: right;">部门：</label>
-          <el-select v-model="department" size="mini" filterable placeholder="请选择">
-            <el-option v-for="(value,key) in this.$store.getters.func_reviewers_info.departments" :key="key" :value="key">{{key}}</el-option>
-          </el-select>
-        </div> -->
         <div style="margin-bottom: 10px;">
           <label style="width: 80px;display: inline-block;text-align: right;">起止日期：</label>
           <el-date-picker
@@ -54,7 +20,8 @@
             start-placeholder="开始日期"
             end-placeholder="结束日期"
             value-format="yyyy-MM-dd"
-            :picker-options="pickerOptions">
+            :picker-options="pickerOptions"
+            :clearable="false">
           </el-date-picker>
         </div>
         <span style="font-size: 12px;color: red;margin-left: 80px;" v-if="downDataProps.type == 'project'">* 不选择起止时间: 默认导出全部数据</span>
