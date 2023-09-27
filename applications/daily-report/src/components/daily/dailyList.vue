@@ -60,8 +60,8 @@
           <el-link :type="setReviewstatus(scope.row.reviewstatus).type" v-if="scope.row.reviewstatus">
             <i class="el-icon-success" v-if="setReviewstatus(scope.row.reviewstatus).status == '审核通过'" style="color:#13ce66"></i>
             <i class="el-icon-error" v-if="setReviewstatus(scope.row.reviewstatus).status == '审核不通过'" style="color:#F56C6C"><span></span></i>
-            <i class="el-icon-edit-outline" v-if="setReviewstatus(scope.row.reviewstatus).status == '审核中'" style="color:#409EFF"></i>
-            {{setReviewstatus(scope.row.reviewstatus).status}}
+            <i class="el-icon-edit-outline" v-if="(setReviewstatus(scope.row.reviewstatus).status == '审核中'||setReviewstatus(scope.row.reviewstatus).status == '未审核')" style="color:#409EFF"></i>
+            {{(setReviewstatus(scope.row.reviewstatus).status=='审核中'||setReviewstatus(scope.row.reviewstatus).status=='未审核')?'待审核':setReviewstatus(scope.row.reviewstatus).status}}
           </el-link>
           <span v-else>{{ scope.row.status }}</span>
         </template>
