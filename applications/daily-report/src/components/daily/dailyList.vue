@@ -1,7 +1,7 @@
 <template>
   <div id="dailyList">
     <!-- <el-button @click="bulkReview" type="primary" size="mini" icon="el-icon-search">
-      批量审批通过
+      批量审核通过
     </el-button> -->
     <el-table
       :data="tableData"
@@ -80,7 +80,6 @@
           <template slot-scope="scope">
           <span v-if="scope.row.account">
             <span>
-              <!-- <span v-if="scope.row.rejectreason"><i class="el-icon-error" v-if="(setReviewstatus(scope.row.reviewstatus).status == '审核不通过'||'审核中')" style="color:#F56C6C">{{scope.row.rejectreason}}</i></span> -->
               {{ scope.row.account}}当天工作时长: <el-link type="primary">{{ scope.row.normaltime + scope.row.overtime }}</el-link> 小时 ,
             </span>
             <span>
@@ -106,14 +105,13 @@
         <el-table-column
         v-if="$store.getters.func_reviewers_info.user_department.department !==''"
           prop="projectkey"
-          label="审批人"
+          label="审核人"
           align="center"
           style="padding: 0;"
           width="120">
           <template slot-scope="scope">
           <span v-if="scope.row.account">
             <span>
-              <!-- <span v-if="scope.row.rejectreason"><i class="el-icon-error" v-if="(setReviewstatus(scope.row.reviewstatus).status == '审核不通过'||'审核中')" style="color:#F56C6C">{{scope.row.rejectreason}}</i></span> -->
               {{ scope.row.account}}当天工作时长: <el-link type="primary">{{ scope.row.normaltime + scope.row.overtime }}</el-link> 小时 ,
             </span>
             <span>
@@ -201,14 +199,15 @@
         </template> -->
         <template slot-scope="scope">
           <span v-if="scope.row.hasChildren && listType.name == 'dailyList'">
-            <el-button @click="handleClick(scope.row)" type="text" size="small">查看</el-button>
+
             <el-button type="text" size="small" @click="editer(scope.row,'update')" :disabled="setReviewstatus(scope.row.reviewstatus).status == '已审核'?true:setReviewstatus(scope.row.reviewstatus).status == '审核不通过'?false:true">编辑</el-button>
-            <el-tooltip v-if="isEgo(scope.row).isNoPass" class="item" effect="dark" :content="`已被审核员 ${isEgo(scope.row).noPassName.toString()} 置为不通过，原因为：`+scope.row.rejectreason" placement="left">
-                  <i class="el-icon-warning" style="color:#E6A23C"></i>
-                </el-tooltip>
+            <el-button @click="handleClick(scope.row)" type="text" size="small">详情</el-button>
+            <el-tooltip v-if="isEgo(scope.row).isNoPass" class="item" effect="dark" :content="`已被审核员 ${isEgo(scope.row).noPassName.toString()} 置为不通过 `+(scope.row.rejectreason?scope.row.rejectreason:'')" placement="left">
+              <i class="el-icon-warning" style="color:#E6A23C"></i>
+            </el-tooltip>
           </span>
           <span v-if="scope.row.hasChildren && listType.name == 'dailyReview'">
-            <el-button @click="handleClick(scope.row)" type="text" size="small">查看</el-button>
+
             <!-- 判断是不是审核人 -->
             <span v-if="isEgo(scope.row).isReviewers">
               <!-- 如果是审核人 -->
@@ -217,7 +216,7 @@
                 <!-- 未审核过 -->
                 <!-- <el-link type="primary" @click="pass(scope.row)">通过</el-link> -->
                 <!-- <el-link type="primary" @click="noPass(scope.row)">不通过</el-link> -->
-                <el-link type="primary" @click="showReviewDialog(scope.row,'pass')">审批</el-link>
+                <el-link type="primary" @click="showReviewDialog(scope.row,'pass')">审核</el-link>
 
 
                 <el-tooltip v-if="isEgo(scope.row).isNoPass" class="item" effect="dark" :content="`已被审核员 ${isEgo(scope.row).noPassName.toString()} 置为不通过`" placement="left">
@@ -229,14 +228,16 @@
                 <!-- <el-link type="primary" v-if="(scope.row.status == '已审核' || scope.row.status == '审核不通过' || scope.row.status == '审核中' || scope.row.status == '审核通过')" @click="rePass(scope.row)">重新审核</el-link> -->
                 <el-link type="primary" v-if="(scope.row.status == '已审核' || scope.row.status == '审核不通过' || scope.row.status == '审核中' || scope.row.status == '审核通过')" @click="showReviewDialog(scope.row,'rePass')">重新审核</el-link>
 
-                <el-tooltip v-if="isEgo(scope.row).isNoPass" class="item" effect="dark" :content="`已被审核员 ${isEgo(scope.row).noPassName.toString()} 置为不通过，原因为：`+scope.row.rejectreason" placement="left">
+                <el-tooltip v-if="isEgo(scope.row).isNoPass" class="item" effect="dark" :content="`已被审核员 ${isEgo(scope.row).noPassName.toString()} 置为不通过 `+(scope.row.rejectreason?scope.row.rejectreason:'')" placement="left">
                   <i class="el-icon-warning" style="color:#E6A23C"></i>
                 </el-tooltip>
               </span>
+
               <span v-if="isEgo(scope.row).review">
                 <i style="color:#13ce66" v-if="(scope.row.status == '未审核' || scope.row.status == '审核中')">我已审核</i>
               </span>
             </span>
+            <el-button @click="handleClick(scope.row)" type="text" size="small">详情</el-button>
           </span>
         </template>
       </el-table-column>
@@ -279,7 +280,7 @@
 
       <span slot="footer" class="dialog-footer">
         <el-button size="mini" @click="dialogVisible = false">取 消</el-button>
-        <el-button size="mini" type="primary" v-if="(this.rowReviewRow.status == '已审核' || this.rowReviewRow.status == '审核不通过' || this.rowReviewRow.status == '审核中' || this.rowReviewRow.status == '审核通过')" @click="reSubmitReview">重新审核</el-button>
+        <el-button size="mini" type="primary" v-if="(this.rowReviewRow.status == '已审核' || this.rowReviewRow.status == '审核不通过' || this.rowReviewRow.status == '审核中' || this.rowReviewRow.status == '审核通过')" @click="reSubmitReview">确定</el-button>
         <el-button size="mini" type="primary" v-else @click="submitReview" >确定</el-button>
       </span>
 

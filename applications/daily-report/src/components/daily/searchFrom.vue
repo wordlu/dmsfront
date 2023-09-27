@@ -55,7 +55,7 @@
           <el-button size="mini" @click="searchRefresh" icon="el-icon-refresh">搜索重置</el-button>
         </span>
         <!-- <el-button v-if="listType.name == 'dailyReview'" style="width: auto;" @click="func_report_bulk_review()" type="primary" size="mini" icon="el-icon-search">
-      批量审批通过
+      批量审核通过
       </el-button> -->
       </div>
       <div>
