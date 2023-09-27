@@ -86,6 +86,23 @@ export default {
       this.addGropProps.row = null
       this.addGropProps.dialogVisible = false
     },
+    setGroupLeader(id) {
+      const userData = this.users.find(it => it.id === id)
+      if (!userData) return;
+      const groupData = userData.relationships.groups.data
+      if (!groupData || groupData.length === 0) {
+        this.csetGroupLeaderGroup(userData)
+      }
+    },
+    csetGroupLeaderGroup(userData){
+      userData.groups = [this.ruleForm.parent]
+      this.$labelApi['updateItem']('users',userData.id,userData).then(res=>{
+        this.$emit('reData')
+        }).catch(err=>{
+          console.log(err)
+        })
+        this.editDialog = false
+    },
     submitForm(formName) {
       this.$refs[formName].validate((valid) => {
         if (valid) {
@@ -103,6 +120,7 @@ export default {
                 message: `用户组 ${this.ruleForm.name} 修改成功`,
                 type: 'success'
               });
+              this.setGroupLeader(this.ruleForm.owner)
               this.$emit('reData')
               this.addGropProps.parentId = null
               this.addGropProps.type = null
@@ -118,6 +136,7 @@ export default {
                 message: `用户组 ${this.ruleForm.name} 创建成功`,
                 type: 'success'
               });
+              this.setGroupLeader(this.ruleForm.owner)
               this.$emit('reData')
               this.addGropProps.parentId = null
               this.addGropProps.dialogVisible = false

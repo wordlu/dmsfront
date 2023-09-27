@@ -192,53 +192,7 @@ export default {
       })
     },
     editHandle(){
-      // if (this.arraysHaveCommonElements(this.editDataGroups, this.editDataGroupsold)) {
-        
-      // }else{
-      //   const diff = this.compareArrays(this.editDataGroups, this.editDataGroupsold);
-      //   let Added = diff.added
-      //   let Removed = diff.removed
-      //   Added.forEach(number => {
-      //     alert(number,'Added')
-      //     this.$labelApi['updateItem']('groups',number,{
-
-      //     }).then(res=>{
-      //      console.log(res,'gggg');
-      //       // this.getList(this.searchInfo)
-      //     }).catch(err=>{
-      //       console.log(ree,'err');
-      //     })
-
-      //   });
-
-      //   Removed.forEach(number => {
-
-      //     alert(number,'Removed')
-
-      //     this.$labelApi['findAll']('groups',number,{
-      //     }).then(res=>{
-      //     console.log(res,'gggg');
-      //       // this.getList(this.searchInfo)
-      //     }).catch(err=>{
-      //       console.log(ree,'err');
-      //     })
-      //     return
-      //     this.$labelApi['updateItem']('groups',number,{
-
-      //     }).then(res=>{
-      //     console.log(res,'gggg');
-      //       // this.getList(this.searchInfo)
-      //     }).catch(err=>{
-      //       console.log(ree,'err');
-      //     })
-          
-      //   });
-
-      // }
-
-      // console.log(this.editDataGroups,'editHandle');
       this.editData.groups = this.editDataGroups
-      // return
       this.$labelApi['updateItem']('users',this.editData.id,this.editData).then(res=>{
           this.getList()
           this.$message({
@@ -247,25 +201,8 @@ export default {
           });
         }).catch(err=>{
           this.getList()
-          // console.log(err);
-          // this.$message({
-          //   message: '编辑失败',
-          //   type: 'warning'
-          // });
         })
         this.editDialog = false
-
-
-        // this.$labelApi['addItem']('users',this.editData).then(res=>{
-        // // this.getGroups()
-        // this.getList()
-        // this.$message({
-        //     message: '编辑用户成功',
-        //     type: 'success'
-        //   });
-        //   this.editDialog= false
-
-        // })
     },
     addUserhandle(){
       this.addData
