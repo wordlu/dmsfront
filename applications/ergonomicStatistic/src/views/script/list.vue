@@ -39,6 +39,11 @@
             <el-option v-for="user in userList" :key="user.id" :label="user.name" :value="user.id"></el-option>
           </el-select>
         </el-form-item>
+        <el-form-item>
+          <el-select v-model="allForm.tags" placeholder="请选择数据集批次" clearable>
+            <el-option v-for="tag in tagsList" :key="tag.id" :label="tag.name" :value="tag.id"></el-option>
+          </el-select>
+        </el-form-item>
       </el-form>
       <el-row :gutter="12">
         <el-col :span="3" v-for="(value,keyName) in cardArray" :key="keyName" style="margin-bottom: 20px;">
@@ -71,6 +76,11 @@
         <el-form-item>
           <el-select v-model="stepForm.user" placeholder="请选择人员" clearable>
             <el-option v-for="user in userList" :key="user.id" :label="user.name" :value="user.id"></el-option>
+          </el-select>
+        </el-form-item>
+        <el-form-item>
+          <el-select v-model="stepForm.tags" placeholder="请选择数据集批次" clearable>
+            <el-option v-for="tag in tagsList" :key="tag.id" :label="tag.name" :value="tag.id"></el-option>
           </el-select>
         </el-form-item>
       </el-form>
@@ -136,17 +146,20 @@ export default {
       stepList: [],
       groupList: [],
       userList: [],
+      tagsList: [],
       allForm: {
         step: '',
         date: '',
         user: '',
-        group: ''
+        group: '',
+        tags: ''
       },
       stepForm: {
         user: '',
         group: '',
         typeRadio: 'chart',
-        stepValue: ''
+        stepValue: '',
+        tags: ''
       },
       cardArray: {},
       allData1: {
@@ -199,6 +212,7 @@ export default {
     this.getSteps() //获取步骤
     this.getGroups() //获取组
     this.getUserList() //获取用户
+    this.getTagsList() //获取数据集批次
   },
   mounted(){
     this.chartItemWidth = this.$refs.chartAreaItem.offsetWidth - 24 * 4
@@ -241,6 +255,7 @@ export default {
       if (this.stepForm.group) params['project.groupsid'] = this.stepForm.group
       if (this.stepForm.user) params['project.operator'] = this.stepForm.user
       if (this.stepForm.stepValue) params['assignmentname'] = this.stepForm.stepValue
+      if (this.stepForm.tags) params['tags'] = this.stepForm.tags
       func_collect_data(params).then((data) => {
         this.stepChartData = data
       })
@@ -293,6 +308,7 @@ export default {
         this.stepForm.stepValue = this.currentHierarchies[0]['name']
       }
       this.getStepChartData()
+      this.getTagsList() //获取数据集批次
     },
     resetStepForm() {
       this.stepForm = {
@@ -311,6 +327,7 @@ export default {
       if (this.allForm.step && this.allForm.step.length > 0) params['project.name'] = this.allForm.step.join(',')
       if (this.allForm.group) params['project.groupsid'] = this.allForm.group
       if (this.allForm.user) params['project.operator'] = this.allForm.user
+      if (this.allForm.tags) params['step.tags'] = this.allForm.tags
       if (this.allForm.date && this.allForm.date.length > 0) {
         params['startdate'] = new Date(this.allForm.date[0]).getTime() / 1000
         params['enddate'] = new Date(this.allForm.date[1]).getTime() / 1000
@@ -344,6 +361,17 @@ export default {
           step.hierarchies = hierarchiesDatas
           return step
         })
+      })
+    },
+    getTagsList() {
+      const params = {
+        'filter[category]': '批次'
+      }
+      if (this.stepResId) {
+        params['filter[project]'] = this.stepResId
+      }
+      this.$api['findAll']('tags', params).then(res=>{
+        this.tagsList = res.data.filter(it => it.name !== '批次')
       })
     },
   }
