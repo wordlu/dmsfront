@@ -26,7 +26,7 @@
           <div class="vertical"></div>
         </div>
         <div class="search-input">
-          <el-select v-model="search.groups" clearable filterable size="small" placeholder="搜索用户组">
+          <el-select v-model="search.groups" @clear="clearUserGroup" clearable filterable size="small" placeholder="搜索用户组">
             <el-option
               v-for="item in treesOptions"
               :key="item.id"
@@ -103,8 +103,12 @@ export default {
     this.getgroups1()
   },
   methods:{
+    clearUserGroup() {
+      this.dataFromZTREE = {} 
+    },
     reData(){
       this.getgroups1()
+      this.search.groups = ''
     },
     getgroups1(){
       this.$labelApi['findAll']('groups',{index:2}).then(res=>{
