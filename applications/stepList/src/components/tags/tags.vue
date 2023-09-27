@@ -1,10 +1,16 @@
 <template>
   <div class="tags">
     <el-tooltip class="item" v-for="(item,index) in icons" :key="index" effect="dark" :content="item.name" placement="top">
-      <span :class="`icon-item ${item.show?'icon-item-show':''}`" :style="{'background':item.color}">
+      <span 
+        :class="`icon-item ${item.show?'icon-item-show':''}`" 
+        :style="{'background':item.category === 'trip' ? '#fff' : item.color}"
+      >
         <span class="icon-item-Clearday" @click="clickTag(item,index)" >
           <img v-if="item.sub != 'custom'" :src="'/'+item.pattern" alt="" style="width:32px;height:32px">
-          <span class="icon-item-Clearday-custom" v-if="item.sub == 'custom'">
+          <span 
+            class="icon-item-Clearday-custom" 
+            :class="{'trip-custom': item.category === 'trip',}" v-if="item.sub == 'custom'"
+          >
             {{ item.name }}
           </span>
         </span>
@@ -121,6 +127,11 @@ export default {
         color: #fff;
         font-weight: 600;
         font-family:"Microsoft YaHei",'微软雅黑';
+      }
+
+      .trip-custom {
+        color: #000 !important;
+        font-weight: 400 !important;
       }
     }
     .clearTag{

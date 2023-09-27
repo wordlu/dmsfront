@@ -283,7 +283,8 @@ const actions = {
       }).then(response => {
         const data = response
         const options = {
-          domain: ".192.168.2.30.nip.io",
+          // domain: ".192.168.2.30.nip.io",
+          domain: ".10.86.14.200.nip.io",
           path: "/",
         }
         Cookies.set('account', data.account, options)
@@ -309,7 +310,8 @@ const actions = {
     return new Promise((resolve, reject) => {
       login({ code: code,redirect_uri:redirect_uri }).then(response => {
         const options = {
-          domain: ".192.168.2.30.nip.io",
+          // domain: ".192.168.2.30.nip.io",
+          domain: ".10.86.14.200.nip.io",
           path: "/",
         }
         const data = response
@@ -350,7 +352,8 @@ const actions = {
   logout({ commit, state, dispatch }) {
     return new Promise((resolve, reject) => {
       const options = {
-        domain: ".192.168.2.30.nip.io",
+        // domain: ".192.168.2.30.nip.io",
+        domain: ".10.86.14.200.nip.io",
         path: "/",
       }
       Cookies.remove('Token',options)
@@ -374,7 +377,8 @@ const actions = {
         localStorage.setItem('roles',JSON.stringify({roles:data.functions}))
         const roles= localStorage.getItem('roles')
         const options = {
-          domain: ".192.168.2.30.nip.io",
+          // domain: ".192.168.2.30.nip.io",
+          domain: ".10.86.14.200.nip.io",
           path: "/",
         }
         Cookies.set('name',data.name,options)
@@ -427,7 +431,8 @@ const actions = {
       axios('/front_end_configure/').then(res=>{
         commit('SET_WEB_CONFIGURE', res.data)
         const options = {
-          domain: ".192.168.2.30.nip.io",
+          // domain: ".192.168.2.30.nip.io",
+          domain: ".10.86.14.200.nip.io",
           path: "/",
         }
         Cookies.set('WEB_CONFIGURE',JSON.stringify(res.data),options)
@@ -590,7 +595,8 @@ const actions = {
         resolve(accessRoutes)
       }).catch((err)=>{
         const options = {
-          domain: ".192.168.2.30.nip.io",
+          // domain: ".192.168.2.30.nip.io",
+          domain: ".10.86.14.200.nip.io",
           path: "/",
         }
         Cookies.remove('Token',options)

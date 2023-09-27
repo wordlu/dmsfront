@@ -628,7 +628,7 @@ export default {
         this.subStep = task_type
         this.tableData = [...res.data]
         this.is_owner = res.meta.is_owner //是否为管理人员(admin+组长)
-        this.is_admin = jsCookie.get('account') === 'admin'
+        this.is_admin = jsCookie.get('account').includes('admin') //临时方案，等后端修改权限
         this.group_member = res.meta.group_member
         this.status_count = res.meta.status_count
         this._user_id = res.meta._user_id
