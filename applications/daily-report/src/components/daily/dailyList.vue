@@ -108,9 +108,9 @@
               <span v-if="isEgo(scope.row).isReviewers">
                 <!-- 如果是审核人 -->
                 <!-- 判断自己是否审核过 -->
-                <span v-if="isEgo(scope.row).review">
+                <!-- <span v-if="isEgo(scope.row).review">
                   <i style="color:#13ce66" v-if="(scope.row.status == '未审核' || scope.row.status == '审核中')">我已审核</i>
-                </span>
+                </span> -->
               </span>
             </span>
             <!-- <el-tag v-for="(item,index) in scope.row.projects" :key="index" style="margin-right: 3px;" :type="filterName(item) == '售前项目'?'warning':''">{{filterName(item)}}</el-tag> -->
