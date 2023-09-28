@@ -18,7 +18,8 @@
               >
               <template slot-scope="scope">
                 {{ scope.row.account }}
-
+                <span v-if="editPersonProps.row.department !== scope.row.userdepartment" style="color: red;">(借调)</span>
+                <!-- {{editPersonProps.row.department}}-{{scope.row.userdepartment}} -->
               </template>
 
             </el-table-column>
@@ -118,7 +119,7 @@
             </el-table>
           </span>
           <span slot="footer" class="dialog-footer">
-            <el-button size="mini" type="primary" @click="openEditUser()">配置借调人员</el-button>
+            <el-button size="mini" type="primary" @click="openEditUser()">配置人员</el-button>
             <!-- <el-button size="mini" clearable @click="editPersonProps.dialogVisible = false">取 消</el-button> -->
             <el-button size="mini" clearable type="primary" @click="submitForm('ruleForm')">确 定</el-button>
           </span>
@@ -132,7 +133,7 @@
       v-dialogDrag
       :before-close="handleClose3">
       <span id="peopleEdit">
-        <personneList :editPersonProps="true" @childEvent="addPerson2Project"></personneList>
+        <personneList :editPersonProps="editPersonProps" @childEvent="addPerson2Project"></personneList>
       </span>
 
       <span slot="footer" class="dialog-footer">

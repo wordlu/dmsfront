@@ -90,7 +90,8 @@
           label="操作"
           width="180">
           <template slot-scope="scope">
-            <el-button type="text" size="small" @click="addPerson2Project(scope.row)">调入</el-button>
+            <el-button v-if="scope.row.department==editPersonProps.row.department" type="text" size="small" @click="addPerson2Project(scope.row)">添加人员</el-button>
+            <el-button v-else type="text" size="small" @click="addPerson2Project(scope.row)">借调人员</el-button>
           </template>
         </el-table-column>
       </el-table>

@@ -278,9 +278,6 @@ export default {
     this.getManager()
   },
   methods:{
-    // showPeopleSet(row){
-    //   console.log(row,'showPeopleSet');
-    // },
     downData(type){
       this.downDataProps.dialogVisible = true;
       this.downDataProps.type = type
