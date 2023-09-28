@@ -94,6 +94,17 @@
             <span>
               由 <el-link type="primary">{{ scope.row.reviewers?scope.row.reviewers.toString():'' }}</el-link> 审核 。
             </span>
+            <span v-if="scope.row.hasChildren && listType.name == 'dailyReview'">
+            <!-- 判断是不是审核人 -->
+            <span v-if="isEgo(scope.row).isReviewers">
+              <!-- 如果是审核人 -->
+              <!-- 判断自己是否审核过 -->
+              <span v-if="isEgo(scope.row).review">
+                <i style="color:#13ce66" v-if="(scope.row.status == '未审核' || scope.row.status == '审核中')">我已审核</i>
+              </span>
+            </span>
+            <!-- <el-button @click="handleClick(scope.row)" type="text" size="small">详情</el-button> -->
+          </span>
             <!-- <el-tag v-for="(item,index) in scope.row.projects" :key="index" style="margin-right: 3px;" :type="filterName(item) == '售前项目'?'warning':''">{{filterName(item)}}</el-tag> -->
           </span>
           <span v-else>
@@ -131,19 +142,10 @@
           <span v-else>
             <!-- <el-tag :type="scope.row.projectkey == '售前项目'?'warning':''">{{ scope.row.projectkey == '售前项目'?scope.row.secprojectname:filterReviewer(scope.row.projectkey)}}</el-tag> -->
             <!-- {{filterReviewer(scope.row.projectkey)}} -->
-            {{ scope.row.reviewer_account }}
+
+        {{ scope.row.reviewer_account }}
           </span>
-          <!--  -->
-          <span v-if="scope.row.hasChildren && listType.name == 'dailyReview'">
-            <!-- 判断是不是审核人 -->
-            <span v-if="isEgo(scope.row).isReviewers">
-              <!-- 如果是审核人 -->
-              <!-- 判断自己是否审核过 -->
-              <span v-if="isEgo(scope.row).review">
-                <i style="color:#13ce66" v-if="(scope.row.status == '未审核' || scope.row.status == '审核中')">我已审核</i>
-              </span>
-            </span>
-          </span>
+
 
           </template>
         </el-table-column>
@@ -240,7 +242,9 @@
                   <i class="el-icon-warning" style="color:#E6A23C"></i>
                 </el-tooltip>
               </span>
-
+              <!-- <span v-if="isEgo(scope.row).review">
+                <i style="color:#13ce66" v-if="(scope.row.status == '未审核' || scope.row.status == '审核中')">我已审核</i>
+              </span> -->
             </span>
             <el-button @click="handleClick(scope.row)" type="text" size="small">详情</el-button>
           </span>
@@ -662,10 +666,22 @@ export default {
       }
     },
     isEgo(row){
+      console.log(row,'isego');
       let idx;
       let isNoPass = false
       let noPassName = []
       // 判断自己是否是审核人
+      if (row.reviewers) {
+
+      }else{
+        //不是审核人
+        return {
+          isReviewers:false,
+          review:false
+        }
+      }
+
+
       for(let i=0;i<row.reviewers.length;i++){
         if(row.reviewers[i] == Cookies.get('account')){
           idx = i
