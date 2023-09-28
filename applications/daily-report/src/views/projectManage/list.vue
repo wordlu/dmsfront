@@ -153,7 +153,7 @@
               <el-button type="text" @click="editObject(scope.row)" size="small" :disabled="!isVp">编辑</el-button>
               <el-link type="danger" @click="deleteObject(scope.row)" size="small" :disabled="!isVp">删除</el-link>
               <!-- <el-button type="text" @click="exportList2(scope.row)" size="small" :disabled="!isVp">人员借调导出</el-button> -->
-              <el-button type="text" @click="showPeopleSet(scope.row)" size="small">人员借调</el-button>
+              <el-button type="text" @click="showPeopleSet(scope.row)" size="small">添加人员</el-button>
             </template>
           </el-table-column>
         </el-table>
