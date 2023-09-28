@@ -58,12 +58,20 @@
         width="140">
         <template slot-scope="scope">
           <el-link :type="setReviewstatus(scope.row.reviewstatus).type" v-if="scope.row.reviewstatus">
-            <i class="el-icon-success" v-if="setReviewstatus(scope.row.reviewstatus).status == '审核通过'" style="color:#13ce66"></i>
-            <i class="el-icon-error" v-if="setReviewstatus(scope.row.reviewstatus).status == '审核不通过'" style="color:#F56C6C"><span></span></i>
-            <i class="el-icon-edit-outline" v-if="(setReviewstatus(scope.row.reviewstatus).status == '审核中'||setReviewstatus(scope.row.reviewstatus).status == '未审核')" style="color:#409EFF"></i>
-            {{(setReviewstatus(scope.row.reviewstatus).status=='审核中'||setReviewstatus(scope.row.reviewstatus).status=='未审核')?'待审核':setReviewstatus(scope.row.reviewstatus).status}}
+            <i class="el-icon-success" v-if="setReviewstatus(scope.row.reviewstatus).status == '审核通过'" style="color:#13ce66">
+              {{(setReviewstatus(scope.row.reviewstatus).status=='审核中'||setReviewstatus(scope.row.reviewstatus).status=='未审核')?'待审核':setReviewstatus(scope.row.reviewstatus).status}}
+            </i>
+            <i class="el-icon-error" v-if="setReviewstatus(scope.row.reviewstatus).status == '审核不通过'" style="color:#F56C6C">
+              {{(setReviewstatus(scope.row.reviewstatus).status=='审核中'||setReviewstatus(scope.row.reviewstatus).status=='未审核')?'待审核':setReviewstatus(scope.row.reviewstatus).status}}
+            </i>
+            <i class="el-icon-edit-outline" v-if="((setReviewstatus(scope.row.reviewstatus).status == '未审核')||(setReviewstatus(scope.row.reviewstatus).status == '审核中'))" style="color:#409EFF">
+              {{(setReviewstatus(scope.row.reviewstatus).status=='审核中'||setReviewstatus(scope.row.reviewstatus).status=='未审核')?'待审核':setReviewstatus(scope.row.reviewstatus).status}}
+            </i>
+
+            <!-- {{(setReviewstatus(scope.row.reviewstatus).status=='审核中'||setReviewstatus(scope.row.reviewstatus).status=='未审核')?'待审核':setReviewstatus(scope.row.reviewstatus).status}}
+            -{{setReviewstatus(scope.row.reviewstatus).status}} -->
           </el-link>
-          <span v-else>{{ scope.row.status }}</span>
+          <!-- <span v-else>{{ scope.row.status }}</span> -->
         </template>
       </el-table-column>
 
@@ -94,17 +102,17 @@
             <span>
               由 <el-link type="primary">{{ scope.row.reviewers?scope.row.reviewers.toString():'' }}</el-link> 审核 。
             </span>
+
             <span v-if="scope.row.hasChildren && listType.name == 'dailyReview'">
-            <!-- 判断是不是审核人 -->
-            <span v-if="isEgo(scope.row).isReviewers">
-              <!-- 如果是审核人 -->
-              <!-- 判断自己是否审核过 -->
-              <span v-if="isEgo(scope.row).review">
-                <i style="color:#13ce66" v-if="(scope.row.status == '未审核' || scope.row.status == '审核中')">我已审核</i>
+              <!-- 判断是不是审核人 -->
+              <span v-if="isEgo(scope.row).isReviewers">
+                <!-- 如果是审核人 -->
+                <!-- 判断自己是否审核过 -->
+                <span v-if="isEgo(scope.row).review">
+                  <i style="color:#13ce66" v-if="(scope.row.status == '未审核' || scope.row.status == '审核中')">我已审核</i>
+                </span>
               </span>
             </span>
-            <!-- <el-button @click="handleClick(scope.row)" type="text" size="small">详情</el-button> -->
-          </span>
             <!-- <el-tag v-for="(item,index) in scope.row.projects" :key="index" style="margin-right: 3px;" :type="filterName(item) == '售前项目'?'warning':''">{{filterName(item)}}</el-tag> -->
           </span>
           <span v-else>
@@ -666,20 +674,21 @@ export default {
       }
     },
     isEgo(row){
-      console.log(row,'isego');
-      let idx;
-      let isNoPass = false
-      let noPassName = []
-      // 判断自己是否是审核人
       if (row.reviewers) {
 
       }else{
         //不是审核人
-        return {
-          isReviewers:false,
-          review:false
-        }
+        // return {
+        //   isReviewers:false,
+        //   review:false
+        // }
       }
+      // console.log(row,'isego');
+      let idx;
+      let isNoPass = false
+      let noPassName = []
+      // 判断自己是否是审核人
+
 
 
       for(let i=0;i<row.reviewers.length;i++){
