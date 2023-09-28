@@ -325,8 +325,8 @@ export default {
           "fork": 'totalstat'
       }
       if (this.allForm.step && this.allForm.step.length > 0) params['project.name'] = this.allForm.step.join(',')
-      if (this.allForm.group) params['project.groupsid'] = this.allForm.group
-      if (this.allForm.user) params['project.operator'] = this.allForm.user
+      if (this.allForm.group) params['groupsid'] = this.allForm.group
+      if (this.allForm.user) params['operator'] = this.allForm.user
       if (this.allForm.tags) params['step.tags'] = this.allForm.tags
       if (this.allForm.date && this.allForm.date.length > 0) {
         params['startdate'] = new Date(this.allForm.date[0]).getTime() / 1000
