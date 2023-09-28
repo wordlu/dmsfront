@@ -7,6 +7,7 @@
       v-dialogDrag
       :before-close="handleClose">
       <span>
+
         <div style="margin-bottom: 10px;">
           <label style="width: 80px;display: inline-block;text-align: right;">起止日期：</label>
           <el-date-picker
@@ -23,6 +24,10 @@
             :picker-options="pickerOptions"
             :clearable="false">
           </el-date-picker>
+        </div>
+        <div style="margin-top: 10px; margin-left: 20px;">
+          <el-radio v-model="issecond" :label="true">借调人员导出</el-radio>
+          <el-radio v-model="issecond" :label="false">全部人员导出</el-radio>
         </div>
         <span style="font-size: 12px;color: red;margin-left: 80px;" v-if="downDataProps.type == 'project'">* 不选择起止时间: 默认导出全部数据</span>
       </span>
@@ -78,6 +83,7 @@ export default {
         }]
       },
       value2:[],
+      issecond:true,
       project:'',
       department:'数据解决方案',
       // departmentsList:['数据解决方案', '场端智能感知解决方案', '车端智能感知解决方案', '售前部门'],
@@ -142,6 +148,9 @@ export default {
       }
       }else{
         options ={}
+      }
+      if (!options.issecond) {
+        options.issecond = this.issecond
       }
 
       // if(this.down.start_date && this.down.start_date !== ''){
