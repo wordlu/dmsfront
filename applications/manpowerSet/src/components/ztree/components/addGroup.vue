@@ -20,6 +20,16 @@
               </el-option>
             </el-select>
           </el-form-item>
+          <el-form-item label="指定组员" prop="users" style="width: 100%;">
+            <el-select v-model="ruleForm.users" multiple filterable clearable placeholder="请选择">
+              <el-option
+                v-for="item in users"
+                :key="item.id"
+                :label="item.name"
+                :value="item.id">
+              </el-option>
+            </el-select>
+          </el-form-item>
           <el-form-item>
             <el-button type="primary" @click="submitForm('ruleForm')" :loading="loading">{{ addGropProps.type?'修改组信息':'立即创建' }}</el-button>
             <el-button @click="cancel">取 消</el-button>
@@ -41,16 +51,20 @@ export default {
         owner: '',
         name: '',
         index:2,
-        type:'group'
+        type:'group',
+        users: []
       },
       loading:false,
       rules: {
         owner: [
-          { required: true, message: '请输入账户名称', trigger: 'blur' }
+          { required: true, message: '请选择组长', trigger: 'blur' }
         ],
         name: [
-          { required: true, message: '请输入姓名', trigger: 'blur' }
+          { required: true, message: '请输入用户组名称', trigger: 'blur' }
         ],
+        users: [
+          { required: true, message: '请选择组员', trigger: 'blur' }
+        ]
       },
       users:[]
     };
@@ -69,6 +83,10 @@ export default {
         if(this.addGropProps.type){
           this.ruleForm.owner = this.addGropProps.row.owner
           this.ruleForm.name = this.addGropProps.row.name
+          // this.ruleForm.users = this.addGropProps.row.relationships.users
+          const users = this.addGropProps.row.relationships.users
+          const usersArr = users ? users.data.map(it => it.id) : []
+          this.ruleForm.users = Array.from(new Set(this.ruleForm.users.concat(usersArr))) 
         }
       })
     },
@@ -86,32 +104,18 @@ export default {
       this.addGropProps.row = null
       this.addGropProps.dialogVisible = false
     },
-    setGroupLeader(id) {
-      const userData = this.users.find(it => it.id === id)
-      if (!userData) return;
-      const groupData = userData.relationships.groups.data
-      if (!groupData || groupData.length === 0) {
-        this.csetGroupLeaderGroup(userData)
-      }
-    },
-    csetGroupLeaderGroup(userData){
-      userData.groups = [this.ruleForm.parent]
-      this.$labelApi['updateItem']('users',userData.id,userData).then(res=>{
-        this.$emit('reData')
-        }).catch(err=>{
-          console.log(err)
-        })
-        this.editDialog = false
-    },
     submitForm(formName) {
       this.$refs[formName].validate((valid) => {
         if (valid) {
           this.loading = true
           this.ruleForm.parent = this.addGropProps.parentId
+          const usersArr = [this.ruleForm.owner]
+          this.ruleForm.users = Array.from(new Set(this.ruleForm.users.concat(usersArr))) 
           if(this.addGropProps.type){
-            this.$labelApi['updateItem']('groups',this.ruleForm.parent,{
+            this.$labelApi['updateItem']('groups', this.ruleForm.parent, {
               owner: this.ruleForm.owner,
-              name: this.ruleForm.name
+              name: this.ruleForm.name,
+              users: this.ruleForm.users
             }).then(res=>{
               this.$emit('getGroups')
               this.loading = false
@@ -120,7 +124,6 @@ export default {
                 message: `用户组 ${this.ruleForm.name} 修改成功`,
                 type: 'success'
               });
-              this.setGroupLeader(this.ruleForm.owner)
               this.$emit('reData')
               this.addGropProps.parentId = null
               this.addGropProps.type = null
@@ -136,7 +139,6 @@ export default {
                 message: `用户组 ${this.ruleForm.name} 创建成功`,
                 type: 'success'
               });
-              this.setGroupLeader(this.ruleForm.owner)
               this.$emit('reData')
               this.addGropProps.parentId = null
               this.addGropProps.dialogVisible = false

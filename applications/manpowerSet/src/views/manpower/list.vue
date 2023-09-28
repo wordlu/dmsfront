@@ -107,8 +107,8 @@ export default {
       this.dataFromZTREE = {} 
     },
     reData(){
-      this.getgroups1()
       this.search.groups = ''
+      this.getgroups1()
     },
     getgroups1(){
       this.$labelApi['findAll']('groups',{index:2}).then(res=>{
