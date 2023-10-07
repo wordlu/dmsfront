@@ -5,7 +5,7 @@
         <span class="icon-title">
           <i class="el-icon-timer"></i>
         </span>
-        <span class="title">近一月审核列表</span>
+        <span class="title">审核列表</span>
       </div>
       <searchFrom @setSearchInfo="getSearchInfo"  :searchInfo="searchInfo" :func_report_bulk_review="func_report_bulk_review"  :listType="{name:'dailyReview'}" />
       <span style="display: flex;">

@@ -5,7 +5,7 @@
         <span class="icon-title">
           <i class="el-icon-timer"></i>
         </span>
-        <span class="title">近一月日报列表</span>
+        <span class="title">日报列表</span>
         <br>
         <span v-if="not_write.length<1" style="margin-left: 10px;">您有{{not_write.length}}条日报需要补填</span>
         <el-tooltip  v-if="not_write.length" :content="not_write.slice(0,5).join(',')+(not_write.length&&not_write.length>6?'...':'')" effect="dark">

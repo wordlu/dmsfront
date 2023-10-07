@@ -6,7 +6,7 @@
           <span class="icon-title">
             <i class="el-icon-s-data"></i>
           </span>
-          <span class="title">近一月日报统计</span>
+          <span class="title">日报统计</span>
         </div>
 
         <div class="shu"></div>
