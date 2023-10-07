@@ -15,7 +15,7 @@
         </span>
         <span class="from-item">
           <b>部门：</b>
-          <el-select v-model="searchs.department" filterable placeholder="请选择" size="mini" clearable>
+          <el-select v-model="searchs.department" filterable placeholder="请选择" size="mini" clearable @change="changeDepartments">
             <el-option
               v-for="item in departments"
               :key="item"
@@ -213,7 +213,14 @@ export default {
         // this.searchs.department = this.departments[0];
         if(this.listType.name == 'dailyReview'){
           if(!isSec){
-            this.members = JSON.parse(JSON.stringify(this.func_reviewers_info.departments[this.departments[0]].members))
+            //
+            if(this.func_reviewers_info.user_department.department == "rdvp"){
+              this.members = JSON.parse(JSON.stringify(this.func_reviewers_info.departments[this.departments[0]].members))
+            }else{
+              this.members = JSON.parse(JSON.stringify(this.func_reviewers_info.departments[this.func_reviewers_info.user_department.department].members))
+            }
+            console.log(this.departments[0],this.func_reviewers_info.user_department.department,'xxx');
+            // this.members = JSON.parse(JSON.stringify(this.func_reviewers_info.departments[this.departments[0]].members))
           }
           this.members.unshift('全部')
         }else{
@@ -229,6 +236,10 @@ export default {
     })
   },
   methods:{
+    changeDepartments(){
+      this.members = JSON.parse(JSON.stringify(this.func_reviewers_info.departments[this.searchs.department].members))
+      this.members.unshift('全部')
+    },
     func_report_bulk_review(){
       // alert(1)
       this.$emit('func_report_bulk_review');
@@ -254,6 +265,7 @@ export default {
     searchList(){
       this.$emit('setSearchInfo',JSON.parse(JSON.stringify(this.searchs)))
     },
+    //是否售前
     isSecDepartments(){
       if(this.$route.path == '/dailyReport/dailyReview'){
         let arr = this.func_reviewers_info.roles.pre_sale_manager.filter((item)=>{
