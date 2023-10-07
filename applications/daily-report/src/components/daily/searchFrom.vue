@@ -299,8 +299,18 @@ export default {
       month = month.toString().padStart(2, "0");
       date = date.toString().padStart(2, "0");
 
-      let endDate = now.setTime(now.getTime() - 3600 * 1000 * 24 * 30);
+      // 上月一号开始
+        // 获取当前日期
+      var currentDate = new Date();
+      // 将日期设置为上个月
+      currentDate.setMonth(currentDate.getMonth() - 1);
+      // 将日期设置为1号
+      currentDate.setDate(1);
+      //endDate.setTime(currentDate) // 修改为上月1号开始
+      let endDate = now.setTime(currentDate);
 
+      // 原时间 30天
+      // let endDate = now.setTime(now.getTime() - 3600 * 1000 * 24 * 30);
       let defaultDate = `${year}-${month}-${date}`;
       this.defaultDate = defaultDate
 
