@@ -87,7 +87,7 @@ export default {
     //
     getFunc_report_unwrite(account){
       func_report_unwrite({'account':account}).then(res=>{
-        console.log(res);
+        // console.log(res,'节假日');
         this.not_write =(res.not_write&&res.not_write.length>0)? res.not_write.reverse():[];
         // alert(res)
       }).catch(err=>{
