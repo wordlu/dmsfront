@@ -286,7 +286,7 @@ export default {
         // 获取当前日期
         var currentDate = new Date();
         // 将日期设置为上个月
-        currentDate.setMonth(currentDate.getMonth() - 1);
+        // currentDate.setMonth(currentDate.getMonth() - 1);
         // 将日期设置为1号
         currentDate.setDate(1);
         start.setTime(currentDate) // 修改为上月1号开始
