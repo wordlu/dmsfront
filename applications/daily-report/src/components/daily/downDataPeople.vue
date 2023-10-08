@@ -107,7 +107,7 @@ export default {
       //默认30修改为 上个月1号
       this.defaultDate(30)
     }
-
+    // this.defaultDate()
   },
   mounted () {
     console.log(this.downDataProps,'downDataProps');
@@ -204,11 +204,27 @@ export default {
       this.down.start_date = [val[0]]
       this.down.end_date = [val[1]]
     },
-    defaultDate(day){
+    defaultDate(){
+
       const end = new Date();
       const start = new Date();
-      start.setTime(start.getTime() - 3600 * 1000 * 24 * day);
-      this.value2 = [this.dateFormat('YYYY-mm-dd',start),this.dateFormat('YYYY-mm-dd',end)]
+      // 上月一号开始
+        // 获取当前日期
+        var currentDate = new Date();
+      // 将日期设置为上个月
+      currentDate.setMonth(currentDate.getMonth() - 1);
+      // 将日期设置为1号
+      currentDate.setDate(1);
+      //endDate.setTime(currentDate) // 修改为上月1号开始
+
+
+
+
+
+
+      // start.setTime(start.getTime(currentDate));
+      // console.log(currentDate,'start');
+      this.value2 = [this.dateFormat('YYYY-mm-dd',currentDate),this.dateFormat('YYYY-mm-dd',end)]
       this.down = {
         start_date:this.value2[0],
         end_date:this.value2[1]
