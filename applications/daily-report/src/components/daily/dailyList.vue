@@ -418,6 +418,10 @@ export default {
               projects:row.projects,
               rejectreason:this.rejectReason
             }).then(res=>{
+              this.$message({
+                message: '审核完成',
+                type: 'success'
+              });
               this.getList(this.searchInfo)
               this.dialogVisible = false;
             })
@@ -565,6 +569,10 @@ export default {
             overtime:row.overtime,
             projects:row.projects
           }).then(res=>{
+            this.$message({
+                message: '审核完成',
+                type: 'success'
+              });
             this.getList(this.searchInfo)
             this.dialogVisible = false;
           })
