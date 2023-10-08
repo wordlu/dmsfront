@@ -104,6 +104,7 @@ export default {
     }
 
     if(this.downDataProps.type !== 'project'){
+      //默认30修改为 上个月1号
       this.defaultDate(30)
     }
 

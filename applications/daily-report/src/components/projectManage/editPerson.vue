@@ -31,75 +31,100 @@
                 {{ scope.row.userdepartment }}
               </template>
             </el-table-column>
-            <el-table-column    label="计划加入时间">
-                              <template #default="scope">
-                                  <span>
-                                      <el-date-picker
-                                          v-model="scope.row.planjoindate"
-                                          type="date"
-                                          value-format="yyyy-MM-dd"
-                                          placeholder="计划加入时间"
+            <el-table-column label="计划加入时间">
+      <template #header>
+        <div style="display: flex; align-items: center;">
+          计划加入时间
+          <span style="color: red; margin-left: 4px;">*</span>
+        </div>
+      </template>
+      <template #default="scope">
+        <!-- 在这里放置单元格的内容 -->
+        <!-- 示例：在单元格中添加必填标志 -->
+        <div>
+          <el-date-picker
+                v-model="scope.row.planjoindate"
+                type="date"
+                value-format="yyyy-MM-dd"
+                placeholder="计划加入时间"
 
-                                          size="mini"
-                                          clearable
-                                      >
-                                    </el-date-picker>
-                                  </span>
-                              </template>
-                          </el-table-column>
-                          <el-table-column    label="计划撤离时间">
-                              <template #default="scope">
-                                  <span>
-                                      <el-date-picker
-                                          v-model="scope.row.planleavedate"
-                                          type="date"
-                                          value-format="yyyy-MM-dd"
-                                          placeholder="计划撤离时间"
+                size="mini"
+                clearable
+            >
+          </el-date-picker>
+          <span v-if="isCellRequired(scope.column.property)" style="color: red;">*</span>
+        </div>
+      </template>
+    </el-table-column>
+    <!-- <el-table-column    label="计划加入时间">
+        <template #default="scope">
+            <span>
+                <el-date-picker
+                    v-model="scope.row.planjoindate"
+                    type="date"
+                    value-format="yyyy-MM-dd"
+                    placeholder="计划加入时间"
 
-                                          size="mini"
-                                          clearable>
-                                    </el-date-picker>
-                                  </span>
-                              </template>
-                          </el-table-column>
-                          <el-table-column    label="实际加入时间">
-                              <template #default="scope">
-                                  <span>
-                                      <el-date-picker
-                                          v-model="scope.row.realjoindate"
-                                          type="date"
-                                          value-format="yyyy-MM-dd"
-                                          placeholder="实际加入时间"
+                    size="mini"
+                    clearable
+                >
+              </el-date-picker>
+            </span>
+        </template>
+    </el-table-column> -->
+    <el-table-column    label="计划撤离时间">
+        <template #default="scope">
+            <span>
+                <el-date-picker
+                    v-model="scope.row.planleavedate"
+                    type="date"
+                    value-format="yyyy-MM-dd"
+                    placeholder="计划撤离时间"
 
-                                          size="mini"
-                                          :clearable="true">
-                                    </el-date-picker>
-                                  </span>
-                              </template>
-                          </el-table-column>
-                          <el-table-column    label="实际撤离时间">
-                              <template #default="scope">
-                                  <span>
-                                      <el-date-picker
-                                          v-model="scope.row.realleavedate"
-                                          type="date"
-                                          value-format="yyyy-MM-dd"
-                                          placeholder="实际撤离时间"
+                    size="mini"
+                    :clearable="false">
+              </el-date-picker>
+            </span>
+        </template>
+    </el-table-column>
+    <el-table-column    label="实际加入时间">
+        <template #default="scope">
+            <span>
+                <el-date-picker
+                    v-model="scope.row.realjoindate"
+                    type="date"
+                    value-format="yyyy-MM-dd"
+                    placeholder="实际加入时间"
 
-                                          size="mini"
-                                          clearable>
-                                    </el-date-picker>
-                                  </span>
-                              </template>
-                          </el-table-column>
-                          <el-table-column    label="备注">
-                              <template #default="scope">
-                                  <span>
-                                    <el-input v-model="scope.row.notes" placeholder="请输入内容" size="mini"
-                                          clearable></el-input>
-                                  </span>
-                              </template>
-                          </el-table-column>
+                    size="mini"
+                    :clearable="true">
+              </el-date-picker>
+            </span>
+        </template>
+    </el-table-column>
+    <el-table-column    label="实际撤离时间">
+        <template #default="scope">
+            <span>
+                <el-date-picker
+                    v-model="scope.row.realleavedate"
+                    type="date"
+                    value-format="yyyy-MM-dd"
+                    placeholder="实际撤离时间"
+
+                    size="mini"
+                    clearable>
+              </el-date-picker>
+            </span>
+        </template>
+    </el-table-column>
+    <el-table-column    label="备注">
+        <template #default="scope">
+            <span>
+              <el-input v-model="scope.row.notes" placeholder="请输入内容" size="mini"
+                    clearable></el-input>
+            </span>
+        </template>
+    </el-table-column>
             <!-- <el-table-column
               prop="role"
               label="状态"
@@ -160,6 +185,7 @@ export default {
   data() {
     return {
       tableData:[],
+      requiredColumns: ['planjoindate'],
       editUserProps:{
         dialogVisible2:false,
         dialogVisible:false,
@@ -208,8 +234,13 @@ export default {
       projectId = row.id
     }
     this.getProject_person(projectId) //获取项目当前人员
+
+
   },
   methods: {
+    isCellRequired(columnProperty) {
+      return this.requiredColumns.includes(columnProperty);
+    },
     // 添加人员到项目
     addPerson2Project(row){
 
@@ -267,6 +298,9 @@ export default {
 
         });
 
+        // 清除无计划开始时间人员
+        this.tableData = this.tableData.filter(item => item.planjoindate !== null);
+
 
       })
     },
@@ -315,9 +349,27 @@ export default {
 
     // 关闭
     handleClose(done) {
-      this.$confirm('确认关闭？')
+      this.$confirm('未填写计划加入时间的人员将不会被保存，确认关闭？')
         .then(_ => {
           this.editPersonProps.dialogVisible = false;
+
+          this.tableData = this.tableData.filter(item => item.planjoindate !== null);
+
+        // 更新
+        // 新版编辑
+          addProject_new({
+            project_id: this.editPersonProps.row.id,
+            users:this.tableData
+          })
+          .then(res => {
+            // this.editPersonProps.dialogVisible = false;
+            // this.$message({
+            //   message: `编辑成功`,
+            //   type: 'success'
+            // });
+            this.$emit('reList')
+          })
+
         })
         .catch(_ => {});
     },
@@ -336,7 +388,11 @@ export default {
         .catch(_ => {});
     },
     submitForm(formName) {
+      let nostart= []
       let usersData = this.tableData.map(item => {
+        if (!item.planjoindate) {
+          nostart.push(item.account)
+        }
 
         return {'user':item.user,
             "notes":item.notes,
@@ -347,8 +403,16 @@ export default {
         }; // 如果没有找到匹配的id，保持不变
 
       });
+      console.log(nostart,'nostart');
+      if (nostart.length>=1) {
 
-
+        this.$message({
+          showClose:true,
+          message:nostart+'未填写"计划加入时间"不允许保存',
+          duration:5000
+        });
+        return
+      }
        // 新版编辑
       addProject_new({
         project_id: this.editPersonProps.row.id,
