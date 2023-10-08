@@ -299,7 +299,7 @@ export default {
         });
 
         // 清除无计划开始时间人员
-        this.tableData = this.tableData.filter(item => item.planjoindate !== null);
+        // this.tableData = this.tableData.filter(item => item.planjoindate !== null);
 
 
       })
