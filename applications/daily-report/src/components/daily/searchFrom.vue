@@ -219,7 +219,7 @@ export default {
             }else{
               this.members = JSON.parse(JSON.stringify(this.func_reviewers_info.departments[this.func_reviewers_info.user_department.department].members))
             }
-            console.log(this.departments[0],this.func_reviewers_info.user_department.department,'xxx');
+
             // this.members = JSON.parse(JSON.stringify(this.func_reviewers_info.departments[this.departments[0]].members))
           }
           this.members.unshift('全部')
