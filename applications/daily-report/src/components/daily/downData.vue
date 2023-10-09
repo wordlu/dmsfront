@@ -54,7 +54,9 @@
             start-placeholder="开始日期"
             end-placeholder="结束日期"
             value-format="yyyy-MM-dd"
-            :picker-options="pickerOptions">
+            :picker-options="pickerOptions"
+            :clearable="downDataProps.type == 'project'"
+            >
           </el-date-picker>
         </div>
         <span style="font-size: 12px;color: red;margin-left: 80px;" v-if="downDataProps.type == 'project'">* 不选择起止时间: 默认导出全部数据</span>
