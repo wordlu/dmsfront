@@ -496,7 +496,6 @@ const actions = {
         }
 
         commit('SET_MICROAPP', setApps)
-
         function setRouterPrefix(menu){
           let activeRule = []
           for(let i=0;i<menu.length;i++){
@@ -592,7 +591,7 @@ const actions = {
             {
               path: '/',
               component: layout,
-              redirect: accessRoutes[0].children[0].path,
+              redirect: accessRoutes[0].children[0].path, //@wodelu: 此处跳转默认页面
               hidden:true,
               name:'Dashboard'
             }
@@ -601,8 +600,6 @@ const actions = {
 
         await i18n.mergeLocaleMessage('zh', state.localeData_route_zh)
         await i18n.mergeLocaleMessage('en', state.localeData_route_en)
-        // console.log(accessRoutes,'accessRoutes')
-        // console.log(state.menuList,'menuList')
         resolve(accessRoutes)
       }).catch((err)=>{
         const options = {
