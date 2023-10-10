@@ -26,18 +26,28 @@
             prop="sumnortime"
             label="正常工时"
             width="100">
+            <template #default="scope">
+                <div>
+                  {{ formatCurrency(scope.row.sumnortime) }}
+                </div>
+              </template>
           </el-table-column>
           <el-table-column
             prop="sumovertime"
             label="加班工时"
             width="100">
+            <template #default="scope">
+                <div>
+                  {{ formatCurrency(scope.row.sumovertime) }}
+                </div>
+              </template>
           </el-table-column>
           <el-table-column
             label="合计"
             width="100">
             <template slot-scope="scope">
-              {{ scope.row.sumnortime  + scope.row.sumovertime }}
-            </template>
+                {{ formatCurrency(scope.row.sumnortime,scope.row.sumovertime) }}
+              </template>
           </el-table-column>
         </el-table>
       </div>
@@ -102,6 +112,12 @@ export default {
     this.getStatisicsInfo()
   },
   methods:{
+    // 格式化两位小数
+    formatCurrency(...values) {
+      const sum = values.reduce((acc, value) => acc + (+value || 0), 0);
+      return sum.toFixed(2);
+      // return amount.toFixed(2);
+    },
     rowStyle({row, column, rowIndex, columnIndex}){
       if(rowIndex == 0){
         return 'background:#F56C6C'

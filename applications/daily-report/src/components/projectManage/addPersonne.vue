@@ -123,7 +123,9 @@ export default {
               this.$emit('reList')
             }).catch((err)=>{
               this.loading=false
-            })
+            }).finally(() => {
+              this.loading=false
+              });
           }else{
             func_report_user(this.ruleForm).then(res=>{
               this.addPersonneProps.dialogVisible = false;
@@ -136,7 +138,9 @@ export default {
             }).catch((err)=>{
               this.loading=false
               this.$message.error(err.errors[0].detail);
-            })
+            }).finally(() => {
+              this.loading=false
+              });
 
             // this.$api['addItem']('users',this.ruleForm).then(res=>{
             //   this.addPersonneProps.dialogVisible = false;

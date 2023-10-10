@@ -19,7 +19,7 @@
         </span>
         <span class="from-item">
           <b>部门：</b>
-          <el-select v-model="searchs.department" filterable placeholder="请选择部门" size="mini" clearable>
+          <el-select v-model="searchs.department" filterable placeholder="请选择部门" size="mini"  :disabled="!isVp" >
             <el-option
               v-for="item in departments"
               :key="item"
@@ -272,9 +272,20 @@ export default {
     for(let i=0;i<this.func_reviewers_info.rdvp.length;i++){
       if(this.func_reviewers_info.rdvp[i] == account){
         this.isVp = true
+
+      }else{
+        if (this.func_reviewers_info.user_department.department !='rdvp') {
+          this.searchs.department = this.func_reviewers_info.user_department.department
+        }
+        // this.searchs.department = this.func_reviewers_info.user_department.department
+
       }
     }
-    this.getList()
+    if (this.func_reviewers_info.user_department.department !='rdvp') {
+      this.searchs.department = this.func_reviewers_info.user_department.department
+    }
+    // this.getList()
+    this.search()
     this.getManager()
   },
   methods:{
@@ -329,36 +340,6 @@ export default {
         }
       })
     },
-    // exportList2(row){
-    //   console.log(row);
-    //   // return
-    //   func_projectuserlog_export({project:row.id})
-    //   .then(res=>{
-    //     console.log(res.data,'data');
-    //     if(res.data[1].length > 0){
-    //       // let headers = []
-    //       // let headers_key = []
-    //       // for(let i=0;i<this.headers.length;i++){
-    //       //   for(let key in this.headers[i]){
-    //       //     headers.push(this.headers[i][key])
-    //       //     headers_key.push(key)
-    //       //   }
-    //       // }
-
-    //       export_json_to_excel({
-    //         header:res.data[0],
-    //         data:res.data.slice(1),
-    //         filename:row.name+`人员借调导出`+this.getCurrentTime()
-    //       })
-    //     }else{
-    //       this.$notify({
-    //         title: '警告',
-    //         message: '列表中没有可导出的项目',
-    //         type: 'warning'
-    //       });
-    //     }
-    //   })
-    // },
     formatJson(filterVal, jsonData) {
       for(let i=0;i<jsonData.length;i++){
         if(jsonData[i].startdate){
