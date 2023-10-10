@@ -72,21 +72,6 @@
               </div>
             </template>
           </el-table-column>
-          <el-table-column    label="计划撤离时间">
-              <template #default="scope">
-                  <span>
-                      <el-date-picker
-                          v-model="scope.row.planleavedate"
-                          type="date"
-                          value-format="yyyy-MM-dd"
-                          placeholder="计划撤离时间"
-
-                          size="mini"
-                          :clearable="false">
-                    </el-date-picker>
-                  </span>
-              </template>
-          </el-table-column>
           <el-table-column    label="实际加入时间">
               <template #default="scope">
                   <span>
