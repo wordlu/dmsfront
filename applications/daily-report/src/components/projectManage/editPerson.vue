@@ -1,6 +1,6 @@
 <template>
   <div id="addProject" style="height: 100%;">
-    <el-dialog title="编辑人员" :visible.sync="editPersonProps.dialogVisible"  width="1200px" top="50px" v-dialogDrag :before-close="handleClose" :show-close="false">
+    <el-dialog title="编辑人员" :visible.sync="editPersonProps.dialogVisible"  width="1200px" top="50px" v-dialogDrag :before-close="handleClose" >
       <span style="height: 100%;" id="peopleEditAll">
         <el-table max-height="600px" :data="tableData" style="width: 100%">
           <el-table-column
@@ -326,7 +326,7 @@ export default {
 
     // 关闭 人员配置弹窗
     handleClose(done) {
-      return
+      // return
       this.$confirm('未填写计划加入时间的人员将不会被保存，确认关闭？')
         .then(_ => {
           this.editPersonProps.dialogVisible = false;
