@@ -274,7 +274,10 @@ export default {
         this.isVp = true
 
       }else{
-        this.searchs.department = this.func_reviewers_info.user_department.department
+        if (this.func_reviewers_info.user_department.department !='rdvp') {
+          this.searchs.department = this.func_reviewers_info.user_department.department
+        }
+        // this.searchs.department = this.func_reviewers_info.user_department.department
 
       }
     }
