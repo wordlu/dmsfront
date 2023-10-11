@@ -419,7 +419,26 @@ export default {
         this.allData1.activeContent.x = 'x'
         this.allData1.activeContent.y = 'y'
         this.allData1.activeContent.z = 'z'
-        this.allData1.data = data.char_list
+        // this.allData1.data = data.char_list
+        let sortList = data.char_list
+        const zArr = Array.from(new Set(data.char_list.map(it => it.z)))
+        const stepArr = this.subSteps
+        stepArr.forEach(item => {
+          zArr.forEach(it => {
+            const data = sortList.find(val => val.z === it && val.x === item.assignment_name)
+            if (!data) {
+              sortList.push({
+                x: item.assignment_name,
+                y: 0,
+                z: it
+              })
+            }
+          })
+        })
+        //按小步骤排序
+        this.allData1.data = sortList.sort(function(a, b){
+          return stepArr.map(s => s.assignment_name).indexOf(a.x) < stepArr.map(s => s.assignment_name).indexOf(b.x) ? -1 : 1;
+        });
         //卡片数据
         this.cardArray = Object.keys(data)
           .filter((key) => key !== 'char_list')
