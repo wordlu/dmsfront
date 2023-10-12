@@ -5,7 +5,7 @@
     element-loading-spinner="el-icon-loading">
     <div v-if="showWorkType" style="display: flex;">
       <pieChart chartId="dep-pie" :pieData="pieData" :legend="legend" :activeProject="activeProject" :projectKey="projectKey" :title="'各项目投入工作量 (人/天)'" v-if="showWorkType" />
-      <pieChart chartId="date-pie" :pieData="Workinghours.pieData" :legend="Workinghours.legend" :projectKey="projectKey" :activeProject="activeProject" :title="'正常-加班工时对比 (人/天) 负荷率 ' + ((Workinghours.pieData[0]+Workinghours.pieData[1]) / Workinghours.pieData[0]).toFixed(2)" v-if="showWorkType" />
+      <pieChart chartId="date-pie" :pieData="Workinghours.pieData" :legend="Workinghours.legend" :projectKey="projectKey" :activeProject="activeProject" :title="'正常-加班工时对比 (人/天) 负荷率 ' + ((Workinghours.pieData[0])?((Workinghours.pieData[0]+Workinghours.pieData[1]) / Workinghours.pieData[0]).toFixed(2):(''))" v-if="showWorkType" />
       <el-card class="box-card" >
         <div class="table">
           <div style="color: red;font-size: 18px;">

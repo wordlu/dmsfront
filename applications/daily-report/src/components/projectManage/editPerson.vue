@@ -246,7 +246,7 @@ export default {
               type: 'success'
             });
             this.$emit('reList')
-            this.editUserProps.dialogVisible2 = false
+            // this.editUserProps.dialogVisible2 = false
             this.getProject_person(this.editPersonProps.row.id)
 
           })
