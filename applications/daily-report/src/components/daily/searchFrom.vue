@@ -272,7 +272,7 @@ export default {
           return item == Cookies.get("account");
         })
         if(arr.length > 0){
-          this.departments = []
+          // this.departments = []
           return true
         }else{
           return false
