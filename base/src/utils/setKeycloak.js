@@ -2,7 +2,8 @@ let keycloakInfo = {
   ip:"",
   login:"",
   logout:"",
-  client:location.host.split('.')[0],
+  // client:location.host.split('.')[0],
+  client:'cexun',
   login_redirect_uri:`${window.location.origin}/SystemSelection`,
   logout_redirect_uri:`${location.protocol}//${location.host.split('.')[0]}.${location.host.substring(location.host.indexOf('.')+1)}`
 };

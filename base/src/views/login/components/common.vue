@@ -183,7 +183,8 @@ export default {
     async submitForm(formName) {
       let ruleForm = {
         account:this.ruleForm.account,
-        password:md5(this.ruleForm.password),
+        // password:md5(this.ruleForm.password),
+        password: this.ruleForm.password,
         department:this.ruleForm.system,
         systemId:this.ruleForm.systemId
       }

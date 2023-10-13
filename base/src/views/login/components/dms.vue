@@ -81,6 +81,7 @@ export default {
   },
   mounted() {
     this.$nextTick(()=>{
+      console.log("wodelu:dmsVue mounted!")
       let self = this
       if(this.NODE_ENV !== "development"){
         let iframeBox=document.getElementById("loginFrom");
@@ -90,6 +91,7 @@ export default {
             self.loading = true
             let systemId;
             let notSystem = false;
+            console.log("wodelu:查询client！！！")
             await this.$systemApi['findclient']('client').then(async res=>{
               res.data.forEach(item => {
                 if(item.client_name == _obj.location.host.split('.')[0]){
@@ -98,12 +100,14 @@ export default {
                 }
               });
               if(notSystem){
+                console.log("wodelu:调用ssrlogin")
                 await this.$store.dispatch('operation/ssrlogin', {
                   code:_obj.location.href.split('code=')[1],
                   redirect_uri:_obj.location.href.split('?')[0],
                   systemId:systemId
                 }).then(res=>{
                   self.loading =false
+                  console.log("wodelu:跳转")
                   this.$router.push({path:'/'})
                 })
               }else{
@@ -128,65 +132,65 @@ export default {
     })
   },
   methods: {
-    getSystemInfo(){
-      for(let i=0;i<this.options.length;i++){
-        if(this.options[i].client_name == this.ruleForm.system){
-          this.ruleForm.systemId = this.options[i].client_id
-        }
-      }
-    },
+    // getSystemInfo(){
+    //   for(let i=0;i<this.options.length;i++){
+    //     if(this.options[i].client_name == this.ruleForm.system){
+    //       this.ruleForm.systemId = this.options[i].client_id
+    //     }
+    //   }
+    // },
     openChangePasswordPage(){
       let routeUrl = this.$router.resolve({
         path: '/forget/emil'
       })
       window.open(routeUrl.href, '_blank')
     },
-    async submitForm(formName) {
-      let ruleForm = {
-        account:this.ruleForm.account,
-        password:md5(this.ruleForm.password),
-        department:this.ruleForm.system,
-        systemId:this.ruleForm.systemId
-      }
-      this.$refs[formName].validate((valid) => {
-        if (valid) {
-          this.loading = true
-          this.$store.dispatch('operation/login', ruleForm)
-            .then(async () => {
-              this.$router.push({ path: '/' })
-              this.loading = false
-            })
-            .catch((err) => {
-              this.loading = false
-              if(err.error_message == 'not allowed to enter the system'){
-                this.$message({
-                  message:'该系统未注册此账号，请切换系统尝试',
-                  type: 'warning'
-                });
-              }else if(err.error_message == 'account error or password error'){
-                this.$message({
-                  message:'账户名或密码错误',
-                  type: 'warning'
-                });
-              }else{
-                this.$message({
-                  message:'登录失败',
-                  type: 'warning'
-                });
-              }
-            })
-        } else {
-          return false;
-        }
-      });
-    },
-    resetForm(formName) {
-      this.$refs[formName].resetFields();
-    },
-    getIframUrl(){
-      var url = parent.document.getElementById("loginFrom").contentWindow.location.href;
-      return url;
-    }
+    // async submitForm(formName) {
+    //   let ruleForm = {
+    //     account:this.ruleForm.account,
+    //     password:md5(this.ruleForm.password),
+    //     department:this.ruleForm.system,
+    //     systemId:this.ruleForm.systemId
+    //   }
+    //   this.$refs[formName].validate((valid) => {
+    //     if (valid) {
+    //       this.loading = true
+    //       this.$store.dispatch('operation/login', ruleForm)
+    //         .then(async () => {
+    //           this.$router.push({ path: '/' })
+    //           this.loading = false
+    //         })
+    //         .catch((err) => {
+    //           this.loading = false
+    //           if(err.error_message == 'not allowed to enter the system'){
+    //             this.$message({
+    //               message:'该系统未注册此账号，请切换系统尝试',
+    //               type: 'warning'
+    //             });
+    //           }else if(err.error_message == 'account error or password error'){
+    //             this.$message({
+    //               message:'账户名或密码错误',
+    //               type: 'warning'
+    //             });
+    //           }else{
+    //             this.$message({
+    //               message:'登录失败',
+    //               type: 'warning'
+    //             });
+    //           }
+    //         })
+    //     } else {
+    //       return false;
+    //     }
+    //   });
+    // },
+    // resetForm(formName) {
+    //   this.$refs[formName].resetFields();
+    // },
+    // getIframUrl(){
+    //   var url = parent.document.getElementById("loginFrom").contentWindow.location.href;
+    //   return url;
+    // }
   }
 }
 </script>

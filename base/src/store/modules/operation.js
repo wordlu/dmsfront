@@ -1,4 +1,4 @@
-import { login, counters } from '@/api/user'
+import { ssoLogin, login, counters } from '@/api/user'
 import { getToken } from '@/utils/auth'
 import router, { resetRouter } from '@/router'
 import Cookies from 'js-cookie'
@@ -13,6 +13,7 @@ import Layout3 from '@/layouts/layout3'
 import i18n from '@/lang'
 import Vue from 'vue'
 import { error } from 'jquery';
+
 
 const state = {
   token: getToken(),
@@ -279,7 +280,13 @@ const actions = {
   login({ commit }, params) {
     let { account , password , department , systemId } = params
     return new Promise((resolve, reject) => {
-      login({ account: account,password:password,department:department
+      ssoLogin({ 
+        // account: account,
+        // password:password,
+        // department:department
+        client_id: "cexun",
+        username: account,
+        password: password
       }).then(response => {
         const data = response
         const options = {
@@ -291,13 +298,13 @@ const actions = {
         Cookies.set('Token', data.token, options)
         Cookies.set('refresh_token', data.refresh_token, options)
         Cookies.set('systemId', systemId, options)
-        Cookies.set('roles', data.role_ids.join(','), options)
+        // Cookies.set('roles', data.role_ids.join(','), options)
  
         Cookies.set('account', data.account)
         Cookies.set('Token', data.token)
         Cookies.set('refresh_token', data.refresh_token)
         Cookies.set('systemId', systemId)
-        Cookies.set('roles', data.role_ids.join(','))
+        // Cookies.set('roles', data.role_ids.join(','))
         resolve(data)
       }).catch(error => {
         reject(error)
@@ -308,26 +315,32 @@ const actions = {
   ssrlogin({ commit }, params) {
     let { code , redirect_uri , systemId } = params
     return new Promise((resolve, reject) => {
-      login({ code: code,redirect_uri:redirect_uri }).then(response => {
+      ssoLogin({ 
+        code: code,
+        redirect_uri:redirect_uri,
+        client_id:'cexun' 
+      }).then(response => {
         const options = {
           // domain: ".192.168.2.30.nip.io",
           domain: ".10.86.14.200.nip.io",
           path: "/",
         }
+        console.log("wodelu: ssologin")
         const data = response
         Cookies.set('Token',data.token,options)
         Cookies.set('refresh_token',data.refresh_token,options)
         Cookies.set('systemId',systemId,options)
         Cookies.set('account',data.account,options)
-        Cookies.set('roles',data.role_ids.join(','),options)
+        // Cookies.set('roles',data.role_ids.join(','),options)
 
         Cookies.set('Token',data.token)
         Cookies.set('refresh_token',data.refresh_token)
         Cookies.set('systemId',systemId)
         Cookies.set('account',data.account)
-        Cookies.set('roles',data.role_ids.join(','))
+        // Cookies.set('roles',data.role_ids.join(','))
         resolve(data)
       }).catch(error => {
+        console.log("wodelu:login")
         reject(error)
       })
     })
