@@ -294,17 +294,25 @@ const actions = {
           domain: ".10.86.14.200.nip.io",
           path: "/",
         }
-        Cookies.set('account', data.account, options)
-        Cookies.set('Token', data.token, options)
+        //标注需要
+        // Cookies.set('account', data.account, options)
+        // Cookies.set('Token', data.token, options)
+        // Cookies.set('roles', data.role_ids.join(','), options)
+        Cookies.set('roles', 1, options)
+        
+        Cookies.set('account', data.auth_info.preferred_username, options)
+        Cookies.set('Token', data.access_token, options)
         Cookies.set('refresh_token', data.refresh_token, options)
         Cookies.set('systemId', systemId, options)
-        // Cookies.set('roles', data.role_ids.join(','), options)
  
-        Cookies.set('account', data.account)
-        Cookies.set('Token', data.token)
+        Cookies.set('account', data.auth_info.preferred_username)
+        Cookies.set('Token', data.access_token)
         Cookies.set('refresh_token', data.refresh_token)
         Cookies.set('systemId', systemId)
-        // Cookies.set('roles', data.role_ids.join(','))
+
+        Cookies.set('roles', 1)
+
+
         resolve(data)
       }).catch(error => {
         reject(error)
@@ -320,24 +328,32 @@ const actions = {
         redirect_uri:redirect_uri,
         client_id:'cexun' 
       }).then(response => {
+        const data = response
         const options = {
           // domain: ".192.168.2.30.nip.io",
           domain: ".10.86.14.200.nip.io",
           path: "/",
         }
         console.log("wodelu: ssologin")
-        const data = response
-        Cookies.set('Token',data.token,options)
-        Cookies.set('refresh_token',data.refresh_token,options)
-        Cookies.set('systemId',systemId,options)
-        Cookies.set('account',data.account,options)
-        // Cookies.set('roles',data.role_ids.join(','),options)
 
-        Cookies.set('Token',data.token)
-        Cookies.set('refresh_token',data.refresh_token)
-        Cookies.set('systemId',systemId)
-        Cookies.set('account',data.account)
-        // Cookies.set('roles',data.role_ids.join(','))
+        //标注需要
+        // Cookies.set('account', data.account, options)
+        // Cookies.set('Token', data.token, options)
+        // Cookies.set('roles', data.role_ids.join(','), options)
+
+        Cookies.set('roles', 1, options)
+        Cookies.set('account', data.auth_info.preferred_username, options)
+        Cookies.set('Token', data.access_token, options)
+        Cookies.set('refresh_token', data.refresh_token, options)
+        Cookies.set('systemId', systemId, options)
+ 
+        Cookies.set('account', data.auth_info.preferred_username)
+        Cookies.set('Token', data.access_token)
+        Cookies.set('refresh_token', data.refresh_token)
+        Cookies.set('systemId', systemId)
+
+        Cookies.set('roles', 1)
+        
         resolve(data)
       }).catch(error => {
         console.log("wodelu:login")
@@ -384,7 +400,8 @@ const actions = {
   // 重置登录状态
   resetToken({ commit },refresh_token) {
     return new Promise((resolve, reject) => {
-      login({ refresh_token: refresh_token }).then(response => {
+      ssoLogin({ refresh_token: refresh_token }).then(response => {
+        console.log("wodelu:refresh_token")
         const data = response
         //获取权限信息存入本地
         localStorage.setItem('roles',JSON.stringify({roles:data.functions}))
@@ -397,19 +414,19 @@ const actions = {
         Cookies.set('name',data.name,options)
         Cookies.set('creater_id',data.creater_id,options)
         //获取token
-        Cookies.set('Token', data.token,options)
+        Cookies.set('Token', data.access_token,options)
         Cookies.set('update_time',data.update_time,options)
         Cookies.set('refresh_token', data.refresh_token,options)
 
         Cookies.set('name',data.name)
         Cookies.set('creater_id',data.creater_id)
         //获取token
-        Cookies.set('Token', data.token)
+        Cookies.set('Token', data.access_token)
         Cookies.set('update_time',data.update_time)
         Cookies.set('refresh_token', data.refresh_token)
         //同步到全局变量
         commit('SET_ROLES', JSON.parse(roles))
-        commit('SET_TOKEN', data.token)
+        commit('SET_TOKEN', data.access_token)
         location.reload()
         resolve(JSON.parse())
       }).catch(error => {
@@ -458,7 +475,8 @@ const actions = {
   //获取前端配置
   getConfigure_sql({ commit, dispatch },systemId){
     return new Promise(async (resolve,reject) => {
-      $systemApi['findConfig']('client',systemId,['micro_frontend_conf'],Cookies.get('roles')).then(async res=>{
+      const cookie_name = Cookies.get('roles') ? Cookies.get('roles') : 1
+      $systemApi['findConfig']('client',systemId,['micro_frontend_conf'],cookie_name).then(async res=>{
         const client = res.client;
         const accessRoutes = [];
         const micro_app = res.client.micro_app;
@@ -579,7 +597,6 @@ const actions = {
           }
           return pageRouter;
         }
-
         if(client.client_name == 'daily-report'){
           accessRoutes.push(
             {

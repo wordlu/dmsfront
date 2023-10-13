@@ -3,7 +3,8 @@ let keycloakInfo = {
   login:"",
   logout:"",
   // client:location.host.split('.')[0],
-  client:'cexun',
+  client_name:'cexun',
+  client_id: '6aacd8288b2a4761bfff76107d418f6f',
   login_redirect_uri:`${window.location.origin}/SystemSelection`,
   logout_redirect_uri:`${location.protocol}//${location.host.split('.')[0]}.${location.host.substring(location.host.indexOf('.')+1)}`
 };
@@ -17,7 +18,7 @@ function setKeycloak(){
   keycloakInfo.ip = "http://keycloak.10.86.14.200.nip.io"
 
   // set login uri
-  keycloakInfo.login = `${keycloakInfo.ip}/auth/realms/ld-user/protocol/openid-connect/auth?response_type=code&scope=openid+email+roles&client_id=${keycloakInfo.client}&redirect_uri=${keycloakInfo.login_redirect_uri}`;
+  keycloakInfo.login = `${keycloakInfo.ip}/auth/realms/ld-user/protocol/openid-connect/auth?response_type=code&scope=openid+email+roles&client_id=${keycloakInfo.client_name}&redirect_uri=${keycloakInfo.login_redirect_uri}`;
 
   // set logout uri
   keycloakInfo.logout = `${keycloakInfo.ip}/auth/realms/ld-user/protocol/openid-connect/logout?redirect_uri=${keycloakInfo.logout_redirect_uri}`;

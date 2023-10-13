@@ -80,7 +80,7 @@ router.beforeEach(async(to, from, next) => {
           //获取组件信息
           // await store.dispatch('operation/getCommandInfo')
           // 获取用户信息
-          const asyncRoutes = await store.dispatch('operation/getConfigure_sql',systemId)
+          const asyncRoutes = await store.dispatch('operation/getConfigure_sql', systemId)
           // 权限筛选动态添加路由
           const accessRoutes = await store.dispatch('permission/generateRoutes', asyncRoutes)
           // router.matcher = new Router().matcher

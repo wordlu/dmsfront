@@ -25,6 +25,7 @@ class system extends ResultModel{
     })
 	}
   // 获取前端配置
+  // @wodelu: TODO
   async findConfig(module,id,Related,roles){
     return new Promise(async (resolve,rejecet)=>{
       let option = Related?'system/get':`system/get`
