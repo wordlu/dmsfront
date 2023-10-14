@@ -13,6 +13,8 @@ import Layout3 from '@/layouts/layout3'
 import i18n from '@/lang'
 import Vue from 'vue'
 import { error } from 'jquery';
+import keycloakInfo from '@/utils/setKeycloak'
+
 
 
 const state = {
@@ -284,7 +286,7 @@ const actions = {
         // account: account,
         // password:password,
         // department:department
-        client_id: "cexun",
+        client_id: keycloakInfo.client_name,
         username: account,
         password: password
       }).then(response => {
@@ -298,8 +300,8 @@ const actions = {
         // Cookies.set('account', data.account, options)
         // Cookies.set('Token', data.token, options)
         // Cookies.set('roles', data.role_ids.join(','), options)
-        Cookies.set('roles', 1, options)
-        
+        const currentRoles = data.auth_info.resource_access[keycloakInfo.client_name].roles.toString()
+        Cookies.set('roles', currentRoles, options)
         Cookies.set('account', data.auth_info.preferred_username, options)
         Cookies.set('Token', data.access_token, options)
         Cookies.set('refresh_token', data.refresh_token, options)
@@ -309,8 +311,7 @@ const actions = {
         Cookies.set('Token', data.access_token)
         Cookies.set('refresh_token', data.refresh_token)
         Cookies.set('systemId', systemId)
-
-        Cookies.set('roles', 1)
+        Cookies.set('roles', currentRoles)
 
 
         resolve(data)
@@ -326,7 +327,7 @@ const actions = {
       ssoLogin({ 
         code: code,
         redirect_uri:redirect_uri,
-        client_id:'cexun' 
+        client_id: keycloakInfo.client_name
       }).then(response => {
         const data = response
         const options = {
@@ -341,7 +342,8 @@ const actions = {
         // Cookies.set('Token', data.token, options)
         // Cookies.set('roles', data.role_ids.join(','), options)
 
-        Cookies.set('roles', 1, options)
+        const currentRoles = data.auth_info.resource_access[keycloakInfo.client_name].roles.toString()
+        Cookies.set('roles', currentRoles, options)
         Cookies.set('account', data.auth_info.preferred_username, options)
         Cookies.set('Token', data.access_token, options)
         Cookies.set('refresh_token', data.refresh_token, options)
@@ -352,7 +354,7 @@ const actions = {
         Cookies.set('refresh_token', data.refresh_token)
         Cookies.set('systemId', systemId)
 
-        Cookies.set('roles', 1)
+        Cookies.set('roles', currentRoles)
         
         resolve(data)
       }).catch(error => {
@@ -475,8 +477,9 @@ const actions = {
   //获取前端配置
   getConfigure_sql({ commit, dispatch },systemId){
     return new Promise(async (resolve,reject) => {
-      const cookie_name = Cookies.get('roles') ? Cookies.get('roles') : 1
-      $systemApi['findConfig']('client',systemId,['micro_frontend_conf'],cookie_name).then(async res=>{
+      const cookie_name = Cookies.get('roles') ? Cookies.get('roles') : ''
+      // $systemApi['findConfig']('client',systemId,['micro_frontend_conf'],cookie_name).then(async res=>{
+      $systemApi['findSSOConfig']('client',systemId,['micro_frontend_conf'],cookie_name,keycloakInfo.client_name).then(async res=>{
         const client = res.client;
         const accessRoutes = [];
         const micro_app = res.client.micro_app;

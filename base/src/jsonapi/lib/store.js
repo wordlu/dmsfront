@@ -32,11 +32,18 @@ const store = {
       alias:'label',
       api:'labelApi',
       note:"标注平台前缀"
-    },{
+    },
+    {
       prefix:"/ld_front/micro_frontend",
       alias:'system',
       api:'system',
       note:"前端数据库配置接口前缀"
+    },
+    {
+      prefix:"http://sso.10.86.14.200.nip.io/api/ld_front/micro_frontend",
+      alias:'ssoSystem',
+      api:'ssoSystemApi',
+      note:"sso前端数据库配置接口前缀"
     }
   ]
 }
