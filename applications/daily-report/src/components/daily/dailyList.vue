@@ -261,9 +261,9 @@
     </el-table>
 
     <el-pagination
+      :current-page.sync="currentPage"
       @size-change="handleSizeChange"
       @current-change="handleCurrentChange"
-      :current-page="currentPage"
       :page-sizes="[10, 20, 30, 40]"
       :page-size="options.limit"
       layout="total, sizes, prev, pager, next, jumper"
@@ -331,7 +331,7 @@ export default {
         offset:0
       },
       tableData: [],
-      currentPage: 1,
+      currentPage: 2,
       total:0,
       tableHeight:0,
       loading:false,
@@ -342,11 +342,20 @@ export default {
   },
   watch:{
     reList(newVal,oldVal){
+      this.options.offset = 0
+      // this.options.limit = 10
+      this.currentPage = 1
       this.getList(this.searchInfo)
     },
     searchInfo: {
       handler: function (val) {
+        this.options.offset = 0
+        // this.options.limit = 10
+        this.currentPage = 1
+
         this.getList(val)
+
+
       },
       deep: true
     }
@@ -1005,10 +1014,13 @@ export default {
       this.$emit('openEditerDaily',true,type,row)
     },
     handleSizeChange(val) {
+      console.log(val);
       this.options.limit = val
       this.getList(this.searchInfo)
     },
     handleCurrentChange(val) {
+
+      console.log(val);
       this.options.offset = (val - 1) * this.options.limit;
       this.getList(this.searchInfo)
     },
