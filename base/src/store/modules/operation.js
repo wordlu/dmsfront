@@ -514,6 +514,7 @@ const actions = {
             setApps[i].props[`${item.api}`] = new api({alias:item.alias})
           })
           setApps[i].props.pyQt = $pyQt;
+          
           setApps[i].props.menuList = state.menuList;
           setApps[i].props.icons = Vue.prototype.$icons;
           setApps[i].props.filter = Vue.prototype.$filter;
@@ -548,6 +549,7 @@ const actions = {
 
         async function setMicroRouter(menu){
           let router = []
+          
           for(let i=0;i<menu.length;i++){
             if(menu[i].page.length > 0){
               let tmp ={
@@ -555,7 +557,8 @@ const actions = {
                 meta: {
                   title: menu[i].menu_code,
                   icon: menu[i].menu_code,
-                  cat:menu[i].cat
+                  cat: menu[i].cat,
+                  policy: menu[i].menu_policy
                 },
                 name:menu[i].menu_code,
                 children:setPage(menu[i].page,menu[i].menu_code,menu[i].cat)
@@ -575,6 +578,7 @@ const actions = {
             delete tmp.children[i].component;
           }
           if(tmp.meta.cat == 'menu'){
+            
             state.menuList.push(tmp)
           }
           accessRoutes.push(tmp)
