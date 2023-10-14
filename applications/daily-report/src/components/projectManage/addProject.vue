@@ -281,7 +281,11 @@ export default {
         level:1,
         approve:false,
         projectlevel:'',
-        remark:null
+        remark:null,
+        actualstartdate:null,
+        actualenddate:null,
+
+
       },
       rules: {
         name: [

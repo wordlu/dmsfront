@@ -244,7 +244,7 @@
               <span v-if="isEgo(scope.row).review">
                 <!-- 审核过 -->
                 <!-- <el-link type="primary" v-if="(scope.row.status == '已审核' || scope.row.status == '审核不通过' || scope.row.status == '审核中' || scope.row.status == '审核通过')" @click="rePass(scope.row)">重新审核</el-link> -->
-                <el-link type="primary" v-if="(scope.row.status == '已审核' || scope.row.status == '审核不通过' || scope.row.status == '审核中' || scope.row.status == '审核通过')" @click="showReviewDialog(scope.row,'rePass')" :disabled="(isEgo(scope.row).noPassName.toString()!=func_reviewers_info.user_department.self_account)">重新审核</el-link>
+                <el-link type="primary" v-if="(scope.row.status == '已审核' || scope.row.status == '审核不通过' || scope.row.status == '审核中' || scope.row.status == '审核通过')" @click="showReviewDialog(scope.row,'rePass')" :disabled="((scope.row.status == '审核不通过')&&(isEgo(scope.row).noPassName.toString()!=func_reviewers_info.user_department.self_account))">重新审核</el-link>
                 <!-- {{isEgo(scope.row).isNoPass}}--{{isEgo(scope.row).noPassName.toString()==func_reviewers_info.user_department.self_account}}--{{func_reviewers_info.user_department.self_account}} -->
                 <el-tooltip v-if="isEgo(scope.row).isNoPass&&(isEgo(scope.row).noPassName.toString()==func_reviewers_info.user_department.self_account)" class="item" effect="dark" :content="`已被审核员 ${isEgo(scope.row).noPassName.toString()} 置为不通过 `+(scope.row.rejectreason?scope.row.rejectreason:'')" placement="left">
                   <i class="el-icon-warning" style="color:#E6A23C"></i>
