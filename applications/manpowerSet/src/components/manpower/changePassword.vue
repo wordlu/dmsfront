@@ -15,7 +15,7 @@
           </el-form-item>
           <el-form-item>
             <el-button type="primary" @click="submitForm('ruleForm')">提交</el-button>
-            <el-button>取消</el-button>
+            <el-button @click="changePasswordProps.dialogVisible=false">取消</el-button>
           </el-form-item>
         </el-form>
       </span>
@@ -69,22 +69,22 @@ export default {
       this.$refs[formName].validate((valid) => {
         if (valid) {
           let options={
-            user_id:this.changePasswordProps.row.id,
+            user_id:this.changePasswordProps.row.userid,
             password:this.ruleForm.pass
           }
           putUsers(options).then(res=>{
-              this.$notify({
-                  title: '成功',
-                  message: '新密码修改成功',
-                  type: 'success'
-              });
-              this.updatePasswordProps.dialogVisible = false
+            this.$notify({
+              title: '成功',
+              message: '新密码修改成功',
+              type: 'success'
+            });
+            this.changePasswordProps.dialogVisible = false
           }).catch(err=>{
-              this.$notify({
-                  title: '警告',
-                  message: '修改失败',
-                  type: 'warning'
-              });
+            this.$notify({
+              title: '警告',
+              message: '修改失败',
+              type: 'warning'
+            });
           })
         } else {
           console.log('error submit!!');

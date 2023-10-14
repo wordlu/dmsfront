@@ -10,6 +10,16 @@ export function login(data) {
   })
 }
 
+//sso登录
+export function ssoLogin(data) {
+  return request({
+    url: 'http://sso.10.86.14.200.nip.io/api/access-policy/login',
+    // url: 'http://10.86.24.59:8000/api/access-policy/login',
+    method: 'post',
+    data
+  })
+}
+
 //校验过期重置token
 export function ResetToken(data) {
   return request({

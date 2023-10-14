@@ -1,7 +1,5 @@
 import request from '@/utils/request'
 
-
-
 export function getMdData(query) {
   return request({
     url: `/${query.path}`,
@@ -25,7 +23,6 @@ export function label_tasks_user_remove(params){
   return request({
     url: `/api/label_dms/models/users/${params.id}`,
     method: 'DELETE',
-    params
   })
 }
 // 删除组
@@ -33,7 +30,6 @@ export function label_tasks_groups_remove(params){
   return request({
     url: `/api/label_dms/models/groups/${params.id}`,
     method: 'DELETE',
-    params
   })
 }
 // 
@@ -63,5 +59,22 @@ export function putUsers(data){
     url: `/api/ld_user/users/${data.user_id}`,
     method: 'PUT',
     data
+  })
+}
+
+
+export function addUser(data){
+  return request({
+    url: `/api/ld_user/users`,
+    method: 'POST',
+    data
+  })
+}
+
+
+export function deleteUser(id){
+  return request({
+    url: `/api/ld_user/users/${id}`,
+    method: 'delete'
   })
 }

@@ -1,11 +1,60 @@
 import request from '@/utils/request'
 
+//清除数组空属性
+function filterArrayNull(arg){
+  arg.forEach((item,index)=>{
+    if(item[1] === '' || item[1] === null || item[1] === undefined){
+      delete arg[index]
+    }
+  })
+  return arg;
+}
+
+function setValue(value,item){
+  if(Array.isArray(value)){
+    return value[1]
+  }else{
+    if(isNaN(value) && value.indexOf(',') !== -1){
+      let params = value.split(',')
+      let str;
+      for(let i=0;i<params.length;i++){
+        if(i==0){
+          str=params[i]
+        }else{
+          str+=`&${item}=${params[i]}`
+        }
+      }
+      return str;
+    }else{
+      return value;
+    }
+  }
+}
+
+//设置查询参数
+function setQuery(module,params){
+  if(params){
+    let matrix = Object.entries(params)
+    //清除空属性
+    matrix = filterArrayNull(matrix)
+    //设置url
+    matrix.forEach((item,index)=>{
+      if(index == 0){
+        module+=`?${item[0]}=${setValue(item[1],item[0])}`
+      }else{
+        module+=`&${item[0]}=${setValue(item[1],item[0])}`
+      }
+    })
+  }
+  return module;
+}
+
 // 任务列表
 export function func_list_label_task(params){
+  const url = setQuery(`/api/func_list_label_task`, params)
   return request({
-    url: `/api/func_list_label_task`,
-    method: 'GET',
-    params
+    url: url,
+    method: 'GET'
   })
 }
 
@@ -15,5 +64,23 @@ export function func_label_task_transition(data){
     url: `/api/func_label_task_transition`,
     method: 'PUT',
     data
+  })
+}
+
+// 获取assigment检查文件路径
+export function func_label_task_transition_get(params){
+  return request({
+    url: `/api/func_label_task_transition`,
+    method: 'GET',
+    params
+  })
+}
+
+// 图表统计
+export function func_collect_data(params){
+  return request({
+    url: `/api/func_collect_data`,
+    method: 'GET',
+    params
   })
 }

@@ -56,7 +56,7 @@
               :oneClearTag="oneClearTag" 
               :icons="search.icons"
               :reAllTags="reAllTags"
-              :categoryStr="'环境,道路,车辆'"
+              :categoryStr="'行为交互,环境,道路,车辆'"
               @setAllTags="setAllTags"
               @reFilter="reFilter"
               @setShowFilterContent="setShowFilterContent" />

@@ -1,134 +1,301 @@
 <template>
-  <div class="script_table">
+  <div class="script_table" ref="chartAreaItem" >
     <el-menu :default-active="activeIndex" class="el-menu-demo" mode="horizontal" @select="handleSelect">
       <el-menu-item
         v-for="(item,i) in subSteps"
-        :key="item.sub_step_name+i"
-        :index="item.sub_step_name">{{ item.sub_step_name }}</el-menu-item>
+        :key="item.assignment_name+i"
+        :index="item.assignment_name">{{ item.assignment_name }}({{ item.count }})</el-menu-item>
+      <el-menu-item :index="chartStepName">{{ chartStepName }}</el-menu-item>
     </el-menu>
-    <!--  -->
     <!-- task -->
-    <el-table 
-      ref="multipleTable"
-      :key="subStep"
-      :data="tableData"
-      stripe
-      style="width: 100%;height: calc(100% - 80px);overflow: auto;">
-
-      <el-table-column
-        prop="id"
-        label="id" >
-        <template slot-scope="scope">
-        {{scope.row.id}}
-        </template>
-      </el-table-column>
-      <!-- 任务名称 -->
-      <el-table-column
-        show-overflow-tooltip
-        label="taskname" >
-        <template slot-scope="scope">
-        {{getRowData(scope.row, 'taskname')}}
-        </template>
-      </el-table-column>
-      <!-- 时间 -->
-      <el-table-column 
-        label="时间" width="330px">
-        <template slot-scope="scope">
-          {{ formatter(getRowData(scope.row, 'startdate'),"yyyy-MM-dd hh:mm:ss") }} - {{ formatter(getRowData(scope.row, 'enddate'),"yyyy-MM-dd hh:mm:ss") }}
-        </template>
-      </el-table-column>
-      <!-- 数据集名称 -->
-      <el-table-column show-overflow-tooltip>
-        <template slot-scope="scope">
+    <div v-if="activeIndex !== chartStepName">
+      <!-- 筛选 -->
+      <div class="search">
+        <div class="search-input">
+          <el-input
+            placeholder="搜索数据集名称"
+            prefix-icon="el-icon-search"
+            clearable
+            v-model="searchForm.input">
+          </el-input>
+        </div>
+        <div class="search-input">
+          <el-select v-model="searchForm.status" placeholder="选择任务状态" clearable>
+            <el-option v-for="item in status_count" :key="item.status" :label="getStatusLabel(item.status, item.count)" :value="item.status"></el-option>
+          </el-select>
+        </div>
+        <!-- 时间 -->
+        <div class="block">
+          <el-date-picker
+            v-model="searchForm.time"
+            type="datetimerange"
+            :picker-options="pickerOptions"
+            range-separator="至"
+            start-placeholder="开始日期"
+            end-placeholder="结束日期"
+            align="right">
+          </el-date-picker>
+        </div>
+        <!-- 筛选按钮 -->
+        <filterTagsVue 
+          :showFilterContent="showFilterContent" 
+          :oneClearTag="oneClearTag" 
+          :icons="searchForm.icons"
+          @setAllTags="setAllTags"
+          @reFilter="reFilter"
+          @setShowFilterContent="setShowFilterContent" />
+        <tagsVue style="height: 32px;margin-top: 4px;" :icons="searchForm.icons" @clearTag="clearTag" :hasClear="true"/>
+      </div>
+      <el-table 
+        ref="multipleTable"
+        :key="subStep"
+        :data="tableData"
+        stripe
+        @cell-click="bagCellClick"
+        style="width: 100%;height: calc(100vh - 240px);overflow: auto;">
+        <!-- 任务ID -->
+        <!-- <el-table-column
+          prop="id"
+          label="ID"
+          width="120px">
+          <template slot-scope="scope">
+          {{scope.row.id}}
+          </template>
+        </el-table-column> -->
+        <!-- trip tag-->
+        <el-table-column  
+          label="trip" align="center" width="180px">
+          <template slot-scope="scope">
+            <tags :icons="filterTags(getRowData(scope.row, 'dataseTags'), 'trip')" :hasClear="false"/>
+          </template>
+        </el-table-column>
+        <!-- bag名 -->
+        <el-table-column label="bag名" show-overflow-tooltip width="240px" class-name="cell-cursor">
+          <template slot-scope="scope">
+            {{getBagName(getRowData(scope.row, 'datasetPrefix'))}}
+          </template>
+        </el-table-column>
+         <!-- 用户名称 -->
+         <el-table-column
+          v-if="is_owner"
+          show-overflow-tooltip
+          label="用户名称"
+          width="120px">
+          <template slot-scope="scope">
+          {{scope.row.attributes.current? scope.row.attributes.current.user_name : '--'}}
+          </template>
+        </el-table-column>
+        <!-- 任务名称 -->
+        <el-table-column
+          show-overflow-tooltip
+          label="数据集名称" 
+          width="160px">
+          <template slot-scope="scope">
           {{getRowData(scope.row, 'datasetName')}}
-        </template>
-      </el-table-column>
-     
-      <!-- 标注数据集 tag-->
-      <el-table-column  
-        label="标签" align="center">
-        <template slot-scope="scope">
-          <!-- 标签 -->
-          <!-- {{scope.row.ref_input?scope.row.ref_input.name:''}} -->
-          <tags :icons="filterTags(getRowData(scope.row, 'dataseTags'))" :hasClear="false"/>
-        </template>
-      </el-table-column>
-      <!-- 数据集地址 -->
-      <el-table-column show-overflow-tooltip>
-        <template slot-scope="scope">
-          {{getRowData(scope.row, 'datasetPrefix')}}
-        </template>
-      </el-table-column>
-      <!-- 状态 -->
-      <el-table-column >
-        <template slot-scope="scope">
-          <!-- ||'Processing' -->
-        <!-- <span style="color: red;" v-if="scope.row.status=='failed'">失败</span>
-        <span style="color: blue;" v-else-if="scope.row.status=='running'">进行中</span> 
-        <span style="color: green;" v-else-if="scope.row.status=='success'">已通过</span> 
-        <span style="color: yellow;" v-else-if="scope.row.status=='queued'">排队中</span> -->
-        {{getRowData(scope.row, 'status')}}
-        </template>
-      </el-table-column>
-
-
-    
-      <el-table-column
-        prop="name"
-        label="操作"
-        width="50">
-        <template slot-scope="scope">
-          <el-dropdown @command="(val) => handleCommand(val, scope.row)">
-            <span class="el-dropdown-link">
-              <el-button type="text" size="small" icon="el-icon-more"></el-button>
-            </span>
-            <el-dropdown-menu slot="dropdown">
-              <el-dropdown-item  command="开始" icon="el-icon-more" 
-                v-show="showDropdownMenu(scope.row, '开始')">开始任务</el-dropdown-item>
-              <el-dropdown-item  command="完成" icon="el-icon-more" 
-                v-show="showDropdownMenu(scope.row, '完成')">提交任务</el-dropdown-item>
-              <el-dropdown-item  command="跳过" icon="el-icon-more" 
-                v-show="showDropdownMenu(scope.row, '跳过')">跳过任务</el-dropdown-item>
-              <el-dropdown-item  command="打回" icon="el-icon-more"
-                v-show="showDropdownMenu(scope.row, '打回')">退回任务 </el-dropdown-item>
-              <el-dropdown-item  command="查看详情" icon="el-icon-more">查看详情 </el-dropdown-item>
-            </el-dropdown-menu>
-          </el-dropdown>
-        </template>
-      </el-table-column>
-    </el-table>
-    <div class="paging">
-      <el-pagination
-        @size-change="handleSizeChange"
-        @current-change="handleCurrentChange"
-        :current-page.sync="currentPage"
-        :page-size="10"
-        layout="prev, pager, next, jumper"
-        :total="total">
-      </el-pagination>
-    </div>
-    <el-dialog title="详细信息" :visible.sync="showDetailsDialog">
-      <el-table border :data="DetailsDialogData" class="show-detail-table">
-        <el-table-column v-for="(item,index) in tableHead" :key="item+index" :label="item" :property="item"></el-table-column>
+          </template>
+        </el-table-column>
+        <!-- 时间 -->
+        <el-table-column 
+          label="时间" width="330px">
+          <template slot-scope="scope">
+            {{ formatter(getRowData(scope.row, 'startdate'),"yyyy-MM-dd hh:mm:ss") }} - {{ formatter(getRowData(scope.row, 'enddate'),"yyyy-MM-dd hh:mm:ss") }}
+          </template>
+        </el-table-column>
+        <!-- 标注数据集 tag-->
+        <el-table-column  
+          label="标签" align="center">
+          <template slot-scope="scope">
+            <tags :icons="filterTags(getRowData(scope.row, 'dataseTags'), 'noTrip')" :hasClear="false"/>
+          </template>
+        </el-table-column>
+        <!-- 数据集地址 -->
+        <!-- <el-table-column label="数据集地址" show-overflow-tooltip width="120px">
+          <template slot-scope="scope">
+            {{getRowData(scope.row, 'datasetPrefix')}}
+          </template>
+        </el-table-column> -->
+        <el-table-column width="80px" label="作业状态" >
+          <template slot-scope="scope">
+           {{ getRowData(scope.row, 'operatingStatus') }}
+          </template>
+        </el-table-column>
+        <!-- 状态 -->
+        <el-table-column width="80px" label="任务状态" >
+          <template slot-scope="scope">
+          {{getRowData(scope.row, 'status')}}
+          </template>
+        </el-table-column>
+        <!-- 帧数 -->
+        <el-table-column width="80px" label="帧数" >
+          <template slot-scope="scope">
+          {{getRowData(scope.row, 'framenum')}}
+          </template>
+        </el-table-column>
+        <!-- 框数 -->
+        <!-- <el-table-column width="80px" label="框数" >
+          <template slot-scope="scope">
+          {{getRowData(scope.row, 'labelcount')}}
+          </template>
+        </el-table-column> -->
+        <!-- 操作列 -->
+        <el-table-column
+            prop="name"
+          label="操作"
+          width="50">
+          <template slot-scope="scope">
+            <el-dropdown @command="(val) => handleCommand(val, scope.row)">
+              <span class="el-dropdown-link">
+                <el-button type="text" size="small" icon="el-icon-more"></el-button>
+              </span>
+              <el-dropdown-menu slot="dropdown">
+                <el-dropdown-item  command="开始" icon="el-icon-more"
+                  v-show="!is_admin && showDropdownMenu(scope.row, '开始') && isAppointor(scope.row)">开始任务</el-dropdown-item>
+                <el-dropdown-item  command="完成" icon="el-icon-more"
+                  v-show="!is_admin && showDropdownMenu(scope.row, '完成') && isAppointor(scope.row)">提交任务</el-dropdown-item>
+                <el-dropdown-item  command="跳过" icon="el-icon-more"
+                  v-show="!is_admin && showDropdownMenu(scope.row, '跳过') && isAppointor(scope.row)">跳过任务</el-dropdown-item>
+                <el-dropdown-item  command="打回" icon="el-icon-more"
+                  v-show="!is_admin && showDropdownMenu(scope.row, '打回') && isAppointor(scope.row)">驳回任务</el-dropdown-item>
+                <el-dropdown-item  command="重新分配" icon="el-icon-more"
+                  v-show="!is_admin && is_owner && getRowData(scope.row, 'operatingStatus') === '待开始'">重新分配</el-dropdown-item>
+                <el-dropdown-item  command="查看详情" icon="el-icon-more"
+                  v-show="showDropdownMenu(scope.row, '查看详情')">查看详情</el-dropdown-item>
+              </el-dropdown-menu>
+            </el-dropdown>
+          </template>
+        </el-table-column>
       </el-table>
-    </el-dialog>
+      <div class="paging">
+        <el-pagination
+          @size-change="handleSizeChange"
+          @current-change="handleCurrentChange"
+          :current-page.sync="currentPage"
+          :page-size="10"
+          layout="prev, pager, next, jumper"
+          :total="total">
+        </el-pagination>
+      </div>
+      <!-- 详细信息 -->
+      <el-dialog title="详细信息" :visible.sync="showDetailsDialog">
+        <el-descriptions title="数据集信息" v-show="is_owner">
+          <el-descriptions-item label="数据集名称">
+            {{getRowData(currentRow, 'datasetName')}}
+          </el-descriptions-item>
+          <el-descriptions-item label="数据集标签">
+            <tags :icons="filterTags(getRowData(currentRow, 'dataseTags'), 'noTrip')" :hasClear="false"/>
+          </el-descriptions-item>
+      </el-descriptions>
+        <el-descriptions title="任务信息" v-show="is_owner">
+            <el-descriptions-item 
+              v-for="item in DetailsDialogDataHeader" 
+              :key="item.key"
+              :label="item.value">
+              {{ getTimeDate(DetailsDialogData[item.key], item.value) }}
+            </el-descriptions-item>
+            <el-descriptions-item label="帧数">
+              {{getRowData(currentRow, 'framenum')}}
+            </el-descriptions-item>
+            <el-descriptions-item 
+              v-for="(val,key,index) in accuracyData" 
+              :key="key+index"
+              :label="key">
+              {{ val }}
+            </el-descriptions-item>
+        </el-descriptions>
+        <div class="errot-title">comments错误信息</div>
+        <el-table border
+          height="250"
+          :data="DetailsDialogComments" 
+          style="width: 100%;overflow: auto;" 
+          class="show-detail-table">
+          <el-table-column v-for="item in DetailsDialogCommentsHeader" :prop="item.key" :key="item.key" :label="item.value">
+            <template slot-scope="scope">
+              {{ getTimeDate(scope.row[item.key], item.value) }}
+            </template>
+          </el-table-column>
+        </el-table>
+      </el-dialog>
+    </div>
+    <div v-else class="chart-area">
+      <el-row :gutter="12">
+        <el-col :span="3" v-for="(value,keyName) in cardArray" :key="keyName" style="margin-bottom: 20px;">
+          <el-card shadow="always" :body-style="{ 'text-align':'center' }">
+            <div class="card-name">{{ keyName }}</div>
+            <div class="card-value">{{ value }}</div>
+          </el-card>
+        </el-col>
+      </el-row>
+      <div class="chart-item" >
+        <insightpage :allData="allData1"/>
+      </div>
+    </div>
+    <reassignTaskVue :reassignTaskProps="reassignTaskProps" @getList="getList" v-if="reassignTaskProps.dialogVisible" />
   </div>
 </template>
 <script>
-import { func_label_task_transition, func_list_label_task } from '@/api/stepList'
+import { 
+  func_label_task_transition, 
+  func_list_label_task, 
+  func_label_task_transition_get, 
+  func_collect_data,
+} from '@/api/stepList'
 import tags from '@/components/tags/tags.vue'
 import jsCookie from 'js-cookie'
+import insightpage from '@/components/d3BaseChartFilter/insightpage.vue'
+import reassignTaskVue from './reassignTask.vue'
+import tagsVue from '@/components/tags/tags.vue'
+import filterTagsVue from '@/components/tags/filterTags.vue'
 
 export default {
   components:{
-    tags
+    tags,
+    insightpage,
+    reassignTaskVue,
+    tagsVue,
+    filterTagsVue
   },
   props:{
     search:Object,
-    iconsall:Array,
+    // iconsall:Array,
   },
   data(){
     return{
+      pickerOptions: {
+          shortcuts: [{
+            text: '最近一周',
+            onClick(picker) {
+              const end = new Date();
+              const start = new Date();
+              start.setTime(start.getTime() - 3600 * 1000 * 24 * 7);
+              picker.$emit('pick', [start, end]);
+            }
+          }, {
+            text: '最近一个月',
+            onClick(picker) {
+              const end = new Date();
+              const start = new Date();
+              start.setTime(start.getTime() - 3600 * 1000 * 24 * 30);
+              picker.$emit('pick', [start, end]);
+            }
+          }, {
+            text: '最近三个月',
+            onClick(picker) {
+              const end = new Date();
+              const start = new Date();
+              start.setTime(start.getTime() - 3600 * 1000 * 24 * 90);
+              picker.$emit('pick', [start, end]);
+            }
+          }]
+      },
+      searchForm:{
+        input:'',
+        icons:[],
+        status: '',
+        time: []
+      },
+      // iconsall:[],
+      showFilterContent:false,
+      oneClearTag:{},
       subSteps: [],
       subStep: '',
       activeIndex: '',
@@ -141,8 +308,44 @@ export default {
         'limit': 10,
       },
       showDetailsDialog: false,
-      DetailsDialogData: [],
-      tableHead: []
+      DetailsDialogData: {},
+      DetailsDialogDataHeader: [],
+      DetailsDialogComments: [],
+      DetailsDialogCommentsHeader: [],
+      // tableHead: [],
+      skipSubStep: '',
+      chartStepName: '任务统计',
+      cardArray: {},
+      allData1: {
+        data: [],
+        activeContent: {
+          policyName: 'stack',
+          index: 1,
+          x: 'x',
+          y: 'y',
+          z: 'z'
+        },
+        initHeight: 280,
+        initWidth: 0,
+        initTitle: '按步骤统计任务个数',
+        needTitle: true,
+      },
+      is_owner: false,
+      is_admin: false,
+      reassignTaskProps:{
+        dialogVisible:false
+      },
+      group_member:[],
+      taskStatus: ["进行中","待再次开始","待开始","已驳回","已完成","已跳过"],
+      status_count: [],
+      currentRow: {},
+      _user_id: '',
+      removeWorkoffData: {
+        "remove_workoff": false, 
+        "on_working_time": "09:00",
+        "off_working_time": "18:00"
+      },
+      accuracyData: {}
     }
   },
   watch:{
@@ -163,48 +366,161 @@ export default {
         this.getList()
       },
       deep: true
-    }
+    },
+    searchForm: {
+      handler(newVal){
+        this.getList(this.activeIndex)
+      },
+      deep: true
+    },
+  },
+  mounted(){
+    this.chartItemWidth = this.$refs.chartAreaItem.offsetWidth - 24 * 4
+    this.allData1.initWidth = this.chartItemWidth
+    window.addEventListener('message', this.handleMessage);
+    this.skipSubStep = this.getUrlKey('chart')
+    // 步骤
+    this.getSteps()
+    //图表
+    this.getChartData()
   },
   created(){
-    this.getSteps()
-    window.addEventListener('message', this.handleMessage);
   },
   methods: {
+    getStatusLabel(name, count) {
+      return `${name}（${count}）`
+    },
+    bagCellClick(row, column, cell, event) {
+      if (column.label === "bag名") {
+        // 发送qt消息，仅复制路径
+        window.parent.postMessage({
+            cmd: "请求QT",
+            result: {
+              row,
+              type: '复制路径'
+            }
+          }, '*');
+      }
+    },
+    getBagName(name) {
+      const arr = name.split('/')
+      return arr[arr.length - 1]
+    },
+    getChartData() {
+      const baseProjectId = this.$route.params.id
+      const params = {
+          "step.project": baseProjectId,
+          "type": 'step',
+          "fork": 'totalstat'
+
+      }
+      func_collect_data(params).then(data => {
+        //图表数据
+        this.allData1.activeContent.x = 'x'
+        this.allData1.activeContent.y = 'y'
+        this.allData1.activeContent.z = 'z'
+        // this.allData1.data = data.char_list
+        let sortList = data.char_list
+        const zArr = Array.from(new Set(data.char_list.map(it => it.z)))
+        const stepArr = this.subSteps
+        stepArr.forEach(item => {
+          zArr.forEach(it => {
+            const data = sortList.find(val => val.z === it && val.x === item.assignment_name)
+            if (!data) {
+              sortList.push({
+                x: item.assignment_name,
+                y: 0,
+                z: it
+              })
+            }
+          })
+        })
+        //按小步骤排序
+        this.allData1.data = sortList.sort(function(a, b){
+          return stepArr.map(s => s.assignment_name).indexOf(a.x) < stepArr.map(s => s.assignment_name).indexOf(b.x) ? -1 : 1;
+        });
+        //卡片数据
+        this.cardArray = Object.keys(data)
+          .filter((key) => key !== 'char_list')
+          .reduce((obj, key) => {
+            return Object.assign(obj, {
+              [key]: data[key]
+            });
+          }, {});
+        }).catch(_ => {
+          console.log(_)
+        })
+    },
+    setAllTags(tags){
+      this.iconsall = tags
+    },
+    setShowFilterContent(bool){
+      this.showFilterContent = bool
+    },
+    clearTag(item){
+      this.oneClearTag = {}
+      this.oneClearTag = item
+    },
+    reFilter(){
+      this.searchForm.icons = []
+    },
+    addScript(){
+
+      const h = this.$createElement;
+      contactMessageBox(h, (err) => console.log(err))
+    },
+    getUrlKey: function (name) {
+        return decodeURIComponent((new RegExp('[?|&]' + name + '=' + '([^&;]+?)(&|#|;|$)').exec(location.href) || [, ""])[1].replace(/\+/g, '%20')) || null
+    },
     getRowData(row, type) {
       const data = row.attributes ? row.attributes : {}
-      if (type === 'taskname') {
+      const currentData = data['current']
+      if (type === 'taskname' || type === 'status') {
         return data[type]
       } else if (type === 'startdate' || type === 'enddate') {
-        return data['current']['collection'][type]
-      } else if (type === 'datasetName') {
-        return data['current']['dataset']['name']
+        return currentData ? currentData['collection'][type] : ''
       } else if (type === 'datasetPrefix') {
-        return data['current']['dataset']['prefix']
+        return currentData ? currentData['dataset']['prefix'] : ''
+      } else if (type === 'datasetName') {
+        return currentData ? currentData['dataset']['origindataset']['name'] : ''
       } else if (type === 'dataseTags') {
-        return data['current']['dataset']['tags']
-      } else if (type === 'status' || type === 'cat') {
-        return data['current'][type]
+        return currentData ? currentData['dataset']['tags'] : ''
+      } else if (type === 'framenum') {
+        return currentData ? currentData['dataset']['framenum'] : ''
+      } else if (type === 'cat') {
+        return currentData ? currentData[type] : ''
+      } else if (type === 'operatingStatus') {
+        return currentData ? currentData['status'] : ''
       } else if (type === 'assignment') {
-        return data['current']['collection'][type]
+        return currentData ? currentData['collection'][type] : ''
+      } else if (type === 'labelcount') {
+        if (!currentData) return '--'
+        return currentData['collection']['params']['data'] ? currentData['collection']['params']['data']['labelcount'] : '--'
       }
+    },
+    isAppointor(row) {
+      const data = row.attributes ? row.attributes : {}
+      const userId = data['current'] ? data['current']['operator'] : ''
+      return this._user_id === userId
     },
     showDropdownMenu(row, type) {
       const data = row.attributes ? row.attributes : {}
+      if (!data['current']) return;
       const cat = data['current']['cat']
       const status = data['current']['status']
       const statusLimit = {
-        '待开始': ['开始', '跳过', '打回'],
-        '待再次开始': ['开始'],
-        '进行中': ['完成', '跳过', '打回'],
-        '已完成': [],
-        '已跳过': [],
-        '已驳回': []
+        '待开始': ['开始', '跳过','查看详情'],
+        '待再次开始': ['开始', '查看详情'],
+        '进行中': ['完成', '跳过', '打回','查看详情'],
+        '已完成': ['查看详情'],
+        '已跳过': ['查看详情'],
+        '已驳回': ['查看详情'],
       }
       const catLimit = {
-        '挑选': ['完成', '开始', '跳过'],
-        '标注': ['开始', '完成', '跳过'],
-        '质检': ['完成', '开始', '打回'],
-        '验收': ['完成', '开始', '打回'],
+        '挑选': ['完成', '开始', '跳过', '查看详情'],
+        '标注': ['开始', '完成', '跳过', '查看详情'],
+        '质检': ['完成', '开始', '打回', '查看详情'],
+        '验收': ['完成', '开始', '打回', '查看详情'],
       }
       const statusShow = statusLimit[status] ? statusLimit[status].includes(type) : false
       const catShow = catLimit[cat] ? catLimit[cat].includes(type) : false
@@ -212,44 +528,39 @@ export default {
     },
     async getSteps() {
       const baseProjectId = this.$route.params.id
-      // 获取flowId
-      const flowData = await this.$api['findAll']('flows', {'filter[project]': baseProjectId})
-      const flowId = flowData.data[0] ? flowData.data[0]['id'] : ''
-      // 获取step name
-      flowId && this.$api['findAll']('executions', {
-        'sort': '-startdate',
-        'page[limit]': 1,
-        'filter[flow]': flowId
-      }).then(res=>{
-        const data = res.data[0]
-        if (data) {
-          // 获取任务列表
-          this.getTasks(data)
-        }
+      func_list_label_task({'filter[project]': baseProjectId, 'page[limit]': 1}).then(res=>{
+        this.getTasks(res.data)
+      }).catch(err=>{
+        console.log(err)
       })
     },
     getTasks(data) {
-      const [ firstItem ] = Object.values(data.parameters)
-      const [subSteps] = firstItem.params
-      if (subSteps) {
-        this.subSteps = JSON.parse(subSteps.value)
-        this.activeIndex = this.subSteps[0].sub_step_name
+      this.subSteps = data.map(it => it.attributes)
+      if (this.skipSubStep || !this.subSteps[0]) {
+        // 跳到图表步骤
+        this.activeIndex = this.chartStepName
+        this.getChartData()
+
+      } else {
+        this.activeIndex = this.subSteps[0].assignment_name
         if (this.activeIndex) {
           this.getList(this.activeIndex)
         }
       }
     },
     handleSelect(key, keyPath) {
-        console.log(key, keyPath);
-        this.activeIndex = key
+      this.activeIndex = key
+      if (this.activeIndex === this.chartStepName) {
+        this.getChartData()
+      } else {
         this.getList(this.activeIndex)
+      }
     },
     //数组差异检测
     arraysEqual(array1, array2) {
       return array1.length === array2.length && array1.every((value, index) => value === array2[index]);
     },
     toggleSelection(rows) {
-      console.log(rows);
       if (rows) {
         rows.forEach(row => {
           this.$refs.multipleTable.toggleRowSelection(row);
@@ -258,10 +569,30 @@ export default {
         this.$refs.multipleTable.clearSelection();
       }
     },
-   
+    getTimeDate(value, key) {
+      if (key.indexOf('时间') > -1) {
+        return this.timeFormatYMD(value)
+      }
+      return value
+    },
+    timeFormatYMD(timestamp){
+      // 创建一个新的Date对象，传入时间戳
+      var date = new Date(timestamp * 1000);
+      // 获取年、月、日、时、分、秒
+      var year = date.getFullYear();
+      var month = ("0" + (date.getMonth() + 1)).slice(-2);
+      var day = ("0" + date.getDate()).slice(-2);
+      var hour = ("0" + date.getHours()).slice(-2);
+      var minute = ("0" + date.getMinutes()).slice(-2);
+      var second = ("0" + date.getSeconds()).slice(-2);
+
+      // 拼接成所需格式
+      var formattedDate = year + "-" + month + "-" + day + " " + hour + ":" + minute + ":" + second;
+      return formattedDate
+    },
     formatter(thistime, fmt) {
       if (!thistime) return '--'
-      const isUTC = thistime.indexOf('Z') > -1 ? 'UTC' : ''
+      const isUTC = thistime.indexOf ? (thistime.indexOf('Z') > -1 ? 'UTC' : '') : ''
       let $this = new Date(thistime)
       let o = {
         'M+': $this[`get${isUTC}Month`]() + 1,
@@ -282,20 +613,23 @@ export default {
       }
       return fmt
     },
-    filterTags(tags){
-      // console.log(this.iconsall.length,tags,'filterTags');
+    filterTags(tags, showType){
       if (tags ==undefined) {
         return []
       }
       let tagsArr = []
       let iconsall = this.iconsall;
       for(let i=0;i<tags.length;i++){
-
         for(let j=0;j<iconsall.length;j++){
           if(iconsall[j].id == tags[i]){
             tagsArr.push(iconsall[j])
           }
         }
+      }
+      if (showType === 'trip') {
+        tagsArr = tagsArr.filter(it => it.category === "trip")
+      } else if (showType === 'noTrip') {
+        tagsArr = tagsArr.filter(it => it.category !== "trip")
       }
       return tagsArr;
     },
@@ -306,16 +640,33 @@ export default {
         'filter[project]': this.$route.params.id,
         'filter[current.name]': task_type
       }
+      if (this.searchForm.input) params['filter[current.dataset.origindataset.name]'] = this.searchForm.input
+      if (this.searchForm.icons && this.searchForm.icons.length > 0) {
+        params['filter[current.dataset.tags]'] = this.searchForm.icons.map(it => it.id).toString()
+      }
+      if (this.searchForm.status) params['filter[current.status]'] = this.searchForm.status
+      if (this.searchForm.time && this.searchForm.time.length > 0) {
+        params['filter[startdate]'] = new Date(this.searchForm.time[0]).getTime() / 1000
+        params['filter[enddate]'] = new Date(this.searchForm.time[1]).getTime() / 1000
+      }
       func_list_label_task(params) 
       .then(res=>{
         this.total = res.meta.count
+        
+        this.subSteps.forEach(it => {
+          if (it.assignment_name === task_type) it.count = res.meta.count
+        })
         this.subStep = task_type
         this.tableData = [...res.data]
+        this.is_owner = res.meta.is_owner //是否为管理人员(admin+组长)
+        this.is_admin = jsCookie.get('account').includes('admin') //临时方案，等后端修改权限
+        this.group_member = res.meta.group_member
+        this.status_count = res.meta.status_count
+        this._user_id = res.meta._user_id
       }).catch(err=>{
         console.log(err)
       })
     },
-
     handleSizeChange(val) {
       this.params.limit = val
       this.getList(this.activeIndex)
@@ -330,6 +681,7 @@ export default {
       cmd === '请求QT回调' && this.submitTask(data)
     },
     submitTask(data) {
+      if (data.type === '开始') return;
       this.getOpt(data.row, data.type, data.qtData)
     },
     getOpt(row, type, qtData) {
@@ -340,38 +692,110 @@ export default {
         "action": type,
         "params": null
       }
-      if (type === '完成' || type === '打回')  paramsData.params = qtData
+      if (type === '完成' || type === '打回')  {
+        paramsData.params = qtData
+        paramsData = {...paramsData, ...this.removeWorkoffData}
+      }
+      if (type === '跳过') {
+        paramsData = {...paramsData, ...this.removeWorkoffData}
+      }
+      
       func_label_task_transition(paramsData).then(() => {
         this.$message({
           type: 'success',
           message: '操作成功'
         });
         this.getList(this.activeIndex)
-      }).catch(_ => {
+        // 开始任务需要调用qt
+        if (type === '开始') {
+          window.parent.postMessage({
+            cmd: "请求QT",
+            result: {
+              row,
+              type
+            }
+          }, '*');
+        }
+      }).catch(err => {
+        const {errors: [{detail}]} = err
+        const str = detail ? detail : '操作失败'
         this.$message({
           type: 'error',
-          message: '操作失败'
+          message: str
         });
       })
     },
-    handleCommand(command, row) {
-      if (command === '跳过' || command === '开始' || command === '挑选') {
+    getTaskTransition(row, command) {
+      func_label_task_transition_get({
+        assignment_id:row.attributes.current['_id'],
+        action: command,
+      }).then((data) => {
+        const target_path = data.data.target_path
+        if (target_path) {
+          window.parent.postMessage({
+            cmd: "请求QT",
+            result: {
+              row,
+              type: command,
+              targetPath: target_path
+            }
+          }, '*');
+        }
+      }).catch(_ => {
+        this.$message({
+          type: 'error',
+          message: '请求qt操作失败'
+        });
+      })
+    },
+    getAccuracy(data, callback) {
+      const params = {
+          "taskid": data.id,
+          "fork": 'radio'
+      }
+      func_collect_data(params).then(res => {
+        callback(res)
+      })
+    },
+    handleCommandMethod(command, row) {
+      const currentParams = row.attributes.current.collection.params
+      if (command === '跳过' || command === '开始') {
         this.getOpt(row, command)
       } else if (command === '打回' || command === '完成') {
-        window.parent.postMessage({
-          cmd: "请求QT",
-          result: {
-            row,
-            type: command
-          }
-        }, '*');
+        this.getTaskTransition(row, command)
       } else if (command === '查看详情') {
         this.showDetailsDialog = true
-        this.DetailsDialogData = row.attributes.current.collection.params.data
-        if (this.DetailsDialogData[0]) {
-          this.tableHead = Object.keys(this.DetailsDialogData[0])
-        }
+        this.currentRow = row
+        this.DetailsDialogData = currentParams.data ? currentParams.data : {}
+        this.DetailsDialogDataHeader = currentParams.data_header ? currentParams.data_header : []
+        // this.DetailsDialogData.framenum = this.getRowData(row, 'framenum')
+        // this.DetailsDialogDataHeader.push({key: "framenum", value: "帧数"})
+        this.DetailsDialogComments = row.attributes.current.collection.params.comments
+        this.DetailsDialogCommentsHeader = row.attributes.current.collection.params.comments_header
+        this.getAccuracy(row, (res) => {
+          this.accuracyData = res
+        })
+      } else if(command === '重新分配'){
+        this.reassignTaskProps.dialogVisible = true
+        this.reassignTaskProps.row = row
+        this.reassignTaskProps.activeIndex = this.activeIndex
+        this.reassignTaskProps.group_member = this.group_member
       }
+    },
+    async handleCommand(command, row) {
+      // 完成、驳回、跳过任务时增加是否剔除非工作时段
+      if (command === '跳过' || command === '完成' || command === '打回') {
+        // await this.$confirm('是否剔除非工作时段?', '', {
+        //   confirmButtonText: '是',
+        //   cancelButtonText: '否',
+        // }).then(() => {
+        //   this.removeWorkoffData['remove_workoff'] = true
+        // }).catch(() => {
+        //   this.removeWorkoffData['remove_workoff'] = false
+        // });
+        this.removeWorkoffData['remove_workoff'] = true
+      } 
+      this.handleCommandMethod(command, row)
     },
   },
 }
@@ -380,9 +804,13 @@ export default {
 <style lang="scss">
 .script_table{
   height: 100%;
-  padding-top: 15px;
+  // padding-top: 15px;
+  .cell-cursor {
+    cursor: pointer;
+  }
+  
   .el-table__header-wrapper{
-    display: none;
+    // display: none;
   }
   .show-detail-table {
     .el-table__header-wrapper{
@@ -414,6 +842,18 @@ export default {
     flex: none;
     order: 0;
     flex-grow: 0;
+  }
+
+  .chart-area {
+    margin-top: 20px;
+  }
+
+  .errot-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #303133;
+    margin-bottom: 10px;
+    margin-top: 20px;
   }
 }
 

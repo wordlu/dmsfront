@@ -26,7 +26,7 @@
           <div class="vertical"></div>
         </div>
         <div class="search-input">
-          <el-select v-model="search.groups" clearable filterable size="small" placeholder="搜索用户组">
+          <el-select v-model="search.groups" @clear="clearUserGroup" clearable filterable size="small" placeholder="搜索用户组">
             <el-option
               v-for="item in treesOptions"
               :key="item.id"
@@ -56,36 +56,34 @@ export default {
     return{
       treesOptions:[],
       dataFromZTREE:{},
-
       pickerOptions: {
-          shortcuts: [{
-            text: '最近一周',
-            onClick(picker) {
-              const end = new Date();
-              const start = new Date();
-              start.setTime(start.getTime() - 3600 * 1000 * 24 * 7);
-              picker.$emit('pick', [start, end]);
-            }
-          }, {
-            text: '最近一个月',
-            onClick(picker) {
-              const end = new Date();
-              const start = new Date();
-              start.setTime(start.getTime() - 3600 * 1000 * 24 * 30);
-              picker.$emit('pick', [start, end]);
-            }
-          }, {
-            text: '最近三个月',
-            onClick(picker) {
-              const end = new Date();
-              const start = new Date();
-              start.setTime(start.getTime() - 3600 * 1000 * 24 * 90);
-              picker.$emit('pick', [start, end]);
-            }
-          }]
-        },
-        value2: '',
-      // activeIndex: 'single',
+        shortcuts: [{
+          text: '最近一周',
+          onClick(picker) {
+            const end = new Date();
+            const start = new Date();
+            start.setTime(start.getTime() - 3600 * 1000 * 24 * 7);
+            picker.$emit('pick', [start, end]);
+          }
+        }, {
+          text: '最近一个月',
+          onClick(picker) {
+            const end = new Date();
+            const start = new Date();
+            start.setTime(start.getTime() - 3600 * 1000 * 24 * 30);
+            picker.$emit('pick', [start, end]);
+          }
+        }, {
+          text: '最近三个月',
+          onClick(picker) {
+            const end = new Date();
+            const start = new Date();
+            start.setTime(start.getTime() - 3600 * 1000 * 24 * 90);
+            picker.$emit('pick', [start, end]);
+          }
+        }]
+      },
+      value2: '',
       search:{
         name:'',
         tenant:'',
@@ -105,7 +103,11 @@ export default {
     this.getgroups1()
   },
   methods:{
+    clearUserGroup() {
+      this.dataFromZTREE = {} 
+    },
     reData(){
+      this.search.groups = ''
       this.getgroups1()
     },
     getgroups1(){
@@ -130,7 +132,6 @@ export default {
       this.search.icons = []
     },
     addScript(){
-
       const h = this.$createElement;
       contactMessageBox(h, (err) => console.log(err))
     },

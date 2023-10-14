@@ -153,6 +153,7 @@ const mutations = {
 
 const actions = {
   // 生成路由
+  // @wodelu: TODO
   generateRoutes({ commit }, asyncRoutes) {
     return new Promise(resolve => {
       console.log('generateRoutes 1')
