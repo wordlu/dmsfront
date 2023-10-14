@@ -228,6 +228,10 @@ export default {
         }
 
         this.projects = JSON.parse(JSON.stringify(this.func_reviewers_info.projects));
+        this.projects = this.projects.filter(item => item.level == 1);
+        console.log(this.projects,'this.projects');
+        // 过滤
+
       }
       this.projects.unshift({projectkey: "全部",projectlead: ""})
       this.searchs.projects = "全部"
@@ -272,7 +276,7 @@ export default {
           return item == Cookies.get("account");
         })
         if(arr.length > 0){
-          this.departments = []
+          // this.departments = []
           return true
         }else{
           return false

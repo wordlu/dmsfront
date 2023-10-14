@@ -96,7 +96,7 @@
                 <template slot-scope="scope">
                   <el-select v-model="scope.row.secprojectname" :disabled="!hassecprojectname(scope.row.projectkey)" placeholder="请选择项目" v-if="scope.row.type == 'add'" size="mini">
                     <el-option
-                      v-for="item in secprojectList"
+                      v-for="item in secprojectList.filter((item)=>{return ((item.status !== '已关闭')&&(item.status !== '暂停')&&(item.level ==2))})"
                       :key="item.name"
                       :label="item.name"
                       :value="item.name">
@@ -454,7 +454,7 @@ export default {
     },
     filterProjects(){
       let arr = this.func_reviewers_info.projects.filter((item)=>{
-        return item.status !== '已关闭'&&item.status !== '暂停'
+        return ((item.status !== '已关闭')&&(item.status !== '暂停')&&(item.level ==1))
       })
       return arr;
     },
