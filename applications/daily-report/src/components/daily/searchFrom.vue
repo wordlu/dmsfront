@@ -4,12 +4,24 @@
       <div>
         <span class="from-item">
           <b>项目：</b>
-          <el-select v-model="searchs.projects" filterable placeholder="请选择" size="mini">
+          <el-select v-model="searchs.projects" filterable placeholder="请选择" size="mini" @change="projectsChange">
             <el-option
               v-for="item in projects"
               :key="item.projectkey"
               :label="item.name"
               :value="item.projectkey">
+            </el-option>
+          </el-select>
+        </span>
+        <span class="from-item"  v-if="searchs.projects =='售前项目'">
+          <b>售前项目：</b>
+          <el-select v-model="projects2pre" filterable placeholder="请选择" size="mini" clearable>
+            <el-option
+              v-for="item in projects2"
+              :key="item.projectkey"
+              :label="item.name"
+              :value="item.projectkey"
+              >
             </el-option>
           </el-select>
         </span>
@@ -168,6 +180,7 @@ export default {
         account:"",
         projects:""
       },
+      projects2pre:'',
       searchs_bak:{
         date:[],
         department:"",
@@ -177,6 +190,7 @@ export default {
       departments:[],
       accounts:[],
       projects:[],
+      projects2:[],
       members:[]
     }
   },
@@ -228,6 +242,8 @@ export default {
         }
 
         this.projects = JSON.parse(JSON.stringify(this.func_reviewers_info.projects));
+        this.projects2 = this.projects.filter(item => item.level == 2);
+
         this.projects = this.projects.filter(item => item.level == 1);
         console.log(this.projects,'this.projects');
         // 过滤
@@ -240,6 +256,11 @@ export default {
     })
   },
   methods:{
+    projectsChange(val){
+      if (val =='售前项目') {
+
+      }
+    },
     changeDepartments(){
       this.members = JSON.parse(JSON.stringify(this.func_reviewers_info.departments[this.searchs.department].members))
       this.members.unshift('全部')
@@ -267,7 +288,13 @@ export default {
       document.cookie = name + '=' + encodeURIComponent(value) + expires + '; path=/';
     },
     searchList(){
-      this.$emit('setSearchInfo',JSON.parse(JSON.stringify(this.searchs)))
+
+      let data = JSON.parse(JSON.stringify(this.searchs));
+      if (this.searchs.projects =='售前项目'&&this.projects2pre) {
+        data.projects = [this.searchs.projects,this.projects2pre]
+      }
+
+      this.$emit('setSearchInfo',JSON.parse(JSON.stringify(data)))
     },
     //是否售前
     isSecDepartments(){
