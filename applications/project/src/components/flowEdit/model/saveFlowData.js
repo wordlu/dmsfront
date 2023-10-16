@@ -16,7 +16,7 @@ function saveNodes(data){
       nodes.push({
         id:data[i].id,
         taskname:data[i].name?data[i].name:nodeType,
-        script:data[i].script?data[i].script:null,
+        script:nodeType == 'task'?data[i].script:null,
         category:nodeType,
         sourcePosition:nodeType == 'input'?'position_right':null,
         targetPosition:nodeType == 'output'?'position_left':null,

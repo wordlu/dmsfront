@@ -18,7 +18,7 @@ const getScript = () =>{
 }
 
 const getApplications = () =>{
-  proxy.$api['findAll']('applications', {}).then(res=>{
+  proxy.$api['findAll']('applications', { project: jsCookie.get('projectId') }).then(res=>{
     for(let i=0;i<res.data.length;i++){
       outputData.value.push(res.data[i])
     }
