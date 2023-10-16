@@ -1,34 +1,27 @@
 <script setup>
 // vue-flow
-import { VueFlow, useVueFlow , MarkerType , Position } from '@vue-flow/core'
-import { Background } from '@vue-flow/background'
-import { Controls } from '@vue-flow/controls'
-import { MiniMap } from '@vue-flow/minimap'
-import menuBar from './menu/menu.vue'
-import './lib/flow.css'
-import { func_flow_adapter , func_flow_save } from '@/api/flow'
-import { saveFlowData } from './model/saveFlowData'
-import { ElMessage } from 'element-plus'
+import { VueFlow, useVueFlow , MarkerType , Position } from '@vue-flow/core';
+import { Background } from '@vue-flow/background';
+import { Controls } from '@vue-flow/controls';
+import { MiniMap } from '@vue-flow/minimap';
+import './lib/flow.css';
+import { func_flow_adapter , func_flow_save } from '@/api/flow';
+import { saveFlowData } from './model/saveFlowData';
+import { ElMessage } from 'element-plus';
 
 // customNodes
-import taskNode from './customNodes/script.vue'
-import inputNode from './customNodes/input.vue'
-import outputNode from './customNodes/output.vue'
-import CustomConnectionLine from './customNodes/CustomConnectionLine.vue'
-import ToolbarNode from './customNodes/ToolbarNode.vue'
+import taskNode from './customNodes/script.vue';
+import inputNode from './customNodes/input.vue';
+import outputNode from './customNodes/output.vue';
+import CustomConnectionLine from './customNodes/CustomConnectionLine.vue';
+import nodeToolBar from './nodeToolBar/tool.vue';
 
-import { ref } from 'vue'
-import jsCookie from 'js-cookie'
+import { ref } from 'vue';
+import jsCookie from 'js-cookie';
 
-const emit = defineEmits(["setClickNode"])
+const emit = defineEmits(["setClickNode"]);
 
-const { addEdges , onConnect } = useVueFlow()
-
-const openMenu = ref({
-  open:false,
-  offsetX:0,
-  offsetY:0
-})
+const { addEdges , onConnect } = useVueFlow();
 
 const LineType = {
   marker_type_arrow:MarkerType.Arrow,
@@ -38,12 +31,15 @@ const LineType = {
 
 const elements = ref([]);
 
-const loading = ref(false)
+const loading = ref(false);
 
+const clickNode = ref(null);
 
 function nodeClick({connectedEdges,event,node}) {
+  isShow.value = true
+  clickNode.value = node
   emit("setClickNode",{},node)
-}
+};
 
 // 开始连接
 function onConnectStart({ nodeId, handleType }) {
@@ -70,11 +66,6 @@ function onConnects(params) {
 
 function contextClick({connectedEdges,event,node}){
   const { x , y } = node.position;
-  openMenu.value.offsetX = x;
-  openMenu.value.offsetY = y;
-  setTimeout(()=>{
-    openMenu.value.open = true;
-  },200)
 }
 
 // 获取初始 flow 数据并渲染
@@ -94,15 +85,18 @@ function getFlowAdapter(){
         data[i].data.pattern = '/'+data[i].pattern;
         data[i].data.title = data[i].title;
         data[i].data.point = data[i].point;
+        data[i].data.name = data[i].name;
       }
       if(data[i].type == 'input'){
         if(!data[i].data){
           data[i].data = {};
         }
         data[i].type = 'inputCustom';
+        data[i].data.name = data[i].name;
       }
       if(data[i].type == 'output'){
         data[i].type = 'outputCustom';
+        data[i].data.name = data[i].name;
       }
       if(data[i].hasOwnProperty('sourcePosition')){
         data[i].sourcePosition = LineType[data[i].sourcePosition];
@@ -125,7 +119,6 @@ function getFlowAdapter(){
         data[i].id = `${data[i].source}-${data[i].target}`;
       }else{
         data[i].data.toolbarPosition = Position.Right
-        console.log(data[i],'data[i]')
       }
       if(data[i].hasOwnProperty('markerEnd')){
         data[i].markerEnd = LineType[data[i].markerEnd];
@@ -161,6 +154,20 @@ function saveData(){
   })
 }
 
+function deleteNode(id){
+  for(let i=0;i<elements.value.length;i++){
+    if(elements.value[i].id == id){
+      elements.value.splice(i,1)
+    }
+  }
+  isShow.value = false
+}
+
+const isShow = ref(false)
+function panetClick(e){
+  isShow.value = false
+}
+
 </script>
 <template>
   <div id="flowEdit-component" v-loading="loading">
@@ -174,6 +181,7 @@ function saveData(){
       :default-viewport="{ zoom: 1 }"
       :min-zoom="0.2"
       :max-zoom="4"
+      @pane-click="panetClick"
       @node-click="nodeClick"
       @node-context-menu="contextClick"
       @connect="onConnects"
@@ -200,7 +208,7 @@ function saveData(){
       <!-- 输入节点 -->
       <template #node-inputCustom="{ data , sourcePosition  }">
         <div class="node-text">
-          {{ data.text }}
+          {{ data.name }}
         </div>
         <inputNode :sourcePosition="sourcePosition" :data="data" />
       </template>
@@ -208,24 +216,21 @@ function saveData(){
       <!-- 输出节点 -->
       <template #node-outputCustom="{ data , sourcePosition }">
         <div class="node-text">
-          {{ data.text }}
+          {{ data.name }}
         </div>
         <outputNode :sourcePosition="sourcePosition" :data="data"/>
       </template>
 
+      <!-- 自定义连接线 -->
       <template #connection-line="{ sourceX, sourceY, targetX, targetY }">
         <CustomConnectionLine :source-x="sourceX" :source-y="sourceY" :target-x="targetX" :target-y="targetY" />
       </template>
 
-      <template #node-toolbar="nodeProps">
-        {{ nodeProps }}
-        <ToolbarNode :data="nodeProps.data" :label="nodeProps.label" />
-      </template>
+      <nodeToolBar :clickNode="clickNode" :elements="elements" @deleteNode="deleteNode" v-show="isShow" />
 
       <MiniMap />
 
       <Controls />
-      <menuBar :openMenu="openMenu" v-if="openMenu.open" />
     </VueFlow>
   </div>
 </template>

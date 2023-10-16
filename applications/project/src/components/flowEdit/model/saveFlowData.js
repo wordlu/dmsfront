@@ -10,7 +10,6 @@ const enums = {
 
 function saveNodes(data){
   let nodes = []
-  console.log(data,'data[i]')
   for(let i=0;i<data.length;i++){
     if(data[i].type !== ''){
       let nodeType = setType(data[i].type)
@@ -30,7 +29,6 @@ function saveNodes(data){
       })
     }
   }
-  console.log(nodes,'nodes')
   return nodes;
 }
 

@@ -23,14 +23,12 @@ function onDragOver(event) {
 onConnect((params) => addEdges(params))
 
 async function onDrop(event) {
-  console.log(JSON.parse(event.dataTransfer?.getData('application/vueflow')),'123456')
   const { nodeType , nodeText , data } = JSON.parse(event.dataTransfer?.getData('application/vueflow'))
   const { left, top } = vueFlowRef.value.getBoundingClientRect()
   const position = project({
     x: event.clientX - left,
     y: event.clientY - top,
   })
-  
   const nodeInfo = await createNode(nodeType,nodeText,id,position,data,proxy.$api)
   const newNode = {
     id: getId(nodeInfo),

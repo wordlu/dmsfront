@@ -8,11 +8,11 @@
     :before-close="handleClose">
       <div style="padding: 0 15px 30px 15px;">
         <el-form :model="ruleForm" :rules="rules" ref="ruleForm" size="mini" label-width="100px" class="demo-ruleForm">
-          <el-form-item label="算法中文名称" prop="name">
-            <el-input  v-model.trim="ruleForm.name"></el-input>
+          <el-form-item label="算法中文名称" prop="title">
+            <el-input v-model.trim="ruleForm.title"></el-input>
           </el-form-item>
-          <el-form-item label="算法英文名称" prop="title">
-            <el-input v-model="ruleForm.title"></el-input>
+          <el-form-item label="算法英文名称" prop="name">
+            <el-input v-model="ruleForm.name"></el-input>
           </el-form-item>
           <el-form-item label="算法tag标" prop="tags">
             <tags 

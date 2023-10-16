@@ -17,7 +17,23 @@ const getScript = () =>{
   })
 }
 
+const getApplications = () =>{
+  proxy.$api['findAll']('applications', {}).then(res=>{
+    for(let i=0;i<res.data.length;i++){
+      outputData.value.push(res.data[i])
+    }
+  })
+}
+
+const inputData = ref({
+  name:'input',
+  title:'输入'
+})
+
+const outputData = ref([])
+
 getScript()
+getApplications()
 </script>
 <template>
   <div id="flowEdit-toolbar">
@@ -33,11 +49,12 @@ getScript()
     <div class="demo-collapse">
       <el-collapse v-model="activeNames" @change="handleChange">
         <el-collapse-item title="输入" name="1">
-          <nodeBox :type="'input'" :text="'input'" />
+          <nodeBox :type="'input'" :text="'input'" :data="inputData" />
         </el-collapse-item>
-        <el-collapse-item title="输出" name="2">
-          <nodeBox :type="'output'" :text="'KPI'" />
-          <nodeBox :type="'output'" :text="'Scene'" />
+        <el-collapse-item title="输出" name="2">  
+          <nodeBox v-for="(item,index) in outputData" :key="index" :type="'output'" :text="item.name" :data="item" />
+          <!-- <nodeBox :type="'output'" :text="'KPI'" />
+          <nodeBox :type="'output'" :text="'Scene'" /> -->
         </el-collapse-item>
         <el-collapse-item title="算法" name="3">
           <nodeBox v-for="(item,index) in scripts" :key="index" :type="'task'" :text="item.title" :data="item" />

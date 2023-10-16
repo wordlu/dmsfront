@@ -51,15 +51,15 @@ export function createNode(nodeType,nodeName,id,position,data,api){
     api['addItem']('nodes',node).then(res=>{
       // 获取node id
       node.id = res._jv.id;
-      node.title = node.taskname?node.taskname:node.category
+      node.title = node.taskname?node.taskname:node.category;
       node.index = id;
-      node.script =res.script
-      node.point = res.point
-      node.data = node.params
-      node.name = res.name
+      node.script = res.script;
+      node.point = res.point;
+      node.data = node.params;
+      node.name = res.name;
       // 赋值 flow
       flowData[id] = node;
-      resolve(node)
+      resolve(node);
     }).then(err=>{
       rejecet(undefined)
     })

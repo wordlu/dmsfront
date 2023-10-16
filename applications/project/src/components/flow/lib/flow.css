@@ -65,7 +65,7 @@
   border-radius: 50%;
 }
 
-.vue-flow__node-task>div:not(.vue-flow__handle,.flowScript-task){
+.vue-flow__node-task>div:not(.vue-flow__handle,.flowScript-task,.node-text){
   display: none;
 }
 

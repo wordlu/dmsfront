@@ -6,7 +6,6 @@ import { ref } from 'vue'
 const props =  defineProps(['data', 'label'])
 const data = ref(props.data)
 
-console.log(data,'data')
 </script>
 
 <template>
