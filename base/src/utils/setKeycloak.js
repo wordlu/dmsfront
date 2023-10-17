@@ -3,10 +3,16 @@ let keycloakInfo = {
   login:"",
   logout:"",
   // client:location.host.split('.')[0],
+
   // client_name:'cexun',
   // client_id: '6aacd8288b2a4761bfff76107d418f6f',
+
   client_name:'label',
   client_id: '6aacd8288b2a4761bfff76107d418f6flabel',
+
+  // client_name:'label_base',
+  // client_id: '6aacd8288b2a4761bfff76107d418f6f',
+
   login_redirect_uri:`${window.location.origin}/SystemSelection`,
   logout_redirect_uri:`${location.protocol}//${location.host.split('.')[0]}.${location.host.substring(location.host.indexOf('.')+1)}`
 };
