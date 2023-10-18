@@ -643,7 +643,8 @@ const actions = {
           }
           return pageRouter;
         }
-        if(client.client_name == 'daily-report'){
+        if (keycloakInfo.client_name =='dailyReport') {
+        // if(client.client_name == 'daily-report'){
           // accessRoutes[0].redirect = accessRoutes[0].children[2].path
           // accessRoutes[0].children[2].meta.affix = true
           accessRoutes.push(
