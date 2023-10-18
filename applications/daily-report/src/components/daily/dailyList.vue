@@ -1157,6 +1157,14 @@ export default {
       return s;
     },
     dateFormat(fmt, date) {
+      if (date){
+        const dateTimePart = date.substring(0, 10);
+        return dateTimePart
+      }
+
+
+
+
       let ret="";
       date = new Date(date);
       const opt = {
