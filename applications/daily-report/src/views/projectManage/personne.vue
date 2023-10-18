@@ -348,6 +348,13 @@ export default {
       this.getList(this.searchInfo);
     },
     addPersonne(){
+      this.$message({
+        showClose: true,
+        duration:0,
+        message: '请联系管理员进行添加,后期开发,请联系管理员张天阳tianyang.zhang@liangdao.ai'
+      })
+
+      return
       this.addPersonneProps.dialogVisible = true;
     },
     dateFormat(fmt, date) {
