@@ -1,4 +1,4 @@
-import { login, counters } from '@/api/user'
+import { ssoLogin, login, counters ,fetchComponentsAction} from '@/api/user'
 import { getToken } from '@/utils/auth'
 import router, { resetRouter } from '@/router'
 import Cookies from 'js-cookie'
@@ -17,6 +17,9 @@ import Layout3 from '@/layouts/layout3'
 import i18n from '@/lang'
 import Vue from 'vue'
 import { error } from 'jquery';
+import keycloakInfo from '@/utils/setKeycloak'
+
+
 
 const state = {
   token: getToken(),
@@ -275,24 +278,39 @@ const actions = {
   login({ commit }, params) {
     let { account , password , department , systemId } = params
     return new Promise((resolve, reject) => {
-      login({ account: account,password:password,department:department
+      ssoLogin({
+        // account: account,
+        // password:password,
+        // department:department
+        client_id: keycloakInfo.client_name,
+        username: account,
+        password: password
       }).then(response => {
+        console.log(response,'denglu1');
         const data = response
         const options = {
           domain: ".10.86.14.200.nip.io",
           path: "/",
         }
-        Cookies.set('account', data.account, options)
-        Cookies.set('Token', data.token, options)
+        //标注需要
+        // Cookies.set('account', data.account, options)
+        // Cookies.set('Token', data.token, options)
+        // Cookies.set('roles', data.role_ids.join(','), options)
+        const currentRoles = data.auth_info.resource_access[keycloakInfo.client_name].roles.toString()
+
+        Cookies.set('roles', currentRoles, options)
+        Cookies.set('account', data.auth_info.preferred_username, options)
+        Cookies.set('Token', 'Bearer '+data.access_token, options) //日报SSO
         Cookies.set('refresh_token', data.refresh_token, options)
         Cookies.set('systemId', systemId, options)
-        Cookies.set('roles', data.role_ids.join(','), options)
-        
-        Cookies.set('account', data.account)
-        Cookies.set('Token', data.token)
+
+        Cookies.set('account', data.auth_info.preferred_username)
+        Cookies.set('Token', 'Bearer '+data.access_token) //日报SSO
         Cookies.set('refresh_token', data.refresh_token)
         Cookies.set('systemId', systemId)
-        Cookies.set('roles', data.role_ids.join(','))
+        Cookies.set('roles', currentRoles)
+
+
         resolve(data)
       }).catch(error => {
         reject(error)
@@ -303,25 +321,41 @@ const actions = {
   ssrlogin({ commit }, params) {
     let { code , redirect_uri , systemId } = params
     return new Promise((resolve, reject) => {
-      login({ code: code,redirect_uri:redirect_uri }).then(response => {
+      ssoLogin({
+        code: code,
+        redirect_uri:redirect_uri,
+        client_id: keycloakInfo.client_name
+      }).then(response => {
+        console.log(response,'denglu1ssrlogin');
+        const data = response
         const options = {
           domain: ".10.86.14.200.nip.io",
           path: "/",
         }
-        const data = response
-        Cookies.set('Token',data.token,options)
-        Cookies.set('refresh_token',data.refresh_token,options)
-        Cookies.set('systemId',systemId,options)
-        Cookies.set('account',data.account,options)
-        Cookies.set('roles',data.role_ids.join(','),options)
+        console.log("wodelu: ssologin")
 
-        Cookies.set('Token',data.token)
-        Cookies.set('refresh_token',data.refresh_token)
-        Cookies.set('systemId',systemId)
-        Cookies.set('account',data.account)
-        Cookies.set('roles',data.role_ids.join(','))
+        //标注需要
+        // Cookies.set('account', data.account, options)
+        // Cookies.set('Token', data.token, options)
+        // Cookies.set('roles', data.role_ids.join(','), options)
+
+        const currentRoles = data.auth_info.resource_access[keycloakInfo.client_name].roles.toString()
+        Cookies.set('roles', currentRoles, options)
+        Cookies.set('account', data.auth_info.preferred_username, options)
+        Cookies.set('Token', 'Bearer '+data.access_token, options)//日报sso
+        Cookies.set('refresh_token', data.refresh_token, options)
+        Cookies.set('systemId', systemId, options)
+
+        Cookies.set('account', data.auth_info.preferred_username)
+        Cookies.set('Token', 'Bearer '+data.access_token)//日报sso
+        Cookies.set('refresh_token', data.refresh_token)
+        Cookies.set('systemId', systemId)
+
+        Cookies.set('roles', currentRoles)
+
         resolve(data)
       }).catch(error => {
+        console.log("wodelu:login")
         reject(error)
       })
     })
@@ -364,7 +398,11 @@ const actions = {
   // 重置登录状态
   resetToken({ commit },refresh_token) {
     return new Promise((resolve, reject) => {
-      login({ refresh_token: refresh_token }).then(response => {
+      ssoLogin({
+        client_id: keycloakInfo.client_name,
+        refresh_token: refresh_token
+      }).then(response => {
+        console.log("wodelu:refresh_token")
         const data = response
         //获取权限信息存入本地
         localStorage.setItem('roles',JSON.stringify({roles:data.functions}))
@@ -376,22 +414,23 @@ const actions = {
         Cookies.set('name',data.name,options)
         Cookies.set('creater_id',data.creater_id,options)
         //获取token
-        Cookies.set('Token', data.token,options)
+        Cookies.set('Token', 'Bearer '+data.access_token,options) //日报sso
         Cookies.set('update_time',data.update_time,options)
         Cookies.set('refresh_token', data.refresh_token,options)
 
         Cookies.set('name',data.name)
         Cookies.set('creater_id',data.creater_id)
         //获取token
-        Cookies.set('Token', data.token)
+        Cookies.set('Token', 'Bearer '+data.access_token) //日报sso
         Cookies.set('update_time',data.update_time)
         Cookies.set('refresh_token', data.refresh_token)
         //同步到全局变量
         commit('SET_ROLES', JSON.parse(roles))
-        commit('SET_TOKEN', data.token)
+        commit('SET_TOKEN', data.access_token)
         location.reload()
         resolve(JSON.parse())
       }).catch(error => {
+
         reject(error)
       })
     })
@@ -419,6 +458,7 @@ const actions = {
   },
   //获取前端配置
   getConfigure({ commit, dispatch }){
+    console.log('getConfigure','配置顺序');
     return new Promise(async (resolve,reject) => {
       axios('/front_end_configure/').then(res=>{
         commit('SET_WEB_CONFIGURE', res.data)
@@ -435,8 +475,21 @@ const actions = {
   },
   //获取前端配置
   getConfigure_sql({ commit, dispatch },systemId){
+    console.log('getConfigure_sql','配置顺序');
+    // 获取action 权限
     return new Promise(async (resolve,reject) => {
-      $systemApi['findConfig']('client',systemId,['micro_frontend_conf'],Cookies.get('roles')).then(async res=>{
+      const cookie_name = Cookies.get('roles') ? Cookies.get('roles') : ''
+      // $systemApi['findConfig']('client',systemId,['micro_frontend_conf'],cookie_name).then(async res=>{
+
+      $systemApi['findSSOConfig']('client',systemId,['micro_frontend_conf'],cookie_name,keycloakInfo.client_name).then(async res=>{
+        console.log(res,'$systemApi-indSSOConfig');
+        console.log('getConfigure_sql','配置顺序');
+        const data = {
+          LDProject: encodeURI(keycloakInfo.client_name)
+        }
+        const actionRes = await fetchComponentsAction(data)
+        let frontendArray = actionRes.frontend
+        //
         const client = res.client;
         const accessRoutes = [];
         const micro_app = res.client.micro_app;
@@ -511,16 +564,33 @@ const actions = {
           }
           return activeRule;
         }
+
+
         function setMicroRouter(menu){
           let router = []
+
           for(let i=0;i<menu.length;i++){
             if(menu[i].page.length > 0){
+              //  日报系统过滤
+              if (keycloakInfo.client_name =='dailyReport') {
+                 // 菜单设置过滤
+                if (!frontendArray.includes(menu[i].menu_policy)  ) {
+                  console.log('判断menu不存在',menu[i].menu_policy);
+                  continue;
+                }else{
+                  console.log('判断menu存在',menu[i].menu_policy);
+                }
+              }
+              // 日报过滤结束
+
+
               let tmp ={
                 path:`/${menu[i].menu_code}`,
                 meta: {
                   title: menu[i].menu_code,
                   icon: menu[i].menu_code,
-                  cat:menu[i].cat
+                  cat: menu[i].cat,
+                  policy: menu[i].menu_policy
                 },
                 name:menu[i].menu_code,
                 children:setPage(menu[i].page,menu[i].menu_code,menu[i].cat)
@@ -539,6 +609,7 @@ const actions = {
             delete tmp.children[i].component;
           }
           if(tmp.meta.cat == 'menu'){
+
             state.menuList.push(tmp)
           }
           accessRoutes.push(tmp)
@@ -546,6 +617,18 @@ const actions = {
         function setPage(pages,menu_code,cat){
           let pageRouter = []
           for(let i=0;i<pages.length;i++){
+            //  日报系统过滤
+            if (keycloakInfo.client_name =='dailyReport') {
+              // 菜单设置过滤
+              if (!frontendArray.includes(pages[i].page_policy)  ) {
+                console.log('判断page无权限',pages[i].page_policy);
+                continue;
+              }else{
+                console.log('判断page有权限',pages[i].page_policy);
+              }
+            }
+           // 日报过滤结束
+
             pageRouter.push(
               {
                 path:`/${menu_code}${pages[i].route}`,
@@ -560,7 +643,6 @@ const actions = {
           }
           return pageRouter;
         }
-
         if(client.client_name == 'daily-report'){
           // accessRoutes[0].redirect = accessRoutes[0].children[2].path
           // accessRoutes[0].children[2].meta.affix = true
@@ -613,7 +695,7 @@ const actions = {
         Cookies.remove('refresh_token',options)
         Cookies.remove('systemId',options)
         Cookies.remove('roles',options)
-        
+
         Cookies.remove('Token')
         Cookies.remove('refresh_token')
         Cookies.remove('systemId')
@@ -623,6 +705,7 @@ const actions = {
     })
   },
   getCommandInfo({ commit, dispatch }){
+    console.log('getCommandInfo','配置顺序');
     return new Promise(async (resolve,reject) => {
       $systemApi.getComponent('component',{client_id:Cookies.get('systemId')}).then(res=>{
         commit('SET_COMMUNICATIONINFO',res.data)
@@ -633,6 +716,7 @@ const actions = {
     })
   },
   setMicroApps({ commit, dispatch },setApps){
+    console.log('setMicroApps','配置顺序');
     return new Promise(async resolve => {
 
     })

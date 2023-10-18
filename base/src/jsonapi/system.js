@@ -2,6 +2,7 @@ import store from '@/store'
 import { errors } from './error'
 import { setQuery } from './lib'
 import ResultModel from './ResultModel'
+import {fetchComponentsAction} from '@/api/user'
 
 class system extends ResultModel{
   constructor(props){
@@ -25,6 +26,7 @@ class system extends ResultModel{
     })
 	}
   // 获取前端配置
+  // @wodelu: TODO
   async findConfig(module,id,Related,roles){
     return new Promise(async (resolve,rejecet)=>{
       let option = Related?'system/get':`system/get`
@@ -36,6 +38,34 @@ class system extends ResultModel{
       }
       await store.dispatch(option,Related?`${module}/${id}${RelatedUrl}?role_ids=${roles}`:`${module}/${id}?role_ids=${roles}`)
       .then(res=>{
+        resolve(res._jv.json.data)
+      }).catch(error=>{
+        errors(error)
+      })
+    })
+	}
+
+  // @wodelu: TODO 获取sso前端配置
+  async findSSOConfig(module,id,Related,roles,client_name){
+    console.log(module,id,Related,roles)
+    // client 6aacd8288b2a4761bfff76107d418f6flabel ['micro_frontend_conf'] general
+    return new Promise(async (resolve,rejecet)=>{
+      let option = Related?'ssoSystem/get':`ssoSystem/get`
+      let RelatedUrl="";
+      if(Related){
+        for(let i=0;i<Related.length;i++){
+          RelatedUrl+=`/${Related[i]}`
+        }
+      }
+      await store.dispatch(option,Related?`${module}/${id}${RelatedUrl}?roles=${roles}&client=${client_name}`:`${module}/${id}?roles=${roles}&client=${client_name}`)
+      //
+
+
+      .then(res=>{
+
+
+
+
         resolve(res._jv.json.data)
       }).catch(error=>{
         errors(error)

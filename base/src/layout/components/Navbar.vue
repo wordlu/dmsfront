@@ -3,7 +3,7 @@
     <hamburger id="hamburger-container" :is-active="sidebar.opened" class="hamburger-container" @toggleClick="toggleSideBar" />
     <breadcrumb id="breadcrumb-container" class="breadcrumb-container" />
     <div class="right-menu">
-      <template v-if="device!=='mobile' && $keycloak.client !== 'daily-report'">
+      <template v-if="device!=='mobile' && $keycloak.client_name !== 'daily-report'">
         <search id="header-search" class="right-menu-item" />
         <screenfull id="screenfull" class="right-menu-item hover-effect" />
         <lang-select class="right-menu-item hover-effect" />
@@ -119,6 +119,11 @@ export default {
       }else{
         this.$router.push({path:'/login'})
       }
+      if (window.location.href.includes("http://localhost")) {
+        location.reload();
+      }else{
+      }
+
     }
   }
 }
