@@ -296,11 +296,8 @@ const actions = {
           domain: ".10.86.14.200.nip.io",
           path: "/",
         }
-        //标注需要
-        // Cookies.set('account', data.account, options)
-        // Cookies.set('Token', data.token, options)
-        // Cookies.set('roles', data.role_ids.join(','), options)
         const currentRoles = data.auth_info.resource_access[keycloakInfo.client_name].roles.toString()
+        //标注需要
         Cookies.set('roles', currentRoles, options)
         Cookies.set('account', data.auth_info.preferred_username, options)
         Cookies.set('Token', data.access_token, options)
@@ -335,14 +332,8 @@ const actions = {
           domain: ".10.86.14.200.nip.io",
           path: "/",
         }
-        console.log("wodelu: ssologin")
-
-        //标注需要
-        // Cookies.set('account', data.account, options)
-        // Cookies.set('Token', data.token, options)
-        // Cookies.set('roles', data.role_ids.join(','), options)
-
         const currentRoles = data.auth_info.resource_access[keycloakInfo.client_name].roles.toString()
+        //标注需要
         Cookies.set('roles', currentRoles, options)
         Cookies.set('account', data.auth_info.preferred_username, options)
         Cookies.set('Token', data.access_token, options)
