@@ -222,6 +222,11 @@ export default {
                   message:'账户名或密码错误',
                   type: 'warning'
                 });
+              }else if(err.error_message == "Forbidden"){
+                this.$message({
+                  message:'无权限进入此系统',
+                  type: 'warning'
+                });
               }else{
                 this.$message({
                   message:'登录失败',
