@@ -317,7 +317,6 @@ const actions = {
       })
     })
   },
-  // 用户登录
   ssrlogin({ commit }, params) {
     let { code , redirect_uri , systemId } = params
     return new Promise((resolve, reject) => {
@@ -458,7 +457,6 @@ const actions = {
   },
   //获取前端配置
   getConfigure({ commit, dispatch }){
-    console.log('getConfigure','配置顺序');
     return new Promise(async (resolve,reject) => {
       axios('/front_end_configure/').then(res=>{
         commit('SET_WEB_CONFIGURE', res.data)
@@ -475,7 +473,6 @@ const actions = {
   },
   //获取前端配置
   getConfigure_sql({ commit, dispatch },systemId){
-    console.log('getConfigure_sql','配置顺序');
     // 获取action 权限
     return new Promise(async (resolve,reject) => {
       const cookie_name = Cookies.get('roles') ? Cookies.get('roles') : ''
@@ -483,7 +480,6 @@ const actions = {
 
       $systemApi['findSSOConfig']('client',systemId,['micro_frontend_conf'],cookie_name,keycloakInfo.client_name).then(async res=>{
         console.log(res,'$systemApi-indSSOConfig');
-        console.log('getConfigure_sql','配置顺序');
         const data = {
           LDProject: encodeURI(keycloakInfo.client_name)
         }
@@ -706,7 +702,6 @@ const actions = {
     })
   },
   getCommandInfo({ commit, dispatch }){
-    console.log('getCommandInfo','配置顺序');
     return new Promise(async (resolve,reject) => {
       $systemApi.getComponent('component',{client_id:Cookies.get('systemId')}).then(res=>{
         commit('SET_COMMUNICATIONINFO',res.data)
@@ -717,7 +712,6 @@ const actions = {
     })
   },
   setMicroApps({ commit, dispatch },setApps){
-    console.log('setMicroApps','配置顺序');
     return new Promise(async resolve => {
 
     })
