@@ -49,39 +49,46 @@ service.interceptors.response.use(
 
 
     if(error == 'Error: Request failed with status code 401'){
+
+      // 直接退出
+      store.dispatch('operation/logout').then(() => {
+        location.reload()
+        resetTokenExpire = 0
+      })
+
       if(Cookies.get('refresh_token')){
-        if(resetTokenExpire == 0){
-          await store.dispatch('operation/resetToken',Cookies.get('refresh_token')).then((res) => {
-            console.log('重新登录了')
-            location.reload()
-          }).catch(err=>{
-            MessageBox.alert('登录过期请重新登录', '登录过期', {
-              confirmButtonText: '确定',
-              callback: action => {
-                store.dispatch('operation/logout').then(() => {
-                  location.reload()
-                  resetTokenExpire = 0
-                })
-              }
-            });
-            if(process.env.NODE_ENV !== "development"){
-              location.href = keycloakInfo.logout
-            }
-          });
-        }else{
-          MessageBox.alert('登录过期请重新登录', '登录过期', {
-            confirmButtonText: '确定',
-            callback: action => {
-              store.dispatch('operation/logout').then(() => {
-                location.reload()
-                resetTokenExpire = 0
-              })
-            }
-          });
-          if(process.env.NODE_ENV !== "development"){
-            location.href = keycloakInfo.logout
-          }
-        }
+        // if(resetTokenExpire == 0){
+        //   await store.dispatch('operation/resetToken',Cookies.get('refresh_token')).then((res) => {
+        //     console.log('重新登录了')
+        //     location.reload()
+        //   }).catch(err=>{
+        //     MessageBox.alert('登录过期请重新登录', '登录过期', {
+        //       confirmButtonText: '确定',
+        //       callback: action => {
+        //         store.dispatch('operation/logout').then(() => {
+        //           location.reload()
+        //           resetTokenExpire = 0
+        //         })
+        //       }
+        //     });
+        //     if(process.env.NODE_ENV !== "development"){
+        //       location.href = keycloakInfo.logout
+        //     }
+        //   });
+        // }else{
+        //   MessageBox.alert('登录过期请重新登录', '登录过期', {
+        //     confirmButtonText: '确定',
+        //     callback: action => {
+        //       store.dispatch('operation/logout').then(() => {
+        //         location.reload()
+        //         resetTokenExpire = 0
+        //       })
+        //     }
+        //   });
+        //   if(process.env.NODE_ENV !== "development"){
+        //     location.href = keycloakInfo.logout
+        //   }
+        // }
       }else{
         MessageBox.alert('登录过期请重新登录', '登录过期', {
           confirmButtonText: '确定',
