@@ -20,6 +20,17 @@ export function ssoLogin(data) {
   })
 }
 
+//action
+export function fetchComponentsAction(query) {
+  return request({
+    url: 'http://sso.10.86.14.200.nip.io/api/access-policy/action',
+    method: 'get',
+    headers: {
+      'Ld-Project': query.LDProject
+    }
+  })
+}
+
 //校验过期重置token
 export function ResetToken(data) {
   return request({

@@ -13,7 +13,8 @@
             </el-option>
           </el-select>
         </span>
-        <span class="from-item"  v-if="searchs.projects =='售前项目'">
+        <!-- 隐藏售前项目搜索 -->
+        <span class="from-item"  v-if="false&&searchs.projects =='售前项目'">
           <b>售前项目：</b>
           <el-select v-model="projects2pre" filterable placeholder="请选择" size="mini" clearable>
             <el-option

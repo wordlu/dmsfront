@@ -28,7 +28,7 @@ const Utils = class {
       withCredentials: true, // send cookies when cross-domain requests
       timeout: 5000 // request timeout
     })
-    
+
     JsonApiService.interceptors.request.use( config => {
       let token = Cookies.get('Token');
       //set token and language

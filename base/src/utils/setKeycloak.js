@@ -12,6 +12,9 @@ let keycloakInfo = {
 
   // client_name:'label_base',
   // client_id: '6aacd8288b2a4761bfff76107d418f6f',
+  //日报sso修改
+  // client_name:'dailyReport',
+  // client_id: 'd497fb4299284157aba7c72e230351c1',
 
   client_name: window.server.client_name,
   client_id: window.server.client_id,

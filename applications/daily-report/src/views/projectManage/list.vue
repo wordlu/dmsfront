@@ -19,7 +19,7 @@
         </span>
         <span class="from-item">
           <b>部门：</b>
-          <el-select v-model="searchs.department" filterable placeholder="请选择部门" size="mini"  :disabled="!isVp" >
+          <el-select v-model="searchs.department" filterable placeholder="请选择部门" size="mini"  :disabled="!isVp"  :clearable="this.func_reviewers_info.user_department.department =='rdvp'">
             <el-option
               v-for="item in departments"
               :key="item"

@@ -2,6 +2,7 @@ import store from '@/store'
 import { errors } from './error'
 import { setQuery } from './lib'
 import ResultModel from './ResultModel'
+import {fetchComponentsAction} from '@/api/user'
 
 class system extends ResultModel{
   constructor(props){

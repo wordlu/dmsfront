@@ -279,18 +279,43 @@ export default {
       })
     },
     updatePassWord(row){
+      this.$message({
+        showClose: true,
+        duration:0,
+        message: '请联系管理员进行操作,后期开发,请联系管理员张天阳tianyang.zhang@liangdao.ai'
+      })
+
+      return
       this.updatePassWordProps.row = row
       this.updatePassWordProps.dialogVisible = true
     },
     updateFile(){
+      this.$message({
+        showClose: true,
+        duration:0,
+        message: '请联系管理员进行操作,后期开发,请联系管理员张天阳tianyang.zhang@liangdao.ai'
+      })
+      return
       this.uploadFileProps.dialogVisible = true;
     },
     editPersonne(row){
+      // this.$message({
+      //   showClose: true,
+      //   duration:0,
+      //   message: '请联系管理员进行操作,后期开发,请联系管理员张天阳tianyang.zhang@liangdao.ai'
+      // })
+      // return
       this.addPersonneProps.type = 'edit'
       this.addPersonneProps.row = row
       this.addPersonneProps.dialogVisible = true
     },
     deletePersonne(row){
+      // this.$message({
+      //   showClose: true,
+      //   duration:0,
+      //   message: '请联系管理员进行操作,后期开发,请联系管理员张天阳tianyang.zhang@liangdao.ai'
+      // })
+      // return
       this.$confirm('此操作将永久删除该人员，非组织架构调整请谨慎操作, 是否继续?', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
@@ -348,6 +373,13 @@ export default {
       this.getList(this.searchInfo);
     },
     addPersonne(){
+      this.$message({
+        showClose: true,
+        duration:0,
+        message: '请联系管理员进行操作,后期开发,请联系管理员张天阳tianyang.zhang@liangdao.ai'
+      })
+
+      return
       this.addPersonneProps.dialogVisible = true;
     },
     dateFormat(fmt, date) {

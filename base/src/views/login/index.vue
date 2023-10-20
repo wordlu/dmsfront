@@ -2,7 +2,7 @@
   <div id="Login">
     <!-- <commonVue v-if="$keycloak.client_name !== 'ca' && $keycloak.client_name !== 'cx' && $keycloak.client_name !== 'cexun'"/> -->
     <!-- <dmsVue v-else/> -->
-    
+
     <!-- 本地调试及日报系统使用老版本登录页面 -->
     <commonVue v-if="$keycloak.client_name === 'dailyReport' || window.location.hostname === 'localhost'"/>
     <dmsVue v-else/>

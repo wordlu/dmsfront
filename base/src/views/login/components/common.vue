@@ -12,7 +12,7 @@
       </div>
       <div class="login-from-container">
         <iframe v-if="NODE_ENV !== 'development'" id="loginFrom" :src="$keycloak.login" frameborder="0"></iframe>
-          
+
         <el-form v-else :model="ruleForm" status-icon :rules="rules" ref="ruleForm" label-width="100px" class="demo-ruleForm">
           <el-form-item :label="$t('login.username')" prop="account">
             <el-input type="text" v-model.trim="ruleForm.account" tabindex="1" autocomplete="on" size="small"></el-input>
@@ -107,7 +107,7 @@ export default {
           let _obj=iframeBox.contentWindow || iframeBox.contentDocument;
           if(_obj.location.href){
             self.loading = true
-            
+
             let systemId = keycloakInfo.client_id
             await this.$store.dispatch('operation/ssrlogin', {
               code:_obj.location.href.split('code=')[1],
@@ -222,6 +222,11 @@ export default {
                   message:'账户名或密码错误',
                   type: 'warning'
                 });
+              }else if(err.error_message == "Forbidden"){
+                this.$message({
+                  message:'无权限进入此系统',
+                  type: 'warning'
+                });
               }else{
                 this.$message({
                   message:'登录失败',
@@ -287,13 +292,13 @@ export default {
   position: relative;
   background: rgba($color: rgb(2, 0, 15), $alpha: .8);
   .login-container{
-    width: 440px;
-    height: 370px;
+    width: 460px;
+    height: 470px;
     box-shadow: 0 2px 12px 0 rgba(0,0,0,.3);
     position: absolute;
     left: 50%;
     top: 45%;
-    margin-left: -220px;
+    margin-left: -230px;
     margin-top: -200px;
     .logo-title-container{
       padding: 10px;
@@ -325,7 +330,7 @@ export default {
       position: relative;
       #loginFrom{
         width: 100%;
-        height: 250px;
+        height: 350px;
         overflow: hidden;
       }
       .el-form{
@@ -339,6 +344,6 @@ export default {
       }
     }
   }
-  
+
 }
 </style>
