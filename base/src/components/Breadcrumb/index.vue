@@ -12,10 +12,15 @@
       <el-breadcrumb-item v-for="(item,index) in levelList" :key="item.path">
         <!-- 标注需要 -->
         <!-- <span v-if="item.meta.title !== '首页' ||item.redirect==='noRedirect'||index==levelList.length-1" class="no-redirect"> -->
-        <span v-if="item.redirect==='noRedirect'||index==levelList.length-1" class="no-redirect">
+
+        <!-- @wodelu: TODO -->
+        <span class="no-redirect">
           {{ generateTitle(item.meta.title) }}
         </span>
-        <a v-else @click.prevent="handleLink(item)">{{ generateTitle(item.meta.title) }}</a>
+        <!-- <span v-if="item.redirect === 'noRedirect' || index === levelList.length-1" class="no-redirect">
+          {{ generateTitle(item.meta.title) }}
+        </span>
+        <a v-else @click.prevent="handleLink(item)">{{ generateTitle(item.meta.title) }}</a> -->
       </el-breadcrumb-item>
     </transition-group>
   </el-breadcrumb>
@@ -59,7 +64,7 @@ export default {
           levelList[i].meta.title = jsCookie.get('projectName');
         }
       }
-      this.levelList = levelList;
+      this.levelList = levelList.filter(it => it.meta.title)
     },
     isDashboard(route) {
       const name = route && route.name

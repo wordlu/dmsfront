@@ -65,7 +65,7 @@ module.exports = {
         // target: 'http://ca.dms.ld.10.86.14.200.sslip.io',
 
         // 测讯
-        target: 'http://cx.dms.ld.10.86.14.200.nip.io',
+        target: 'http://cexun.dms.10.86.14.200.nip.io',
         // 测讯 jf
         // target: 'http://cx.dms.ld-jf.10.86.14.200.nip.io',
         

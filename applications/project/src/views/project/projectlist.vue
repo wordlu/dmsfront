@@ -95,18 +95,29 @@ async function getComponentsAction(name) {
 }
 
 async function toProjectInfo(row){ 
+  const frontendArray = await getComponentsAction(row.name)
+  const options = {
+    domain: window.server.domain,
+    path: "/",
+  }
   jsCookie.set('projectName',row.name);
   jsCookie.set('projectId',row.id);
-  const frontendArray = await getComponentsAction(row.name)
   jsCookie.set('frontendArray', frontendArray.toString());
+  jsCookie.set('projectName',row.name, options);
+  jsCookie.set('projectId',row.id, options);
+  jsCookie.set('frontendArray', frontendArray.toString(), options);
+
   proxy.$menuList = proxy.$menuList.filter(it => frontendArray.includes(it.meta.policy))
   if(row.type == 'navMenu'){
     // 左侧菜单
     window.history.pushState(null,'',`${proxy.$menuList[0].path}/${proxy.$menuList[0].children[0].name}`)
-    // window.history.pushState(null,'',`${proxy.$menuList[0].path}/${proxy.$menuList[0].children[0].name}`)
   }else{
     // 顶部导航菜单
-    window.history.pushState(null,'',`/project/projectInfo/${row.id}`)
+    // window.history.pushState(null,'',`/project/projectInfo/${row.id}`)
+    const hostprefix = window.location.hostname === 'localhost' ? '' : row.hostprefix + '.'
+    const url = `${window.location.protocol}//${hostprefix}${window.location.host}/project/projectInfo/${row.id}`
+    console.log(url)
+    window.open(url)
   }
 }
 </script>
