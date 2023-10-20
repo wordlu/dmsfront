@@ -37,9 +37,9 @@ export default {
       console.log(this.defaultActive,'this.defaultActive')
     },
     getAllMenu() {
-      const frontendArray = Cookies.get('frontendArray').split(',')
-      // this.subMenu = this.menuList.map(it => it.children).flat()
-      this.subMenu = this.menuList.filter(it => frontendArray.includes(it.meta.policy)).map(it => it.children).flat()
+      // const frontendArray = Cookies.get('frontendArray').split(',')
+      this.subMenu = this.menuList.map(it => it.children).flat()
+      // this.subMenu = this.menuList.filter(it => frontendArray.includes(it.meta.policy)).map(it => it.children).flat()
     },
     handleOpen(key, keyPath) {
       console.log(key, keyPath);

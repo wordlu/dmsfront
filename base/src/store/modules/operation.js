@@ -595,7 +595,7 @@ const actions = {
           }
           return pageRouter;
         }
-        if(client.client_name == 'daily-report'){
+        if(client.client_name == 'daily-report') {
           accessRoutes.push(
             {
               path: '/',
@@ -605,8 +605,17 @@ const actions = {
               name:'Dashboard'
             }
           )
-        }
-        else{
+        } else if (window.server.project === 'label') {
+          accessRoutes.push(
+            {
+              path: '/',
+              component: layout,
+              redirect: '/project/taskManage',
+              hidden:true,
+              name:'Dashboard'
+            }
+          )
+        } else{
           accessRoutes.push(
             {
               path: '/',
