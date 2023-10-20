@@ -1051,6 +1051,10 @@ export default {
             options.status = {
               batch:searchInfo[key]
             }
+          }else if(key == 'projects'){
+            options.projects = {
+              batch:searchInfo[key]
+            }
           }else{
             options[key] = searchInfo[key]
           }
