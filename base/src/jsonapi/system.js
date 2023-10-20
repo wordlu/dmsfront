@@ -44,11 +44,8 @@ class system extends ResultModel{
       })
     })
 	}
-
-  // @wodelu: TODO 获取sso前端配置
+  // 获取sso前端配置
   async findSSOConfig(module,id,Related,roles,client_name){
-    console.log(module,id,Related,roles)
-    // client 6aacd8288b2a4761bfff76107d418f6flabel ['micro_frontend_conf'] general
     return new Promise(async (resolve,rejecet)=>{
       let option = Related?'ssoSystem/get':`ssoSystem/get`
       let RelatedUrl="";
@@ -58,14 +55,7 @@ class system extends ResultModel{
         }
       }
       await store.dispatch(option,Related?`${module}${RelatedUrl}?roles=${roles}&client=${client_name}`:`${module}/${id}?roles=${roles}&client=${client_name}`)
-      //
-
-
       .then(res=>{
-
-
-
-
         resolve(res._jv.json.data)
       }).catch(error=>{
         errors(error)

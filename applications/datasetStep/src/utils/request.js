@@ -52,7 +52,10 @@ service.interceptors.response.use(
         confirmButtonText: '确定'
       });
     }else{
-      Message.error(res.errorMessage?res.errorMessage:res.error_message)
+      const msg = res.errorMessage?res.errorMessage:res.error_message
+      if (msg) {
+        Message.error(msg)
+      }
     }
 
     if(error == 'Error: Request failed with status code 401'){

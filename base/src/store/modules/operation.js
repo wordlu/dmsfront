@@ -4,12 +4,8 @@ import router, { resetRouter } from '@/router'
 import Cookies from 'js-cookie'
 import axios from 'axios';
 import jsonApiStore from '@/jsonapi/lib/store'
-import $api from '@/jsonapi/api'
-import $dailyReport from '@/jsonapi/dailyReport'
+import { api } from '@/jsonapi/api'
 import $systemApi from '@/jsonapi/system'
-import $dmsApi from '@/jsonapi/dms'
-import $labelCaApi from '@/jsonapi/labelCaDms'
-import $labelApi from '@/jsonapi/labelDms'
 import $pyQt from '@/pyQt/main'
 import Layout1 from '@/layout'
 import Layout2 from '@/layouts/layout2'
@@ -216,6 +212,14 @@ const state = {
       activeRule: [],
       props:{}
     },
+    {
+      // 标注 工效统计
+      name: "ergonomicStatistic",
+      entry: "http://localhost:8093/apps/ergonomicStatistic",
+      container: "#Appmicro",
+      activeRule: [],
+      props:{}
+    },
   ],
   localeData_route_zh:{
     route:{}
@@ -289,15 +293,12 @@ const actions = {
         console.log(response,'denglu1');
         const data = response
         const options = {
+          // domain: ".192.168.2.30.nip.io",
           domain: ".10.86.14.200.nip.io",
           path: "/",
         }
-        //标注需要
-        // Cookies.set('account', data.account, options)
-        // Cookies.set('Token', data.token, options)
-        // Cookies.set('roles', data.role_ids.join(','), options)
         const currentRoles = data.auth_info.resource_access[keycloakInfo.client_name].roles.toString()
-
+        //标注需要
         Cookies.set('roles', currentRoles, options)
         Cookies.set('account', data.auth_info.preferred_username, options)
         Cookies.set('Token', 'Bearer '+data.access_token, options) //日报SSO
@@ -325,20 +326,14 @@ const actions = {
         redirect_uri:redirect_uri,
         client_id: keycloakInfo.client_name
       }).then(response => {
-        console.log(response,'denglu1ssrlogin');
         const data = response
         const options = {
+          // domain: ".192.168.2.30.nip.io",
           domain: ".10.86.14.200.nip.io",
           path: "/",
         }
-        console.log("wodelu: ssologin")
-
-        //标注需要
-        // Cookies.set('account', data.account, options)
-        // Cookies.set('Token', data.token, options)
-        // Cookies.set('roles', data.role_ids.join(','), options)
-
         const currentRoles = data.auth_info.resource_access[keycloakInfo.client_name].roles.toString()
+         //标注需要
         Cookies.set('roles', currentRoles, options)
         Cookies.set('account', data.auth_info.preferred_username, options)
         Cookies.set('Token', 'Bearer '+data.access_token, options)//日报sso
@@ -379,6 +374,7 @@ const actions = {
   logout({ commit, state, dispatch }) {
     return new Promise((resolve, reject) => {
       const options = {
+        // domain: ".192.168.2.30.nip.io",
         domain: ".10.86.14.200.nip.io",
         path: "/",
       }
@@ -397,16 +393,14 @@ const actions = {
   // 重置登录状态
   resetToken({ commit },refresh_token) {
     return new Promise((resolve, reject) => {
-      ssoLogin({
-        client_id: keycloakInfo.client_name,
-        refresh_token: refresh_token
-      }).then(response => {
+      ssoLogin({ refresh_token: refresh_token }).then(response => {
         console.log("wodelu:refresh_token")
         const data = response
         //获取权限信息存入本地
         localStorage.setItem('roles',JSON.stringify({roles:data.functions}))
         const roles= localStorage.getItem('roles')
         const options = {
+          // domain: ".192.168.2.30.nip.io",
           domain: ".10.86.14.200.nip.io",
           path: "/",
         }
@@ -461,6 +455,7 @@ const actions = {
       axios('/front_end_configure/').then(res=>{
         commit('SET_WEB_CONFIGURE', res.data)
         const options = {
+          // domain: ".192.168.2.30.nip.io",
           domain: ".10.86.14.200.nip.io",
           path: "/",
         }
@@ -477,29 +472,26 @@ const actions = {
     return new Promise(async (resolve,reject) => {
       const cookie_name = Cookies.get('roles') ? Cookies.get('roles') : ''
       // $systemApi['findConfig']('client',systemId,['micro_frontend_conf'],cookie_name).then(async res=>{
-
       $systemApi['findSSOConfig']('client',systemId,['micro_frontend_conf'],cookie_name,keycloakInfo.client_name).then(async res=>{
-        console.log(res,'$systemApi-indSSOConfig');
+        // 日报 获取权限
         const data = {
           LDProject: encodeURI(keycloakInfo.client_name)
         }
         const actionRes = await fetchComponentsAction(data)
-        let frontendArray = actionRes.frontend
-        //
+        let frontendArray = actionRes.frontend //日报权限列表
+        //日报 权限结束
+
         const client = res.client;
         const accessRoutes = [];
         const micro_app = res.client.micro_app;
-        let setApps=[]
-        // console.log(micro_app,'micro_app');
-        let special=[]
+        let setApps=[];
+        let special=[];
         let layout;
-
         for(let key in state.Layouts){
           if(key == client.layout[0].layout_name){
-            layout = state.Layouts[key]
+            layout = state.Layouts[key];
           }
         }
-
         for(let i=0;i<micro_app.length;i++){
           let development;
           let isfind = false;
@@ -521,12 +513,10 @@ const actions = {
           setApps[i].activeRule = await setRouterPrefix(micro_app[i].menu);
           setApps[i].props = new Object();
           setApps[i].props.router = await setMicroRouter(micro_app[i].menu,client.layout[0].layout_name);
-
-          setApps[i].props.api = $api;
-          setApps[i].props.dailyReport = $dailyReport;
-          setApps[i].props.dmsApi = $dmsApi;
-          setApps[i].props.labelApi = $labelApi;
-          setApps[i].props.labelCaApi = $labelCaApi;
+          // 动态生成共享api
+          jsonApiStore.prefixs.forEach((item)=>{
+            setApps[i].props[`${item.api}`] = new api({alias:item.alias})
+          })
           setApps[i].props.pyQt = $pyQt;
 
           setApps[i].props.menuList = state.menuList;
@@ -546,7 +536,7 @@ const actions = {
 
         commit('SET_MICROAPP', setApps)
 
-        function setRouterPrefix(menu){
+        async function setRouterPrefix(menu){
           let activeRule = []
           for(let i=0;i<menu.length;i++){
             for(let j=0;j<menu[i].page.length;j++){
@@ -561,8 +551,7 @@ const actions = {
           return activeRule;
         }
 
-
-        function setMicroRouter(menu){
+        async function setMicroRouter(menu){
           let router = []
 
           for(let i=0;i<menu.length;i++){
@@ -599,6 +588,7 @@ const actions = {
           }
           return router;
         }
+
         function setAccessRoutes(tmp){
           tmp.component = layout
           for(let i=0;i<tmp.children.length;i++){
@@ -610,6 +600,7 @@ const actions = {
           }
           accessRoutes.push(tmp)
         }
+
         function setPage(pages,menu_code,cat){
           let pageRouter = []
           for(let i=0;i<pages.length;i++){
@@ -640,9 +631,6 @@ const actions = {
           return pageRouter;
         }
         if (keycloakInfo.client_name =='dailyReport') {
-        // if(client.client_name == 'daily-report'){
-          // accessRoutes[0].redirect = accessRoutes[0].children[2].path
-          // accessRoutes[0].children[2].meta.affix = true
           accessRoutes.push(
             {
               path: '/',
@@ -653,38 +641,24 @@ const actions = {
             }
           )
         }
-        // else if(client.client_name == 'daily-report'){
-        //   accessRoutes[0].redirect = accessRoutes[0].children[2].path
-        //   accessRoutes[0].children[2].meta.affix = true
-        //   accessRoutes.push(
-        //     {
-        //       path: '/',
-        //       component: layout,
-        //       redirect: accessRoutes[0].children[2].path,
-        //       hidden:true,
-        //       name:'Dashboard'
-        //     }
-        //   )
-        // }
         else{
           accessRoutes.push(
             {
               path: '/',
               component: layout,
-              redirect: accessRoutes[0].children[0].path,
+              redirect: accessRoutes[0].children[0].path, //@wodelu: 此处跳转默认页面
               hidden:true,
               name:'Dashboard'
             }
           )
         }
-
+        console.log(accessRoutes,'accessRoutes')
         await i18n.mergeLocaleMessage('zh', state.localeData_route_zh)
         await i18n.mergeLocaleMessage('en', state.localeData_route_en)
-        // console.log(accessRoutes,'accessRoutes')
-        // console.log(state.menuList,'menuList')
         resolve(accessRoutes)
       }).catch((err)=>{
         const options = {
+          // domain: ".192.168.2.30.nip.io",
           domain: ".10.86.14.200.nip.io",
           path: "/",
         }

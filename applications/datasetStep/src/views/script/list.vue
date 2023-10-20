@@ -48,7 +48,8 @@ export default {
       active: 0,
       steplist: [],
       // iframeSrc: 'http://localhost:1025/project/dataSetList/',
-      iframeSrc: 'http://cx.dms.ld-base.10.86.14.200.nip.io/project/dataSetList/',
+      // iframeSrc: 'http://cx.dms.ld-base.10.86.14.200.nip.io/project/dataSetList/',
+      iframeSrc: 'http://cx.dms.ld-base.192.168.2.30.nip.io/project/dataSetList/',
       projectId: '',
       currentStep: {},
       url: '',
@@ -59,11 +60,12 @@ export default {
     this.getSteps()
   },
   mounted(){
-    document.domain='10.86.14.200.nip.io'
+    // document.domain='10.86.14.200.nip.io'
+    document.domain='192.168.2.30.nip.io'
+    
   },
   methods:{
     createTask() {
-      
       const multipleSelection = this.$refs.datasetList.$refs.dataSetTable.multipleSelection
       if (multipleSelection.length < 1) {
         this.$message({
@@ -73,22 +75,24 @@ export default {
         return
       }
       this.createTaskSubmit(multipleSelection)
-      dialogVisible = false
     },
     createTaskSubmit(data) {
       func_create_label_task({ 
         "step_id": this.currentStep.id,
         "owner": jsCookie.get('account'),
-        "input_dataset": data[0].id
+        "input_dataset": data.map(it => it.id)
       }).then(data => {
         this.$message({
           type: 'success',
           message: '创建任务成功'
         });
-      }).catch(_ => {
+        this.dialogVisible = false
+      }).catch(err => {
+        const {errors: [{detail}]} = err
+        const str = detail ? detail : '创建任务失败'
         this.$message({
           type: 'error',
-          message: '创建任务失败'
+          message: str
         });
       })
     },
