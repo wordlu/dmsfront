@@ -98,6 +98,7 @@ async function toProjectInfo(row){
   jsCookie.set('projectName',row.name);
   jsCookie.set('projectId',row.id);
   const frontendArray = await getComponentsAction(row.name)
+  jsCookie.set('frontendArray', frontendArray.toString());
   proxy.$menuList = proxy.$menuList.filter(it => frontendArray.includes(it.meta.policy))
   if(row.type == 'navMenu'){
     // 左侧菜单

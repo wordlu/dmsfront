@@ -19,11 +19,12 @@ const Utils = class {
     return requests;
   }
   request(prefix){
+    const isAbsoluted = prefix.substring(0,4) === 'http'
     const JsonApiService = axios.create({
       headers: {
         'Content-Type':'application/vnd.api+json'
       },
-      baseURL:`/api${prefix}`,
+      baseURL:isAbsoluted ? prefix : `/api${prefix}`,
       withCredentials: true, // send cookies when cross-domain requests
       timeout: 5000 // request timeout
     })

@@ -43,6 +43,24 @@ class system extends ResultModel{
       })
     })
 	}
+  // 获取sso前端配置
+  async findSSOConfig(module,id,Related,roles,client_name){
+    return new Promise(async (resolve,rejecet)=>{
+      let option = Related?'ssoSystem/get':`ssoSystem/get`
+      let RelatedUrl="";
+      if(Related){
+        for(let i=0;i<Related.length;i++){
+          RelatedUrl+=`/${Related[i]}`
+        }
+      }
+      await store.dispatch(option,Related?`${module}${RelatedUrl}?roles=${roles}&client=${client_name}`:`${module}/${id}?roles=${roles}&client=${client_name}`)
+      .then(res=>{
+        resolve(res._jv.json.data)
+      }).catch(error=>{
+        errors(error)
+      })
+    })
+	}
   // 获取对应权限的信息
   async getRolePages(module,ego_roles,update_roles,client_id,Related){
     return new Promise(async (resolve,rejecet)=>{
