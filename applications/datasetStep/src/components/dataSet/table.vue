@@ -24,7 +24,6 @@
         align="center"
         label="类型">
         <template slot-scope="scope">
-          <!-- {{ byteToTB(scope.row.size) }} -->
           {{ formatterType(scope.row.category) }}
         </template>
       </el-table-column>
@@ -35,23 +34,6 @@
           {{ formatter(scope.row.updated,"yyyy-MM-dd hh:mm:ss") }}
         </template>
       </el-table-column>
-      <!-- <el-table-column
-        prop="name"
-        label="操作"
-        width="50">
-        <template slot-scope="scope">
-          <el-dropdown @command="(val) => handleCommand(val, scope.row)">
-            <span class="el-dropdown-link">
-              <el-button @click="handleClick(scope.row)" type="text" size="small" icon="el-icon-more"></el-button>
-            </span>
-            <el-dropdown-menu slot="dropdown">
-              <el-dropdown-item command="数据详情" icon="el-icon-more">数据详情</el-dropdown-item>
-              <el-dropdown-item command="编辑" icon="el-icon-more">编辑</el-dropdown-item>
-              <el-dropdown-item command="删除" icon="el-icon-more">删除</el-dropdown-item>
-            </el-dropdown-menu>
-          </el-dropdown>
-        </template>
-      </el-table-column> -->
     </el-table>
 
     <div class="paging">
@@ -68,6 +50,7 @@
 </template>
 
 <script>
+import { findAllJsonapiDataGet, setFindAllResult } from '@/api/datasetStep'
 import tags from '@/components/tags/tags.vue'
 export default {
   components:{
@@ -78,6 +61,7 @@ export default {
     iconsall:Array,
     projectId:String,
     reList:Number,
+    currentStep: Object
   },
   data(){
     return{
@@ -163,9 +147,10 @@ export default {
       return tagsArr;
     },  
     getList(){
-      this.$api['findAll']('datasets',this.params).then(res=>{
+      const sourceuri = `${this.currentStep.sourceuri}/api/ca_dms/models/datasets`
+      findAllJsonapiDataGet(sourceuri, this.params).then((res) => {
         this.total = res.count
-        this.tableData = res.data
+        this.tableData = setFindAllResult(res).data
       })
     },
     handleSizeChange(val) {

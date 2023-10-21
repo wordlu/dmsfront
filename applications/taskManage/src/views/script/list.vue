@@ -53,8 +53,6 @@ export default {
   },
   mounted(){
     document.domain='10.86.14.200.nip.io'
-    // document.domain='192.168.2.30.nip.io'
-    // document.domain='localhost'
     window.addEventListener('message', this.handleMessage);
     this.iframeWin = this.$refs.iframe.contentWindow;
     this.skipStep = this.getUrlKey('step')

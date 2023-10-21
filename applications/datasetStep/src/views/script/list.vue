@@ -24,7 +24,7 @@
       :visible.sync="dialogVisible"
       width="80%"
       :before-close="handleClose">
-      <datasetList :projectId="projectId" ref="datasetList"/>
+      <datasetList :projectId="projectId" :currentStep="currentStep" ref="datasetList"/>
       <span slot="footer" class="dialog-footer">
         <el-button @click="dialogVisible = false">取 消</el-button>
         <el-button type="primary" @click="createTask">确 定</el-button>
@@ -47,9 +47,7 @@ export default {
       activeName: 'first',
       active: 0,
       steplist: [],
-      // iframeSrc: 'http://localhost:1025/project/dataSetList/',
-      // iframeSrc: 'http://cx.dms.ld-base.10.86.14.200.nip.io/project/dataSetList/',
-      iframeSrc: 'http://cx.dms.ld-base.192.168.2.30.nip.io/project/dataSetList/',
+      iframeSrc: '/project/dataSetList/',
       projectId: '',
       currentStep: {},
       url: '',
@@ -60,9 +58,7 @@ export default {
     this.getSteps()
   },
   mounted(){
-    // document.domain='10.86.14.200.nip.io'
-    document.domain='192.168.2.30.nip.io'
-    
+    document.domain='10.86.14.200.nip.io'
   },
   methods:{
     createTask() {
@@ -101,14 +97,14 @@ export default {
       this.projectId = data['res-id']
       this.getUrl(data)
     },
-    getUrl(data) {
+    getUrl(data, urlParam) {
       this.currentStep = data
-      this.url = this.iframeSrc + this.projectId
+      this.url = data.sourceuri + this.iframeSrc + this.projectId
+      if (urlParam) this.url = this.url + urlParam
     },
     getSteps() {
       this.$labelApi['findAll']('steps', {
-        "include":"hierarchies",
-        'filter[project]': jsCookie.get('projectId')
+        "include":"hierarchies"
       })
       .then(res=>{
         this.steplist = res.data
