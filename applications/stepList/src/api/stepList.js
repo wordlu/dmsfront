@@ -77,9 +77,9 @@ export function func_label_task_transition_get(params){
 }
 
 // 图表统计
-export function func_collect_data(params){
+export function func_collect_data(path, params){
   return request({
-    url: `/api/func_collect_data`,
+    url: path,
     method: 'GET',
     params
   })
