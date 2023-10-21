@@ -87,7 +87,7 @@
       <div class="chart-area" v-if="stepForm.typeRadio === 'chart'">
         <div class="task-area">
           <div class="chart-card rate-card" >
-            <div class="card-name">任务合格率</div>
+            <div class="card-name">任务通过率</div>
             <div class="card-value">{{ getTaskCardRate(stepChartData.total_data.task_data, "任务合格率") }}</div>
           </div>
           <div class="chart-card-list">
