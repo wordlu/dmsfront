@@ -51,10 +51,22 @@ service.interceptors.response.use(
     if(error == 'Error: Request failed with status code 401'){
 
       // 直接退出
-      store.dispatch('operation/logout').then(() => {
-        location.reload()
-        resetTokenExpire = 0
-      })
+      MessageBox.alert('登录过期请重新登录', '登录过期', {
+        confirmButtonText: '确定',
+        callback: action => {
+          store.dispatch('operation/logout').then(() => {
+
+            // location.reload()
+            // resetTokenExpire = 0
+          })
+          if(process.env.NODE_ENV !== "development"){
+            location.href = keycloakInfo.logout
+          }
+        }
+      });
+      if(process.env.NODE_ENV !== "development"){
+        location.href = keycloakInfo.logout
+      }
 
       if(Cookies.get('refresh_token')){
         // if(resetTokenExpire == 0){
@@ -85,18 +97,22 @@ service.interceptors.response.use(
         //       })
         //     }
         //   });
-        //   if(process.env.NODE_ENV !== "development"){
-        //     location.href = keycloakInfo.logout
-        //   }
+          if(process.env.NODE_ENV !== "development"){
+            location.href = keycloakInfo.logout
+          }
         // }
       }else{
         MessageBox.alert('登录过期请重新登录', '登录过期', {
           confirmButtonText: '确定',
           callback: action => {
             store.dispatch('operation/logout').then(() => {
-              location.reload()
-              resetTokenExpire = 0
+
+              // location.reload()
+              // resetTokenExpire = 0
             })
+            if(process.env.NODE_ENV !== "development"){
+              location.href = keycloakInfo.logout
+            }
           }
         });
         if(process.env.NODE_ENV !== "development"){
