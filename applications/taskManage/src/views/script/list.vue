@@ -24,7 +24,7 @@
 </template>
 <script>
 import jsCookie from 'js-cookie'
-import { func_create_label_task } from '@/api/datasetStep';
+import { getStepFlow } from '@/api/datasetStep';
 import qtwebMsg from '@/utils/pyQt/main'
 import { Message } from 'element-ui';
 
@@ -35,9 +35,7 @@ export default {
     return{
       active: 0,
       steplist: [],
-      iframeSrc: 'http://localhost:1025/project/stepShowList/',
-      // iframeSrc: 'http://cx.dms.ld-base.10.86.14.200.nip.io/project/stepShowList/',
-      // iframeSrc: 'http://cx.dms.ld-base.192.168.2.30.nip.io/project/stepShowList/',
+      iframeSrc: '/project/stepShowList/',
       projectId: '',
       currentStep: {},
       url: '',
@@ -64,10 +62,24 @@ export default {
   methods:{
     async handleMouseOver(i, data) {
       this.currentHoverStepId = data.id
-      const flowData = await this.$api['findAll']('flows', {
-        // "include":"hierarchies",
+      const url = 'http://sso.10.86.14.200.nip.io/api/ld_front/micro_frontend/client/micro_frontend_conf'
+      // ?filter[project]=LD2bd41146&sort=-created
+      const par = {
+        'roles': 'manager',
+        'client': 'label_base'
+      }
+      const aaa = await getStepFlow(url, par)
+
+      // @wodelu: TODO
+      const sourceuri = `${data.sourceuri}/api/ca_dms/models/flows`
+      const params = {
         'filter[project]': data['res-id']
-      })
+      }
+      const flowData = await getStepFlow(sourceuri, params)
+      // const flowData = await this.$api['findAll']('flows', {
+      //   // "include":"hierarchies",
+      //   'filter[project]': data['res-id']
+      // })
       const flowId = flowData['data'][0] ? flowData['data'][0]['id'] : ''
       flowId && this.getStepDescription(flowId)
     },
@@ -141,7 +153,7 @@ export default {
     },
     getUrl(data, urlParam) {
       this.currentStep = data
-      this.url = this.iframeSrc + this.projectId
+      this.url = data.sourceuri + this.iframeSrc + this.projectId
       if (urlParam) this.url = this.url + urlParam
     },
     getSteps() {

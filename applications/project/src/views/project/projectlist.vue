@@ -165,9 +165,9 @@ export default {
     },
     getList(){
       // 标注需要：label查list
-      // this.$labelCaApi['findAll']('projects',{}).then(res=>{
+      this.$labelCaApi['findAll']('projects',{}).then(res=>{
       // 标注：base、cx查list
-      this.$api['findAll']('projects',{}).then(res=>{
+      // this.$api['findAll']('projects',{}).then(res=>{
         this.projectList = res.data
       }).catch(error=>{
         console.log(error)

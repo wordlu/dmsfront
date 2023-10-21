@@ -1,5 +1,15 @@
 import request from '@/utils/request'
 
+
+
+export function getStepFlow(path, params) {
+  return request({
+    url: path,
+    method: 'get',
+    params
+  })
+}
+
 export function getMdData(query) {
   return request({
     url: `/${query.path}`,
