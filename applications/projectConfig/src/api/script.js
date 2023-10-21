@@ -1,5 +1,13 @@
 import request from '@/utils/request'
 
+export function findAllJsonapiData(path, params) {
+  return request({
+    url: path,
+    method: 'get',
+    params
+  })
+}
+
 export function getMdData(query) {
   return request({
     url: `/${query.path}`,
