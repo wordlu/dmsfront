@@ -75,7 +75,7 @@ export default {
         'filter[status]': 'running'
       }
       findAllJsonapiData(sourceuri, params).then((res) => {
-        this.stepDescription = res.count ? `当前有${res.count}个任务正在处理中，请耐心等待。` : '当前暂无任务正在处理。'
+        this.stepDescription = res.meta.count ? `当前有${res.meta.count}个任务正在处理中，请耐心等待。` : '当前暂无任务正在处理。'
       })
     },
     getUrlKey: function (name) {
