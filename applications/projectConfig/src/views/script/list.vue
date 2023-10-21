@@ -287,10 +287,10 @@ export default {
       // })
       findAllJsonapiData(sourceuri, params)
       .then((res) => {
-        if (res.count === 0 && type === 'addStep') {
+        if (res.meta.count === 0 && type === 'addStep') {
           this.dialogVisible = true
           return;
-        } else if (res.count === 0 && type === 'delSubStep') {
+        } else if (res.meta.count === 0 && type === 'delSubStep') {
           this.$labelApi['removeitem']('hierarchies',subStep.id).then(res=>{
             this.$message({
               type: 'success',
@@ -300,6 +300,7 @@ export default {
           })
           return;
         }
+        // 根据executions的数量判断是否可以添加删除，>0不能添加删除
         const msg = type === 'addStep' ? '添加' : '删除'
         this.$message({
           type: 'error',

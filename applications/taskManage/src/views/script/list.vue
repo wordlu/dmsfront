@@ -144,7 +144,7 @@ export default {
       if (urlParam) this.url = this.url + urlParam
     },
     getSteps() {
-      this.$labelApi['findAll']('steps', {})
+      this.$labelApi['findAll']('steps', {"sort": "index"})
       .then(res=>{
         this.steplist = res.data
         if (this.steplist[0]) {

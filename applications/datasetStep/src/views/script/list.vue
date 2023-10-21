@@ -104,7 +104,8 @@ export default {
     },
     getSteps() {
       this.$labelApi['findAll']('steps', {
-        "include":"hierarchies"
+        "include":"hierarchies",
+        "sort": "index"
       })
       .then(res=>{
         this.steplist = res.data

@@ -353,6 +353,7 @@ export default {
       this.$labelApi['findAll']('steps', {
         // 'filter[project]': jsCookie.get('projectId'),
         "include":"hierarchies",
+        "sort": "index"
       }).then(res=>{
         this.stepList = res.data.map(step => {
           const hierarchiesIds = step.relationships.hierarchies.data.map(it => it.id)
