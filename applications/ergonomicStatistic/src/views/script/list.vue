@@ -40,9 +40,8 @@
           </el-select>
         </el-form-item>
         <el-form-item>
-          {{ tagsList }}
           <el-select v-model="allForm.tags" placeholder="请选择数据集批次" clearable>
-            <el-option v-for="tag in tagsList" :key="tag.id" :label="tag.name" :value="tag.id"></el-option>
+            <el-option v-for="tag in tagsList" :key="tag.id" :label="tag.attributes.name" :value="tag.id"></el-option>
           </el-select>
         </el-form-item>
       </el-form>
@@ -373,8 +372,7 @@ export default {
       }
       const sourceuri = `${data.sourceuri}/api/ca_dms/models/tags`
       findAllJsonapiData(sourceuri, params).then((res) => {
-        // this.tagsList = res.data.filter(it => it.attributes.name !== '批次')
-        this.tagsList = res.data
+        this.tagsList = res.data.filter(it => it.attributes.name !== '批次')
       })
       // this.$api['findAll']('tags', params).then(res=>{
       //   this.tagsList = res.data.filter(it => it.name !== '批次')
