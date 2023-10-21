@@ -2,7 +2,7 @@ import request from '@/utils/request'
 
 
 
-export function getStepFlow(path, params) {
+export function findAllJsonapiData(path, params) {
   return request({
     url: path,
     method: 'get',

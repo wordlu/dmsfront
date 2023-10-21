@@ -40,6 +40,7 @@
           </el-select>
         </el-form-item>
         <el-form-item>
+          {{ tagsList }}
           <el-select v-model="allForm.tags" placeholder="请选择数据集批次" clearable>
             <el-option v-for="tag in tagsList" :key="tag.id" :label="tag.name" :value="tag.id"></el-option>
           </el-select>
@@ -129,7 +130,7 @@
 import jsCookie from 'js-cookie'
 import insightpage from '@/components/d3BaseChartFilter/insightpage.vue'
 import scriptTable from '@/components/script/table.vue'
-import { func_collect_data } from '@/api/script';
+import { func_collect_data, findAllJsonapiData } from '@/api/script';
  
 export default {
   components:{
@@ -212,7 +213,6 @@ export default {
     this.getSteps() //获取步骤
     this.getGroups() //获取组
     this.getUserList() //获取用户
-    this.getTagsList() //获取数据集批次
   },
   mounted(){
     this.chartItemWidth = this.$refs.chartAreaItem.offsetWidth - 24 * 4
@@ -308,7 +308,7 @@ export default {
         this.stepForm.stepValue = this.currentHierarchies[0]['name']
       }
       this.getStepChartData()
-      this.getTagsList() //获取数据集批次
+      this.getTagsList(tabData) //获取数据集批次
     },
     resetStepForm() {
       this.stepForm = {
@@ -320,7 +320,7 @@ export default {
     },
     getChartData() {
       const params = {
-          "project.project": jsCookie.get('projectId'),
+          // "project.project": jsCookie.get('projectId'),
           "type": 'project', //project, step
           "fork": 'totalstat'
       }
@@ -352,7 +352,7 @@ export default {
     },
     getSteps() {
       this.$labelApi['findAll']('steps', {
-        'filter[project]': jsCookie.get('projectId'),
+        // 'filter[project]': jsCookie.get('projectId'),
         "include":"hierarchies",
       }).then(res=>{
         this.stepList = res.data.map(step => {
@@ -361,18 +361,24 @@ export default {
           step.hierarchies = hierarchiesDatas
           return step
         })
+        this.getTagsList(this.stepList[0]) //获取数据集批次
       })
     },
-    getTagsList() {
+    getTagsList(data) {
       const params = {
         'filter[category]': '批次'
       }
       if (this.stepResId) {
         params['filter[project]'] = this.stepResId
       }
-      this.$api['findAll']('tags', params).then(res=>{
-        this.tagsList = res.data.filter(it => it.name !== '批次')
+      const sourceuri = `${data.sourceuri}/api/ca_dms/models/tags`
+      findAllJsonapiData(sourceuri, params).then((res) => {
+        // this.tagsList = res.data.filter(it => it.attributes.name !== '批次')
+        this.tagsList = res.data
       })
+      // this.$api['findAll']('tags', params).then(res=>{
+      //   this.tagsList = res.data.filter(it => it.name !== '批次')
+      // })
     },
   }
 }

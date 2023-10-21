@@ -8,3 +8,12 @@ export function func_collect_data(params){
     params
   })
 }
+
+
+export function findAllJsonapiData(path, params) {
+  return request({
+    url: path,
+    method: 'get',
+    params
+  })
+}

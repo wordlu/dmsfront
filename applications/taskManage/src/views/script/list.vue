@@ -24,7 +24,7 @@
 </template>
 <script>
 import jsCookie from 'js-cookie'
-import { getStepFlow } from '@/api/datasetStep';
+import { findAllJsonapiData } from '@/api/datasetStep';
 import qtwebMsg from '@/utils/pyQt/main'
 import { Message } from 'element-ui';
 
@@ -62,32 +62,21 @@ export default {
   methods:{
     async handleMouseOver(i, data) {
       this.currentHoverStepId = data.id
-      const url = 'http://sso.10.86.14.200.nip.io/api/ld_front/micro_frontend/client/micro_frontend_conf'
-      // ?filter[project]=LD2bd41146&sort=-created
-      const par = {
-        'roles': 'manager',
-        'client': 'label_base'
-      }
-      const aaa = await getStepFlow(url, par)
-
-      // @wodelu: TODO
       const sourceuri = `${data.sourceuri}/api/ca_dms/models/flows`
       const params = {
         'filter[project]': data['res-id']
       }
-      const flowData = await getStepFlow(sourceuri, params)
-      // const flowData = await this.$api['findAll']('flows', {
-      //   // "include":"hierarchies",
-      //   'filter[project]': data['res-id']
-      // })
+      const flowData = await findAllJsonapiData(sourceuri, params)
       const flowId = flowData['data'][0] ? flowData['data'][0]['id'] : ''
-      flowId && this.getStepDescription(flowId)
+      flowId && this.getStepDescription(flowId, data)
     },
-    getStepDescription(flowId) {
-      this.$api['findAll']('executions', {
+    getStepDescription(flowId, data) {
+      const sourceuri = `${data.sourceuri}/api/ca_dms/models/executions`
+      const params = {
         'filter[flow]': flowId,
         'filter[status]': 'running'
-      }).then((res) => {
+      }
+      findAllJsonapiData(sourceuri, params).then((res) => {
         this.stepDescription = res.count ? `当前有${res.count}个任务正在处理中，请耐心等待。` : '当前暂无任务正在处理。'
       })
     },
@@ -157,10 +146,7 @@ export default {
       if (urlParam) this.url = this.url + urlParam
     },
     getSteps() {
-      this.$labelApi['findAll']('steps', {
-        // "include":"hierarchies",
-        'filter[project]': jsCookie.get('projectId')
-      })
+      this.$labelApi['findAll']('steps', {})
       .then(res=>{
         this.steplist = res.data
         if (this.steplist[0]) {

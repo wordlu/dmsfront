@@ -95,7 +95,7 @@
   </div>
 </template>
 <script>
-import { label_tasks } from '@/api/label_dms'
+// import { label_tasks } from '@/api/label_dms'
 import tags from '@/components/tags/tags.vue'
 import Cookies from 'js-cookie'
 export default {

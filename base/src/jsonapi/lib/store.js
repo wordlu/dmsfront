@@ -23,12 +23,14 @@ const store = {
       api:'dmsApi',
       note:"长安项目前缀"
     },{
-      prefix:"/label_ca_dms/models",
+      // prefix:"/label_ca_dms/models",
+      prefix:"/ca_dms/models",
       alias:'labelCa',
       api:'labelCaApi',
       note:"长安标注平台前缀"
     },{
-      prefix:"/label_dms/models",
+      // prefix:"/label_dms/models",
+      prefix:"/ca_dms/models",
       alias:'label',
       api:'labelApi',
       note:"标注平台前缀"
