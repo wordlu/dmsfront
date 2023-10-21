@@ -96,10 +96,10 @@ export default {
         value: 'manualLabeling'
       }],
       params:{
-        offset:0,
-        limit:10,
-        project:this.projectId,
-        sort:'-created',
+        'page[offset]':0,
+        'page[limit]':10,
+        'filter[project]':this.projectId,
+        'sort':'-created',
         "filter[created][min]":'2000-01-01 00:00:00'
       }
     }
@@ -115,13 +115,18 @@ export default {
           tags.push(item.id)
         });
         if(newVal.input !== '' || newVal.input){
-          this.params.fuzzyMatch = [
-            'name',newVal.input
-          ]
+          // this.params.fuzzyMatch = [
+          //   'name',newVal.input
+          // ]
+          this.params[`filter[name][fuzzy-match]`] = newVal.input
         }else{
-          delete this.params.fuzzyMatch
+          delete this.params[`filter[name][fuzzy-match]`]
         }
-        this.params.tags = tags.toString()
+        if (tags.length > 0) {
+          this.params['filter[tags]'] = tags.toString()
+        } else {
+          delete this.params['filter[tags]']
+        }
         this.getList()
       },
       deep: true
@@ -157,7 +162,7 @@ export default {
       console.log(`每页 ${val} 条`);
     },
     handleCurrentChange(val) {
-      this.params.offset = this.params.limit * (val - 1)
+      this.params['page[offset]'] = this.params['page[limit]'] * (val - 1)
       console.log(`当前页: ${val}`);
       this.getList()
     },

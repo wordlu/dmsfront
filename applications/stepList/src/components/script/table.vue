@@ -412,11 +412,11 @@ export default {
           "step.project": baseProjectId,
           "type": 'step',
           "fork": 'totalstat'
-
       }
-      const host = window.location.host.split('.').slice(1).join('.')
-      const sourceuri = `${window.location.protocol}//${host}/api/func_collect_data`
-      func_collect_data(sourceuri, params).then(data => {
+      // const host = window.location.host.split('.').slice(1).join('.')
+      // const sourceuri = `${window.location.protocol}//${host}/api/func_collect_data`
+      // func_collect_data(sourceuri, params).then(data => {
+      func_collect_data(params).then(data => {
         //图表数据
         this.allData1.activeContent.x = 'x'
         this.allData1.activeContent.y = 'y'
