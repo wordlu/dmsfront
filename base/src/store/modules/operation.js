@@ -479,6 +479,7 @@ const actions = {
         }
         const actionRes = await fetchComponentsAction(data)
         let frontendArray = actionRes.frontend //日报权限列表
+        Cookies.set('frontendArray', frontendArray.toString());
         //日报 权限结束
 
         const client = res.client;
