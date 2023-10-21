@@ -24,13 +24,13 @@
         {{scope.row?.name}}
         </template>
       </el-table-column>
-      <el-table-column
+      <!-- <el-table-column
         prop="id"
         label="id" >
         <template slot-scope="scope">
         {{scope.row.id}}
         </template>
-      </el-table-column>
+      </el-table-column> -->
       <!-- 数据集名称 -->
       <el-table-column >
         <template slot-scope="scope">
