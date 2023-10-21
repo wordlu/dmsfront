@@ -118,11 +118,22 @@ export default {
       });
     },
     deleteLevel() {
+      console.log(this.selectedNode,'selectedNode');
+      
       if (this.selectedNode) {
         this.$confirm(this.selectedNode?.name+'将会永久删除信息，是否删除？')
         .then(_ => {
           label_tasks_groups_remove(this.selectedNode)
           .then(res=>{
+            // 大组删除附带删除小组
+            if (this.selectedNode.index ==1) {
+              this.selectedNode.relationships.children.data.forEach(function (element, index, array) {
+                // 回调函数会对数组中的每个元素执行一次
+                // console.log(`Element: ${element}, Index: ${index}`);
+                label_tasks_groups_remove(element) 
+
+              });
+            }
             this.getGroups()
             this.$emit('reData')
             this.$message({
