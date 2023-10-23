@@ -7,12 +7,12 @@
         <el-button type="success" v-if="!selectedFirstLevel" @click="addFirstLevel" icon="el-icon-plus" size="mini" circle></el-button>
         <!-- 二级 -->
         <el-button type="primary" v-if="selectedFirstLevel" @click="addGroup" icon="el-icon-plus" size="mini" circle></el-button>
-        <el-button type="primary" @click="updateGroup" icon="el-icon-edit" size="mini" circle></el-button>
-        <el-button type="danger" @click="deleteLevel" v-if="this.selectedNode" icon="el-icon-delete" size="mini" circle></el-button>
+        <el-button  :disabled="outside" type="primary" @click="updateGroup" icon="el-icon-edit" size="mini" circle></el-button>
+        <el-button  :disabled="outside" type="danger" @click="deleteLevel"  icon="el-icon-delete" size="mini" circle></el-button>
       </div>
     </div>
     <div class="group-tree-box">
-      <el-tree :data="trees" :props="treeProps" :lazy="true" :load="loadNode" @node-click="handleNodeClick"></el-tree>
+      <el-tree :data="trees" :props="treeProps" :lazy="true" :load="loadNode"  @current-change="handleNodeClick"></el-tree>
     </div>
     <addGropVue :addGropProps="addGropProps" @getGroups="getGroups" @reData="reData" v-if="addGropProps.dialogVisible" />
   </div>
@@ -27,6 +27,7 @@ export default {
   },
   data() {
     return {
+      outside:true,
       users:[],
       trees: [],
       selectedFirstLevel: null,
@@ -43,7 +44,38 @@ export default {
   created(){
     this.getGroups()
   },
+  mounted() {
+    // 添加全局点击事件监听器
+    document.addEventListener('click', this.handleClickOutside);
+  },
+  beforeUnmount() {
+    // 在组件销毁前移除点击事件监听器，以防止内存泄漏
+    document.removeEventListener('click', this.handleClickOutside);
+  },
   methods: {
+    handleClickOutside(event) {
+      // 获取点击事件的目标元素
+      const target = event.target;
+
+      // 获取 el-tree 元素
+      const treeElement = document.querySelector('.el-tree');
+
+      // 判断目标元素是否在 el-tree 之外
+      const isOutside = !treeElement.contains(target);
+      
+
+      // 如果点击在 el-tree 之外，执行相应的操作
+      if (isOutside) {
+        // 用户点击了 el-tree 之外，你可以在这里执行相应的逻辑
+        // console.log('用户点击了 el-tree 之外');
+        this.selectedFirstLevel = null;
+        this.outside = true
+        
+      }else{
+        // console.log('用户点击了 el-tree');
+
+      }
+    },
     loadNode(node, resolve) {
       if (node.level === 2) {
         resolve([]);
@@ -192,7 +224,9 @@ export default {
       }
       return null;
     },
-    handleNodeClick(data) {
+    handleNodeClick(data,element) {
+      this.outside = false
+      // console.log(data,element,'handleNodeClick');
       this.selectedNode = data;
       if (data?.index == 1) {
         this.selectedFirstLevel = data;
