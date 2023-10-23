@@ -127,6 +127,7 @@ export default {
           .then(res=>{
             // 大组删除附带删除小组
             if (this.selectedNode.index ==1) {
+              // label_tasks_groups_remove({id:'LD77b99d03'}) //删除组 用id
               this.selectedNode.relationships.children.data.forEach(function (element, index, array) {
                 // 回调函数会对数组中的每个元素执行一次
                 // console.log(`Element: ${element}, Index: ${index}`);
@@ -140,6 +141,8 @@ export default {
               message: '删除组成功',
               type: 'success'
             });
+            
+            this.$emit('child-event', {});
           }).catch(err=>{
             this.$message({
               message: '删除用户失败',

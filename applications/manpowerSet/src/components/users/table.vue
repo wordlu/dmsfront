@@ -195,6 +195,8 @@ export default {
       this.editData.groups = this.editDataGroups
       this.$labelApi['updateItem']('users',this.editData.id,this.editData).then(res=>{
           this.getList()
+          
+          this.$emit('getGroups')
           this.$message({
             message: '编辑成功',
             type: 'success'

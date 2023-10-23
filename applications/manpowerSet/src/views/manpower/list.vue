@@ -1,7 +1,7 @@
 <template>
   <div id="scriptList">
     <!-- 树 -->
-    <zTreeVue  @child-event="handleChildEvent" @reData="reData" :treesOptions="treesOptions" />
+    <zTreeVue ref="zTreeVue"  @child-event="handleChildEvent" @reData="reData" :treesOptions="treesOptions" />
     <!-- <button>新增</button> -->
     <div class="table_list">
       <!-- 筛选 -->
@@ -36,7 +36,7 @@
           </el-select>
         </div>
       </div>
-      <usersTable ref="usersTable" :iconsall="iconsall"  :dataFromZTREE="dataFromZTREE" :search="search" @contactDialog="addScript"/>
+      <usersTable ref="usersTable" :iconsall="iconsall" @getGroups="getGroups" :dataFromZTREE="dataFromZTREE" :search="search" @contactDialog="addScript"/>
     </div>
   </div>
 </template>
@@ -103,6 +103,10 @@ export default {
     this.getgroups1()
   },
   methods:{
+    getGroups(){
+      // 更新
+      this.$refs.zTreeVue.getGroups();
+    },
     clearUserGroup() {
       this.dataFromZTREE = {} 
     },
