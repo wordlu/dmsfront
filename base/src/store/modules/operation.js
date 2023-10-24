@@ -423,8 +423,14 @@ const actions = {
         location.reload()
         resolve(JSON.parse())
       }).catch(error => {
+        if(process.env.NODE_ENV !== "development"){
+          console.log('刷新退出');
+          location.href = keycloakInfo.logout
 
+        }
         reject(error)
+      }).finally(()=>{
+        console.log('刷新退出fin');
       })
     })
   },
