@@ -2,7 +2,23 @@
 import toolBarVue from "./components/toolBar.vue";
 import topBarVue from "./components/topBar.vue";
 import videoBarVue from "./components/videoBar.vue";
+import threeDView from "../../components/visualization/threeDView.vue";
+import cameras from "../../components/camera/cameras.vue";
+import { initSocket} from '../../components/socket/socket';
+import { ref } from 'vue'
+import { dataSetStore } from '../../pinia/dataSet';
+const dataSet = dataSetStore();
+const activeCam = ref(dataSet.activeCam);
 
+// 初始化socket连接
+initSocket()
+
+function print(val) {
+  console.log(val)
+}
+
+const x = ref(document.documentElement.clientWidth - 408)
+const y = ref(document.documentElement.clientHeight - 620)
 </script>
 
 <template>
@@ -10,10 +26,37 @@ import videoBarVue from "./components/videoBar.vue";
     <topBarVue />
     <div class="view">
       <toolBarVue />
-      <div>
-        <div class="">
+      <div class="main">
+        <Vue3DraggableResizable
+          :initW="400"
+          :initH="300"
+          :x="x"
+          :y="y"
+          v-model:w="w"
+          v-model:h="h"
+          v-model:active="active"
+          :draggable="true"
+          :resizable="true"
+          :parent="true"
+          @activated="print('activated')"
+          @deactivated="print('deactivated')"
+          @drag-start="print('drag-start')"
+          @resize-start="print('resize-start')"
+          @dragging="print('dragging')"
+          @resizing="print('resizing')"
+          @drag-end="print('drag-end')"
+          @resize-end="print('resize-end')"
+          style="z-index: 9999;border: 1px solid rgba(235, 233, 233, 0.2);"
+        >
+          <div class="draggable-container" style="color: #ffffff;">
+            <img :src="activeCam.value" alt="" style="width: 100%;height: auto;">
+          </div>
+        </Vue3DraggableResizable>
 
+        <div class="container">
+          <threeDView />
         </div>
+        <cameras />
         <videoBarVue />
       </div>
     </div>
@@ -24,5 +67,40 @@ import videoBarVue from "./components/videoBar.vue";
 #visualization{
   width: 100%;
   height: 100%;
+  .view{
+    width: 100%;
+    height: 100%;
+    display: flex;
+    #toolBar{
+      height: 100%;
+    }
+    .main{
+      flex: 1;
+      height: 100%;
+      background: #000000;
+      border-radius: 12px;
+      position: relative;
+      .container{
+        width: 100%;
+        height: 100%;
+      }
+    }
+    .vdr-container.active{
+      border-color: #ffffff!important;
+    }
+    .vdr-container.dragging{
+      border-color: #ffffff!important;
+    }
+    .draggable-container{
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      img{
+        height: 100%;
+      }
+    }
+  }
 }
 </style>

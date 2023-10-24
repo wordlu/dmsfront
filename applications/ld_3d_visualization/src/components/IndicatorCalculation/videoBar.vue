@@ -13,8 +13,7 @@
         @mousedown="setProgressPosDown" 
         @mouseup="setProgressPosUp"
         @mousemove="progressMove">
-        <div class="Progress" 
-          >
+        <div class="Progress">
           <span class="playbackcontrol-rate-span">
             <img class="logo-icon" :src="logoUrl" alt="">
           </span>
