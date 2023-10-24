@@ -101,6 +101,7 @@ export default {
     },
     addGroup(){
       this.addGropProps.parentId = this.selectedNode.id
+      
       this.addGropProps.dialogVisible = true
       // this.$prompt('请输入小组名称', '新增组', {
       //   confirmButtonText: '确定',
@@ -194,23 +195,29 @@ export default {
       this.addGropProps.parentId = this.selectedNode.id
       this.addGropProps.type = 'edit'
       this.addGropProps.row = this.selectedNode
-      this.addGropProps.dialogVisible = true
-      // this.$prompt(this.selectedNode.name+'将更名为', '编辑组', {
-      //   confirmButtonText: '确定',
-      //   cancelButtonText: '取消',
-      //   inputPattern: /^[^\s]+[\s]*.*$/,
-      //   inputErrorMessage: '名称不能为空'
-      // }).then(({ value }) => {
-      //   this.$labelApi['updateItem']('groups',this.selectedNode.id,{'name':value}).then(res=>{
-      //     this.getGroups()
-      //     this.$emit('reData')
-      //   })
-      // }).catch(() => {
-      //   this.$message({
-      //     type: 'info',
-      //     message: '取消输入'
-      //   });       
-      // });
+
+      if (this.selectedFirstLevel) {
+        this.$prompt(this.selectedNode.name+'将更名为', '编辑组', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        inputPattern: /^[^\s]+[\s]*.*$/,
+        inputErrorMessage: '名称不能为空'
+      }).then(({ value }) => {
+        this.$labelApi['updateItem']('groups',this.selectedNode.id,{'name':value}).then(res=>{
+          this.getGroups()
+          this.$emit('reData')
+        })
+      }).catch(() => {
+        this.$message({
+          type: 'info',
+          message: '取消输入'
+        });       
+      });
+      }else{
+        this.addGropProps.dialogVisible = true
+      }
+      
+      
     },
     findParentNode(nodes, targetNode) {
       for (const node of nodes) {

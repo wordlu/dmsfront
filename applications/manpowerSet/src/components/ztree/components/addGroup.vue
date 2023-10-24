@@ -1,7 +1,7 @@
 <template>
   <div class="addUser">
     <el-dialog
-      title="添加二级用户组"
+      :title="addGropProps.type?'编辑二级用户组':'添加二级用户组'"
       :visible.sync="addGropProps.dialogVisible"
       width="30%"
       :before-close="handleClose">
