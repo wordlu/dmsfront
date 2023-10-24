@@ -53,8 +53,6 @@ export default {
   },
   mounted(){
     document.domain='10.86.14.200.nip.io'
-    // document.domain='192.168.2.30.nip.io'
-    // document.domain='localhost'
     window.addEventListener('message', this.handleMessage);
     this.iframeWin = this.$refs.iframe.contentWindow;
     this.skipStep = this.getUrlKey('step')
@@ -77,7 +75,7 @@ export default {
         'filter[status]': 'running'
       }
       findAllJsonapiData(sourceuri, params).then((res) => {
-        this.stepDescription = res.count ? `当前有${res.count}个任务正在处理中，请耐心等待。` : '当前暂无任务正在处理。'
+        this.stepDescription = res.meta.count ? `当前有${res.meta.count}个任务正在处理中，请耐心等待。` : '当前暂无任务正在处理。'
       })
     },
     getUrlKey: function (name) {
@@ -146,7 +144,7 @@ export default {
       if (urlParam) this.url = this.url + urlParam
     },
     getSteps() {
-      this.$labelApi['findAll']('steps', {})
+      this.$labelApi['findAll']('steps', {"sort": "index"})
       .then(res=>{
         this.steplist = res.data
         if (this.steplist[0]) {

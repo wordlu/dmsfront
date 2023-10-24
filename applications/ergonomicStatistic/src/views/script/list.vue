@@ -88,10 +88,10 @@
         <div class="task-area">
           <div class="chart-card rate-card" >
             <div class="card-name">任务通过率</div>
-            <div class="card-value">{{ getTaskCardRate(stepChartData.total_data.task_data, "任务合格率") }}</div>
+            <div class="card-value">{{ getTaskCardRate(stepChartData.total_data.task_data, "任务通过率") }}</div>
           </div>
           <div class="chart-card-list">
-            <div class="chart-card" v-for="(value,keyName) in getTaskCard(stepChartData.total_data.task_data, '任务合格率')" :key="keyName">
+            <div class="chart-card" v-for="(value,keyName) in getTaskCard(stepChartData.total_data.task_data, '任务通过率')" :key="keyName">
               <div class="card-name">{{ keyName }}</div>
               <div class="card-value">{{ value }}</div>
             </div>
@@ -353,6 +353,7 @@ export default {
       this.$labelApi['findAll']('steps', {
         // 'filter[project]': jsCookie.get('projectId'),
         "include":"hierarchies",
+        "sort": "index"
       }).then(res=>{
         this.stepList = res.data.map(step => {
           const hierarchiesIds = step.relationships.hierarchies.data.map(it => it.id)

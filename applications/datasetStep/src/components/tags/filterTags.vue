@@ -42,6 +42,7 @@
 </template>
 
 <script>
+import { findAllJsonapiDataGet, setFindAllResult } from '@/api/datasetStep'
 export default {
   props:{
     showFilterContent:Boolean,
@@ -53,7 +54,8 @@ export default {
       default: () =>  ''
     },
     projectId:String,
-    reAllTags:Number
+    reAllTags:Number,
+    currentStep: Object
   },
   data(){
     return{
@@ -110,14 +112,25 @@ export default {
     
   },
   methods:{
-    getIcons(){ 
-      
-      this.$api['findAll']('tags',{project:this.projectId, category: this.categoryStr, name: this.iconName}).then(res=>{
-        this.icons_all = res.data
+    getIcons(){
+      const params = {
+        project:this.projectId, 
+        category: this.categoryStr, 
+        name: this.iconName
+      }
+      const sourceuri = `${this.currentStep.sourceuri}/api/ca_dms/models/tags`
+      findAllJsonapiDataGet(sourceuri, params).then((res) => {
+        this.icons_all = setFindAllResult(res).data
         this.$emit('setAllTags',this.icons_all)
         this.setIconsAllStatus()
         this.restaurants = JSON.parse(JSON.stringify(this.icons_all))
       })
+      // this.$api['findAll']('tags', params).then(res=>{
+      //   this.icons_all = res.data
+      //   this.$emit('setAllTags',this.icons_all)
+      //   this.setIconsAllStatus()
+      //   this.restaurants = JSON.parse(JSON.stringify(this.icons_all))
+      // })
     },
     setIconsAllStatus(){
       let arr = this.icons.filter((item)=>{

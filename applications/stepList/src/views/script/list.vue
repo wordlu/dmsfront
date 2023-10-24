@@ -18,10 +18,7 @@ export default {
     tagsVue , filterTagsVue , scriptTable
   },
   mounted() {
-    // document.domain='10.86.14.200.nip.io'
-    document.domain='192.168.2.30.nip.io' //房山
-    // document.domain='localhost'
-
+    document.domain='10.86.14.200.nip.io'
   },
   data(){
     return{
@@ -50,9 +47,6 @@ export default {
       const h = this.$createElement;
       contactMessageBox(h, (err) => console.log(err))
     },
-    // merge(){
-    //   this.$refs.scriptTable.mergeTask();
-    // }
   }
 }
 </script>

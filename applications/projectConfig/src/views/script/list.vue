@@ -88,7 +88,7 @@
 import tagsVue from '@/components/tags/tags.vue'
 import filterTagsVue from '@/components/tags/filterTags.vue'
 import scriptTable from '@/components/script/table.vue'
-import { contactMessageBox } from "@/utils/messageBox"
+import { findAllJsonapiData } from '@/api/script';
 import zTreeVue from '@/components/ztree/index.vue'
 import jsCookie from 'js-cookie'
 // import draggable from 'vuedraggable'
@@ -163,7 +163,8 @@ export default {
     getSteps() {
       this.$labelApi['findAll']('steps', {
         "include":"hierarchies",
-        'filter[project]': jsCookie.get('projectId')
+        "sort": "index"
+        // 'filter[project]': jsCookie.get('projectId')
       })
       .then(res=>{
         this.steplist = res.data.map(step => {
@@ -276,14 +277,20 @@ export default {
         }
       });
     },
-    getStepDescription(flowId, type, subStep) {
-      this.$api['findAll']('executions', {
+    getStepDescription(flowId, type, subStep, data) {
+      const sourceuri = `${data.sourceuri}/api/ca_dms/models/executions`
+      const params = {
         'filter[flow]': flowId
-      }).then((res) => {
-        if (res.count === 0 && type === 'addStep') {
+      }
+      // this.$api['findAll']('executions', {
+      //   'filter[flow]': flowId
+      // })
+      findAllJsonapiData(sourceuri, params)
+      .then((res) => {
+        if (res.meta.count === 0 && type === 'addStep') {
           this.dialogVisible = true
           return;
-        } else if (res.count === 0 && type === 'delSubStep') {
+        } else if (res.meta.count === 0 && type === 'delSubStep') {
           this.$labelApi['removeitem']('hierarchies',subStep.id).then(res=>{
             this.$message({
               type: 'success',
@@ -293,6 +300,7 @@ export default {
           })
           return;
         }
+        // 根据executions的数量判断是否可以添加删除，>0不能添加删除
         const msg = type === 'addStep' ? '添加' : '删除'
         this.$message({
           type: 'error',
@@ -301,11 +309,16 @@ export default {
       })
     },
     async getFlowId(data, type, subStep) {
-      const flowData = await this.$api['findAll']('flows', {
+      const sourceuri = `${data.sourceuri}/api/ca_dms/models/flows`
+      const params = {
         'filter[project]': data['res-id']
-      })
+      }
+      const flowData = await findAllJsonapiData(sourceuri, params)
+      // const flowData = await this.$api['findAll']('flows', {
+      //   'filter[project]': data['res-id']
+      // })
       const flowId = flowData['data'][0] ? flowData['data'][0]['id'] : ''
-      flowId && this.getStepDescription(flowId, type, subStep)
+      flowId && this.getStepDescription(flowId, type, subStep, data)
     },
     addGroup(data) {
       this.currentAddGroupData= data
