@@ -271,6 +271,7 @@ export default {
       func_collect_data(params).then((data) => {
         this.stepChartData = data
       })
+      this.getUserList()
     },
     getTaskCard(data, type) {
       if (!data) return '--'
@@ -332,7 +333,11 @@ export default {
     },
     handleClick(tab, event) {
       const name = tab.name
-      if(name === "任务进度") return;
+      if(name === "first") {
+        this.resetStepForm()
+        this.getUserList() 
+        return;
+      }
       const tabData = this.stepList.find(it => it.name === name)
       this.stepResId = tabData['res-id']
       this.currentHierarchies = tabData.hierarchies
