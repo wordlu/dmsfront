@@ -30,13 +30,13 @@
           </el-date-picker>
         </el-form-item>
         <el-form-item>
-          <el-select v-model="allForm.group" placeholder="请选择组" @change="changeUserList" clearable>
-            <el-option v-for="group in groupList" :key="group.id" :label="group.name" :value="group.id"></el-option>
+          <el-select v-model="stepForm.group" placeholder="请选择组" @change="changeUserList" clearable>
+            <el-option v-for="group in groupList" :key="group.groupid" :label="group.groupname" :value="group.groupid"></el-option>
           </el-select>
         </el-form-item>
         <el-form-item>
-          <el-select v-model="allForm.user" placeholder="请选择人员" clearable>
-            <el-option v-for="user in userList" :key="user.id" :label="user.name" :value="user.id"></el-option>
+          <el-select v-model="stepForm.user" placeholder="请选择人员" clearable>
+            <el-option v-for="user in userList" :key="user.operator" :label="user.username" :value="user.operator"></el-option>
           </el-select>
         </el-form-item>
         <el-form-item>
@@ -79,12 +79,12 @@
         </el-form-item>
         <el-form-item>
           <el-select v-model="stepForm.group" placeholder="请选择组" @change="changeUserList" clearable>
-            <el-option v-for="group in groupList" :key="group.id" :label="group.name" :value="group.id"></el-option>
+            <el-option v-for="group in groupList" :key="group.groupid" :label="group.groupname" :value="group.groupid"></el-option>
           </el-select>
         </el-form-item>
         <el-form-item>
           <el-select v-model="stepForm.user" placeholder="请选择人员" clearable>
-            <el-option v-for="user in userList" :key="user.id" :label="user.name" :value="user.id"></el-option>
+            <el-option v-for="user in userList" :key="user.operator" :label="user.username" :value="user.operator"></el-option>
           </el-select>
         </el-form-item>
         <el-form-item>
@@ -219,7 +219,7 @@ export default {
   },
   created() {
     this.getSteps() //获取步骤
-    this.getGroups() //获取组
+    // this.getGroups() //获取组
     this.getUserList() //获取用户
   },
   mounted(){
@@ -283,28 +283,49 @@ export default {
       return data[type]
     },
     changeUserList() {
-      let params = {}
-      if (this.allForm.group) {
-        this.allForm.user = ''
-        params['filter[groups]'] = this.allForm.group
+      // let params = {}
+      // if (this.allForm.group) {
+      //   this.allForm.user = ''
+      //   params['filter[groups]'] = this.allForm.group
+      // }
+      // this.getUserList(params)
+      this.getUserList()
+    },
+    getUserList() {
+      // 添加步骤信息
+      const params = {
+          fork: 'screen'
       }
-      this.getUserList(params)
-    },
-    getUserList(data) {
-      const params={
-        ...data,
-        'sort':'-created',
-        'include':'groups'//附加组信息
-      }
-      this.$labelApi['findAll']('users',params).then(res=>{
-        this.userList = res.data
+      if (this.stepForm.stepValue) params['hierarchiesname'] = this.stepForm.stepValue
+      if (this.stepForm.group) params['groupsid'] = this.stepForm.group
+      if (this.allForm.group) params['groupsid'] = this.allForm.group
+      func_collect_data(params).then((data) => {
+        var userarr = Array()
+        var grouparr = Array()
+        data.forEach((item) => {
+          grouparr.push({"groupname":item.groupname,"groupid":item.groupsid})
+          userarr.push(...item.user_list)
+        })
+        this.groupList = grouparr
+        this.userList = userarr
+        // this.userList = res.data
       })
+
+
+      // const params={
+      //   ...data,
+      //   'sort':'-created',
+      //   'include':'groups'//附加组信息
+      // }
+      // this.$labelApi['findAll']('users',params).then(res=>{
+      //   this.userList = res.data
+      // })
     },
-    getGroups() {
-      this.$labelApi['findAll']('groups',{index:2}).then(res=>{
-        this.groupList = res.data
-      })
-    },
+    // getGroups() {
+    //   this.$labelApi['findAll']('groups',{index:2}).then(res=>{
+    //     this.groupList = res.data
+    //   })
+    // },
     //双击图表跳转事件
     doubleClickChart(data) {
       window.history.pushState(null,'',`/project/taskManage?step=${data}`)
