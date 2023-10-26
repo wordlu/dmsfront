@@ -36,7 +36,7 @@
           </el-select>
         </div>
       </div>
-      <usersTable ref="usersTable" :iconsall="iconsall" @getGroups="getGroups" :dataFromZTREE="dataFromZTREE" :search="search" @contactDialog="addScript"/>
+      <usersTable ref="usersTable" :iconsall="iconsall" @getGroups="getGroups"  :search="search" @contactDialog="addScript"/>
     </div>
   </div>
 </template>
@@ -96,7 +96,8 @@ export default {
   },
   watch:{
     dataFromZTREE(newValue, oldValue) {
-      this.search.groups = newValue.id
+
+      this.search.groups = newValue.id||''
     }
   },
   created(){
@@ -112,6 +113,8 @@ export default {
     },
     reData(){
       this.search.groups = ''
+      this.search.aa+='a'
+
       this.getgroups1()
     },
     getgroups1(){
@@ -121,6 +124,8 @@ export default {
     },
     handleChildEvent(dataFromChild) {
       this.dataFromZTREE = dataFromChild;
+      this.search.res = dataFromChild
+      // this.search.groups = newValue.id||''
     },
     setAllTags(tags){
       this.iconsall = tags

@@ -110,7 +110,6 @@ export default {
   props:{
     search:Object,
     iconsall:Array,
-    dataFromZTREE:Object
   },
   data(){
     return{

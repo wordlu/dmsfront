@@ -1,7 +1,7 @@
 <template>
   <div class="addUser">
     <el-dialog
-      title="添加二级用户组"
+      :title="addGropProps.type?'编辑二级用户组':'添加二级用户组'"
       :visible.sync="addGropProps.dialogVisible"
       width="30%"
       :before-close="handleClose">
@@ -20,7 +20,7 @@
               </el-option>
             </el-select>
           </el-form-item>
-          <el-form-item label="指定组员" prop="users" style="width: 100%;">
+          <el-form-item label="指定成员" prop="users" style="width: 100%;">
             <el-select v-model="ruleForm.users" multiple filterable clearable placeholder="请选择">
               <el-option
                 v-for="item in users"
@@ -63,7 +63,7 @@ export default {
           { required: true, message: '请输入用户组名称', trigger: 'blur' }
         ],
         users: [
-          { required: true, message: '请选择组员', trigger: 'blur' }
+          { required: true, message: '请选择成员', trigger: 'blur' }
         ]
       },
       users:[]
@@ -111,6 +111,18 @@ export default {
           this.ruleForm.parent = this.addGropProps.parentId
           const usersArr = [this.ruleForm.owner]
           this.ruleForm.users = Array.from(new Set(this.ruleForm.users.concat(usersArr))) 
+
+          if (this.ruleForm.users.length ==1&&this.ruleForm.users[0] ==usersArr[0]) {
+            this.$notify({
+                title: `请修改成员`,
+                message: `必须有非组长成员`,
+                type: 'info'
+              });
+
+            this.loading = false
+            return
+          }
+
           if(this.addGropProps.type){
             this.$labelApi['updateItem']('groups', this.ruleForm.parent, {
               owner: this.ruleForm.owner,
@@ -129,6 +141,8 @@ export default {
               this.addGropProps.type = null
               this.addGropProps.row = null
               this.addGropProps.dialogVisible = false
+              // 更新列表
+              this.$emit('child-event', res);
             })
           }else{
             this.$labelApi['addItem']('groups',this.ruleForm).then(res=>{
@@ -144,6 +158,8 @@ export default {
               this.addGropProps.dialogVisible = false
             })
           }
+
+          
           
         } else {
           console.log('error submit!!');
