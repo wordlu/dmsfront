@@ -150,7 +150,7 @@
           <template slot-scope="scope">
             <el-dropdown @command="(val) => handleCommand(val, scope.row)">
               <span class="el-dropdown-link">
-                <el-button type="text" size="small" icon="el-icon-more"></el-button>
+                <i class="el-icon-more"></i>
               </span>
               <el-dropdown-menu slot="dropdown">
                 <el-dropdown-item  command="开始" icon="el-icon-more"
@@ -870,6 +870,14 @@ export default {
     color: #303133;
     margin-bottom: 10px;
     margin-top: 20px;
+  }
+
+  .el-dropdown,.el-dropdown-link {
+    cursor: pointer;
+    color: #409EFF;
+    display: block;
+    font-size: 18px;
+
   }
 }
 
