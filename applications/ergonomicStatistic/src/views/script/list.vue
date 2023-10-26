@@ -64,6 +64,15 @@
           <el-radio-button label="table">按表格查看</el-radio-button>
         </el-radio-group>
         <el-form-item>
+          <el-date-picker
+            v-model="stepForm.date"
+            type="daterange"
+            range-separator="-"
+            start-placeholder="开始日期"
+            end-placeholder="结束日期">
+          </el-date-picker>
+        </el-form-item>
+        <el-form-item>
           <el-select v-model="stepForm.stepValue" placeholder="请选择步骤" @change="changeUserList">
             <el-option v-for="item in currentHierarchies" :key="item.id" :label="item.name" :value="item.name"></el-option>
           </el-select>
@@ -255,6 +264,10 @@ export default {
       if (this.stepForm.user) params['project.operator'] = this.stepForm.user
       if (this.stepForm.stepValue) params['assignmentname'] = this.stepForm.stepValue
       if (this.stepForm.tags) params['tags'] = this.stepForm.tags
+      if (this.stepForm.date && this.stepForm.date.length > 0) {
+        params['startdate'] = new Date(this.stepForm.date[0]).getTime() / 1000
+        params['enddate'] = new Date(this.stepForm.date[1]).getTime() / 1000
+      }
       func_collect_data(params).then((data) => {
         this.stepChartData = data
       })
