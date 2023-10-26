@@ -14,7 +14,7 @@
     <div class="group-tree-box">
       <el-tree :data="trees" :props="treeProps" :lazy="true" :load="loadNode"  @current-change="handleNodeClick"></el-tree>
     </div>
-    <addGropVue :addGropProps="addGropProps" @getGroups="getGroups" @reData="reData" v-if="addGropProps.dialogVisible" />
+    <addGropVue :addGropProps="addGropProps"  @getGroups="getGroups" @reData="reData" v-if="addGropProps.dialogVisible" />
   </div>
 </template>
 
@@ -175,7 +175,7 @@ export default {
               type: 'success'
             });
             
-            this.$emit('child-event', {});
+            this.$emit('child-event', res);
           }).catch(err=>{
             this.$message({
               message: '删除用户失败',
