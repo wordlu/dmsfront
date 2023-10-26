@@ -200,6 +200,9 @@
             <el-descriptions-item label="帧数">
               {{getRowData(currentRow, 'framenum')}}
             </el-descriptions-item>
+            <el-descriptions-item label="人工耗时(小时)">
+              {{parseFloat((getRowData(currentRow, 'workhours') / 3600).toFixed(2))}}
+            </el-descriptions-item>
             <el-descriptions-item 
               v-for="(val,key,index) in accuracyData" 
               :key="key+index"
@@ -499,7 +502,7 @@ export default {
         return currentData ? currentData[type] : ''
       } else if (type === 'operatingStatus') {
         return currentData ? currentData['status'] : ''
-      } else if (type === 'assignment') {
+      } else if (type === 'assignment' || type === 'workhours') {
         return currentData ? currentData['collection'][type] : ''
       } else if (type === 'labelcount') {
         if (!currentData) return '--'
