@@ -20,8 +20,13 @@
           </el-input>
         </div>
         <div class="search-input">
-          <el-select v-model="searchForm.status" placeholder="选择任务状态" clearable>
+          <el-select v-model="searchForm.status" multiple placeholder="选择任务状态" clearable>
             <el-option v-for="item in status_count" :key="item.status" :label="getStatusLabel(item.status, item.count)" :value="item.status"></el-option>
+          </el-select>
+        </div>
+        <div class="search-input" v-if="is_owner">
+          <el-select v-model="searchForm.operator" multiple placeholder="选择作业员" clearable>
+            <el-option v-for="item in group_member" :key="item._user_id" :label="item.name" :value="item._user_id"></el-option>
           </el-select>
         </div>
         <!-- 时间 -->
@@ -79,7 +84,7 @@
          <el-table-column
           v-if="is_owner"
           show-overflow-tooltip
-          label="用户名称"
+          label="作业员"
           width="120px">
           <template slot-scope="scope">
           {{scope.row.attributes.current? scope.row.attributes.current.user_name : '--'}}
@@ -290,8 +295,9 @@ export default {
       searchForm:{
         input:'',
         icons:[],
-        status: '',
-        time: []
+        status: [],
+        time: [],
+        operator: [],
       },
       // iconsall:[],
       showFilterContent:false,
@@ -331,7 +337,7 @@ export default {
         needTitle: true,
       },
       is_owner: false,
-      is_admin: false,
+      is_admin: jsCookie.get('roles').includes('manager'),
       reassignTaskProps:{
         dialogVisible:false
       },
@@ -646,7 +652,12 @@ export default {
       if (this.searchForm.icons && this.searchForm.icons.length > 0) {
         params['filter[current.dataset.tags]'] = this.searchForm.icons.map(it => it.id).toString()
       }
-      if (this.searchForm.status) params['filter[current.status]'] = this.searchForm.status
+      if (this.searchForm.status && this.searchForm.status.length > 0) {
+        params['filter[current.status]'] = this.searchForm.status.map(it => it).toString()
+      }
+      if (this.searchForm.operator && this.searchForm.operator.length > 0) {
+        params['filter[current.operator]'] = this.searchForm.operator.map(it => it).toString()
+      }
       if (this.searchForm.time && this.searchForm.time.length > 0) {
         params['filter[startdate]'] = new Date(this.searchForm.time[0]).getTime() / 1000
         params['filter[enddate]'] = new Date(this.searchForm.time[1]).getTime() / 1000
@@ -660,8 +671,8 @@ export default {
         })
         this.subStep = task_type
         this.tableData = [...res.data]
-        this.is_owner = res.meta.is_owner //是否为管理人员(admin+组长)
-        this.is_admin = jsCookie.get('account').includes('admin') //临时方案，等后端修改权限
+        this.is_owner = res.meta.is_owner //是否为管理人员(生管+组长)
+        this.is_admin = jsCookie.get('roles') == 'manager' // 是否是生管
         this.group_member = res.meta.group_member
         this.status_count = res.meta.status_count
         this._user_id = res.meta._user_id
