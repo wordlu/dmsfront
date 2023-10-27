@@ -6,6 +6,8 @@ import axios from 'axios';
 import jsonApiStore from '@/jsonapi/lib/store'
 import { api } from '@/jsonapi/api'
 import $systemApi from '@/jsonapi/system'
+import store from '@/store'
+import { Message } from "element-ui";
 import $pyQt from '@/pyQt/main'
 import Layout1 from '@/layout'
 import Layout2 from '@/layouts/layout2'
@@ -297,7 +299,19 @@ const actions = {
           domain: ".10.86.14.200.nip.io",
           path: "/",
         }
-        const currentRoles = data.auth_info.resource_access[keycloakInfo.client_name].roles.toString()
+        const currentAccess = data.auth_info.resource_access[keycloakInfo.client_name]
+        if(!currentAccess){
+          store.dispatch('operation/logout').then(() => {
+            Message({
+              message: '该账号没有该系统的权限',
+              type: 'error',
+              duration: 2000,
+              onClose: () => {location.href = keycloakInfo.logout}
+            })
+          })
+          reject('该账号没有该系统的权限')
+        }
+        const currentRoles = currentAccess.roles.toString()
         //标注需要
         Cookies.set('roles', currentRoles, options)
         Cookies.set('account', data.auth_info.preferred_username, options)
@@ -332,7 +346,19 @@ const actions = {
           domain: ".10.86.14.200.nip.io",
           path: "/",
         }
-        const currentRoles = data.auth_info.resource_access[keycloakInfo.client_name].roles.toString()
+        const currentAccess = data.auth_info.resource_access[keycloakInfo.client_name]
+        if(!currentAccess){
+          store.dispatch('operation/logout').then(() => {
+            Message({
+              message: '该账号没有该系统的权限',
+              type: 'error',
+              duration: 2000,
+              onClose: () => {location.href = keycloakInfo.logout}
+            })
+          })
+          reject('该账号没有该系统的权限')
+        }
+        const currentRoles = currentAccess.roles.toString()
          //标注需要
         Cookies.set('roles', currentRoles, options)
         Cookies.set('account', data.auth_info.preferred_username, options)
