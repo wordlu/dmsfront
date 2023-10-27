@@ -42,7 +42,7 @@
           </el-select>
         </el-form-item>
         <el-form-item>
-          <el-select v-model="allForm.tags" placeholder="请选择数据集批次" clearable>
+          <el-select v-model="allForm.tags" multiple placeholder="请选择数据集批次" clearable>
             <el-option v-for="tag in tagsList" :key="tag.id" :label="tag.attributes.name" :value="tag.id"></el-option>
           </el-select>
         </el-form-item>
@@ -92,8 +92,8 @@
           </el-select>
         </el-form-item>
         <el-form-item>
-          <el-select v-model="stepForm.tags" placeholder="请选择数据集批次" clearable>
-            <el-option v-for="tag in tagsList" :key="tag.id" :label="tag.name" :value="tag.id"></el-option>
+          <el-select v-model="stepForm.tags" multiple placeholder="请选择数据集批次" clearable>
+            <el-option v-for="tag in tagsList" :key="tag.id" :label="tag.attributes.name" :value="tag.id"></el-option>
           </el-select>
         </el-form-item>
       </el-form>
@@ -267,7 +267,7 @@ export default {
       if (this.stepForm.group && this.stepForm.group.length > 0 ) params['groupsid'] = this.stepForm.group.join(",")
       if (this.stepForm.user && this.stepForm.user.length > 0 ) params['operator'] = this.stepForm.user.join(",")
       if (this.stepForm.stepValue) params['assignmentname'] = this.stepForm.stepValue
-      if (this.stepForm.tags) params['tags'] = this.stepForm.tags
+      if (this.stepForm.tags  && this.stepForm.tags.length > 0 ) params['origindataset'] = this.stepForm.tags.join(",")
       if (this.stepForm.date && this.stepForm.date.length > 0) {
         params['startdate'] = new Date(this.stepForm.date[0]).getTime() / 1000
         params['enddate'] = new Date(this.stepForm.date[1]).getTime() / 1000
@@ -306,6 +306,7 @@ export default {
       })
 
     },
+    //TODO 调用一次接口，将变量置于内存，changeUserList、getUserList、changeGroupList合并成一个方法
     changeUserList(isTotal=false) {
       const params = {
           fork: 'screen'
@@ -395,7 +396,7 @@ export default {
       if (this.allForm.step && this.allForm.step.length > 0) params['project.name'] = this.allForm.step.join(',')
       if (this.allForm.group && this.allForm.group.length > 0) params['project.groupsid'] = this.allForm.group.join(",")
       if (this.allForm.user && this.allForm.user.length>0 ) params['project.operator'] = this.allForm.user.join(",")
-      if (this.allForm.tags) params['step.tags'] = this.allForm.tags
+      if (this.allForm.tags && this.allForm.tags.length>0) params['step.origindataset'] = this.allForm.tags.join(",")
       if (this.allForm.date && this.allForm.date.length > 0) {
         params['startdate'] = new Date(this.allForm.date[0]).getTime() / 1000
         params['enddate'] = new Date(this.allForm.date[1]).getTime() / 1000
@@ -435,18 +436,15 @@ export default {
     },
     getTagsList(data) {
       const params = {
-        'filter[category]': '批次'
+        'filter[created][min]': '2000-01-01',
+        'filter[project]': this.stepList[0]['res-id']
       }
-      if (this.stepResId) {
-        params['filter[project]'] = this.stepResId
-      }
-      const sourceuri = `${data.sourceuri}/api/ca_dms/models/tags`
+      const sourceuri = `${data.sourceuri}/api/ca_dms/models/datasets`
       findAllJsonapiData(sourceuri, params).then((res) => {
-        this.tagsList = res.data.filter(it => it.attributes.name !== '批次')
+        console.log(res.data)
+        this.tagsList = res.data
       })
-      // this.$api['findAll']('tags', params).then(res=>{
-      //   this.tagsList = res.data.filter(it => it.name !== '批次')
-      // })
+
     },
   }
 }
