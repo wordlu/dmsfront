@@ -89,7 +89,7 @@ class api extends ResultModel{
       .then(res=>{
         resolve('delete')
       }).catch(error=>{
-        if(error.includes('deleteRecord: Missing')){
+        if(typeof(error)==='string' && error.includes('deleteRecord: Missing')){
           resolve('delete')
         }else{
           errors(error)
@@ -109,7 +109,7 @@ class api extends ResultModel{
       .then(res=>{
         resolve('delete')
       }).catch(error=>{
-        if(error.includes('deleteRecord: Missing')){
+        if(typeof(error)==='string' && error.includes('deleteRecord: Missing')){
           resolve('delete')
         }else{
           errors(error)
