@@ -89,7 +89,7 @@ export default {
   methods:{
     hideFilterContent(e) {
       // 判断是否点击需隐藏的 div 及其内部元素
-      if (!this.$refs.filterContent.contains(e.target)) {
+      if (this.showFilterContent && !this.$refs.filterContent.contains(e.target)) {
         this.$emit('setShowFilterContent',false)
       }
     },

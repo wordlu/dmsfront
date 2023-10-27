@@ -25,7 +25,7 @@
           </el-select>
         </div>
         <div class="search-input" v-if="is_owner">
-          <el-select v-model="searchForm.operator" multiple placeholder="选择作业员" clearable>
+          <el-select v-model="searchForm.operator" multiple placeholder="选择操作员" clearable>
             <el-option v-for="item in group_member" :key="item._user_id" :label="item.name" :value="item._user_id"></el-option>
           </el-select>
         </div>
@@ -84,7 +84,7 @@
          <el-table-column
           v-if="is_owner"
           show-overflow-tooltip
-          label="作业员"
+          label="操作员"
           width="120px">
           <template slot-scope="scope">
           {{scope.row.attributes.current? scope.row.attributes.current.user_name : '--'}}
@@ -191,6 +191,15 @@
           </el-descriptions-item>
       </el-descriptions>
         <el-descriptions title="任务信息" v-show="is_owner">
+            <el-descriptions-item label="操作员">
+              {{getRowData(currentRow, 'user_name')}}
+            </el-descriptions-item>
+            <el-descriptions-item label="作业状态">
+              {{getRowData(currentRow, 'operatingStatus')}}
+            </el-descriptions-item>
+            <el-descriptions-item label="任务状态">
+              {{getRowData(currentRow, 'status')}}
+            </el-descriptions-item>
             <el-descriptions-item 
               v-for="item in DetailsDialogDataHeader" 
               :key="item.key"
@@ -201,7 +210,7 @@
               {{getRowData(currentRow, 'framenum')}}
             </el-descriptions-item>
             <el-descriptions-item label="人工耗时(小时)">
-              {{parseFloat((getRowData(currentRow, 'workhours') / 3600).toFixed(2))}}
+              {{parseFloat((getRowData(currentRow, 'workhours') / 3600).toFixed(4))}}
             </el-descriptions-item>
             <el-descriptions-item 
               v-for="(val,key,index) in accuracyData" 
@@ -498,7 +507,7 @@ export default {
         return currentData ? currentData['dataset']['tags'] : ''
       } else if (type === 'framenum') {
         return currentData ? currentData['dataset']['framenum'] : ''
-      } else if (type === 'cat') {
+      } else if (type === 'cat' || type === 'user_name') {
         return currentData ? currentData[type] : ''
       } else if (type === 'operatingStatus') {
         return currentData ? currentData['status'] : ''
