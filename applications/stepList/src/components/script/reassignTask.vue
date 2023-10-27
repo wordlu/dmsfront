@@ -1,7 +1,6 @@
 <template>
   <div class="addUser">
     <el-dialog
-      :title="`重新分配 ${ reassignTaskProps.row.attributes.taskname }`"
       :visible.sync="reassignTaskProps.dialogVisible"
       width="450px"
       :before-close="handleClose">
