@@ -112,8 +112,10 @@ export default {
       this.dataFromZTREE = {} 
     },
     reData(){
+      this.$refs.usersTable.getList();
+
+      console.log("this.$emit('reData')list");
       this.search.groups = ''
-      this.search.aa+='a'
 
       this.getgroups1()
     },

@@ -136,13 +136,12 @@ export default {
                 message: `用户组 ${this.ruleForm.name} 修改成功`,
                 type: 'success'
               });
+              // 更新列表
               this.$emit('reData')
               this.addGropProps.parentId = null
               this.addGropProps.type = null
               this.addGropProps.row = null
               this.addGropProps.dialogVisible = false
-              // 更新列表
-              this.$emit('child-event', res);
             })
           }else{
             this.$labelApi['addItem']('groups',this.ruleForm).then(res=>{
@@ -153,6 +152,7 @@ export default {
                 message: `用户组 ${this.ruleForm.name} 创建成功`,
                 type: 'success'
               });
+              // 更新列表
               this.$emit('reData')
               this.addGropProps.parentId = null
               this.addGropProps.dialogVisible = false

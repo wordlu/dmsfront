@@ -97,6 +97,7 @@ export default {
       })
     },
     reData(){
+      // console.log("this.$emit('reData')index");
       this.$emit('reData')
     },
     addGroup(){
