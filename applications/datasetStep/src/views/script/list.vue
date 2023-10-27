@@ -1,6 +1,6 @@
 <template>
   <div id="scriptList">
-    <div class="header-area">
+    <!-- <div class="header-area">
       <el-steps :active="active" finish-status="wait" process-status="finish" class="step-area">
         <el-step 
           v-for="(item, index) in steplist"
@@ -9,7 +9,7 @@
           icon="el-icon-share" 
           @click.native="next(index, item)"></el-step>
       </el-steps>
-    </div>
+    </div> -->
     <div class="btn-area">
       <el-button size="mini" class="create-task" @click="dialogVisible = true">创建任务</el-button>
     </div>
@@ -92,11 +92,11 @@ export default {
         });
       })
     },
-    next(i, data) {
-      this.active = i;
-      this.projectId = data['res-id']
-      this.getUrl(data)
-    },
+    // next(i, data) {
+    //   this.active = i;
+    //   this.projectId = data['res-id']
+    //   this.getUrl(data)
+    // },
     getUrl(data, urlParam) {
       this.currentStep = data
       this.url = data.sourceuri + this.iframeSrc + this.projectId
@@ -131,13 +131,11 @@ export default {
   height: 100%;
   overflow: auto;
   padding: 0 24px;
-  // display: flex;
-  padding: 20px;
 
   .btn-area {
     display: flex;
     justify-content: flex-end;
-    padding: 24px;
+    padding: 5px 24px;
 
     .create-task {
       background: #FF7900;
@@ -148,26 +146,26 @@ export default {
     }
   }
 
-  .header-area {
-    width: 100%;
-    display: flex;
-    align-items: center;
+  // .header-area {
+  //   width: 100%;
+  //   display: flex;
+  //   align-items: center;
 
-    .step-area {
+  //   .step-area {
 
-      width: 100%;
+  //     width: 100%;
 
-      .el-step {
-        cursor: pointer;
-      }
-      .el-step__head.is-finish, .el-step__title.is-finish {
-        color: #ff7900;
-      }
-    }
-  }
+  //     .el-step {
+  //       cursor: pointer;
+  //     }
+  //     .el-step__head.is-finish, .el-step__title.is-finish {
+  //       color: #ff7900;
+  //     }
+  //   }
+  // }
   .iframe-area{
     width: 100%;
-    height: calc(100vh - 250px);
+    height: calc(100vh - 190px);
   }
 
   
