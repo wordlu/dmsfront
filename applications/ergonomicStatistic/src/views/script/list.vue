@@ -30,12 +30,14 @@
           </el-date-picker>
         </el-form-item>
         <el-form-item>
-          <el-select v-model="allForm.group" placeholder="请选择组" @change="getUserList(true)" clearable>
+          <el-select v-model="allForm.group" multiple placeholder="请选择组" @change="changeUserList(true)" clearable>
+            <!-- <el-select v-model="allForm.group" multiple placeholder="请选择组"  clearable> -->
             <el-option v-for="group in groupList" :key="group.groupid" :label="group.groupname" :value="group.groupid"></el-option>
           </el-select>
         </el-form-item>
         <el-form-item>
-          <el-select v-model="allForm.user" placeholder="请选择人员" @change="getUserList(true)" clearable>
+          <el-select v-model="allForm.user" multiple placeholder="请选择人员" @change="changeGroupList(true)" clearable>
+            <!-- <el-select v-model="allForm.user" multiple placeholder="请选择人员" clearable> -->
             <el-option v-for="user in userList" :key="user.operator" :label="user.username" :value="user.operator"></el-option>
           </el-select>
         </el-form-item>
@@ -78,12 +80,14 @@
           </el-select>
         </el-form-item>
         <el-form-item>
-          <el-select v-model="stepForm.group" placeholder="请选择组" @change="getUserList" clearable>
+          <el-select v-model="stepForm.group" multiple placeholder="请选择组" @change="changeUserList" clearable>
+            <!-- <el-select v-model="stepForm.group" placeholder="请选择组"  clearable> -->
             <el-option v-for="group in groupList" :key="group.groupid" :label="group.groupname" :value="group.groupid"></el-option>
           </el-select>
         </el-form-item>
         <el-form-item>
-          <el-select v-model="stepForm.user" placeholder="请选择人员" @change="getUserList" clearable>
+          <el-select v-model="stepForm.user" multiple placeholder="请选择人员" @change="changeGroupList" clearable>
+          <!-- <el-select v-model="stepForm.user" placeholder="请选择人员"  clearable> -->
             <el-option v-for="user in userList" :key="user.operator" :label="user.username" :value="user.operator"></el-option>
           </el-select>
         </el-form-item>
@@ -260,8 +264,8 @@ export default {
         step: this.stepResId, 
         fork: 'workstat'
       }
-      if (this.stepForm.group) params['groupsid'] = this.stepForm.group
-      if (this.stepForm.user) params['operator'] = this.stepForm.user
+      if (this.stepForm.group && this.stepForm.group.length > 0 ) params['groupsid'] = this.stepForm.group.join(",")
+      if (this.stepForm.user && this.stepForm.user.length > 0 ) params['operator'] = this.stepForm.user.join(",")
       if (this.stepForm.stepValue) params['assignmentname'] = this.stepForm.stepValue
       if (this.stepForm.tags) params['tags'] = this.stepForm.tags
       if (this.stepForm.date && this.stepForm.date.length > 0) {
@@ -283,27 +287,50 @@ export default {
       if (!data) return '--'
       return data[type]
     },
-    // changeUserList() {
-    //   // let params = {}
-    //   // if (this.allForm.group) {
-    //   //   this.allForm.user = ''
-    //   //   params['filter[groups]'] = this.allForm.group
-    //   // }
-    //   // this.getUserList(params)
-    //   this.getUserList()
-    // },
-    getUserList(isToal=false) {
+    changeGroupList(isTotal=false){
+      const params = {
+          fork: 'screen'
+      }
+      if (!isTotal){
+        if (this.stepForm.stepValue) params['hierarchiesname'] = this.stepForm.stepValue
+        if (this.stepForm.user && this.stepForm.user.length > 0) params['operator'] = this.stepForm.user.join(",")
+      }else{
+        if (this.allForm.user && this.allForm.user.length > 0) params['operator'] = this.allForm.user.join(",")
+      }
+      func_collect_data(params).then((data) => {
+        var grouparr = Array()
+        data.forEach((item) => {
+          grouparr.push({"groupname":item.groupname,"groupid":item.groupsid})
+        })
+        this.groupList = grouparr
+      })
+
+    },
+    changeUserList(isTotal=false) {
+      const params = {
+          fork: 'screen'
+      }
+      if (!isTotal){
+        if (this.stepForm.stepValue) params['hierarchiesname'] = this.stepForm.stepValue
+        if (this.stepForm.group && this.stepForm.group.length > 0) params['groupsid'] = this.stepForm.group.join(",")
+      }else{
+        if (this.allForm.group && this.allForm.group.length > 0) params['groupsid'] = this.allForm.group.join(",")
+      }
+      func_collect_data(params).then((data) => {
+        var userarr = Array()
+        data.forEach((item) => {
+          userarr.push(...item.user_list)
+        })
+        this.userList = userarr
+      })
+    },
+    getUserList(isTotal=false) {
       // 添加步骤信息
       const params = {
           fork: 'screen'
       }
-      if(isToal) {
-        if (this.allForm.group) params['groupsid'] = this.allForm.group
-        if (this.allForm.user) params['operator'] = this.allForm.user
-      }else{
+      if (!isTotal){
         if (this.stepForm.stepValue) params['hierarchiesname'] = this.stepForm.stepValue
-        if (this.stepForm.group) params['groupsid'] = this.stepForm.group
-        if (this.stepForm.user) params['operator'] = this.stepForm.user
       }
       
       func_collect_data(params).then((data) => {
@@ -366,8 +393,8 @@ export default {
           "fork": 'totalstat'
       }
       if (this.allForm.step && this.allForm.step.length > 0) params['project.name'] = this.allForm.step.join(',')
-      if (this.allForm.group) params['project.groupsid'] = this.allForm.group
-      if (this.allForm.user) params['project.operator'] = this.allForm.user
+      if (this.allForm.group && this.allForm.group.length > 0) params['project.groupsid'] = this.allForm.group.join(",")
+      if (this.allForm.user && this.allForm.user.length>0 ) params['project.operator'] = this.allForm.user.join(",")
       if (this.allForm.tags) params['step.tags'] = this.allForm.tags
       if (this.allForm.date && this.allForm.date.length > 0) {
         params['startdate'] = new Date(this.allForm.date[0]).getTime() / 1000
