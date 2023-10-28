@@ -21,16 +21,16 @@
       <el-table-column
         label="用户名称" >
         <template slot-scope="scope">
-        {{scope.row?.name}}
+        {{scope.row?.name}}{{scope.row?.id==search.res.owner?' (组长)':''}}
         </template>
       </el-table-column>
-      <el-table-column
+      <!-- <el-table-column
         prop="id"
         label="id" >
         <template slot-scope="scope">
         {{scope.row.id}}
         </template>
-      </el-table-column>
+      </el-table-column> -->
       <!-- 数据集名称 -->
       <el-table-column >
         <template slot-scope="scope">
@@ -110,7 +110,6 @@ export default {
   props:{
     search:Object,
     iconsall:Array,
-    dataFromZTREE:Object
   },
   data(){
     return{
@@ -195,6 +194,8 @@ export default {
       this.editData.groups = this.editDataGroups
       this.$labelApi['updateItem']('users',this.editData.id,this.editData).then(res=>{
           this.getList()
+          
+          this.$emit('getGroups')
           this.$message({
             message: '编辑成功',
             type: 'success'

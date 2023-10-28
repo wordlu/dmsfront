@@ -120,7 +120,7 @@ export default {
         this.$router.push({path:'/login'})
       }
       if (window.location.href.includes("http://localhost")) {
-        location.reload();
+        location.reload(); //本地刷新
       }else{
       }
 

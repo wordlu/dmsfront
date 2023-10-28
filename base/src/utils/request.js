@@ -50,25 +50,30 @@ service.interceptors.response.use(
 
     if(error == 'Error: Request failed with status code 401'){
 
-      // 直接退出
-      MessageBox.alert('登录过期请重新登录', '登录过期', {
-        confirmButtonText: '确定',
-        callback: action => {
-          store.dispatch('operation/logout').then(() => {
 
-            // location.reload()
-            // resetTokenExpire = 0
-          })
-          if(process.env.NODE_ENV !== "development"){
-            location.href = keycloakInfo.logout
-          }
-        }
-      });
-      if(process.env.NODE_ENV !== "development"){
-        location.href = keycloakInfo.logout
-      }
 
       if(Cookies.get('refresh_token')){
+        console.log(keycloakInfo.logout,'keycloakInfo.logout',keycloakInfo.logout_redirect_uri,'keycloakInfo.logout_redirect_uri;');
+        // location.href = keycloakInfo.logout
+        // alert('开发测试1')
+        // 直接退出
+        MessageBox.alert('请重新登录', '登录过期', {
+          confirmButtonText: '确定',
+          callback: action => {
+            store.dispatch('operation/logout').then(() => {
+
+              // location.reload()
+              resetTokenExpire = 0
+            })
+            if(process.env.NODE_ENV !== "development"){
+              location.href = keycloakInfo.logout
+              // alert('开发测试')
+            }
+          }
+        });
+        // if(process.env.NODE_ENV !== "development"){
+        //   location.href = keycloakInfo.logout
+        // }
         // if(resetTokenExpire == 0){
         //   await store.dispatch('operation/resetToken',Cookies.get('refresh_token')).then((res) => {
         //     console.log('重新登录了')
@@ -97,27 +102,24 @@ service.interceptors.response.use(
         //       })
         //     }
         //   });
-          if(process.env.NODE_ENV !== "development"){
-            location.href = keycloakInfo.logout
-          }
+          // if(process.env.NODE_ENV !== "development"){
+          //   location.href = keycloakInfo.logout
+          // }
         // }
       }else{
-        MessageBox.alert('登录过期请重新登录', '登录过期', {
+        MessageBox.alert('登录过期请重新登录一下', '登录过期', {
           confirmButtonText: '确定',
           callback: action => {
             store.dispatch('operation/logout').then(() => {
 
-              // location.reload()
-              // resetTokenExpire = 0
+              location.reload()
+              resetTokenExpire = 0
             })
             if(process.env.NODE_ENV !== "development"){
               location.href = keycloakInfo.logout
             }
           }
         });
-        if(process.env.NODE_ENV !== "development"){
-          location.href = keycloakInfo.logout
-        }
       }
       resetTokenExpire++
     }else if(error == 'Error: Request failed with status code 403'){

@@ -21,6 +21,8 @@ export function errors(error){
     }
   }
 
+  error = (error.response || {}).data || {};
+  console.log('error', error)
   if (error.errors) {
     if(error.errors.length == 1){
       Message({

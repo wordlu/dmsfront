@@ -1,13 +1,13 @@
 <template>
   <div class="search-filter">
-    <div class="filter-btn" @click="openFilterContent">
+    <div class="filter-btn" @click.stop="openFilterContent">
       <svg-icon icon-class="dataSetListFilter" class="dataSetListFilter" style="width:15px;height:15px"/>
       <span>
         筛选
       </span>
       <svg-icon icon-class="dataSetlistRight" class="dataSetlistRight"  style="width:12px;height:12px"/>
     </div>
-    <div class="filter-btn-content" v-if="showFilterContent">
+    <div class="filter-btn-content" ref="filterContent" v-show="showFilterContent">
       <div class="filter-bar">
         <el-autocomplete
           placeholder="搜索标签"
@@ -109,9 +109,18 @@ export default {
     this.getIcons()
   },
   mounted(){
-    
+    document.addEventListener('click', this.hideFilterContent);
+  },
+  beforeDestroy() {
+    document.removeEventListener('click', this.hideFilterContent);
   },
   methods:{
+    hideFilterContent(e) {
+      // 判断是否点击需隐藏的 div 及其内部元素
+      if (this.showFilterContent && !this.$refs.filterContent.contains(e.target)) {
+        this.$emit('setShowFilterContent',false)
+      }
+    },
     getIcons(){
       const params = {
         project:this.projectId, 
@@ -125,12 +134,6 @@ export default {
         this.setIconsAllStatus()
         this.restaurants = JSON.parse(JSON.stringify(this.icons_all))
       })
-      // this.$api['findAll']('tags', params).then(res=>{
-      //   this.icons_all = res.data
-      //   this.$emit('setAllTags',this.icons_all)
-      //   this.setIconsAllStatus()
-      //   this.restaurants = JSON.parse(JSON.stringify(this.icons_all))
-      // })
     },
     setIconsAllStatus(){
       let arr = this.icons.filter((item)=>{

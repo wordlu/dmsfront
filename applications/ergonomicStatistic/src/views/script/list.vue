@@ -30,17 +30,19 @@
           </el-date-picker>
         </el-form-item>
         <el-form-item>
-          <el-select v-model="allForm.group" placeholder="请选择组" @change="changeUserList" clearable>
-            <el-option v-for="group in groupList" :key="group.id" :label="group.name" :value="group.id"></el-option>
+          <el-select v-model="allForm.group" multiple placeholder="请选择组" @change="changeUserList(true)" clearable>
+            <!-- <el-select v-model="allForm.group" multiple placeholder="请选择组"  clearable> -->
+            <el-option v-for="group in groupList" :key="group.groupid" :label="group.groupname" :value="group.groupid"></el-option>
           </el-select>
         </el-form-item>
         <el-form-item>
-          <el-select v-model="allForm.user" placeholder="请选择人员" clearable>
-            <el-option v-for="user in userList" :key="user.id" :label="user.name" :value="user.id"></el-option>
+          <el-select v-model="allForm.user" multiple placeholder="请选择人员" @change="changeGroupList(true)" clearable>
+            <!-- <el-select v-model="allForm.user" multiple placeholder="请选择人员" clearable> -->
+            <el-option v-for="user in userList" :key="user.operator" :label="user.username" :value="user.operator"></el-option>
           </el-select>
         </el-form-item>
         <el-form-item>
-          <el-select v-model="allForm.tags" placeholder="请选择数据集批次" clearable>
+          <el-select v-model="allForm.tags" multiple placeholder="请选择数据集" clearable>
             <el-option v-for="tag in tagsList" :key="tag.id" :label="tag.attributes.name" :value="tag.id"></el-option>
           </el-select>
         </el-form-item>
@@ -64,23 +66,34 @@
           <el-radio-button label="table">按表格查看</el-radio-button>
         </el-radio-group>
         <el-form-item>
-          <el-select v-model="stepForm.stepValue" placeholder="请选择步骤" @change="changeUserList">
+          <el-date-picker
+            v-model="stepForm.date"
+            type="daterange"
+            range-separator="-"
+            start-placeholder="开始日期"
+            end-placeholder="结束日期">
+          </el-date-picker>
+        </el-form-item>
+        <el-form-item>
+          <el-select v-model="stepForm.stepValue" placeholder="请选择步骤" @change="getUserList">
             <el-option v-for="item in currentHierarchies" :key="item.id" :label="item.name" :value="item.name"></el-option>
           </el-select>
         </el-form-item>
         <el-form-item>
-          <el-select v-model="stepForm.group" placeholder="请选择组" @change="changeUserList" clearable>
-            <el-option v-for="group in groupList" :key="group.id" :label="group.name" :value="group.id"></el-option>
+          <el-select v-model="stepForm.group" multiple placeholder="请选择组" @change="changeUserList" clearable>
+            <!-- <el-select v-model="stepForm.group" placeholder="请选择组"  clearable> -->
+            <el-option v-for="group in groupList" :key="group.groupid" :label="group.groupname" :value="group.groupid"></el-option>
           </el-select>
         </el-form-item>
         <el-form-item>
-          <el-select v-model="stepForm.user" placeholder="请选择人员" clearable>
-            <el-option v-for="user in userList" :key="user.id" :label="user.name" :value="user.id"></el-option>
+          <el-select v-model="stepForm.user" multiple placeholder="请选择人员" @change="changeGroupList" clearable>
+          <!-- <el-select v-model="stepForm.user" placeholder="请选择人员"  clearable> -->
+            <el-option v-for="user in userList" :key="user.operator" :label="user.username" :value="user.operator"></el-option>
           </el-select>
         </el-form-item>
         <el-form-item>
-          <el-select v-model="stepForm.tags" placeholder="请选择数据集批次" clearable>
-            <el-option v-for="tag in tagsList" :key="tag.id" :label="tag.name" :value="tag.id"></el-option>
+          <el-select v-model="stepForm.tags" multiple placeholder="请选择数据集" clearable>
+            <el-option v-for="tag in tagsList" :key="tag.id" :label="tag.attributes.name" :value="tag.id"></el-option>
           </el-select>
         </el-form-item>
       </el-form>
@@ -210,8 +223,8 @@ export default {
   },
   created() {
     this.getSteps() //获取步骤
-    this.getGroups() //获取组
-    this.getUserList() //获取用户
+    // this.getGroups() //获取组
+    this.getUserList(true) //获取用户
   },
   mounted(){
     this.chartItemWidth = this.$refs.chartAreaItem.offsetWidth - 24 * 4
@@ -251,13 +264,18 @@ export default {
         step: this.stepResId, 
         fork: 'workstat'
       }
-      if (this.stepForm.group) params['project.groupsid'] = this.stepForm.group
-      if (this.stepForm.user) params['project.operator'] = this.stepForm.user
+      if (this.stepForm.group && this.stepForm.group.length > 0 ) params['groupsid'] = this.stepForm.group.join(",")
+      if (this.stepForm.user && this.stepForm.user.length > 0 ) params['operator'] = this.stepForm.user.join(",")
       if (this.stepForm.stepValue) params['assignmentname'] = this.stepForm.stepValue
-      if (this.stepForm.tags) params['tags'] = this.stepForm.tags
+      if (this.stepForm.tags  && this.stepForm.tags.length > 0 ) params['origindataset'] = this.stepForm.tags.join(",")
+      if (this.stepForm.date && this.stepForm.date.length > 0) {
+        params['startdate'] = new Date(this.stepForm.date[0]).getTime() / 1000
+        params['enddate'] = new Date(this.stepForm.date[1]).getTime() / 1000
+      }
       func_collect_data(params).then((data) => {
         this.stepChartData = data
       })
+      this.getUserList()
     },
     getTaskCard(data, type) {
       if (!data) return '--'
@@ -269,36 +287,88 @@ export default {
       if (!data) return '--'
       return data[type]
     },
-    changeUserList() {
-      let params = {}
-      if (this.allForm.group) {
-        this.allForm.user = ''
-        params['filter[groups]'] = this.allForm.group
+    changeGroupList(isTotal=false){
+      const params = {
+          fork: 'screen'
       }
-      this.getUserList(params)
+      if (!isTotal){
+        if (this.stepForm.stepValue) params['hierarchiesname'] = this.stepForm.stepValue
+        if (this.stepForm.user && this.stepForm.user.length > 0) params['operator'] = this.stepForm.user.join(",")
+      }else{
+        if (this.allForm.user && this.allForm.user.length > 0) params['operator'] = this.allForm.user.join(",")
+      }
+      func_collect_data(params).then((data) => {
+        var grouparr = Array()
+        data.forEach((item) => {
+          grouparr.push({"groupname":item.groupname,"groupid":item.groupsid})
+        })
+        this.groupList = grouparr
+      })
+
     },
-    getUserList(data) {
-      const params={
-        ...data,
-        'sort':'-created',
-        'include':'groups'//附加组信息
+    //TODO 调用一次接口，将变量置于内存，changeUserList、getUserList、changeGroupList合并成一个方法
+    changeUserList(isTotal=false) {
+      const params = {
+          fork: 'screen'
       }
-      this.$labelApi['findAll']('users',params).then(res=>{
-        this.userList = res.data
+      if (!isTotal){
+        if (this.stepForm.stepValue) params['hierarchiesname'] = this.stepForm.stepValue
+        if (this.stepForm.group && this.stepForm.group.length > 0) params['groupsid'] = this.stepForm.group.join(",")
+      }else{
+        if (this.allForm.group && this.allForm.group.length > 0) params['groupsid'] = this.allForm.group.join(",")
+      }
+      func_collect_data(params).then((data) => {
+        var userarr = Array()
+        data.forEach((item) => {
+          userarr.push(...item.user_list)
+        })
+        this.userList = userarr
       })
     },
-    getGroups() {
-      this.$labelApi['findAll']('groups',{index:2}).then(res=>{
-        this.groupList = res.data
+    getUserList(isTotal=false) {
+      // 添加步骤信息
+      const params = {
+          fork: 'screen'
+      }
+      if (!isTotal){
+        if (this.stepForm.stepValue) params['hierarchiesname'] = this.stepForm.stepValue
+      }
+      
+      func_collect_data(params).then((data) => {
+        var userarr = Array()
+        var grouparr = Array()
+        data.forEach((item) => {
+          grouparr.push({"groupname":item.groupname,"groupid":item.groupsid})
+          userarr.push(...item.user_list)
+        })
+        this.groupList = grouparr
+        this.userList = userarr
+        // this.userList = res.data
       })
+      // const params={
+      //   ...data,
+      //   'sort':'-created',
+      //   'include':'groups'//附加组信息
+      // }
+      // this.$labelApi['findAll']('users',params).then(res=>{
+      //   this.userList = res.data
+      // })
     },
+    // getGroups() {
+    //   this.$labelApi['findAll']('groups',{index:2}).then(res=>{
+    //     this.groupList = res.data
+    //   })
+    // },
     //双击图表跳转事件
     doubleClickChart(data) {
       window.history.pushState(null,'',`/project/taskManage?step=${data}`)
     },
     handleClick(tab, event) {
       const name = tab.name
-      if(name === "任务进度") return;
+      if(name === "first") {
+        this.getUserList(true) 
+        return;
+      }
       const tabData = this.stepList.find(it => it.name === name)
       this.stepResId = tabData['res-id']
       this.currentHierarchies = tabData.hierarchies
@@ -324,9 +394,9 @@ export default {
           "fork": 'totalstat'
       }
       if (this.allForm.step && this.allForm.step.length > 0) params['project.name'] = this.allForm.step.join(',')
-      if (this.allForm.group) params['groupsid'] = this.allForm.group
-      if (this.allForm.user) params['operator'] = this.allForm.user
-      if (this.allForm.tags) params['step.tags'] = this.allForm.tags
+      if (this.allForm.group && this.allForm.group.length > 0) params['project.groupsid'] = this.allForm.group.join(",")
+      if (this.allForm.user && this.allForm.user.length>0 ) params['project.operator'] = this.allForm.user.join(",")
+      if (this.allForm.tags && this.allForm.tags.length>0) params['step.origindataset'] = this.allForm.tags.join(",")
       if (this.allForm.date && this.allForm.date.length > 0) {
         params['startdate'] = new Date(this.allForm.date[0]).getTime() / 1000
         params['enddate'] = new Date(this.allForm.date[1]).getTime() / 1000
@@ -366,18 +436,15 @@ export default {
     },
     getTagsList(data) {
       const params = {
-        'filter[category]': '批次'
+        'filter[created][min]': '2000-01-01',
+        'filter[project]': this.stepList[0]['res-id']
       }
-      if (this.stepResId) {
-        params['filter[project]'] = this.stepResId
-      }
-      const sourceuri = `${data.sourceuri}/api/ca_dms/models/tags`
+      const sourceuri = `${data.sourceuri}/api/ca_dms/models/datasets`
       findAllJsonapiData(sourceuri, params).then((res) => {
-        this.tagsList = res.data.filter(it => it.attributes.name !== '批次')
+        console.log(res.data)
+        this.tagsList = res.data
       })
-      // this.$api['findAll']('tags', params).then(res=>{
-      //   this.tagsList = res.data.filter(it => it.name !== '批次')
-      // })
+
     },
   }
 }

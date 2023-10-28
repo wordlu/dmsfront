@@ -1,13 +1,13 @@
 <template>
   <div class="search-filter">
-    <div class="filter-btn" @click="openFilterContent">
+    <div class="filter-btn" @click.stop="openFilterContent">
       <svg-icon icon-class="scriptListFilter" class="scriptListFilter" style="width:15px;height:15px"/>
       <span>
         筛选
       </span>
       <svg-icon icon-class="scriptlistRight" class="scriptlistRight" style="width:12px;height:12px"/>
     </div>
-    <div class="filter-btn-content" v-if="showFilterContent">
+    <div class="filter-btn-content" ref="filterContent" v-show="showFilterContent">
       <div class="filter-bar">
         <el-autocomplete
           placeholder="搜索标签"
@@ -81,9 +81,18 @@ export default {
     this.getIcons()
   },
   mounted(){
-    
+    document.addEventListener('click', this.hideFilterContent);
+  },
+  beforeDestroy() {
+    document.removeEventListener('click', this.hideFilterContent);
   },
   methods:{
+    hideFilterContent(e) {
+      // 判断是否点击需隐藏的 div 及其内部元素
+      if (this.showFilterContent && !this.$refs.filterContent.contains(e.target)) {
+        this.$emit('setShowFilterContent',false)
+      }
+    },
     getIcons(){
       this.$api['findAll']('tags',{project:this.$route.params.id, category: '行为交互,环境,道路,车辆,trip,项目,批次,自定义场景'}).then(res=>{
         this.icons_all = res.data

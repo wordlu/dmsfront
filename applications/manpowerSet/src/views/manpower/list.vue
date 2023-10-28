@@ -1,7 +1,7 @@
 <template>
   <div id="scriptList">
     <!-- 树 -->
-    <zTreeVue  @child-event="handleChildEvent" @reData="reData" :treesOptions="treesOptions" />
+    <zTreeVue ref="zTreeVue"  @child-event="handleChildEvent" @reData="reData" :treesOptions="treesOptions" />
     <!-- <button>新增</button> -->
     <div class="table_list">
       <!-- 筛选 -->
@@ -36,7 +36,7 @@
           </el-select>
         </div>
       </div>
-      <usersTable ref="usersTable" :iconsall="iconsall"  :dataFromZTREE="dataFromZTREE" :search="search" @contactDialog="addScript"/>
+      <usersTable ref="usersTable" :iconsall="iconsall" @getGroups="getGroups"  :search="search" @contactDialog="addScript"/>
     </div>
   </div>
 </template>
@@ -96,18 +96,27 @@ export default {
   },
   watch:{
     dataFromZTREE(newValue, oldValue) {
-      this.search.groups = newValue.id
+
+      this.search.groups = newValue.id||''
     }
   },
   created(){
     this.getgroups1()
   },
   methods:{
+    getGroups(){
+      // 更新
+      this.$refs.zTreeVue.getGroups();
+    },
     clearUserGroup() {
       this.dataFromZTREE = {} 
     },
     reData(){
+      this.$refs.usersTable.getList();
+
+      console.log("this.$emit('reData')list");
       this.search.groups = ''
+
       this.getgroups1()
     },
     getgroups1(){
@@ -117,6 +126,8 @@ export default {
     },
     handleChildEvent(dataFromChild) {
       this.dataFromZTREE = dataFromChild;
+      this.search.res = dataFromChild
+      // this.search.groups = newValue.id||''
     },
     setAllTags(tags){
       this.iconsall = tags
