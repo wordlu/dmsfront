@@ -237,7 +237,7 @@
     </div>
     <div v-else class="chart-area">
       <el-row :gutter="12">
-        <el-col :span="3" v-for="(value,keyName) in cardArray" :key="keyName" style="margin-bottom: 20px;">
+        <el-col :span="3" v-for="(value,keyName) in cardArray" :key="keyName" style="margin-bottom: 20px;min-width:170px">
           <el-card shadow="always" :body-style="{ 'text-align':'center' }">
             <div class="card-name">{{ keyName }}</div>
             <div class="card-value">{{ value }}</div>
