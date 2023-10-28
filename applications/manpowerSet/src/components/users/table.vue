@@ -227,7 +227,9 @@ export default {
       })
     },
     addUser(){
-      this.addUserProps.dialogVisible = true
+      this.$message('请联系管理员进行添加用户');
+      
+      // this.addUserProps.dialogVisible = true
     },
     toggleSelection(rows) {
       if (rows) {
