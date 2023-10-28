@@ -75,7 +75,9 @@
           </template>
         </el-table-column>
         <!-- bag名 -->
-        <el-table-column label="bag名" show-overflow-tooltip width="240px" class-name="cell-cursor">
+        <el-table-column label="bag名" 
+          :sortable="true" :sort-method="sortByDate"
+          show-overflow-tooltip width="240px" class-name="cell-cursor">
           <template slot-scope="scope">
             {{getBagName(getRowData(scope.row, 'datasetPrefix'))}}
           </template>
@@ -405,6 +407,11 @@ export default {
   created(){
   },
   methods: {
+    sortByDate(obj1, obj2) {
+      let val1 = this.getBagName(this.getRowData(obj1, 'datasetPrefix'))
+      let val2 = this.getBagName(this.getRowData(obj2, 'datasetPrefix'))
+      return val1.localeCompare(val2)
+    },
     getStatusLabel(name, count) {
       return `${name}（${count}）`
     },
