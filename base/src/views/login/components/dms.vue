@@ -14,12 +14,12 @@
 
       <div class="loginFrom">
         <iframe
-          id="loginFrom" 
+          id="loginFrom"
           :src="$keycloak.login" frameborder="0">
         </iframe>
-        <el-button class="forgot" type="text" @click="openChangePasswordPage" style="font-size:12px;float:right">
+        <!-- <el-button class="forgot" type="text" @click="openChangePasswordPage" style="font-size:12px;float:right">
           {{ $t('login.forgot') }}
-        </el-button>
+        </el-button> -->
       </div>
     </div>
 
@@ -196,7 +196,7 @@ export default {
         font-weight: 400;
       }
     }
-    
+
     #loginFrom{
       width: 480px;
       height: 350px;
