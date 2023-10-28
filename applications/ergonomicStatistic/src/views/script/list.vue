@@ -42,7 +42,7 @@
           </el-select>
         </el-form-item>
         <el-form-item>
-          <el-select v-model="allForm.tags" multiple placeholder="请选择数据集批次" clearable>
+          <el-select v-model="allForm.tags" multiple placeholder="请选择数据集" clearable>
             <el-option v-for="tag in tagsList" :key="tag.id" :label="tag.attributes.name" :value="tag.id"></el-option>
           </el-select>
         </el-form-item>
@@ -92,7 +92,7 @@
           </el-select>
         </el-form-item>
         <el-form-item>
-          <el-select v-model="stepForm.tags" multiple placeholder="请选择数据集批次" clearable>
+          <el-select v-model="stepForm.tags" multiple placeholder="请选择数据集" clearable>
             <el-option v-for="tag in tagsList" :key="tag.id" :label="tag.attributes.name" :value="tag.id"></el-option>
           </el-select>
         </el-form-item>

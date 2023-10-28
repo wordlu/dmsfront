@@ -6,7 +6,8 @@
       style="width: 100%;height: calc(100% - 70px);overflow: auto;">
       <el-table-column v-for="(item,index) in tableHeadData" :key="item+index"
         :prop="item"
-        :label="item">
+        :label="item"
+        :show-overflow-tooltip="true">
       </el-table-column>
       <!-- <el-table-column
         prop="公司"

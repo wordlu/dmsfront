@@ -154,7 +154,7 @@ export default {
     getList(){
       const sourceuri = `${this.currentStep.sourceuri}/api/ca_dms/models/datasets`
       findAllJsonapiDataGet(sourceuri, this.params).then((res) => {
-        this.total = res.count
+        this.total = res.meta.count
         this.tableData = setFindAllResult(res).data
       })
     },
