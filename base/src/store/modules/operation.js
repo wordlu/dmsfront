@@ -663,6 +663,7 @@ const actions = {
           }
           return pageRouter;
         }
+        // 特殊项目：日报
         if (keycloakInfo.client_name =='dailyReport') {
           accessRoutes.push(
             {
@@ -673,7 +674,9 @@ const actions = {
               name:'Dashboard'
             }
           )
-        } else if (window.server.project === 'label') {
+        } 
+        // 特殊项目：标注主项目
+        else if (window.server.project === 'label') {
           accessRoutes.push(
             {
               path: '/',
@@ -683,7 +686,20 @@ const actions = {
               name:'Dashboard'
             }
           )
-        } else{
+        } 
+        // 登录space项目，直接跳转详情页
+        else if (window.server.category === 'workspace') {
+          accessRoutes.push(
+            {
+              path: '/',
+              component: layout,
+              redirect: `/project/projectInfo/${window.server.client_name}`,
+              hidden:true,
+              name:'Dashboard'
+            }
+          )
+        } 
+        else{
           accessRoutes.push(
             {
               path: '/',
