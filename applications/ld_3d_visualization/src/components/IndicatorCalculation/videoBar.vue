@@ -70,9 +70,7 @@ export default {
       moveFrame:0
     }
   },
-  created(){
-    
-  },
+  created(){},
   computed:{
     countFrame:{
       get() {
@@ -123,7 +121,6 @@ export default {
       })
     }
     this.getKpiFileInfo()
-    
   },  
   methods:{
     getKpiFileInfo(){
@@ -196,25 +193,25 @@ export default {
       let info =  document.querySelector('.playbackcontrol-rate-info')
       info.style.left = `${e.offsetX}px`;
       info.style.top = `${-25}px`;
-      this.moveFrame = parseInt(e.offsetX / this.step)
-      $('.playbackcontrol-rate-info').show()
+      this.moveFrame = parseInt(e.offsetX / this.step);
+      $('.playbackcontrol-rate-info').show();
       if(this.isDown){
         let progressBar = document.querySelector('.playbackcontrol-rate-span');
         progressBar.style.width = `${this.offsetX}px`;
       }
     },
     progressMouseleave(){
-      let info =  document.querySelector('.playbackcontrol-rate-info')
+      let info =  document.querySelector('.playbackcontrol-rate-info');
       info.style.left = `${10000}px`;
       info.style.top = `${-10000}px`;
-      $('.playbackcontrol-rate-info').hide()
+      $('.playbackcontrol-rate-info').hide();
     },
     setProgressPosDown(){
       this.isDown = true;
       let progressBar = document.querySelector('.playbackcontrol-rate-span');
-      this.frame_idx = this.moveFrame
+      this.frame_idx = this.moveFrame;
       progressBar.style.width = `${this.offsetX}px`;
-      this.socket.send(JSON.stringify(this.frameList[this.frame_idx - 1]))
+      this.socket.send(JSON.stringify(this.frameList[this.frame_idx - 1]));
     },
     setProgressPosUp(){
       this.isDown = false;
@@ -224,16 +221,16 @@ export default {
     },
     showPlaySpeed(){
       if(this.is_playSpeeds_ul){
-        $('.playSpeeds_ul').hide()
+        $('.playSpeeds_ul').hide();
         this.is_playSpeeds_ul = false;
       }else{
-        $('.playSpeeds_ul').show()
+        $('.playSpeeds_ul').show();
         this.is_playSpeeds_ul = true;
       }
     },
     setPlaySpeed(item){
       this.playSpeed = item;
-      $('.playSpeeds_ul').hide()
+      $('.playSpeeds_ul').hide();
       this.is_playSpeeds_ul = false;
     },
     formatDate (d) {
@@ -242,23 +239,23 @@ export default {
       var month=now.getMonth()+1;
       var date=now.getDate();
       if (month >= 1 && month <= 9) {
-      month = "0" + month;
+        month = "0" + month;
       }
       if (date >= 0 && date <= 9) {
-      date = "0" + date;
+        date = "0" + date;
       }
       var hour=now.getHours();
       var minute=now.getMinutes();
       var second=now.getSeconds();
       var milliseconds=now.getMilliseconds()
       if (hour >= 1 && hour <= 9) {
-      hour = "0" + hour;
+        hour = "0" + hour;
       }
       if (minute >= 0 && minute <= 9) {
-      minute = "0" + minute;
+        minute = "0" + minute;
       }
       if (second >= 0 && second <= 9) {
-      second = "0" + second;
+        second = "0" + second;
       }
       if(milliseconds<10){
         milliseconds = "00" + milliseconds;
