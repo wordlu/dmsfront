@@ -116,7 +116,7 @@ async function toProjectInfo(row){
     // window.history.pushState(null,'',`/project/projectInfo/${row.id}`)
     const hostprefix = window.location.hostname === 'localhost' ? '' : row.hostprefix + '.'
     const url = `${window.location.protocol}//${hostprefix}${window.location.host}/project/projectInfo/${row.id}`
-    console.log(url)
+    console.log(url,window.location,'跳转信息')
     window.open(url)
   }
 }
