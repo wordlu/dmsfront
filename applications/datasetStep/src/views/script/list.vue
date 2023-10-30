@@ -19,7 +19,7 @@
       class="iframe-area"
       :src="url">
     </iframe>
-    <el-dialog
+    <el-dialog v-if="dialogVisible"
       title="创建任务"
       :visible.sync="dialogVisible"
       width="80%"

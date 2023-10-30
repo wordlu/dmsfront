@@ -134,6 +134,7 @@ export default {
   },
   created(){
     this.getList()
+    this.multipleSelection = [];
   },
   methods: {
     handleSelectionChange(val) {
