@@ -528,7 +528,6 @@ export default {
             if (item !== this.radio2screening) {
               if (clone_ruleForm[item]||clone_ruleForm[item] =='') {
                 delete clone_ruleForm[item]
-                console.log(item,'删除的item');
               }
             }
           })

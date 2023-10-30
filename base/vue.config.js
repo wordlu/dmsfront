@@ -19,7 +19,7 @@ const name = defaultSettings.title || 'LiangDao Data Management System' // page 
 const port = process.env.port || process.env.npm_config_port || 1024 // dev port
 const time = new Date()
 const year = time.getFullYear()
-const month = time.getMonth() + 1 < 10 ? "0" + (time.getMonth() + 1) : time.getMonth() + 1;
+const month = time.getMonth() + 1 < 10 ? "0" + (time.getMonth() + 1) : time.getMonth() + 1;
 const day = time.getDate() < 10 ? "0" + time.getDate() : time.getDate();
 
 const version = `${year}.${month}${day}.${new Date().getTime()}`
@@ -55,13 +55,13 @@ module.exports = {
     // ca.dms.ld.10.86.14.200.sslip.io
     // keycloak.ld.10.86.14.200.sslip.io
     proxy: {
-
-      '/api': {
+      '/api': {
         //日报管理系统
         // target: 'http://daily-report.dms.liangdao.ai.10.86.14.200.nip.io',
         //数据解决方案
-
-        // 长安
+        // target: 'http://cx.dms.ld.10.86.14.200.nip.io',
+        //数据解决方案 script flow plus
+        // target: 'http://ca.dms.ldd.10.86.14.200.sslip.io/',
         // target: 'http://ca.dms.ld.10.86.14.200.sslip.io',
 
         // 测讯
@@ -94,7 +94,7 @@ module.exports = {
           '^/icon':'/icon'
         }
       },
-      '/oss': {
+      '/oss': {
         // target: 'http://ca.dms.ld.10.86.14.200.sslip.io',
         target: 'http://cx.dms.ld-jf.10.86.14.200.nip.io',
         changeOrigin: true,
@@ -121,7 +121,7 @@ module.exports = {
           '^/upload':'/upload'
         }
       },
-      '/micro_frontend': {
+      '/micro_frontend': {
         target: 'http://10.86.24.128:9527/ld_front',
         changeOrigin: true,
         ws: true,
@@ -129,7 +129,7 @@ module.exports = {
           '^/micro_frontend':'/micro_frontend'
         }
       },
-      '/auth': {
+      '/auth': {
         target: 'http://keycloak.liangdao.ai.10.86.14.200.nip.io',
         changeOrigin: true,
         ws: true,

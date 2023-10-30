@@ -1,0 +1,3 @@
+let flowData = {}
+
+export { flowData }
