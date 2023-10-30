@@ -1,106 +1,5 @@
 <template>
   <div id="scriptList">
-    <!-- 头部 -->
-    <div class="header">
-      <div class="title">
-        <!-- <div class="Grey-Background-box">
-          <img src="/icon/default/算法首页小图标.svg" style="width: 40px;height: 40px;" alt="">
-        </div>
-        <span>感知算法评测结果</span> -->
-      </div>
-      <div class="btn-add">
-        <!-- <el-button @click="addScript" type="primary" icon="el-icon-plus">新增算法</el-button> -->
-        <!-- <el-button type="info" icon="el-icon-plus" @click="clickAdd">新增算法</el-button> -->
-        <!-- <el-button v-if="activeIndex =='single' " @click="merge" type="primary">合并</el-button> -->
-      </div>
-    </div>
-    <!-- 筛选 -->
-    <div class="search">
-      <div class="search-input">
-        <el-input
-          placeholder="搜索数据集名称"
-          prefix-icon="el-icon-search"
-          clearable
-          v-model="search.input">
-        </el-input>
-        <!-- <div class="vertical"></div> -->
-      </div>
-      <!-- 时间 -->
-      <div class="block">
-        <el-date-picker
-          v-model="search.time"
-          type="datetimerange"
-          :picker-options="pickerOptions"
-          range-separator="至"
-          start-placeholder="开始日期"
-          end-placeholder="结束日期"
-          align="right">
-        </el-date-picker>
-      </div>
-      <!-- 筛选按钮 -->
-      <filterTagsVue 
-        :showFilterContent="showFilterContent" 
-        :oneClearTag="oneClearTag" 
-        :icons="search.icons"
-        @setAllTags="setAllTags"
-        @reFilter="reFilter"
-        @setShowFilterContent="setShowFilterContent" />
-      <tagsVue style="height: 32px;margin-top: 4px;" :icons="search.icons" @clearTag="clearTag"/>
-      <!-- <div class="search-input" v-if="activeIndex =='single'"> 
-        <el-input
-          placeholder="搜索算法版本"
-          prefix-icon="el-icon-search"
-          style="height:40px;width:220px"
-          clearable
-          v-model="search.alt">
-        </el-input>
-      </div> -->
-      <div class="search-input">
-        <el-input
-          placeholder="搜索任务ID"
-          prefix-icon="el-icon-search"
-           
-          clearable
-          v-model="search.input">
-        </el-input>
-        <div class="vertical"></div>
-      </div>
-      <!--  -->
-      <div class="search-input">
-        <el-input
-          placeholder="搜索任务名称"
-          prefix-icon="el-icon-search"
-
-          clearable
-          v-model="search.input">
-        </el-input>
-        <div class="vertical"></div>
-      </div>
-      <!--  -->
-      <div class="search-input">
-        <el-input
-          placeholder="搜索任务状态"
-          prefix-icon="el-icon-search"
-           
-          clearable
-          v-model="search.input">
-        </el-input>
-        <div class="vertical"></div>
-      </div>
-      <!--  -->
-      <div class="search-input">
-        <el-input
-          placeholder="搜索人员名称"
-          prefix-icon="el-icon-search"
-          clearable
-          v-model="search.input">
-        </el-input>
-        <!-- <div class="vertical"></div> -->
-      </div>
-      <!--  -->
-    
-    </div>
-
     <!-- 列表-->
     <div class="table_list">
       <scriptTable ref="scriptTable" :iconsall="iconsall"  :search="search" @contactDialog="addScript"/>
@@ -120,47 +19,13 @@ export default {
   },
   mounted() {
     document.domain='10.86.14.200.nip.io'
-    // document.domain='localhost'
-
   },
   data(){
     return{
-      pickerOptions: {
-          shortcuts: [{
-            text: '最近一周',
-            onClick(picker) {
-              const end = new Date();
-              const start = new Date();
-              start.setTime(start.getTime() - 3600 * 1000 * 24 * 7);
-              picker.$emit('pick', [start, end]);
-            }
-          }, {
-            text: '最近一个月',
-            onClick(picker) {
-              const end = new Date();
-              const start = new Date();
-              start.setTime(start.getTime() - 3600 * 1000 * 24 * 30);
-              picker.$emit('pick', [start, end]);
-            }
-          }, {
-            text: '最近三个月',
-            onClick(picker) {
-              const end = new Date();
-              const start = new Date();
-              start.setTime(start.getTime() - 3600 * 1000 * 24 * 90);
-              picker.$emit('pick', [start, end]);
-            }
-          }]
-        },
-        value2: '',
-      // activeIndex: 'single',
-      search:{
-        input:'',
-        icons:[]
-      },
       iconsall:[],
       showFilterContent:false,
-      oneClearTag:{}
+      oneClearTag:{},
+      search: {}
     }
   },
   methods:{
@@ -182,9 +47,6 @@ export default {
       const h = this.$createElement;
       contactMessageBox(h, (err) => console.log(err))
     },
-    // merge(){
-    //   this.$refs.scriptTable.mergeTask();
-    // }
   }
 }
 </script>
@@ -273,7 +135,7 @@ export default {
     background: #F9F9FB;
     border-radius: 12px;
     display: flex;
-    .search-input{
+    .search-input, .el-select {
       width: 332px;
       padding-right: 12px;
       position: relative;
@@ -293,7 +155,8 @@ export default {
     margin-left: 8px;
   }
   .table_list{
-    height: calc(100% - 144px);
+    // height: calc(100% - 144px);
+    height: calc(100% - 80px);
 
     .el-table::before {
       background-color: transparent;

@@ -19,7 +19,7 @@
         </span>
         <span class="from-item">
           <b>部门：</b>
-          <el-select v-model="searchs.department" filterable placeholder="请选择部门" size="mini"  :disabled="!isVp" >
+          <el-select v-model="searchs.department" filterable placeholder="请选择部门" size="mini"  :disabled="!isVp"  :clearable="this.func_reviewers_info.user_department.department =='rdvp'">
             <el-option
               v-for="item in departments"
               :key="item"
@@ -153,7 +153,7 @@
               <el-button type="text" @click="editObject(scope.row)" size="small" :disabled="!isVp">编辑</el-button>
               <el-link type="danger" @click="deleteObject(scope.row)" size="small" :disabled="!isVp">删除</el-link>
               <!-- <el-button type="text" @click="exportList2(scope.row)" size="small" :disabled="!isVp">人员借调导出</el-button> -->
-              <el-button type="text" @click="showPeopleSet(scope.row)" size="small">添加人员</el-button>
+              <el-button type="text" :disabled="scope.row.status =='已关闭'" @click="showPeopleSet(scope.row)" size="small">添加人员</el-button>
             </template>
           </el-table-column>
         </el-table>
@@ -274,7 +274,10 @@ export default {
         this.isVp = true
 
       }else{
-        this.searchs.department = this.func_reviewers_info.user_department.department
+        if (this.func_reviewers_info.user_department.department !='rdvp') {
+          this.searchs.department = this.func_reviewers_info.user_department.department
+        }
+        // this.searchs.department = this.func_reviewers_info.user_department.department
 
       }
     }

@@ -236,7 +236,8 @@
                 <!-- 未审核过 -->
                 <!-- <el-link type="primary" @click="pass(scope.row)">通过</el-link> -->
                 <!-- <el-link type="primary" @click="noPass(scope.row)">不通过</el-link> -->
-                <el-link type="primary" @click="showReviewDialog(scope.row,'pass')">审核</el-link>
+                <!-- <el-link v-if="isEgo(scope.row).isNoPass" type="primary"  @click="showReviewDialog(scope.row,'pass')" :disabled="(isEgo(scope.row).noPassName.toString()&&(isEgo(scope.row).noPassName.toString()!==func_reviewers_info.user_department.self_account))">审核</el-link> -->
+                <el-link type="primary"  @click="showReviewDialog(scope.row,'pass')" :disabled="(isEgo(scope.row).isNoPass&&(isEgo(scope.row).noPassName.toString()!==func_reviewers_info.user_department.self_account))">审核</el-link>
                 <el-tooltip v-if="isEgo(scope.row).isNoPass" class="item" effect="dark" :content="`已被审核员 ${isEgo(scope.row).noPassName.toString()} 置为不通过`" placement="left">
                   <i class="el-icon-warning" style="color:#E6A23C"></i>
                 </el-tooltip>
@@ -244,9 +245,9 @@
               <span v-if="isEgo(scope.row).review">
                 <!-- 审核过 -->
                 <!-- <el-link type="primary" v-if="(scope.row.status == '已审核' || scope.row.status == '审核不通过' || scope.row.status == '审核中' || scope.row.status == '审核通过')" @click="rePass(scope.row)">重新审核</el-link> -->
-                <el-link type="primary" v-if="(scope.row.status == '已审核' || scope.row.status == '审核不通过' || scope.row.status == '审核中' || scope.row.status == '审核通过')" @click="showReviewDialog(scope.row,'rePass')">重新审核</el-link>
-
-                <el-tooltip v-if="isEgo(scope.row).isNoPass" class="item" effect="dark" :content="`已被审核员 ${isEgo(scope.row).noPassName.toString()} 置为不通过 `+(scope.row.rejectreason?scope.row.rejectreason:'')" placement="left">
+                <el-link type="primary" v-if="(scope.row.status == '已审核' || scope.row.status == '审核不通过' || scope.row.status == '审核中' || scope.row.status == '审核通过')" @click="showReviewDialog(scope.row,'rePass')" :disabled="((scope.row.status == '审核不通过')&&(isEgo(scope.row).noPassName.toString()!=func_reviewers_info.user_department.self_account))">重新审核</el-link>
+                <!-- {{isEgo(scope.row).isNoPass}}--{{isEgo(scope.row).noPassName.toString()==func_reviewers_info.user_department.self_account}}--{{func_reviewers_info.user_department.self_account}} -->
+                <el-tooltip v-if="isEgo(scope.row).isNoPass&&(isEgo(scope.row).noPassName.toString()==func_reviewers_info.user_department.self_account)" class="item" effect="dark" :content="`已被审核员 ${isEgo(scope.row).noPassName.toString()} 置为不通过 `+(scope.row.rejectreason?scope.row.rejectreason:'')" placement="left">
                   <i class="el-icon-warning" style="color:#E6A23C"></i>
                 </el-tooltip>
               </span>
@@ -261,9 +262,9 @@
     </el-table>
 
     <el-pagination
+      :current-page.sync="currentPage"
       @size-change="handleSizeChange"
       @current-change="handleCurrentChange"
-      :current-page="currentPage"
       :page-sizes="[10, 20, 30, 40]"
       :page-size="options.limit"
       layout="total, sizes, prev, pager, next, jumper"
@@ -331,7 +332,7 @@ export default {
         offset:0
       },
       tableData: [],
-      currentPage: 1,
+      currentPage: 2,
       total:0,
       tableHeight:0,
       loading:false,
@@ -342,11 +343,20 @@ export default {
   },
   watch:{
     reList(newVal,oldVal){
+      this.options.offset = 0
+      // this.options.limit = 10
+      this.currentPage = 1
       this.getList(this.searchInfo)
     },
     searchInfo: {
       handler: function (val) {
+        this.options.offset = 0
+        // this.options.limit = 10
+        this.currentPage = 1
+
         this.getList(val)
+
+
       },
       deep: true
     }
@@ -1005,10 +1015,13 @@ export default {
       this.$emit('openEditerDaily',true,type,row)
     },
     handleSizeChange(val) {
+      console.log(val);
       this.options.limit = val
       this.getList(this.searchInfo)
     },
     handleCurrentChange(val) {
+
+      console.log(val);
       this.options.offset = (val - 1) * this.options.limit;
       this.getList(this.searchInfo)
     },
@@ -1037,6 +1050,10 @@ export default {
             options['date_max'] = searchInfo[key][1]
           }if(key == 'status'){
             options.status = {
+              batch:searchInfo[key]
+            }
+          }else if(key == 'projects'){
+            options.projects = {
               batch:searchInfo[key]
             }
           }else{
@@ -1141,6 +1158,14 @@ export default {
       return s;
     },
     dateFormat(fmt, date) {
+      if (date){
+        const dateTimePart = date.substring(0, 10);
+        return dateTimePart
+      }
+
+
+
+
       let ret="";
       date = new Date(date);
       const opt = {

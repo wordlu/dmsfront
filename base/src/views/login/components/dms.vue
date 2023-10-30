@@ -14,9 +14,12 @@
 
       <div class="loginFrom">
         <iframe
-          id="loginFrom" 
-          :src="$keycloak.login" frameborder="0"></iframe>
-          <el-button class="forgot" type="text" @click="openChangePasswordPage" style="font-size:12px;float:right">{{ $t('login.forgot') }}</el-button>
+          id="loginFrom"
+          :src="$keycloak.login" frameborder="0">
+        </iframe>
+        <!-- <el-button class="forgot" type="text" @click="openChangePasswordPage" style="font-size:12px;float:right">
+          {{ $t('login.forgot') }}
+        </el-button> -->
       </div>
     </div>
 
@@ -29,6 +32,7 @@
 <script>
 import Cookies from 'js-cookie'
 import md5 from 'js-md5';
+import keycloakInfo from '@/utils/setKeycloak'
 export default {
   data(){
     var validateUser = (rule, value, callback) => {
@@ -81,6 +85,7 @@ export default {
   },
   mounted() {
     this.$nextTick(()=>{
+      console.log("wodelu:dmsVue mounted!")
       let self = this
       if(this.NODE_ENV !== "development"){
         let iframeBox=document.getElementById("loginFrom");
@@ -88,105 +93,59 @@ export default {
           let _obj=iframeBox.contentWindow || iframeBox.contentDocument;
           if(_obj.location.href){
             self.loading = true
-            let systemId;
-            let notSystem = false;
-            await this.$systemApi['findclient']('client').then(async res=>{
-              res.data.forEach(item => {
-                if(item.client_name == _obj.location.host.split('.')[0]){
-                  systemId = item.client_id;
-                  notSystem = true
-                }
-              });
-              if(notSystem){
-                await this.$store.dispatch('operation/ssrlogin', {
-                  code:_obj.location.href.split('code=')[1],
-                  redirect_uri:_obj.location.href.split('?')[0],
-                  systemId:systemId
-                }).then(res=>{
-                  self.loading =false
-                  this.$router.push({path:'/'})
-                })
-              }else{
-                Cookies.remove('Token')
-                Cookies.remove('refresh_token')
-                Cookies.remove('systemId')
-                Cookies.remove('roles')
-                location.href = this.$keycloak.logout
-              }
+            let systemId = keycloakInfo.client_id
+            console.log("wodelu:调用ssrlogin")
+            await this.$store.dispatch('operation/ssrlogin', {
+              code:_obj.location.href.split('code=')[1],
+              redirect_uri:_obj.location.href.split('?')[0],
+              systemId:systemId
+            }).then(res=>{
+              self.loading =false
+              console.log("wodelu:跳转")
+              this.$router.push({path:'/'})
             })
+            // let notSystem = false;
+            // await this.$systemApi['findclient']('client').then(async res=>{
+            //   res.data.forEach(item => {
+            //     if(item.client_name == _obj.location.host.split('.')[0]){
+            //       systemId = item.client_id;
+            //       notSystem = true
+            //     }
+            //   });
+            //   if(notSystem){
+            //     console.log("wodelu:调用ssrlogin")
+            //     await this.$store.dispatch('operation/ssrlogin', {
+            //       code:_obj.location.href.split('code=')[1],
+            //       redirect_uri:_obj.location.href.split('?')[0],
+            //       systemId:systemId
+            //     }).then(res=>{
+            //       self.loading =false
+            //       console.log("wodelu:跳转")
+            //       this.$router.push({path:'/'})
+            //     })
+            //   }else{
+            //     Cookies.remove('Token')
+            //     Cookies.remove('refresh_token')
+            //     Cookies.remove('systemId')
+            //     Cookies.remove('roles')
+            //     location.href = this.keycloakInfo.logout
+            //   }
+            // })
           }
         }
       }else{
-        this.$systemApi['findclient']('client').then(res=>{
-          this.options = res.data
-          if(res.data.length > 0){
-            this.ruleForm.system = res.data[0].client_name
-            this.ruleForm.systemId = res.data[0].client_id
-          }
-        })
+        this.ruleForm.system = keycloakInfo.client_name
+        this.ruleForm.systemId = keycloakInfo.client_id
       }
     })
   },
   methods: {
-    getSystemInfo(){
-      for(let i=0;i<this.options.length;i++){
-        if(this.options[i].client_name == this.ruleForm.system){
-          this.ruleForm.systemId = this.options[i].client_id
-        }
-      }
-    },
     openChangePasswordPage(){
       let routeUrl = this.$router.resolve({
         path: '/forget/emil'
       })
       window.open(routeUrl.href, '_blank')
     },
-    async submitForm(formName) {
-      let ruleForm = {
-        account:this.ruleForm.account,
-        password:md5(this.ruleForm.password),
-        department:this.ruleForm.system,
-        systemId:this.ruleForm.systemId
-      }
-      this.$refs[formName].validate((valid) => {
-        if (valid) {
-          this.loading = true
-          this.$store.dispatch('operation/login', ruleForm)
-            .then(async () => {
-              this.$router.push({ path: '/' })
-              this.loading = false
-            })
-            .catch((err) => {
-              this.loading = false
-              if(err.error_message == 'not allowed to enter the system'){
-                this.$message({
-                  message:'该系统未注册此账号，请切换系统尝试',
-                  type: 'warning'
-                });
-              }else if(err.error_message == 'account error or password error'){
-                this.$message({
-                  message:'账户名或密码错误',
-                  type: 'warning'
-                });
-              }else{
-                this.$message({
-                  message:'登录失败',
-                  type: 'warning'
-                });
-              }
-            })
-        } else {
-          return false;
-        }
-      });
-    },
-    resetForm(formName) {
-      this.$refs[formName].resetFields();
-    },
-    getIframUrl(){
-      var url = parent.document.getElementById("loginFrom").contentWindow.location.href;
-      return url;
-    }
   }
 }
 </script>
@@ -237,7 +196,7 @@ export default {
         font-weight: 400;
       }
     }
-    
+
     #loginFrom{
       width: 480px;
       height: 350px;

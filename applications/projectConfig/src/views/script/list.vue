@@ -14,7 +14,7 @@
                   :key="it.id">
                   <template slot="title">
                     <span class="name">{{it.name}}</span>
-                    <el-button icon="el-icon-delete" size="mini" circle @click.stop="delHierarchies(it)"></el-button>
+                    <el-button icon="el-icon-delete" size="mini" circle @click.stop="delHierarchies(it, item)"></el-button>
                   </template>
                   <div
                     class="drop-area"
@@ -88,7 +88,7 @@
 import tagsVue from '@/components/tags/tags.vue'
 import filterTagsVue from '@/components/tags/filterTags.vue'
 import scriptTable from '@/components/script/table.vue'
-import { contactMessageBox } from "@/utils/messageBox"
+import { findAllJsonapiData } from '@/api/script';
 import zTreeVue from '@/components/ztree/index.vue'
 import jsCookie from 'js-cookie'
 // import draggable from 'vuedraggable'
@@ -130,24 +130,32 @@ export default {
     },
     deleteTag(data, group) {
       const groups = data.groups.filter(it => it.id !== group.id)
+      if (groups.length === 0) {
+        this.$message({
+            type: 'warning',
+            message: '每个小步骤至少保留一个组!'
+          });
+          return;
+      }
       data.groups = groups
       this.updataGroup(data)
     },
     selectTag(data) {
       this.currentTag = data
     },
-    delHierarchies(data) {
+    delHierarchies(data, step) {
       this.$confirm('是否确认删除？')
       .then(_ => {
-        this.$labelApi['removeitem']('hierarchies',data.id).then(res=>{
+        if (step.hierarchies.length === 1) {
           this.$message({
-            type: 'success',
-            message: '删除成功!'
+            type: 'warning',
+            message: '请至少保留一个小步骤!'
           });
-          this.getSteps()
-        })
+          return;
+        }
+        this.getFlowId(step, 'delSubStep', data)
       })
-      .catch(_ => {});
+      .catch(_ => {console.log(_)});
     },
     handleChange(data) {
       console.log(data)
@@ -155,7 +163,8 @@ export default {
     getSteps() {
       this.$labelApi['findAll']('steps', {
         "include":"hierarchies",
-        'filter[project]': jsCookie.get('projectId')
+        "sort": "index"
+        // 'filter[project]': jsCookie.get('projectId')
       })
       .then(res=>{
         this.steplist = res.data.map(step => {
@@ -268,35 +277,52 @@ export default {
         }
       });
     },
+    getStepDescription(flowId, type, subStep, data) {
+      const sourceuri = `${data.sourceuri}/api/ca_dms/models/executions`
+      const params = {
+        'filter[flow]': flowId
+      }
+      // this.$api['findAll']('executions', {
+      //   'filter[flow]': flowId
+      // })
+      findAllJsonapiData(sourceuri, params)
+      .then((res) => {
+        if (res.meta.count === 0 && type === 'addStep') {
+          this.dialogVisible = true
+          return;
+        } else if (res.meta.count === 0 && type === 'delSubStep') {
+          this.$labelApi['removeitem']('hierarchies',subStep.id).then(res=>{
+            this.$message({
+              type: 'success',
+              message: '删除成功!'
+            });
+            this.getSteps()
+          })
+          return;
+        }
+        // 根据executions的数量判断是否可以添加删除，>0不能添加删除
+        const msg = type === 'addStep' ? '添加' : '删除'
+        this.$message({
+          type: 'error',
+          message: `当前项目存在未完成的作业，无法${msg}小步骤！`
+        });
+      })
+    },
+    async getFlowId(data, type, subStep) {
+      const sourceuri = `${data.sourceuri}/api/ca_dms/models/flows`
+      const params = {
+        'filter[project]': data['res-id']
+      }
+      const flowData = await findAllJsonapiData(sourceuri, params)
+      // const flowData = await this.$api['findAll']('flows', {
+      //   'filter[project]': data['res-id']
+      // })
+      const flowId = flowData['data'][0] ? flowData['data'][0]['id'] : ''
+      flowId && this.getStepDescription(flowId, type, subStep, data)
+    },
     addGroup(data) {
-      this.dialogVisible = true
       this.currentAddGroupData= data
-      // this.$prompt('请输入名称', '新增', {
-      //   confirmButtonText: '确定',
-      //   cancelButtonText: '取消'
-      // }).then(({ value }) => {
-      //   if (!value) {
-      //     this.$message({
-      //       type: 'info',
-      //       message: '请输入名称'
-      //     });  
-      //   }
-      //   // 添加新的hierarchies
-      //   this.$labelApi['addItem']('hierarchies',{
-      //     step: data.id,
-      //     name: value,
-      //     groups: []
-      //   }).then(res=>{
-      //     this.getSteps()
-      //   }).catch((err) => { 
-      //     this.$message({
-      //       type: 'error',
-      //       message: '添加失败'
-      //     });       
-      //   })
-      // }).catch((err) => { 
-      //   console.log(err)      
-      // });
+      this.getFlowId(data, 'addStep')
     },
   }
 }

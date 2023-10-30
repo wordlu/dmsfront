@@ -1,6 +1,6 @@
 <template>
   <div id="addProject" style="height: 100%;">
-    <el-dialog title="编辑人员" :visible.sync="editPersonProps.dialogVisible"  width="1200px" top="50px" v-dialogDrag :before-close="handleClose" :show-close="false">
+    <el-dialog title="编辑人员" :visible.sync="editPersonProps.dialogVisible"  width="1200px" top="50px" v-dialogDrag :before-close="handleClose" >
       <span style="height: 100%;" id="peopleEditAll">
         <el-table max-height="600px" :data="tableData" style="width: 100%">
           <el-table-column
@@ -71,21 +71,6 @@
                 <span v-if="isCellRequired(scope.row.planleavedate)" style="color: red;">*</span>
               </div>
             </template>
-          </el-table-column>
-          <el-table-column    label="计划撤离时间">
-              <template #default="scope">
-                  <span>
-                      <el-date-picker
-                          v-model="scope.row.planleavedate"
-                          type="date"
-                          value-format="yyyy-MM-dd"
-                          placeholder="计划撤离时间"
-
-                          size="mini"
-                          :clearable="false">
-                    </el-date-picker>
-                  </span>
-              </template>
           </el-table-column>
           <el-table-column    label="实际加入时间">
               <template #default="scope">
@@ -261,7 +246,7 @@ export default {
               type: 'success'
             });
             this.$emit('reList')
-            this.editUserProps.dialogVisible2 = false
+            // this.editUserProps.dialogVisible2 = false
             this.getProject_person(this.editPersonProps.row.id)
 
           })
@@ -341,7 +326,7 @@ export default {
 
     // 关闭 人员配置弹窗
     handleClose(done) {
-      return
+      // return
       this.$confirm('未填写计划加入时间的人员将不会被保存，确认关闭？')
         .then(_ => {
           this.editPersonProps.dialogVisible = false;

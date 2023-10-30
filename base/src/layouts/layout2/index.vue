@@ -1,5 +1,6 @@
 <template>
   <div id="Layout2">
+      <!-- {{ window.server }} -->
     <div id="topBar">
       <img class="login" :src="require('@/assets/images/Union.png')" alt="">
       <Dropdown v-if="activeRouter !== '/project/projectlist' && navMenutype == 'Dropdown'"/>
@@ -43,7 +44,9 @@ export default {
       account:'',
       activeRouter:null,
       showDropdown:false,
-      navMenutype:'Dropdown'
+      navMenutype:'Dropdown',
+      window: window,
+
     }
   },
   watch:{

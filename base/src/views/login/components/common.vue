@@ -5,14 +5,14 @@
         <div class="grid-content bg-purple logo-title-rows">
           <img class="logo-image" :src="logoImge" alt="" draggable="false">
           <span class="logo-title-rows-span">
-            <b>{{$keycloak.client !== 'daily-report'?$t('login.title'):'日报管理系统'}}</b>
+            <b>{{$keycloak.client_name !== 'daily-report'?$t('login.title'):'日报管理系统'}}</b>
           </span>
           <!-- <lang-select class="set-language language-box" /> -->
         </div>
       </div>
       <div class="login-from-container">
         <iframe v-if="NODE_ENV !== 'development'" id="loginFrom" :src="$keycloak.login" frameborder="0"></iframe>
-          
+
         <el-form v-else :model="ruleForm" status-icon :rules="rules" ref="ruleForm" label-width="100px" class="demo-ruleForm">
           <el-form-item :label="$t('login.username')" prop="account">
             <el-input type="text" v-model.trim="ruleForm.account" tabindex="1" autocomplete="on" size="small"></el-input>
@@ -46,6 +46,8 @@
 import Cookies from 'js-cookie'
 import LangSelect from '@/components/LangSelect'
 import md5 from 'js-md5';
+import keycloakInfo from '@/utils/setKeycloak'
+
 export default {
   name: 'common',
   components: { LangSelect },
@@ -105,42 +107,53 @@ export default {
           let _obj=iframeBox.contentWindow || iframeBox.contentDocument;
           if(_obj.location.href){
             self.loading = true
-            let systemId;
-            let notSystem = false;
-            await this.$systemApi['findclient']('client').then(async res=>{
-              res.data.forEach(item => {
-                if(item.client_name == _obj.location.host.split('.')[0]){
-                  systemId = item.client_id;
-                  notSystem = true
-                }
-              });
-              if(notSystem){
-                await this.$store.dispatch('operation/ssrlogin', {
-                  code:_obj.location.href.split('code=')[1],
-                  redirect_uri:_obj.location.href.split('?')[0],
-                  systemId:systemId
-                }).then(res=>{
-                  self.loading =false
-                  this.$router.push({path:'/'})
-                })
-              }else{
-                Cookies.remove('Token')
-                Cookies.remove('refresh_token')
-                Cookies.remove('systemId')
-                Cookies.remove('roles')
-                location.href = this.$keycloak.logout
-              }
+
+            let systemId = keycloakInfo.client_id
+            await this.$store.dispatch('operation/ssrlogin', {
+              code:_obj.location.href.split('code=')[1],
+              redirect_uri:_obj.location.href.split('?')[0],
+              systemId:systemId
+            }).then(res=>{
+              self.loading =false
+              this.$router.push({path:'/'})
             })
+            // let notSystem = false;
+            // await this.$systemApi['findclient']('client').then(async res=>{
+            //   res.data.forEach(item => {
+            //     if(item.client_name == _obj.location.host.split('.')[0]){
+            //       systemId = item.client_id;
+            //       notSystem = true
+            //     }
+            //   });
+            //   if(notSystem){
+            //     await this.$store.dispatch('operation/ssrlogin', {
+            //       code:_obj.location.href.split('code=')[1],
+            //       redirect_uri:_obj.location.href.split('?')[0],
+            //       systemId:systemId
+            //     }).then(res=>{
+            //       self.loading =false
+            //       this.$router.push({path:'/'})
+            //     })
+            //   }else{
+            //     Cookies.remove('Token')
+            //     Cookies.remove('refresh_token')
+            //     Cookies.remove('systemId')
+            //     Cookies.remove('roles')
+            //     location.href = this.keycloakInfo.logout
+            //   }
+            // })
           }
         }
       }else{
-        this.$systemApi['findclient']('client').then(res=>{
-          this.options = res.data
-          if(res.data.length > 0){
-            this.ruleForm.system = res.data[0].client_name
-            this.ruleForm.systemId = res.data[0].client_id
-          }
-        })
+        // this.$systemApi['findclient']('client').then(res=>{
+        //   this.options = res.data
+        //   if(res.data.length > 0){
+        //     this.ruleForm.system = res.data[0].client_name
+        //     this.ruleForm.systemId = res.data[0].client_id
+        //   }
+        // })
+        this.ruleForm.system = keycloakInfo.client_name
+        this.ruleForm.systemId = keycloakInfo.client_id
       }
     })
   },
@@ -151,6 +164,7 @@ export default {
   },
   methods: {
     getSystemInfo(){
+      // @wodelu:TODO
       for(let i=0;i<this.options.length;i++){
         if(this.options[i].client_name == this.ruleForm.system){
           this.ruleForm.systemId = this.options[i].client_id
@@ -183,7 +197,8 @@ export default {
     async submitForm(formName) {
       let ruleForm = {
         account:this.ruleForm.account,
-        password:md5(this.ruleForm.password),
+        // password:md5(this.ruleForm.password),
+        password: this.ruleForm.password,
         department:this.ruleForm.system,
         systemId:this.ruleForm.systemId
       }
@@ -205,6 +220,11 @@ export default {
               }else if(err.error_message == 'account error or password error'){
                 this.$message({
                   message:'账户名或密码错误',
+                  type: 'warning'
+                });
+              }else if(err.error_message == "Forbidden"){
+                this.$message({
+                  message:'无权限进入此系统',
                   type: 'warning'
                 });
               }else{
@@ -272,13 +292,13 @@ export default {
   position: relative;
   background: rgba($color: rgb(2, 0, 15), $alpha: .8);
   .login-container{
-    width: 440px;
-    height: 370px;
+    width: 460px;
+    height: 470px;
     box-shadow: 0 2px 12px 0 rgba(0,0,0,.3);
     position: absolute;
     left: 50%;
     top: 45%;
-    margin-left: -220px;
+    margin-left: -230px;
     margin-top: -200px;
     .logo-title-container{
       padding: 10px;
@@ -310,7 +330,7 @@ export default {
       position: relative;
       #loginFrom{
         width: 100%;
-        height: 250px;
+        height: 350px;
         overflow: hidden;
       }
       .el-form{
@@ -324,6 +344,6 @@ export default {
       }
     }
   }
-  
+
 }
 </style>

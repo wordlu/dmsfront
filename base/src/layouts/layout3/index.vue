@@ -28,7 +28,8 @@ export default {
   #main{
     display: flex;
     width: 100%;
-    height: calc(100% - 130px);
+    // height: calc(100% - 130px);
+    // height: calc(100% - 20px);
     overflow: hidden;
     #container{
       width: 100vw;

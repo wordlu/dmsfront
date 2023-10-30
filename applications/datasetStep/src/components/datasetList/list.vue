@@ -1,17 +1,5 @@
 <template>
   <div id="dataSetList">
-    <!-- 头部 -->
-    <!-- <div class="header">
-      <div class="title">
-        <div class="Grey-Background-box">
-          <img src="/icon/default/数据集首页图标.svg" style="width: 40px;height: 40px;" alt="">
-        </div>
-        <span>数据集</span>
-      </div>
-      <div class="btn-add">
-        <el-button type="primary" @click="openAddDataDom" icon="el-icon-plus">新增数据集</el-button>
-      </div>
-    </div> -->
     <!-- 筛选 -->
     <div class="search">
       <div class="search-input">
@@ -26,6 +14,7 @@
       </div>
       <!-- 筛选按钮 -->
       <filterTagsVue 
+        :currentStep="currentStep"
         :showFilterContent="showFilterContent" 
         :oneClearTag="oneClearTag" 
         :icons="search.icons"
@@ -39,7 +28,7 @@
 
     <!-- 列表 -->
     <div class="table_list">
-      <dataSetTable ref="dataSetTable" :projectId="projectId" :reList="reList" :iconsall="iconsall" :search="search" @openEditDataDom="openEditDataDom" @showDetailClick="showDetailClick" />
+      <dataSetTable ref="dataSetTable" :currentStep="currentStep" :projectId="projectId" :reList="reList" :iconsall="iconsall" :search="search" @openEditDataDom="openEditDataDom" @showDetailClick="showDetailClick" />
     </div>
 
   </div>
@@ -78,6 +67,7 @@ export default {
   },
   props:{
     projectId: String,
+    currentStep: Object,
   },
   methods:{
     openEditDataDom(row){

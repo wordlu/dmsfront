@@ -9,6 +9,7 @@
 <script>
 import { mapGetters } from 'vuex'
 import { generateTitle } from '@/utils/i18n'
+import Cookies from 'js-cookie'
 export default {
   props:{
     activeRouter:{
@@ -27,11 +28,6 @@ export default {
       'menuList'
     ])
   },
-  watch:{
-    activeRouter(newVal,oldVal){
-      console.log(newVal,'newValnewValnewVal')
-    }
-  },
   created(){
     this.defaultActive = this.$route.path
     this.getAllMenu()
@@ -41,7 +37,9 @@ export default {
       console.log(this.defaultActive,'this.defaultActive')
     },
     getAllMenu() {
-      this.subMenu = this.menuList.map(it => it.children).flat()
+      const frontendArray = Cookies.get('frontendArray').split(',')
+      // this.subMenu = this.menuList.map(it => it.children).flat()
+      this.subMenu = this.menuList.filter(it => frontendArray.includes(it.meta.policy)).map(it => it.children).flat()
     },
     handleOpen(key, keyPath) {
       console.log(key, keyPath);
@@ -58,11 +56,9 @@ export default {
 #ld-navMenu{
   width: 200px;
   min-height: 400px;
-
   .el-menu-vertical-demo {
     height: 100%;
   }
-  
   .el-menu{
     width: 200px;
   }

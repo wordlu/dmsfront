@@ -8,6 +8,16 @@ export function fetchProjectSceneStatistics(query) {
   })
 }
 
+export function fetchComponentsAction(query) {
+  return request({
+    url: 'http://sso.10.86.14.200.nip.io/api/access-policy/action',
+    method: 'get',
+    headers: {
+      'Ld-Project': query.LDProject
+    }
+  })
+}
+
 export function fetchFlowHistory(query) {
   return request({
     url: '/api/func_list_execution',

@@ -65,18 +65,59 @@
 <script setup>
 import { getCurrentInstance } from 'vue'
 import { useRouter , useRoute } from 'vue-router'
+import { fetchComponentsAction } from '@/api/flow';
+
 const { proxy } = getCurrentInstance()
 
 const router = useRouter()
 
-function toProjectInfo(row){  
+// function encodeUtf8(text) {
+//     const code = encodeURIComponent(text);
+//     const bytes = [];
+//     for (var i = 0; i < code.length; i++) {
+//         const c = code.charAt(i);
+//         if (c === '%') {
+//             const hex = code.charAt(i + 1) + code.charAt(i + 2);
+//             const hexVal = parseInt(hex, 16);
+//             bytes.push(hexVal);
+//             i += 2;
+//         } else bytes.push(c.charCodeAt(0));
+//     }
+//     return bytes;
+// }
+
+async function getComponentsAction(name) {
+  const data = {
+    LDProject: encodeURI(name)
+  }
+  const res = await fetchComponentsAction(data)
+  return res.frontend
+}
+
+async function toProjectInfo(row){ 
+  const frontendArray = await getComponentsAction(row.name)
+  const options = {
+    domain: window.server.domain,
+    path: "/",
+  }
   jsCookie.set('projectName',row.name);
   jsCookie.set('projectId',row.id);
+  jsCookie.set('frontendArray', frontendArray.toString());
+  jsCookie.set('projectName',row.name, options);
+  jsCookie.set('projectId',row.id, options);
+  jsCookie.set('frontendArray', frontendArray.toString(), options);
+
+  proxy.$menuList = proxy.$menuList.filter(it => frontendArray.includes(it.meta.policy))
   if(row.type == 'navMenu'){
-    window.history.pushState(null,'',`${proxy.$menuList[0].path}/${proxy.$menuList[0].children[0].name}/${row.id}`)
-    // window.history.pushState(null,'',`${proxy.$menuList[0].path}/${proxy.$menuList[0].children[0].name}`)
+    // 左侧菜单
+    window.history.pushState(null,'',`${proxy.$menuList[0].path}/${proxy.$menuList[0].children[0].name}`)
   }else{
-    window.history.pushState(null,'',`/project/projectInfo/${row.id}`)
+    // 顶部导航菜单
+    // window.history.pushState(null,'',`/project/projectInfo/${row.id}`)
+    const hostprefix = window.location.hostname === 'localhost' ? '' : row.hostprefix + '.'
+    const url = `${window.location.protocol}//${hostprefix}${window.location.host}/project/projectInfo/${row.id}`
+    console.log(url)
+    window.open(url)
   }
 }
 </script>
@@ -123,7 +164,7 @@ export default {
       return fmt;
     },
     getList(){
-      // 标注：label查list
+      // 标注需要：label查list
       // this.$labelCaApi['findAll']('projects',{}).then(res=>{
       // 标注：base、cx查list
       this.$api['findAll']('projects',{}).then(res=>{

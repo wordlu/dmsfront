@@ -3,6 +3,7 @@
   import store from '@/store'
   import Cookies from 'js-cookie'
   let resetTokenExpire = 0
+  let messageOpen = 0
   // create an axios instance
   const service = axios.create({
     // baseurl: process.env.VUE_APP_BASE_API, // url = base url + request url
@@ -50,25 +51,53 @@
     const message = res.code ? res.message : error.message;
     if(error == `Error: Request failed with status code 401`){
       if(Cookies.get('refresh_token')){
-        store.dispatch('user/resetToken',Cookies.get('refresh_token')).then((res) => {
-          location.reload()
-        }).catch(error=>{
-          MessageBox.alert('登录过期请重新登录', '登录过期', {
+        if (messageOpen) {
+
+        }else{
+          ++messageOpen
+          MessageBox.alert('登录过期请退出重新登录', '登录过期', {
             confirmButtonText: '确定',
             callback: action => {
               store.dispatch('user/logout').then(() => {
-                location.reload()
+
+                // location.reload()
                 resetTokenExpire = 0
+                if (window.location.href != window.location.host) {
+                  // window.location.href = window.location.host
+                }
+
+                // console.log(messageOpen+ 'cishu');
+                setTimeout(function() {
+                  messageOpen = 0
+                  console.log('计时器已停止');
+
+                }, 5000); // 5秒后停止计时器
+
+
               })
             }
           });
-        })
+        }
+        // store.dispatch('user/resetToken',Cookies.get('refresh_token')).then((res) => {
+        //   location.reload()
+        // }).catch(error=>{
+        //   MessageBox.alert('登录过期请退出重新登录', '登录过期', {
+        //     confirmButtonText: '确定',
+        //     callback: action => {
+        //       store.dispatch('user/logout').then(() => {
+        //         // location.reload()
+        //         resetTokenExpire = 0
+        //       })
+        //     }
+        //   });
+        // })
       }else{
+        ++messageOpen
         MessageBox.alert('登录过期请重新登录', '登录过期', {
           confirmButtonText: '确定',
           callback: action => {
             store.dispatch('user/logout').then(() => {
-              location.reload()
+              // location.reload()
               resetTokenExpire = 0
             })
           }

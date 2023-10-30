@@ -42,7 +42,7 @@ import * as echarts from 'echarts'
 import vueTree from 'vue-tree-jf'
 
 import fuzzysearch from './fuzzysearch/fuzzysearch.js'
-import api from '@/jsonapi/api'
+import { api } from '@/jsonapi/api'
 import systemApi from '@/jsonapi/system'
 // import Keycloak from '@dsb-norge/vue-keycloak-js';
 
@@ -59,10 +59,11 @@ Vue.use(VideoPlayer)
 axios.defaults.withCredentials = true;
 Vue.prototype.$axios = axios;
 
-Vue.use(api)
+const apiModules = new api('common')
+Vue.use(apiModules)
 Vue.use(systemApi)
 
-Vue.prototype.$api = api;
+Vue.prototype.$api = apiModules;
 Vue.prototype.$systemApi = systemApi;
 Vue.prototype.$icons = []
 

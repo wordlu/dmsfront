@@ -58,7 +58,7 @@ export default {
       rules: {
         name: [
           { required: true, message: '请输入标签名称', trigger: 'blur' },
-          { min: 1, max: 12, message: "名称长度在1到12个字符", trigger: "change" }
+          // { min: 1, max: 12, message: "名称长度在1到12个字符", trigger: "change" }
         ],
         category: [
           { required: true, message: '请选择标签分类', trigger: 'change' }
@@ -78,13 +78,14 @@ export default {
       this.$refs[formName].validate((valid) => {
         if (valid) {
           console.log(this.ruleForm)
-           this.$api['addItem']('tags',this.ruleForm).then(res=>{
-            this.$emit('setAddTagsInnerVisible')
-            this.$message({
-              message: `标签 ${this.ruleForm.name} 创建成功`,
-              type: 'success'
-            });
-           })
+            this.ruleForm.project = [this.ruleForm.project] //标注需要
+            this.$api['addItem']('tags',this.ruleForm).then(res=>{
+              this.$emit('setAddTagsInnerVisible')
+              this.$message({
+                message: `标签 ${this.ruleForm.name} 创建成功`,
+                type: 'success'
+              });
+            })
         } else {
           console.log('error submit!!');
           return false;

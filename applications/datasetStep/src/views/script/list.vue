@@ -1,6 +1,6 @@
 <template>
   <div id="scriptList">
-    <div class="header-area">
+    <!-- <div class="header-area">
       <el-steps :active="active" finish-status="wait" process-status="finish" class="step-area">
         <el-step 
           v-for="(item, index) in steplist"
@@ -9,7 +9,7 @@
           icon="el-icon-share" 
           @click.native="next(index, item)"></el-step>
       </el-steps>
-    </div>
+    </div> -->
     <div class="btn-area">
       <el-button size="mini" class="create-task" @click="dialogVisible = true">创建任务</el-button>
     </div>
@@ -24,7 +24,7 @@
       :visible.sync="dialogVisible"
       width="80%"
       :before-close="handleClose">
-      <datasetList :projectId="projectId" ref="datasetList"/>
+      <datasetList :projectId="projectId" :currentStep="currentStep" ref="datasetList"/>
       <span slot="footer" class="dialog-footer">
         <el-button @click="dialogVisible = false">取 消</el-button>
         <el-button type="primary" @click="createTask">确 定</el-button>
@@ -47,8 +47,7 @@ export default {
       activeName: 'first',
       active: 0,
       steplist: [],
-      // iframeSrc: 'http://localhost:1025/project/dataSetList/',
-      iframeSrc: 'http://cx.dms.ld-base.10.86.14.200.nip.io/project/dataSetList/',
+      iframeSrc: '/project/dataSetList/',
       projectId: '',
       currentStep: {},
       url: '',
@@ -63,7 +62,6 @@ export default {
   },
   methods:{
     createTask() {
-      
       const multipleSelection = this.$refs.datasetList.$refs.dataSetTable.multipleSelection
       if (multipleSelection.length < 1) {
         this.$message({
@@ -73,38 +71,41 @@ export default {
         return
       }
       this.createTaskSubmit(multipleSelection)
-      dialogVisible = false
     },
     createTaskSubmit(data) {
       func_create_label_task({ 
         "step_id": this.currentStep.id,
         "owner": jsCookie.get('account'),
-        "input_dataset": data[0].id
+        "input_dataset": data.map(it => it.id)
       }).then(data => {
         this.$message({
           type: 'success',
           message: '创建任务成功'
         });
-      }).catch(_ => {
+        this.dialogVisible = false
+      }).catch(err => {
+        const {errors: [{detail}]} = err
+        const str = detail ? detail : '创建任务失败'
         this.$message({
           type: 'error',
-          message: '创建任务失败'
+          message: str
         });
       })
     },
-    next(i, data) {
-      this.active = i;
-      this.projectId = data['res-id']
-      this.getUrl(data)
-    },
-    getUrl(data) {
+    // next(i, data) {
+    //   this.active = i;
+    //   this.projectId = data['res-id']
+    //   this.getUrl(data)
+    // },
+    getUrl(data, urlParam) {
       this.currentStep = data
-      this.url = this.iframeSrc + this.projectId
+      this.url = data.sourceuri + this.iframeSrc + this.projectId
+      if (urlParam) this.url = this.url + urlParam
     },
     getSteps() {
       this.$labelApi['findAll']('steps', {
         "include":"hierarchies",
-        'filter[project]': jsCookie.get('projectId')
+        "sort": "index"
       })
       .then(res=>{
         this.steplist = res.data
@@ -130,13 +131,11 @@ export default {
   height: 100%;
   overflow: auto;
   padding: 0 24px;
-  // display: flex;
-  padding: 20px;
 
   .btn-area {
     display: flex;
     justify-content: flex-end;
-    padding: 24px;
+    padding: 5px 24px;
 
     .create-task {
       background: #FF7900;
@@ -147,26 +146,26 @@ export default {
     }
   }
 
-  .header-area {
-    width: 100%;
-    display: flex;
-    align-items: center;
+  // .header-area {
+  //   width: 100%;
+  //   display: flex;
+  //   align-items: center;
 
-    .step-area {
+  //   .step-area {
 
-      width: 100%;
+  //     width: 100%;
 
-      .el-step {
-        cursor: pointer;
-      }
-      .el-step__head.is-finish, .el-step__title.is-finish {
-        color: #ff7900;
-      }
-    }
-  }
+  //     .el-step {
+  //       cursor: pointer;
+  //     }
+  //     .el-step__head.is-finish, .el-step__title.is-finish {
+  //       color: #ff7900;
+  //     }
+  //   }
+  // }
   .iframe-area{
     width: 100%;
-    height: calc(100vh - 250px);
+    height: calc(100vh - 190px);
   }
 
   

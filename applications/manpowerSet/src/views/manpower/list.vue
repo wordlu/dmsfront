@@ -1,7 +1,7 @@
 <template>
   <div id="scriptList">
     <!-- 树 -->
-    <zTreeVue  @child-event="handleChildEvent" @reData="reData" :treesOptions="treesOptions" />
+    <zTreeVue ref="zTreeVue"  @child-event="handleChildEvent" @reData="reData" :treesOptions="treesOptions" />
     <!-- <button>新增</button> -->
     <div class="table_list">
       <!-- 筛选 -->
@@ -26,7 +26,7 @@
           <div class="vertical"></div>
         </div>
         <div class="search-input">
-          <el-select v-model="search.groups" clearable filterable size="small" placeholder="搜索用户组">
+          <el-select v-model="search.groups" @clear="clearUserGroup" clearable filterable size="small" placeholder="搜索用户组">
             <el-option
               v-for="item in treesOptions"
               :key="item.id"
@@ -36,7 +36,7 @@
           </el-select>
         </div>
       </div>
-      <usersTable ref="usersTable" :iconsall="iconsall"  :dataFromZTREE="dataFromZTREE" :search="search" @contactDialog="addScript"/>
+      <usersTable ref="usersTable" :iconsall="iconsall" @getGroups="getGroups"  :search="search" @contactDialog="addScript"/>
     </div>
   </div>
 </template>
@@ -56,36 +56,34 @@ export default {
     return{
       treesOptions:[],
       dataFromZTREE:{},
-
       pickerOptions: {
-          shortcuts: [{
-            text: '最近一周',
-            onClick(picker) {
-              const end = new Date();
-              const start = new Date();
-              start.setTime(start.getTime() - 3600 * 1000 * 24 * 7);
-              picker.$emit('pick', [start, end]);
-            }
-          }, {
-            text: '最近一个月',
-            onClick(picker) {
-              const end = new Date();
-              const start = new Date();
-              start.setTime(start.getTime() - 3600 * 1000 * 24 * 30);
-              picker.$emit('pick', [start, end]);
-            }
-          }, {
-            text: '最近三个月',
-            onClick(picker) {
-              const end = new Date();
-              const start = new Date();
-              start.setTime(start.getTime() - 3600 * 1000 * 24 * 90);
-              picker.$emit('pick', [start, end]);
-            }
-          }]
-        },
-        value2: '',
-      // activeIndex: 'single',
+        shortcuts: [{
+          text: '最近一周',
+          onClick(picker) {
+            const end = new Date();
+            const start = new Date();
+            start.setTime(start.getTime() - 3600 * 1000 * 24 * 7);
+            picker.$emit('pick', [start, end]);
+          }
+        }, {
+          text: '最近一个月',
+          onClick(picker) {
+            const end = new Date();
+            const start = new Date();
+            start.setTime(start.getTime() - 3600 * 1000 * 24 * 30);
+            picker.$emit('pick', [start, end]);
+          }
+        }, {
+          text: '最近三个月',
+          onClick(picker) {
+            const end = new Date();
+            const start = new Date();
+            start.setTime(start.getTime() - 3600 * 1000 * 24 * 90);
+            picker.$emit('pick', [start, end]);
+          }
+        }]
+      },
+      value2: '',
       search:{
         name:'',
         tenant:'',
@@ -98,14 +96,27 @@ export default {
   },
   watch:{
     dataFromZTREE(newValue, oldValue) {
-      this.search.groups = newValue.id
+
+      this.search.groups = newValue.id||''
     }
   },
   created(){
     this.getgroups1()
   },
   methods:{
+    getGroups(){
+      // 更新
+      this.$refs.zTreeVue.getGroups();
+    },
+    clearUserGroup() {
+      this.dataFromZTREE = {} 
+    },
     reData(){
+      this.$refs.usersTable.getList();
+
+      console.log("this.$emit('reData')list");
+      this.search.groups = ''
+
       this.getgroups1()
     },
     getgroups1(){
@@ -115,6 +126,8 @@ export default {
     },
     handleChildEvent(dataFromChild) {
       this.dataFromZTREE = dataFromChild;
+      this.search.res = dataFromChild
+      // this.search.groups = newValue.id||''
     },
     setAllTags(tags){
       this.iconsall = tags
@@ -130,7 +143,6 @@ export default {
       this.search.icons = []
     },
     addScript(){
-
       const h = this.$createElement;
       contactMessageBox(h, (err) => console.log(err))
     },

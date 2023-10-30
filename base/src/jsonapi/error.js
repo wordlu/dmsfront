@@ -17,10 +17,12 @@ export function errors(error){
         // 退出时调用keycloak 登出接口
         location.href = keycloakInfo.logout;
       })
-      location.href = keycloakInfo.logout_redirect_uri
+      location.href = keycloakInfo.logout_redirect_uri;
     }
   }
 
+  error = (error.response || {}).data || {};
+  console.log('error', error)
   if (error.errors) {
     if(error.errors.length == 1){
       Message({
@@ -44,8 +46,8 @@ export function errors(error){
   } else {
     // Some other type of error
     Message({
-      message: error.message?error.message:error.error_message,
-      type: 'warning'
+      message: error.message?error.message:(error.error_message?error.error_message:'服务器内部错误，请联系相关部门解决'),
+      type: 'error'
     })
   }
 }

@@ -137,8 +137,6 @@ export default {
 
   },
   mounted () {
-    console.log(this.downDataProps,'downDataProps');
-    console.log(this.departmentsList);
   },
   methods: {
     getCookie(name) {

@@ -1,13 +1,13 @@
 <template>
   <div class="search-filter">
-    <div class="filter-btn" @click="openFilterContent">
+    <div class="filter-btn" @click.stop="openFilterContent">
       <svg-icon icon-class="scriptListFilter" class="scriptListFilter" style="width:15px;height:15px"/>
       <span>
         筛选
       </span>
       <svg-icon icon-class="scriptlistRight" class="scriptlistRight" style="width:12px;height:12px"/>
     </div>
-    <div class="filter-btn-content" v-if="showFilterContent">
+    <div class="filter-btn-content" ref="filterContent" v-show="showFilterContent">
       <div class="filter-bar">
         <el-autocomplete
           placeholder="搜索标签"
@@ -28,15 +28,11 @@
       <div class="filter-icons">
         <el-tooltip class="item" v-for="(item,index) in restaurants" :key="index" effect="dark" :content="item.name" placement="bottom">
           <el-badge :value="item.hasItem?'已选':''" class="item" type="primary">
-            <!-- <span @click="seticons(item)" :key="index" class="icon-item" :style="{'background':item.color}" >
-              <svg-icon
-                icon-class="scriptListClear_day" 
-                class="scriptListClear_day" 
-                style="width:20px;height:20px"
-                />
-            </span> -->
-            <span @click="seticons(item)" :key="index" class="icon-item" >
-              <img :src="'/'+item.pattern" alt="" style="width:32px;height:32px">
+            <span @click="seticons(item)" :key="index" class="icon-item"  :style="{'background':item.color}">
+              <img v-if="item.sub != 'custom'" :src="'/'+item.pattern" alt="" style="width:32px;height:32px">
+              <span class="icon-item-custom" v-if="item.sub == 'custom'">
+                {{ item.name }}
+              </span>
             </span>
           </el-badge>
         </el-tooltip>
@@ -85,12 +81,20 @@ export default {
     this.getIcons()
   },
   mounted(){
-    
+    document.addEventListener('click', this.hideFilterContent);
+  },
+  beforeDestroy() {
+    document.removeEventListener('click', this.hideFilterContent);
   },
   methods:{
+    hideFilterContent(e) {
+      // 判断是否点击需隐藏的 div 及其内部元素
+      if (this.showFilterContent && !this.$refs.filterContent.contains(e.target)) {
+        this.$emit('setShowFilterContent',false)
+      }
+    },
     getIcons(){
-      this.$api['findAll']('tags',{project:this.$route.params.id, category: '环境,道路,车辆,trip'}).then(res=>{
-      // this.$api['findAll']('tags',{project:this.$route.params.id, category: '算法'}).then(res=>{
+      this.$api['findAll']('tags',{project:this.$route.params.id, category: '行为交互,环境,道路,车辆,trip,项目,批次,自定义场景'}).then(res=>{
         this.icons_all = res.data
         this.$emit('setAllTags',this.icons_all)
         this.setIconsAllStatus()
@@ -253,16 +257,10 @@ export default {
         font-size: 14px;
         line-height: 22px;
         /* identical to box height, or 157% */
-
         text-align: center;
-
         /* 01 Netural/N500 */
-
         color: #5A5E72;
-
-
         /* Inside auto layout */
-
         flex: none;
         order: 0;
         flex-grow: 0;
@@ -280,7 +278,7 @@ export default {
       flex-wrap: wrap;
       padding: 16px 0px 12px;
       .icon-item{
-        width: 32px;
+        min-width: 32px;
         height: 32px;
         border-radius: 8px;
         margin-left: 12px;
@@ -290,6 +288,19 @@ export default {
         align-items: center;
         cursor:pointer;
         margin-bottom: 12px;
+
+        &-custom{
+          min-width: 32px;
+          height: 100%;
+          display: flex;
+          padding-left: 3px;
+          padding-right: 3px;
+          align-items: center;
+          justify-content: center;
+          font-size: 12px;
+          font-weight: 500;
+          color: #ffffff;
+        }
       }
     }
   }
