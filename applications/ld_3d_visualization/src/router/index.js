@@ -20,7 +20,7 @@ const routes = [
         path: '3dView',
         name: '3dView',
         component: perceptionEvaluation
-      },
+      }
     ]
   },{
     path: '/dataShow',
@@ -31,7 +31,7 @@ const routes = [
         path: 'sceneView/:id',
         name: 'sceneView',
         component: sceneView
-      },
+      }
     ]
   },
 ]

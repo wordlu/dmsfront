@@ -6,15 +6,8 @@
         <div class='sk-child sk-double-bounce-2'></div>
       </div>
     </section>
-    
   </div>
 </template>
-
-<script>
-export default {
-
-}
-</script>
 
 <style lang="scss">
 .loading{

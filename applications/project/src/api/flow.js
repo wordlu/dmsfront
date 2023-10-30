@@ -82,11 +82,18 @@ export function func_flow_adapter(data) {
   })
 }
 
-
 export function getMdData(query) {
   return request({
     url: `/${query.path}`,
     method: 'get',
     params: {}
+  })
+}
+
+export function func_flow_save(data){
+  return request({
+    url: '/api/func_flow_save',
+    method: 'PUT',
+    data
   })
 }

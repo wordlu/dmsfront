@@ -113,10 +113,9 @@ async function toProjectInfo(row){
     window.history.pushState(null,'',`${proxy.$menuList[0].path}/${proxy.$menuList[0].children[0].name}`)
   }else{
     // 顶部导航菜单
-    // window.history.pushState(null,'',`/project/projectInfo/${row.id}`)
-    const hostprefix = window.location.hostname === 'localhost' ? '' : row.hostprefix + '.'
+    const hostprefixVal = row.hostprefix ? row.hostprefix + '.' : ''
+    const hostprefix = window.location.hostname === 'localhost' ? '' : hostprefixVal
     const url = `${window.location.protocol}//${hostprefix}${window.location.host}/project/projectInfo/${row.id}`
-    console.log(url)
     window.open(url)
   }
 }

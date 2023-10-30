@@ -36,8 +36,7 @@ export default {
           path:`/project/connectorList/`,
           idType:'projectId',
           iconClass:'/icon/default/连接器.svg',
-          openlevel:false,
-          isShow:false
+           isShow:false
         },
         {
           name:"数据集",
@@ -61,6 +60,11 @@ export default {
           openlevel:true,
           isShow:false,
           children:[
+            {
+              name:"编辑流程",
+              path:`/project/flowEdit/`,
+              idType:'flowId',
+            },
             {
               name:"当前流程",
               path:`/project/projectFlow/`,
