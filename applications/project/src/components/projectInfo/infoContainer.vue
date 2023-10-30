@@ -390,6 +390,7 @@ export default {
         this.projectInfo = res.attributes
         this.flowId = res.relationships.flow.data ? res.relationships.flow.data.id : ''
         jsCookie.set('flowId', this.flowId)
+        jsCookie.set('customflow', res.attributes.customflow)
         if (this.projectInfo.name === 'KPI') {
           getMdData({ path: 'icon/default/kpi.md'}).then(data => {
             this.descriptionMData = this.mdToHtml(data)
@@ -401,6 +402,7 @@ export default {
         } else {
           this.getAllChart()
         }
+        
       })
     },
     getDataSet() {

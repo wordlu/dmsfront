@@ -3,6 +3,7 @@ import VueRouter from 'vue-router'
 import layout from '../layout'
 import scriptList from '../views/script/list'
 import scriptInfo from '../views/script/scriptInfo.vue'
+import scriptIde from '../views/ide/index.vue'
 Vue.use(VueRouter)
 
 const routes = [
@@ -23,6 +24,11 @@ const routes = [
         path: 'scriptInfo/:id',
         name: 'scriptInfo',
         component: scriptInfo
+      },
+      {
+        path: 'scriptIde/:id',
+        name: 'scriptIde',
+        component: scriptIde
       },
     ]
   },

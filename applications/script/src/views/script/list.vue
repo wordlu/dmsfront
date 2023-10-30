@@ -9,7 +9,7 @@
         <span>算法</span>
       </div>
       <div class="btn-add">
-        <el-button @click="addScript" type="primary" icon="el-icon-plus">新增算法</el-button>
+        <el-button @click="contactDialog('add')" type="primary" icon="el-icon-plus">新增算法</el-button>
         <!-- <el-button type="info" icon="el-icon-plus" @click="clickAdd">新增算法</el-button> -->
       </div>
     </div>
@@ -26,6 +26,7 @@
         </el-input>
         <div class="vertical"></div>
       </div>
+
       <!-- 筛选按钮 -->
       <filterTagsVue 
         :showFilterContent="showFilterContent" 
@@ -34,13 +35,15 @@
         @setAllTags="setAllTags"
         @reFilter="reFilter"
         @setShowFilterContent="setShowFilterContent" />
-      <tagsVue style="height: 32px;margin-top: 4px;" :icons="search.icons" @clearTag="clearTag"/>
+      <tagsVue style="height: 32px;margin-top: 4px;" :icons="search.icons" @clearTag="clearTag" :hasClear="true"/>
     </div>
 
     <!-- 列表 -->
     <div class="table_list">
-      <scriptTable :iconsall="iconsall" :search="search" @contactDialog="addScript"/>
+      <scriptTable :iconsall="iconsall" :search="search" :reList="reList" @contactDialog="contactDialog"/>
     </div>
+
+    <drawerScript :iconsall="iconsall" :DrawerScriptProps="DrawerScriptProps" @closeDrawerScript="closeDrawerScript" v-if="DrawerScriptProps.dialogVisible"/>
   </div>
 </template>
 
@@ -48,11 +51,11 @@
 import tagsVue from '@/components/tags/tags.vue'
 import filterTagsVue from '@/components/tags/filterTags.vue'
 import scriptTable from '@/components/script/table.vue'
-import { contactMessageBox } from "@/utils/messageBox"
+import drawerScript from '@/components/script/drawerScript.vue'
 
 export default {
   components:{
-    tagsVue , filterTagsVue , scriptTable
+    tagsVue , filterTagsVue , scriptTable , drawerScript
   },
   data(){
     return{
@@ -62,10 +65,18 @@ export default {
       },
       iconsall:[],
       showFilterContent:false,
-      oneClearTag:{}
+      oneClearTag:{},
+      DrawerScriptProps:{
+        dialogVisible:false
+      },
+      reList:0
     }
   },
   methods:{
+    closeDrawerScript(){
+      this.DrawerScriptProps.dialogVisible = false
+      this.reList++
+    },
     setAllTags(tags){
       this.iconsall = tags
     },
@@ -79,9 +90,12 @@ export default {
     reFilter(){
       this.search.icons = []
     },
-    addScript(){
-      const h = this.$createElement;
-      contactMessageBox(h, (err) => console.log(err))
+    contactDialog(type,row){
+      if(row){
+        this.DrawerScriptProps.row = row
+      }
+      this.DrawerScriptProps.type = type
+      this.DrawerScriptProps.dialogVisible = true
     }
   }
 }
@@ -127,6 +141,15 @@ export default {
   height: 100%;
   overflow: auto;
   padding: 0 24px;
+  .el-dialog{
+    border-radius: 12px;
+    .dialog-footer{
+      .el-button--primary{
+        background-color:#FF7900;
+        border-color: #FF7900;
+      }
+    }
+  }
   // 头部
   .header{
     width: 100%;

@@ -19,6 +19,19 @@
   border-radius: 4px;
 }
 
+.vue-flow__handle{
+  min-width: 10px;
+  min-height: 10px;
+}
+
+.vue-flow__handle-left{
+  left: -6px;
+}
+
+.vue-flow__handle-right{
+  right: -6px;
+}
+
 .vue-flow__node-default.selected, 
 .vue-flow__node-default:focus,  
 .vue-flow__node-default:focus-visible, 
@@ -52,7 +65,7 @@
   border-radius: 50%;
 }
 
-.vue-flow__node-task>div:not(.vue-flow__handle,.flowScript-task){
+.vue-flow__node-task>div:not(.vue-flow__handle,.flowScript-task,.node-text){
   display: none;
 }
 

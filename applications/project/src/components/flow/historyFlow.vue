@@ -83,9 +83,7 @@ function getFlowAdapter(){
       if(data[i].type == 'output'){
         data[i].type = 'outputCustom'
       }
-      // data[i].style = {}
-      // data[i].style.stroke = 'red'
-      // style: { stroke: 'red' }
+
       if(data[i].hasOwnProperty('sourcePosition')){
         data[i].sourcePosition = LineType[data[i].sourcePosition]
       }
