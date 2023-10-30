@@ -4,11 +4,11 @@
   </div>
 </template>
 
-<dataShow>
+<script>
 export default {
-
+  
 }
-</dataShow>
+</script>
 
 <style>
 #layout {

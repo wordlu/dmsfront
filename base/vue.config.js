@@ -55,7 +55,6 @@ module.exports = {
     // ca.dms.ld.10.86.14.200.sslip.io
     // keycloak.ld.10.86.14.200.sslip.io
     proxy: {
-
       '/api': {
         //日报管理系统
         // target: 'http://daily-report.dms.liangdao.ai.10.86.14.200.nip.io',
