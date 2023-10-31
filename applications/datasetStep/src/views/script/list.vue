@@ -58,7 +58,8 @@ export default {
     this.getSteps()
   },
   mounted(){
-    document.domain='10.86.14.200.nip.io'
+    document.domain = window.server.domain.substr(1)
+
   },
   methods:{
     createTask() {

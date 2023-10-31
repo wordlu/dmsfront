@@ -88,9 +88,7 @@ export default {
     }
   },
   mounted(){
-    // document.domain='10.86.14.200.nip.io'
-    document.domain='192.168.2.30.nip.io'
-    // document.domain='localhost'
+    document.domain = window.server.domain.substr(1)
   },
   methods:{
     openEditDataDom(row){
