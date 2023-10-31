@@ -17,8 +17,6 @@ import Vue from 'vue'
 import { error } from 'jquery';
 import keycloakInfo from '@/utils/setKeycloak'
 
-
-
 const state = {
   token: getToken(),
   name: '',
