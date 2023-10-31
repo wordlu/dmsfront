@@ -293,8 +293,7 @@ const actions = {
         console.log(response,'denglu1');
         const data = response
         const options = {
-          // domain: ".192.168.2.30.nip.io",
-          domain: ".10.86.14.200.nip.io",
+          domain: window.server.domain,
           path: "/",
         }
         const currentAccess = data.auth_info.resource_access[keycloakInfo.client_name]
@@ -340,8 +339,7 @@ const actions = {
       }).then(response => {
         const data = response
         const options = {
-          // domain: ".192.168.2.30.nip.io",
-          domain: ".10.86.14.200.nip.io",
+          domain: window.server.domain,
           path: "/",
         }
         const currentAccess = data.auth_info.resource_access[keycloakInfo.client_name]
@@ -398,8 +396,7 @@ const actions = {
   logout({ commit, state, dispatch }) {
     return new Promise((resolve, reject) => {
       const options = {
-        // domain: ".192.168.2.30.nip.io",
-        domain: ".10.86.14.200.nip.io",
+        domain: window.server.domain,
         path: "/",
       }
       Cookies.remove('Token',options)
@@ -424,8 +421,7 @@ const actions = {
         localStorage.setItem('roles',JSON.stringify({roles:data.functions}))
         const roles= localStorage.getItem('roles')
         const options = {
-          // domain: ".192.168.2.30.nip.io",
-          domain: ".10.86.14.200.nip.io",
+          domain: window.server.domain,
           path: "/",
         }
         Cookies.set('name',data.name,options)
@@ -485,8 +481,7 @@ const actions = {
       axios('/front_end_configure/').then(res=>{
         commit('SET_WEB_CONFIGURE', res.data)
         const options = {
-          // domain: ".192.168.2.30.nip.io",
-          domain: ".10.86.14.200.nip.io",
+          domain: window.server.domain,
           path: "/",
         }
         Cookies.set('WEB_CONFIGURE',JSON.stringify(res.data),options)
@@ -661,6 +656,7 @@ const actions = {
           }
           return pageRouter;
         }
+        // 特殊项目：日报
         if (keycloakInfo.client_name =='dailyReport') {
           accessRoutes.push(
             {
@@ -671,7 +667,9 @@ const actions = {
               name:'Dashboard'
             }
           )
-        } else if (window.server.project === 'label') {
+        } 
+        // 特殊项目：标注主项目
+        else if (window.server.project === 'label') {
           accessRoutes.push(
             {
               path: '/',
@@ -681,7 +679,20 @@ const actions = {
               name:'Dashboard'
             }
           )
-        } else{
+        } 
+        // 登录space项目，直接跳转详情页
+        else if (window.server.category === 'workspace') {
+          accessRoutes.push(
+            {
+              path: '/',
+              component: layout,
+              redirect: `/project/projectInfo/${window.server.client_name}`,
+              hidden:true,
+              name:'Dashboard'
+            }
+          )
+        } 
+        else{
           accessRoutes.push(
             {
               path: '/',
@@ -698,8 +709,7 @@ const actions = {
         resolve(accessRoutes)
       }).catch((err)=>{
         const options = {
-          // domain: ".192.168.2.30.nip.io",
-          domain: ".10.86.14.200.nip.io",
+          domain: window.server.domain,
           path: "/",
         }
         Cookies.remove('Token',options)
