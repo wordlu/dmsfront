@@ -32,8 +32,6 @@ if(dataSet.info.frames_num){
 
 watch(info,(newVal)=>{
   frames_num.value = newVal.frames_num - 1;
-
-  console.log(frames_num.value,'frames_num.value')
   document.querySelector('.Progress_line').style.width = step.value * activeFrame.value + 'px'
 },{deep:true})
 
