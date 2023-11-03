@@ -15,7 +15,7 @@
     <div class="ide-content">
       <iframe id="phcodeditor" src="/idepath/phcodeditor" fromeborder="0" style="width: 99%;height: 100%;" ref="iframeIde"></iframe>
       <!-- <iframe id="phcodeditor" src="http://localhost:8080/phcodeditor" fromeborder="0" style="width: 99%;height: 100%;" ref="iframeIde"></iframe> -->
-    </div>
+    </div> 
     <div class="ide-bottom">
       <div class="ide-bottom-info">
         <div class="ide-bottom-info-item">
@@ -89,7 +89,6 @@ export default {
           })
         });
       }
-      
     },
     getCode(){
       this.iframe.contentWindow.postMessage({

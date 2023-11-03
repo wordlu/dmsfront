@@ -5,7 +5,7 @@ import videoBarVue from "./components/videoBar.vue";
 import threeDView from "../../components/visualization/threeDView.vue";
 import cameras from "../../components/camera/cameras.vue";
 import { initSocket} from '../../components/socket/socket';
-import { ref } from 'vue'
+import { ref } from 'vue';
 import { dataSetStore } from '../../pinia/dataSet';
 const dataSet = dataSetStore();
 const activeCam = ref(dataSet.activeCam);

@@ -13,7 +13,7 @@ export function login(data) {
 //sso登录
 export function ssoLogin(data) {
   return request({
-    url: 'http://sso.10.86.14.200.nip.io/api/access-policy/login',
+    url: `http://${window.server.ssoPrefix}/api/access-policy/login`,
     method: 'post',
     data
   })
@@ -22,7 +22,7 @@ export function ssoLogin(data) {
 //action
 export function fetchComponentsAction(query) {
   return request({
-    url: 'http://sso.10.86.14.200.nip.io/api/access-policy/action',
+    url: `http://${window.server.ssoPrefix}/api/access-policy/action`,
     method: 'get',
     headers: {
       'Ld-Project': query.LDProject
