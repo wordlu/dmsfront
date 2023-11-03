@@ -27,7 +27,7 @@
       <el-table-column
         label="用户名称" >
         <template slot-scope="scope">
-        {{scope.row?.name}}{{(params.groups&&search.res&&(scope.row?.id==search.res?.owner))?' (组长)':''}}
+        {{scope.row?.name}}{{(params.groups!=''&&(scope.row?.id==search.res?.owner))?' (组长)':''}}
         </template>
       </el-table-column>
       <!-- <el-table-column
