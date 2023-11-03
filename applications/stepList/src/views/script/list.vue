@@ -18,7 +18,7 @@ export default {
     tagsVue , filterTagsVue , scriptTable
   },
   mounted() {
-    document.domain='10.86.14.200.nip.io'
+    document.domain = window.server.domain.substr(1)
   },
   data(){
     return{

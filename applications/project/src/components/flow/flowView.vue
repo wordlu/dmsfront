@@ -100,7 +100,8 @@ getFlowAdapter()
 function getFlowAdapter(){
   func_flow_adapter({
     flow:jsCookie.get('flowId'),
-    execution:props.execution
+    execution:props.execution,
+    customization:1
   }).then(res=>{
     data = res.data.node_adapter
     nodes_info.value = res.data.nodes_info;
@@ -111,6 +112,7 @@ function getFlowAdapter(){
         }
         data[i].data.pattern = '/'+data[i].pattern;
         data[i].data.title = data[i].title;
+        data[i].data.point = data[i].point?data[i].point:null;
         if(!props.isStop){
           const { status,status_class } = setStatus(res.data.nodes_info,data[i].id)
           data[i].data.status = status
@@ -140,6 +142,20 @@ function getFlowAdapter(){
       }
       if(!data[i].hasOwnProperty('type')){
         data[i].type = '';
+        if(jsCookie.get('customflow')){
+          if(data[i].source){
+            let source = data[i].source
+            data[i].source = `${source.split('.')[0]}`
+            data[i].sourceHandle = `${source.split('.')[1]}.source`
+          }
+          if(data[i].target){
+            let target = data[i].target
+            data[i].target = `${target.split('.')[0]}`
+            data[i].targetHandle = `${target.split('.')[1]}.target`
+          }
+          data[i].id = `${data[i].source}-${data[i].target}`;
+        }
+
         if(props.isRuning){
           const { color,animated } = setLineStroke(data[i].id,nodes_info.value);
           data[i].animated=animated
@@ -156,7 +172,6 @@ function getFlowAdapter(){
         data[i].data.position_right = data[i].data.right;
       }
     }
-
     elements.value = data
     onConnect((params) => addEdges(params))
   })
@@ -206,7 +221,6 @@ function setLineStroke(id,info){
         animated:false
       }
     }else if(info[arr[1]].task.status == 'failed'){
-      console.log(info[arr[1]],'info[arr[1]]')
       let hasTask = faileds.filter((item)=>{
         return info[arr[1]].params.title == item
       })
@@ -224,7 +238,6 @@ function setLineStroke(id,info){
           }
         })
       }
-      
       return {
         color:'red',
         animated:false
@@ -257,7 +270,8 @@ function setLineStroke(id,info){
       fit-view-on-init
     >
       <Background pattern-color="#aaa" gap="8" />
-    
+
+      <!-- 任务节点 -->
       <template #node-task="{ data }">
         <div class="node-text">
           {{ data.title }}
@@ -277,6 +291,7 @@ function setLineStroke(id,info){
         <taskNode :data="data"/>
       </template>
 
+      <!-- 输入节点 -->
       <template #node-inputCustom="{ data , sourcePosition  }">
         <div class="node-text">
           {{ data.text }}
@@ -284,6 +299,7 @@ function setLineStroke(id,info){
         <inputNode :sourcePosition="sourcePosition" :data="data"/>
       </template>
 
+      <!-- 输出节点 -->
       <template #node-outputCustom="{ data , sourcePosition }">
         <outputNode :sourcePosition="sourcePosition" :data="data"/>
       </template>

@@ -6,6 +6,8 @@ import axios from 'axios';
 import jsonApiStore from '@/jsonapi/lib/store'
 import { api } from '@/jsonapi/api'
 import $systemApi from '@/jsonapi/system'
+import store from '@/store'
+import { Message } from "element-ui";
 import $pyQt from '@/pyQt/main'
 import Layout1 from '@/layout'
 import Layout2 from '@/layouts/layout2'
@@ -14,8 +16,6 @@ import i18n from '@/lang'
 import Vue from 'vue'
 import { error } from 'jquery';
 import keycloakInfo from '@/utils/setKeycloak'
-
-
 
 const state = {
   token: getToken(),
@@ -293,11 +293,22 @@ const actions = {
         console.log(response,'denglu1');
         const data = response
         const options = {
-          // domain: ".192.168.2.30.nip.io",
-          domain: ".10.86.14.200.nip.io",
+          domain: window.server.domain,
           path: "/",
         }
-        const currentRoles = data.auth_info.resource_access[keycloakInfo.client_name].roles.toString()
+        const currentAccess = data.auth_info.resource_access[keycloakInfo.client_name]
+        if(!currentAccess){
+          store.dispatch('operation/logout').then(() => {
+            Message({
+              message: '该账号没有该系统的权限',
+              type: 'error',
+              duration: 2000,
+              onClose: () => {location.href = keycloakInfo.logout}
+            })
+          })
+          reject('该账号没有该系统的权限')
+        }
+        const currentRoles = currentAccess.roles.toString()
         //标注需要
         Cookies.set('roles', currentRoles, options)
         Cookies.set('account', data.auth_info.preferred_username, options)
@@ -328,11 +339,22 @@ const actions = {
       }).then(response => {
         const data = response
         const options = {
-          // domain: ".192.168.2.30.nip.io",
-          domain: ".10.86.14.200.nip.io",
+          domain: window.server.domain,
           path: "/",
         }
-        const currentRoles = data.auth_info.resource_access[keycloakInfo.client_name].roles.toString()
+        const currentAccess = data.auth_info.resource_access[keycloakInfo.client_name]
+        if(!currentAccess){
+          store.dispatch('operation/logout').then(() => {
+            Message({
+              message: '该账号没有该系统的权限',
+              type: 'error',
+              duration: 2000,
+              onClose: () => {location.href = keycloakInfo.logout}
+            })
+          })
+          reject('该账号没有该系统的权限')
+        }
+        const currentRoles = currentAccess.roles.toString()
          //标注需要
         Cookies.set('roles', currentRoles, options)
         Cookies.set('account', data.auth_info.preferred_username, options)
@@ -374,8 +396,7 @@ const actions = {
   logout({ commit, state, dispatch }) {
     return new Promise((resolve, reject) => {
       const options = {
-        // domain: ".192.168.2.30.nip.io",
-        domain: ".10.86.14.200.nip.io",
+        domain: window.server.domain,
         path: "/",
       }
       Cookies.remove('Token',options)
@@ -393,15 +414,17 @@ const actions = {
   // 重置登录状态
   resetToken({ commit },refresh_token) {
     return new Promise((resolve, reject) => {
-      ssoLogin({ refresh_token: refresh_token }).then(response => {
+      ssoLogin({
+        refresh_token: refresh_token,
+        client_id: keycloakInfo.client_name
+       }).then(response => {
         console.log("wodelu:refresh_token")
         const data = response
         //获取权限信息存入本地
         localStorage.setItem('roles',JSON.stringify({roles:data.functions}))
         const roles= localStorage.getItem('roles')
         const options = {
-          // domain: ".192.168.2.30.nip.io",
-          domain: ".10.86.14.200.nip.io",
+          domain: window.server.domain,
           path: "/",
         }
         Cookies.set('name',data.name,options)
@@ -461,8 +484,7 @@ const actions = {
       axios('/front_end_configure/').then(res=>{
         commit('SET_WEB_CONFIGURE', res.data)
         const options = {
-          // domain: ".192.168.2.30.nip.io",
-          domain: ".10.86.14.200.nip.io",
+          domain: window.server.domain,
           path: "/",
         }
         Cookies.set('WEB_CONFIGURE',JSON.stringify(res.data),options)
@@ -637,6 +659,7 @@ const actions = {
           }
           return pageRouter;
         }
+        // 特殊项目：日报
         if (keycloakInfo.client_name =='dailyReport') {
           accessRoutes.push(
             {
@@ -647,7 +670,9 @@ const actions = {
               name:'Dashboard'
             }
           )
-        } else if (window.server.project === 'label') {
+        }
+        // 特殊项目：标注主项目
+        else if (window.server.project === 'label') {
           accessRoutes.push(
             {
               path: '/',
@@ -657,7 +682,20 @@ const actions = {
               name:'Dashboard'
             }
           )
-        } else{
+        }
+        // 登录space项目，直接跳转详情页
+        else if (window.server.category === 'workspace') {
+          accessRoutes.push(
+            {
+              path: '/',
+              component: layout,
+              redirect: `/project/projectInfo/${window.server.client_name}`,
+              hidden:true,
+              name:'Dashboard'
+            }
+          )
+        }
+        else{
           accessRoutes.push(
             {
               path: '/',
@@ -674,8 +712,7 @@ const actions = {
         resolve(accessRoutes)
       }).catch((err)=>{
         const options = {
-          // domain: ".192.168.2.30.nip.io",
-          domain: ".10.86.14.200.nip.io",
+          domain: window.server.domain,
           path: "/",
         }
         Cookies.remove('Token',options)

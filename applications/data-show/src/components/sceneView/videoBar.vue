@@ -40,8 +40,6 @@
           <svg-icon icon-class="player_speed" class="player_speed" style="width:20px;height:20px"/>
         </div>
       </div>
-      
-      
     </div>
   </div>
 </template>

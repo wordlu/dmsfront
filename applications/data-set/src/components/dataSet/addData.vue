@@ -189,7 +189,8 @@ export default {
           { required: true, message: '请输入数据集名称', trigger: 'blur' }
         ],
         prefix: [
-          { required: true,  trigger: 'blur', validator: validatePrefix },
+          // { required: true, trigger: 'blur', validator: validatePrefix },
+          { required: true, message: '请选择数据位置', trigger: 'blur' },
         ],
         connector: [
           { required: true, message: '请选择连接器', trigger: 'change' }

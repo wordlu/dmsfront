@@ -36,8 +36,7 @@ export default {
           path:`/project/connectorList/`,
           idType:'projectId',
           iconClass:'/icon/default/连接器.svg',
-          openlevel:false,
-          isShow:false
+           isShow:false
         },
         {
           name:"数据集",
@@ -61,6 +60,11 @@ export default {
           openlevel:true,
           isShow:false,
           children:[
+            {
+              name:"编辑流程",
+              path:`/project/flowEdit/`,
+              idType:'flowId',
+            },
             {
               name:"当前流程",
               path:`/project/projectFlow/`,
@@ -105,16 +109,19 @@ export default {
   },
   mounted() {
     $dmsApi.query('applications', { project: jsCookie.get('projectId') }).then(res => {
-      const data = res.data[0] ? res.data[0]["attributes"] : {}
-      if (data.name) {
-        this.dropdownList.push({
-          "name": data.name,
-          "path": data.path,
-          "iconClass": data.iconclass,
-          "idType": data.idtype,
-          "openlevel": data.openlevel,
-          "isShow": data.isshow
-        })
+      for(let i=0;i<res.data.length;i++){
+        if(res.data[i].attributes){
+          if(res.data[i].attributes.isshow){
+            this.dropdownList.push({
+              "name": res.data[i].attributes.name,
+              "path": res.data[i].attributes.path,
+              "iconClass": res.data[i].attributes.iconclass,
+              "idType": res.data[i].attributes.idtype,
+              "openlevel": res.data[i].attributes.openlevel,
+              "isShow": res.data[i].attributes.isshow
+            })
+          }
+        }
       }
     })
   },

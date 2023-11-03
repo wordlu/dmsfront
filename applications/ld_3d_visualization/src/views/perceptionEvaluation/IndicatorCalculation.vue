@@ -12,7 +12,7 @@
           <pane>
             <splitpanes horizontal>
               <pane> <cameraVideo /> </pane>
-              <pane>   
+              <pane>
                 <splitpanes>
                   <pane size="30"> <attrDisplay /> </pane>
                   <pane> <attrList /> </pane>
@@ -30,7 +30,7 @@
 
 <script>
 // In your Vue component.
-import { Splitpanes, Pane } from 'splitpanes'
+import { Splitpanes , Pane } from 'splitpanes'
 import 'splitpanes/dist/splitpanes.css'
 //顶部功能区域
 import topBar from '@/components/IndicatorCalculation/topBar.vue'
@@ -45,7 +45,7 @@ import attrDisplay from '@/components/IndicatorCalculation/attrDisplay.vue'
 //属性列表
 import attrList from '@/components/IndicatorCalculation/attrList.vue'
 export default {
-  components: { Splitpanes, Pane , videoBar , threeDView , cameraVideo , topBar , attrDisplay , attrList },
+  components: { Splitpanes , Pane , videoBar , threeDView , cameraVideo , topBar , attrDisplay , attrList },
 }
 </script>
 

@@ -264,8 +264,8 @@ export default class PhStackChartPolicy extends policy{
                   .style("fill", (d, i) => {
                     return d.value
                   })
-                  .attr("width", 8)
-                  .attr("height", 8)
+                  .attr("width", 10)
+                  .attr("height", 10)
                 g.append("text")
                   .text((d, i) => {
                     return d.key
@@ -293,10 +293,10 @@ export default class PhStackChartPolicy extends policy{
                     const length = d.key ? getTextWidth(d.key)+10: 10
                     // const length = d.key ? d.key.length * 6 + 8 : 10
                     
-                    return "translate("+ length +"," + 8 + ")"; 
+                    return "translate("+ length +"," + 10 + ")"; 
                   })
 
-                _svg.attr("width", g.node().getBBox().width + 10);
+                _svg.attr("width", g.node().getBBox().width + 8);
             });
     }
 

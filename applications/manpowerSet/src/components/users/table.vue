@@ -21,7 +21,7 @@
       <el-table-column
         label="用户名称" >
         <template slot-scope="scope">
-        {{scope.row?.name}}{{scope.row?.id==search.res.owner?' (组长)':''}}
+        {{scope.row?.name}}{{(params.groups&&search.res&&(scope.row?.id==search.res?.owner))?' (组长)':''}}
         </template>
       </el-table-column>
       <!-- <el-table-column
@@ -47,7 +47,7 @@
               <el-button type="text" size="small" icon="el-icon-more"></el-button>
             </span>
             <el-dropdown-menu slot="dropdown">
-              <el-dropdown-item  command="changePwd" icon="el-icon-more">修改密码</el-dropdown-item>
+              <!-- <el-dropdown-item  command="changePwd" icon="el-icon-more">修改密码</el-dropdown-item> -->
               <el-dropdown-item  command="edit" icon="el-icon-more">编辑</el-dropdown-item>
               <el-dropdown-item  command="del" icon="el-icon-more">删除</el-dropdown-item>
             </el-dropdown-menu>
@@ -227,7 +227,9 @@ export default {
       })
     },
     addUser(){
-      this.addUserProps.dialogVisible = true
+      this.$message('请联系管理员进行添加用户');
+      
+      // this.addUserProps.dialogVisible = true
     },
     toggleSelection(rows) {
       if (rows) {

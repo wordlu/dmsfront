@@ -7,13 +7,13 @@
 </template>
 
 <script>
-import { onBeforeUnmount , setup } from 'vue'
-import params from '@/components/flow/params.vue'
-import { fetchFlowExecute , updateFlowExecute , stopFlowExecute , fetchFlowHistory , fetchFlowstatus } from '@/api/flow'
+import { onBeforeUnmount , setup } from 'vue';
+import params from '@/components/flow/params.vue';
+import { fetchFlowExecute , updateFlowExecute , stopFlowExecute , fetchFlowHistory , fetchFlowstatus } from '@/api/flow';
 import flowView from '@/components/flow/flowView.vue';
 import jsCookie from 'js-cookie';
-import dataSet from '@/components/flow/dataSet/index.vue'
-import { ElMessageBox } from 'element-plus'
+import dataSet from '@/components/flow/dataSet/index.vue';
+import { ElMessageBox } from 'element-plus';
 
 let timer = null
 let isUnmount = false
@@ -74,6 +74,7 @@ export default {
           clickDataSetName: this.clickDataSetName,
           clickDataSetId: this.clickDataSetId
         })
+        console.log(this.nodeDatasetArray,'this.nodeDatasetArray')
       }
       this.showDataSet = false;
     },
@@ -91,6 +92,7 @@ export default {
           // input_node_datasets: [{'node': this.clickNodeId, 'dataset': this.clickDataSetId}]
           input_node_datasets: input_node_datasets_array
         }
+        console.log(postData,'postData')
         updateFlowExecute(postData).then(res => {
           this.runResult = res.data.attributes || {}
           if (this.runResult.runid) {
@@ -144,7 +146,6 @@ export default {
       }
     },
     updateStatus(){
-      console.log(isUnmount,'isUnmount')
       fetchFlowstatus({
         dagname:this.dagName,
         runid:this.activeRunId

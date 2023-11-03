@@ -1,0 +1,228 @@
+import { Post } from "../../api/api";
+import jsCookie from "js-cookie";
+import { ref } from 'vue';
+import { dataSetStore } from '../../pinia/dataSet.js';
+import { DracoPoint } from '../visualization/lib/initThree';
+
+const podUrl = ref(null);
+let dataSet;
+let ws;
+let pcdWs;
+let camWs;
+let allWs;
+let encodeWs;
+let activeCam;
+let splitInfo;
+
+// 创建hub
+const createHub = async ()=>{
+  await Post('/api/func_pods_hub/',{}).then(res=>{
+    const time = new Date(new Date().getTime() + 30 * 60 * 1000);
+    jsCookie.set('pods_hub',res.data.data, { expires: time });
+    podUrl.value = res.data.data;
+  })
+}
+
+// 判断是否创建过hub 是：无需重新创建 否：创建hub
+if(!jsCookie.get('pods_hub')){
+  // await createHub()
+  podUrl.value = 'ws://ca.dms.ld.10.86.14.200.sslip.io/func-visualization/';
+  // podUrl.value = "ws://172.23.199.134:8888/func-visualization/";
+}else{
+  podUrl.value = jsCookie.get('pods_hub');
+}
+
+// 执行点云压缩命令
+export const pcdencode = ()=>{
+  encodeWs = new WebSocket(`${podUrl.value}pcdencode`);
+}
+
+// 初始化socket
+export const initSocket = ()=>{
+  ws = new WebSocket(`${podUrl.value}check`);
+  dataSet = dataSetStore();
+
+  ws.onopen = function() {
+    // 发送数据集id
+    ws.send(JSON.stringify({dataset: 'LD28df9ba7'}));
+  };
+
+  ws.onmessage = function(evt) {
+    try{
+      // 初始化数据
+      dataSet.info = JSON.parse(evt.data);
+      dataSet.activePcdInfo.meta_key = Object.keys(dataSet.info.meta_json.pcd)[0];
+      dataSet.activePcdInfo.meta_val = Object.values(dataSet.info.meta_json.pcd)[0];
+      // 启动pcd压缩通道
+      pcdencode()
+      // // 启动点云通道
+      // initPcdSocket()
+      // // 启动视觉通道
+      // initCamSocket()
+      initAllSocket()
+    }catch(err){
+      console.error('Init socket error:'+err);
+    }
+  };
+
+  ws.onclose = function() {
+    console.log("连接已关闭...");
+  };
+}
+
+// 初始化点云文件通道
+export const initPcdSocket = ()=>{
+  pcdWs = new WebSocket(`${podUrl.value}pcd`);
+
+  pcdWs.onclose = function() {
+    console.log("连接已关闭...");
+  };
+}
+
+// 获取pcd压缩数据并渲染
+export const pcdWsSend = (frame)=>{
+  try{
+    pcdWs.send(JSON.stringify({
+      frame_index:frame,
+      meta_key:dataSet.activePcdInfo.meta_key,
+      meta_val:dataSet.activePcdInfo.meta_val,
+      data_files_prefix:dataSet.info.data_files_prefix
+    }))
+
+    pcdWs.onmessage = async function(evt) {
+      reader.readAs('ArrayBuffer',evt.data,function(result){
+        console.log(result,'result')
+        DracoPoint(result)
+      });
+    };
+  }catch(err){
+    console.error('Init pcdWsSend error:'+err);
+  }
+}
+
+// 初始化视觉数据
+export const initCamSocket = ()=>{
+  camWs = new WebSocket(`${podUrl.value}cam`);
+
+  camWs.onclose = function() {
+    console.log("连接已关闭...");
+  };
+
+  const cams = dataSet.info.meta_json.cam;
+
+  for(let cam in cams){
+    dataSet.activeCamInfo[cam] = null
+  }
+
+  dataSet.activeCam.cam = Object.keys(dataSet.activeCamInfo)[0]
+}
+
+//获取视觉数据并渲染
+export const camWsSend = (frame)=>{
+  try{
+    const cams = dataSet.info.meta_json.cam;
+
+    for(let cam in cams){
+      camWs.send(JSON.stringify({
+        frame_index:frame,
+        meta_key:cam,
+        meta_val:cams[cam],
+        data_files_prefix:dataSet.info.data_files_prefix
+      }))
+    }
+    
+    camWs.onmessage = async function(evt) {
+      if(typeof evt.data == 'string'){
+        activeCam = evt.data
+      }else{
+        reader.readAs('ArrayBuffer',evt.data,function(result){
+          let url = arrayBufferToBase64(result)
+          dataSet.activeCamInfo[activeCam] = url
+          if(dataSet.activeCam.cam == activeCam){
+            dataSet.activeCam.value = url
+          }
+        });
+      }
+    };
+  }catch(err){
+    console.error('Init camWsSend error:'+err);
+  }
+}
+
+// 初始化组合数据
+export const initAllSocket = ()=>{
+  allWs = new WebSocket(`${podUrl.value}all`);
+
+  allWs.onclose = function() {
+    console.log("连接已关闭...");
+  };
+
+  const cams = dataSet.info.meta_json.cam;
+
+  for(let cam in cams){
+    dataSet.activeCamInfo[cam] = null;
+  }
+
+  dataSet.activeCam.cam = Object.keys(dataSet.activeCamInfo)[0];
+}
+
+//获取视觉数据并渲染
+export const allWsSend = (frame)=>{
+  try{
+    allWs.send(JSON.stringify({
+      frame_index:frame,
+      pcd: dataSet.info.meta_json.pcd,
+      cam: dataSet.info.meta_json.cam,
+      data_files_prefix: "/splittest/splited_1013"
+    }))
+    allWs.onmessage = async function(evt) {
+      if(typeof evt.data == 'string'){
+        splitInfo = JSON.parse(evt.data)
+      }else{
+        reader.readAs('ArrayBuffer',evt.data,function(result){
+          for(let key in splitInfo){
+            if(dataSet.activeCamInfo.hasOwnProperty(key)){
+              let url = arrayBufferToBase64(result.slice(splitInfo[key][0],splitInfo[key][1]-1))
+              dataSet.activeCamInfo[key] = url
+              if(dataSet.activeCam.cam == key){
+                dataSet.activeCam.value = url
+              }
+            }
+            if(dataSet.activePcdInfo.meta_key == key){
+              DracoPoint(result)
+            }
+          }
+        });
+      }
+    };
+  }catch(err){
+    console.error('Init camWsSend error:'+err);
+  }
+}
+
+// 数据解析
+var reader = { 
+  readAs: function(type,blob,cb){	var r = new FileReader();	r.onloadend = function(){
+      if(typeof(cb) === 'function') {
+        cb.call(r,r.result);
+      }
+    }
+    try{
+      r['readAs'+type](blob);
+    }catch(e){
+      console.log('error')
+    }
+  }
+}
+
+function arrayBufferToBase64 (buffer) {
+  var binary = ''
+  var bytes = new Uint8Array(buffer)
+  var len = bytes.byteLength
+  for (var i = 0; i < len; i++) {
+    binary += String.fromCharCode(bytes[i])
+  }
+  return 'data:image/jpeg;base64,' +  window.btoa(binary)
+}
+
+export { ws , pcdWs , camWs , encodeWs };

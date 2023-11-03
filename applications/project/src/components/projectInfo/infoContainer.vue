@@ -109,11 +109,10 @@ export default {
     }
   },
   async created() {
-    await this.getprojectInfo()
+    this.getprojectInfo()
     this.getDataSet()
     this.getScripts()
     this.getConnectors()
-   
   },
   methods: {
     getPie(listData) {
@@ -239,9 +238,8 @@ export default {
       const datas = list.map(it => it.count_num)
       const category = list.map(it => it.scenes_name)
 
-            
       const key=function(d){
-          return d.scenes_name;
+        return d.scenes_name;
       };
 
       /* 定义坐标轴比例尺 */
@@ -386,10 +384,13 @@ export default {
       return converter.makeHtml(text);
     },
     getprojectInfo(){
+      console.log('获取projects info',this.$route.params.id,this.$api)
       this.$api['findItem']('projects',this.$route.params.id).then(res=>{
+        console.log(res,'huoqu projects')
         this.projectInfo = res.attributes
         this.flowId = res.relationships.flow.data ? res.relationships.flow.data.id : ''
         jsCookie.set('flowId', this.flowId)
+        jsCookie.set('customflow', res.attributes.customflow)
         if (this.projectInfo.name === 'KPI') {
           getMdData({ path: 'icon/default/kpi.md'}).then(data => {
             this.descriptionMData = this.mdToHtml(data)

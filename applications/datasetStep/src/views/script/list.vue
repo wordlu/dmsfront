@@ -19,7 +19,7 @@
       class="iframe-area"
       :src="url">
     </iframe>
-    <el-dialog
+    <el-dialog v-if="dialogVisible"
       title="创建任务"
       :visible.sync="dialogVisible"
       width="80%"
@@ -58,7 +58,8 @@ export default {
     this.getSteps()
   },
   mounted(){
-    document.domain='10.86.14.200.nip.io'
+    document.domain = window.server.domain.substr(1)
+
   },
   methods:{
     createTask() {
