@@ -67,6 +67,12 @@ export function putUsers(data){
   })
 }
 
+export function syncUser(){
+  return request({
+    url: `/api/sync_users`,
+    method: 'POST'
+  })
+}
 
 export function addUser(data){
   return request({
