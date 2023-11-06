@@ -235,6 +235,7 @@ export default {
     addUser(){
       // this.$message('请联系管理员进行添加用户');
       syncUser().then(res=>{
+        this.getList()
         this.$message({
           message: "用户同步完成",
           type: 'success'
@@ -356,9 +357,7 @@ export default {
       }else if(command == 'del'){
         this.$confirm('此操作将会永久删除用户信息，是否删除？')
         .then(_ => {
-          deleteUser(row.userid).then(res=>{
-            label_tasks_user_remove(row)
-            .then(res=>{
+          deleteUser(row.id).then(res=>{
               this.getList()
               this.$message({
                 message: '删除用户成功',
@@ -370,7 +369,6 @@ export default {
                 type: 'warning'
               });
             })
-          })
         })
         .catch(_ => {});
       }

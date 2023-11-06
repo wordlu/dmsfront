@@ -69,7 +69,7 @@ export function putUsers(data){
 
 export function syncUser(){
   return request({
-    url: `/api/sync_users`,
+    url: `/api/func_sync_user?fork=sync_users`,
     method: 'POST'
   })
 }
@@ -83,9 +83,9 @@ export function addUser(data){
 }
 
 
-export function deleteUser(id){
+export function deleteUser(id, userid){
   return request({
-    url: `/api/ld_user/users/${id}`,
+    url: `/api/ca_dms/models/users/${id}`,
     method: 'delete'
   })
 }
