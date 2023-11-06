@@ -2,7 +2,7 @@
   <div class="script_table">
     <!-- task -->
     <div class="addUser" >
-      <el-button type="success" @click="addUser" icon="el-icon-plus" size="small">同步用户</el-button>
+      <el-button style="background-color: rgba(255, 121, 0, 1);color: aliceblue;" @click="addUser" icon="el-icon-plus" size="small">同步用户</el-button>
     </div>
     <!-- 列表 -->
     <el-table 
