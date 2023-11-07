@@ -518,7 +518,31 @@ export default {
 
 
       options['date_min'] = defaultDate
-      options['date_max'] = this.ruleForm.date1
+      // 兼容后端+1
+      if (this.ruleForm.date1) {
+
+        // 输入的日期字符串
+        const inputDateStr = this.ruleForm.date1;
+
+        // 创建一个 Date 对象
+        const inputDate = new Date(inputDateStr);
+
+        // 增加一天
+        inputDate.setDate(inputDate.getDate() + 1);
+
+        // 获取增加一天后的日期字符串
+        const nextDayDateStr = inputDate.toISOString().split('T')[0];
+
+        console.log('兼容后端问题时间增加一天'+nextDayDateStr);
+
+
+        options['date_max'] = nextDayDateStr
+        }else{
+        options['date_max'] = this.ruleForm.date1
+      }
+
+
+
 
       await this.$api['findAll']('reports',options).then(res=>{
         console.log(res,'res reports')
@@ -535,7 +559,29 @@ export default {
       }
 
       options['date_min'] = this.ruleForm.date1
+      // options['date_max'] = this.ruleForm.date1
+      // 兼容后端+1
+      if (this.ruleForm.date1) {
+
+      // 输入的日期字符串
+      const inputDateStr = this.ruleForm.date1;
+
+      // 创建一个 Date 对象
+      const inputDate = new Date(inputDateStr);
+
+      // 增加一天
+      inputDate.setDate(inputDate.getDate() + 1);
+
+      // 获取增加一天后的日期字符串
+      const nextDayDateStr = inputDate.toISOString().split('T')[0];
+
+      console.log('兼容后端问题时间增加一天'+nextDayDateStr);
+
+
+      options['date_max'] = nextDayDateStr
+      }else{
       options['date_max'] = this.ruleForm.date1
+      }
 
       await this.$api['findAll']('reports',options).then(res=>{
         if(res.data.length == 0){
