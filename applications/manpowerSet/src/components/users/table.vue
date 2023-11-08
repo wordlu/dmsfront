@@ -2,7 +2,7 @@
   <div class="script_table">
     <!-- task -->
     <div class="addUser" >
-      <el-button type="success" @click="addUser" icon="el-icon-plus" size="small">新增用户</el-button>
+      <el-button style="background-color: rgba(255, 121, 0, 1);color: aliceblue;" @click="addUser" icon="el-icon-plus" size="small">同步用户</el-button>
     </div>
     <!-- 列表 -->
     <el-table 
@@ -17,11 +17,17 @@
         {{scope.row?.tenant}}
         </template>
       </el-table-column>
+      <el-table-column
+        label="account" >
+        <template slot-scope="scope">
+        {{scope.row?.account}}
+        </template>
+      </el-table-column>
       <!-- 用户名称 -->
       <el-table-column
         label="用户名称" >
         <template slot-scope="scope">
-        {{scope.row?.name}}{{(search.res&&(scope.row?.id==search.res?.owner))?' (组长)':''}}
+        {{scope.row?.name}}{{(params.groups!=''&&(scope.row?.id==search.res?.owner))?' (组长)':''}}
         </template>
       </el-table-column>
       <!-- <el-table-column
@@ -48,7 +54,7 @@
             </span>
             <el-dropdown-menu slot="dropdown">
               <!-- <el-dropdown-item  command="changePwd" icon="el-icon-more">修改密码</el-dropdown-item> -->
-              <el-dropdown-item  command="edit" icon="el-icon-more">编辑</el-dropdown-item>
+              <!-- <el-dropdown-item  command="edit" icon="el-icon-more">编辑</el-dropdown-item> -->
               <el-dropdown-item  command="del" icon="el-icon-more">删除</el-dropdown-item>
             </el-dropdown-menu>
           </el-dropdown>
@@ -99,7 +105,7 @@
   </div>
 </template>
 <script>
-import { label_tasks_user_remove , deleteUser } from '@/api/label_dms'
+import { label_tasks_user_remove , deleteUser, syncUser } from '@/api/label_dms'
 import tags from '@/components/tags/tags.vue'
 import changePasswordVue from '../manpower/changePassword.vue'
 import addUserProps from './components/addUser.vue'
@@ -227,7 +233,14 @@ export default {
       })
     },
     addUser(){
-      this.$message('请联系管理员进行添加用户');
+      // this.$message('请联系管理员进行添加用户');
+      syncUser().then(res=>{
+        this.getList()
+        this.$message({
+          message: "用户同步完成",
+          type: 'success'
+        })
+      })
       
       // this.addUserProps.dialogVisible = true
     },
@@ -344,9 +357,7 @@ export default {
       }else if(command == 'del'){
         this.$confirm('此操作将会永久删除用户信息，是否删除？')
         .then(_ => {
-          deleteUser(row.userid).then(res=>{
-            label_tasks_user_remove(row)
-            .then(res=>{
+          deleteUser(row.id).then(res=>{
               this.getList()
               this.$message({
                 message: '删除用户成功',
@@ -358,7 +369,6 @@ export default {
                 type: 'warning'
               });
             })
-          })
         })
         .catch(_ => {});
       }

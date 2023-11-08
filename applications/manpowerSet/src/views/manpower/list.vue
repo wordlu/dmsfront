@@ -26,7 +26,7 @@
           <div class="vertical"></div>
         </div>
         <div class="search-input">
-          <el-select v-model="search.groups" @clear="clearUserGroup" clearable filterable size="small" placeholder="搜索用户组">
+          <el-select v-model="search.groups" @clear="clearUserGroup" clearable filterable size="small" placeholder="搜索用户组" @change="handleSelectChange">
             <el-option
               v-for="item in treesOptions"
               :key="item.id"
@@ -104,6 +104,10 @@ export default {
     this.getgroups1()
   },
   methods:{
+    handleSelectChange(id){
+      const foundItem = this.treesOptions.find(item => item.id === id);
+      this.search.res = foundItem
+    },
     getGroups(){
       // 更新
       this.$refs.zTreeVue.getGroups();

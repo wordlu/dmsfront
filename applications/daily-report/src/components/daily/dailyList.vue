@@ -1047,7 +1047,31 @@ export default {
         if(searchInfo[key] != "全部"){
           if(key == 'date'){
             options['date_min'] = searchInfo[key][0]
-            options['date_max'] = searchInfo[key][1]
+            // 兼容后端问题时间增加一天---
+            if (searchInfo[key][1]) {
+
+              // 输入的日期字符串
+              const inputDateStr = searchInfo[key][1];
+
+              // 创建一个 Date 对象
+              const inputDate = new Date(inputDateStr);
+
+              // 增加一天
+              inputDate.setDate(inputDate.getDate() + 1);
+
+              // 获取增加一天后的日期字符串
+              const nextDayDateStr = inputDate.toISOString().split('T')[0];
+
+              console.log('兼容后端问题时间增加一天'+nextDayDateStr);
+
+
+              options['date_max'] = nextDayDateStr
+            }else{
+              options['date_max'] = searchInfo[key][0]
+            }
+            // 兼容后端问题时间增加一天 end
+
+
           }if(key == 'status'){
             options.status = {
               batch:searchInfo[key]

@@ -322,7 +322,8 @@ export default {
         data.forEach((item) => {
           userarr.push(...item.user_list)
         })
-        this.userList = userarr
+        const res = new Map()
+        this.userList = userarr.filter((item)=> !res.has(item.operator) && res.set(item.operator,1))
       })
     },
     getUserList(isTotal=false) {
@@ -341,8 +342,9 @@ export default {
           grouparr.push({"groupname":item.groupname,"groupid":item.groupsid})
           userarr.push(...item.user_list)
         })
+        const res = new Map()
         this.groupList = grouparr
-        this.userList = userarr
+        this.userList = userarr.filter((item)=> !res.has(item.operator) && res.set(item.operator,1))
         // this.userList = res.data
       })
       // const params={
@@ -596,6 +598,7 @@ export default {
         background: #FFBB80;
       }
     }
+    
 
 }
 

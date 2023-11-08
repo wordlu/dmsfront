@@ -414,7 +414,10 @@ const actions = {
   // 重置登录状态
   resetToken({ commit },refresh_token) {
     return new Promise((resolve, reject) => {
-      ssoLogin({ refresh_token: refresh_token }).then(response => {
+      ssoLogin({
+        refresh_token: refresh_token,
+        client_id: keycloakInfo.client_name
+       }).then(response => {
         console.log("wodelu:refresh_token")
         const data = response
         //获取权限信息存入本地
@@ -506,6 +509,18 @@ const actions = {
         let frontendArray = actionRes.frontend //日报权限列表
         Cookies.set('frontendArray', frontendArray.toString());
         //日报 权限结束
+        // console.log(frontendArray,'frontendArray');
+        if(frontendArray.length<1){
+          store.dispatch('operation/logout').then(() => {
+            Message({
+              message: '无权限请重新登录',
+              type: 'error',
+              duration: 2000,
+              onClose: () => {location.href = keycloakInfo.logout}
+            })
+          })
+          reject('无权限请重新登录')
+        }
 
         const client = res.client;
         const accessRoutes = [];
@@ -667,7 +682,7 @@ const actions = {
               name:'Dashboard'
             }
           )
-        } 
+        }
         // 特殊项目：标注主项目
         else if (window.server.project === 'label') {
           accessRoutes.push(
@@ -679,7 +694,7 @@ const actions = {
               name:'Dashboard'
             }
           )
-        } 
+        }
         // 登录space项目，直接跳转详情页
         else if (window.server.category === 'workspace') {
           accessRoutes.push(
@@ -691,7 +706,7 @@ const actions = {
               name:'Dashboard'
             }
           )
-        } 
+        }
         else{
           accessRoutes.push(
             {
