@@ -2,8 +2,19 @@ import { Post } from "../../api/api";
 import jsCookie from "js-cookie";
 import { ref } from 'vue';
 import { dataSetStore } from '../../pinia/dataSet.js';
-import { DracoPoint } from '../visualization/lib/initThree';
+import { DracoPoint , renderODBox , scene , renderObjBox , renderDUTBox } from '../visualization/lib/initThree';
+import * as THREE from 'three'
 
+function getQueryString(name) {
+  var reg = new RegExp('(^|&)' + name + '=([^&]*)(&|$)', 'i');
+  var r = window.location.search.substr(1).match(reg);
+  if (r != null) {
+      return unescape(r[2]);
+  }
+  return null;
+}
+
+console.log(window.location,'window.location')
 const podUrl = ref(null);
 let dataSet;
 let ws;
@@ -13,21 +24,38 @@ let allWs;
 let encodeWs;
 let activeCam;
 let splitInfo;
+let group = new THREE.Group();
+let loadingWs = true;
+scene.add(group);
+let odAllGroup = { //当前帧目标物组合
+  list:new Array()
+}
+
+let dutAllGroup = { //当前帧目标物组合
+  list:new Array()
+}
+
+let refAllGroup = { //当前帧目标物组合
+  list:new Array()
+}
+
+let isData = false
 
 // 创建hub
 const createHub = async ()=>{
-  await Post('/api/func_pods_hub/',{}).then(res=>{
-    const time = new Date(new Date().getTime() + 30 * 60 * 1000);
-    jsCookie.set('pods_hub',res.data.data, { expires: time });
-    podUrl.value = res.data.data;
-  })
+  // await Post('/func_pods_hub/',{}).then(res=>{
+    // const time = new Date(new Date().getTime() + 30 * 60 * 1000);
+    // jsCookie.set('pods_hub',res.data.data, { expires: time });
+    // podUrl.value = res.data.data;
+  // })
 }
 
 // 判断是否创建过hub 是：无需重新创建 否：创建hub
 if(!jsCookie.get('pods_hub')){
   // await createHub()
-  podUrl.value = 'ws://ca.dms.ld.10.86.14.200.sslip.io/func-visualization/';
+  // podUrl.value = 'ws://ca.dms.ld.10.86.14.200.sslip.io/func-visualization/';
   // podUrl.value = "ws://172.23.199.134:8888/func-visualization/";
+  podUrl.value = 'ws://dms.10.86.14.200.nip.io/func-visualization/';
 }else{
   podUrl.value = jsCookie.get('pods_hub');
 }
@@ -44,7 +72,13 @@ export const initSocket = ()=>{
 
   ws.onopen = function() {
     // 发送数据集id
-    ws.send(JSON.stringify({dataset: 'LD28df9ba7'}));
+    // ws.send(JSON.stringify({dataset: 'LD28df9ba7',"app_name": "dataset"}));
+    ws.send(JSON.stringify({
+      "app_name": "dataset",
+      "layer": "shell",
+      "prefix": getQueryString('prefix'),
+      "dataset": getQueryString('dataset')
+    }))
   };
 
   ws.onmessage = function(evt) {
@@ -60,6 +94,7 @@ export const initSocket = ()=>{
       // // 启动视觉通道
       // initCamSocket()
       initAllSocket()
+      dataSet.loading = false
     }catch(err){
       console.error('Init socket error:'+err);
     }
@@ -91,7 +126,6 @@ export const pcdWsSend = (frame)=>{
 
     pcdWs.onmessage = async function(evt) {
       reader.readAs('ArrayBuffer',evt.data,function(result){
-        console.log(result,'result')
         DracoPoint(result)
       });
     };
@@ -153,6 +187,11 @@ export const camWsSend = (frame)=>{
 export const initAllSocket = ()=>{
   allWs = new WebSocket(`${podUrl.value}all`);
 
+  allWs.onopen = function() {
+    // 发送数据集id
+    allWsSend(0)
+  };
+
   allWs.onclose = function() {
     console.log("连接已关闭...");
   };
@@ -167,17 +206,21 @@ export const initAllSocket = ()=>{
 }
 
 //获取视觉数据并渲染
-export const allWsSend = (frame)=>{
+export const allWsSend = (frame,play)=>{
   try{
     allWs.send(JSON.stringify({
       frame_index:frame,
       pcd: dataSet.info.meta_json.pcd,
       cam: dataSet.info.meta_json.cam,
-      data_files_prefix: "/splittest/splited_1013"
+      data_files_prefix:dataSet.info.data_files_prefix,
+      od:dataSet.info.meta_json.od,
+      kpi:dataSet.info.meta_json.kpi
     }))
     allWs.onmessage = async function(evt) {
       if(typeof evt.data == 'string'){
-        splitInfo = JSON.parse(evt.data)
+        splitInfo = JSON.parse(evt.data);
+        dataSet.odInfo = splitInfo.od?splitInfo.od:[];
+        dataSet.kpiInfo = splitInfo.kpi?splitInfo.kpi:[];
       }else{
         reader.readAs('ArrayBuffer',evt.data,function(result){
           for(let key in splitInfo){
@@ -193,6 +236,67 @@ export const allWsSend = (frame)=>{
             }
           }
         });
+
+        odAllGroup = renderDUTBox(dataSet.kpiInfo,odAllGroup);
+        if(odAllGroup.list.length > 0){
+          for(let i=0;i<odAllGroup.list.length;i++){
+            if(i == dataSet.activefame){
+              odAllGroup.list[i].forEach((item,index)=>{
+                odAllGroup[`allGroup_${i}_${index}`] = new THREE.Group();
+                odAllGroup[`allGroup_${i}_${index}`].add(item.mesh)
+                odAllGroup[`allGroup_${i}_${index}`].add(item.line)
+                group.add(odAllGroup[`allGroup_${i}_${index}`])
+              })
+            }else{
+              odAllGroup.list[i].forEach((item,index)=>{
+                group.remove(odAllGroup[`allGroup_${i}_${index}`])
+                delete odAllGroup[`allGroup_${i}_${index}`]
+              })
+            }
+          }
+        }
+
+        refAllGroup = renderObjBox(dataSet.kpiInfo,refAllGroup);
+        if(refAllGroup.list.length > 0){
+          for(let i=0;i<refAllGroup.list.length;i++){
+            if(i == dataSet.activefame){
+              refAllGroup.list[i].forEach((item,index)=>{
+                refAllGroup[`allGroup_${i}_${index}`] = new THREE.Group();
+                refAllGroup[`allGroup_${i}_${index}`].add(item.mesh)
+                refAllGroup[`allGroup_${i}_${index}`].add(item.line)
+                group.add(refAllGroup[`allGroup_${i}_${index}`])
+              })
+            }else{
+              refAllGroup.list[i].forEach((item,index)=>{
+                group.remove(refAllGroup[`allGroup_${i}_${index}`])
+                delete refAllGroup[`allGroup_${i}_${index}`]
+              })
+            }
+          }
+        }
+
+        dutAllGroup = renderODBox(dataSet.odInfo,dutAllGroup);
+        if(dutAllGroup.list.length > 0){
+          for(let i=0;i<dutAllGroup.list.length;i++){
+            if(i == dataSet.activefame){
+              dutAllGroup.list[i].forEach((item,index)=>{
+                dutAllGroup[`allGroup_${i}_${index}`] = new THREE.Group();
+                dutAllGroup[`allGroup_${i}_${index}`].add(item.mesh)
+                dutAllGroup[`allGroup_${i}_${index}`].add(item.line)
+                group.add(dutAllGroup[`allGroup_${i}_${index}`])
+              })
+            }else{
+              dutAllGroup.list[i].forEach((item,index)=>{
+                group.remove(dutAllGroup[`allGroup_${i}_${index}`])
+                delete dutAllGroup[`allGroup_${i}_${index}`]
+              })
+            }
+          }
+        }
+
+        if(play){
+          dataSet.activefame++
+        }
       }
     };
   }catch(err){
@@ -225,4 +329,4 @@ function arrayBufferToBase64 (buffer) {
   return 'data:image/jpeg;base64,' +  window.btoa(binary)
 }
 
-export { ws , pcdWs , camWs , encodeWs };
+export { ws , pcdWs , camWs , encodeWs , isData };

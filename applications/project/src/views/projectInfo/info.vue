@@ -13,9 +13,6 @@ import logsContainer from '@/components/projectInfo/logsContainer.vue';
 export default {
   components:{
     infoContainer , logsContainer
-  },
-  created(){
-    console.log(' 进入 info')
   }
 }
 </script>

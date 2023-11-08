@@ -1,6 +1,5 @@
 <template>
   <div id="Layout2">
-      <!-- {{ window.server }} -->
     <div id="topBar">
       <img class="login" :src="require('@/assets/images/Union.png')" alt="">
       <Dropdown v-if="activeRouter !== '/project/projectlist' && navMenutype == 'Dropdown'"/>
@@ -45,8 +44,7 @@ export default {
       activeRouter:null,
       showDropdown:false,
       navMenutype:'Dropdown',
-      window: window,
-
+      window: window
     }
   },
   watch:{
@@ -78,7 +76,7 @@ export default {
     },
     logout(){
       location.href = this.$keycloak.logout;
-      this.$store.dispatch('operation/logout')
+      this.$store.dispatch('operation/logout');
     }
   }
 }
@@ -139,7 +137,6 @@ export default {
 
         color: #2D2F39;
       }
-
       .dropdown{
         position: absolute;
         right: 0;
@@ -149,11 +146,9 @@ export default {
         border-radius: 8px;
         border: 0.5px solid #F3F4F7;
         /* Light/Depth-Z300 */
-
         box-shadow: 0px 0px 1px rgba(0, 0, 0, 0.04), 0px 8px 16px rgba(0, 0, 0, 0.08);
 
         /* General/text-md/CN-Regular */
-
         font-family: 'PingFang SC';
         font-style: normal;
         font-weight: 400;
@@ -162,7 +157,6 @@ export default {
 
         /* 01 Netural/N700 */
         color: #2D2F39;
-
         .dropdown-item{
           padding: 8px 0;
           text-align: center;

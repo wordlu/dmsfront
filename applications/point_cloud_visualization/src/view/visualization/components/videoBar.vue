@@ -1,7 +1,7 @@
 <script setup>
 import { dataSetStore } from '../../../pinia/dataSet'
 import { ref , watch , computed } from 'vue'
-import { pcdWsSend , camWsSend , encodeWs , allWsSend } from '../../../components/socket/socket'
+import { allWsSend } from '../../../components/socket/socket'
 const dataSet = dataSetStore()
 
 const info = computed(()=>{
@@ -14,16 +14,20 @@ const isShow = ref(false)
 
 const frames_num = ref()
 
-const activeFrame = ref(0)
+const activeFrame = ref(dataSet.activefame)
 
 const moveFrame = ref()
 
 const isStart = ref(false)
 
-let timer = null
+const loading = ref(dataSet.loading)
+
+watch(()=>dataSet.loading,(newVal)=>{
+  loading.value = newVal
+},{deep:true})
 
 const step = computed(()=>{
-  return document.querySelector('.Progress_back').offsetWidth / frames_num.value;
+  return document.querySelector('.Progress_back').offsetWidth / (frames_num.value - 1);
 })
 
 if(dataSet.info.frames_num){
@@ -31,13 +35,25 @@ if(dataSet.info.frames_num){
 }
 
 watch(info,(newVal)=>{
-  frames_num.value = newVal.frames_num - 1;
-  document.querySelector('.Progress_line').style.width = step.value * activeFrame.value + 'px'
+  frames_num.value = newVal.frames_num-1;
+  document.querySelector('.Progress_line').style.width = step.value * activeFrame.value + 'px';
 },{deep:true})
+
+watch(()=>dataSet.activefame,(newVal,oldVal)=>{
+  if(isStart.value){
+    activeFrame.value = dataSet.activefame
+    if(activeFrame.value <= frames_num.value){
+      allWsSend(activeFrame.value,true)
+      document.querySelector('.Progress_line').style.width = step.value * activeFrame.value + 'px'
+    }else{
+      isStart.value = false;
+    }
+  }
+})
 
 const progressMove = (e)=>{
   offsetX.value = e.offsetX;
-  moveFrame.value = parseInt(e.offsetX / step.value)
+  moveFrame.value = parseInt(e.offsetX / step.value);
 }
 
 const progressMouseleave = ()=>{
@@ -45,9 +61,12 @@ const progressMouseleave = ()=>{
 }
 
 const setProgressPosDown = ()=>{
-  document.querySelector('.Progress_line').style.width = offsetX.value + 'px'
-  activeFrame.value = moveFrame.value
-  getData()
+  if(!loading.value){
+    document.querySelector('.Progress_line').style.width = offsetX.value + 'px';
+    activeFrame.value = moveFrame.value;
+    dataSet.activefame = moveFrame.value;
+    getData();
+  }
 }
 
 const setProgressPosUp = ()=>{
@@ -55,27 +74,49 @@ const setProgressPosUp = ()=>{
 }
 
 const getData = ()=>{
-  allWsSend(activeFrame.value)
+  allWsSend(activeFrame.value,false);
 }
 
 const start=()=>{
-  if(!isStart.value){
-    isStart.value = true
-    timer = setInterval(()=>{
+  if(!loading.value){
+    if(!isStart.value){
       if(activeFrame.value < frames_num.value){
-        activeFrame.value++
-        allWsSend(activeFrame.value)
+        dataSet.activefame ++
+        activeFrame.value = dataSet.activefame
+        allWsSend(activeFrame.value, false)
         document.querySelector('.Progress_line').style.width = step.value * activeFrame.value + 'px'
+        isStart.value = true
+      }else if(activeFrame.value >= frames_num.value){
+        isStart.value = true
+        dataSet.activefame = 0
       }else{
         isStart.value = false;
-        clearInterval(timer);
-        timer = null
       }
-    },100)
-  }else{
-    isStart.value = false
-    clearInterval(timer);
-    timer = null
+    }else{
+      isStart.value = false
+    }
+  }
+}
+
+const prev=()=>{
+  isStart.value = false
+  dataSet.activefame = activeFrame.value
+  if(activeFrame.value > 0){
+    dataSet.activefame --
+    activeFrame.value = dataSet.activefame
+    allWsSend(activeFrame.value,false)
+    document.querySelector('.Progress_line').style.width = step.value * activeFrame.value + 'px'
+  }
+}
+
+const next=()=>{
+  isStart.value = false
+  dataSet.activefame = activeFrame.value
+  if(activeFrame.value < frames_num.value){
+    dataSet.activefame ++
+    activeFrame.value = dataSet.activefame
+    allWsSend(activeFrame.value,false)
+    document.querySelector('.Progress_line').style.width = step.value * activeFrame.value + 'px'
   }
 }
 
@@ -84,13 +125,14 @@ const start=()=>{
 <template>
   <div id="videoBar">
     <div class="control">
-      <div class="control-prev control-item" style="margin-right: 10px;">
+      <div class="control-prev control-item" @click="prev" style="margin-right: 10px;">
         <img src="../../../assets/prev.svg" alt="" style="margin-right: 3px;">
       </div>
       <div class="control-stop" @click="start">
-        <img src="../../../assets/stop.svg" alt="" style="margin-left: 3px;">
+        <img src="../../../assets/pause.svg" alt="" v-if="isStart">
+        <img src="../../../assets/stop.svg" alt="" class="marginLeft3" v-else>
       </div>
-      <div class="control-next control-item" style="margin-left: 10px;">
+      <div class="control-next control-item" @click="next" style="margin-left: 10px;">
         <img src="../../../assets/next.svg" alt="" style="margin-left: 3px;">
       </div>
     </div>
@@ -118,6 +160,9 @@ const start=()=>{
   background: #191919;
   border-radius: 8px;
   display: flex;
+  .marginLeft3{
+    margin-left: 3px;
+  }
   .control{
     display: flex;
     width: 130px;
