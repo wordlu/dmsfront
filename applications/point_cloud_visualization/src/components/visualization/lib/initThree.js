@@ -45,10 +45,11 @@ export { scene , renderer , controls , camera }
 
 //创建相机
 export const setCamera = (width, height) => {
-  camera = new THREE.PerspectiveCamera(80, width / height, 0.1, 1000)
+  camera = new THREE.PerspectiveCamera(80, width / height, 0.1, 3000)
   camera.position.set(0, -10, 80)
   camera.lookAt(0, 0, 0)
   camera.up.set(0, 0, 1)
+  
   // 在大多数属性发生改变之后，你将需要调用.updateProjectionMatrix来使得这些改变生效
   camera.updateProjectionMatrix()
   return camera;
@@ -65,7 +66,7 @@ export const setControls = (camera) => {
 //设置obj box框对象的方法
 export const renderObjBox = (data,allGroup) => {
   let group = new Array()
-  data.objs.forEach((item,index)=>{
+  data.forEach((item,index)=>{
     // 创建一个立方体几何体
     const geometry = new THREE.BoxGeometry(item.obj_dimension_x_dut, item.obj_dimension_y_dut, item.obj_dimension_z_dut);
     // 创建一个材质
@@ -114,7 +115,7 @@ export const renderObjBox = (data,allGroup) => {
 //设置obj box框对象的方法
 export const renderDUTBox = (data,dutAllGroup) => {
   let group = new Array()
-  data.objs.forEach((item,index)=>{
+  data.forEach((item,index)=>{
     // 创建一个立方体几何体
     const geometry = new THREE.BoxGeometry(item.obj_dimension_x_dut, item.obj_dimension_y_dut, item.obj_dimension_z_dut);
     // 创建一个材质
@@ -139,8 +140,8 @@ export const renderDUTBox = (data,dutAllGroup) => {
 
     // 网格模型和网格模型对应的轮廓线框插入到场景中
 
-    mesh.position.x = item.obj_x_dut
-    mesh.position.y = item.obj_y_dut
+    mesh.position.x = item.obj_x_dut + 0.2
+    mesh.position.y = item.obj_y_dut + 0.2
     mesh.position.z = item.obj_z_dut
 
     line.position.x = item.obj_x_dut
@@ -158,6 +159,56 @@ export const renderDUTBox = (data,dutAllGroup) => {
   })
   dutAllGroup.list.push(group)
   return dutAllGroup;
+}
+
+//设置od box框对象方法
+export const renderODBox = (data,odAllGroup) => {
+  let group = new Array()
+  data.forEach((item,index)=>{
+    // 创建一个立方体几何体
+    const geometry = new THREE.BoxGeometry(item.dimension_x, item.dimension_y, item.dimension_z);
+    // 创建一个材质
+    const material = new THREE.MeshBasicMaterial({
+      color: 0xF47A20,
+      transparent:true,
+      opacity:0.6
+    })
+
+    // 利用几何体和材质生成网格模型
+    const mesh = new THREE.Mesh(geometry, material);
+
+    // 立方体几何体box作为EdgesGeometry参数创建一个新的几何体
+    const edges = new THREE.EdgesGeometry(geometry);
+
+    // 立方体线框，不显示中间的斜线
+    const edgesMaterial = new THREE.LineBasicMaterial({
+      color: 0xF47A20
+    })
+
+    const line = new THREE.LineSegments(edges,edgesMaterial);
+
+    // 网格模型和网格模型对应的轮廓线框插入到场景中
+
+    mesh.position.x = item.position_x
+    mesh.position.y = item.position_y
+    mesh.position.z = item.position_z
+
+    line.position.x = item.position_x
+    line.position.y = item.position_y
+    line.position.z = item.position_z
+
+    //角度 = 弧度 * 180 / Math.PI
+    let angle = item.yaw * 180 / Math.PI
+
+    mesh.rotation.set(0, 0, item.yaw, "XZY");
+    line.rotation.set(0, 0, item.yaw, "XZY");
+    // 把网格模型添加到场景中
+    // scene.add(mesh,line);
+    group.push({mesh:mesh,line:line})
+  })
+
+  odAllGroup.list.push(group)
+  return odAllGroup;
 }
 
 export const setPointCloud = () => {

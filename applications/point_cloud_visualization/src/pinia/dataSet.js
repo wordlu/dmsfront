@@ -4,6 +4,7 @@ export const dataSetStore = defineStore('dataSet', {
   state: () => {
     return {
       info:{},
+      activefame:0,
       activePcdInfo:{
         meta_key:null,
         meta_val:null
@@ -12,7 +13,10 @@ export const dataSetStore = defineStore('dataSet', {
       activeCam:{
         cam:null,
         value:null
-      }
+      },
+      odInfo:[],
+      kpiInfo:[],
+      loading:true
     }
   },
   getters: { 
