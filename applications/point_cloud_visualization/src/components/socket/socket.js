@@ -9,12 +9,11 @@ function getQueryString(name) {
   var reg = new RegExp('(^|&)' + name + '=([^&]*)(&|$)', 'i');
   var r = window.location.search.substr(1).match(reg);
   if (r != null) {
-      return unescape(r[2]);
+    return unescape(r[2]);
   }
   return null;
 }
 
-console.log(window.location,'window.location')
 const podUrl = ref(null);
 let dataSet;
 let ws;
@@ -74,9 +73,9 @@ export const initSocket = ()=>{
     // 发送数据集id
     // ws.send(JSON.stringify({dataset: 'LD28df9ba7',"app_name": "dataset"}));
     ws.send(JSON.stringify({
-      "app_name": "dataset",
-      "layer": "shell",
-      "prefix": getQueryString('prefix'),
+      "app_name": getQueryString('app_name'),
+      "layer": getQueryString('prefix')?"shell":null,
+      "prefix": getQueryString('prefix')?getQueryString('prefix'):null,
       "dataset": getQueryString('dataset')
     }))
   };

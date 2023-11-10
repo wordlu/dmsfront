@@ -307,6 +307,7 @@ export default {
       this.$refs[formName].resetFields();
     },
     setAllTags(tags){
+      console.log('到过这？？？')
       this.iconsall = tags
     },
     setShowFilterContent(bool){
