@@ -2,6 +2,7 @@ import { createRouter, createWebHistory } from 'vue-router'
 import layout from '@/layout/index.vue'
 import scenelist from '@/views/scene/list.vue'
 import sceneLibInfo from '@/views/scene/Info.vue'
+import visualization from '@/views/scene/visualization.vue'
 const routerHistory = createWebHistory()
 
 const routes = [
@@ -17,7 +18,11 @@ const routes = [
         path: 'sceneLibInfo/:id',
         name: 'sceneLibInfo',
         component: sceneLibInfo
-      },
+      },{
+        path: 'sceneLibrary/visualization/:dataset/:app_name',
+        name: 'visualization',
+        component: visualization
+      }
     ]
   },
 ]

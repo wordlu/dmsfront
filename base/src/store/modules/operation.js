@@ -510,17 +510,17 @@ const actions = {
         Cookies.set('frontendArray', frontendArray.toString());
         //日报 权限结束
         // console.log(frontendArray,'frontendArray');
-        if(frontendArray.length<1){
-          store.dispatch('operation/logout').then(() => {
-            Message({
-              message: '无权限请重新登录',
-              type: 'error',
-              duration: 2000,
-              onClose: () => {location.href = keycloakInfo.logout}
-            })
-          })
-          reject('无权限请重新登录')
-        }
+        // if(frontendArray.length<1){
+        //   store.dispatch('operation/logout').then(() => {
+        //     Message({
+        //       message: '无权限请重新登录',
+        //       type: 'error',
+        //       duration: 2000,
+        //       onClose: () => {location.href = keycloakInfo.logout}
+        //     })
+        //   })
+        //   reject('无权限请重新登录')
+        // }
 
         const client = res.client;
         const accessRoutes = [];

@@ -15,3 +15,27 @@ export function func_file_tree(data) {
     method: 'get'
   })
 }
+
+export function func_reg_dataset(data) {
+  let url = '/api/func_reg_dataset'
+  let matrix = Object.entries(data)
+  matrix.forEach((item,index)=>{
+    if(index == 0){
+      url+=`?${item[0]}=${item[1]}`
+    }else{
+      url+=`&${item[0]}=${item[1]}`
+    }
+  })
+  return request({
+    url: url,
+    method: 'get'
+  })
+}
+
+export function func_reg_dataset_post(data) {
+  return request({
+    url: '/api/func_reg_dataset',
+    method: 'POST',
+    data
+  })
+}

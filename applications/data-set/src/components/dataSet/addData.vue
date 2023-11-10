@@ -8,16 +8,26 @@
       width="480px"
       :before-close="handleClose">
       <span>
+        <div class="tabs">
+          <div 
+            v-for="(item,index) in tabs" 
+            :key="index" 
+            :class="`tabs-item ${activeTab==item.id?'tabs-item-active':''} ${item.id>1?'borderNone':''}`"
+            @click="setTab(item)">
+            {{item.label}}
+          </div>
+        </div>
+
         <el-form :model="ruleForm" :rules="rules" ref="ruleForm" size="mini" label-width="100px" class="demo-ruleForm">
           <el-form-item label="数据集名称" prop="name">
             <el-input v-model="ruleForm.name"></el-input>
           </el-form-item>
-          <el-form-item label="连接器类型">
+          <el-form-item label="连接器类型" v-if="activeTab == 1">
             <el-radio-group v-model="activeConnectorCategory" @change="changeActiveConnectorCategory">
               <el-radio v-for="(item,index) in connectorconfigs" :key="index" :label="item.category"></el-radio>
             </el-radio-group>
           </el-form-item>
-          <el-form-item label="连接器名称" prop="connector">
+          <el-form-item label="连接器名称" prop="connector" v-if="activeTab == 1">
             <el-select v-model="ruleForm.connector" placeholder="请选择连接器名称" @change="changeConnector">
               <span v-for="(item,index) in connectorconfigs" :key="index">
                 <span v-if="item.category == activeConnectorCategory">
@@ -27,7 +37,19 @@
             </el-select>
             <el-button type="primary" @click="openAddConnector" icon="el-icon-plus" style="margin-left:10px" size="mini" plain>新增连接器</el-button>
           </el-form-item>
-          <el-form-item label="数据位置" prop="prefix">
+
+          <el-form-item label="数据资产" prop="dataassetid" v-if="activeTab == 2">
+            <el-select v-model="dataasst" placeholder="请选择数据资产" @change="changeDataasst">
+              <el-option 
+              v-for="(item,idx) in dataassts" 
+              :key="idx" 
+              :label="`${item.attributes.city?item.attributes.city.toString():'无'}-${item.attributes.projectflag}-${formatter(item.attributes.collecttime,'yyyy-MM-dd hh:mm:ss')}`" 
+              :value="JSON.stringify(item)"></el-option>
+            </el-select>
+            <!-- <el-button type="primary" @click="openAddConnector" icon="el-icon-plus" style="margin-left:10px" size="mini" plain>新增连接器</el-button> -->
+          </el-form-item>
+          
+          <el-form-item label="数据位置" prop="prefix" v-if="activeTab == 1">
             <el-input ref="input" v-model="ruleForm.prefix" @focus="getPrefix" @blur="setPrefix"></el-input>
           </el-form-item>
           <el-form-item label="数据类型" prop="category">
@@ -72,7 +94,7 @@
               :oneClearTag="oneClearTagTrip" 
               :icons="searchTrip.icons"
               :reAllTags="reAllTagsTrip"
-              :categoryStr="'trip,项目,批次'"
+              :categoryStr="'trip,项目,批次,自定义场景'"
               @setAllTags="setAllTagsTrip"
               @reFilter="reFilterTrip"
               @setShowFilterContent="setShowFilterContentTrip" />
@@ -100,7 +122,9 @@ import filterTags from '../tags/filterTags.vue';
 import tags from '../tags/tags.vue';
 import addConnector from './addConnector.vue';
 import fileManager from '@/components/fileManager/fileManager.vue';
-import { contactMessageBox } from "@/utils/messageBox"
+import { contactMessageBox } from "@/utils/messageBox";
+import { func_reg_dataset , func_reg_dataset_post } from '@/api/dataset'
+
 
 export default {
   components:{
@@ -111,16 +135,28 @@ export default {
   },
   data() {
     var validatePrefix = (rule, value, callback) => {
-        if (value === '') {
-          callback(new Error('请选择数据地址'));
-        }
-        if (this.connectorObj.connecttype=='本地' && value === this.connectorObj.params.path) {
-          callback(new Error('请选择基于连接器的数据地址'));
-        } else {
-          callback();
-        }
-      };
+      if (value === '') {
+        callback(new Error('请选择数据地址'));
+      }
+      if (this.connectorObj.connecttype=='本地' && value === this.connectorObj.params.path) {
+        callback(new Error('请选择基于连接器的数据地址'));
+      } else {
+        callback();
+      }
+    };
     return {
+      tabs:[
+        {
+          label:'创建数据集',
+          id:1
+        },{
+          label:'注册数据资产',
+          id:2
+        }
+      ],
+      activeTab:1,
+      dataassts:[],
+      dataasst:null,
       imgCodeUrl:'http://ca.dms.10.86.46.254.nip.io/icon/default/连接器.svg',
       fileManagerProps:{
         dialogVisible:false,
@@ -160,8 +196,8 @@ export default {
       addTagsInnerVisible:false,
       addConnectorInnerVisible:false,
       iconsall:[],
+      customIconsall:[],
       showFilterContent:false,
-
       // 新增trip相关标签的筛选
       reAllTagsTrip:0,
       oneClearTagTrip:{},
@@ -194,6 +230,9 @@ export default {
         ],
         connector: [
           { required: true, message: '请选择连接器', trigger: 'change' }
+        ],
+        dataassetid: [
+          { required: true, message: '请选择数据资产', trigger: 'change' }
         ],
         category: [
           { required: true, message: '请选择连接器类型', trigger: 'change' }
@@ -245,8 +284,76 @@ export default {
   },
   created(){
     this.getConnectorConfig()
+    this.getdataassts()
   },
   methods:{
+    changeDataasst(data){
+      let d = JSON.parse(data)
+      this.ruleForm.tags = d.attributes.tags
+      this.search.icons = []
+      this.searchTrip.icons = []
+      for(let i=0;i<this.iconsall.length;i++){
+        for(let j=0;j<this.ruleForm.tags.length;j++){
+          if(this.iconsall[i].id == this.ruleForm.tags[j]){
+            this.iconsall[i].hasItem = true
+            this.search.icons.push(this.iconsall[i])
+          }
+        }
+      }
+
+      for(let i=0;i<this.iconsallTrip.length;i++){
+        for(let j=0;j<this.ruleForm.tags.length;j++){
+          if(this.iconsallTrip[i].id == this.ruleForm.tags[j]){
+            this.iconsallTrip[i].hasItem = true
+            this.searchTrip.icons.push(this.iconsallTrip[i])
+          }
+        }
+      }
+    },
+    formatter(thistime, fmt) {
+      if (!thistime) return '--'
+      const isUTC = thistime.indexOf('Z') > -1 ? 'UTC' : ''
+      let $this = new Date(thistime)
+      let o = {
+        'M+': $this[`get${isUTC}Month`]() + 1,
+        'd+': $this[`get${isUTC}Date`](),
+        'h+': $this[`get${isUTC}Hours`](),
+        'm+': $this[`get${isUTC}Minutes`](),
+        's+': $this[`get${isUTC}Seconds`](),
+        'q+': Math.floor(($this[`get${isUTC}Month`]() + 3) / 3),
+        'S': $this[`get${isUTC}Milliseconds`]()
+      }
+      if (/(y+)/.test(fmt)) {
+        fmt = fmt.replace(RegExp.$1, ($this[`get${isUTC}FullYear`]() + '').substr(4 - RegExp.$1.length))
+      }
+      for (var k in o) {
+        if (new RegExp('(' + k + ')').test(fmt)) {
+          fmt = fmt.replace(RegExp.$1, (RegExp.$1.length === 1) ? (o[k]) : (('00' + o[k]).substr(('' + o[k]).length)))
+        }
+      }
+      return fmt
+    },
+    getdataassts(){
+      this.loading = true;
+      func_reg_dataset({
+        project:this.$route.params.id
+      }).then((res)=>{
+        this.loading = false;
+        this.reAllTags++
+        this.dataassts = res.data
+      })
+    },
+    setTab(item){
+      this.activeTab = item.id
+      if(item.id == 1){
+        this.search.icons = []
+        this.searchTrip.icons = []
+        this.dataasst = null
+        this.iconsall.forEach((item)=>{
+          item.hasItem = false
+        })
+      }
+    },
     getPath(path){
       this.ruleForm.prefix = path;
       this.$refs.input.blur();
@@ -265,7 +372,7 @@ export default {
       }
     },
     setPrefix(){
-      // console.log('监听到了2')
+      
     },
     getConnectorConfig(){
       this.$api['findAll']('connectors', {project:this.$route.params.id}).then(res=>{
@@ -351,22 +458,41 @@ export default {
     submitForm(formName) {
       this.$refs[formName].validate((valid) => {
         if (valid) {
-          console.log(this.ruleForm,'this.ruleForm')
-          if (this.connectorObj.connecttype=='本地') {
-            this.ruleForm.prefix = this.ruleForm.prefix.replace(this.connectorObj.params.path, '')
-          } else if(this.connectorObj.connecttype=='对象存储'){
-            this.ruleForm.prefix = this.ruleForm.prefix.charAt(0) == "/" ? this.ruleForm.prefix.substring(1) : this.ruleForm.prefix;  // 兼容s3不需要/开头
-          }
-          this.ruleForm.tags = this.ruleForm.tags.concat(this.ruleForm.tagsTrip)  // 把trip相关标签与环境标签合并
-          console.log(this.ruleForm,'this.ruleForm')
-          this.$api['addItem']('datasets',this.ruleForm).then(res=>{
-            this.$message({
-              message: `名为 ${this.ruleForm.name} 的数据创建成功`,
-              type: 'success'
-            });
+          if(this.activeTab == 1){
+            if (this.connectorObj.connecttype=='本地') {
+              this.ruleForm.prefix = this.ruleForm.prefix.replace(this.connectorObj.params.path, '')
+            } else if(this.connectorObj.connecttype=='对象存储'){
+              this.ruleForm.prefix = this.ruleForm.prefix.charAt(0) == "/" ? this.ruleForm.prefix.substring(1) : this.ruleForm.prefix;  // 兼容s3不需要/开头
+            }
+            this.ruleForm.tags = this.ruleForm.tags.concat(this.ruleForm.tagsTrip)  // 把trip相关标签与环境标签合并
+            this.$api['addItem']('datasets',this.ruleForm).then(res=>{
+              this.$message({
+                message: `名为 ${this.ruleForm.name} 的数据创建成功`,
+                type: 'success'
+              });
 
-            this.$emit('closeAddDataDom');
-          })
+              this.$emit('closeAddDataDom');
+            })
+          }else if(this.activeTab == 2){
+            console.log(this.ruleForm,'提交信息')
+            let params = {
+              project:this.$route.params.id,
+              name:this.ruleForm.name,
+              dataasset:JSON.parse(this.dataasst).attributes,
+              tags:this.ruleForm.tags.concat(this.ruleForm.tagsTrip),
+              description:this.ruleForm.description,
+              category:this.ruleForm.category
+            }
+            console.log('实际提交',params)
+            func_reg_dataset_post(params).then(res=>{
+              this.$message({
+                message: `名为 ${this.ruleForm.name} 的数据注册成功`,
+                type: 'success'
+              });
+
+              this.$emit('closeAddDataDom');
+            })
+          }
         } else {
           console.log('error submit!!');
           return false;
@@ -482,6 +608,34 @@ export default {
   }
 }
 #addData{
+  .tabs{
+    width: 100%;
+    display: flex;
+    border-bottom: #FF7900 1px solid;
+    margin-bottom: 15px;
+    cursor: pointer;
+    .borderNone{
+      border-left: none;
+    }
+    &-item{
+      border: 1px solid #FF7900;
+      border-bottom: none;
+      border-radius: 8px 8px 0px 0px;
+      padding: 10px 15px;
+      font-family: 'PingFang SC';
+      font-style: normal;
+      font-weight: 600;
+      font-size: 13px;
+      color: #FF7900;
+    }
+    &-item:hover{
+      background-color: rgba(255, 121, 0, 0.1);
+    }
+    &-item-active{
+      background-color: rgba(255, 121, 0, 0.1);
+    }
+  }
+
   .el-dialog__body{
     .el-button--primary{
       color:#FF7900;

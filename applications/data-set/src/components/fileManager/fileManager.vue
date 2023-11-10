@@ -120,12 +120,9 @@ export default {
   },
   created(){
     this.getfileInfo()
-
-    console.log(this.submitFrom,'submitFrom')
   },
   methods: {
     load () {
-      console.log(this.noMore,'this.noMore')
       this.loading = true
       if(!this.noMore){
         this.searchFile()
