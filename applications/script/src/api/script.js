@@ -58,3 +58,13 @@ export function post_func_custom_script(params){
     data: params
   })
 }
+
+// create
+export function func_create_vscode(params){
+  return request({
+    url: `/api/func_create_vscode`,
+    method: 'get',
+    params
+  })
+}
+
