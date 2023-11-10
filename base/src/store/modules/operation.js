@@ -6,7 +6,7 @@ import axios from 'axios';
 import jsonApiStore from '@/jsonapi/lib/store'
 import { api } from '@/jsonapi/api'
 import $systemApi from '@/jsonapi/system'
-import store from '@/store'
+import store from '@/store';
 import { Message } from "element-ui";
 import $pyQt from '@/pyQt/main'
 import Layout1 from '@/layout'
