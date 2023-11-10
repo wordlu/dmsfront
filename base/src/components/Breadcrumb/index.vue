@@ -53,7 +53,7 @@ export default {
     generateTitle,
     getBreadcrumb() {
       // only show routes with meta.title
-      let matched = this.$route.matched.filter(item => item.meta && item.meta.title)
+      let matched = this.$route.matched.filter(item => item.meta && item.meta.title && item.meta.title !== "undefined")
       const first = matched[0]
       if (!this.isDashboard(first)) {
         matched = [{ path: '/', meta: { title: '首页' }}].concat(matched)
@@ -64,7 +64,7 @@ export default {
           levelList[i].meta.title = jsCookie.get('projectName');
         }
       }
-      this.levelList = levelList.filter(it => it.meta.title)
+      this.levelList = levelList.filter(it => it.meta.title && it.meta.title !== "undefined")
     },
     isDashboard(route) {
       const name = route && route.name
