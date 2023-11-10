@@ -510,18 +510,17 @@ const actions = {
         Cookies.set('frontendArray', frontendArray.toString());
 
         // console.log(frontendArray,'frontendArray');
-
-        // if(frontendArray.length<1&&(keycloakInfo.project =='label'||keycloakInfo.client_name =='dailyReport')){
-        //   store.dispatch('operation/logout').then(() => {
-        //     Message({
-        //       message: '无权限请重新登录',
-        //       type: 'error',
-        //       duration: 2000,
-        //       onClose: () => {location.href = keycloakInfo.logout}
-        //     })
-        //   })
-        //   reject('无权限请重新登录')
-        // }
+        if(frontendArray.length<1&&(keycloakInfo.project =='label'||keycloakInfo.client_name =='dailyReport')){
+          store.dispatch('operation/logout').then(() => {
+            Message({
+              message: '无权限请重新登录',
+              type: 'error',
+              duration: 2000,
+              onClose: () => {location.href = keycloakInfo.logout}
+            })
+          })
+          reject('无权限请重新登录')
+        }
         //日报和标注 权限结束
 
         const client = res.client;
