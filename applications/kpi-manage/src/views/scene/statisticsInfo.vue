@@ -39,6 +39,16 @@
           </template>
           <errorScenarioVue :runid="runid" ref="errorScenario"/>
         </el-tab-pane>
+        <el-tab-pane name="kpiScenario">
+          <template #label>
+            <span class="custom-tabs-label">
+              <img src="/icon/default/kpi/帧数分布.svg" alt="" class="tab-icon">
+              <span>KPI可视化</span>
+            </span>
+          </template>
+          <visualizationVue :runid="runid" ref="visualization"/>
+          <!-- <errorScenarioVue :runid="runid" ref="errorScenario"/> -->
+        </el-tab-pane>
         <!-- <el-tab-pane label="帧数分布图" name="frameDistribute">
           <template #label>
             <span class="custom-tabs-label">
@@ -81,6 +91,7 @@ import errorIndicatorVue from "@/components/statistics/errorIndicator.vue";
 import errorScenarioVue from "@/components/statistics/errorScenario.vue";
 import frameDistributeVue from "@/components/statistics/frameDistribute.vue";
 import createKpiVue from "@/components/statistics/createKpi.vue";
+import visualizationVue from '@/components/statistics/visualization.vue'
 
 import { func_kpi_executions, func_kpi_detail_target_stat } from '@/api/scene'
 import jsCookie from 'js-cookie'
@@ -92,6 +103,7 @@ const errorIndicator = ref(null)
 const errorScenario = ref(null)
 const frameDistribute = ref(null)
 const sceneLibInfo = ref(null)
+const visualization = ref(null)
 
 const { proxy } = getCurrentInstance()
 const tabActiveName = ref("overview")

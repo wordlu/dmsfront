@@ -261,14 +261,14 @@ export const allWsSend = (frame,play)=>{
             if(i == dataSet.activefame){
               refAllGroup.list[i].forEach((item,index)=>{
                 refAllGroup[`allGroup_${i}_${index}`] = new THREE.Group();
-                refAllGroup[`allGroup_${i}_${index}`].add(item.mesh)
-                refAllGroup[`allGroup_${i}_${index}`].add(item.line)
-                group.add(refAllGroup[`allGroup_${i}_${index}`])
+                refAllGroup[`allGroup_${i}_${index}`].add(item.mesh);
+                refAllGroup[`allGroup_${i}_${index}`].add(item.line);
+                group.add(refAllGroup[`allGroup_${i}_${index}`]);
               })
             }else{
               refAllGroup.list[i].forEach((item,index)=>{
-                group.remove(refAllGroup[`allGroup_${i}_${index}`])
-                delete refAllGroup[`allGroup_${i}_${index}`]
+                group.remove(refAllGroup[`allGroup_${i}_${index}`]);
+                delete refAllGroup[`allGroup_${i}_${index}`];
               })
             }
           }
@@ -280,14 +280,14 @@ export const allWsSend = (frame,play)=>{
             if(i == dataSet.activefame){
               dutAllGroup.list[i].forEach((item,index)=>{
                 dutAllGroup[`allGroup_${i}_${index}`] = new THREE.Group();
-                dutAllGroup[`allGroup_${i}_${index}`].add(item.mesh)
-                dutAllGroup[`allGroup_${i}_${index}`].add(item.line)
-                group.add(dutAllGroup[`allGroup_${i}_${index}`])
+                dutAllGroup[`allGroup_${i}_${index}`].add(item.mesh);
+                dutAllGroup[`allGroup_${i}_${index}`].add(item.line);
+                group.add(dutAllGroup[`allGroup_${i}_${index}`]);
               })
             }else{
               dutAllGroup.list[i].forEach((item,index)=>{
-                group.remove(dutAllGroup[`allGroup_${i}_${index}`])
-                delete dutAllGroup[`allGroup_${i}_${index}`]
+                group.remove(dutAllGroup[`allGroup_${i}_${index}`]);
+                delete dutAllGroup[`allGroup_${i}_${index}`];
               })
             }
           }

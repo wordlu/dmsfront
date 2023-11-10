@@ -1,14 +1,14 @@
 'use strict'
-const path = require('path')
-const fs =  require('fs')
-const defaultSettings = require('./src/settings.js')
-require('events').EventEmitter.defaultMaxListeners = 0
+const path = require('path');
+const fs =  require('fs');
+const defaultSettings = require('./src/settings.js');
+require('events').EventEmitter.defaultMaxListeners = 0;
 const packageName = require('./package.json').name;
 function resolve(dir) {
-  return path.join(__dirname, dir)
+  return path.join(__dirname, dir);
 }
 var webpack = require('webpack');
-const { date } = require('jszip/lib/defaults')
+const { date } = require('jszip/lib/defaults');
 
 const name = defaultSettings.title || 'LiangDao Data Management System' // page title
 // If your port is set to 80,
@@ -17,8 +17,8 @@ const name = defaultSettings.title || 'LiangDao Data Management System' // page 
 // You can change the port by the following method:
 // port = 9527 npm run dev OR npm run dev --port = 9527
 const port = process.env.port || process.env.npm_config_port || 1024 // dev port
-const time = new Date()
-const year = time.getFullYear()
+const time = new Date();
+const year = time.getFullYear();
 const month = time.getMonth() + 1 < 10 ? "0" + (time.getMonth() + 1) : time.getMonth() + 1;
 const day = time.getDate() < 10 ? "0" + time.getDate() : time.getDate();
 
@@ -80,7 +80,7 @@ module.exports = {
         //zhulu.dms
         // target: "http://zhulu.dms.liangdao.ai.10.86.14.200.nip.io",
 
-        target: "http://auto-template-scene.dms.10.86.14.200.nip.io",
+        target: "http://auto-template-kpi.dms.10.86.14.200.nip.io",
         changeOrigin: true,
         ws: true,
         pathRewrite:{
