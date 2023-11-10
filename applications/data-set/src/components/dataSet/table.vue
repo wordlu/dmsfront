@@ -6,7 +6,6 @@
       style="width: 100%;height: calc(100% - 70px);overflow: auto;">
       <el-table-column
         prop="name"
-        
         label="数据集名称">
       </el-table-column>
       <el-table-column
@@ -42,6 +41,7 @@
             </span>
             <el-dropdown-menu slot="dropdown">
               <el-dropdown-item command="数据详情" icon="el-icon-more">数据详情</el-dropdown-item>
+              <el-dropdown-item command="数据可视化" icon="el-icon-more">数据可视化</el-dropdown-item>
               <el-dropdown-item command="编辑" icon="el-icon-more">编辑</el-dropdown-item>
               <el-dropdown-item command="删除" icon="el-icon-more">删除</el-dropdown-item>
             </el-dropdown-menu>
@@ -152,7 +152,7 @@ export default {
         }
       }
       return tagsArr;
-    },  
+    },
     getList(){
       this.$api['findAll']('datasets',this.params).then(res=>{
         this.total = res.count
@@ -164,7 +164,6 @@ export default {
     },
     handleCurrentChange(val) {
       this.params.offset = this.params.limit * (val - 1)
-      console.log(`当前页: ${val}`);
       this.getList()
     },
     handleCommand(command, row) {
@@ -172,7 +171,12 @@ export default {
         this.$emit('showDetailClick', row);
         // 数据可视化
         // this.$router.push(`/project/sceneView/${this.$route.params.id}`)
-      }else if(command == '删除'){
+      }else if(command == '数据可视化'){
+        this.$router.push({name:'visualization',params:{
+          dataset:row.id,
+          app_name:'dataset'
+        }})
+      }else if(command == '删除'){  
         this.$confirm('确认删除？')
         .then(_ => {
           this.$api['removeitem']('datasets',this.activeRow.id).then(res=>{

@@ -2,6 +2,7 @@ import Vue from 'vue'
 import VueRouter from 'vue-router'
 import layout from '../layout'
 import dataSetList from '../views/dataSet/list'
+import visualization from '../views/dataSet/visualization.vue'
 Vue.use(VueRouter)
 
 const routes = [
@@ -17,7 +18,11 @@ const routes = [
         path: 'dataSetList/:id',
         name: 'dataSetList',
         component: dataSetList
-      },
+      },{
+        path: 'dataSet/visualization/:dataset/:app_name',
+        name: 'visualization',
+        component: visualization
+      }
     ]
   },
 ]
