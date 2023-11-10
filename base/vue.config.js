@@ -65,7 +65,7 @@ module.exports = {
         // target: 'http://ca.dms.ld.10.86.14.200.sslip.io',
 
         // 测讯
-        target: 'http://ceshi.dms.10.86.14.200.nip.io',
+        // target: 'http://ceshi.dms.10.86.14.200.nip.io',
         // 测讯 jf
         // target: 'http://cx.dms.ld-jf.10.86.14.200.nip.io',
 
@@ -79,6 +79,9 @@ module.exports = {
         // target: 'http://ca.dms.10.86.46.254.nip.io',
         //zhulu.dms
         // target: "http://zhulu.dms.liangdao.ai.10.86.14.200.nip.io",
+
+        // 测试地址
+        target: "http://wodeluspace.dms.10.86.14.200.nip.io",
         changeOrigin: true,
         ws: true,
         pathRewrite:{

@@ -509,8 +509,7 @@ const actions = {
         let frontendArray = actionRes.frontend //日报权限列表
         Cookies.set('frontendArray', frontendArray.toString());
         //日报 权限结束
-        // console.log(frontendArray,'frontendArray');
-        if(frontendArray.length<1){
+        if(frontendArray.length < 1){
           store.dispatch('operation/logout').then(() => {
             Message({
               message: '无权限请重新登录',
