@@ -6,7 +6,7 @@ import axios from 'axios';
 import jsonApiStore from '@/jsonapi/lib/store'
 import { api } from '@/jsonapi/api'
 import $systemApi from '@/jsonapi/system'
-import store from '@/store'
+import store from '@/store';
 import { Message } from "element-ui";
 import $pyQt from '@/pyQt/main'
 import Layout1 from '@/layout'
@@ -501,26 +501,27 @@ const actions = {
       const cookie_name = Cookies.get('roles') ? Cookies.get('roles') : ''
       // $systemApi['findConfig']('client',systemId,['micro_frontend_conf'],cookie_name).then(async res=>{
       $systemApi['findSSOConfig']('client',systemId,['micro_frontend_conf'],cookie_name,keycloakInfo.client_name).then(async res=>{
-        // 日报 获取权限
+        // 日报和标注 获取权限
         const data = {
           LDProject: encodeURI(keycloakInfo.client_name)
         }
         const actionRes = await fetchComponentsAction(data)
         let frontendArray = actionRes.frontend //日报权限列表
         Cookies.set('frontendArray', frontendArray.toString());
-        //日报 权限结束
+
         // console.log(frontendArray,'frontendArray');
-        // if(frontendArray.length<1){
-        //   store.dispatch('operation/logout').then(() => {
-        //     Message({
-        //       message: '无权限请重新登录',
-        //       type: 'error',
-        //       duration: 2000,
-        //       onClose: () => {location.href = keycloakInfo.logout}
-        //     })
-        //   })
-        //   reject('无权限请重新登录')
-        // }
+        if(frontendArray.length<1&&(keycloakInfo.project =='label'||keycloakInfo.client_name =='dailyReport')){
+          store.dispatch('operation/logout').then(() => {
+            Message({
+              message: '无权限请重新登录',
+              type: 'error',
+              duration: 2000,
+              onClose: () => {location.href = keycloakInfo.logout}
+            })
+          })
+          reject('无权限请重新登录')
+        }
+        //日报和标注 权限结束
 
         const client = res.client;
         const accessRoutes = [];

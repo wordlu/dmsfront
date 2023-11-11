@@ -10,6 +10,7 @@
       <div class="top-bar-bth">
         <el-button type="danger" @click="exitIde" size="mini">exit</el-button>
         <el-button type="success" @click="getCode" size="mini">save</el-button>
+        <el-button type="warning" :disabled="open" @click="createCode" size="mini">open vscode</el-button>
       </div>
     </div>
     <div class="ide-content">
@@ -31,7 +32,7 @@
 
 <script>
 import jsCookie from 'js-cookie';
-import { func_write_algo , post_func_custom_script } from '@/api/script'
+import { func_write_algo , post_func_custom_script,func_create_vscode } from '@/api/script'
 export default {
   props:{
     scriptId:{
@@ -44,7 +45,8 @@ export default {
   data(){
     return{
       code:null,
-      iframe:null
+      iframe:null,
+      open:false
     }
   },
   created(){
@@ -68,6 +70,25 @@ export default {
     })
   },
   methods:{
+    createCode(){
+      this.$notify({
+              title: '启动中',
+              message: `scriptID：${this.scriptId} 正在启动中请稍后`,
+              type: 'success'
+            });
+            this.open = true
+      func_create_vscode({
+            scriptid:this.scriptId,
+            // code:this.code
+          }).then(res=>{
+            console.log(res.data.url);
+            window.open(res.data.url, '_blank');
+            
+            // this.$router.push({path:`/project/scriptList/${jsCookie.get('projectId')}` })
+          }).finally(()=>{
+            this.open = false
+          })
+    },
     getScriptCode(event){
       if(event.data.isCode){
         this.code = event.data.content;
@@ -133,7 +154,7 @@ export default {
       size: 12px;
     }
     &-bth,&-icon{
-      width: 120px;
+      min-width: 120px;
     }
     &-title,&-icon{
       color: aliceblue;
