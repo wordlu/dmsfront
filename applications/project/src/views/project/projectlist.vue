@@ -71,21 +71,6 @@ const { proxy } = getCurrentInstance()
 
 const router = useRouter()
 
-// function encodeUtf8(text) {
-//     const code = encodeURIComponent(text);
-//     const bytes = [];
-//     for (var i = 0; i < code.length; i++) {
-//         const c = code.charAt(i);
-//         if (c === '%') {
-//             const hex = code.charAt(i + 1) + code.charAt(i + 2);
-//             const hexVal = parseInt(hex, 16);
-//             bytes.push(hexVal);
-//             i += 2;
-//         } else bytes.push(c.charCodeAt(0));
-//     }
-//     return bytes;
-// }
-
 async function getComponentsAction(name) {
   const data = {
     LDProject: encodeURI(name)
@@ -96,16 +81,16 @@ async function getComponentsAction(name) {
 
 async function toProjectInfo(row){ 
   const frontendArray = await getComponentsAction(row.name)
-  const options = {
-    domain: window.server.domain,
-    path: "/",
-  }
+  // const options = {
+  //   domain: window.server.domain,
+  //   path: "/",
+  // }
   jsCookie.set('projectName',row.name);
   jsCookie.set('projectId',row.id);
   jsCookie.set('frontendArray', frontendArray.toString());
-  jsCookie.set('projectName',row.name, options);
-  jsCookie.set('projectId',row.id, options);
-  jsCookie.set('frontendArray', frontendArray.toString(), options);
+  // jsCookie.set('projectName',row.name, options);
+  // jsCookie.set('projectId',row.id, options);
+  // jsCookie.set('frontendArray', frontendArray.toString(), options);
 
   proxy.$menuList = proxy.$menuList.filter(it => frontendArray.includes(it.meta.policy))
   if(row.type == 'navMenu'){

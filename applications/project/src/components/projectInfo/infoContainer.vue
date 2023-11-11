@@ -384,13 +384,14 @@ export default {
       return converter.makeHtml(text);
     },
     getprojectInfo(){
-      console.log('获取projects info',this.$route.params.id,this.$api)
       this.$api['findItem']('projects',this.$route.params.id).then(res=>{
         console.log(res,'huoqu projects')
         this.projectInfo = res.attributes
         this.flowId = res.relationships.flow.data ? res.relationships.flow.data.id : ''
         jsCookie.set('flowId', this.flowId)
         jsCookie.set('customflow', res.attributes.customflow)
+        jsCookie.set('projectName', res.attributes.name);
+        jsCookie.set('projectId', this.$route.params.id);
         if (this.projectInfo.name === 'KPI') {
           getMdData({ path: 'icon/default/kpi.md'}).then(data => {
             this.descriptionMData = this.mdToHtml(data)
