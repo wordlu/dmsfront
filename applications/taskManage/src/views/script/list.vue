@@ -140,7 +140,7 @@ export default {
     },
     getUrl(data, urlParam) {
       this.currentStep = data
-      this.url = data.sourceuri + this.iframeSrc + this.projectId
+      this.url = data.sourceuri + this.iframeSrc + this.projectId + '?urlType=iframeUrl'
       if (urlParam) this.url = this.url + urlParam
     },
     getSteps() {
@@ -158,7 +158,7 @@ export default {
       const step = this.steplist.filter(it => it.name === this.skipStep)[0]
       if (step) {
         this.active = step.index
-        this.next(this.active, step, '?chart=true')
+        this.next(this.active, step, '&chart=true')
       }
     },
     handleClose(done) {
