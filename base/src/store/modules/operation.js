@@ -608,8 +608,6 @@ const actions = {
                 }
               }
               // 日报过滤结束
-
-
               let tmp ={
                 path:`/${menu[i].menu_code}`,
                 meta: {
@@ -655,8 +653,7 @@ const actions = {
                 console.log('判断page有权限',pages[i].page_policy);
               }
             }
-           // 日报过滤结束
-
+            // 日报过滤结束
             pageRouter.push(
               {
                 path:`/${menu_code}${pages[i].route}`,

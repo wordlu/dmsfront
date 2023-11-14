@@ -17,7 +17,7 @@ export function func_file_tree(data) {
 }
 
 export function func_reg_dataset(data) {
-  let url = '/api/func_reg_dataset'
+  let url = 'http://dms.10.86.14.200.nip.io/api/func_reg_dataset/'
   let matrix = Object.entries(data)
   matrix.forEach((item,index)=>{
     if(index == 0){
@@ -34,7 +34,7 @@ export function func_reg_dataset(data) {
 
 export function func_reg_dataset_post(data) {
   return request({
-    url: '/api/func_reg_dataset',
+    url: 'http://dms.10.86.14.200.nip.io/api/func_reg_dataset/',
     method: 'POST',
     data
   })

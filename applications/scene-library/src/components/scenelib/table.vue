@@ -11,9 +11,9 @@
           <div class="scene-name">
             <el-tooltip class="item"  :key="index" effect="dark" :content="filterTags(scope.row.tag) ? filterTags(scope.row.tag).name : '--'" placement="top">
               <!-- {{filterTags(scope.row.tag)}} -->
-              <span   v-if="filterTags(scope.row.tag)?.sub =='custom'">
+              <span v-if="filterTags(scope.row.tag)?.sub =='custom'">
                 <!-- {{filterTags(scope.row.tag)?.sub =='custom'}} -->
-                  <div class="tagclass" :style="{background:filterTags(scope.row.tag)?.color }">{{ filterTags(scope.row.tag).name }}</div>
+                <div class="tagclass" :style="{background:filterTags(scope.row.tag)?.color }">{{ filterTags(scope.row.tag).name }}</div>
               </span>
               <img v-else
                 class="tag-icon scene-name-tag-icon"
@@ -66,7 +66,13 @@
               <template #dropdown>
                 <el-dropdown-menu>
                   <el-dropdown-item :command="{label:'场景详情',id:scope.row.id}" :icon="MoreFilled">场景详情</el-dropdown-item>
-                  <el-dropdown-item :command="{label:'数据可视化',id:scope.row.id}" :icon="MoreFilled">数据可视化</el-dropdown-item>
+                  <el-dropdown-item :command="{
+                    label:'数据可视化',
+                    id:scope.row.id,
+                    dataset:scope.row.dataset,
+                    endtime:scope.row.endtime,
+                    starttime:scope.row.starttime
+                  }" :icon="MoreFilled">数据可视化</el-dropdown-item>
                   <!-- <el-dropdown-item :icon="MoreFilled">场景详情</el-dropdown-item> -->
                   <!-- <el-dropdown-item command="编辑" :icon="MoreFilled">编辑</el-dropdown-item>
                   <el-dropdown-item command="删除" :icon="MoreFilled">删除</el-dropdown-item> -->
@@ -107,12 +113,13 @@ const router = useRouter()
 
 const handleCommand = (command) => {
   if(command.label == '场景详情'){
-    // router.push({name:'sceneLibInfo',params:{id:command.id}})
     window.history.pushState(null,'',`/project/sceneLibInfo/${command.id}`)
   }else if(command.label == '数据可视化'){
     router.push({name:'visualization',params:{
-      dataset:command.id,
-      app_name:'scene'
+      dataset:command.dataset,
+      app_name:'scene',
+      endtime:command.endtime,
+      starttime:command.starttime
     }})
   }else{
     contactMessageBox((err)=>{console.log(err)})
@@ -186,7 +193,6 @@ export default {
       let iconsall = this.iconsall;
       for(let j=0;j<iconsall.length;j++){
         if(iconsall[j].id == tag){
-          // console.log('命中',iconsall[j]);
           return iconsall[j]
         }
       }
@@ -197,7 +203,6 @@ export default {
     handleCurrentChange(val) {
       this.currentPage = val
       this.params.offset = this.params.limit * (val - 1)
-      console.log(`当前页: ${val}`);
       this.getList()
     },
     getList(){
@@ -208,7 +213,6 @@ export default {
         'sort':'starttime',
         "filter[created][min]":'2000-01-01 00:00:00'
       }
-      // console.log(this.params.tags,'this.params.tags')
       if (this.params.input){
         params['filter[dataset]'] = this.params.input
       }

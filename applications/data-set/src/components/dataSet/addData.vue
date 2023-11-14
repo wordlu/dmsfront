@@ -336,7 +336,8 @@ export default {
     getdataassts(){
       this.loading = true;
       func_reg_dataset({
-        project:this.$route.params.id
+        project:this.$route.params.id,
+        client_name:window.server.client_name
       }).then((res)=>{
         this.loading = false;
         this.reAllTags++
@@ -474,16 +475,15 @@ export default {
               this.$emit('closeAddDataDom');
             })
           }else if(this.activeTab == 2){
-            console.log(this.ruleForm,'提交信息')
             let params = {
               project:this.$route.params.id,
               name:this.ruleForm.name,
               dataasset:JSON.parse(this.dataasst).attributes,
               tags:this.ruleForm.tags.concat(this.ruleForm.tagsTrip),
               description:this.ruleForm.description,
-              category:this.ruleForm.category
+              category:this.ruleForm.category,
+              client_name:window.server.client_name
             }
-            console.log('实际提交',params)
             func_reg_dataset_post(params).then(res=>{
               this.$message({
                 message: `名为 ${this.ruleForm.name} 的数据注册成功`,
