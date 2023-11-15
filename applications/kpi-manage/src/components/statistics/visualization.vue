@@ -6,13 +6,21 @@
 
 <script>
 export default {
+  props:{
+    runid:{
+      type:String
+    },
+    sceneInfo:{
+      type:Object
+    }
+  },
   data(){
     return{
       iframeUrl:'/bevfront/visualization'
     }
   },
   created(){
-    this.iframeUrl += `?dataset=${this.$route.params.dataset}&prefix=${this.$route.params.prefix}&app_name=dataset`
+    this.iframeUrl += `?dataset=${this.sceneInfo.dut_dataset}&app_name=kpi&client_name=${window.server.client_name}&kpi=${this.runid}`
   }
 }
 </script>

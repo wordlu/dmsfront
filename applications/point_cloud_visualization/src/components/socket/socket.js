@@ -72,12 +72,21 @@ export const initSocket = ()=>{
   ws.onopen = function() {
     // 发送数据集id
     // ws.send(JSON.stringify({dataset: 'LD28df9ba7',"app_name": "dataset"}));
-    ws.send(JSON.stringify({
-      "app_name": getQueryString('app_name'),
-      "layer": getQueryString('prefix')?"shell":null,
-      "prefix": getQueryString('prefix')?getQueryString('prefix'):null,
-      "dataset": getQueryString('dataset')
-    }))
+    let options = {
+      app_name: getQueryString('app_name'),
+      client_name: getQueryString('client_name'),
+      dataset: getQueryString('dataset')
+    }
+
+    if(getQueryString('endtime')){
+      options.end_ts = parseTimestamp(getQueryString('endtime')) 
+    }
+
+    if(getQueryString('starttime')){
+      options.start_ts = parseTimestamp(getQueryString('starttime'))
+    }
+    console.log(options,'options')
+    ws.send(JSON.stringify(options))
   };
 
   ws.onmessage = function(evt) {
@@ -207,14 +216,26 @@ export const initAllSocket = ()=>{
 //获取视觉数据并渲染
 export const allWsSend = (frame,play)=>{
   try{
-    allWs.send(JSON.stringify({
+    let options = {
       frame_index:frame,
       pcd: dataSet.info.meta_json.pcd,
       cam: dataSet.info.meta_json.cam,
-      data_files_prefix:dataSet.info.data_files_prefix,
-      od:dataSet.info.meta_json.od,
-      kpi:dataSet.info.meta_json.kpi
-    }))
+      data_files_prefix: dataSet.info.data_files_prefix,
+      od: dataSet.info.meta_json.od,
+      kpi: getQueryString('kpi'),
+      client_name: getQueryString('client_name')
+    }
+
+    if(getQueryString('endtime')){
+      options.end_ts = parseTimestamp(getQueryString('endtime')) 
+    }
+
+    if(getQueryString('starttime')){
+      options.start_ts = parseTimestamp(getQueryString('starttime'))
+    }
+
+    allWs.send(JSON.stringify(options))
+
     allWs.onmessage = async function(evt) {
       if(typeof evt.data == 'string'){
         splitInfo = JSON.parse(evt.data);
@@ -224,7 +245,7 @@ export const allWsSend = (frame,play)=>{
         reader.readAs('ArrayBuffer',evt.data,function(result){
           for(let key in splitInfo){
             if(dataSet.activeCamInfo.hasOwnProperty(key)){
-              let url = arrayBufferToBase64(result.slice(splitInfo[key][0],splitInfo[key][1]-1))
+              let url = arrayBufferToBase64(result.slice(splitInfo[key][0],splitInfo[key][1]))
               dataSet.activeCamInfo[key] = url
               if(dataSet.activeCam.cam == key){
                 dataSet.activeCam.value = url
@@ -236,10 +257,10 @@ export const allWsSend = (frame,play)=>{
           }
         });
 
-        odAllGroup = renderDUTBox(dataSet.kpiInfo,odAllGroup);
+        odAllGroup = renderODBox(dataSet.odInfo,odAllGroup,dataSet.activefame-1);
         if(odAllGroup.list.length > 0){
           for(let i=0;i<odAllGroup.list.length;i++){
-            if(i == dataSet.activefame){
+            if(i == dataSet.activefame-1){
               odAllGroup.list[i].forEach((item,index)=>{
                 odAllGroup[`allGroup_${i}_${index}`] = new THREE.Group();
                 odAllGroup[`allGroup_${i}_${index}`].add(item.mesh)
@@ -258,7 +279,7 @@ export const allWsSend = (frame,play)=>{
         refAllGroup = renderObjBox(dataSet.kpiInfo,refAllGroup);
         if(refAllGroup.list.length > 0){
           for(let i=0;i<refAllGroup.list.length;i++){
-            if(i == dataSet.activefame){
+            if(i == dataSet.activefame-1){
               refAllGroup.list[i].forEach((item,index)=>{
                 refAllGroup[`allGroup_${i}_${index}`] = new THREE.Group();
                 refAllGroup[`allGroup_${i}_${index}`].add(item.mesh);
@@ -273,11 +294,11 @@ export const allWsSend = (frame,play)=>{
             }
           }
         }
-
-        dutAllGroup = renderODBox(dataSet.odInfo,dutAllGroup);
+        
+        dutAllGroup = renderDUTBox(dataSet.kpiInfo,dutAllGroup);
         if(dutAllGroup.list.length > 0){
           for(let i=0;i<dutAllGroup.list.length;i++){
-            if(i == dataSet.activefame){
+            if(i == dataSet.activefame-1){
               dutAllGroup.list[i].forEach((item,index)=>{
                 dutAllGroup[`allGroup_${i}_${index}`] = new THREE.Group();
                 dutAllGroup[`allGroup_${i}_${index}`].add(item.mesh);
@@ -303,6 +324,7 @@ export const allWsSend = (frame,play)=>{
   }
 }
 
+
 // 数据解析
 var reader = { 
   readAs: function(type,blob,cb){	var r = new FileReader();	r.onloadend = function(){
@@ -326,6 +348,11 @@ function arrayBufferToBase64 (buffer) {
     binary += String.fromCharCode(bytes[i])
   }
   return 'data:image/jpeg;base64,' +  window.btoa(binary)
+}
+
+function parseTimestamp(timetamp){
+  let timetampStr = timetamp.toString()
+  return parseFloat(timetampStr.substring(0,10)+'.'+timetampStr.substring(10,13))
 }
 
 export { ws , pcdWs , camWs , encodeWs , isData };

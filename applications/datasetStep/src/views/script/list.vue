@@ -100,7 +100,7 @@ export default {
     // },
     getUrl(data, urlParam) {
       this.currentStep = data
-      this.url = data.sourceuri + this.iframeSrc + this.projectId
+      this.url = data.sourceuri + this.iframeSrc + this.projectId + '?urlType=iframeUrl'
       if (urlParam) this.url = this.url + urlParam
     },
     getSteps() {
