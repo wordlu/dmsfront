@@ -102,8 +102,8 @@ export default {
         .catch(_ => {});
     },
     getIcons(){
-      // console.log("~~~~~~"+this.iconName)
-      this.$api['findAll']('tags',{project:this.$route.params.id, category: this.ruleForm.category, name: this.ruleForm.category}).then(res=>{
+      // project:this.$route.params.id,
+      this.$api['findAll']('tags',{ category: this.ruleForm.category, name: this.ruleForm.category}).then(res=>{
         this.ruleForm.pattern = res.data[0].pattern
         this.ruleForm.color = res.data[0].color
         this.tripIcons = res.data

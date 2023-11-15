@@ -123,7 +123,7 @@ export default {
     },
     getIcons(){
       const params = {
-        project:this.projectId, 
+        // project:this.projectId, 
         category: this.categoryStr, 
         name: this.iconName
       }

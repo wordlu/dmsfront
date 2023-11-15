@@ -48,7 +48,8 @@ export default {
       return tagsArr;
     },
     getIcons(){
-      this.$api['findAll']('tags',{project:this.$route.query.projectId, category: '算法'}).then(res=>{
+      // project:this.$route.query.projectId,
+      this.$api['findAll']('tags',{ category: '算法'}).then(res=>{
         this.iconsall = res.data
       })
     },

@@ -115,7 +115,8 @@ export default {
       console.log(e)
     },
     getIcons(){
-      this.$api['findAll']('tags',{project:this.$route.params.id, category: '环境,道路,车辆,trip'}).then(res=>{
+      //project:this.$route.params.id,
+      this.$api['findAll']('tags',{ category: '环境,道路,车辆,trip'}).then(res=>{
       // this.$api['findAll']('tags',{project:this.$route.query.projectId, category: '算法'}).then(res=>{
         this.iconsall = res.data
       })

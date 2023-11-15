@@ -528,8 +528,8 @@ export default {
         this.$refs[formName].resetFields();
         },
         getIcons(){
-        // console.log("~~~~~~"+this.iconName)
-        this.$api['findAll']('tags',{project:this.$route.params.id, category: this.ruleForm.category, name: this.ruleForm.category}).then(res=>{
+        // project:this.$route.params.id, 
+        this.$api['findAll']('tags',{category: this.ruleForm.category, name: this.ruleForm.category}).then(res=>{
             if (!res.data[0]?.pattern) {
                 this.$message({
                 message: `未配置${this.ruleForm.category}`,

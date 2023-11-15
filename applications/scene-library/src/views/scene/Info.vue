@@ -21,7 +21,8 @@ const isRender = ref(false)
 let iconsallData = []
 
 const getIcons = () => {
-  proxy.$api['findAll']('tags',{project: jsCookie.get('projectId'), category: '行为交互,环境,道路,车辆,trip,项目,批次,自定义场景'}).then(res=>{
+  // project: jsCookie.get('projectId'),
+  proxy.$api['findAll']('tags',{ category: '行为交互,环境,道路,车辆,trip,项目,批次,自定义场景'}).then(res=>{
     iconsallData = res.data
   })
 }
