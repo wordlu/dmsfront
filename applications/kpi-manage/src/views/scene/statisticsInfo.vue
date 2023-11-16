@@ -46,7 +46,7 @@
               <span>KPI可视化</span>
             </span>
           </template>
-          <visualizationVue :runid="runid" ref="visualization"/>
+          <visualizationVue :runid="runid" :sceneInfo="sceneInfo" ref="visualization"/>
           <!-- <errorScenarioVue :runid="runid" ref="errorScenario"/> -->
         </el-tab-pane>
         <!-- <el-tab-pane label="帧数分布图" name="frameDistribute">
@@ -138,7 +138,6 @@ const getSceneInfo = () => {
     sceneInfo.value = data
     runid.value = data.runid
     isRender.value = true
-
   })
 }
 

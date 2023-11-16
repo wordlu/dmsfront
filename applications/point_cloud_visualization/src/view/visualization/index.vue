@@ -5,16 +5,20 @@ import videoBarVue from "./components/videoBar.vue";
 import threeDView from "../../components/visualization/threeDView.vue";
 import cameras from "../../components/camera/cameras.vue";
 import { initSocket} from '../../components/socket/socket';
-import { ref } from 'vue';
+import { ref , watch } from 'vue';
 import { dataSetStore } from '../../pinia/dataSet';
 const dataSet = dataSetStore();
 const activeCam = ref(dataSet.activeCam);
+
+watch(()=>dataSet.activeCam,(newVal)=>{
+  dataSet.value = newVal
+},{deep:true})
 
 // 初始化socket连接
 initSocket()
 
 function print(val) {
-  console.log(val)
+  document.getElementById('activeCamImg').style.width= document.getElementById('draggable-container').offsetWidth+'px'
 }
 
 const x = ref(document.documentElement.clientWidth - 408)
@@ -48,8 +52,8 @@ const y = ref(document.documentElement.clientHeight - 620)
           @resize-end="print('resize-end')"
           style="z-index: 9999;border: 1px solid rgba(235, 233, 233, 0.2);"
         >
-          <div class="draggable-container" style="color: #ffffff;">
-            <img :src="activeCam.value" alt="" style="width: 100%;height: auto;">
+          <div class="draggable-container" id="draggable-container" style="color: #ffffff;width: 100%;height: 100%;">
+            <img id="activeCamImg" :src="activeCam.value">
           </div>
         </Vue3DraggableResizable>
 
@@ -94,12 +98,14 @@ const y = ref(document.documentElement.clientHeight - 620)
     .draggable-container{
       width: 100%;
       height: 100%;
+      overflow: hidden;
+      img{
+        width: 400px;
+        height: auto;
+      }
       display: flex;
       align-items: center;
       justify-content: center;
-      img{
-        height: 100%;
-      }
     }
   }
 }

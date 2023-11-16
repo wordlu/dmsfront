@@ -19,7 +19,7 @@ const routes = [
         name: 'sceneLibInfo',
         component: sceneLibInfo
       },{
-        path: 'sceneLibrary/visualization/:dataset/:app_name',
+        path: 'sceneLibrary/visualization/:dataset/:app_name/:starttime/:endtime',
         name: 'visualization',
         component: visualization
       }

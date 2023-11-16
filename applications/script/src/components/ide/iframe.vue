@@ -81,8 +81,24 @@ export default {
             scriptid:this.scriptId,
             // code:this.code
           }).then(res=>{
-            console.log(res.data.url);
-            window.open(res.data.url, '_blank');
+            console.log(res.data.url,'a');
+            let url 
+            let id =  'vscode'
+            if (res.data&&res.data.url) {
+              url = res.data.url
+            }
+
+            
+            var a = document.createElement("a");
+            a.setAttribute("href", url);
+            a.setAttribute("target", "_blank");
+            a.setAttribute("id", id);
+            // 防止反复添加
+            if(!document.getElementById(id)) document.body.appendChild(a);
+            // a.click();
+            // window.open(res.data.url, '_blank');
+
+            window.location.href = url;
             
             // this.$router.push({path:`/project/scriptList/${jsCookie.get('projectId')}` })
           }).finally(()=>{
