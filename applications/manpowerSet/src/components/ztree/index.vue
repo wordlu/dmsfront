@@ -177,12 +177,7 @@ export default {
             });
             
             this.$emit('child-event', res);
-          }).catch(err=>{
-            this.$message({
-              message: '删除用户失败',
-              type: 'warning'
-            });
-          })
+          }).catch(_ => {})
         })
         .catch(_ => {});
         const parent = this.findParentNode(this.trees, this.selectedNode);
