@@ -220,7 +220,7 @@ export default {
           type: 'success'
         });
         this.addDialog= false
-      })
+      }).catch(_ => {})
     },
     editUserhandle(){
         this.$labelApi['addItem']('users',this.addData).then(res=>{
@@ -240,7 +240,7 @@ export default {
           message: "用户同步完成",
           type: 'success'
         })
-      })
+      }).catch(_ => {})
       
       // this.addUserProps.dialogVisible = true
     },
@@ -363,12 +363,7 @@ export default {
                 message: '删除用户成功',
                 type: 'success'
               });
-            }).catch(err=>{
-              this.$message({
-                message: '删除用户失败',
-                type: 'warning'
-              });
-            })
+            }).catch(_ => {})
         })
         .catch(_ => {});
       }
