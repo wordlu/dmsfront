@@ -63,16 +63,26 @@ function changeDegree(degree){
 }
 
 </script>
+<style>
+.el-popper{
+  font-size: 18px!important;
+}
+</style>
 
 <template>
   <div class="flow-icon-script"></div>
   <div></div>
-  <Handle 
-    v-for="(item,index) in info.point"
-    :key="index"
+  <el-tooltip
+  v-for="(item,index) in info.point"
+  :key="index"
+  class="item HandleItem" effect="dark" :content="item.param_field" :placement="item.left?'left':'right'">
+    <Handle 
     :id="`${item.param_field}.${item.left?item['left']:item['right']}`"
     :type="item.left?item['left']:item['right']"
     :style="setHandleStyle(item,info.point)"
     :position="item.left?enums['left']:enums['right']"
     />
+  </el-tooltip>
 </template>
+
+
