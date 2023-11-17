@@ -118,7 +118,8 @@ const createKpi = ref({})
 
 let iconsallData = []
 const getIcons = () => {
-  proxy.$api['findAll']('tags',{project: jsCookie.get('projectId'), category: '行为交互,环境,道路,车辆,trip'}).then(res=>{
+  // project: jsCookie.get('projectId'), 
+  proxy.$api['findAll']('tags',{category: '行为交互,环境,道路,车辆,trip'}).then(res=>{
     iconsallData = res.data
   })
 }

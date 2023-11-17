@@ -94,7 +94,8 @@ export default {
     }
   },
   created(){
-    this.$api['findAll']('tags',{project:this.$route.params.id}).then(res=>{
+    // project:this.$route.params.id
+    this.$api['findAll']('tags',{}).then(res=>{
       this.icons = res.data
     })
   }

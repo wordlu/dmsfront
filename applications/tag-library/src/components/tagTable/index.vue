@@ -97,7 +97,7 @@ export default {
       params:{
         offset:0,
         limit:10,
-        project:this.$route.params.id,
+        // project:this.$route.params.id,
         sort:'-created'
       }
     }
