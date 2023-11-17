@@ -74,7 +74,6 @@ export default {
           clickDataSetName: this.clickDataSetName,
           clickDataSetId: this.clickDataSetId
         })
-        console.log(this.nodeDatasetArray,'this.nodeDatasetArray')
       }
       this.showDataSet = false;
     },
@@ -92,7 +91,6 @@ export default {
           // input_node_datasets: [{'node': this.clickNodeId, 'dataset': this.clickDataSetId}]
           input_node_datasets: input_node_datasets_array
         }
-        console.log(postData,'postData')
         updateFlowExecute(postData).then(res => {
           this.runResult = res.data.attributes || {}
           if (this.runResult.runid) {
@@ -130,6 +128,7 @@ export default {
                 this.$router.push(`/project/projectFlowHistory/${jsCookie.get('flowId')}`)
               }).catch(() => {})
               this.isRuning = false
+              this.updateStatus()
             }else if(data[0].status == 'success'){
               ElMessageBox.confirm('运行成功，请前往历史界面查看具体详情', 'Success', { confirmButtonText: '前往历史记录',cancelButtonText: '取消',type: 'success' }).then(() => {
                 this.$router.push(`/project/projectFlowHistory/${jsCookie.get('flowId')}`)
@@ -138,9 +137,14 @@ export default {
               this.activeRunId = null
               this.dagName = null
               this.execution = ''
+              this.updateStatus()
+              this.pollingNum++;
             }else{
               this.updateStatus()
+              this.pollingNum++;
             }
+          }).catch((err)=>{
+            ElMessageBox.alert(err, '系统错误', { confirmButtonText: 'OK' })
           })
         },3000)
       }
@@ -150,7 +154,11 @@ export default {
         dagname:this.dagName,
         runid:this.activeRunId
       }).then(res=>{
-        this.polling()
+        if(this.isRuning){
+          this.polling()
+        }else{
+          this.pollingNum++;
+        }
       })
     }
   },

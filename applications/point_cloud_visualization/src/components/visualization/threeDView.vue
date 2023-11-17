@@ -1,5 +1,5 @@
 <script setup>
-import { onMounted , ref , computed ,watch , onBeforeUnmount } from 'vue';
+import { onMounted , ref , computed , watch , onBeforeUnmount } from 'vue';
 import * as THREE from 'three';
 import { scene , renderer , setCamera , setControls , renderObjBox , setPointCloud , renderDUTBox } from './lib/initThree';
 import elementResizeDetectorMaker from 'element-resize-detector';

@@ -80,7 +80,7 @@ module.exports = {
         //zhulu.dms
         // target: "http://zhulu.dms.liangdao.ai.10.86.14.200.nip.io",
 
-        target: "http://auto-template-kpi.dms.10.86.14.200.nip.io",
+        target: "http://auto-template-base.dms.10.86.14.200.nip.io",
         changeOrigin: true,
         ws: true,
         pathRewrite:{
