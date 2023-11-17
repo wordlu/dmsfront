@@ -20,6 +20,7 @@ const getScript = () =>{
 const getApplications = () =>{
   proxy.$api['findAll']('applications', { project: jsCookie.get('projectId') }).then(res=>{
     for(let i=0;i<res.data.length;i++){
+      res.data[i].title = res.data[i].name
       outputData.value.push(res.data[i])
     }
   })
@@ -31,6 +32,19 @@ const inputData = ref({
 })
 
 const outputData = ref([])
+
+const searchNodes = () =>{
+  console.log(search.value,scripts.value,'搜索')
+}
+
+const isHidden = (title) =>{
+  if(!search.value){
+    return true
+  }else{
+    return title.includes(search.value)
+  }
+  
+}
 
 getScript()
 getApplications()
@@ -44,20 +58,26 @@ getApplications()
         size="small"
         placeholder="Search nodes"
         :suffix-icon="Search"
+        @change="searchNodes"
       />
     </div>
     <div class="demo-collapse">
       <el-collapse v-model="activeNames" @change="handleChange">
         <el-collapse-item title="输入" name="1">
-          <nodeBox :type="'input'" :text="'input'" :data="inputData" />
+          <nodeBox :type="'input'" :text="inputData.title" :data="inputData" v-if="isHidden(inputData.title)" />
         </el-collapse-item>
         <el-collapse-item title="输出" name="2">  
-          <nodeBox v-for="(item,index) in outputData" :key="index" :type="'output'" :text="item.name" :data="item" />
+          <span v-for="(item,index) in outputData" :key="index">
+            <nodeBox :type="'output'" :text="item.name" :data="item" v-if="isHidden(item.name)" />
+          </span>
+          
           <!-- <nodeBox :type="'output'" :text="'KPI'" />
           <nodeBox :type="'output'" :text="'Scene'" /> -->
         </el-collapse-item>
         <el-collapse-item title="算法" name="3">
-          <nodeBox v-for="(item,index) in scripts" :key="index" :type="'task'" :text="item.title" :data="item" />
+          <span v-for="(item,index) in scripts" :key="index">
+            <nodeBox :type="'task'" :text="item.title" :data="item" v-if="isHidden(item.title)" />
+          </span>
         </el-collapse-item>
       </el-collapse>
     </div>

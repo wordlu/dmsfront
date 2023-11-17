@@ -30,6 +30,7 @@ async function onDrop(event) {
     y: event.clientY - top,
   })
   const nodeInfo = await createNode(nodeType,nodeText,id,position,data,proxy.$api)
+  console.log(nodeInfo,'nodeInfo')
   const newNode = {
     id: getId(nodeInfo),
     type:nodeType,
@@ -37,7 +38,7 @@ async function onDrop(event) {
     data:nodeInfo,
     script:nodeInfo.script,
     point:nodeInfo.point,
-    name:data.name
+    name:data.title
   }
 
   addNodes([newNode])

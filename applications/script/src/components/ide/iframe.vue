@@ -122,6 +122,12 @@ export default {
         this.iframe.contentWindow.postMessage({
           codeValue:this.code
         }, '*');
+      }).catch((err)=>{
+        this.$notify({
+          title: '算法内容获取失败',
+          message: err,
+          type: 'error'
+        });
       })
     },
     exitIde(){

@@ -128,11 +128,17 @@ function getFlowAdapter(){
           const { dataSetName } = getDataSetname(res.data.nodes_info,data[i].id)
           data[i].data.text = dataSetName
         }else{
-          data[i].data.text = data[i].name ? data[i].name + '：点击选择数据集' : '点击选择数据集'
+          const { dataSetName } = getDataSetname(res.data.nodes_info,data[i].id)
+          if(dataSetName){
+            data[i].data.text = dataSetName
+          }else{
+            data[i].data.text = data[i].name ? data[i].name + '：点击选择数据集' : '点击选择数据集'
+          }
         }
       }
       if(data[i].type == 'output'){
         data[i].type = 'outputCustom';
+        data[i].data.text = data[i].name;
       }
       if(data[i].hasOwnProperty('sourcePosition')){
         data[i].sourcePosition = LineType[data[i].sourcePosition];
@@ -155,7 +161,6 @@ function getFlowAdapter(){
           }
           data[i].id = `${data[i].source}-${data[i].target}`;
         }
-
         if(props.isRuning){
           const { color,animated } = setLineStroke(data[i].id,nodes_info.value);
           data[i].animated=animated
@@ -210,6 +215,7 @@ function getDataSetname(info,id){
       }
     }
   }
+  return ''
 }
 
 function setLineStroke(id,info){
@@ -301,6 +307,9 @@ function setLineStroke(id,info){
 
       <!-- 输出节点 -->
       <template #node-outputCustom="{ data , sourcePosition }">
+        <div class="node-text">
+          {{ data.text }}
+        </div>
         <outputNode :sourcePosition="sourcePosition" :data="data"/>
       </template>
       <MiniMap />

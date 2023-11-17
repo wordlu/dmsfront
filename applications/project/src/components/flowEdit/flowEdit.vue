@@ -208,7 +208,7 @@ function panetClick(e){
       <!-- 输入节点 -->
       <template #node-inputCustom="{ data , sourcePosition  }">
         <div class="node-text">
-          {{ data.name }}
+          {{ data.name ? data.name:data.title }}
         </div>
         <inputNode :sourcePosition="sourcePosition" :data="data" />
       </template>
@@ -216,7 +216,7 @@ function panetClick(e){
       <!-- 输出节点 -->
       <template #node-outputCustom="{ data , sourcePosition }">
         <div class="node-text">
-          {{ data.name }}
+          {{ data.name ? data.name:data.title }}
         </div>
         <outputNode :sourcePosition="sourcePosition" :data="data"/>
       </template>

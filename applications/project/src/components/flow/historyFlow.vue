@@ -82,6 +82,7 @@ function getFlowAdapter(){
 
       if(data[i].type == 'output'){
         data[i].type = 'outputCustom'
+        data[i].data.text = data[i].name;
       }
 
       if(data[i].hasOwnProperty('sourcePosition')){
@@ -215,6 +216,9 @@ function getDataSetname(info,id){
       </template>
 
       <template #node-outputCustom="{ data , sourcePosition }">
+        <div class="node-text">
+          {{ data.text }}
+        </div>
         <outputNode :sourcePosition="sourcePosition" :data="data"/>
       </template>
 
