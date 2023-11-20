@@ -9,7 +9,7 @@
 <template>
   <el-breadcrumb class="app-breadcrumb" separator="/">
     <transition-group name="breadcrumb">
-      <el-breadcrumb-item v-for="item in levelList" :key="item.path">
+      <el-breadcrumb-item v-for="(item,index) in levelList" :key="item.path">
         <!-- 标注需要 -->
         <!-- <span v-if="item.meta.title !== '首页' ||item.redirect==='noRedirect'||index==levelList.length-1" class="no-redirect"> -->
 
