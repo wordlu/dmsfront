@@ -71,6 +71,8 @@ export default {
   },
   created(){
     this.getUsers()
+    
+    this.ruleForm.name = this.addGropProps.type?'':this.ruleForm.name
   },
   methods: {
     getUsers(){

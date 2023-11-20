@@ -1,6 +1,6 @@
 import { Post } from "../../api/api";
 import jsCookie from "js-cookie";
-import { ref } from 'vue';
+import { ref , onMounted } from 'vue';
 import { dataSetStore } from '../../pinia/dataSet.js';
 import { DracoPoint , renderODBox , scene , renderObjBox , renderDUTBox } from '../visualization/lib/initThree';
 import * as THREE from 'three'
@@ -38,25 +38,21 @@ let refAllGroup = { //当前帧目标物组合
   list:new Array()
 }
 
-let isData = false
+let isData = false;
 
-// 创建hub
-const createHub = async ()=>{
-  // await Post('/func_pods_hub/',{}).then(res=>{
-    // const time = new Date(new Date().getTime() + 30 * 60 * 1000);
-    // jsCookie.set('pods_hub',res.data.data, { expires: time });
-    // podUrl.value = res.data.data;
-  // })
-}
-
-// 判断是否创建过hub 是：无需重新创建 否：创建hub
-if(!jsCookie.get('pods_hub')){
-  // await createHub()
-  // podUrl.value = 'ws://ca.dms.ld.10.86.14.200.sslip.io/func-visualization/';
-  // podUrl.value = "ws://172.23.199.134:8888/func-visualization/";
-  podUrl.value = 'ws://dms.10.86.14.200.nip.io/func-visualization/';
-}else{
-  podUrl.value = jsCookie.get('pods_hub');
+// 创建 hub
+export const createHub = async ()=>{
+  await Post('/func_pods_hub/',{
+    service_name: "func-visualization",
+    client_name: getQueryString('client_name')
+  }).then(res=>{
+    if(res.data.data.status == "Succeeded"){
+      const time = new Date(new Date().getTime() + 30 * 60 * 1000);
+      jsCookie.set('pods_hub',res.data.data.pod_url, { expires: time });
+      podUrl.value = res.data.data.pod_url;
+      initSocket()
+    }
+  })
 }
 
 // 执行点云压缩命令
@@ -66,6 +62,7 @@ export const pcdencode = ()=>{
 
 // 初始化socket
 export const initSocket = ()=>{
+  podUrl.value = jsCookie.get('pods_hub');
   ws = new WebSocket(`${podUrl.value}check`);
   dataSet = dataSetStore();
 
@@ -85,7 +82,6 @@ export const initSocket = ()=>{
     if(getQueryString('starttime')){
       options.start_ts = parseTimestamp(getQueryString('starttime'))
     }
-    console.log(options,'options')
     ws.send(JSON.stringify(options))
   };
 
@@ -153,17 +149,16 @@ export const initCamSocket = ()=>{
   const cams = dataSet.info.meta_json.cam;
 
   for(let cam in cams){
-    dataSet.activeCamInfo[cam] = null
+    dataSet.activeCamInfo[cam] = null;
   }
 
-  dataSet.activeCam.cam = Object.keys(dataSet.activeCamInfo)[0]
+  dataSet.activeCam.cam = Object.keys(dataSet.activeCamInfo)[0];
 }
 
 //获取视觉数据并渲染
 export const camWsSend = (frame)=>{
   try{
     const cams = dataSet.info.meta_json.cam;
-
     for(let cam in cams){
       camWs.send(JSON.stringify({
         frame_index:frame,
@@ -197,7 +192,7 @@ export const initAllSocket = ()=>{
 
   allWs.onopen = function() {
     // 发送数据集id
-    allWsSend(0)
+    allWsSend(0);
   };
 
   allWs.onclose = function() {
@@ -227,14 +222,14 @@ export const allWsSend = (frame,play)=>{
     }
 
     if(getQueryString('endtime')){
-      options.end_ts = parseTimestamp(getQueryString('endtime')) 
+      options.end_ts = parseTimestamp(getQueryString('endtime'));
     }
 
     if(getQueryString('starttime')){
-      options.start_ts = parseTimestamp(getQueryString('starttime'))
+      options.start_ts = parseTimestamp(getQueryString('starttime'));
     }
 
-    allWs.send(JSON.stringify(options))
+    allWs.send(JSON.stringify(options));
 
     allWs.onmessage = async function(evt) {
       if(typeof evt.data == 'string'){
@@ -263,14 +258,14 @@ export const allWsSend = (frame,play)=>{
             if(i == dataSet.activefame-1){
               odAllGroup.list[i].forEach((item,index)=>{
                 odAllGroup[`allGroup_${i}_${index}`] = new THREE.Group();
-                odAllGroup[`allGroup_${i}_${index}`].add(item.mesh)
-                odAllGroup[`allGroup_${i}_${index}`].add(item.line)
-                group.add(odAllGroup[`allGroup_${i}_${index}`])
+                odAllGroup[`allGroup_${i}_${index}`].add(item.mesh);
+                odAllGroup[`allGroup_${i}_${index}`].add(item.line);
+                group.add(odAllGroup[`allGroup_${i}_${index}`]);
               })
             }else{
               odAllGroup.list[i].forEach((item,index)=>{
-                group.remove(odAllGroup[`allGroup_${i}_${index}`])
-                delete odAllGroup[`allGroup_${i}_${index}`]
+                group.remove(odAllGroup[`allGroup_${i}_${index}`]);
+                delete odAllGroup[`allGroup_${i}_${index}`];
               })
             }
           }

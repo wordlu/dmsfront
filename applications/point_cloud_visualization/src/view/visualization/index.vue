@@ -4,9 +4,10 @@ import topBarVue from "./components/topBar.vue";
 import videoBarVue from "./components/videoBar.vue";
 import threeDView from "../../components/visualization/threeDView.vue";
 import cameras from "../../components/camera/cameras.vue";
-import { initSocket} from '../../components/socket/socket';
+import { initSocket , createHub} from '../../components/socket/socket';
 import { ref , watch } from 'vue';
 import { dataSetStore } from '../../pinia/dataSet';
+import jsCookie from "js-cookie";
 const dataSet = dataSetStore();
 const activeCam = ref(dataSet.activeCam);
 
@@ -14,8 +15,11 @@ watch(()=>dataSet.activeCam,(newVal)=>{
   dataSet.value = newVal
 },{deep:true})
 
-// 初始化socket连接
-initSocket()
+if(!jsCookie.get('pods_hub')){
+  createHub();
+}else{
+  initSocket()
+}
 
 function print(val) {
   document.getElementById('activeCamImg').style.width= document.getElementById('draggable-container').offsetWidth+'px'
