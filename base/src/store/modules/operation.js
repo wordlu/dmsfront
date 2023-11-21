@@ -314,12 +314,12 @@ const actions = {
         Cookies.set('account', data.auth_info.preferred_username, options)
         Cookies.set('Token', 'Bearer '+data.access_token, options) //日报SSO
         Cookies.set('refresh_token', data.refresh_token, options)
-        Cookies.set('systemId', systemId, options)
+        // Cookies.set('systemId', systemId, options)
 
         Cookies.set('account', data.auth_info.preferred_username)
         Cookies.set('Token', 'Bearer '+data.access_token) //日报SSO
         Cookies.set('refresh_token', data.refresh_token)
-        Cookies.set('systemId', systemId)
+        // Cookies.set('projectId', window.server.client_name)
         Cookies.set('roles', currentRoles)
 
 
@@ -360,12 +360,13 @@ const actions = {
         Cookies.set('account', data.auth_info.preferred_username, options)
         Cookies.set('Token', 'Bearer '+data.access_token, options)//日报sso
         Cookies.set('refresh_token', data.refresh_token, options)
-        Cookies.set('systemId', systemId, options)
+        // Cookies.set('systemId', systemId, options)
 
         Cookies.set('account', data.auth_info.preferred_username)
         Cookies.set('Token', 'Bearer '+data.access_token)//日报sso
         Cookies.set('refresh_token', data.refresh_token)
-        Cookies.set('systemId', systemId)
+        // Cookies.set('systemId', systemId)
+        // Cookies.set('projectId', window.server.client_name)
 
         Cookies.set('roles', currentRoles)
 
@@ -508,7 +509,7 @@ const actions = {
         const actionRes = await fetchComponentsAction(data)
         let frontendArray = actionRes.frontend //日报权限列表
         Cookies.set('frontendArray', frontendArray.toString());
-
+        Cookies.set('projectId', window.server.client_name)
         // console.log(frontendArray,'frontendArray');
         if(frontendArray.length<1&&(keycloakInfo.project =='label'||keycloakInfo.client_name =='dailyReport')){
           store.dispatch('operation/logout').then(() => {

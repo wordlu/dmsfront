@@ -41,81 +41,64 @@ service.interceptors.response.use(
     // if the custom code is not 1000, it is judged as an error.
   },
   async(error) => {
-    const res = (error.response || {}).data || {};
-    const message = res.code ? res.message : error.message;
-    if(res.error_code == 400){
-      MessageBox.alert(res.error_message.indexOf("for key 'email'")!=-1?'该账户邮箱存在重复注册，请联系管理员解决':res.error_message, '登录提示', {
-        confirmButtonText: '确定'
-      });
-    }else if(res.error_code == 409){
-      MessageBox.alert(res.errorMessage == "User exists with same username"?'该用户名已存在':res.error_message, '冲突提示', {
-        confirmButtonText: '确定'
-      });
-    }else{
-      const msg = res.errorMessage?res.errorMessage:res.error_message
-      if (msg) {
-        Message.error(msg)
+    let error_response = error.response
+    if (!error_response) {
+      Message({
+        message: error.message,
+        type: 'error'
+      })
+      return Promise.reject(error)
+    }
+    let error_data = error_response.data
+    let error_code = error_response.status
+    if(error_code){
+      if(error_code == 401){
+        store.dispatch('operation/resetToken',Cookies.get('refresh_token')).then(() => {}).catch(error=>{
+          store.dispatch('operation/logout').then(() => {
+            location.reload()
+          })
+          // 退出时调用keycloak 登出接口
+          location.href = keycloakInfo.logout;
+        })
+        location.href = keycloakInfo.logout_redirect_uri;
       }
     }
-
-    if(error == 'Error: Request failed with status code 401'){
-      if(Cookies.get('refresh_token')){
-        if(resetTokenExpire == 0){
-          await store.dispatch('operation/resetToken',Cookies.get('refresh_token')).then((res) => {
-            console.log('重新登录了')
-            location.reload()
-          }).catch(err=>{
-            MessageBox.alert('登录过期请重新登录', '登录过期', {
-              confirmButtonText: '确定',
-              callback: action => {
-                store.dispatch('operation/logout').then(() => {
-                  location.reload()
-                  resetTokenExpire = 0
-                })
-              }
-            });
-          });
-        }else{
-          MessageBox.alert('登录过期请重新登录', '登录过期', {
-            confirmButtonText: '确定',
-            callback: action => {
-              store.dispatch('operation/logout').then(() => {
-                location.reload()
-                resetTokenExpire = 0
-              })
-            }
-          });
-        }
+    console.log('error', error)
+    if (error_data.errors) {
+      if(error_data.errors.length == 1){
+        Message({
+          message: error_data.errors[0].detail,
+          type: 'error'
+        })
       }else{
-        MessageBox.alert('登录过期请重新登录', '登录过期', {
-          confirmButtonText: '确定',
-          callback: action => {
-            store.dispatch('operation/logout').then(() => {
-              location.reload()
-              resetTokenExpire = 0
-            })
-          }
+        // Work with each error from the JSONAPI 'errors' array
+        let errors;
+        for (let i=0;i<error_data.errors.length;i++) {
+          errors += `<div style="color:red;padding:5px"> ${i}. ${error_data.errors[i].detail} </div>`
+        }
+        //Notification
+        Notification({
+          title: 'error',
+          dangerouslyUseHTMLString: true,
+          message: errors,
+          type: 'error'
         });
       }
-      resetTokenExpire++
-    }else if(error == 'Error: Request failed with status code 403'){
-      MessageBox.alert('该账户未分配权限，请联系管理员', '权限分配', {
-        confirmButtonText: '确定',
-        callback: action => {
-          store.dispatch('operation/logout').then(() => {
-            
-            // location.reload()
-            // resetTokenExpire = 0
-          })
-          if(process.env.NODE_ENV !== "development"){
-            // location.href = keycloakInfo.logout
-          }
-        }
-      });
+    } else if(error_data.errorMessage){
+      Message({
+        message: error_data.errorMessage,
+        type: 'error'
+      })
+    } else {
+      // Some other type of error
+      Message({
+        message: `服务器内部错误，请联系相关部门解决\n${error_data}`,
+        type: 'error'
+      })
     }
-    // return handleResponseError(res, message);
-    return Promise.reject(res,message)
+    return Promise.reject(error)
   }
+
 )
 
 export default service
