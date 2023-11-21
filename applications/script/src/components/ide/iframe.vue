@@ -46,7 +46,8 @@ export default {
     return{
       code:null,
       iframe:null,
-      open:false
+      open:false,
+      reGetCode:false
     }
   },
   created(){
@@ -72,38 +73,36 @@ export default {
   methods:{
     createCode(){
       this.$notify({
-              title: '启动中',
-              message: `scriptID：${this.scriptId} 正在启动中请稍后`,
-              type: 'success'
-            });
-            this.open = true
+        title: '启动中',
+        message: `scriptID：${this.scriptId} 正在启动中请稍后`,
+        type: 'success'
+      });
+      this.open = true
       func_create_vscode({
-            scriptid:this.scriptId,
-            // code:this.code
-          }).then(res=>{
-            console.log(res.data.url,'a');
-            let url 
-            let id =  'vscode'
-            if (res.data&&res.data.url) {
-              url = res.data.url
-            }
+          scriptid:this.scriptId,
+          // code:this.code
+        }).then(res=>{
+          let url 
+          let id =  'vscode'
+          if (res.data&&res.data.url) {
+            url = res.data.url
+          }
 
-            
-            var a = document.createElement("a");
-            a.setAttribute("href", url);
-            a.setAttribute("target", "_blank");
-            a.setAttribute("id", id);
-            // 防止反复添加
-            if(!document.getElementById(id)) document.body.appendChild(a);
-            // a.click();
-            // window.open(res.data.url, '_blank');
+          var a = document.createElement("a");
+          a.setAttribute("href", url);
+          a.setAttribute("target", "_blank");
+          a.setAttribute("id", id);
+          // 防止反复添加
+          if(!document.getElementById(id)) document.body.appendChild(a);
+          // a.click();
+          // window.open(res.data.url, '_blank');
 
-            window.location.href = url;
-            
-            // this.$router.push({path:`/project/scriptList/${jsCookie.get('projectId')}` })
-          }).finally(()=>{
-            this.open = false
-          })
+          window.location.href = url;
+          
+          // this.$router.push({path:`/project/scriptList/${jsCookie.get('projectId')}` })
+        }).finally(()=>{
+          this.open = false
+        })
     },
     getScriptCode(event){
       if(event.data.isCode){
@@ -125,6 +124,22 @@ export default {
             this.$router.push({path:`/project/scriptList/${jsCookie.get('projectId')}` })
           })
         });
+      }else{
+        // 接收到ide的消息后再进行代码填充
+        if(!this.reGetCode){
+          console.log('到这了')
+          this.iframe.contentWindow.postMessage({
+            codeEditorParameters:{
+              editorId:'iframeIde',
+              viewHeight:this.$refs.iframeIde.offsetHeight+'px',
+              language:'python',
+              maxLines:500,
+              theme:'monokai'
+            }
+          }, '*');
+          this.getAlgo()
+          this.reGetCode = true
+        }
       }
     },
     getCode(){
