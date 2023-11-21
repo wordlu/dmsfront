@@ -63,8 +63,8 @@
   </div>
 </template>
 <script setup>
-import { getCurrentInstance } from 'vue'
-import { useRouter , useRoute } from 'vue-router'
+import { getCurrentInstance } from 'vue';
+import { useRouter , useRoute } from 'vue-router';
 import { fetchComponentsAction } from '@/api/flow';
 
 const { proxy } = getCurrentInstance()
@@ -107,9 +107,9 @@ async function toProjectInfo(row){
 }
 </script>
 <script>
-import { h, ref } from 'vue'
-import { ElMessageBox, ElSwitch } from 'element-plus'
-import jsonData from '@/assets/pageConfig'
+import { h, ref } from 'vue';
+import { ElMessageBox, ElSwitch } from 'element-plus';
+import jsonData from '@/assets/pageConfig';
 import jsCookie from 'js-cookie';
 import { contactMessageBox } from "@/utils/messageBox"
 export default {
