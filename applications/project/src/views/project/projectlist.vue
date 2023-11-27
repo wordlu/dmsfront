@@ -3,10 +3,10 @@
     <!-- header 信息 -->
     <div class="Home-page-details">
       <b class="welcome">
-        欢迎进入亮道在线数据闭环解决方案平台
+        {{ $t(`projectList['欢迎进入亮道在线数据闭环解决方案平台']`) }}
       </b>
       <span class="welcome-list">
-        {{ jsonData.projectIntroduction }}
+        {{ $t(`projectList['${jsonData.projectIntroduction}']`) }}
       </span>
     </div>
     <!-- 项目列表 -->
@@ -17,7 +17,7 @@
         <div class="list-header">
           <div class="left">
             <svg-icon icon-class="projectList" class="projectListSvg"/>
-            <span class="list-header-title">项目列表</span>
+            <span class="list-header-title">{{ $t(`projectList['项目列表']`) }}</span>
           </div>
           <!-- 操作按钮 -->
           <div class="right">

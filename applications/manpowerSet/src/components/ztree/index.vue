@@ -1,7 +1,7 @@
 <template>
   <div id="group-tree">
     <div class="group-tree-header">
-      用户组
+      {{ $t('overview["用户组"]') }}
       <div>
         <!-- 一级 -->
         <el-button type="success" v-if="!selectedFirstLevel" @click="addFirstLevel" icon="el-icon-plus" size="mini" circle></el-button>
@@ -129,7 +129,7 @@ export default {
     },
     // new
     addFirstLevel() {
-      this.$prompt('请输大组名称', '新增组', {
+      this.$prompt(this.$t('overview["请输大组名称"]'), this.$t('overview["新增组"]'), {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
         inputPattern: /^[^\s]+[\s]*.*$/,
@@ -193,9 +193,9 @@ export default {
       this.addGropProps.row = this.selectedNode
 
       if (this.selectedFirstLevel) {
-        this.$prompt(this.selectedNode.name+'将更名为', '编辑组', {
-        confirmButtonText: '确定',
-        cancelButtonText: '取消',
+        this.$prompt(this.selectedNode.name+'将更名为', this.$t(`overview['编辑组']`), {
+        confirmButtonText: this.$t(`common['确定']`),
+        cancelButtonText: this.$t(`common['取消']`),
         inputPattern: /^[^\s]+[\s]*.*$/,
         inputErrorMessage: '名称不能为空'
       }).then(({ value }) => {

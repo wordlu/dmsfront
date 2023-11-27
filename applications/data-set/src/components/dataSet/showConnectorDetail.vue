@@ -2,42 +2,42 @@
   <div id="addData">
     <el-dialog
       v-dialogDrag
-      title="数据详情"
+      :title="$t(`dataSet['数据详情']`)"
       v-loading="loading"
       :visible.sync="showDetailVisible"
       width="480px"
       :before-close="() => this.$emit('closeShowDetailDialog')">
       <span>
         <el-form :model="activeRow" ref="ruleForm" size="mini" label-width="100px" class="demo-ruleForm">
-          <el-form-item label="数据集名称:" prop="name">
+          <el-form-item :label="$t(`dataSet['数据集名称']`)+':'" prop="name">
             {{ activeRow.name }}
           </el-form-item>
-          <el-form-item label="连接器类型:">
+          <el-form-item :label="$t(`dataSet['连接器类型']`)+':'">
             {{ activeConnectorCategory }}
           </el-form-item>
-          <el-form-item label="连接器名称:" prop="connector">
+          <el-form-item :label="$t(`dataSet['连接器名称']`)+':'" prop="connector">
             {{ formatterConnector(activeRow.connector) }}
           </el-form-item>
-          <el-form-item label="数据位置:" prop="prefix">
+          <el-form-item :label="$t(`dataSet['数据位置']`)+':'" prop="prefix">
             {{ activeRow.prefix }}
           </el-form-item>
-          <el-form-item label="数据类型:" prop="category">
+          <el-form-item :label="$t(`dataSet['数据类型']`)+':'" prop="category">
             {{ activeRow.category }}
           </el-form-item>
-          <el-form-item label="数据大小:" prop="size">
+          <el-form-item :label="$t(`dataSet['数据大小']`)+':'" prop="size">
             -
             <!-- {{ byteToTB(activeRow.size) }} -->
           </el-form-item>
-          <el-form-item label="创建时间:" prop="created">
+          <el-form-item :label="$t(`common['创建时间']`)+':'" prop="created">
             {{formatter(activeRow.created, "yyyy-MM-dd hh:mm:ss")}}
           </el-form-item>
-          <el-form-item label="数据集tag标:" prop="tags">
+          <el-form-item :label="$t(`dataSet['数据集tag标']`)+':'" prop="tags">
             <tags :icons="filterTags(activeRow.tags)" style="width:240px"/>
           </el-form-item>
         </el-form>
       </span>
       <span slot="footer" class="dialog-footer">
-        <el-button size="mini" @click="() => this.$emit('closeShowDetailDialog')">取 消</el-button>
+        <el-button size="mini" @click="() => this.$emit('closeShowDetailDialog')">{{$t(`common['取消']`)}}</el-button>
       </span>
     </el-dialog>
   </div>
@@ -181,7 +181,6 @@ export default {
               }
             }
           }
-          console.log(this.connectorconfigs,'this.connectorconfigs')
           this.activeConnectorCategory = this.connectorconfigs[0].category
           this.loading = false;
         })
@@ -197,7 +196,7 @@ export default {
       return connectors;
     },
     handleClose(){
-      this.$confirm('确认关闭？')
+      this.$confirm(this.$t(`dataSet['确认关闭？']`))
         .then(_ => {
           this.addDataProps.dialogVisible = false
         })

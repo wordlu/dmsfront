@@ -8,13 +8,14 @@ import SvgIcon from '@/components/SvgIcon/index.vue'// svg component
 import ElementPlus from 'element-plus'
 import '@/styles/element.scss'
 import zhCn from 'element-plus/dist/locale/zh-cn.mjs'
+import i18n from './lang';
 
 let instance = null
 let router = null
 function render(props) {
   const { dmsApi, labelCaApi, filter , menuList } = props
   router = routers
-  instance = createApp(App).component('svg-icon', SvgIcon).use(store).use(router).use(ElementPlus, { locale: zhCn })
+  instance = createApp(App).component('svg-icon', SvgIcon).use(i18n).use(store).use(router).use(ElementPlus, { locale: zhCn })
   instance.config.globalProperties.$api = dmsApi
   instance.config.globalProperties.$labelCaApi = labelCaApi
   instance.config.globalProperties.$menuList = menuList

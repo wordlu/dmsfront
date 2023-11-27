@@ -2,7 +2,7 @@
   <div id="addData">
     <el-dialog
       v-dialogDrag
-      title="新增数据集"
+      :title="$t(`dataSet['新增数据集']`)"
       v-loading="loading"
       :visible.sync="addDataProps.dialogVisible"
       width="480px"
@@ -19,15 +19,15 @@
         </div>
 
         <el-form :model="ruleForm" :rules="rules" ref="ruleForm" size="mini" label-width="100px" class="demo-ruleForm">
-          <el-form-item label="数据集名称" prop="name">
+          <el-form-item :label="$t(`dataSet['数据集名称']`)" prop="name">
             <el-input v-model="ruleForm.name"></el-input>
           </el-form-item>
-          <el-form-item label="连接器类型" v-if="activeTab == 1">
+          <el-form-item :label="$t(`dataSet['连接器类型']`)" v-if="activeTab == 1">
             <el-radio-group v-model="activeConnectorCategory" @change="changeActiveConnectorCategory">
               <el-radio v-for="(item,index) in connectorconfigs" :key="index" :label="item.category"></el-radio>
             </el-radio-group>
           </el-form-item>
-          <el-form-item label="连接器名称" prop="connector" v-if="activeTab == 1">
+          <el-form-item :label="$t(`dataSet['连接器名称']`)" prop="connector" v-if="activeTab == 1">
             <el-select v-model="ruleForm.connector" placeholder="请选择连接器名称" @change="changeConnector">
               <span v-for="(item,index) in connectorconfigs" :key="index">
                 <span v-if="item.category == activeConnectorCategory">
@@ -38,8 +38,8 @@
             <el-button type="primary" @click="openAddConnector" icon="el-icon-plus" style="margin-left:10px" size="mini" plain>新增连接器</el-button>
           </el-form-item>
 
-          <el-form-item label="数据资产" prop="dataassetid" v-if="activeTab == 2">
-            <el-select v-model="dataasst" placeholder="请选择数据资产" @change="changeDataasst">
+          <el-form-item :label="$t(`dataSet['数据资产']`)" prop="dataassetid" v-if="activeTab == 2">
+            <el-select v-model="dataasst" :placeholder="$t(`dataSet['请选择数据资产']`)" @change="changeDataasst">
               <el-option 
               v-for="(item,idx) in dataassts" 
               :key="idx" 
@@ -49,11 +49,11 @@
             <!-- <el-button type="primary" @click="openAddConnector" icon="el-icon-plus" style="margin-left:10px" size="mini" plain>新增连接器</el-button> -->
           </el-form-item>
           
-          <el-form-item label="数据位置" prop="prefix" v-if="activeTab == 1">
+          <el-form-item :label="$t(`dataSet['数据位置']`)" prop="prefix" v-if="activeTab == 1">
             <el-input ref="input" v-model="ruleForm.prefix" @focus="getPrefix" @blur="setPrefix"></el-input>
           </el-form-item>
-          <el-form-item label="数据类型" prop="category">
-            <el-select v-model="ruleForm.category" placeholder="请选择数据类型" >
+          <el-form-item :label="$t(`dataSet['数据类型']`)" prop="category">
+            <el-select v-model="ruleForm.category" :placeholder="$t(`dataSet['请选择数据类型']`)" >
               <!-- <el-option label="点云" value="pointCloud"></el-option>
               <el-option label="视频" value="video"></el-option>
               <el-option label="bag" value="bag"></el-option>
@@ -62,15 +62,15 @@
             </el-select>
           </el-form-item>
           <!-- 新增备注 -->
-          <el-form-item label="备注">
+          <el-form-item :label="$t(`dataSet['备注']`)">
             <el-input
               type="textarea"
               :rows="2"
-              placeholder="请填写备注"
+              :placeholder="$t(`dataSet['请填写备注']`)"
               v-model="ruleForm.description">
             </el-input>
           </el-form-item>
-          <el-form-item label="数据集tag标" prop="tags">
+          <el-form-item :label="$t(`dataSet['数据集tag标']`)" prop="tags">
             <tags :icons="search.icons" :hasClear="true" @clearTag="clearTag" style="min-height: 34px;width:100%;padding-bottom:2px;margin-bottom:12px;border-bottom:1px solid #dad5d5"/>
             <div class="tagsFromBtn">
               <filterTags 
@@ -82,11 +82,11 @@
               @setAllTags="setAllTags"
               @reFilter="reFilter"
               @setShowFilterContent="setShowFilterContent" />
-              <el-button type="primary" @click="openAddtags" icon="el-icon-plus" style="margin-left:10px" size="mini" plain>新增标签</el-button>
+              <el-button type="primary" @click="openAddtags" icon="el-icon-plus" style="margin-left:10px" size="mini" plain>{{ $t(`dataSet['新增标签']`) }}</el-button>
             </div>
           </el-form-item>
           <!-- 新增trip相关标签的筛选 -->
-          <el-form-item label="自定义标签" prop="tagsTrip">
+          <el-form-item :label="$t(`dataSet['自定义标签']`)" prop="tagsTrip">
             <tags :icons="searchTrip.icons" :hasClear="true" @clearTag="clearTagTrip" style="min-height: 34px;width:100%;padding-bottom:2px;margin-bottom:12px;border-bottom:1px solid #dad5d5"/>
             <div class="tagsFromBtn">
               <filterTags 
@@ -98,7 +98,7 @@
               @setAllTags="setAllTagsTrip"
               @reFilter="reFilterTrip"
               @setShowFilterContent="setShowFilterContentTrip" />
-              <el-button type="primary" @click="openAddtagsTrip" icon="el-icon-plus" style="margin-left:10px" size="mini" plain>新增自定义标签</el-button>
+              <el-button type="primary" @click="openAddtagsTrip" icon="el-icon-plus" style="margin-left:10px" size="mini" plain>{{$t(`dataSet['新增自定义标签']`)}}</el-button>
             </div>
           </el-form-item>
         </el-form>
@@ -108,8 +108,8 @@
         <addConnector :connectorconfigs="connectorconfigs" @closeConnector="closeConnector" @setAddConnectorInnerVisible="setAddConnectorInnerVisible" :innerVisible="addConnectorInnerVisible" v-if="addConnectorInnerVisible"/>
       </span>
       <span slot="footer" class="dialog-footer">
-        <el-button size="mini" @click="addDataProps.dialogVisible = false">取 消</el-button>
-        <el-button size="mini" type="primary" @click="submitForm('ruleForm')">创 建</el-button>
+        <el-button size="mini" @click="addDataProps.dialogVisible = false">{{$t(`common['取消']`)}}</el-button>
+        <el-button size="mini" type="primary" @click="submitForm('ruleForm')">{{$t(`common['创建']`)}}</el-button>
       </span>
     </el-dialog>
   </div>

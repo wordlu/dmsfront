@@ -5,7 +5,7 @@
         <template #label>
           <span class="custom-tabs-label">
             <img src="/icon/default/kpi/总览.svg" alt="" class="tab-icon">
-            <span>任务进度</span>
+            <span>{{ $t(`overview['任务进度']`) }}</span>
           </span>
         </template>
       </el-tab-pane>
@@ -25,24 +25,24 @@
             v-model="allForm.date"
             type="daterange"
             range-separator="-"
-            start-placeholder="开始日期"
-            end-placeholder="结束日期">
+            :start-placeholder="$t(`common['开始日期']`)"
+            :end-placeholder="$t(`common['结束日期']`)">
           </el-date-picker>
         </el-form-item>
         <el-form-item>
-          <el-select v-model="allForm.group" multiple placeholder="请选择组" @change="changeUserList(true)" clearable>
+          <el-select v-model="allForm.group" multiple :placeholder="$t(`overview['请选择组']`)" @change="changeUserList(true)" clearable>
             <!-- <el-select v-model="allForm.group" multiple placeholder="请选择组"  clearable> -->
             <el-option v-for="group in groupList" :key="group.groupid" :label="group.groupname" :value="group.groupid"></el-option>
           </el-select>
         </el-form-item>
         <el-form-item>
-          <el-select v-model="allForm.user" multiple placeholder="请选择人员" @change="changeGroupList(true)" clearable>
+          <el-select v-model="allForm.user" multiple :placeholder="$t(`overview['请选择人员']`)" @change="changeGroupList(true)" clearable>
             <!-- <el-select v-model="allForm.user" multiple placeholder="请选择人员" clearable> -->
             <el-option v-for="user in userList" :key="user.operator" :label="user.username" :value="user.operator"></el-option>
           </el-select>
         </el-form-item>
         <el-form-item>
-          <el-select v-model="allForm.tags" multiple placeholder="请选择数据集" clearable>
+          <el-select v-model="allForm.tags" multiple :placeholder="$t(`overview['请选择数据集']`)" clearable>
             <el-option v-for="tag in tagsList" :key="tag.id" :label="tag.attributes.name" :value="tag.id"></el-option>
           </el-select>
         </el-form-item>
@@ -56,43 +56,43 @@
         </el-col>
       </el-row>
       <div class="chart-item" ref="chartAreaItem">
-        <insightpage  :allData="allData1" @doubleClickChart="doubleClickChart"/>
+        <insightpage :allData="allData1" @doubleClickChart="doubleClickChart"/>
       </div>
     </div>
     <div v-show="activeName !=='first'">
       <el-form :inline="true" :model="stepForm" class="step-form-inline">
         <el-radio-group v-model="stepForm.typeRadio" style="margin-right: 10px;">
-          <el-radio-button label="chart">按统计图查看</el-radio-button>
-          <el-radio-button label="table">按表格查看</el-radio-button>
+          <el-radio-button label="chart">{{ $t(`overview['按统计图查看']`) }}</el-radio-button>
+          <el-radio-button label="table">{{ $t(`overview['按表格查看']`) }}</el-radio-button>
         </el-radio-group>
         <el-form-item>
           <el-date-picker
             v-model="stepForm.date"
             type="daterange"
             range-separator="-"
-            start-placeholder="开始日期"
-            end-placeholder="结束日期">
-          </el-date-picker>
+            :start-placeholder="$t(`common['开始日期']`)"
+            :end-placeholder="$t(`common['结束日期']`)">
+          </el-date-picker> 
         </el-form-item>
         <el-form-item>
-          <el-select v-model="stepForm.stepValue" placeholder="请选择步骤" @change="getUserList">
+          <el-select v-model="stepForm.stepValue" :placeholder="$t(`overview['请选择步骤']`)" @change="getUserList">
             <el-option v-for="item in currentHierarchies" :key="item.id" :label="item.name" :value="item.name"></el-option>
           </el-select>
         </el-form-item>
         <el-form-item>
-          <el-select v-model="stepForm.group" multiple placeholder="请选择组" @change="changeUserList" clearable>
+          <el-select v-model="stepForm.group" multiple :placeholder="$t(`overview['请选择组']`)" @change="changeUserList" clearable>
             <!-- <el-select v-model="stepForm.group" placeholder="请选择组"  clearable> -->
             <el-option v-for="group in groupList" :key="group.groupid" :label="group.groupname" :value="group.groupid"></el-option>
           </el-select>
         </el-form-item>
         <el-form-item>
-          <el-select v-model="stepForm.user" multiple placeholder="请选择人员" @change="changeGroupList" clearable>
+          <el-select v-model="stepForm.user" multiple :placeholder="$t(`overview['请选择人员']`)" @change="changeGroupList" clearable>
           <!-- <el-select v-model="stepForm.user" placeholder="请选择人员"  clearable> -->
             <el-option v-for="user in userList" :key="user.operator" :label="user.username" :value="user.operator"></el-option>
           </el-select>
         </el-form-item>
         <el-form-item>
-          <el-select v-model="stepForm.tags" multiple placeholder="请选择数据集" clearable>
+          <el-select v-model="stepForm.tags" multiple :placeholder="$t(`overview['请选择数据集']`)" clearable>
             <el-option v-for="tag in tagsList" :key="tag.id" :label="tag.attributes.name" :value="tag.id"></el-option>
           </el-select>
         </el-form-item>
@@ -100,7 +100,7 @@
       <div class="chart-area" v-if="stepForm.typeRadio === 'chart'">
         <div class="task-area">
           <div class="chart-card rate-card" >
-            <div class="card-name">任务通过率</div>
+            <div class="card-name">{{ $t(`overview['任务通过率']`) }}</div>
             <div class="card-value">{{ getTaskCardRate(stepChartData.total_data.task_data, "任务通过率") }}</div>
           </div>
           <div class="chart-card-list">
@@ -113,7 +113,7 @@
         <div class="all-chart">
           <div class="all-chart-item" style="flex-direction: column;">
             <div class="chart-card rate-card" >
-              <div class="card-name">框数正确率</div>
+              <div class="card-name">{{ $t(`overview['框数正确率']`) }}</div>
               <div class="card-value">{{ getTaskCardRate(stepChartData.total_data.label_data, "框数正确率") }}</div>
             </div>
             <div class="chart-card-list">
@@ -186,7 +186,7 @@ export default {
         },
         initHeight: 280,
         initWidth: 0,
-        initTitle: '按项目统计任务进度',
+        initTitle: this.$t(`overview['按项目统计任务进度']`),
         needTitle: true,
       },
       allData2: {

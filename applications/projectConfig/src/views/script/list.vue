@@ -50,8 +50,7 @@
           draggable="true"
           @dragover="allowDrop"
           @dragstart="dragStart($event, index, item)"
-          v-for="(item,index) in groupsItem.groups" :key="item.id"
-        >
+          v-for="(item,index) in groupsItem.groups" :key="item.id">
           <el-tag class="drag-tag" type="warning" effect="dark" color="#ff7700">
             {{ item.name }}
           </el-tag>
@@ -59,26 +58,26 @@
       </div>
     </div>
     <el-dialog
-      title="新增步骤"
+      :title="$t(`overview['新增步骤']`)"
       :visible.sync="dialogVisible"
       width="30%"
       :before-close="handleClose">
       <el-form :model="ruleForm" :rules="rules" size="mini" ref="ruleForm" label-width="100px" class="demo-ruleForm">
-        <el-form-item label="步骤名称" prop="name">
+        <el-form-item :label="$t(`overview['步骤名称']`)" prop="name">
           <el-input v-model="ruleForm.name" ></el-input>
         </el-form-item>
-        <el-form-item label="所属组" prop="resource">
+        <el-form-item :label="$t(`overview['所属组']`)" prop="resource">
           <el-radio-group v-model="ruleForm.resource">
-            <el-radio label="标注"></el-radio>
-            <el-radio label="质检"></el-radio>
-            <el-radio label="验收"></el-radio>
-            <el-radio label="挑选"></el-radio>
+            <el-radio :label="$t(`overview['标注']`)"></el-radio>
+            <el-radio :label="$t(`overview['质检']`)"></el-radio>
+            <el-radio :label="$t(`overview['验收']`)"></el-radio>
+            <el-radio :label="$t(`overview['挑选']`)"></el-radio>
           </el-radio-group>
         </el-form-item>
       </el-form>
       <span slot="footer" class="dialog-footer">
-        <el-button @click="handleClose">取 消</el-button>
-        <el-button type="primary" @click="addGroupSubmit">确 定</el-button>
+        <el-button @click="handleClose">{{$t(`common['取消']`)}}</el-button>
+        <el-button type="primary" @click="addGroupSubmit">{{$t(`common['确认']`)}}</el-button>
       </span>
     </el-dialog>
   </div>
@@ -107,10 +106,10 @@ export default {
       dialogVisible: false,
       rules: {
         name: [
-            { required: true, message: '请输入步骤名称', trigger: 'blur' }
+            { required: true, message: this.$t(`overview['请输入步骤名称']`), trigger: 'blur' }
         ],
         resource: [
-            { required: true, message: '请选择所属组', trigger: 'change' }
+            { required: true, message: this.$t(`overview['请选择所属组']`), trigger: 'change' }
         ],
       },
       ruleForm:{
@@ -133,7 +132,7 @@ export default {
       if (groups.length === 0) {
         this.$message({
             type: 'warning',
-            message: '每个小步骤至少保留一个组!'
+            message: this.$t(`overview['每个小步骤至少保留一个组!']`)
           });
           return;
       }
@@ -144,12 +143,12 @@ export default {
       this.currentTag = data
     },
     delHierarchies(data, step) {
-      this.$confirm('是否确认删除？')
+      this.$confirm(this.$t(`overview['是否确认删除？']`))
       .then(_ => {
         if (step.hierarchies.length === 1) {
           this.$message({
             type: 'warning',
-            message: '请至少保留一个小步骤!'
+            message: this.$t(`overview['请至少保留一个小步骤!']`)
           });
           return;
         }
@@ -197,7 +196,6 @@ export default {
                 }
                 return it
               })
-
               return item
             })
           }
@@ -212,7 +210,7 @@ export default {
       if (groupIds.includes(this.fileMiddleData.id)) {
         this.$message({
           type: 'warning',
-          message: this.fileMiddleData.name+'已经存在'
+          message: this.fileMiddleData.name+this.$t(`overview['已经存在']`)
         });
       } else {
         data.groups.push(this.fileMiddleData)

@@ -6,10 +6,10 @@
         <div class="Grey-Background-box">
           <img src="/icon/default/算法首页小图标.svg" style="width: 40px;height: 40px;" alt="">
         </div>
-        <span>算法</span>
+        <span>{{ $t(`script['算法']`) }}</span>
       </div>
       <div class="btn-add">
-        <el-button @click="contactDialog('add')" type="primary" icon="el-icon-plus">新增算法</el-button>
+        <el-button @click="contactDialog('add')" type="primary" icon="el-icon-plus">{{ $t(`script['新增算法']`) }}</el-button>
         <!-- <el-button type="info" icon="el-icon-plus" @click="clickAdd">新增算法</el-button> -->
       </div>
     </div>
@@ -18,7 +18,7 @@
     <div class="search">
       <div class="search-input">
         <el-input
-          placeholder="搜索算法名称"
+          :placeholder="$t(`script['搜索算法名称']`)"
           prefix-icon="el-icon-search"
           style="height:40px;width:320px"
           clearable

@@ -3,17 +3,17 @@
     <el-dialog
       id="addConnector"
       width="30%"
-      title="新增连接器"
+      :title="$t(`dataSet['新增连接器']`)"
       v-dialogDrag
       :visible.sync="innerVisible"
       :before-close="handleClose"
       append-to-body>
       <div>
         <el-form :model="ruleForm" :rules="rules" ref="ruleForm" size="mini" label-width="100px" class="demo-ruleForm">
-          <el-form-item label="连接器名称" prop="name">
+          <el-form-item :label="$t(`dataSet['连接器名称']`)" prop="name">
             <el-input v-model="ruleForm.name"></el-input>
           </el-form-item>
-          <el-form-item label="标签分类" prop="category">
+          <el-form-item :label="$t(`dataSet['标签分类']`)" prop="category">
             <el-radio-group v-model="ruleForm.category" @change="getCurrentFrom">
               <el-radio v-for="(item,index) in connectorconfigs" :key="index" :label="item.category"></el-radio>
             </el-radio-group>
