@@ -365,7 +365,8 @@ export default {
         "on_working_time": "09:00",
         "off_working_time": "18:00"
       },
-      accuracyData: {}
+      accuracyData: {},
+      hasPermissions:false //拥有权限  允许获取list
     }
   },
   watch:{
@@ -405,6 +406,7 @@ export default {
     this.getChartData()
   },
   created(){
+    // this.getSteps()
   },
   methods: {
     sortByDate(obj1, obj2) {
@@ -556,8 +558,13 @@ export default {
     async getSteps() {
       const baseProjectId = this.$route.params.id
       func_list_label_task({'filter[project]': baseProjectId, 'page[limit]': 1}).then(res=>{
+        this.hasPermissions = true
         this.getTasks(res.data)
+        console.log();
+
+        this.getList(this.activeIndex)
       }).catch(err=>{
+        this.hasPermissions = false
         console.log(err)
       })
     },
@@ -661,9 +668,13 @@ export default {
       return tagsArr;
     },
     getList(task_type){
+      if (!this.hasPermissions) {
+        return
+      }
       const params = {
-        'page[offset]': this.params.offset,
-        'page[limit]': this.params.limit,
+        // 'page[offset]': this.params.offset,
+        // 'page[limit]': this.params.limit,
+        'page[limit]': 9999,
         'filter[project]': this.$route.params.id,
         'filter[current.name]': task_type
       }
@@ -681,6 +692,7 @@ export default {
         params['filter[startdate]'] = new Date(this.searchForm.time[0]).getTime() / 1000
         params['filter[enddate]'] = new Date(this.searchForm.time[1]).getTime() / 1000
       }
+      
       func_list_label_task(params) 
       .then(res=>{
         this.total = res.meta.count
