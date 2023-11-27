@@ -3,10 +3,10 @@
     <!-- header 信息 -->
     <div class="Home-page-details">
       <b class="welcome">
-        欢迎进入亮道在线数据闭环解决方案平台
+        {{ $t(`projectList['欢迎进入亮道在线数据闭环解决方案平台']`) }}
       </b>
       <span class="welcome-list">
-        {{ jsonData.projectIntroduction }}
+        {{ $t(`projectList['${jsonData.projectIntroduction}']`) }}
       </span>
     </div>
     <!-- 项目列表 -->
@@ -17,7 +17,7 @@
         <div class="list-header">
           <div class="left">
             <svg-icon icon-class="projectList" class="projectListSvg"/>
-            <span class="list-header-title">项目列表</span>
+            <span class="list-header-title">{{ $t(`projectList['项目列表']`) }}</span>
           </div>
           <!-- 操作按钮 -->
           <div class="right">
@@ -63,8 +63,8 @@
   </div>
 </template>
 <script setup>
-import { getCurrentInstance } from 'vue';
-import { useRouter , useRoute } from 'vue-router';
+import { getCurrentInstance } from 'vue'
+import { useRouter , useRoute } from 'vue-router'
 import { fetchComponentsAction } from '@/api/flow';
 
 const { proxy } = getCurrentInstance()
@@ -107,9 +107,9 @@ async function toProjectInfo(row){
 }
 </script>
 <script>
-import { h, ref } from 'vue';
-import { ElMessageBox, ElSwitch } from 'element-plus';
-import jsonData from '@/assets/pageConfig';
+import { h, ref } from 'vue'
+import { ElMessageBox, ElSwitch } from 'element-plus'
+import jsonData from '@/assets/pageConfig'
 import jsCookie from 'js-cookie';
 import { contactMessageBox } from "@/utils/messageBox"
 export default {

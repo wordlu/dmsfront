@@ -1,7 +1,7 @@
 <template>
   <div class="params">
     <div class="params-content">
-      <p class="params-title">参数</p>
+      <p class="params-title">{{ $t(`flow['参数']`) }}</p>
       <div class="params-list">
         <!-- 参数列表 -->
         <div class="params-item" v-for="(val, key, index) in params" :key="key">

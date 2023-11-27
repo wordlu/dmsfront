@@ -1,16 +1,16 @@
 <template>
   <div class="addUser">
     <el-dialog
-      :title="addGropProps.type?'编辑二级用户组':'添加二级用户组'"
+      :title="addGropProps.type?$t(`overview['编辑二级用户组']`):$t(`overview['添加二级用户组']`)"
       :visible.sync="addGropProps.dialogVisible"
       width="30%"
       :before-close="handleClose">
       <span>
         <el-form :model="ruleForm" :rules="rules" ref="ruleForm" size="small" label-width="100px" class="demo-ruleForm">
-          <el-form-item label="用户组名称" prop="name">
+          <el-form-item :label="$t(`overview['用户组名称']`)" prop="name">
             <el-input v-model="ruleForm.name"></el-input>
           </el-form-item>
-          <el-form-item label="指定组长" prop="owner">
+          <el-form-item :label="$t(`overview['指定组长']`)" prop="owner">
             <el-select v-model="ruleForm.owner" filterable clearable placeholder="请选择">
               <el-option
                 v-for="item in users"
@@ -20,7 +20,7 @@
               </el-option>
             </el-select>
           </el-form-item>
-          <el-form-item label="指定成员" prop="users" style="width: 100%;">
+          <el-form-item :label="$t(`overview['指定成员']`)" prop="users" style="width: 100%;">
             <el-select v-model="ruleForm.users" multiple filterable clearable placeholder="请选择">
               <el-option
                 v-for="item in users"
@@ -31,8 +31,8 @@
             </el-select>
           </el-form-item>
           <el-form-item>
-            <el-button type="primary" @click="submitForm('ruleForm')" :loading="loading">{{ addGropProps.type?'修改组信息':'立即创建' }}</el-button>
-            <el-button @click="cancel">取 消</el-button>
+            <el-button type="primary" @click="submitForm('ruleForm')" :loading="loading">{{ addGropProps.type?$t(`overview['修改组信息']`):$t(`overview['立即创建']`) }}</el-button>
+            <el-button @click="cancel">{{ $t(`common['取消']`) }}</el-button>
           </el-form-item>
         </el-form>
       </span>
@@ -160,9 +160,6 @@ export default {
               this.addGropProps.dialogVisible = false
             })
           }
-
-          
-          
         } else {
           console.log('error submit!!');
           return false;
