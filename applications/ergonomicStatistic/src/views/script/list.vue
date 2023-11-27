@@ -230,32 +230,7 @@ export default {
     this.chartItemWidth = this.$refs.chartAreaItem.offsetWidth - 24 * 4
     this.allData1.initWidth = this.chartItemWidth
     this.allData2.initWidth = this.chartItemWidth
-    this.allData2.data = [
-        {
-            "x": "物体车切出",
-            "y1": 800,
-        },
-        {
-            "x": "物体车切入1",
-            "y1": 800,
-        },
-        {
-            "x": "物体车切入2",
-            "y1": 800,
-        },
-        {
-            "x": "物体车切入3",
-            "y1": 800,
-        },
-        {
-            "x": "物体车切入4",
-            "y1": 800,
-        },
-        {
-            "x": "物体车切入5",
-            "y1": 800,
-        },
-    ]
+    this.allData2.data = []
     this.getChartData()
   },
   methods:{

@@ -32,7 +32,7 @@
           <el-form-item label="项目经理" prop="manager">
             <el-select v-model="ruleForm.manager" placeholder="请选择项目经理">
               <!-- .filter((item) => item.account) -->
-              <el-option v-for="(item,index) in managers" :key="index" :label="item.account" :value="item.account"></el-option>
+              <el-option v-for="(item,index) in managers.filter((item) => (item.account!=='shujuan.chu'&&item.account!=='qun.wang'))" :key="index" :label="item.account" :value="item.account"></el-option>
             </el-select>
           </el-form-item>
           <el-form-item label="项目类型" prop="projecttype">

@@ -20,18 +20,27 @@ html,body{
   overflow: auto;
 }
 
+/* 初始状态 */
+::-webkit-scrollbar-thumb {
+  background: #99a9bf;
+  border-radius: 20px;
+}
+
+/* 鼠标悬浮状态 */
+::-webkit-scrollbar-thumb:hover {
+  background: #b9bf99; /* 或者设置为其他颜色或透明，以保持滚动条不变大 */
+  width: 12px;
+  height: 12px;
+}
+
+/* 其他样式 */
 ::-webkit-scrollbar-track-piece {
   background: #d3dce6;
 }
 
 ::-webkit-scrollbar {
-  width: 2px;
-  height: 2px;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #99a9bf;
-  border-radius: 20px;
+  width: 8px;
+  height: 8px;
 }
 
 .el-dialog__body{
