@@ -2,7 +2,7 @@
   <div class="script_table">
     <!-- task -->
     <div class="addUser" >
-      <el-button style="background-color: rgba(255, 121, 0, 1);color: aliceblue;" @click="addUser" icon="el-icon-plus" size="small">同步用户</el-button>
+      <el-button style="background-color: rgba(255, 121, 0, 1);color: aliceblue;" @click="addUser" icon="el-icon-plus" size="small">{{ $t('overview["同步用户"]') }}</el-button>
     </div>
     <!-- 列表 -->
     <el-table 
@@ -53,9 +53,9 @@
               <el-button type="text" size="small" icon="el-icon-more"></el-button>
             </span>
             <el-dropdown-menu slot="dropdown">
-              <!-- <el-dropdown-item  command="changePwd" icon="el-icon-more">修改密码</el-dropdown-item> -->
-              <!-- <el-dropdown-item  command="edit" icon="el-icon-more">编辑</el-dropdown-item> -->
-              <el-dropdown-item  command="del" icon="el-icon-more">删除</el-dropdown-item>
+              <!-- <el-dropdown-item command="changePwd" icon="el-icon-more">修改密码</el-dropdown-item> -->
+              <!-- <el-dropdown-item command="edit" icon="el-icon-more">编辑</el-dropdown-item> -->
+              <el-dropdown-item  command="del" icon="el-icon-more">{{ $t('common[删除]') }}</el-dropdown-item>
             </el-dropdown-menu>
           </el-dropdown>
         </template>
@@ -355,12 +355,12 @@ export default {
         this.editDataGroups = [...JSON.parse(JSON.stringify(row.relationships.groups?.data?row.relationships.groups?.data:[])).map(item => item.id)]
         this.editDataGroupsUserId = row.id
       }else if(command == 'del'){
-        this.$confirm('此操作将会永久删除用户信息，是否删除？')
+        this.$confirm(this.$t(`overview['此操作将会永久删除用户信息，是否删除？']`))
         .then(_ => {
           deleteUser(row.id).then(res=>{
               this.getList()
               this.$message({
-                message: '删除用户成功',
+                message: this.$t(`overview['删除用户成功']`),
                 type: 'success'
               });
             }).catch(_ => {})

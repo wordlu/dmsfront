@@ -8,7 +8,7 @@
       <div class="search">
         <div class="search-input">
           <el-input style="width: 200px;"
-            placeholder="搜索用户名称"
+            :placeholder="$t(`overview['搜索用户名称']`)"
             prefix-icon="el-icon-search"
             clearable
             size="small"
@@ -17,7 +17,7 @@
         </div>
         <div class="search-input">
           <el-input style="width: 200px;"
-            placeholder="搜索公司名称"
+            :placeholder=" $t(`overview['搜索公司名称']`)"
             prefix-icon="el-icon-search"
             clearable
             size="small"
@@ -26,7 +26,7 @@
           <div class="vertical"></div>
         </div>
         <div class="search-input">
-          <el-select v-model="search.groups" @clear="clearUserGroup" clearable filterable size="small" placeholder="搜索用户组" @change="handleSelectChange">
+          <el-select v-model="search.groups" @clear="clearUserGroup" clearable filterable size="small" :placeholder="$t(`overview['搜索用户组']`)" @change="handleSelectChange">
             <el-option
               v-for="item in treesOptions"
               :key="item.id"
