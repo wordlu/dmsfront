@@ -32,9 +32,9 @@
             </span>
             <el-dropdown-menu slot="dropdown">
               <el-dropdown-item command="detail" icon="el-icon-more">算法详情</el-dropdown-item>
-              <el-dropdown-item command="编辑" icon="el-icon-more">算法编辑</el-dropdown-item>
-              <el-dropdown-item command="编写" icon="el-icon-more">编写算法</el-dropdown-item>
-              <el-dropdown-item command="删除" icon="el-icon-more">删除</el-dropdown-item>
+              <el-dropdown-item command="编辑" icon="el-icon-more" v-if="customflow">算法编辑</el-dropdown-item>
+              <el-dropdown-item command="编写" icon="el-icon-more" v-if="customflow">编写算法</el-dropdown-item>
+              <el-dropdown-item command="删除" icon="el-icon-more" v-if="customflow">删除</el-dropdown-item>
             </el-dropdown-menu>
           </el-dropdown>
         </template>
@@ -57,6 +57,7 @@
 <script>
 import tags from '@/components/tags/tags.vue'
 import { func_custom_script } from '@/api/script'
+import jsCookie from 'js-cookie'
 
 export default {
   components:{
@@ -78,7 +79,8 @@ export default {
         project:this.$route.params.id,
         sort:'-created',
         "filter[created][min]":'2000-01-01 00:00:00'
-      }
+      },
+      customflow:false
     }
   },
   watch:{
@@ -105,6 +107,7 @@ export default {
     }
   },
   created(){
+    this.customflow = jsCookie.get('customflow') === 'true'?true:false
     this.getList()
   },
   methods: {
