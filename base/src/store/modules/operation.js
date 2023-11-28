@@ -683,17 +683,17 @@ const actions = {
           )
         }
         // 特殊项目：标注主项目
-        else if (window.server.project === 'label') {
-          accessRoutes.push(
-            {
-              path: '/',
-              component: layout,
-              redirect: '/project/taskManage',
-              hidden:true,
-              name:'Dashboard'
-            }
-          )
-        }
+        // else if (window.server.project === 'label') {
+        //   accessRoutes.push(
+        //     {
+        //       path: '/',
+        //       component: layout,
+        //       redirect: '/project/taskManage',
+        //       hidden:true,
+        //       name:'Dashboard'
+        //     }
+        //   )
+        // }
         // 登录space项目，直接跳转详情页
         else if (window.server.category === 'workspace') {
           accessRoutes.push(
