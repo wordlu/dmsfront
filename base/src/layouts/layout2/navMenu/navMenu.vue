@@ -36,9 +36,15 @@ export default {
     setPath(item){
       console.log(this.defaultActive,'this.defaultActive')
     },
+    duplicateRemovalSort(oldArr,key){
+      oldArr.sort((a,b)=>{
+        return a['meta'][key]-b['meta'][key];
+      })
+      return oldArr;
+    },
     getAllMenu() {
       const frontendArray = Cookies.get('frontendArray').split(',')
-      // this.subMenu = this.menuList.map(it => it.children).flat()
+      this.menuList = this.duplicateRemovalSort(this.menuList,'index')
       this.subMenu = this.menuList.filter(it => frontendArray.includes(it.meta.policy)).map(it => it.children).flat()
     },
     handleOpen(key, keyPath) {

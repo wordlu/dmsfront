@@ -616,7 +616,8 @@ const actions = {
                   title: menu[i].menu_code,
                   icon: menu[i].menu_code,
                   cat: menu[i].cat,
-                  policy: menu[i].menu_policy
+                  policy: menu[i].menu_policy,
+                  index:menu[i].index
                 },
                 name:menu[i].menu_code,
                 children:setPage(menu[i].page,menu[i].menu_code,menu[i].cat)
@@ -636,7 +637,7 @@ const actions = {
             delete tmp.children[i].component;
           }
           if(tmp.meta.cat == 'menu'){
-
+            console.log(tmp,'tmp')
             state.menuList.push(tmp)
           }
           accessRoutes.push(tmp)

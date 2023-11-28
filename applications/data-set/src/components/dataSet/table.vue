@@ -177,7 +177,7 @@ export default {
           app_name:'dataset'
         }})
       }else if(command == '删除'){  
-        this.$confirm('确认删除？')
+        this.$confirm(this.$t(`common['确认删除？']`))
         .then(_ => {
           this.$api['removeitem']('datasets',this.activeRow.id).then(res=>{
             this.getList()
