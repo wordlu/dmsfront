@@ -31,10 +31,10 @@
               <el-button type="text" size="small" icon="el-icon-more"></el-button>
             </span>
             <el-dropdown-menu slot="dropdown">
-              <el-dropdown-item command="detail" icon="el-icon-more">算法详情</el-dropdown-item>
-              <el-dropdown-item command="编辑" icon="el-icon-more">算法编辑</el-dropdown-item>
-              <el-dropdown-item command="编写" icon="el-icon-more">编写算法</el-dropdown-item>
-              <el-dropdown-item command="删除" icon="el-icon-more">删除</el-dropdown-item>
+              <el-dropdown-item command="detail" icon="el-icon-more">{{ $t(`script['算法详情']`) }}</el-dropdown-item>
+              <el-dropdown-item command="编辑" icon="el-icon-more">{{ $t(`script['算法编辑']`) }}</el-dropdown-item>
+              <el-dropdown-item command="编写" icon="el-icon-more">{{ $t(`script['编写算法']`) }}</el-dropdown-item>
+              <el-dropdown-item command="删除" icon="el-icon-more">{{ $t(`script['删除']`) }}</el-dropdown-item>
             </el-dropdown-menu>
           </el-dropdown>
         </template>
@@ -165,7 +165,7 @@ export default {
         this.getList()
         this.$message({
           type: 'success',
-          message: '删除成功!'
+          message: this.$t(`common['删除成功']`)+'!'
         });
       })
     },
@@ -197,16 +197,16 @@ export default {
       if (command === 'detail') {
         this.$router.push({path:`/project/scriptInfo/${row.id}`, query: {projectId: this.$route.params.id} });
       } else if(command == '删除'){
-        this.$confirm('此操作将永久删除该算法, 是否继续?', '提示', {
-          confirmButtonText: '确定',
-          cancelButtonText: '取消',
+        this.$confirm(this.$t(`script['此操作将永久删除该算法, 是否继续?']`), this.$t(`common['系统提示']`), {
+          confirmButtonText: this.$t(`common['确定']`),
+          cancelButtonText: this.$t(`common['取消']`),
           type: 'warning'
         }).then(() => {
           this.deleteScript(row)
         }).catch(() => {
           this.$message({
             type: 'info',
-            message: '已取消删除'
+            message:this.$t(`common['已取消删除']`)
           });
         });
       }else if(command == '编辑'){

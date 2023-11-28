@@ -14,7 +14,7 @@
             :key="index" 
             :class="`tabs-item ${activeTab==item.id?'tabs-item-active':''} ${item.id>1?'borderNone':''}`"
             @click="setTab(item)">
-            {{item.label}}
+            {{ $t(`dataSet['${item.label}']`) }}
           </div>
         </div>
 
@@ -35,7 +35,7 @@
                 </span>
               </span>
             </el-select>
-            <el-button type="primary" @click="openAddConnector" icon="el-icon-plus" style="margin-left:10px" size="mini" plain>新增连接器</el-button>
+            <el-button type="primary" @click="openAddConnector" icon="el-icon-plus" style="margin-left:10px" size="mini" plain>{{ $t(`dataSet['新增连接器']`) }}</el-button>
           </el-form-item>
 
           <el-form-item :label="$t(`dataSet['数据资产']`)" prop="dataassetid" v-if="activeTab == 2">
@@ -75,7 +75,7 @@
             <div class="tagsFromBtn">
               <filterTags 
               :showFilterContent="showFilterContent" 
-              :oneClearTag="oneClearTag" 
+              :oneClearTag="oneClearTag"
               :icons="search.icons"
               :reAllTags="reAllTags"
               :categoryStr="'行为交互,环境,道路,车辆'"
@@ -136,10 +136,10 @@ export default {
   data() {
     var validatePrefix = (rule, value, callback) => {
       if (value === '') {
-        callback(new Error('请选择数据地址'));
+        callback(new Error(this.$t(`dataSet['请选择数据地址']`)));
       }
       if (this.connectorObj.connecttype=='本地' && value === this.connectorObj.params.path) {
-        callback(new Error('请选择基于连接器的数据地址'));
+        callback(new Error(this.$t(`dataSet['请选择基于连接器的数据地址']`)));
       } else {
         callback();
       }
