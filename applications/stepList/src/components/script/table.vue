@@ -57,7 +57,7 @@
         :data="tableData"
         stripe
         @cell-click="bagCellClick"
-        style="width: 100%;height: calc(100vh - 240px);overflow: auto;">
+        style="width: 100%;height: calc(100vh - 340px);overflow: auto;">
         <!-- 任务ID -->
         <!-- <el-table-column
           prop="id"
@@ -672,9 +672,9 @@ export default {
         return
       }
       const params = {
-        // 'page[offset]': this.params.offset,
-        // 'page[limit]': this.params.limit,
-        'page[limit]': 9999,
+        'page[offset]': this.params.offset,
+        'page[limit]': this.params.limit,
+        // 'page[limit]': 9999,
         'filter[project]': this.$route.params.id,
         'filter[current.name]': task_type
       }
