@@ -403,7 +403,7 @@ export default {
     // 步骤
     this.getSteps()
     //图表
-    this.getChartData()
+    // this.getChartData()
   },
   created(){
     // this.getSteps()
@@ -560,8 +560,6 @@ export default {
       func_list_label_task({'filter[project]': baseProjectId, 'page[limit]': 1}).then(res=>{
         this.hasPermissions = true
         this.getTasks(res.data)
-        console.log();
-
         this.getList(this.activeIndex)
       }).catch(err=>{
         this.hasPermissions = false
@@ -574,7 +572,6 @@ export default {
         // 跳到图表步骤
         this.activeIndex = this.chartStepName
         this.getChartData()
-
       } else {
         this.activeIndex = this.subSteps[0].assignment_name
         if (this.activeIndex) {
