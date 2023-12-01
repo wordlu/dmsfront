@@ -5,33 +5,32 @@
     <el-dialog
       id="addTags"
       width="30%"
-      title="新增标签"
+      :title="$t(`common['新增标签']`)"
       v-model="innerVisible"
-      
       :before-close="handleClose"
       append-to-body>
       <div>
         <el-form :model="ruleForm" :rules="rules" ref="ruleForm" size="mini" label-width="100px" class="demo-ruleForm">
-          <el-form-item label="标签名称" prop="name">
+          <el-form-item :label="$t(`common['标签名称']`)" prop="name">
             <el-input v-model="ruleForm.name"></el-input>
           </el-form-item>
-          <el-form-item label="标签分类" prop="category">
-            <el-select v-model="ruleForm.category" placeholder="请选择标签分类" @change="getIcons()">
+          <el-form-item :label="$t(`common['标签分类']`)" prop="category">
+            <el-select v-model="ruleForm.category" :placeholder="$t(`common['请选择标签分类']`)" @change="getIcons()">
               <el-option label="trip" value="trip"></el-option>
-              <el-option label="项目" value="项目"></el-option>
-              <el-option label="批次" value="批次"></el-option>
-              <el-option label="自定义" value="自定义"></el-option>
+              <el-option :label="$t(`common['项目']`)" value="项目"></el-option>
+              <el-option :label="$t(`common['批次']`)" value="批次"></el-option>
+              <el-option :label="$t(`common['自定义']`)" value="自定义"></el-option>
             </el-select>
           </el-form-item>
-          <el-form-item label="tag标签样式" prop="pattern">
+          <el-form-item :label="$t(`common['tag标签样式']`)" prop="pattern">
             <tags :icons="tripIcons" style="min-height: 34px;width:100%;padding-bottom:2px;margin-bottom:12px;border-bottom:1px solid #dad5d5"/>
           </el-form-item>
-          <el-form-item label="备注" prop="notes">
+          <el-form-item :label="$t(`common['备注']`)" prop="notes">
             <el-input type="textarea" v-model="ruleForm.notes"></el-input>
           </el-form-item>
           <el-form-item>
-            <el-button type="primary" @click="submitForm('ruleForm')">立即创建</el-button>
-            <el-button @click="resetForm('ruleForm')">重置</el-button>
+            <el-button type="primary" @click="submitForm('ruleForm')"> {{ $t(`common['立即创建']`) }} </el-button>
+            <el-button @click="resetForm('ruleForm')">{{ $t(`common['重置']`) }}</el-button>
           </el-form-item>
         </el-form>
       </div>
@@ -43,6 +42,7 @@
 <script  setup>
 import { ref } from 'vue'
 import { ElMessageBox } from 'element-plus'
+import i18n from '@/lang';
 
 const dialogVisible = ref(false)
 
@@ -56,8 +56,6 @@ const handleClose = (done) => {
     })
 }
 </script>
-
-
 
 <script>
 
@@ -82,17 +80,17 @@ export default {
       },
       rules: {
         name: [
-          { required: true, message: '请输入标签名称', trigger: 'blur' },
+          { required: true, message: i18n.global.t(`common['请输入标签名称']`), trigger: 'blur' },
           // { min: 1, max: 12, message: "名称长度在1到12个字符", trigger: "change" }
         ],
         category: [
-          { required: true, message: '请选择标签分类', trigger: 'change' }
+          { required: true, message: i18n.global.t(`common['请选择标签分类']`), trigger: 'change' }
         ],
         // pattern: [
         //   { required: true, message: '请选择标签样式' }
         // ],
         notes: [
-          { required: true, message: '请填写备注', trigger: 'blur' }
+          { required: true, message: i18n.global.t(`common['请填写备注']`), trigger: 'blur' }
         ]
       },
       tripIcons: []
@@ -106,7 +104,7 @@ export default {
            this.$api['addItem']('tags',this.ruleForm).then(res=>{
             this.$emit('setAddTagsInnerVisible')
             this.$message({
-              message: `标签 ${this.ruleForm.name} 创建成功`,
+              message: `${i18n.global.t(`common['标签']`)} ${this.ruleForm.name} ${i18n.global.t(`common['创建成功']`)}`,
               type: 'success'
             });
            })
@@ -120,7 +118,7 @@ export default {
       this.$refs[formName].resetFields();
     },
     handleClose(done) {
-      this.$confirm('确认关闭？')
+      this.$confirm(i18n.global.t(`common['确认关闭']`)+'？')
         .then(_ => {
           this.$emit('setAddTagsInnerVisible')
         })

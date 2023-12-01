@@ -2,49 +2,49 @@
   <div id="addTags">
     <el-dialog
       width="30%"
-      title="新增标签"
+      :title="$t(`common['新增标签']`)"
       v-dialogDrag
       :visible.sync="innerVisible"
       :before-close="handleClose"
       append-to-body>
       <div>
         <el-form :model="ruleForm" :rules="rules" ref="ruleForm" size="mini" label-width="100px" class="demo-ruleForm">
-          <el-form-item label="标签名称" prop="name">
+          <el-form-item :label="$t(`common['标签名称']`)" prop="name">
             <el-input v-model="ruleForm.name"></el-input>
           </el-form-item>
-          <el-form-item label="标签分类" prop="env">
-            <el-select v-model="ruleForm.env" placeholder="请选择标签分类">
-              <el-option label="环境类" value="环境类"></el-option>
-              <el-option label="路况类" value="路况类"></el-option>
-              <el-option label="交互类" value="交互类"></el-option>
-              <el-option label="自车类" value="自车类"></el-option>
+          <el-form-item :label="$t(`common['标签分类']`)" prop="env">
+            <el-select v-model="ruleForm.env" :placeholder="$t(`common['请选择标签分类']`)">
+              <el-option :label="$t(`common['环境类']`)" value="环境类"></el-option>
+              <el-option :label="$t(`common['路况类']`)" value="路况类"></el-option>
+              <el-option :label="$t(`common['交互类']`)" value="交互类"></el-option>
+              <el-option :label="$t(`common['自车类']`)" value="自车类"></el-option>
               <el-option label="trip" value="trip"></el-option>
-              <el-option label="算法" value="算法"></el-option>
+              <el-option :label="$t(`common['算法']`)" value="算法"></el-option>
             </el-select>
           </el-form-item>
-          <el-form-item label="标签颜色">
+          <el-form-item :label="$t(`common['标签颜色']`)">
             <el-color-picker
               v-model="ruleForm.color"
               show-alpha
               :predefine="predefineColors">
             </el-color-picker>
           </el-form-item>
-          <el-form-item label="标签样式" prop="pattern">
-            <el-select v-model="ruleForm.pattern" placeholder="请选择标签分类">
-              <el-option label="样式1" value="样式1"></el-option>
-              <el-option label="样式2" value="样式2"></el-option>
-              <el-option label="样式3" value="样式3"></el-option>
-              <el-option label="样式4" value="样式4"></el-option>
-              <el-option label="样式5" value="样式5"></el-option>
-              <el-option label="样式6" value="样式6"></el-option>
+          <el-form-item :label="$t(`common['标签样式']`)" prop="pattern">
+            <el-select v-model="ruleForm.pattern" :placeholder="$t(`common['请选择标签分类']`)">
+              <el-option :label="$t(`common['样式']`)+'1'" value="样式1"></el-option>
+              <el-option :label="$t(`common['样式']`)+'2'" value="样式2"></el-option>
+              <el-option :label="$t(`common['样式']`)+'3'" value="样式3"></el-option>
+              <el-option :label="$t(`common['样式']`)+'4'" value="样式4"></el-option>
+              <el-option :label="$t(`common['样式']`)+'5'" value="样式5"></el-option>
+              <el-option :label="$t(`common['样式']`)+'6'" value="样式6"></el-option>
             </el-select>
           </el-form-item>
-          <el-form-item label="备注" prop="notes">
+          <el-form-item :label="$t(`common['备注']`)" prop="notes">
             <el-input type="textarea" v-model="ruleForm.notes"></el-input>
           </el-form-item>
           <el-form-item>
-            <el-button type="primary" @click="submitForm('ruleForm')">立即创建</el-button>
-            <el-button @click="resetForm('ruleForm')">重置</el-button>
+            <el-button type="primary" @click="submitForm('ruleForm')">{{$t(`common['立即创建']`)}}</el-button>
+            <el-button @click="resetForm('ruleForm')">{{$t(`common['重置']`)}}</el-button>
           </el-form-item>
         </el-form>
       </div>
@@ -69,16 +69,16 @@ export default {
       },
       rules: {
         name: [
-          { required: true, message: '请输入标签名称', trigger: 'blur' }
+          { required: true, message: this.$t(`common['请输入标签名称']`), trigger: 'blur' }
         ],
         env: [
-          { required: true, message: '请选择标签分类', trigger: 'change' }
+          { required: true, message: this.$t(`common['请选择标签分类']`), trigger: 'change' }
         ],
         pattern: [
-          { required: true, message: '请选择标签样式', trigger: 'change' }
+          { required: true, message: this.$t(`common['请选择标签样式']`), trigger: 'change' }
         ],
         notes: [
-          { required: true, message: '请填写备注', trigger: 'blur' }
+          { required: true, message: this.$t(`common['请填写备注']`), trigger: 'blur' }
         ]
       },
       color: 'rgba(255, 69, 0, 0.68)',
@@ -107,7 +107,7 @@ export default {
            this.$api['addItem']('tags',this.ruleForm).then(res=>{
             this.$emit('setAddTagsInnerVisible')
             this.$message({
-              message: `标签 ${this.ruleForm.name} 创建成功`,
+              message: `${this.$t(`common['标签']`)} ${this.ruleForm.name} ${this.$t(`common['创建成功']`)}`,
               type: 'success'
             });
            })
@@ -121,7 +121,7 @@ export default {
       this.$refs[formName].resetFields();
     },
     handleClose(done) {
-      this.$confirm('确认关闭？')
+      this.$confirm(this.$t(`common['确认关闭']`)+'？')
         .then(_ => {
           this.$emit('setAddTagsInnerVisible')
         })

@@ -6,17 +6,17 @@
         <div class="Grey-Background-box">
           <img src="/icon/default/连接器.svg" style="width: 40px;height: 40px;" alt="">
         </div>
-        <span>连接器</span>
+        <span>{{ $t(`connector['连接器']`) }}</span>
       </div>
       <div class="btn-add">
-        <el-button type="primary" @click="openAddDataDom" icon="el-icon-plus">新增连接器</el-button>
+        <el-button type="primary" @click="openAddDataDom" icon="el-icon-plus">{{ $t(`connector['新增连接器']`) }}</el-button>
       </div>
     </div>
     <!-- 筛选 -->
     <div class="search">
       <div class="search-input">
         <el-input
-          placeholder="搜索连接器名称"
+          :placeholder="$t(`connector['搜索连接器名称']`)"
           prefix-icon="el-icon-search"
           style="height:40px;width:320px"
           clearable

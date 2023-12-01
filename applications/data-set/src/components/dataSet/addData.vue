@@ -109,7 +109,7 @@
       </span>
       <span slot="footer" class="dialog-footer">
         <el-button size="mini" @click="addDataProps.dialogVisible = false">{{$t(`common['取消']`)}}</el-button>
-        <el-button size="mini" type="primary" @click="submitForm('ruleForm')">{{$t(`common['创建']`)}}</el-button>
+        <el-button size="mini" type="primary" @click="submitForm('ruleForm')">{{$t(`common['立即创建']`)}}</el-button>
       </span>
     </el-dialog>
   </div>
@@ -124,7 +124,6 @@ import addConnector from './addConnector.vue';
 import fileManager from '@/components/fileManager/fileManager.vue';
 import { contactMessageBox } from "@/utils/messageBox";
 import { func_reg_dataset , func_reg_dataset_post } from '@/api/dataset'
-
 
 export default {
   components:{
@@ -450,7 +449,10 @@ export default {
       }
     },
     handleClose(){
-      this.$confirm('确认关闭？')
+      this.$confirm(this.$t(`common['确认关闭']`),'',{
+        confirmButtonText:this.$t(`common['确认']`),
+        cancelButtonText:this.$t(`common['取消']`),
+      })
         .then(_ => {
           this.addDataProps.dialogVisible = false
         })
@@ -468,7 +470,7 @@ export default {
             this.ruleForm.tags = this.ruleForm.tags.concat(this.ruleForm.tagsTrip)  // 把trip相关标签与环境标签合并
             this.$api['addItem']('datasets',this.ruleForm).then(res=>{
               this.$message({
-                message: `名为 ${this.ruleForm.name} 的数据创建成功`,
+                message: `${this.ruleForm.name} ${this.$t(`common['创建成功']`)}`,
                 type: 'success'
               });
 
@@ -486,7 +488,7 @@ export default {
             }
             func_reg_dataset_post(params).then(res=>{
               this.$message({
-                message: `名为 ${this.ruleForm.name} 的数据注册成功`,
+                message: `${this.ruleForm.name} ${this.$t(`common['创建成功']`)}`,
                 type: 'success'
               });
 

@@ -137,7 +137,10 @@ export default {
       this.$refs[formName].resetFields();
     },
     handleClose(done) {
-      this.$confirm(this.$t(`common['确认关闭？']`))
+      this.$confirm(this.$t(`common['确认关闭']`),'',{
+        confirmButtonText:this.$t(`common['确认']`),
+        cancelButtonText:this.$t(`common['取消']`),
+      })
         .then(_ => {
           this.$emit('setAddConnectorInnerVisible')
         })

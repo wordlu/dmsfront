@@ -40,7 +40,7 @@
 
         <el-button type="info" @click="opentimeLineModalBox" :class="opentimeLine?'el-button-click':''" plain>
           <svg-icon :icon-class="opentimeLine?'timeLineBtn-left-click':'timeLineBtn-left'" class="timeLineBtn-left" style="width:16px;height: 16px;"/>
-          时间轴
+          {{ $t(`common['时间轴']`) }}
           <svg-icon :icon-class="opentimeLine?'timeLineBthClick':'timeLineBthNotclick'" class="timeLineBtn-right" style="width:8px;height: 8px;"/>
         </el-button>
 
@@ -73,7 +73,7 @@
           </div>
           
           <template #reference>
-            <el-button @click="visible = !visible">导出<el-icon style="width: 24px; height: 24px;"><Download /></el-icon></el-button>
+            <el-button @click="visible = !visible">{{ $t(`common['导出']`) }} <el-icon style="width: 24px; height: 24px;"><Download /></el-icon></el-button>
           </template>
         </el-popover>
       </div>

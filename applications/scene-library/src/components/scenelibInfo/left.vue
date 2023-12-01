@@ -43,7 +43,7 @@
 
         <el-button type="info" @click="opentimeLineModalBox" :class="opentimeLine?'el-button-click':''" plain>
           <svg-icon :icon-class="opentimeLine?'timeLineBtn-left-click':'timeLineBtn-left'" class="timeLineBtn-left" style="width:16px;height: 16px;"/>
-          时间轴
+           {{$t(`sceneLib['时间轴']`)}}
           <svg-icon :icon-class="opentimeLine?'timeLineBthClick':'timeLineBthNotclick'" class="timeLineBtn-right" style="width:8px;height: 8px;"/>
         </el-button>
 
@@ -71,14 +71,14 @@
               <el-icon v-else style="width: 24px; height: 24px;"><Download /></el-icon>
             </div>
             <div class="popover-export-btn" @click="ExportScene_click">
-              <div>场景数据</div>
+              <div>{{$t(`sceneLib['场景数据']`)}}</div>
               <svg-icon v-if="exportStatus=='running'" icon-class="loading_1" class="loading_1" style="width: 18px; height: 18px;margin-right:4px"/>
               <el-icon v-else style="width: 24px; height: 24px;"><Download /></el-icon>
             </div>
           </div>
           
           <template #reference>
-            <el-button @click="visible = !visible">导出<el-icon style="width: 24px; height: 24px;"><Download /></el-icon></el-button>
+            <el-button @click="visible = !visible">{{$t(`sceneLib['导出']`)}}<el-icon style="width: 24px; height: 24px;"><Download /></el-icon></el-button>
           </template>
         </el-popover>
       </div>
@@ -116,7 +116,6 @@ const getImageTitle = (item) => {
 }
 
 const getTimelineChart = () => {
-  console.log(sceneTimeLineWidth)
   const dataset_play_endtime = props.sceneInfo.dataset_play_endtime
   const scale = 240 / dataset_play_endtime // 比例尺
   const scene_play_time = props.sceneInfo.scene_play_endtime - props.sceneInfo.scene_play_starttime
@@ -138,12 +137,8 @@ const props = defineProps({
 
 const filterTags = (tag) => {
   let iconsall = props.iconsall
-  console.log(iconsall,'iconsall');
   for(let j=0;j<iconsall.length;j++){
-
     if(iconsall[j].id == tag){  
-      console.log(iconsall[j],'iconsall','命中');
-
       return iconsall[j]
     }else{
       console.log(iconsall[j].name,tag,'对比');

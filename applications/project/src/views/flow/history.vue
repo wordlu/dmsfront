@@ -6,7 +6,7 @@
         <div class="legend">
           <div class="legend-item" v-for="(item,index) in statusLegend" :key="index">
             <div class="legend-item-color" :style="{background:item.color}"></div>
-            {{ item.lable }}
+            {{$t(`common['${item.lable}']`)}}
           </div>
         </div>
       </div>
@@ -30,7 +30,26 @@
 </template>
 
 <script setup>
-import { nextTick , onUpdated } from 'vue'
+import { nextTick , onUpdated , ref } from 'vue'
+
+const statusLegend=ref([
+  {
+    lable:'已完成',
+    color:'#75D410'
+  },
+  {
+    lable:'失败',
+    color:'#FF3535'
+  },
+  {
+    lable:'运行中',
+    color:'#1392ED'
+  },
+  {
+    lable:'等待',
+    color:'#ffde00'
+  }
+])
 onUpdated(()=>{
   nextTick(()=>{
     const resize = document.querySelector('#resize');
@@ -61,12 +80,11 @@ onUpdated(()=>{
 })
 </script>
 <script>
-
 import historyList from '@/components/flow/historyList.vue';
 import algoDetail from '@/components/flow/algoDetail.vue';
 import historyLog from '@/components/flow/historyLog.vue';
 import historyFlow from '@/components/flow/historyFlow.vue';
-import jsCookie from 'js-cookie'
+import jsCookie from 'js-cookie';
 
 import { fetchFlowHistory, fetchFlowLog , fetchFlowstatus } from '@/api/flow';
 
@@ -94,24 +112,7 @@ export default {
       activeDag:{},
       selectedId:'',
       pollingNum:0,
-      statusLegend:[
-        {
-          lable:'已完成',
-          color:'#75D410'
-        },
-        {
-          lable:'失败',
-          color:'#FF3535'
-        },
-        {
-          lable:'运行中',
-          color:'#1392ED'
-        },
-        {
-          lable:'等待',
-          color:'#ffde00'
-        }
-      ]
+      
     }
   },
   created() {

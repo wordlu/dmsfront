@@ -73,8 +73,8 @@ export default {
   methods:{
     createCode(){
       this.$notify({
-        title: '启动中',
-        message: `scriptID：${this.scriptId} 正在启动中请稍后`,
+        title: this.$t(`script['启动中']`),
+        message: `scriptID：${this.scriptId} ${this.$t(`script['正在启动中请稍后']`)}`,
         type: 'success'
       });
       this.open = true
@@ -107,9 +107,9 @@ export default {
     getScriptCode(event){
       if(event.data.isCode){
         this.code = event.data.content;
-        this.$confirm('是否保留修改？', '提示', {
-          confirmButtonText: '确定',
-          cancelButtonText: '取消',
+        this.$confirm(this.$t(`script['是否保留修改？']`), this.$t(`common['系统提示']`), {
+          confirmButtonText: this.$t(`common['确认']`),
+          cancelButtonText: this.$t(`common['取消']`),
           type: 'warning'
         }).then(() => {
           post_func_custom_script({
@@ -117,8 +117,8 @@ export default {
             code:this.code
           }).then(res=>{
             this.$notify({
-              title: '成功',
-              message: `算法 ${this.scriptInfo.title} 编译成功`,
+              title: this.$t(`common['成功']`),
+              message: `${this.$t(`common['算法']`)} ${this.scriptInfo.title} ${this.$t(`script['编译成功']`)}`,
               type: 'success'
             });
             this.$router.push({path:`/project/scriptList/${jsCookie.get('projectId')}` })
@@ -127,7 +127,6 @@ export default {
       }else{
         // 接收到ide的消息后再进行代码填充
         if(!this.reGetCode){
-          console.log('到这了')
           this.iframe.contentWindow.postMessage({
             codeEditorParameters:{
               editorId:'iframeIde',
@@ -155,16 +154,16 @@ export default {
         }, '*');
       }).catch((err)=>{
         this.$notify({
-          title: '算法内容获取失败',
+          title: this.$t(`script['算法内容获取失败']`),
           message: err,
           type: 'error'
         });
       })
     },
     exitIde(){
-      this.$confirm('直接退出编译器将不会保留任何操作，确认退出？', '提示', {
-        confirmButtonText: '确定',
-        cancelButtonText: '取消',
+      this.$confirm(this.$t(`script['直接退出编译器将不会保留任何操作，确认退出？']`), this.$t(`common['系统提示']`), {
+        confirmButtonText: this.$t(`common['确认']`),
+        cancelButtonText: this.$t(`common['取消']`),
         type: 'warning'
       }).then(() => {
         this.$router.push({path:`/project/scriptList/${jsCookie.get('projectId')}` })

@@ -5,18 +5,18 @@
         <!-- 新建KPI任务form表单 -->
         <el-form :model="ruleForm" :rules="rules" ref="ruleForm" label-width="100px" size="mini" class="demo-ruleForm">
           <!-- 输入项，算法版本 -->
-          <el-form-item label="被测算法版本" prop="evaluated_version">
+          <el-form-item :label="$t(`kpi['被测算法版本']`)" prop="evaluated_version">
             <el-input placeholder="" style="width:300px" v-model="ruleForm.evaluated_version" size="mini">
             </el-input>
           </el-form-item>
           
-          <el-form-item label="测评类型" prop="classify">
+          <el-form-item :label="$t(`kpi['测评类型']`)" prop="classify">
             <el-checkbox 
               :indeterminate="AssessmentTypeisIndeterminate" 
               v-model="AssessmentTypecheckAll"
               style="margin-right: 20px;"
               @change="handleCheckAssessmentTypeAllChange">
-              全选
+               {{ $t(`kpi['全选']`) }}
             </el-checkbox>
             <el-checkbox-group v-model="ruleForm.classify" @change="handlecheckedAssessmentTypeChange">
               <el-checkbox v-for="item in AssessmentTypeOptions" :label="item.value" name="classify" :key="item.name">{{item.name}}
@@ -24,7 +24,7 @@
             </el-checkbox-group>
           </el-form-item>
 
-          <el-form-item label="MCP设置" prop="mcp_classify">
+          <el-form-item :label="$t(`kpi['MCP设置']`)" prop="mcp_classify">
             <div style="display: flex; margin-bottom: 10px;">
               <span style="margin-right: 10px; font-weight: bold;">MCP1:</span>
               <el-checkbox-group v-model="ruleForm.mcp_classify[0]" @change="mcpCheckedChange">
@@ -58,7 +58,7 @@
               style="margin-right: 20px;"
               @change="ROIhandleCheckAll">
               <!-- 全选 -->
-              全选
+              {{ $t(`kpi['全选']`) }}
             </el-checkbox>
             <el-checkbox-group v-model="ruleForm.roi_area" @change="ROICheckedChange">
               <el-checkbox v-for="item in ROIOptions" :label="item.value" name="classify" :key="item.name">{{item.name}}
@@ -66,13 +66,13 @@
             </el-checkbox-group>
           </el-form-item>
 
-          <el-form-item label="时间段" prop="time_interval" style="width: 600px;">
+          <el-form-item :label="$t(`kpi['时间段']`)" prop="time_interval" style="width: 600px;">
             <el-date-picker
               v-model="ruleForm.timeInterval"
               type="datetimerange"
               range-separator="-"
-              start-placeholder="开始时间"
-              end-placeholder="结束时间"
+              :start-placeholder="$t(`common['开始时间']`)"
+              :end-placeholder="$t(`common['结束时间']`)"
               format="YYYY-MM-DD HH:mm:ss"
               value-format="YYYY-MM-DD HH:mm:ss"
               @change="startEndDateChange"
@@ -85,9 +85,9 @@
         <el-button @click="createKpi.dialogVisible = false" size="mini">{{getTitle('KPI_management.cancel')}}</el-button>
         <el-button type="primary" @click="submitForm('ruleForm')" size="mini">{{getTitle('KPI_management.create')}}</el-button>
       </span> -->
-      <span slot="footer" class="dialog-footer" style="text-align: right;">
-        <el-button @click="closeDialog">取 消</el-button>
-        <el-button type="primary" @click="submitForm('ruleForm')">确 定</el-button>
+      <span  class="dialog-footer" style="text-align: right;">
+        <el-button @click="closeDialog">{{ $t(`common['取消']`) }}</el-button>
+        <el-button type="primary" @click="submitForm('ruleForm')">{{ $t(`common['确认']`) }}</el-button>
       </span>
   </div>
 </template>

@@ -177,12 +177,15 @@ export default {
           app_name:'dataset'
         }})
       }else if(command == '删除'){  
-        this.$confirm(this.$t(`common['确认删除？']`))
+        this.$confirm(this.$t(`common['确认删除']`)+'？','',{
+        confirmButtonText:this.$t(`common['确认']`),
+        cancelButtonText:this.$t(`common['取消']`),
+      })
         .then(_ => {
           this.$api['removeitem']('datasets',this.activeRow.id).then(res=>{
             this.getList()
             this.$message({
-              message: `名称为 ${this.activeRow.name} 的数据集已被删除`,
+              message: `${this.activeRow.name} ${this.$t(`common['删除成功']`)}`,
               type: 'success'
             });
           })

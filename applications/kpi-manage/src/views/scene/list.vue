@@ -19,7 +19,7 @@
           clearable
           style="width:320px"
           class="inline-input w-50"
-          placeholder="搜索数据集名称"
+          :placeholder="$t(`kpi['搜索数据集名称']`)"
           @select="handleSelect"
           @clear="clearInput"
         />

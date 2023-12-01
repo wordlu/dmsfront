@@ -2,15 +2,15 @@
     <div id="dialogIm">
     <!-- 主页面显示 -->
     <el-button text @click="importTAGJson();clearInput()">
-        导入场景
+         {{ $t(`sceneLib['导入场景']`) }}
     </el-button>
-        <el-dialog v-model="dialogVisible" v-if="dialogVisible" title="添加场景" width="80%" height="80%" :before-close="open" append-to-body destroy-on-close> 
+        <el-dialog v-model="dialogVisible" v-if="dialogVisible" :title="$t(`sceneLib['添加场景']`)" width="80%" height="80%" :before-close="open" append-to-body destroy-on-close> 
             <template #default>
                 <!-- 显示内容 -->
             <div  v-if="dialogVisible">
 
                 <el-autocomplete v-model="state" :fetch-suggestions="querySearch" :trigger-on-focus="false" clearable
-                    style="width:320px" class="inline-input w-50" placeholder="搜索数据集名称" @select="handleSelect"
+                    style="width:320px" class="inline-input w-50" :placeholder="$t(`sceneLib['搜索数据集名称']`)" @select="handleSelect"
                     @clear="clearInput();upFile = 0;" 
                 />
                 <!-- 不显示区域 -->
@@ -20,8 +20,8 @@
                         type="datetimerange"
                         style="width:373px; height: 37px; margin-left: 10px;"
                         range-separator="-"
-                        start-placeholder="开始时间"
-                        end-placeholder="结束时间"
+                        :start-placeholder="$t(`common['开始时间']`)"
+                        :end-placeholder="$t(`common['结束时间']`)"
                         @change="startEndDateChange"
                         />
                         <div class="vertical"></div>
@@ -38,7 +38,7 @@
                 </span>
                 <!-- 导入json -->
                 <label v-show="upFile>=1&&search.input" for="fileInput" class="custom-file-input styleOrange">
-                <span>选择文件上传</span>
+                <span> {{ $t(`sceneLib['选择文件上传']`) }}</span>
                     <input id="fileInput" ref="fileInput" type="file" @change="handleFileChange">
                 </label>
 
@@ -58,7 +58,7 @@
                                         <el-link
                                         type="primary"
                                         @click="innerVisible = true;ruleForm.name = scope.row.class_item_name;"
-                                        >新增标签</el-link>
+                                        >{{ $t(`common['新增标签']`) }}</el-link>
                                     </span>
                                     <el-tooltip class="item" v-else  :key="index" effect="dark" :content="filterTags(scope.row.class_item_name) ? filterTags(scope.row.class_item_name).name : '--'" placement="top">
 
@@ -72,33 +72,30 @@
                                     </el-tooltip>
                                 </div>
                             </template>
-                            
-                        
                         </el-table-column>
-
-                        <el-table-column   prop="class_item_name" label="场景名称">
+                        <el-table-column   prop="class_item_name" :label="$t(`sceneLib['场景名称']`)">
                         </el-table-column>
-                        <el-table-column    label="UTC触发时间">
+                        <el-table-column    :label="'UTC'+$t(`sceneLib['触发时间']`)">
                             <template #default="scope">
                                 <span>
                                     <el-date-picker
                                         v-model="scope.row.trigger_time"
                                         type="datetime"
-                                        placeholder="触发时间"
+                                        :placeholder="$t(`sceneLib['触发时间']`)"
                                         timezone="Asia/Shanghai"
                                         size="small"
                                     />
                                 </span>
                             </template>
                         </el-table-column>
-                        <el-table-column    label="开始时间">
+                        <el-table-column    :label="$t(`common['开始时间']`)">
                             <template #default="scope">
                                 <span>
                                     <!-- <input type="text" v-model="scope.row.startTime"> -->
                                     <el-date-picker
                                         v-model="scope.row.startTime"
                                         type="datetime"
-                                        placeholder="输入时间"
+                                        :placeholder="$t(`sceneLib['输入时间']`)"
                                         timezone="Asia/Shanghai"
                                         size="small"
                                     />
@@ -106,14 +103,14 @@
                                 </span>
                             </template>
                         </el-table-column>
-                        <el-table-column   prop="endTime" label="结束时间">
+                        <el-table-column   prop="endTime" :label="$t(`common['结束时间']`)">
                             <template #default="scope">
                                 <span>
                                     <!-- <input type="text" v-model="scope.row.endTime"> -->
                                     <el-date-picker
                                         v-model="scope.row.endTime"
                                         type="datetime"
-                                        placeholder="输入时间"
+                                        :placeholder="$t(`sceneLib['输入时间']`)"
                                         timezone="Asia/Shanghai"
                                         
                                         size="small"
@@ -132,7 +129,7 @@
                                 <el-link
                                 type="danger"
                                 @click="handleDelete(scope.$index, scope.row)"
-                                >删除</el-link>
+                                >{{ $t(`common['删除']`) }}</el-link>
                                 <!-- <el-link
                                     type="primary"
                                     @click="handleEdit(scope.$index, scope.row)"
@@ -152,52 +149,42 @@
                 <el-dialog
                     v-model="innerVisible"
                     width="30%"
-                    title="添加标签"
+                    :title="$t(`common['添加标签']`)"
                     append-to-body
                     >
                     <!--  -->
                     <el-form :model="ruleForm" :rules="rules" ref="ruleForm" size="mini" label-width="100px" class="demo-ruleForm">
-                        <el-form-item label="标签名称" prop="name">
+                        <el-form-item :label="$t(`common['标签名称']`)" prop="name">
                             <el-input disabled v-model="ruleForm.name"></el-input>
                         </el-form-item>
-                        <el-form-item label="标签分类" prop="category">
-                            <el-select  v-model="ruleForm.category" placeholder="请选择标签分类" @change="getIcons()">
+                        <el-form-item :label="$t(`common['标签分类']`)" prop="category">
+                            <el-select  v-model="ruleForm.category" :placeholder="$t(`common['请选择标签分类']`)" @change="getIcons()">
                             <el-option label="trip" value="trip"></el-option>
-                            <el-option label="项目" value="项目"></el-option>
-                            <el-option label="批次" value="批次"></el-option>
-                            <el-option label="自定义场景" value="自定义场景"></el-option>
+                            <el-option :label="$t(`common['项目']`)" value="项目"></el-option>
+                            <el-option :label="$t(`common['批次']`)" value="批次"></el-option>
+                            <el-option :label="$t(`common['自定义场景']`)" value="自定义场景"></el-option>
                             </el-select>
                         </el-form-item>
-                        <el-form-item label="tag标签样式" prop="pattern">
+                        <el-form-item :label="$t(`common['tag标签样式']`)" prop="pattern">
                             <tags :icons="tripIcons" style="min-height: 34px;width:100%;padding-bottom:2px;margin-bottom:12px;border-bottom:1px solid #dad5d5"/>
                         </el-form-item>
-                        <el-form-item label="备注" prop="notes">
+                        <el-form-item :label="$t(`common['备注']`)" prop="notes">
                             <el-input type="textarea" v-model="ruleForm.notes"></el-input>
                         </el-form-item>
                         <el-form-item>
-                            <el-button class="styleOrange" type="primary" @click="submitForm('ruleForm')">立即创建</el-button>
-                            <el-button class="styleOrange" @click="resetForm('ruleForm')">重置</el-button>
+                            <el-button class="styleOrange" type="primary" @click="submitForm('ruleForm')">{{ $t(`common['立即创建']`) }}</el-button>
+                            <el-button class="styleOrange" @click="resetForm('ruleForm')">{{ $t(`common['重置']`) }}</el-button>
                         </el-form-item>
                         </el-form>
-                    <!--  -->
                 </el-dialog>
             </template>
 
-
-
-            
-            
-                
-            
-
-            
-            <!--  -->
             <template #footer>
                 <span class="dialog-footer">
                     <!-- <el-button @click="dialogVisible = false">取消</el-button> -->
                     <!-- dialogVisible = false; -->
                     <el-button class="styleOrange" :disabled="!fileData.length" type="primary" @click="addS()">
-                        确认
+                        {{ $t(`common['确认']`) }}
                     </el-button>
 
                     <!-- <el-button type="primary" @click="innerVisible = true;">
@@ -276,12 +263,10 @@
     }
 
     const handleSelect = (item) => {
-    console.log(item,'选择')
     search.value.input = item.id
     }
 
     const clearInput = ()=>{
-    console.log('被清理了')
     search.value.input = null
     state.value= null
        
@@ -335,7 +320,7 @@
 import tagsNew from '@/components/tags/tagsNew.vue'
 // import addTripTags from '@/components/importTaggingTool/addTripTags.vue' ;
 import tags from '@/components/importTaggingTool/tags.vue' ;
-
+import i18n from '@/lang'
 
 export default {
     components: {
@@ -363,17 +348,17 @@ export default {
             },
             rules: {
                 name: [
-                { required: true, message: '请输入标签名称', trigger: 'blur' },
+                { required: true, message: i18n.global.t(`common['请输入标签名称']`), trigger: 'blur' },
                 // { min: 1, max: 12, message: "名称长度在1到12个字符", trigger: "change" }
                 ],
                 category: [
-                { required: true, message: '请选择标签分类', trigger: 'change' }
+                { required: true, message: i18n.global.t(`common['请选择标签分类']`), trigger: 'change' }
                 ],
                 // pattern: [
                 //   { required: true, message: '请选择标签样式' }
                 // ],
                 notes: [
-                { required: true, message: '请填写备注', trigger: 'blur' }
+                { required: true, message: i18n.global.t(`common['请填写备注']`), trigger: 'blur' }
                 ]
             },
             tripIcons: [],
@@ -401,9 +386,9 @@ export default {
             }
         },
         open() {
-            this.$confirm('是否关闭?', '提示', {
-                confirmButtonText: '确定',
-                cancelButtonText: '取消',
+            this.$confirm(i18n.global.t(`common['确认关闭']`)+'?',i18n.global.t(`common['系统提示']`), {
+                confirmButtonText: i18n.global.t(`common['确定']`),
+                cancelButtonText: i18n.global.t(`common['取消']`),
                 type: 'warning'
             }).then(() => {
                 //   this.$message({
@@ -434,16 +419,15 @@ export default {
                         item.dataset =  this.dataset
                         if (!item.iconsall?.id) {
                             isReadly = false
-                            console.log('存在没有标签的',item.iconsall?.id);
                             return
                         }else{
-                            console.log('标签的',item.iconsall?.id);
+                            // console.log('标签的',item.iconsall?.id);
                         }
             })
 
             if (!isReadly) {
                 this.$message({
-                    message: `存在没有标签的场景，请创建标签或者移除场景`,
+                    message: i18n.global.t(`common['存在没有标签的场景，请创建标签或者移除场景']`),
                     type: 'info'
                 });
                 
@@ -476,7 +460,7 @@ export default {
 
             })
             this.$message({
-                message: `场景导入中`,
+                message: i18n.global.t(`common['场景导入中']`),
                 type: 'success'
             });
             this.dialogVisible = false
@@ -489,16 +473,11 @@ export default {
             this.dataset = search.input
         },
         listFun(sceneTableData){
-
-            console.log('listFun',sceneTableData);
             this.upFile = sceneTableData?.length
             this.videos = sceneTableData[0]?.attributes?.videos;
             this.output = sceneTableData[0]?.attributes?.output;
-
-            
         },
         handleDelete(index,data){
-            console.log(index,data,'删除');
             this.fileData.splice(index,1)
             this.allTagg = []
         },
@@ -510,7 +489,7 @@ export default {
                 this.$api['addItem']('tags',this.ruleForm).then(res=>{
                     this.$emit('setAddTagsInnerVisible')
                     this.$message({
-                    message: `标签 ${this.ruleForm.name} 创建成功`,
+                    message: `${i18n.global.t(`common['标签']`)} ${this.ruleForm.name} ${i18n.global.t(`common['创建成功']`)}`,
                     type: 'success'
                     });
                     this.resetForm('ruleForm')
@@ -532,7 +511,7 @@ export default {
         this.$api['findAll']('tags',{category: this.ruleForm.category, name: this.ruleForm.category}).then(res=>{
             if (!res.data[0]?.pattern) {
                 this.$message({
-                message: `未配置${this.ruleForm.category}`,
+                message: `${i18n.global.t(`sceneLib['未配置']`)}${this.ruleForm.category}`,
                 // type: 'success'
                 });
                 return
@@ -554,13 +533,8 @@ export default {
                 },
             };
             const filteredArrayProxy = new Proxy(tags, arrayFilterHandler);
-            const filteredArray = filteredArrayProxy.filter(item => item.category === 'action'||'自定义场景');
+            const filteredArray = filteredArrayProxy.filter(item => item.category === 'action'||'自定义场景')
 
-            // alert('setAllTags222')
-            console.log(tags,'1111111');
-            // this.iconsall = tags.filter(item => ((item.category === 'action')||(item.category === '自定义场景')))
-            console.log(filteredArray,'222222');
-        
             this.iconsall = filteredArray
         },
         filterTagsArray(tags){
@@ -584,12 +558,10 @@ export default {
             
             for(let j=0;j<iconsall.length;j++){
                 if(iconsall[j].name == tag&&(iconsall[j].category=='action'||iconsall[j].category=='自定义场景')){
-                    console.log(tag,'当前tag命中',iconsall[j]); 
                     this.allTagg.push(tag)
                     return iconsall[j]
                 }
             }
-
         },
         // 时间格式化
         addLeadingZeros(dateString) {
@@ -615,19 +587,16 @@ export default {
                 const updateAttr = params.update_attr || {};
 
                 if (params.type === 'environmentTags') {
-                    console.log('environmentTags拆分');
                     const updateAttrs = updateAttr.environment || [];
                     sceneList.push(...updateAttrs);
                 } else {
                     if (params.Tag_type === 'double' && params.active_Status === 'end') {
-
                         console.log(`Ignore 'Tag_type==double && active_Status=end' params.index:${params.index}`);
                         console.log('不加入');
                         return;
                     }
                     console.log('非environment加入');
                     sceneList.push(updateAttr);
-
                 }
             });
 
@@ -666,7 +635,6 @@ export default {
         },
         // json处理
         handleFileChange(event) {
-            console.log('上传了');
             this.fileData = []
             const file = event.target.files[0];
             if (file) {
@@ -691,9 +659,6 @@ export default {
 
 
                     // this.fileData = this.parseTaggingToolFile(event.target.result)
-
-
-
                 };
 
                 reader.readAsText(file);

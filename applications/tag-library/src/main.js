@@ -4,7 +4,7 @@ import routers from './router'
 import store from '@/store'
 import '@/icons'  // 导入图标资源
 import SvgIcon from '@/components/SvgIcon/index.vue'// svg component
-
+import i18n from './lang'
 
 import ElementPlus from 'element-plus'
 import '@/styles/element.scss'
@@ -18,7 +18,7 @@ let router = null
 function render(props) {
   const { dmsApi } = props
   router = routers
-  instance = createApp(App).component('svg-icon', SvgIcon).use(store).use(router).use(ElementPlus, { locale: zhCn })
+  instance = createApp(App).component('svg-icon', SvgIcon).use(i18n).use(store).use(router).use(ElementPlus, { locale: zhCn })
   for (const [key, component] of Object.entries(ElementPlusIconsVue)) {
     instance.component(key, component)
   }

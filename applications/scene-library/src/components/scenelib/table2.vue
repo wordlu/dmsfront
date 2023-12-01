@@ -46,7 +46,7 @@
         label="持续时间"
         width="100">
         <template #default="scope">
-          <span>持续{{ scope.row.durations }}s</span>
+          <span>{{$t(`sceneLib['持续']`)}}{{ scope.row.durations }}s</span>
         </template>
       </el-table-column>
       <el-table-column
@@ -60,10 +60,10 @@
               </span>
               <template #dropdown>
                 <el-dropdown-menu>
-                  <el-dropdown-item :command="{label:'场景详情',id:scope.row.id}" :icon="MoreFilled">场景详情</el-dropdown-item>
+                  <el-dropdown-item :command="{label:'场景详情',id:scope.row.id}" :icon="MoreFilled">{{$t(`sceneLib['场景详情']`)}}</el-dropdown-item>
                   <!-- <el-dropdown-item :icon="MoreFilled">场景详情</el-dropdown-item> -->
-                  <el-dropdown-item command="编辑" :icon="MoreFilled">编辑</el-dropdown-item>
-                  <el-dropdown-item command="删除" :icon="MoreFilled">删除</el-dropdown-item>
+                  <el-dropdown-item command="编辑" :icon="MoreFilled">{{$t(`common['编辑']`)}}</el-dropdown-item>
+                  <el-dropdown-item command="删除" :icon="MoreFilled">{{$t(`common['删除']`)}}</el-dropdown-item>
                 </el-dropdown-menu>
               </template>
             </el-dropdown>
@@ -71,7 +71,6 @@
         </template>
       </el-table-column>
     </el-table>
-
 
     <div class="paging">
       <el-pagination
@@ -116,6 +115,7 @@ const handleCommand = (command) => {
 // import tags from '@/components/tags/tags.vue'
 import tagsNew from '@/components/tags/tagsNew.vue'
 import { func_scenes } from '@/api/scene'
+import i18n from '@/lang';
 
 export default {
   components:{
@@ -216,14 +216,11 @@ export default {
       }
 
       func_scenes(params).then(res=>{
-        console.log('func_scenes',res);
-        
         this.total = res.count
         if (!res.data.length) {
-          console.log('没有场景222');
           ElMessage({
             message: h('p', null, [
-              h('span', null, '数据集没有场景，请先去挖掘'),
+              h('span', null, i18n.global.t(`common['数据集没有场景，请先去挖掘']`)),
               h('i', { style: 'color: teal' }, ''),
             ]),
           })

@@ -6,7 +6,7 @@
       <el-table-column
         width="300"
         prop="id"
-        label="任务ID">
+        :label="$t(`kpi['任务ID']`)">
         <template #default="scope">
           <div class="scene-name">
             <span>{{ scope.row.id }}</span>
@@ -16,14 +16,14 @@
       <el-table-column
         prop="time"
         width="400"
-        label="KPI运行时间">
+        :label="$t(`kpi['KPI运行时间']`)">
         <template #default="scope">
           <span>{{ formatter(scope.row.startdate, "yyyy-MM-dd hh:mm:ss") }} - {{ formatter(scope.row.enddate, "yyyy-MM-dd hh:mm:ss") }}</span>
         </template>
       </el-table-column>
       <el-table-column
         prop="tag"
-        label="真值数据集">
+        :label="$t(`kpi['真值数据集']`)">
         <template #default="scope">
           <span>{{ scope.row.dut_datasetname }}</span>
           <div class="tags-area">
@@ -33,7 +33,7 @@
       </el-table-column>
       <el-table-column
         prop="tag"
-        label="待测数据集">
+        :label="$t(`kpi['待测数据集']`)">
         <template #default="scope">
           <span>{{ scope.row.ref_datasetname }}</span>
           <div class="tags-area">
@@ -44,13 +44,13 @@
       <el-table-column
         prop="time"
         width="400"
-        label="同步后时间">
+        :label="$t(`kpi['同步后时间']`)">
         <template #default="scope">
           <span>{{ formatter(scope.row.kpi_start_ts, "yyyy-MM-dd hh:mm:ss") }} - {{ formatter(scope.row.kpi_end_ts, "yyyy-MM-dd hh:mm:ss") }}</span>
         </template>
       </el-table-column>
       <el-table-column
-        label="操作"
+        :label="$t(`common['操作']`)"
         width="50">
         <template #default="scope">
           <div class="dropdown">
@@ -61,7 +61,7 @@
               <template #dropdown>
                 <el-dropdown-menu>
                   <!-- <el-dropdown-item  :icon="MoreFilled">场景详情</el-dropdown-item> -->
-                  <el-dropdown-item :command="{label:'统计分析',id:scope.row.id}" :icon="MoreFilled">统计分析</el-dropdown-item>
+                  <el-dropdown-item :command="{label:'统计分析',id:scope.row.id}" :icon="MoreFilled">{{ $t(`kpi['统计分析']`) }}</el-dropdown-item>
                   <!-- 不显示在线查看 联系亮道商务 -->
                   <!-- <el-dropdown-item command="编辑" :icon="MoreFilled">在线查看</el-dropdown-item> -->
                 </el-dropdown-menu>

@@ -1,13 +1,13 @@
 <template>
   <div class="logsContainer">
     <div class="btn">
-      <el-button class="download" type="primary"  @click="createReport">创建报告</el-button>
+      <el-button class="download" type="primary"  @click="createReport">{{ $t(`kpi['创建报告']`) }}</el-button>
     </div>
     <div class="header">
       <!-- <span class="Time-Line">整体指标</span> -->
     </div>
     <el-collapse class="collapse-area" v-model="activeNames" @change="handleChange">
-      <el-collapse-item title="整体指标" name="1">
+      <el-collapse-item :title="$t(`kpi['整体指标']`)" name="1">
         <div v-for="(item,index) in overallParamsInfo" :key="item.title+index">
           <span>{{ item.title }}</span>:
           <span> {{ item.value }}</span>

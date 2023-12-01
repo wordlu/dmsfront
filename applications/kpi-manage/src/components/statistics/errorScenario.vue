@@ -3,8 +3,8 @@
     <div class="check-type">
       <div class="radio-area">
         <el-radio-group v-model="radioData" class="ml-4">
-          <el-radio label="" size="large">全部</el-radio>
-          <el-radio v-for="item in redioArray" :key="item.key+item.value" :label="item.key" size="large">{{ item.value }}</el-radio>
+          <el-radio label="" size="large"> {{ $t(`kpi['全部']`) }}</el-radio>
+          <el-radio v-for="item in redioArray" :key="item.key+item.value" :label="item.key" size="large">{{ $t(`kpi['${item.value}']`) }}</el-radio>
         </el-radio-group>
       </div>
       <div class="videos">
@@ -13,11 +13,11 @@
           class="error-img"
           :src="errorImg"
           alt="errorImage">
-        <div class="no-more"  v-show="errorImg === ''">暂无图片</div>
+        <div class="no-more"  v-show="errorImg === ''">{{ $t(`kpi['暂无图片']`) }}</div>
       </div>
     </div>
     <div class="error-list" ref="box">
-      <div class="title">错误列表</div>
+      <div class="title">{{ $t(`kpi['错误列表']`) }}</div>
       <div class="list-area">
         <div class="list" 
           v-for="item in errorList" :key="getItemText(item, '_id')"
@@ -25,7 +25,7 @@
           @click="clickItem(item)"
         >
           <div class="list-item">
-            <span class="list-item-title">时间:</span> 
+            <span class="list-item-title">{{ $t(`kpi['时间']`) }}:</span> 
             <span class="time-content">{{ getItemText(item, 'cn_time') }}</span>
           </div>
           <div  class="list-item">
@@ -34,7 +34,7 @@
           </div>
         </div>
       </div>
-      <div v-if ='isShow' class="no-more">暂无更多</div>
+      <div v-if ='isShow' class="no-more">{{ $t(`kpi['暂无更多']`) }}</div>
     </div>
   </div>
 </template>
@@ -92,7 +92,6 @@ export default {
       const scrollHeight = e.target.scrollHeight;
       if(scrollTop + windowHeight >= scrollHeight){
         this.getData();
-        console.log("距顶部"+scrollTop+"可视区高度"+windowHeight+"滚动条总高度"+scrollHeight);
       }
     },
     clickItem(data) {

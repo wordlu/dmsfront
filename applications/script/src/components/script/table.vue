@@ -34,7 +34,7 @@
               <el-dropdown-item command="detail" icon="el-icon-more">{{ $t(`script['算法详情']`) }}</el-dropdown-item>
               <el-dropdown-item command="编辑" icon="el-icon-more">{{ $t(`script['算法编辑']`) }}</el-dropdown-item>
               <el-dropdown-item command="编写" icon="el-icon-more">{{ $t(`script['编写算法']`) }}</el-dropdown-item>
-              <el-dropdown-item command="删除" icon="el-icon-more">{{ $t(`script['删除']`) }}</el-dropdown-item>
+              <el-dropdown-item command="删除" icon="el-icon-more">{{ $t(`common['删除']`) }}</el-dropdown-item>
             </el-dropdown-menu>
           </el-dropdown>
         </template>
@@ -198,7 +198,7 @@ export default {
         this.$router.push({path:`/project/scriptInfo/${row.id}`, query: {projectId: this.$route.params.id} });
       } else if(command == '删除'){
         this.$confirm(this.$t(`script['此操作将永久删除该算法, 是否继续?']`), this.$t(`common['系统提示']`), {
-          confirmButtonText: this.$t(`common['确定']`),
+          confirmButtonText: this.$t(`common['确认']`),
           cancelButtonText: this.$t(`common['取消']`),
           type: 'warning'
         }).then(() => {

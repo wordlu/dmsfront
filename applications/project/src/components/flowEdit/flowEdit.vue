@@ -172,7 +172,7 @@ function panetClick(e){
 <template>
   <div id="flowEdit-component" v-loading="loading">
     <div class="flowEdit-component-btns">
-      <el-button type="success" @click="saveData">保存</el-button>
+      <el-button type="success" @click="saveData">{{$t(`common['保存']`)}}</el-button>
     </div>
     <VueFlow
       v-model="elements"

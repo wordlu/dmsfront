@@ -21,7 +21,7 @@
               @clearTag="clearTag" 
               style="min-height: 34px;width:100%;padding-bottom:2px;margin-bottom:12px;border-bottom:1px solid #dad5d5"/>
               <div class="tagsFromBtn">
-                <filterTags 
+                <filterTags
                 :showFilterContent="showFilterContent" 
                 :oneClearTag="oneClearTag" 
                 :icons="search.icons"
@@ -115,7 +115,7 @@ export default {
   data() {
     var checktags = (rule, value, callback) => {
       if (value.length == 0) {
-        return callback(new Error('tags 不能为空'));
+        return callback(new Error(`tags ${this.$t(`script['不能为空']`)}`));
       }else {
         return callback()
       }
@@ -150,7 +150,7 @@ export default {
           { required: true, validator:validateInput, trigger: 'blur' }
         ],
         title: [
-          { required: true, message: '请输入中文名称', trigger: 'blur' }
+          { required: true, message: this.$t(`script['请输入中文名称']`), trigger: 'blur' }
         ],
         tags: [
           { required: true, validator:checktags, trigger: 'blur' }
@@ -274,7 +274,7 @@ export default {
       this.ruleForm.parameter.splice(index, 1);
     },
     handleClose(done) {
-      this.$confirm(this.$t(`common['确认关闭？']`))
+      this.$confirm(this.$t(`common['确认关闭']`)+'？')
         .then(_ => {
           done();
           this.DrawerScriptProps.dialogVisible = false
@@ -341,7 +341,7 @@ export default {
             if(rule){
               this.$notify({
                 title: this.$t(`common['警告']`),
-                message: `${this.$t(`common['输出参数']`)} ${i+1} ${this.$t(`common['命名规范有误']`)}`,
+                message: `${this.$t(`common['输出参数']`)} ${i+1} ${this.$t(`common['']`)}`,
                 type: 'warning'
               });
               return;
@@ -363,7 +363,7 @@ export default {
                 if(rule){
                   this.$notify({
                     title: this.$t(`common['警告']`),
-                    message: `自身参数 ${i+1} 英文命名规范有误`,
+                    message: `${this.$t(`script['自身参数']`)} ${i+1} ${this.$t(`script['命名规范有误']`)}`,
                     type: 'warning'
                   });
                   return;
@@ -371,7 +371,7 @@ export default {
             }else{
               this.$notify({
                 title: this.$t(`common['警告']`),
-                message: '请完善自身参数' + (i+1),
+                message: `${this.$t(`script['请完善自身参数']`)}` + (i+1),
                 type: 'warning'
               });
               return;
@@ -386,8 +386,8 @@ export default {
           func_custom_script(ruleForm,this.DrawerScriptProps.type == 'add'?'POST':'PATCH').then(res=>{
             this.$emit('closeDrawerScript')
             this.$notify({
-              title: '成功',
-              message: `算法 ${ruleForm.name} ${this.DrawerScriptProps.type == 'add'?'创建':'修改'}成功`,
+              title: this.$t(`common['成功']`),
+              message: `${this.$t(`common['算法']`)} ${ruleForm.name} ${this.DrawerScriptProps.type == 'add'?this.$t(`common['创建']`):this.$t(`common['修改']`)}${this.$t(`common['成功']`)}`,
               type: 'success'
             });
           })
