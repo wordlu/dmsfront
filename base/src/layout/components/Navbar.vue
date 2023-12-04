@@ -1,17 +1,17 @@
 <template>
-  <div class="navbar">
-    <hamburger id="hamburger-container" :is-active="sidebar.opened" class="hamburger-container" @toggleClick="toggleSideBar" />
-    <breadcrumb id="breadcrumb-container" class="breadcrumb-container" />
-    <div class="right-menu">
+  <div class="layout1-navbar">
+    <div class="right-menu" id="topBar">
       <template v-if="device!=='mobile' && $keycloak.client_name !== 'daily-report'">
-        <search id="header-search" class="right-menu-item" />
+        <!-- <search id="header-search" class="right-menu-item" />
         <screenfull id="screenfull" class="right-menu-item hover-effect" />
-        <lang-select class="right-menu-item hover-effect" />
+        <lang-select class="right-menu-item hover-effect" /> -->
+        <img class="login" :src="require('@/assets/images/Union.png')" alt="">
       </template>
       <el-dropdown class="avatar-container right-menu-item hover-effect" trigger="click">
-        <div class="avatar-wrapper">
-          <span v-if="showname">{{cookieValue}}</span>
-          <img  style="width:25px;height:auto;margin-top:7px" :src="require('@/assets/images/title.png')" class="user-avatar">
+        <div class="avatar-wrapper userSet">
+          <img class="userImg" :src="require('@/assets/images/Ellipse 1.png')" alt="">
+          <span v-if="showname" class="account">{{cookieValue}}</span>
+          <!-- <img  style="width:25px;height:auto;margin-top:7px" :src="require('@/assets/images/title.png')" class="user-avatar"> -->
           <i class="el-icon-caret-bottom" />
         </div>
         <el-dropdown-menu slot="dropdown">
@@ -130,12 +130,91 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-.navbar {
-  height: 50px;
+.layout1-navbar {
+  height: 80px;
+  min-height: 80px;
   overflow: hidden;
   position: relative;
   background: #fff;
   box-shadow: 0 1px 4px rgba(0,21,41,.08);
+  flex: 1;
+  display: flex;
+
+  #topBar{
+    width: 100%;
+    height: 80px;
+    padding: 24px;
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+    .login{
+      width: 123px;
+      height: 32px;
+    }
+    .Dropdown{
+      position: absolute;
+      left: 163px;
+      top: 28px;
+      display: flex;
+      align-items: center;
+      cursor:pointer;
+    }
+    .userSet{
+      position: relative;
+      cursor: pointer;
+      .userImg{
+        width: 32px;
+        height: 32px;
+      }
+      display: flex;
+      align-items: center;
+      .account{
+        margin-left: 8px;
+        /* General/text-md/I-EL-Medium */
+
+        font-family: 'Poppins';
+        font-style: normal;
+        font-weight: 600;
+        font-size: 14px;
+        line-height: 22px;
+        /* identical to box height, or 157% */
+
+        text-align: center;
+
+        /* 01 Netural/N700 */
+
+        color: #2D2F39;
+      }
+      .dropdown{
+        position: absolute;
+        right: 0;
+        top: 38px;
+        width: 100px;
+        background: #ffffff;
+        border-radius: 8px;
+        border: 0.5px solid #F3F4F7;
+        /* Light/Depth-Z300 */
+        box-shadow: 0px 0px 1px rgba(0, 0, 0, 0.04), 0px 8px 16px rgba(0, 0, 0, 0.08);
+
+        /* General/text-md/CN-Regular */
+        font-family: 'PingFang SC';
+        font-style: normal;
+        font-weight: 400;
+        font-size: 14px;
+        /* identical to box height, or 157% */
+
+        /* 01 Netural/N700 */
+        color: #2D2F39;
+        .dropdown-item{
+          padding: 8px 0;
+          text-align: center;
+        }
+        .dropdown-item:hover{
+          background: #F9F9FB;
+        }
+      }
+    }
+  }
 
   .hamburger-container {
     line-height: 46px;
@@ -175,14 +254,15 @@ export default {
       font-size: 18px;
       color: #5a5e66;
       vertical-align: text-bottom;
+      cursor: pointer;
 
       &.hover-effect {
         cursor: pointer;
         transition: background .3s;
 
-        &:hover {
-          background: rgba(0, 0, 0, .025)
-        }
+        // &:hover {
+        //   background: rgba(0, 0, 0, .025)
+        // }
       }
     }
 
@@ -204,7 +284,7 @@ export default {
           cursor: pointer;
           position: absolute;
           right: -20px;
-          top: 25px;
+          top: 12px;
           font-size: 12px;
         }
       }
