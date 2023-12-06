@@ -1,6 +1,6 @@
 <template>
   <div id="list">
-    <el-card class="box-card" style="margin-bottom: 4px;">
+    <el-card class="box-card" style="margin-bottom: 4px;" shadow="never">
       <div slot="header" class="clearfix">
         <span class="icon-title">
           <i class="el-icon-timer"></i>
@@ -17,7 +17,7 @@
       </div>
       <searchFrom  ref="childRef" @setSearchInfo="getSearchInfo" @openEditerDaily="openEditerDaily" :listType="{name:'dailyList'}" :not_writeList="not_write"/>
     </el-card>
-    <el-card class="box-card" style="height:72.5vh;display: flex;">
+    <el-card class="box-card" style="height:72.5vh;display: flex;" shadow="never">
       <dailyListVue :searchInfo="searchInfo" :reList="reList" :listType="{name:'dailyList'}" @openEditerDaily="openEditerDaily"  @openReViewDaily="openReViewDaily"/>
       <editerDailyVue :editerDailyProps="editerDailyProps" @closeEditer="closeEditer"  @writeUprefresh="writeUprefresh" v-if="editerDailyProps.dialogVisible" />
       <reViewDaily :reViewDailyProps="reViewDailyProps" v-if="reViewDailyProps.dialogVisible"/>
@@ -136,19 +136,26 @@ export default {
     }
 </style>
 <style lang="scss">
-#list{
+#list {
   padding: 10px;
   width: 100%;
   height: 100%;
   font-size: 14px;
-  .el-card{
+  background-color: #fff;
+
+  .el-card {
     width: 100%;
-    .el-card__header{
+    border: none;
+
+    .el-card__header {
       padding: 8px 20px;
-      .clearfix{
+      border: none;
+
+      .clearfix {
         display: flex;
         align-items: center;
-        .title{
+
+        .title {
           font-family: Poppins;
           font-style: normal;
           font-weight: 600;
@@ -157,7 +164,8 @@ export default {
           color: #2d2f39;
           margin-left: 12px;
         }
-        .icon-title{
+
+        .icon-title {
           width: 28px;
           height: 28px;
           display: flex;
@@ -170,16 +178,17 @@ export default {
         }
       }
     }
-    .el-card__body{
+
+    .el-card__body {
       flex: 1;
       width: 100%;
       display: flex;
       flex-direction: column;
       padding: 8px 20px;
-      #dailyList{
+
+      #dailyList {
         flex: 1;
       }
     }
   }
-}
-</style>
+}</style>

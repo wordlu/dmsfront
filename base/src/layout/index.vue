@@ -5,9 +5,9 @@
     <div class="content">
       <sidebar class="layout1-sidebar-container sidebar-container" />
       <div :class="{hasTagsView:needTagsView}" class="main-container">
-        <div :class="{'fixed-header':fixedHeader}">
+        <!-- <div :class="{'fixed-header':fixedHeader}">
           <tags-view v-if="needTagsView" />
-        </div>
+        </div> -->
         <app-main />
         <right-panel v-if="showSettings">
           <settings />

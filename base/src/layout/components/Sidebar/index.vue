@@ -3,6 +3,7 @@
     <logo v-if="showLogo" :collapse="isCollapse" />
     <el-scrollbar wrap-class="scrollbar-wrapper">
       <el-menu
+        class="layout1-menu"
         :router="false"
         :default-active="activeMenu"
         :collapse="isCollapse"
@@ -57,3 +58,13 @@ export default {
   }
 }
 </script>
+
+<style lang="scss" scoped>
+  .layout1-menu {
+    background-color: #fff;
+
+    .el-submenu__title {
+      background-color: #fff;
+    }
+  }
+</style>
