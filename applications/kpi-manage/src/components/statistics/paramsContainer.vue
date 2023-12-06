@@ -19,7 +19,7 @@
           <span> {{ item.value }}</span>
         </div>
       </el-collapse-item> -->
-      <el-collapse-item :title="{{ $t(`kpi['时空同步match后的DUT和GT']`) }}" name="3">
+      <el-collapse-item :title="$t(`kpi['时空同步match后的DUT和GT']`)" name="3">
         <div v-for="(item,index) in systemParamsInfo" :key="item.title+index">
           <span>{{ item.title }}</span>:
           <span> {{ item.value }}</span>

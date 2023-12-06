@@ -35,6 +35,9 @@ export async function bootstrap(props) {
 // to do
 export async function mount(props) {
   console.log('加载了')
+  props.onGlobalStateChange((state, prev) => {
+    i18n.global.locale.value = state.lang
+  });
   render(props)
 }
 

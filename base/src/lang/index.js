@@ -33,7 +33,7 @@ const messages = {
 export function getLanguage() {
   const chooseLanguage = Cookies.get('language')
   if (chooseLanguage) return chooseLanguage
-
+  Cookies.set('language','zh')
   // if has not choose language
   const language = (navigator.language || navigator.browserLanguage).toLowerCase()
   const locales = Object.keys(messages)
@@ -42,7 +42,7 @@ export function getLanguage() {
       return locale
     }
   }
-  return 'en'
+  return 'zh'
 }
 const i18n = new VueI18n({
   // set locale

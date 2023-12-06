@@ -8,7 +8,7 @@
 
       <div class="project-desc">
         <span class="project-name">
-          {{ projectInfo.name }}
+          {{projectInfo.name}}
         </span>
         <span class="project-explain">
           {{ projectInfo.description }}
@@ -26,7 +26,7 @@
           <img class="projectInfoStatistics" :src="item.icon" alt="" style="width:60px;height:60px">
           <div class="statistics-project-info">
             <div class="statistics-item-label">
-              {{ item.label }}
+              {{  $t(`common['${item.label}']`)}}
             </div>
             <div class="statistics-item-number">
               {{ item.Count }}
@@ -44,18 +44,18 @@
     <div class="charts" v-else>
       <div class="charts-title">
         <span>
-          统计数据
+          {{ $t(`porgect['统计数据']`) }}
         </span>
         <svg-icon icon-class="projectHomeSet" class="projectHomeSet" style="width:18px;height:18px" />
       </div>
       <div class="charts-item" id="d3Chart">
         <div class="chart-left">
-          <span>按场景类型统计个数（个）</span>
+          <span>{{ $t(`porgect['按场景类型统计个数（个）']`) }}</span>
           <div id="bar"></div>
         </div>
 
         <div class="chart-right">
-          <span>按场景类型统计持续时间（s）</span>
+          <span>{{ $t(`porgect['按场景类型统计持续时间（s）']`) }}</span>
           <div id="pie" style="display: flex; justify-content: center;">
             <div id="pieLegend" style="height: 260px;overflow-y:auto;overflow-x:hidden;margin-top: 20px;"></div>
           </div>

@@ -3,18 +3,23 @@
     <div id="topBar">
       <img class="login" :src="require('@/assets/images/Union.png')" alt="">
       <Dropdown v-if="activeRouter !== '/project/projectlist' && navMenutype == 'Dropdown'"/>
-      <div class="userSet" @click="clickAccount">
-        <img class="userImg" :src="require('@/assets/images/Ellipse 1.png')" alt="">
-        <span class="account">
-          {{ account }}
-        </span>
-        <svg-icon icon-class="down" class="down" style="width:16px;height:16px;margin-left:8px;"/>
-        <div class="dropdown" v-if="showDropdown">
-          <div class="dropdown-item" @click="logout">
-            退出登录
+      <div class="topbar-right">
+        <div class="userSet" @click="clickAccount">
+          <img class="userImg" :src="require('@/assets/images/Ellipse 1.png')" alt="">
+          <span class="account">
+            {{ account }}
+          </span>
+          <svg-icon icon-class="down" class="down" style="width:16px;height:16px;margin-left:8px;"/>
+          <div class="dropdown" v-if="showDropdown">
+            <div class="dropdown-item" @click="logout">
+              退出登录
+            </div>
           </div>
-        </div>
+        </div> 
+        
+        <lang-select class="right-menu-item hover-effect" style="margin-left: 10px;margin-top: 3px;"/>
       </div>
+      
     </div>
     <div class="breadcrumb">
       <Breadcrumb id="breadcrumb-container" class="breadcrumb-container" v-show="activeRouter !== '/project/projectlist'"/>
@@ -30,13 +35,14 @@
 </template>
 
 <script>
+import LangSelect from '@/components/LangSelect'
 import Cookies from 'js-cookie'
 import Breadcrumb from '@/components/Breadcrumb'
 import Dropdown from '@/components/Dropdown/Dropdown.vue'
 import navMenu from './navMenu/navMenu.vue'
 export default {
   components:{
-    Breadcrumb , Dropdown , navMenu
+    Breadcrumb , Dropdown , navMenu,LangSelect
   },
   data(){
     return{
@@ -99,6 +105,10 @@ export default {
     display: flex;
     justify-content: space-between;
     position: relative;
+    .topbar-right{
+      display: flex;
+      align-items: center;
+    }
     .login{
       width: 123px;
       height: 32px;

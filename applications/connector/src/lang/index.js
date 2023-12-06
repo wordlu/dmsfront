@@ -1,6 +1,7 @@
 import Vue from 'vue';
 import VueI18n from 'vue-i18n';
 import axios from 'axios';
+import jscookie from 'js-cookie'
 axios.defaults.withCredentials = true;
  
 Vue.use(VueI18n);
@@ -12,7 +13,7 @@ const messages = {
 };
 
 const i18n = new VueI18n({
-  locale: 'en', 
+  locale: jscookie.get('language'), 
   messages
 });
 

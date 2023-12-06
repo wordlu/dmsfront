@@ -56,8 +56,8 @@
       </div>
       <!-- 右边部分 日志栏 -->
       <div class="project-list-right">
-        <div>{{ jsonData.companyIntroduction }}</div>
-        <div>{{ jsonData.moreInfo }}{{ jsonData.email }}, {{ jsonData.phone }}.</div>
+        <div>{{ $t(`projectList['${jsonData.projectIntroduction}']`) }}</div>
+        <div>{{ $t(`projectList['${jsonData.moreInfo}']`) }}{{ jsonData.email }}, {{ jsonData.phone }}.</div>
       </div>
     </div>
   </div>
@@ -238,7 +238,6 @@ $sizeToPc:12px;
           margin-right: 11px;
         }
         .list-header-title{
-          width: 80px;
           /* Header/text-xl/CN-Medium */
           font-family: 'Noto Sans SC';
           font-style: normal;

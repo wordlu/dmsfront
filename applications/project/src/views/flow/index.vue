@@ -1,7 +1,7 @@
 <template>
   <div id="flow">
     <flowView :execution="execution" :isStop="isStop" :isRuning="isRuning" :pollingNum="pollingNum" @setClickNode="getClickNode" :clickNodeId="clickNodeId" :clickDataSetName="clickDataSetName"/>
-    <params :execParams="execParams" :isRuning="isRuning" @run="updateParams" @stop="stopRuning"  :switchClick="switchClick"/>
+    <params :execParams="execParams" :isRuning="isRuning" @run="updateParams" @stop="stopRuning" :switchClick="switchClick"/>
     <dataSet v-if="showDataSet" @handler="setDataSet" />
   </div>
 </template>

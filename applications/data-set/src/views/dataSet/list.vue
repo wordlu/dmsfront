@@ -6,7 +6,7 @@
         <div class="Grey-Background-box">
           <img src="/icon/default/数据集首页图标.svg" style="width: 40px;height: 40px;" alt="">
         </div>
-        <span>{{ $t(`dataSet['数据集']`) }}</span>
+        <span>{{ $t(`common['数据集']`) }}</span>
       </div>
       <div class="btn-add">
         <el-button type="primary" @click="openAddDataDom" icon="el-icon-plus">{{ $t(`dataSet['新增数据集']`) }}</el-button>
