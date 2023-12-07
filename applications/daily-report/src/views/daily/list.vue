@@ -27,7 +27,7 @@
 <script>
 import searchFrom from '@/components/daily/searchFrom.vue';
 import searchFromButton from '@/components/daily/searchFromButton.vue';
-import dailyListVue from '@/components/daily/dailyList.vue';
+import dailyListVue from '@/components/daily/dailyShowList.vue';
 import editerDailyVue from '@/components/daily/editerDaily.vue';
 import reViewDaily from '@/components/daily/reViewDaily.vue';
 import { func_report_unwrite } from '@/api/dailyReport'
