@@ -77,7 +77,8 @@ export default {
   methods: {
     getUsers(){
       let params={
-        sort:'-created'
+        sort:'-created',
+        role:'general'
       }
       this.$labelApi['findAll']('users',params)
       .then(res=>{
