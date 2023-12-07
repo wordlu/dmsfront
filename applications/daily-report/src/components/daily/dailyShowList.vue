@@ -17,9 +17,11 @@
       element-loading-spinner="el-icon-loading"
       :header-cell-style="{ color:'#000000', 'line-hight':'50px', 'text-align': 'center'}"
       :row-class-name="rowClassName"
+      :cell-class-name="cellClassName"
       >
       <el-table-column
         label="日报日期"
+
         align="center"
         width="130">
         <template slot-scope="scope">
@@ -698,12 +700,26 @@ export default {
         }
       }
       if (columnIndex === 1) {
-        const _row = this.spanNewArr[rowIndex] ? this.spanNewArr[rowIndex] : 0;
-        return {
-          rowspan: _row,
-          colspan: _row > 0 ? 1 : 0,
-        };
+        if (rowIndex === 0 || row.date != this.tableData[rowIndex-1].date) {
+          let rowspan = 0;
+          this.tableData.forEach( element => {
+            if (element.date === row.date) {
+              rowspan ++;
+            }
+          });
+          return [rowspan, 1];
+        }else {
+          return [0, 0];
+        }
       } 
+    },
+    cellClassName({row,column,rowIndex,columnIndex}){
+      if(columnIndex === 0){
+        return "columnIndex0"
+      }
+      if(columnIndex === 1){
+        return "columnIndex1"
+      }
     },
     setReviewstatus(reviewstatus){
       if(reviewstatus.filter((item)=>{
@@ -1187,5 +1203,15 @@ html body #dailyList .show-checkbox-row .el-checkbox__inner{
   position: relative;
   // background: pink;
   left: 10px;
+}
+.columnIndex0 {
+  // background-color: red;
+  border-right: none !important;
+  vertical-align: top !important;
+}
+.columnIndex1 {
+  // background-color: red;
+  border-left: none !important;
+  vertical-align: top !important;
 }
 </style>
