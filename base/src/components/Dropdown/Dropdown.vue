@@ -157,7 +157,7 @@ export default {
           }else{
             this.$router.push(item.path)
           }
-
+          location.reload()
         }
       }
     }
