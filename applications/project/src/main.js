@@ -4,6 +4,7 @@ import routers from './router'
 import store from '@/store'
 import '@/icons'  // 导入图标资源
 import SvgIcon from '@/components/SvgIcon/index.vue'// svg component
+import './permission' // permission control
 
 import ElementPlus from 'element-plus'
 import '@/styles/element.scss'

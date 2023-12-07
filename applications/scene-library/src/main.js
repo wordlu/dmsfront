@@ -8,13 +8,15 @@ import SvgIcon from '@/components/SvgIcon/index.vue'// svg component
 import ElementPlus from 'element-plus'
 import 'element-plus/theme-chalk/index.css'
 import i18n from './lang'
+import './permission' // permission control
+import store from '@/store'
 
 let instance = null
 let router = null
 function render(props) {
   const { dmsApi = {}, filter = {} } = props || {}
   router = routers
-  instance = createApp(App).component('svg-icon', SvgIcon).use(i18n).use(router).use(ElementPlus)
+  instance = createApp(App).component('svg-icon', SvgIcon).use(store).use(i18n).use(router).use(ElementPlus)
   instance.config.globalProperties.$api = dmsApi
   instance.config.globalProperties.$filter = filter
   instance.mount('#scene-library')

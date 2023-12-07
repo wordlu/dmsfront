@@ -5,13 +5,13 @@ import store from '@/store'
 import '@/icons'  // 导入图标资源
 import SvgIcon from '@/components/SvgIcon/index.vue'// svg component
 import i18n from './lang'
+import './permission' // permission control
 
 import ElementPlus from 'element-plus'
 import '@/styles/element.scss'
 import zhCn from 'element-plus/dist/locale/zh-cn.mjs'
 
 import * as ElementPlusIconsVue from '@element-plus/icons-vue'
-
 
 let instance = null
 let router = null

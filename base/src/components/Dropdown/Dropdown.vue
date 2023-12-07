@@ -150,11 +150,13 @@ export default {
       if(!item.openlevel){
         if(this.$route.fullPath !== item.path){
           if(item.idType){
-            this.$router.push(`${item.path}${jsCookie.get(item.idType)}` )
+            window.history.pushState(null,'',`${item.path}${jsCookie.get(item.idType)}`)
+            // this.$router.push(`${item.path}${jsCookie.get(item.idType)}`)
           }else{
-            this.$router.push(item.path)
+            window.history.pushState(null,'',item.path)
+            // this.$router.push(item.path)
           }
-
+          location.reload()
         }
       }
     }

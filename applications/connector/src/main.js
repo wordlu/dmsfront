@@ -8,6 +8,7 @@ import './icons' // icon
 import './utils/elDialog'
 import fuzzysearch from './fuzzysearch/fuzzysearch.js'
 import i18n from './lang'
+import './permission' // permission control
 
 import ElementUI from 'element-ui';
 import 'element-ui/lib/theme-chalk/index.css';
@@ -23,14 +24,12 @@ let instance = null
 let router = null
 function render(props) {
   router = routers
-
   instance = new Vue({
     router,
     store,
     i18n,
     render: h => h(App)
   }).$mount('#connector'); // 这里是挂载到自己的html中  基座会拿到这个挂载后的html 将其插入进去
-  
 }
 
 if (window.__POWERED_BY_QIANKUN__) { // 动态添加publicPath

@@ -19,7 +19,6 @@
           @clear="showAllTags"
           v-model="input">
         </el-autocomplete>
-
         <button class="refilter-btn" type='button' @click="reFilter">
           {{ $t(`common['重置筛选']`) }}
         </button>
@@ -102,7 +101,9 @@ export default {
     this.getIcons()
   },
   mounted(){
-    
+    // setTimeout(()=>{
+    //   this.$forceUpdate();
+    // },500)
   },
   methods:{
     getIcons(){

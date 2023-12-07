@@ -4,6 +4,23 @@
   </div>
 </template>
 
+<script>
+import jsCookie from 'js-cookie';
+export default {
+  mounted(){
+    this.$i18n.locale = jsCookie.get('language')?jsCookie.get('language'):'zh'
+  },
+  watch:{
+    '$i18n.messages':{
+      deep: true,
+      handler(val) {
+        console.log(this.$i18n,'val')
+      }
+    }
+  },
+}
+</script>
+
 <style lang="scss">
 *{
   padding: 0;

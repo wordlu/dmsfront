@@ -13,21 +13,22 @@ const messages = {
 };
 
 const i18n = new VueI18n({
-  locale: jscookie.get('language'), 
+  locale: jscookie.get('language')?jscookie.get('language'):'zh', 
   messages
 });
 
-mergeLocale('script')
-mergeLocale('common')
+// mergeLocale('script')
+// mergeLocale('common')
 
-function mergeLocale(project){
-  for(let key in messages){
-    axios.get(`/langs/${project}/${key}.json`).then(res=>{
-      i18n.mergeLocaleMessage(key, res.data)
-    }).catch((err)=>{
-      console.log(err,'err')
-    })
-  }
-}
+// async function mergeLocale(project){
+//   for(let key in messages){
+//     axios.get(`/langs/${project}/${key}.json`).then(res=>{
+//       messages[key] = Object.assign(messages[key],res.data)
+//       // i18n.mergeLocaleMessage(key, res.data)
+//     }).catch((err)=>{
+//       console.log(err,'err')
+//     })
+//   }
+// }
 
 export default i18n;
