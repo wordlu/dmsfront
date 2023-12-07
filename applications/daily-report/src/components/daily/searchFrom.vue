@@ -1,9 +1,9 @@
 <template>
   <div id="searchFrom">
     <div class="from">
-      <div>
+      <div class="form-area">
         <span class="from-item">
-          <b>项目：</b>
+          <b>项目</b>
           <el-select v-model="searchs.projects" filterable placeholder="请选择" size="mini" @change="projectsChange">
             <el-option
               v-for="item in projects"
@@ -15,7 +15,7 @@
         </span>
         <!-- 隐藏售前项目搜索 -->
         <span class="from-item"  v-if="false&&searchs.projects =='售前项目'">
-          <b>售前项目：</b>
+          <b>售前项目</b>
           <el-select v-model="projects2pre" filterable placeholder="请选择" size="mini" clearable>
             <el-option
               v-for="item in projects2"
@@ -27,7 +27,7 @@
           </el-select>
         </span>
         <span class="from-item">
-          <b>部门：</b>
+          <b>部门</b>
           <el-select v-model="searchs.department" filterable placeholder="请选择" size="mini" clearable @change="changeDepartments">
             <el-option
               v-for="item in departments"
@@ -38,7 +38,7 @@
           </el-select>
         </span>
         <span class="from-item">
-        <b>用户名称：</b>
+        <b>用户名称</b>
         <el-select v-model="searchs.account" filterable placeholder="请选择" size="mini">
           <el-option
             v-for="item in members"
@@ -49,7 +49,7 @@
         </el-select>
       </span>
         <span class="from-item">
-          <b>审核状态：</b>
+          <b>审核状态</b>
           <el-select v-model="searchs.status" placeholder="请选择" size="mini">
             <el-option
               v-for="item in auditStatus"
@@ -59,24 +59,22 @@
             </el-option>
           </el-select>
         </span>
-        <span class="from-item">
+        <!-- <span class="from-item">
           <el-button @click="searchList" type="primary" size="mini" icon="el-icon-search">
             搜索
           </el-button>
         </span>
         <span class="from-item">
           <el-button size="mini" @click="searchRefresh" icon="el-icon-refresh">搜索重置</el-button>
-        </span>
+        </span> -->
         <!-- <el-button v-if="listType.name == 'dailyReview'" style="width: auto;" @click="func_report_bulk_review()" type="primary" size="mini" icon="el-icon-search">
       批量审核通过
       </el-button> -->
       </div>
-      <div>
+      <!-- <div>
         <span class="from-item" v-if="listType.name == 'dailyList'">
           <el-button type="primary" size="mini" icon="el-icon-edit" @click="openEditerDaily('write')" plain>填 写 日 报</el-button>
-          <!-- 日报导入 -->
           <el-button type="primary" size="mini" icon="el-icon-upload" @click="updateFile()" plain>日 报 导 入</el-button>
-          <!-- 补填 -->
           <el-button v-for="item in not_writeList.slice(0,1)" :key="item" type="danger" size="mini" icon="el-icon-edit-outline" @click="openEditerDaily('writeUp');setCookie('Fill_in_date', item, 7);" plain>
             <span style="font-family:monospace;">  补填 {{item}}</span>
           </el-button>
@@ -93,7 +91,7 @@
             </el-dropdown-menu>
           </el-dropdown>
         </span>
-      </div>
+      </div> -->
     </div>
     <uploadFileVue :uploadFileProps="uploadFileProps" @reList="reList" v-if="uploadFileProps.dialogVisible"/>
   </div>
@@ -393,13 +391,27 @@ export default {
 }
 
 #searchFrom{
-  .from-item{
-    display: inline-block;
-    margin-right: 15px;
-    padding: 5px 0;
+  border-radius: 12px;
+  background: #F9F9FB;
+  padding: 12px;
+
+  .form-area {
+    display: flex;
+
+    .from-item{
+      // display: inline-block;
+      display: flex;
+      flex-direction: column;
+      margin-right: 15px;
+      padding: 5px 0;
+
+       b {
+        color: #8D91A5;
+        font-size: 12px;
+        margin-bottom: 4px;
+       }
+    }
   }
-
-
 
 }
 </style>

@@ -1,24 +1,23 @@
 <template>
   <div id="list">
     <el-card class="box-card" style="margin-bottom: 4px;" shadow="never">
-      <div slot="header" class="clearfix">
-        <span class="icon-title">
-          <i class="el-icon-timer"></i>
-        </span>
-        <span class="title">日报列表</span>
-        <br>
-        <span v-if="not_write.length<1" style="margin-left: 10px;">您有{{not_write.length}}条日报需要补填</span>
-        <el-tooltip  v-if="not_write.length" :content="not_write.slice(0,5).join(',')+(not_write.length&&not_write.length>6?'...':'')" effect="dark">
-        <!-- 鼠标悬浮时显示 tooltip 的触发元素 -->
-        <span  style="margin-left: 10px;">您有{{not_write.length}}条日报需要补填</span>
-      </el-tooltip>
-        <span>
-        </span>
+      <div slot="header" class="clearfix-card">
+        <div class="left-area">
+          <span class="title">日报列表</span>
+          <div class="tips">
+            <span v-if="not_write.length < 1" style="margin-left: 10px;">您有{{ not_write.length }}条日报需要补填</span>
+            <el-tooltip  v-if="not_write.length" :content="not_write.slice(0, 5).join(',') + (not_write.length && not_write.length > 6 ? '...' : '')" effect="dark">
+              <!-- 鼠标悬浮时显示 tooltip 的触发元素 -->
+              <span  style="margin-left: 10px;">您有{{ not_write.length }}条日报需要补填</span>
+            </el-tooltip>
+          </div>
+        </div>
+        <searchFromButton  ref="childRef" @setSearchInfo="getSearchInfo" @openEditerDaily="openEditerDaily" :listType="{ name: 'dailyList' }" :not_writeList="not_write"/>
       </div>
-      <searchFrom  ref="childRef" @setSearchInfo="getSearchInfo" @openEditerDaily="openEditerDaily" :listType="{name:'dailyList'}" :not_writeList="not_write"/>
+      <searchFrom  ref="childRef" @setSearchInfo="getSearchInfo" @openEditerDaily="openEditerDaily" :listType="{ name: 'dailyList' }" :not_writeList="not_write"/>
     </el-card>
     <el-card class="box-card" style="height:72.5vh;display: flex;" shadow="never">
-      <dailyListVue :searchInfo="searchInfo" :reList="reList" :listType="{name:'dailyList'}" @openEditerDaily="openEditerDaily"  @openReViewDaily="openReViewDaily"/>
+      <dailyListVue :searchInfo="searchInfo" :reList="reList" :listType="{ name: 'dailyList' }" @openEditerDaily="openEditerDaily"  @openReViewDaily="openReViewDaily"/>
       <editerDailyVue :editerDailyProps="editerDailyProps" @closeEditer="closeEditer"  @writeUprefresh="writeUprefresh" v-if="editerDailyProps.dialogVisible" />
       <reViewDaily :reViewDailyProps="reViewDailyProps" v-if="reViewDailyProps.dialogVisible"/>
     </el-card>
@@ -27,12 +26,13 @@
 
 <script>
 import searchFrom from '@/components/daily/searchFrom.vue';
+import searchFromButton from '@/components/daily/searchFromButton.vue';
 import dailyListVue from '@/components/daily/dailyList.vue';
 import editerDailyVue from '@/components/daily/editerDaily.vue';
 import reViewDaily from '@/components/daily/reViewDaily.vue';
 import { func_report_unwrite } from '@/api/dailyReport'
 export default {
-  components:{ searchFrom , dailyListVue , editerDailyVue , reViewDaily },
+  components:{ searchFrom , dailyListVue , editerDailyVue , reViewDaily, searchFromButton },
   data(){
     return {
       loading:true,
@@ -151,18 +151,30 @@ export default {
       padding: 8px 20px;
       border: none;
 
-      .clearfix {
+      .clearfix-card {
         display: flex;
+        justify-content: space-between;
+        // flex-direction: column;
         align-items: center;
+
+        .left-area {
+          display: flex;
+          align-items: center;
+        }
 
         .title {
           font-family: Poppins;
           font-style: normal;
           font-weight: 600;
-          font-size: 16px;
+          // font-size: 16px;
+          font-size: 28px;
           line-height: 40px;
           color: #2d2f39;
           margin-left: 12px;
+        }
+
+        .tips {
+
         }
 
         .icon-title {
