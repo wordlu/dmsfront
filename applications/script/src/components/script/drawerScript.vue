@@ -92,8 +92,8 @@
           </el-form-item>
         </el-form>
         <span class="drawer-footer">
-          <el-button size="mini" @click="DrawerScriptProps.dialogVisible = false">取 消</el-button>
-          <el-button size="mini" type="primary" @click="submitForm('ruleForm')">{{ DrawerScriptProps.type == 'add'?'创 建 算 法':'编 辑 算 法'}} </el-button>
+          <el-button size="mini" @click="DrawerScriptProps.dialogVisible = false">{{ $t(`script['取消']`) }}</el-button>
+          <el-button size="mini" type="primary" @click="submitForm('ruleForm')">{{ DrawerScriptProps.type == 'add'?$t(`common['创建']`):$t(`common['编辑']`)}}{{ $t(`script['算法']`) }} </el-button>
         </span>
       </div>
     </el-drawer>
@@ -274,7 +274,11 @@ export default {
       this.ruleForm.parameter.splice(index, 1);
     },
     handleClose(done) {
-      this.$confirm(this.$t(`common['确认关闭']`)+'？')
+      this.$confirm(this.$t(`common['确认关闭']`)+'？',i18n.global.t(`common['系统提示']`), {
+            confirmButtonText: i18n.global.t(`common['确定']`),
+            cancelButtonText: i18n.global.t(`common['取消']`),
+            type: 'warning'
+        })
         .then(_ => {
           done();
           this.DrawerScriptProps.dialogVisible = false

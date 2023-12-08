@@ -154,7 +154,8 @@ export default {
 
   .filter-btn{
     height: 40px;
-    width: 96px;
+    // width: 96px;
+    padding: 0px 8px;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -194,7 +195,7 @@ export default {
         line-height: 32px!important;
       }
       .refilter-btn{
-        width: 85px;
+        // width: 85px;
         height: 32px;
         padding: 5px 12px;
         margin-left: 8px;

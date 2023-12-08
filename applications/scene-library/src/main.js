@@ -8,8 +8,8 @@ import SvgIcon from '@/components/SvgIcon/index.vue'// svg component
 import ElementPlus from 'element-plus'
 import 'element-plus/theme-chalk/index.css'
 import i18n from './lang'
-import './permission' // permission control
 import store from '@/store'
+import './permission' // permission control
 
 let instance = null
 let router = null
@@ -36,6 +36,9 @@ export async function bootstrap(props) {
 
 // to do
 export async function mount(props) {
+  props.onGlobalStateChange((state, prev) => {
+    i18n.global.locale.value = state.lang
+  });
   render(props)
 }
 

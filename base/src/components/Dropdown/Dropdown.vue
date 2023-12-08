@@ -9,13 +9,13 @@
             <!-- <svg-icon :icon-class="item.iconClass" style="width: 20px;height: 20px;" /> -->
             <img :src="item.iconClass" alt="" style="width: 20px;height: 20px;">
           </div>
-          {{ item.name }}
+          {{ $t(`navMenu['${item.name}']`) }}
         </div>
         <svg-icon class="openlevel" icon-class="openlevel" style="width: 12px;height: 12px;" v-if="item.openlevel" />
         <div class="list-item-l2" v-if="item.openlevel && item.isShow">
           <div class="list-item-l2-list">
             <div class="list-item-l2-item" v-for="(l2_item,l2_index) in item.children" :key="l2_index" @click.stop="toPath(l2_item)">
-              {{ l2_item.name }}
+              {{ $t(`navMenu['${l2_item.name}']`) }}
             </div>
           </div>
         </div>
@@ -36,7 +36,7 @@ export default {
           path:`/project/connectorList/`,
           idType:'projectId',
           iconClass:'/icon/default/连接器.svg',
-           isShow:false
+          isShow:false
         },
         {
           name:"数据集",

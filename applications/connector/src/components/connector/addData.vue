@@ -137,7 +137,11 @@ export default {
       this.$refs[formName].resetFields();
     },
     handleClose(done) {
-      this.$confirm(this.$t(`connector['确认关闭']`)+'？')
+      this.$confirm(this.$t(`connector['确认关闭']`)+'？',i18n.global.t(`common['系统提示']`), {
+            confirmButtonText: i18n.global.t(`common['确定']`),
+            cancelButtonText: i18n.global.t(`common['取消']`),
+            type: 'warning'
+        })
         .then(_ => {
           this.$emit('closeAddDataDom')
         })

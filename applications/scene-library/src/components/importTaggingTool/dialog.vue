@@ -121,7 +121,7 @@
                         </el-table-column>
                         <el-table-column
                             fixed="right"
-                            label="操作"
+                            :label="$t(`common['操作']`)"
                             width="120"
                             >
                             <template #default="scope">
@@ -387,7 +387,7 @@ export default {
         },
         open() {
             this.$confirm(i18n.global.t(`common['确认关闭']`)+'?',i18n.global.t(`common['系统提示']`), {
-                confirmButtonText: i18n.global.t(`common['确定']`),
+                confirmButtonText: i18n.global.t(`common['确认']`),
                 cancelButtonText: i18n.global.t(`common['取消']`),
                 type: 'warning'
             }).then(() => {

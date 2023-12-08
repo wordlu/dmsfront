@@ -56,17 +56,17 @@ getApplications()
         v-model="search"
         class="w-50 m-2"
         size="small"
-        placeholder="Search nodes"
+        :placeholder="$t(`common['搜索节点']`)"
         :suffix-icon="Search"
         @change="searchNodes"
       />
     </div>
     <div class="demo-collapse">
       <el-collapse v-model="activeNames" @change="handleChange">
-        <el-collapse-item title="输入" name="1">
+        <el-collapse-item :title="$t(`common['输入']`)" name="1">
           <nodeBox :type="'input'" :text="inputData.title" :data="inputData" v-if="isHidden(inputData.title)" />
         </el-collapse-item>
-        <el-collapse-item title="输出" name="2">  
+        <el-collapse-item :title="$t(`common['输出']`)" name="2">  
           <span v-for="(item,index) in outputData" :key="index">
             <nodeBox :type="'output'" :text="item.name" :data="item" v-if="isHidden(item.name)" />
           </span>
@@ -74,7 +74,7 @@ getApplications()
           <!-- <nodeBox :type="'output'" :text="'KPI'" />
           <nodeBox :type="'output'" :text="'Scene'" /> -->
         </el-collapse-item>
-        <el-collapse-item title="算法" name="3">
+        <el-collapse-item :title="$t(`common['算法']`)" name="3">
           <span v-for="(item,index) in scripts" :key="index">
             <nodeBox :type="'task'" :text="item.title" :data="item" v-if="isHidden(item.title)" />
           </span>

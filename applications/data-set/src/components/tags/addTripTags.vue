@@ -14,7 +14,7 @@
             <el-input v-model="ruleForm.name"></el-input>
           </el-form-item>
           <el-form-item :label="$t(`dataSet['标签分类']`)" prop="category">
-            <el-select v-model="ruleForm.category" placeholder="请选择标签分类" @change="getIcons()">
+            <el-select v-model="ruleForm.category" :placeholder="$t(`dataSet['请选择标签分类']`)" @change="getIcons()">
               <el-option label="trip" value="trip"></el-option>
               <el-option :label="$t(`dataSet['项目']`)" value="项目"></el-option>
               <el-option :label="$t(`dataSet['批次']`)" value="批次"></el-option>

@@ -26,13 +26,13 @@ const deleteNode = ()=>{
 
 <template>
   <div id="nodeTool">
-    <label>名称:</label>
+    <label>{{ $t(`common['名称']`) }}:</label>
     <div>
-      <el-input v-model="data.name" :disabled="data.type !== 'inputCustom'" @change="setDataName" placeholder="请输入节点名称" />
+      <el-input v-model="data.name" :disabled="data.type !== 'inputCustom'" @change="setDataName" :placeholder="$t(`flow['请输入节点名称']`)" />
     </div>
-    <label>操作:</label>
+    <label>{{ $t(`common['操作']`) }}:</label>
     <div>
-      <el-button type="danger" @click="deleteNode">删除节点</el-button>
+      <el-button type="danger" @click="deleteNode">{{ $t(`flow['删除节点']`) }}</el-button>
     </div>
   </div>
 </template>

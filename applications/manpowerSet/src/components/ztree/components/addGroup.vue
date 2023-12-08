@@ -1,9 +1,9 @@
 <template>
-  <div class="addUser">
+  <div id="addUser">
     <el-dialog
       :title="addGropProps.type?$t(`overview['编辑二级用户组']`):$t(`overview['添加二级用户组']`)"
       :visible.sync="addGropProps.dialogVisible"
-      width="30%"
+      width="488px"
       :before-close="handleClose">
       <span>
         <el-form :model="ruleForm" :rules="rules" ref="ruleForm" size="small" label-width="100px" class="demo-ruleForm">
@@ -30,9 +30,9 @@
               </el-option>
             </el-select>
           </el-form-item>
-          <el-form-item>
-            <el-button type="primary" @click="submitForm('ruleForm')" :loading="loading">{{ addGropProps.type?$t(`overview['修改组信息']`):$t(`overview['立即创建']`) }}</el-button>
-            <el-button @click="cancel">{{ $t(`common['取消']`) }}</el-button>
+          <el-form-item class="submit">
+            <el-button class="cancel-btn" @click="cancel">{{ $t(`common['取消']`) }}</el-button>
+            <el-button class="create-btn" @click="submitForm('ruleForm')" :loading="loading">{{ addGropProps.type?$t(`overview['修改组信息']`):$t(`overview['立即创建']`) }}</el-button>
           </el-form-item>
         </el-form>
       </span>
@@ -170,6 +170,24 @@ export default {
 }
 </script>
 
-<style>
-
+<style lang="scss">
+#addUser{
+  .el-dialog__body{
+    padding-bottom: 4px;
+  }
+  .submit{
+    .el-form-item__content{
+      float: right;
+    }
+    .create-btn{
+      border-radius: 8px;
+      background: var(--02-brand-p-400, #FF7900);
+      color: #ffffff;
+    }
+    .cancel-btn{
+      border-radius: 8px;
+      background: var(--01-netural-n-040, #F3F4F7);
+    }
+  }
+}
 </style>

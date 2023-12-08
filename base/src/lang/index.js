@@ -28,7 +28,8 @@ const messages = {
   ja: {
     ...jaLocale,
     ...elementJaLocale
-  }
+  },
+  jp: {}
 }
 export function getLanguage() {
   const chooseLanguage = Cookies.get('language')

@@ -12,7 +12,7 @@
           <svg-icon icon-class="down" class="down" style="width:16px;height:16px;margin-left:8px;"/>
           <div class="dropdown" v-if="showDropdown">
             <div class="dropdown-item" @click="logout">
-              退出登录
+              {{ $t(`navMenu['退出登录']`) }}
             </div>
           </div>
         </div> 

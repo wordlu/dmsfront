@@ -19,7 +19,7 @@ const actions = {
         jp: {}
       };
 
-      await mergeLocale('porject')
+      await mergeLocale('porgect')
       await mergeLocale('common')
 
       resolve(true)

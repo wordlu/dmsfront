@@ -230,11 +230,12 @@ export default {
 
   .filter-btn{
     height: 40px;
-    width: 96px;
+    // width: 96px;
     display: flex;
     justify-content: center;
     align-items: center;
     user-select:none;
+    padding: 0px 8px;
     span{
       margin: 0px 6.5px;
     }
@@ -270,7 +271,7 @@ export default {
         line-height: 32px!important;
       }
       .refilter-btn{
-        width: 85px;
+        // width: 85px;
         height: 32px;
         padding: 5px 12px;
         margin-left: 8px;

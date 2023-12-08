@@ -1,6 +1,5 @@
 <template>
   <div >
-
     <!-- v-model="innerVisible" -->
     <el-dialog
       id="addTags"
@@ -38,8 +37,7 @@
   </div>
 </template>
 
-
-<script  setup>
+<script setup>
 import { ref } from 'vue'
 import { ElMessageBox } from 'element-plus'
 import i18n from '@/lang';
@@ -58,7 +56,6 @@ const handleClose = (done) => {
 </script>
 
 <script>
-
 import tags from '@/components/dialog/tags.vue';//
 // import addTripTags from '@/components/dialog/addTripTags.vue'
 
@@ -118,7 +115,11 @@ export default {
       this.$refs[formName].resetFields();
     },
     handleClose(done) {
-      this.$confirm(i18n.global.t(`common['确认关闭']`)+'？')
+      this.$confirm(i18n.global.t(`common['确认关闭']`)+'？',i18n.global.t(`common['系统提示']`), {
+            confirmButtonText: i18n.global.t(`common['确定']`),
+            cancelButtonText: i18n.global.t(`common['取消']`),
+            type: 'warning'
+        })
         .then(_ => {
           this.$emit('setAddTagsInnerVisible')
         })

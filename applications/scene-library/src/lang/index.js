@@ -1,6 +1,5 @@
 import {createI18n} from 'vue-i18n'
-import axios from 'axios'
-  
+import jscookie from 'js-cookie';
 const messages = {
   en: {},
   zh: {},
@@ -8,7 +7,7 @@ const messages = {
 };
 
 const i18n = createI18n({
-  locale: 'en',
+  locale: jscookie.get('language')?jscookie.get('language'):'zh',
   legacy: false, // 如果要支持compositionAPI，此项必须设置为false;
   globalInjection: true, // 全局注册$t方法
   messages,
