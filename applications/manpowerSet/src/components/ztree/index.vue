@@ -171,10 +171,10 @@ export default {
           this.$emit('reData')
         })
       }).catch(() => {
-        this.$message({
-          type: 'info',
-          message: this.$t('common["取消输入"]')
-        });       
+        // this.$message({
+        //   type: 'info',
+        //   message: this.$t('common["取消输入"]')
+        // });       
       });
     },
     deleteLevel(node) {
