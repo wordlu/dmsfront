@@ -7,10 +7,9 @@
     <el-table
       :data="tableData"
       style="width: 100%;"
-      :span-method="firstSpanMethod"
+      :span-method="objectSpanMethod"
       :height="tableHeight"
       border
-      default-expand-all
       lazy
       v-loading="loading"
       element-loading-text="拼命加载中"
@@ -18,9 +17,10 @@
       :header-cell-style="{ color:'#000000', 'line-hight':'50px', 'text-align': 'center'}"
       :row-class-name="rowClassName"
       :cell-class-name="cellClassName"
+      :header-cell-class-name="headerCellClassName"
       >
       <el-table-column
-        label="日报日期"
+        label="日期"
 
         align="center"
         width="130">
@@ -60,10 +60,14 @@
         <el-table-column
           prop="projectkey"
           label="项目"
-          align="center"
+          align="left"
           style="padding: 0;"
-          width="180">
-          
+          width="120">
+          <template slot-scope="scope">
+            <div v-if="!scope.row.hasChildren" class="projectkey">
+              <el-tag style="margin-bottom: 2px;" type="info">{{ scope.row.projectkey }}</el-tag>
+            </div>
+          </template>
         </el-table-column>
         <el-table-column
         v-if="$store.getters.func_reviewers_info.user_department.department !==''"
@@ -72,6 +76,11 @@
           align="center"
           style="padding: 0;"
           width="120">
+          <template slot-scope="scope">
+            <div v-if="!scope.row.hasChildren" class="reviewer_account">
+              <el-tag style="margin-bottom: 2px;" type="warning">{{ scope.row.reviewer_account }}</el-tag>
+            </div>
+          </template>
         </el-table-column>
         <el-table-column
           prop="worktype"
@@ -87,17 +96,25 @@
           prop="worktype"
           label="工时类型"
           width="150">
+          <template slot-scope="scope">
+            <div v-if="!scope.row.hasChildren" class="worktype">
+              <el-tag style="margin-bottom: 2px;" effect="plain" type="warning">{{ scope.row.worktype }}</el-tag>
+            </div>
+          </template>
         </el-table-column>
         <el-table-column
           prop="normaltime"
-          label="工时"
+          label="正常工时 | 加班工时"
           align="center"
-          min-width="140">
+          width="132">
           <template slot-scope="scope">
-            <span v-if="!scope.row.hasChildren">
-              <el-tag type="success" style="margin-bottom: 2px;">正常工时：{{ scope.row.normaltime }} 小时</el-tag>
-              <el-tag type="danger">加班工时：{{ scope.row.overtime }} 小时</el-tag>
-            </span>
+            <div v-if="!scope.row.hasChildren" class="normal-time">
+              <!-- <el-tag type="success" style="margin-bottom: 2px;">{{ scope.row.normaltime }} 小时</el-tag>
+              <el-tag type="danger">{{ scope.row.overtime }} 小时</el-tag> -->
+              <span class="normaltime">{{ scope.row.normaltime }}小时</span>
+              <span class="separate">|</span>
+              <span class="overtime">{{ scope.row.overtime }}小时</span>
+            </div>
           </template>
         </el-table-column>
         <el-table-column
@@ -129,50 +146,35 @@
         fixed="right"
         align="center"
         label="操作"
-        width="200"
+        width="60"
         >
-        <!-- <template slot="header">
-          <el-switch v-model="globalSwitch" @change="handleGlobalSwitchChange" />
-        </template> -->
-        <template slot-scope="scope">
+        <!-- <template slot-scope="scope">
           <span v-if="scope.row.hasChildren && listType.name == 'dailyList'">
 
             <el-button type="text" size="small" @click="editer(scope.row,'update')" :disabled="setReviewstatus(scope.row.reviewstatus).status == '已审核'?true:setReviewstatus(scope.row.reviewstatus).status == '审核不通过'?false:true">编辑</el-button>
+
             <el-button @click="handleClick(scope.row)" type="text" size="small">详情</el-button>
+
             <el-tooltip v-if="isEgo(scope.row).isNoPass" class="item" effect="dark" :content="`已被审核员 ${isEgo(scope.row).noPassName.toString()} 置为不通过 `+(scope.row.rejectreason?scope.row.rejectreason:'')" placement="left">
               <i class="el-icon-warning" style="color:#E6A23C"></i>
             </el-tooltip>
           </span>
-          <span v-if="scope.row.hasChildren && listType.name == 'dailyReview'">
-            <!-- 判断是不是审核人 -->
-            <span v-if="isEgo(scope.row).isReviewers">
-              <!-- 如果是审核人 -->
-              <!-- 判断自己是否审核过 -->
-              <span v-if="!isEgo(scope.row).review">
-                <!-- 未审核过 -->
-                <!-- <el-link type="primary" @click="pass(scope.row)">通过</el-link> -->
-                <!-- <el-link type="primary" @click="noPass(scope.row)">不通过</el-link> -->
-                <!-- <el-link v-if="isEgo(scope.row).isNoPass" type="primary"  @click="showReviewDialog(scope.row,'pass')" :disabled="(isEgo(scope.row).noPassName.toString()&&(isEgo(scope.row).noPassName.toString()!==func_reviewers_info.user_department.self_account))">审核</el-link> -->
-                <el-link type="primary"  @click="showReviewDialog(scope.row,'pass')" :disabled="(isEgo(scope.row).isNoPass&&(isEgo(scope.row).noPassName.toString()!==func_reviewers_info.user_department.self_account))">审核</el-link>
-                <el-tooltip v-if="isEgo(scope.row).isNoPass" class="item" effect="dark" :content="`已被审核员 ${isEgo(scope.row).noPassName.toString()} 置为不通过`" placement="left">
-                  <i class="el-icon-warning" style="color:#E6A23C"></i>
-                </el-tooltip>
-              </span>
-              <span v-if="isEgo(scope.row).review">
-                <!-- 审核过 -->
-                <!-- <el-link type="primary" v-if="(scope.row.status == '已审核' || scope.row.status == '审核不通过' || scope.row.status == '审核中' || scope.row.status == '审核通过')" @click="rePass(scope.row)">重新审核</el-link> -->
-                <el-link type="primary" v-if="(scope.row.status == '已审核' || scope.row.status == '审核不通过' || scope.row.status == '审核中' || scope.row.status == '审核通过')" @click="showReviewDialog(scope.row,'rePass')" :disabled="((scope.row.status == '审核不通过')&&(isEgo(scope.row).noPassName.toString()!=func_reviewers_info.user_department.self_account))">重新审核</el-link>
-                <!-- {{isEgo(scope.row).isNoPass}}--{{isEgo(scope.row).noPassName.toString()==func_reviewers_info.user_department.self_account}}--{{func_reviewers_info.user_department.self_account}} -->
-                <el-tooltip v-if="isEgo(scope.row).isNoPass&&(isEgo(scope.row).noPassName.toString()==func_reviewers_info.user_department.self_account)" class="item" effect="dark" :content="`已被审核员 ${isEgo(scope.row).noPassName.toString()} 置为不通过 `+(scope.row.rejectreason?scope.row.rejectreason:'')" placement="left">
-                  <i class="el-icon-warning" style="color:#E6A23C"></i>
-                </el-tooltip>
-              </span>
-              <!-- <span v-if="isEgo(scope.row).review">
-                <i style="color:#13ce66" v-if="(scope.row.status == '未审核' || scope.row.status == '审核中')">我已审核</i>
-              </span> -->
+        </template> -->
+        <template slot-scope="scope">
+          <el-dropdown @command="(val) => handleCommand(val, scope.row)" class="table-opt">
+            <span class="el-dropdown-link">
+              <el-button @click="handleClickDropdown(scope.row)" type="text" size="small" icon="el-icon-more"></el-button>
             </span>
-            <el-button @click="handleClick(scope.row)" type="text" size="small">详情</el-button>
-          </span>
+            <el-dropdown-menu slot="dropdown">
+              <el-dropdown-item 
+                :disabled="setReviewstatus(scope.row.reviewstatus).status == '已审核'?true:setReviewstatus(scope.row.reviewstatus).status == '审核不通过'?false:true"
+                command="编辑" icon="el-icon-more">编辑</el-dropdown-item>
+              <el-dropdown-item command="详情" icon="el-icon-more">详情</el-dropdown-item>
+              <!-- <el-tooltip v-if="isEgo(scope.row).isNoPass" class="item" effect="dark" :content="`已被审核员 ${isEgo(scope.row).noPassName.toString()} 置为不通过 `+(scope.row.rejectreason?scope.row.rejectreason:'')" placement="left">
+                <i class="el-icon-warning" style="color:#E6A23C"></i>
+              </el-tooltip> -->
+            </el-dropdown-menu>
+          </el-dropdown>
         </template>
       </el-table-column>
     </el-table>
@@ -242,6 +244,7 @@ export default {
       // auditOpinion: '',
       //
       fiftertableData:[],
+      tableTreeData: [],
       aboutMe:true,
       options:{
         limit:10,
@@ -254,7 +257,7 @@ export default {
       loading:false,
       projects:[],
       multipleSelection:[],
-
+      activeRow:{},
     }
   },
   watch:{
@@ -297,6 +300,19 @@ export default {
 
   },
   methods: {
+    handleCommand(command, rowdata) {
+      console.log(command, row)
+      const row = this.tableTreeData.filter(it => it.id === rowdata.parentId)[0]
+      if (!row) return;
+      if (command == '编辑'){
+        this.editer(row,'update')
+      } else if (command == '详情'){
+        this.handleClick(row)
+      }
+    },
+    handleClickDropdown(e){
+      this.activeRow = e
+    },
     // 新审核相关
     showReviewDialog(row,type) {
 
@@ -685,8 +701,8 @@ export default {
     //     }
     //   }
     // },
-    firstSpanMethod:function ({ row, column, rowIndex, columnIndex }) {
-      if (columnIndex === 0) {
+    objectSpanMethod:function ({ row, column, rowIndex, columnIndex }) {
+      if (columnIndex === 0 || columnIndex === 1 || column.label === '操作') {
         if (rowIndex === 0 || row.date != this.tableData[rowIndex-1].date) {
           let rowspan = 0;
           this.tableData.forEach( element => {
@@ -699,25 +715,20 @@ export default {
           return [0, 0];
         }
       }
-      if (columnIndex === 1) {
-        if (rowIndex === 0 || row.date != this.tableData[rowIndex-1].date) {
-          let rowspan = 0;
-          this.tableData.forEach( element => {
-            if (element.date === row.date) {
-              rowspan ++;
-            }
-          });
-          return [rowspan, 1];
-        }else {
-          return [0, 0];
-        }
-      } 
+    },
+    headerCellClassName({row, column, rowIndex, columnIndex}) {
+      if (column.label === '状态' || column.label === '描述') {
+        return "headerCelldefault withBorder"
+      } else if (column.label === '任务' || column.label === '项目') {
+        return "headerCelldefault textLeft"
+      }
+      return "headerCelldefault"
     },
     cellClassName({row,column,rowIndex,columnIndex}){
       if(columnIndex === 0){
         return "columnIndex0"
       }
-      if(columnIndex === 1){
+      if(columnIndex === 1 || column.label === '操作'){
         return "columnIndex1"
       }
     },
@@ -752,9 +763,6 @@ export default {
     },
     pass(row){
       // 新审核
-
-
-
       this.$confirm(`通过账户 ${row.account}的日报(${this.dateFormat('YYYY-mm-dd',row.date)}日)`, '操作提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
@@ -1101,10 +1109,11 @@ export default {
           }
         }
         // self.tableData = list;
+        self.tableTreeData = list
+        console.log("listtttt",list)
         const arr = self.fn(list)
         self.tableData = arr
         self.fiftertableData = arr
-        
         console.log(this.fiftertableData,'fiftertableData');
         self.loading = false;
       })
@@ -1116,6 +1125,7 @@ export default {
             const val = el
             val.date = top.date
             val.reviewstatus = top.reviewstatus
+            val.parentId = top.id
             res.push(val)
           }
           el.children && res.push(...this.fn(el.children, el))
@@ -1154,10 +1164,6 @@ export default {
         const dateTimePart = date.substring(0, 10);
         return dateTimePart
       }
-
-
-
-
       let ret="";
       date = new Date(date);
       const opt = {
@@ -1190,6 +1196,51 @@ export default {
   .el-table--medium .el-table__cell {
       padding: 4px 0;
   }
+
+  .el-table--scrollable-y .el-table__body-wrapper {
+      color: #2D2F39;
+      font-size: 14px;
+  }
+
+  .table-opt {
+    .el-icon-more {
+      color: #5a5e72;
+    }
+  }
+
+  .el-icon-success {
+    color: #50BBAE !important;
+  }
+  .el-icon-error {
+    color: #EB4747 !important;
+  }
+  .el-icon-edit-outline {
+    color: #FF7900 !important;
+  }
+
+  .normal-time {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    .normaltime {
+      color: #50BBAE;
+    }
+
+    .overtime {
+      color: #EB4747;
+    }
+
+    .separate {
+      margin: 4px;
+    }
+  }
+
+  // 去掉hover背景色
+  .el-table tbody tr:hover>td {
+      background-color:#fff !important 
+  }
+
 }
 .el-descriptions-item__label{
   width: 100px!important;
@@ -1211,7 +1262,38 @@ html body #dailyList .show-checkbox-row .el-checkbox__inner{
 }
 .columnIndex1 {
   // background-color: red;
-  border-left: none !important;
+  // border-left: none !important;
   vertical-align: top !important;
 }
+.headerCelldefault {
+  color: #8D91A5 !important;
+  background: #f3f4f7 !important;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 500;
+  border-right: none !important;
+}
+.withBorder {
+  border-right: 1px solid #dfe6ec !important;
+}
+.textLeft {
+  text-align: left !important;
+}
+
+.worktype {
+  .el-tag--plain.el-tag--warning {
+    background-color: #fff;
+    border-color: #FF7900;
+    color: #FF7900;
+  }
+}
+
+.reviewer_account {
+  .el-tag.el-tag--warning {
+    background-color: #FF7900;
+    border-color: #FF7900;
+    color: #fff;
+  }
+}
+
 </style>
