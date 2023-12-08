@@ -64,16 +64,19 @@ export default {
               name:"编辑流程",
               path:`/project/flowEdit/`,
               idType:'flowId',
+              isShow: jsCookie.get('customflow') === 'true'?true:false
             },
             {
               name:"当前流程",
               path:`/project/projectFlow/`,
               idType:'flowId',
+              isShow:true
             },
             {
               name:"历史记录",
               path:`/project/projectFlowHistory/`,
               idType:'flowId',
+              isShow:true
             }
           ]
         },

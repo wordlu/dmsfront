@@ -57,6 +57,7 @@
 <script>
 import tags from '@/components/tags/tags.vue'
 import { func_custom_script } from '@/api/script'
+import jsCookie from 'js-cookie'
 
 export default {
   components:{
@@ -78,7 +79,8 @@ export default {
         project:this.$route.params.id,
         sort:'-created',
         "filter[created][min]":'2000-01-01 00:00:00'
-      }
+      },
+      customflow:false
     }
   },
   watch:{
@@ -105,6 +107,7 @@ export default {
     }
   },
   created(){
+    this.customflow = jsCookie.get('customflow') === 'true'?true:false
     this.getList()
   },
   methods: {

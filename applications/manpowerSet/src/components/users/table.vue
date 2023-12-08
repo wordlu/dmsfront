@@ -43,7 +43,9 @@
               <el-button type="text" size="small" icon="el-icon-more"></el-button>
             </span>
             <el-dropdown-menu slot="dropdown">
-              <el-dropdown-item  command="del" icon="el-icon-more">{{ $t(`common['删除']`) }}</el-dropdown-item>
+              <!-- <el-dropdown-item command="changePwd" icon="el-icon-more">修改密码</el-dropdown-item> -->
+              <!-- <el-dropdown-item command="edit" icon="el-icon-more">编辑</el-dropdown-item> -->
+              <el-dropdown-item  command="del" icon="el-icon-more">{{ $t('common[删除]') }}</el-dropdown-item>
             </el-dropdown-menu>
           </el-dropdown>
         </template>

@@ -52,6 +52,7 @@ import tagsVue from '@/components/tags/tags.vue'
 import filterTagsVue from '@/components/tags/filterTags.vue'
 import scriptTable from '@/components/script/table.vue'
 import drawerScript from '@/components/script/drawerScript.vue'
+import jsCookie from 'js-cookie'
 
 export default {
   components:{
@@ -69,8 +70,12 @@ export default {
       DrawerScriptProps:{
         dialogVisible:false
       },
-      reList:0
+      reList:0,
+      customflow:false
     }
+  },
+  created(){
+    this.customflow = jsCookie.get('customflow') === 'true'?true:false
   },
   methods:{
     closeDrawerScript(){

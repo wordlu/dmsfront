@@ -345,7 +345,7 @@ export default {
             if(rule){
               this.$notify({
                 title: this.$t(`common['警告']`),
-                message: `${this.$t(`common['输出参数']`)} ${i+1} ${this.$t(`common['']`)}`,
+                message: `${this.$t(`common['输出参数']`)} ${i+1} ${this.$t(`common['命名规范有误']`)}`,
                 type: 'warning'
               });
               return;

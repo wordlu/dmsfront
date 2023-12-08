@@ -41,7 +41,7 @@
             </span>
             <el-dropdown-menu slot="dropdown">
               <el-dropdown-item command="数据详情" icon="el-icon-more">{{ $t(`dataSet['数据详情']`) }}</el-dropdown-item>
-              <el-dropdown-item command="数据可视化" icon="el-icon-more">{{ $t(`dataSet['数据可视化']`) }}</el-dropdown-item>
+              <el-dropdown-item command="数据可视化" icon="el-icon-more" v-if="customflow">{{ $t(`dataSet['数据可视化']`) }}</el-dropdown-item>
               <el-dropdown-item command="编辑" icon="el-icon-more">{{ $t(`common['编辑']`) }}</el-dropdown-item>
               <el-dropdown-item command="删除" icon="el-icon-more">{{ $t(`common['删除']`) }}</el-dropdown-item>
             </el-dropdown-menu>
@@ -65,6 +65,7 @@
 
 <script>
 import tags from '@/components/tags/tags.vue'
+import jsCookie from 'js-cookie'
 export default {
   components:{
     tags
@@ -111,7 +112,8 @@ export default {
         project:this.$route.params.id,
         sort:'-created',
         "filter[created][min]":'2000-01-01 00:00:00'
-      }
+      },
+      customflow:false
     }
   },
   watch:{
@@ -138,6 +140,7 @@ export default {
     }
   },
   created(){
+    this.customflow = jsCookie.get('customflow') === 'true'?true:false
     this.getList()
   },
   methods: {

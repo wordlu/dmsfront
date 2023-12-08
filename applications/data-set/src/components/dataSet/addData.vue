@@ -28,7 +28,11 @@
             </el-radio-group>
           </el-form-item>
           <el-form-item :label="$t(`dataSet['连接器名称']`)" prop="connector" v-if="activeTab == 1">
+<<<<<<< HEAD
             <el-select v-model="ruleForm.connector" @change="changeConnector">
+=======
+            <el-select v-model="ruleForm.connector" placeholder="请选择连接器名称" @change="changeConnector">
+>>>>>>> IRM
               <span v-for="(item,index) in connectorconfigs" :key="index">
                 <span v-if="item.category == activeConnectorCategory">
                   <el-option v-for="(connector_item,connector_idx) in item.connectors" :key="connector_idx" :label="connector_item.name" :value="connector_item.id"></el-option>
@@ -109,7 +113,11 @@
       </span>
       <span slot="footer" class="dialog-footer">
         <el-button size="mini" @click="addDataProps.dialogVisible = false">{{$t(`common['取消']`)}}</el-button>
+<<<<<<< HEAD
         <el-button size="mini" type="primary" @click="submitForm('ruleForm')">{{$t(`common['立即创建']`)}}</el-button>
+=======
+        <el-button size="mini" type="primary" @click="submitForm('ruleForm')">{{$t(`common['创建']`)}}</el-button>
+>>>>>>> IRM
       </span>
     </el-dialog>
   </div>
