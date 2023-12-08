@@ -9,6 +9,7 @@
       style="width: 100%;"
       :span-method="objectSpanMethod"
       :height="tableHeight"
+      tooltip-effect="dark"
       border
       lazy
       v-loading="loading"
@@ -85,6 +86,7 @@
         <el-table-column
           prop="worktype"
           label="任务"
+          show-overflow-tooltip
           min-width="180">
           <template slot-scope="scope">
           <span v-if="!scope.row.hasChildren">
@@ -1190,6 +1192,9 @@ export default {
 </script>
 
 <style lang="scss" >
+.el-tooltip__popper { 
+  max-width:50%;
+}
 #dailyList{
   // height:67.5vh;
   height:59.5vh;
@@ -1240,6 +1245,8 @@ export default {
   .el-table tbody tr:hover>td {
       background-color:#fff !important 
   }
+
+  
 
 }
 .el-descriptions-item__label{
