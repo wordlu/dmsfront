@@ -17,7 +17,6 @@ let instance = null
 let router = null
 function render(props) {
   router = routers
-
   instance = new Vue({
     router,
     store,

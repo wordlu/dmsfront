@@ -19,7 +19,7 @@
         <span class="custom-tree-node" slot-scope="{ node,data }"  @mouseenter="mouseenter(data)" @mouseleave="mouseleave(data)">
           <span class="node-label">
             {{ node.label }}
-            <el-tooltip :content="$t(`common['编辑']`)" placement="bottom" effect="light" v-if="data.show && data.index == 2">
+            <el-tooltip :content="$t(`common['编辑']`)" placement="bottom" effect="light" v-if="data.show">
               <svg-icon icon-class="edit" class="edit" style="width:10px;height:10px;cursor: pointer;margin-left: 3px;" @click="updateGroup(node)"/>
             </el-tooltip>
           </span>
@@ -215,7 +215,7 @@ export default {
       this.addGropProps.type = 'edit'
       this.addGropProps.row = node.data
 
-      if (this.selectedFirstLevel) {
+      if (node.data.index == 1) {
         this.$prompt(node.data.name+this.$t(`overview['将更名为']`), this.$t(`overview['编辑组']`), {
         confirmButtonText: this.$t(`common['确定']`),
         cancelButtonText: this.$t(`common['取消']`),
@@ -227,10 +227,10 @@ export default {
           this.$emit('reData')
         })
       }).catch(() => {
-        this.$message({
-          type: 'info',
-          message: this.$t('common["取消输入"]')
-        });       
+        // this.$message({
+        //   type: 'info',
+        //   message: this.$t('common["取消输入"]')
+        // });       
       });
       }else{
         this.addGropProps.dialogVisible = true
