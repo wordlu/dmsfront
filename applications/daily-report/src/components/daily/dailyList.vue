@@ -159,7 +159,7 @@
           </template>
         </el-table-column>
         <el-table-column
-          prop="worktype"
+          prop="summary"
           label="任务"
           min-width="180">
           <template slot-scope="scope">

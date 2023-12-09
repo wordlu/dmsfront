@@ -1,5 +1,13 @@
 <template>
   <div id="dailyList">
+    <el-pagination
+      class="pagination-normal"
+      layout="prev, pager, next"
+      @current-change="handleCurrentChange"
+      small
+      :page-size="options.limit"
+      :total="total">
+    </el-pagination>
     <!-- <el-button @click="bulkReview" type="primary" size="mini" icon="el-icon-search">
       批量审核通过
     </el-button> -->
@@ -61,12 +69,12 @@
         <el-table-column
           prop="projectkey"
           label="项目"
-          align="left"
+          align="center"
           style="padding: 0;"
           width="120">
           <template slot-scope="scope">
             <div v-if="!scope.row.hasChildren" class="projectkey">
-              <el-tag style="margin-bottom: 2px;" type="info">{{ scope.row.projectkey }}</el-tag>
+              <el-tag style="margin-bottom: 2px;width: 106px;" type="info">{{ scope.row.projectkey }}</el-tag>
             </div>
           </template>
         </el-table-column>
@@ -84,7 +92,7 @@
           </template>
         </el-table-column>
         <el-table-column
-          prop="worktype"
+          prop="summary"
           label="任务"
           show-overflow-tooltip
           min-width="180">
@@ -96,11 +104,12 @@
         </el-table-column>
         <el-table-column
           prop="worktype"
+          align="center"
           label="工时类型"
           width="150">
           <template slot-scope="scope">
             <div v-if="!scope.row.hasChildren" class="worktype">
-              <el-tag style="margin-bottom: 2px;" effect="plain" type="warning">{{ scope.row.worktype }}</el-tag>
+              <el-tag style="margin-bottom: 2px;width: 106px;" effect="plain" type="warning">{{ scope.row.worktype }}</el-tag>
             </div>
           </template>
         </el-table-column>
@@ -181,7 +190,7 @@
       </el-table-column>
     </el-table>
 
-    <el-pagination
+    <!-- <el-pagination
       :current-page.sync="currentPage"
       @size-change="handleSizeChange"
       @current-change="handleCurrentChange"
@@ -189,7 +198,7 @@
       :page-size="options.limit"
       layout="total, sizes, prev, pager, next, jumper"
       :total="total">
-    </el-pagination>
+    </el-pagination> -->
     <!-- 审核弹窗 -->
     <el-dialog
       :visible.sync="dialogVisible"
@@ -213,9 +222,6 @@
         placeholder="请输入不通过原因"
         style="margin-top: 10px;"
       ></el-input>
-
-
-
       <span slot="footer" class="dialog-footer">
         <el-button size="mini" @click="dialogVisible = false">取 消</el-button>
         <el-button size="mini" type="primary" v-if="(this.rowReviewRow.status == '已审核' || this.rowReviewRow.status == '审核不通过' || this.rowReviewRow.status == '审核中' || this.rowReviewRow.status == '审核通过')" @click="reSubmitReview">确定</el-button>
@@ -249,7 +255,7 @@ export default {
       tableTreeData: [],
       aboutMe:true,
       options:{
-        limit:10,
+        limit:20,
         offset:0
       },
       tableData: [],
@@ -1242,11 +1248,23 @@ export default {
   }
 
   // 去掉hover背景色
-  .el-table tbody tr:hover>td {
+  .el-table tbody tr:hover>td, .el-table__fixed-right tbody tr:hover>td{
       background-color:#fff !important 
   }
 
-  
+  .pagination-normal {
+    position: absolute;
+    top: 111px;
+    right: 40px;
+  }
+
+  .el-pagination button:disabled, .el-pagination .btn-next, .el-pager li, .el-pagination .btn-prev {
+    background: transparent;
+  }
+
+  .el-pager li.active {
+    color: #FF7900;
+  }
 
 }
 .el-descriptions-item__label{
