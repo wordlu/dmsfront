@@ -203,7 +203,7 @@
             </el-table>
           </div>
           <div class="create-btn-area">
-            <div class="create-btn" @click="handleAdd(tableData.length, {})">
+            <div class="create-btn" @click="handleAdd(tableData.length-1, {})">
               <i class="el-icon-circle-plus-outline"></i>
               <span class="title">新增条例</span>
             </div>
@@ -360,8 +360,8 @@ export default {
       },
       rules: {
       },
-      // tableData:[{type:"add-row",normaltime:0,overtime:0}],
-      tableData:[],
+      tableData:[{type:"add-row",normaltime:0,overtime:0}],
+      // tableData:[],
       currentPage: 1,
       loading: false,
       workTypes:[
@@ -888,12 +888,9 @@ export default {
       // this.editerData = {}
       this.editerData.index = index
       console.log(index,11111)
-
-      // console.log('index',index,'this.tableData',this.tableData,row);
-      // 没有填
       if(index === 0){
-        this.tableData.push({type:"add-row",normaltime:0,overtime:0});
         this.$set(this.tableData[index],"type","add")
+        this.tableData.push({type:"add-row",normaltime:0,overtime:0});
         this.total = this.tableData.length;
         this.editer.dialogVisible = true
 
