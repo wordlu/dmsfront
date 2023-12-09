@@ -4,6 +4,7 @@
       :title="editerDailyProps.title"
       :visible.sync="editerDailyProps.dialogVisible"
       width="1200px"
+      tooltip-effect="dark"
       top="50px"
       v-dialogDrag
       :before-close="handleClose">
@@ -65,59 +66,62 @@
                 label="项目名称"
                 width="180">
                 <template slot-scope="scope">
-                  <el-select v-model="scope.row.projectkey" @change="changeProjectkey(scope.row)" placeholder="请选择项目" v-if="scope.row.type == 'add'" size="mini">
+                  <!-- <el-select v-model="scope.row.projectkey" @change="changeProjectkey(scope.row)" placeholder="请选择项目" v-if="scope.row.type == 'add'" size="mini">
                     <el-option
                       v-for="item in filterProjects()"
                       :key="item.projectkey"
                       :label="item.name"
                       :value="item.projectkey">
                     </el-option>
-                  </el-select>
-                  <span v-else-if="scope.row.type == 'add-row'"></span>
-                  <span v-else>{{ scope.row.projectkey }}</span>
+                  </el-select> -->
+                  <span v-if="scope.row.type == 'add-row'"></span>
+                  <!-- <span v-else>{{ scope.row.projectkey }}</span> -->
+                  <span v-else>{{ filterTableValue('name','projectkey',scope.row.projectkey,filterProjects()) }}</span>
                 </template>
               </el-table-column>
               <el-table-column
                 label="项目缩写"
                 width="120">
                 <template slot-scope="scope">
-                  <el-select v-model="scope.row.projectkey" readonly @change="changeProjectkey(scope.row)" placeholder="请选择项目" v-if="scope.row.type == 'add'" size="mini">
+                  <!-- <el-select v-model="scope.row.projectkey" readonly @change="changeProjectkey(scope.row)" placeholder="请选择项目" v-if="scope.row.type == 'add'" size="mini">
                     <el-option
                       v-for="item in filterProjects()"
                       :key="item.projectkey"
                       :label="item.projectkey"
                       :value="item.projectkey">
                     </el-option>
-                  </el-select>
-                  <span v-else-if="scope.row.type == 'add-row'"></span>
-                  <span v-else>{{ scope.row.projectkey }}</span>
+                  </el-select> -->
+                  <span v-if="scope.row.type == 'add-row'"></span>
+                  <span v-else>{{  filterTableValue('projectkey','projectkey',scope.row.projectkey,filterProjects()) }}</span>
                 </template>
               </el-table-column>
               <el-table-column
                 label="售前项目名称"
+                show-overflow-tooltip
                 width="180">
                 <template slot-scope="scope">
-                  <el-select v-model="scope.row.secprojectname" :disabled="!hassecprojectname(scope.row.projectkey)" placeholder="请选择项目" v-if="scope.row.type == 'add'" size="mini">
+                  <!-- <el-select v-model="scope.row.secprojectname" :disabled="!hassecprojectname(scope.row.projectkey)" placeholder="请选择项目" v-if="scope.row.type == 'add'" size="mini">
                     <el-option
                       v-for="item in secprojectList.filter((item)=>{return ((item.status !== '已关闭')&&(item.status !== '暂停')&&(item.level ==2))})"
                       :key="item.name"
                       :label="item.name"
                       :value="item.name">
                     </el-option>
-                  </el-select>
+                  </el-select> -->
 
                   <!-- <el-input size="mini" v-model.trim="scope.row.secprojectname" :disabled="!hassecprojectname(scope.row.projectkey)" v-if="scope.row.type == 'add'" placeholder="请输入内容"></el-input> -->
-                  <span v-else-if="scope.row.type == 'add-row'"></span>
-                  <span v-else>{{ scope.row.secprojectname }}</span>
+                  <span v-if="scope.row.type == 'add-row'"></span>
+                  <span v-else>{{ filterTableValue('name','secprojectname',scope.row.secprojectname,secprojectList.filter((item)=>{return ((item.status !== '已关闭')&&(item.status !== '暂停')&&(item.level ==2))}))  }}</span>
                 </template>
               </el-table-column>
               <el-table-column
                 label="任务"
                 width="180">
                 <template slot-scope="scope">
-                  <el-input size="mini" v-model.trim="scope.row.summary" v-if="scope.row.type == 'add'" placeholder="请输入内容"></el-input>
-                  <span v-else-if="scope.row.type == 'add-row'"></span>
+                  <!-- <el-input size="mini" v-model.trim="scope.row.summary" v-if="scope.row.type == 'add'" placeholder="请输入内容"></el-input> -->
+                  <span v-if="scope.row.type == 'add-row'"></span>
                   <span v-else>{{ scope.row.summary }}</span>
+
                 </template>
               </el-table-column>
               <el-table-column
@@ -126,14 +130,15 @@
                 width="180">
                 <template slot-scope="scope">
                   <span v-if="scope.row.type == 'add-row'"></span>
-                  <el-select v-else v-model="scope.row.worktype" placeholder="请选择工时类型" size="mini">
+                  <span v-else>{{ scope.row.worktype }}</span>
+                  <!-- <el-select v-else v-model="scope.row.worktype" placeholder="请选择工时类型" size="mini">
                     <el-option
                       v-for="item in workTypes"
                       :key="item"
                       :label="item"
                       :value="item">
                     </el-option>
-                  </el-select>
+                  </el-select> -->
                 </template>
               </el-table-column>
               <el-table-column
@@ -141,7 +146,8 @@
                 width="180">
                 <template slot-scope="scope">
                   <span v-if="scope.row.type == 'add-row'"></span>
-                  <el-input-number v-else v-model="scope.row.normaltime" size="mini" :precision="1" :min="0.0" :step="0.5" :max="24"></el-input-number>
+                  <span v-else>{{ scope.row.normaltime }}</span>
+                  <!-- <el-input-number v-else v-model="scope.row.normaltime" size="mini" :precision="1" :min="0.0" :step="0.5" :max="24"></el-input-number> -->
                 </template>
               </el-table-column>
               <el-table-column
@@ -150,7 +156,8 @@
                 width="180">
                 <template slot-scope="scope">
                   <span v-if="scope.row.type == 'add-row'"></span>
-                  <el-input-number v-else v-model="scope.row.overtime" size="mini" :precision="1" :min="0.0" :step="0.5" :max="24"></el-input-number>
+                  <span v-else>{{ scope.row.overtime }}</span>
+                  <!-- <el-input-number v-else v-model="scope.row.overtime" size="mini" :precision="1" :min="0.0" :step="0.5" :max="24"></el-input-number> -->
                 </template>
               </el-table-column>
               <el-table-column
@@ -158,14 +165,15 @@
                 width="120">
                 <template slot-scope="scope">
                   <span v-if="scope.row.type == 'add-row'"></span>
-                  <el-select v-else v-model="scope.row.status" placeholder="请选择任务状态" size="mini">
+                  <span v-else>{{ scope.row.status }}</span>
+                  <!-- <el-select v-else v-model="scope.row.status" placeholder="请选择任务状态" size="mini">
                     <el-option
                       v-for="item in taskStatus"
                       :key="item"
                       :label="item"
                       :value="item">
                     </el-option>
-                  </el-select>
+                  </el-select> -->
                 </template>
               </el-table-column>
               <el-table-column
@@ -173,7 +181,8 @@
                 width="350">
                 <template slot-scope="scope">
                   <span v-if="scope.row.type == 'add-row'"></span>
-                  <el-input size="mini" v-else v-model="scope.row.comments"  placeholder="请输入内容"></el-input>
+                  <span v-else>{{ scope.row.comments }}</span>
+                  <!-- <el-input size="mini" v-else v-model="scope.row.comments"  placeholder="请输入内容"></el-input> -->
                 </template>
               </el-table-column>
               <el-table-column
@@ -183,12 +192,13 @@
                 width="120"
                 :formatter="formatter">
                 <template slot-scope="scope">
-                  <el-link
+                  <!-- <el-link
                     type="primary"
                     v-if="scope.row.type == 'add-row'"
                     @click="handleAdd(scope.$index, scope.row)"
                   >新增一条</el-link>
-                  <span v-else>
+                  <span v-else> -->
+                  <span v-if="scope.row.type !== 'add-row'">
                     <el-link
                     type="danger"
                     @click="handleDelete(scope.$index, scope.row)"
@@ -422,6 +432,11 @@ export default {
 
   },
   methods:{
+    filterTableValue(key, keyname, value, arr) {
+      const data =  arr.filter(it => it[keyname] === value)[0]
+      if (!data) return ''
+      return data[key]
+    },
     headerCellClassName({row, column, rowIndex, columnIndex}) {
       if (column.label === '任务' || column.label === '项目' || column.label === '进展描述') {
         return "headerCelldefault textLeft"
