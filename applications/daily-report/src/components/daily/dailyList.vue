@@ -18,25 +18,24 @@
       :header-cell-style="{ color:'#000000', 'line-hight':'50px', 'text-align': 'center'}"
       :tree-props="{children: 'children', hasChildren: 'hasChildren'}"
       :row-class-name="rowClassName"
-    >
-    
-    <!-- @selection-change="handleSelectionChange"
-      :selectable="selectableFunc" -->
+      @selection-change="handleSelectionChange"
+      :selectable="selectableFunc">
 
-      <!-- <el-table-column
+      <el-table-column
       type="selection"
       width="55">
-      </el-table-column> -->
-  <!-- 
+      </el-table-column>
+
       <el-table-column
         fixed
         align="center"
         width="50">
         <template slot-scope="scope">
           <span v-if="!scope.row.hasChildren">
+            <!-- ⌊_______ -->
           </span>
         </template>
-      </el-table-column> -->
+      </el-table-column>
 
       <el-table-column
         label="日报日期"
@@ -76,10 +75,10 @@
         </template>
       </el-table-column>
 
-      <!-- <el-table-column
+      <el-table-column
         prop="account"
         label="任务详情"
-        width="120"> -->
+        width="120">
         <el-table-column
           prop="projectkey"
           label="项目"
@@ -159,7 +158,7 @@
           </template>
         </el-table-column>
         <el-table-column
-          prop="summary"
+          prop="worktype"
           label="任务"
           min-width="180">
           <template slot-scope="scope">
@@ -208,7 +207,7 @@
           </template>
         </el-table-column>
 
-      <!-- </el-table-column> -->
+      </el-table-column>
 
       <el-table-column
         fixed="right"
