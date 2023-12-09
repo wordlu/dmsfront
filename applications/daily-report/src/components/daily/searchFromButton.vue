@@ -6,7 +6,7 @@
         <span style="font-family:monospace;">补填</span>
         <!-- <i class="el-icon-arrow-down el-icon--right"></i> -->
       </el-button>
-      <el-dropdown class="drop-btn" v-if="not_writeList.length && not_writeList.length>1" trigger="click" ref="dropdownDrop">
+      <el-dropdown class="drop-btn" v-if="not_writeList.length && not_writeList.length>=1" trigger="click" ref="dropdownDrop">
         <span class="el-dropdown-link">
           <i class="el-icon-arrow-down el-icon--right"></i>
         </span>
