@@ -1,28 +1,26 @@
 <template>
   <div id="review">
-    <el-card class="box-card" style="margin-bottom: 4px;">
-      <div slot="header" class="clearfix">
-        <span class="icon-title">
-          <i class="el-icon-timer"></i>
+    <el-card class="box-card" style="margin-bottom: 4px;" shadow="never">
+      <div slot="header" class="clearfix-card">
+        <div class="left-area">
+          <span class="title">审核列表</span>
+        </div>
+        <span style="display: flex;">
+          <el-button style="width: 120px;" @click="func_report_bulk_review()" type="primary" size="mini" icon="el-icon-edit">
+            批量审核通过
+          </el-button>
+          <!-- <el-switch :disabled="$store.getters.func_reviewers_info.user_department.department =='rdvp'" style="vertical-align: middle;position: relative;top: 4px;left: 4px;" -->
+          <el-switch v-if="false"  style="vertical-align: middle;position: relative;top: 4px;left: 4px;"
+            @change="showAllHandle"
+            v-model="showAll"
+            active-text="与我有关">
+          </el-switch>
         </span>
-        <span class="title">审核列表</span>
       </div>
       <searchFrom @setSearchInfo="getSearchInfo"  :searchInfo="searchInfo" :func_report_bulk_review="func_report_bulk_review"  :listType="{name:'dailyReview'}" />
-      <span style="display: flex;">
-        <el-button style="width: 120px;" @click="func_report_bulk_review()" type="primary" size="mini" icon="el-icon-edit">
-      批量审核通过
-      </el-button>
-      <!-- <el-switch :disabled="$store.getters.func_reviewers_info.user_department.department =='rdvp'" style="vertical-align: middle;position: relative;top: 4px;left: 4px;" -->
-      <el-switch v-if="false"  style="vertical-align: middle;position: relative;top: 4px;left: 4px;"
-        @change="showAllHandle"
-        v-model="showAll"
-        active-text="与我有关">
-      </el-switch>
-      </span>
-
-
+      
     </el-card>
-    <el-card class="box-card" style="height:76.5vh;display: flex;">
+    <el-card class="box-card" style="height:76.5vh;display: flex;" shadow="never">
       <dailyListVue ref="dailyListVue" :searchInfo="searchInfo" :listType="{name:'dailyReview'}" @openReViewDaily="openReViewDaily" />
       <reViewDaily :reViewDailyProps="reViewDailyProps" v-if="reViewDailyProps.dialogVisible"/>
     </el-card>
@@ -79,19 +77,46 @@ export default {
   width: 100%;
   height: 100%;
   font-size: 14px;
+  background-color: #fff;
+
+  .el-button--primary {
+    color: #fff;
+    border-radius: 4px;
+    background-color: #FF7900;
+    border-color: #FF7900;
+  }
+
+  .button-normal:hover, .button-normal:active, .button-normal:focus {
+    color: #FF7900;
+    border-radius: 4px;
+    border-color: #FF7900;
+  }
+
   .el-card{
     width: 100%;
+    border: none;
+
     .el-card__header{
       padding: 8px 20px;
-      .clearfix{
+      border: none;
+
+      .clearfix-card{
         display: flex;
         align-items: center;
+        justify-content: space-between;
+
+        .left-area {
+          display: flex;
+          align-items: center;
+        }
+
         .title{
           font-family: Poppins;
           font-style: normal;
           font-weight: 600;
-          font-size: 16px;
+          // font-size: 16px;
           line-height: 40px;
+          font-size: 28px;
           color: #2d2f39;
           margin-left: 12px;
         }
@@ -114,6 +139,7 @@ export default {
       display: flex;
       flex-direction: column;
       padding: 8px 20px;
+
       #dailyList{
         flex: 1;
       }

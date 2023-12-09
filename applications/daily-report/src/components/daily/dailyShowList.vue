@@ -8,10 +8,6 @@
       :page-size="options.limit"
       :total="total">
     </el-pagination>
-    <!-- <el-button @click="bulkReview" type="primary" size="mini" icon="el-icon-search">
-      批量审核通过
-    </el-button> -->
-    <!-- row-key="id" -->
     <el-table
       :data="tableData"
       style="width: 100%;"
