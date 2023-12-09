@@ -3,14 +3,14 @@
     <div class="filter-btn" @click="openFilterContent">
       <svg-icon icon-class="dataSetListFilter" class="dataSetListFilter" style="width:15px;height:15px"/>
       <span>
-        筛选
+        {{ $t(`common['筛选']`) }}
       </span>
       <svg-icon icon-class="dataSetlistRight" class="dataSetlistRight" style="width:12px;height:12px"/>
     </div>
     <div class="filter-btn-content" v-if="showFilterContent">
       <div class="filter-bar">
         <el-autocomplete
-          placeholder="搜索标签"
+          :placeholder="$t(`common['搜索标签']`)"
           style="height:32px;width:208px"
           :fetch-suggestions="querySearchAsync"
           clearable
@@ -25,13 +25,13 @@
         </el-autocomplete>
 
         <button class="refilter-btn" type='button' @click="reFilter">
-          重置筛选
+          {{ $t(`common['重置筛选']`) }}
         </button>
       </div>
 
       <div class="filter-icons">
         <el-tooltip class="item" v-for="(item,index) in restaurants" :key="index" effect="dark" :content="item.name" placement="bottom">
-          <el-badge :value="icons.findIndex(i=>i.name === item.name) > -1 ? '已选' : '' " class="item" type="primary">
+          <el-badge :value="icons.findIndex(i=>i.name === item.name) > -1 ? $t(`common['已选']`) : '' " class="item" type="primary">
             <span @click="seticons(item)" :key="index" class="icon-item"  :style="{'background':item.color}">
               <img v-if="item.sub != 'custom'" :src="'/'+item.pattern" alt="" style="width:32px;height:32px">
               <span class="icon-item-custom" v-if="item.sub == 'custom'">
@@ -154,7 +154,8 @@ export default {
 
   .filter-btn{
     height: 40px;
-    width: 96px;
+    // width: 96px;
+    padding: 0px 8px;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -194,7 +195,7 @@ export default {
         line-height: 32px!important;
       }
       .refilter-btn{
-        width: 85px;
+        // width: 85px;
         height: 32px;
         padding: 5px 12px;
         margin-left: 8px;

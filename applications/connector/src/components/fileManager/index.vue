@@ -1,7 +1,7 @@
 <template>
   <div id="fileManager">
     <el-dialog
-      title="文件管理器"
+      :title="$t(`connector['文件管理器']`)"
       :visible.sync="fileManagerProps.dialogVisible"
       width="40%"
       :before-close="handleClose"
@@ -15,8 +15,8 @@
         </div>
       </span>
       <span slot="footer" class="dialog-footer">
-        <el-button size="mini" @click="fileManagerProps.dialogVisible = false">取 消</el-button>
-        <el-button size="mini" type="primary" @click="fileManagerProps.dialogVisible = false">确 定</el-button>
+        <el-button size="mini" @click="fileManagerProps.dialogVisible = false">{{ $t(`connector['取消']`) }}</el-button>
+        <el-button size="mini" type="primary" @click="fileManagerProps.dialogVisible = false">{{ $t(`connector['确认']`) }}</el-button>
       </span>
     </el-dialog>
   </div>

@@ -14,7 +14,7 @@
             :key="index" 
             :class="`tabs-item ${activeTab==item.id?'tabs-item-active':''} ${item.id>1?'borderNone':''}`"
             @click="setTab(item)">
-            {{item.label}}
+            {{ $t(`dataSet['${item.label}']`) }}
           </div>
         </div>
 
@@ -24,18 +24,18 @@
           </el-form-item>
           <el-form-item :label="$t(`dataSet['连接器类型']`)" v-if="activeTab == 1">
             <el-radio-group v-model="activeConnectorCategory" @change="changeActiveConnectorCategory">
-              <el-radio v-for="(item,index) in connectorconfigs" :key="index" :label="item.category"></el-radio>
+              <el-radio v-for="(item,index) in connectorconfigs" :key="index" :label="$t(`dataSet['${item.category}']`)"></el-radio>
             </el-radio-group>
           </el-form-item>
           <el-form-item :label="$t(`dataSet['连接器名称']`)" prop="connector" v-if="activeTab == 1">
-            <el-select v-model="ruleForm.connector" placeholder="请选择连接器名称" @change="changeConnector">
+            <el-select v-model="ruleForm.connector" @change="changeConnector">
               <span v-for="(item,index) in connectorconfigs" :key="index">
                 <span v-if="item.category == activeConnectorCategory">
                   <el-option v-for="(connector_item,connector_idx) in item.connectors" :key="connector_idx" :label="connector_item.name" :value="connector_item.id"></el-option>
                 </span>
               </span>
             </el-select>
-            <el-button type="primary" @click="openAddConnector" icon="el-icon-plus" style="margin-left:10px" size="mini" plain>新增连接器</el-button>
+            <el-button type="primary" @click="openAddConnector" icon="el-icon-plus" style="margin-left:10px" size="mini" plain>{{ $t(`dataSet['新增连接器']`) }}</el-button>
           </el-form-item>
 
           <el-form-item :label="$t(`dataSet['数据资产']`)" prop="dataassetid" v-if="activeTab == 2">
@@ -58,7 +58,7 @@
               <el-option label="视频" value="video"></el-option>
               <el-option label="bag" value="bag"></el-option>
               <el-option label="二维表" value="2dTable"></el-option> -->
-              <el-option v-for="item in dataType" :key="item.value" :label="item.name" :value="item.value"></el-option>
+              <el-option v-for="item in dataType" :key="item.value" :label="$t(`dataSet['${item.name}']`)" :value="item.value"></el-option>
             </el-select>
           </el-form-item>
           <!-- 新增备注 -->
@@ -75,7 +75,7 @@
             <div class="tagsFromBtn">
               <filterTags 
               :showFilterContent="showFilterContent" 
-              :oneClearTag="oneClearTag" 
+              :oneClearTag="oneClearTag"
               :icons="search.icons"
               :reAllTags="reAllTags"
               :categoryStr="'行为交互,环境,道路,车辆'"
@@ -109,7 +109,7 @@
       </span>
       <span slot="footer" class="dialog-footer">
         <el-button size="mini" @click="addDataProps.dialogVisible = false">{{$t(`common['取消']`)}}</el-button>
-        <el-button size="mini" type="primary" @click="submitForm('ruleForm')">{{$t(`common['创建']`)}}</el-button>
+        <el-button size="mini" type="primary" @click="submitForm('ruleForm')">{{$t(`common['立即创建']`)}}</el-button>
       </span>
     </el-dialog>
   </div>
@@ -125,7 +125,6 @@ import fileManager from '@/components/fileManager/fileManager.vue';
 import { contactMessageBox } from "@/utils/messageBox";
 import { func_reg_dataset , func_reg_dataset_post } from '@/api/dataset'
 
-
 export default {
   components:{
     filterTags , tags , addTagsVue , addConnector , fileManager, addTripTags
@@ -136,10 +135,10 @@ export default {
   data() {
     var validatePrefix = (rule, value, callback) => {
       if (value === '') {
-        callback(new Error('请选择数据地址'));
+        callback(new Error(this.$t(`dataSet['请选择数据地址']`)));
       }
       if (this.connectorObj.connecttype=='本地' && value === this.connectorObj.params.path) {
-        callback(new Error('请选择基于连接器的数据地址'));
+        callback(new Error(this.$t(`dataSet['请选择基于连接器的数据地址']`)));
       } else {
         callback();
       }
@@ -222,23 +221,23 @@ export default {
       },
       rules: {
         name: [
-          { required: true, message: '请输入数据集名称', trigger: 'blur' }
+          { required: true, message: this.$t(`dataSet['请输入数据集名称']`), trigger: 'blur' }
         ],
         prefix: [
           // { required: true, trigger: 'blur', validator: validatePrefix },
-          { required: true, message: '请选择数据位置', trigger: 'blur' },
+          { required: true, message: this.$t(`dataSet['请选择数据位置']`), trigger: 'blur' },
         ],
         connector: [
-          { required: true, message: '请选择连接器', trigger: 'change' }
+          { required: true, message: this.$t(`dataSet['请选择连接器']`), trigger: 'change' }
         ],
         dataassetid: [
-          { required: true, message: '请选择数据资产', trigger: 'change' }
+          { required: true, message: this.$t(`dataSet['请选择数据资产']`), trigger: 'change' }
         ],
         category: [
-          { required: true, message: '请选择连接器类型', trigger: 'change' }
+          { required: true, message: this.$t(`dataSet['请选择连接器类型']`), trigger: 'change' }
         ],
         tags:[
-          { type: 'array', required: true, message: '请至少选择一个标签' }
+          { type: 'array', required: true, message: this.$t(`dataSet['请至少选择一个标签']`) }
         ]
       },
       connectorconfigs:[],
@@ -450,7 +449,10 @@ export default {
       }
     },
     handleClose(){
-      this.$confirm('确认关闭？')
+      this.$confirm(this.$t(`common['确认关闭']`),'',{
+        confirmButtonText:this.$t(`common['确认']`),
+        cancelButtonText:this.$t(`common['取消']`),
+      })
         .then(_ => {
           this.addDataProps.dialogVisible = false
         })
@@ -468,7 +470,7 @@ export default {
             this.ruleForm.tags = this.ruleForm.tags.concat(this.ruleForm.tagsTrip)  // 把trip相关标签与环境标签合并
             this.$api['addItem']('datasets',this.ruleForm).then(res=>{
               this.$message({
-                message: `名为 ${this.ruleForm.name} 的数据创建成功`,
+                message: `${this.ruleForm.name} ${this.$t(`common['创建成功']`)}`,
                 type: 'success'
               });
 
@@ -486,7 +488,7 @@ export default {
             }
             func_reg_dataset_post(params).then(res=>{
               this.$message({
-                message: `名为 ${this.ruleForm.name} 的数据注册成功`,
+                message: `${this.ruleForm.name} ${this.$t(`common['创建成功']`)}`,
                 type: 'success'
               });
 

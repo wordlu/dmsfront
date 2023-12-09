@@ -10,7 +10,7 @@ export const contactMessageBox = function ( callback ) {
       h('div', { style: 'color: #5A5E72;fontSize: 14px; margin-left: 10px;' }, `电话:  ${jsonData.phone}`),
     ]),
     showCancelButton: false,
-    confirmButtonText: '确定',
+    confirmButtonText: '确认',
     cancelButtonText: '取消',
     customStyle: 'height: 190px !important;',
     beforeClose: (action, instance, done) => {

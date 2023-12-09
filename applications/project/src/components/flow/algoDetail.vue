@@ -5,7 +5,7 @@
       <span class="run-status" :class="data.status">{{ statusMap[data.status] }}</span>
     </div>
     <div class="params">
-      <p class="params-label">参数值</p>
+      <p class="params-label">{{ $t(`flow['参数值']`) }}</p>
       <div class="params-list">
         <div class="params-item" v-for="( val , key, index) in data.params" :key="index">
           <div>

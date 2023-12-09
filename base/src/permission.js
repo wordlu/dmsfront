@@ -15,6 +15,8 @@ import getPageTitle from '@/utils/get-page-title'
 import actions from '@/micros/actions'
 import Cookies from 'js-cookie'
 import { loadMicroApp } from 'qiankun';
+import i18n from '@/lang'
+import axios from 'axios'
 
 let activeApp = ''
 let MicroApp;
@@ -30,6 +32,17 @@ router.beforeEach(async(to, from, next) => {
   document.title = getPageTitle(to.meta.title)
   const hasToken = 'Admin-Token'
   const isToken = Cookies.get('Token')
+
+  await axios.get(`/langs/base/zh.json`).then(res=>{
+    i18n.mergeLocaleMessage('zh', res.data)
+  })
+  await axios.get(`/langs/base/en.json`).then(res=>{
+    i18n.mergeLocaleMessage('en', res.data)
+  })
+  await axios.get(`/langs/base/jp.json`).then(res=>{
+    i18n.mergeLocaleMessage('jp', res.data)
+  })
+
   if (hasToken && isToken) {
     if (to.path === '/login') {
       next({ path: '/' })
@@ -115,5 +128,4 @@ router.beforeEach(async(to, from, next) => {
 router.afterEach(() => {
   // finish progress bar
   NProgress.done()
-
 })

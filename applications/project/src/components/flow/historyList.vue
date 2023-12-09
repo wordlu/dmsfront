@@ -1,6 +1,6 @@
 <template>
   <div class="history">
-    <p class="title">历史数据</p>
+    <p class="title">{{ $t(`flow['历史数据']`) }}</p>
     <!-- list列表 -->
     <div class="list" v-infinite-scroll="loadData" :infinite-scroll-disabled="loading || noMore" v-if="!isShow">
       <div class="list-item" v-for="item in data" :key="item.id" :class="{ 'selected': selectedId === item._id }"  @click="itemClick(item)">
@@ -14,7 +14,7 @@
         <div  v-if="getStatus(item.status) ==='进行中'" class="list-item-line mt-4">
           <span class="list-item-time">{{ item.startdate || '--' }}</span>
           <span class="list-item-user">
-            <span class="run-status" :class="getStatusClass('失败')"  @click="stopRuning(item)">停止</span>
+            <span class="run-status" :class="getStatusClass('失败')"  @click="stopRuning(item)">{{ $t(`flow['停止']`) }}</span>
           </span>
         </div>
         <div v-else class="list-item-line mt-4">
@@ -25,7 +25,7 @@
           </span>
         </div>
       </div>
-      <p v-if="!data.length" class="tip-text">暂无数据</p>
+      <p v-if="!data.length" class="tip-text">{{ $t(`common['暂无数据']`) }}</p>
       <p v-else-if="loading" class="tip-text">加载中...</p>
       <p v-else-if="noMore" class="tip-text">到底了</p>
     </div>

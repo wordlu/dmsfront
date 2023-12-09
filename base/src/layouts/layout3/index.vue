@@ -12,9 +12,11 @@
           <svg-icon icon-class="down" class="down" style="width:16px;height:16px;margin-left:8px;" />
           <div class="dropdown" v-if="showDropdown">
             <div class="dropdown-item" @click="logout">
-              退出登录
+              {{ $t(`navMenu['退出登录']`) }}
             </div>
           </div>
+
+          <lang-select class="right-menu-item hover-effect" style="margin-left: 10px;margin-top: 3px;"/>
         </div>
       </div>
       <div class="breadcrumb">
@@ -39,13 +41,14 @@
 </template>
 
 <script>
+import LangSelect from '@/components/LangSelect'
 import Cookies from 'js-cookie'
 import Breadcrumb from '@/components/Breadcrumb'
 import Dropdown from '@/components/Dropdown/Dropdown.vue'
 import navMenu from './navMenu/navMenu.vue'
 export default {
   components: {
-    Breadcrumb, Dropdown, navMenu
+    Breadcrumb, Dropdown, navMenu , LangSelect
   },
   data() {
     return {

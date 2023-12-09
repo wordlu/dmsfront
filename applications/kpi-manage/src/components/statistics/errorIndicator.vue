@@ -21,8 +21,8 @@
         <div class="chart-item ">
           <insightpage :allData="allData.classifyAllData1" />
           <div class="slider">
-            <el-form-item label="指标:">
-              <el-select v-model="classifyAllData1Config.typeValue" placeholder="指标">
+            <el-form-item :label="$t(`kpi['指标']`)+':'">
+              <el-select v-model="classifyAllData1Config.typeValue" :placeholder="$t(`kpi['指标']`)">
                 <el-option
                   v-for="item in dimensionOptions"
                   :key="item.key"
@@ -36,8 +36,8 @@
         <div class="chart-item ">
           <insightpage :allData="allData.classifyAllData3" />
           <div class="slider">
-            <el-form-item label="指标:">
-              <el-select v-model="classifyAllData3Config.typeValue" placeholder="指标">
+            <el-form-item :label="$t(`kpi['指标']`)+':'">
+              <el-select v-model="classifyAllData3Config.typeValue" :placeholder="$t(`kpi['指标']`)">
                 <el-option
                   v-for="item in positionOptions"
                   :key="item.key"
@@ -53,8 +53,8 @@
         <div class="chart-item ">
           <insightpage :allData="allData.classifyAllData2" />
           <div class="slider">
-            <el-form-item label="指标:">
-              <el-select v-model="classifyAllData2Config.typeValue" placeholder="指标">
+            <el-form-item :label="$t(`kpi['指标']`)+':'">
+              <el-select v-model="classifyAllData2Config.typeValue" :placeholder="$t(`kpi['指标']`)">
                 <el-option
                   v-for="item in velocityOptions"
                   :key="item.key"
@@ -68,8 +68,8 @@
         <div class="chart-item ">
           <insightpage :allData="allData.classifyAllData4" />
           <div class="slider">
-            <el-form-item label="指标:">
-              <el-select v-model="classifyAllData4Config.typeValue" placeholder="指标">
+            <el-form-item :label="$t(`kpi['指标']`)+':'">
+              <el-select v-model="classifyAllData4Config.typeValue" :placeholder="$t(`kpi['指标']`)">
                 <el-option
                   v-for="item in yawOptions"
                   :key="item.key"
@@ -87,8 +87,8 @@
         <div class="chart-item ">
           <insightpage :allData="allData.timeAllData1" />
           <div class="slider">
-            <el-form-item label="指标:">
-              <el-select v-model="timeAllData1Config.typeValue" placeholder="指标">
+            <el-form-item :label="$t(`kpi['指标']`)+':'">
+              <el-select v-model="timeAllData1Config.typeValue" :placeholder="$t(`kpi['指标']`)">
                 <el-option
                   v-for="item in dimensionOptions"
                   :key="item.key"
@@ -97,8 +97,8 @@
                 </el-option>
               </el-select>
             </el-form-item>
-            <el-form-item label="步长:">
-              <el-select v-model="timeAllData1Config.stepsValue" placeholder="步长">
+            <el-form-item :label="$t(`kpi['步长']`)+':'">
+              <el-select v-model="timeAllData1Config.stepsValue" :placeholder="$t(`kpi['步长']`)">
                 <el-option
                   v-for="item in timeSteps"
                   :key="item"
@@ -120,8 +120,8 @@
         <div class="chart-item ">
           <insightpage :allData="allData.timeAllData2" />
           <div class="slider">
-            <el-form-item label="指标:">
-              <el-select v-model="timeAllData2Config.typeValue" placeholder="指标">
+            <el-form-item :label="$t(`kpi['指标']`)+':'">
+              <el-select v-model="timeAllData2Config.typeValue" :placeholder="$t(`kpi['指标']`)">
                 <el-option
                   v-for="item in positionOptions"
                   :key="item.key"
@@ -130,8 +130,8 @@
                 </el-option>
               </el-select>
             </el-form-item>
-            <el-form-item label="步长:">
-              <el-select v-model="timeAllData2Config.stepsValue" placeholder="步长">
+            <el-form-item :label="$t(`kpi['步长']`)+':'">
+              <el-select v-model="timeAllData2Config.stepsValue" :placeholder="$t(`kpi['步长']`)">
                 <el-option
                   v-for="item in timeSteps"
                   :key="item"
@@ -155,8 +155,8 @@
         <div class="chart-item ">
           <insightpage :allData="allData.timeAllData3" />
           <div class="slider">
-            <el-form-item label="指标:">
-              <el-select v-model="timeAllData3Config.typeValue" placeholder="指标">
+            <el-form-item :label="$t(`kpi['指标']`)+':'">
+              <el-select v-model="timeAllData3Config.typeValue" :placeholder="$t(`kpi['指标']`)">
                 <el-option
                   v-for="item in velocityOptions"
                   :key="item.key"
@@ -165,8 +165,8 @@
                 </el-option>
               </el-select>
             </el-form-item>
-            <el-form-item label="步长:">
-              <el-select v-model="timeAllData3Config.stepsValue" placeholder="步长">
+            <el-form-item :label="$t(`kpi['步长']`)+':'">
+              <el-select v-model="timeAllData3Config.stepsValue" :placeholder="$t(`kpi['步长']`)">
                 <el-option
                   v-for="item in timeSteps"
                   :key="item"
@@ -188,8 +188,8 @@
         <div class="chart-item ">
           <insightpage :allData="allData.timeAllData4" />
           <div class="slider">
-            <el-form-item label="指标:">
-              <el-select v-model="timeAllData4Config.typeValue" placeholder="指标">
+            <el-form-item :label="$t(`kpi['指标']`)+':'">
+              <el-select v-model="timeAllData4Config.typeValue" :placeholder="$t(`kpi['指标']`)">
                 <el-option
                   v-for="item in yawOptions"
                   :key="item.key"
@@ -198,8 +198,8 @@
                 </el-option>
               </el-select>
             </el-form-item>
-            <el-form-item label="步长:">
-              <el-select v-model="timeAllData4Config.stepsValue" placeholder="步长">
+            <el-form-item :label="$t(`kpi['步长']`)+':'">
+              <el-select v-model="timeAllData4Config.stepsValue" :placeholder="$t(`kpi['步长']`)">
                 <el-option
                   v-for="item in timeSteps"
                   :key="item"
@@ -225,8 +225,8 @@
         <div class="chart-item ">
           <insightpage :allData="allData.distanceAllData1" />
           <div class="slider">
-            <el-form-item label="指标:">
-              <el-select v-model="distanceAllData1Config.typeValue" placeholder="指标">
+            <el-form-item :label="$t(`kpi['指标']`)+':'">
+              <el-select v-model="distanceAllData1Config.typeValue" :placeholder="$t(`kpi['指标']`)">
                 <el-option
                   v-for="item in dimensionOptions"
                   :key="item.key"
@@ -235,8 +235,8 @@
                 </el-option>
               </el-select>
             </el-form-item>
-            <el-form-item label="步长:">
-              <el-select v-model="distanceAllData1Config.stepsValue" placeholder="步长">
+            <el-form-item :label="$t(`kpi['步长']`)+':'">
+              <el-select v-model="distanceAllData1Config.stepsValue" :placeholder="$t(`kpi['步长']`)">
                 <el-option
                   v-for="item in distanceSteps"
                   :key="item"
@@ -258,8 +258,8 @@
         <div class="chart-item ">
           <insightpage :allData="allData.distanceAllData2" />
           <div class="slider">
-            <el-form-item label="指标:">
-              <el-select v-model="distanceAllData2Config.typeValue" placeholder="指标">
+            <el-form-item :label="$t(`kpi['指标']`)+':'">
+              <el-select v-model="distanceAllData2Config.typeValue" :placeholder="$t(`kpi['指标']`)">
                 <el-option
                   v-for="item in positionOptions"
                   :key="item.key"
@@ -268,8 +268,8 @@
                 </el-option>
               </el-select>
             </el-form-item>
-            <el-form-item label="步长:">
-              <el-select v-model="distanceAllData2Config.stepsValue" placeholder="步长">
+            <el-form-item :label="$t(`kpi['步长']`)+':'">
+              <el-select v-model="distanceAllData2Config.stepsValue" :placeholder="$t(`kpi['步长']`)">
                 <el-option
                   v-for="item in distanceSteps"
                   :key="item"
@@ -293,8 +293,8 @@
         <div class="chart-item ">
           <insightpage :allData="allData.distanceAllData3" />
           <div class="slider">
-            <el-form-item label="指标:">
-              <el-select v-model="distanceAllData3Config.typeValue" placeholder="指标">
+            <el-form-item slot="footer">
+              <el-select v-model="distanceAllData3Config.typeValue" :placeholder="$t(`kpi['指标']`)">
                 <el-option
                   v-for="item in velocityOptions"
                   :key="item.key"
@@ -303,8 +303,8 @@
                 </el-option>
               </el-select>
             </el-form-item>
-            <el-form-item label="步长:">
-              <el-select v-model="distanceAllData3Config.stepsValue" placeholder="步长">
+            <el-form-item :label="$t(`kpi['步长']`)+':'">
+              <el-select v-model="distanceAllData3Config.stepsValue" :placeholder="$t(`kpi['步长']`)">
                 <el-option
                   v-for="item in distanceSteps"
                   :key="item"
@@ -326,8 +326,8 @@
         <div class="chart-item ">
           <insightpage :allData="allData.distanceAllData4" />
           <div class="slider">
-            <el-form-item label="指标:">
-              <el-select v-model="distanceAllData4Config.typeValue" placeholder="指标">
+            <el-form-item :label="$t(`kpi['指标']`)+':'">
+              <el-select v-model="distanceAllData4Config.typeValue" :placeholder="$t(`kpi['指标']`)">
                 <el-option
                   v-for="item in yawOptions"
                   :key="item.key"
@@ -336,8 +336,8 @@
                 </el-option>
               </el-select>
             </el-form-item>
-            <el-form-item label="步长:">
-              <el-select v-model="distanceAllData4Config.stepsValue" placeholder="步长">
+            <el-form-item :label="$t(`kpi['步长']`)+':'">
+              <el-select v-model="distanceAllData4Config.stepsValue" :placeholder="$t(`kpi['步长']`)">
                 <el-option
                   v-for="item in distanceSteps"
                   :key="item"

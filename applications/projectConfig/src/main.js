@@ -5,6 +5,7 @@ import routers from './router'
 import store from './store'
 import './icons' // icon
 import i18n from './lang';
+import './permission' // permission control
 
 import ElementUI from 'element-ui';
 import 'element-ui/lib/theme-chalk/index.css';
@@ -16,7 +17,6 @@ let instance = null
 let router = null
 function render(props) {
   router = routers
-
   instance = new Vue({
     router,
     store,

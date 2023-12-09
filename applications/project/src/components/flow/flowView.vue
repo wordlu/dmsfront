@@ -6,6 +6,8 @@ import { MiniMap } from '@vue-flow/minimap'
 import './lib/flow.css'
 import { func_flow_adapter } from '@/api/flow'
 import { ElNotification } from 'element-plus'
+import { useI18n } from 'vue-i18n'
+const { t } = useI18n()
 
 // customNodes
 import taskNode from './customNodes/script.vue'
@@ -132,7 +134,7 @@ function getFlowAdapter(){
           if(dataSetName){
             data[i].data.text = dataSetName
           }else{
-            data[i].data.text = data[i].name ? data[i].name + '：点击选择数据集' : '点击选择数据集'
+            data[i].data.text = data[i].name ? data[i].name + `: ${t(`flow['点击选择数据集']`)}` : `${t(`flow['点击选择数据集']`)}`
           }
         }
       }
@@ -233,9 +235,9 @@ function setLineStroke(id,info){
       if(hasTask.length == 0){
         faileds.push(info[arr[1]].params.title)
         ElNotification({
-          title: `${info[arr[1]].params.title} 执行失败`,
+          title: `${info[arr[1]].params.title} ${t(`flow['执行失败']`)}`,
           dangerouslyUseHTMLString: true,
-          message: '<strong>点击按钮查看详情</strong>',
+          message: `<strong>${t(`flow['点击按钮查看详情']`)}</strong>`,
           type: 'error',
           duration:100000,
           position:'bottom-right',
@@ -320,7 +322,7 @@ function setLineStroke(id,info){
     <div class="legend">
       <div class="legend-item" v-for="(item,index) in statusLegend" :key="index">
         <div class="legend-item-color" :style="{background:item.color}"></div>
-        {{ item.lable }}
+        {{$t(`common['${item.lable}']`)}}
       </div>
     </div>
   </div>

@@ -82,6 +82,7 @@
 <script>
 import { h, ref } from 'vue'
 import { ElMessageBox, ElSwitch } from 'element-plus'
+import i18n from '@/lang';
 export default {
   props:{
     search:Object,
@@ -152,14 +153,14 @@ export default {
     },
     handleCommand(command, row) {
       ElMessageBox({
-        title: '联系客服',
+        title: i18n.global.t(`common['联系客服']`),
         message: h('p', null, [
           h('span', { style: 'color: #5A5E72;fontSize: 14px' }, 'The human experience is far larger and richer than just running around and busy to the limit  '),
           h('span', { style: 'color: #FF7900' }, '000-000 0000')
         ]),
         showCancelButton: true,
-        confirmButtonText: '确定',
-        cancelButtonText: '取消',
+        confirmButtonText: i18n.global.t(`common['确认']`),
+        cancelButtonText: i18n.global.t(`common['取消']`),
         beforeClose: (action, instance, done) => {
           if (action === 'confirm') {
             done();

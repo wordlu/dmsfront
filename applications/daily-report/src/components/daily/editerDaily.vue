@@ -647,6 +647,8 @@ export default {
 
         let normaltime = 0;
         let overtime = 0;
+        // 存在项目已删除的日报项目
+        let projectDel = [];
         if(this.ruleForm.department == ''){
 
           this.ruleForm.department = this.func_reviewers_info.user_department.department
@@ -655,8 +657,16 @@ export default {
           if(i < this.tableData.length-1){
             //寻找审核人
             if(this.tableData[i].projectkey){
+
+
+
+              // 过滤已关闭项目
+              let projects_not_close = this.func_reviewers_info.projects.filter((item)=>{
+                return item.status !=='已关闭'
+              })
+
               //找到当前项目对应的人员信息
-              let itemReviewer = this.func_reviewers_info.projects.filter((item)=>{
+              let itemReviewer = projects_not_close.filter((item)=>{
                 return item.projectkey == this.tableData[i].projectkey
               })
 
@@ -679,6 +689,17 @@ export default {
                     reviewers.push(itemReviewer[0].projectlead)
                   }
                 }
+              }else{
+                projectDel.push(this.tableData[i])
+
+                this.$confirm(`请修改序号为 ${i + 1} 的项目（项目可能已关闭或您当前已不在项目人员中）`, '提示', {
+                  confirmButtonText: '确定',
+                  showCancelButton:true,
+                  type: 'warning'
+                })
+                this.btnloading = false
+                return;
+
               }
 
               //获取所有的项目

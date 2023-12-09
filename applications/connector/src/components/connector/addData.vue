@@ -3,27 +3,27 @@
     <el-dialog
       id="addConnector"
       width="30%"
-      title="新增连接器"
+      :title="$t(`connector['新增连接器']`)"
       v-dialogDrag
       :visible.sync="visibleShow"
       :before-close="handleClose"
       append-to-body>
       <div>
         <el-form :model="ruleForm" :rules="rules" ref="ruleForm" size="mini" label-width="100px" class="demo-ruleForm">
-          <el-form-item label="连接器名称" prop="name">
+          <el-form-item :label="$t(`connector['连接器名称']`)" prop="name">
             <el-input v-model="ruleForm.name"></el-input>
           </el-form-item>
-          <el-form-item label="标签分类" prop="category">
+          <el-form-item :label="$t(`connector['标签分类']`)" prop="category">
             <el-radio-group v-model="ruleForm.category" @change="getCurrentFrom">
               <el-radio v-for="(item,index) in connectorconfigs" :key="index" :label="item.category"></el-radio>
             </el-radio-group>
           </el-form-item>
-          <el-form-item label="连接参数:">
+          <el-form-item :label="$t(`connector['连接参数']`)+':'">
 
           </el-form-item>
 
-          <el-form-item label="类型" prop="connecttype">
-            <el-select v-model="ruleForm.connecttype" placeholder="请选择类型" @change="changeConnecttype">
+          <el-form-item :label="$t(`common['类型']`)" prop="connecttype">
+            <el-select v-model="ruleForm.connecttype" :placeholder="$t(`common['请选择类型']`)" @change="changeConnecttype">
               <el-option v-for="(item,index) in currentFroms" :key="index" :label="item.connecttype" :value="item.connecttype"></el-option>
             </el-select>
           </el-form-item>
@@ -33,8 +33,8 @@
           </el-form-item>
           
           <el-form-item>
-            <el-button size="mini" @click="$emit('closeAddDataDom')">取消创建</el-button>
-            <el-button type="primary" @click="submitForm('ruleForm')">立即创建</el-button>
+            <el-button size="mini" @click="$emit('closeAddDataDom')">{{ $t(`common['取消']`) }}</el-button>
+            <el-button type="primary" @click="submitForm('ruleForm')">{{ $t(`common['立即创建']`) }}</el-button>
           </el-form-item>
         </el-form>
       </div>
@@ -59,16 +59,16 @@ export default {
       },
       rules: {
         name: [
-          { required: true, message: '请输入标签名称', trigger: 'blur' }
+          { required: true, message: this.$t(`connector['请输入标签名称']`), trigger: 'blur' }
         ],
         env: [
-          { required: true, message: '请选择标签分类', trigger: 'change' }
+          { required: true, message: this.$t(`connector['请选择标签分类']`), trigger: 'change' }
         ],
         pattern: [
-          { required: true, message: '请选择标签样式', trigger: 'change' }
+          { required: true, message: this.$t(`connector['请选择标签样式']`), trigger: 'change' }
         ],
         notes: [
-          { required: true, message: '请填写备注', trigger: 'blur' }
+          { required: true, message: this.$t(`connector['请填写备注']`), trigger: 'blur' }
         ]
       },
       currentFroms:[],
@@ -117,14 +117,13 @@ export default {
       }
     },
     submitForm(formName) {
-      // console.log(this.ruleForm)
       // return
       this.$refs[formName].validate((valid) => {
         if (valid) {
           this.$api['addItem']('connectors',this.ruleForm).then(res=>{
             this.$emit('closeAddDataDom')
             this.$message({
-              message: `连接器 ${this.ruleForm.name} 创建成功`,
+              message: `${this.$t(`connector['连接器']`)} ${this.ruleForm.name} ${this.$t(`connector['创建成功']`)}`,
               type: 'success'
             });
           })
@@ -138,7 +137,11 @@ export default {
       this.$refs[formName].resetFields();
     },
     handleClose(done) {
-      this.$confirm('确认关闭？')
+      this.$confirm(this.$t(`connector['确认关闭']`)+'？',i18n.global.t(`common['系统提示']`), {
+            confirmButtonText: i18n.global.t(`common['确定']`),
+            cancelButtonText: i18n.global.t(`common['取消']`),
+            type: 'warning'
+        })
         .then(_ => {
           this.$emit('closeAddDataDom')
         })

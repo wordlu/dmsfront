@@ -18,12 +18,12 @@
               <el-radio v-for="(item,index) in connectorconfigs" :key="index" :label="item.category"></el-radio>
             </el-radio-group>
           </el-form-item>
-          <el-form-item label="连接参数:">
+          <el-form-item :label="$t(`dataSet[连接参数:]`)">
             
           </el-form-item>
 
-          <el-form-item label="类型" prop="connecttype">
-            <el-select v-model="ruleForm.connecttype" placeholder="请选择类型" @change="changeConnecttype">
+          <el-form-item :label="$t(`dataSet[类型:]`)" prop="connecttype">
+            <el-select v-model="ruleForm.connecttype" :placeholder="$t(`dataSet['请选择类型']`)" @change="changeConnecttype">
               <el-option v-for="(item,index) in currentFroms" :key="index" :label="item.connecttype" :value="item.connecttype"></el-option>
             </el-select>
           </el-form-item>
@@ -33,8 +33,8 @@
           </el-form-item>
           
           <el-form-item>
-            <el-button size="mini" @click="closeConnector">取消创建</el-button>
-            <el-button type="primary" @click="submitForm('ruleForm')">立即创建</el-button>
+            <el-button size="mini" @click="closeConnector">{{$t(`dataSet['取消创建']`)}}</el-button>
+            <el-button type="primary" @click="submitForm('ruleForm')">{{$t(`dataSet['立即创建']`)}}</el-button>
           </el-form-item>
         </el-form>
       </div>
@@ -59,16 +59,16 @@ export default {
       },
       rules: {
         name: [
-          { required: true, message: '请输入标签名称', trigger: 'blur' }
+          { required: true, message: this.$t(`dataSet['请输入标签名称']`), trigger: 'blur' }
         ],
         env: [
-          { required: true, message: '请选择标签分类', trigger: 'change' }
+          { required: true, message: this.$t(`dataSet['请选择标签分类']`), trigger: 'change' }
         ],
         pattern: [
-          { required: true, message: '请选择标签样式', trigger: 'change' }
+          { required: true, message: this.$t(`dataSet['请选择标签样式']`), trigger: 'change' }
         ],
         notes: [
-          { required: true, message: '请填写备注', trigger: 'blur' }
+          { required: true, message: this.$t(`dataSet['请填写备注']`), trigger: 'blur' }
         ]
       },
       currentFroms:[],
@@ -84,7 +84,6 @@ export default {
     for(let i=0;i<this.activeFrom.length;i++){
       this.$set(this.ruleForm,this.activeFrom[i].key,'')
     }
-    console.log(this.ruleForm,'this.ruleForm')
   },
   methods: {
     getCurrentFrom(){
@@ -101,7 +100,6 @@ export default {
           }
         }
       }
-      console.log(this.ruleForm,'this.ruleForm')
     },
     closeConnector(){
       this.$emit('closeConnector')
@@ -125,7 +123,7 @@ export default {
           this.$api['addItem']('connectors',this.ruleForm).then(res=>{
             this.$emit('setAddConnectorInnerVisible')
             this.$message({
-              message: `连接器 ${this.ruleForm.name} 创建成功`,
+              message: `${this.$t(`dataSet['连接器']`)} ${this.ruleForm.name} ${this.$t(`common['创建成功']`)}`,
               type: 'success'
             });
           })
@@ -139,7 +137,10 @@ export default {
       this.$refs[formName].resetFields();
     },
     handleClose(done) {
-      this.$confirm('确认关闭？')
+      this.$confirm(this.$t(`common['确认关闭']`),'',{
+        confirmButtonText:this.$t(`common['确认']`),
+        cancelButtonText:this.$t(`common['取消']`),
+      })
         .then(_ => {
           this.$emit('setAddConnectorInnerVisible')
         })

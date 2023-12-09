@@ -3,17 +3,17 @@
       <div class="kpi-info basic-info-item">
         <div class="first-title">{{ sceneInfo.id }}</div>
         <div>
-          <span class="title">起始时间</span>
+          <span class="title">{{ $t(`common['起始时间']`) }}</span>
           <span class="content">{{ formatter(sceneInfo.startdate, "yyyy-MM-dd hh:mm:ss") }} - {{ formatter(sceneInfo.enddate, "yyyy-MM-dd hh:mm:ss") }}</span>
         </div>
       </div>
       <div class="truth-dataset basic-info-item border-left">
-        <div class="title">真值数据集</div>
+        <div class="title">{{ $t(`kpi['真值数据集']`) }}</div>
         <div class="name">{{ sceneInfo.dut_datasetname }}</div>
         <tagsNew :icons="filterTagsArray(sceneInfo.dut_datasettags)" :hasClear="false" :arrangeNumber="8" />
       </div>
       <div class="test-dataset basic-info-item border-left">
-        <div class="title">待测数据集</div>
+        <div class="title">{{ $t(`kpi['待测数据集']`) }}</div>
         <div class="name">{{ sceneInfo.ref_datasetname }}</div>
         <tagsNew :icons="filterTagsArray(sceneInfo.ref_datasettags)" :hasClear="false" :arrangeNumber="8" />
       </div>

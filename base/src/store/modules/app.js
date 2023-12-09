@@ -54,7 +54,30 @@ const actions = {
   },
   setSize({ commit }, size) {
     commit('SET_SIZE', size)
-  }
+  },
+  async getLangs({ commit }){
+    return new Promise(async (resolve, reject) => {
+      const messages = {
+        en: {},
+        zh: {},
+        jp: {}
+      };
+
+      await mergeLocale('navMenu')
+
+      resolve(true)
+
+      async function mergeLocale(project){
+        for(let key in messages){
+          await axios.get(`/langs/${project}/${key}.json`).then(res=>{
+            i18n.mergeLocaleMessage(key, res.data)
+          }).catch((err)=>{
+            reject(err)
+          })
+        }
+      }
+    })
+  },
 }
 
 export default {

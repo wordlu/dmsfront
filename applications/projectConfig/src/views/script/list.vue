@@ -266,7 +266,7 @@ export default {
           }).catch((err) => { 
             this.$message({
               type: 'error',
-              message: '添加失败'
+              message: this.$t(`overview['添加失败']`)
             });       
           })
         } else {
@@ -292,17 +292,17 @@ export default {
           this.$labelApi['removeitem']('hierarchies',subStep.id).then(res=>{
             this.$message({
               type: 'success',
-              message: '删除成功!'
+              message: this.$t(`overview['删除成功!']`)
             });
             this.getSteps()
           })
           return;
         }
         // 根据executions的数量判断是否可以添加删除，>0不能添加删除
-        const msg = type === 'addStep' ? '添加' : '删除'
+        const msg = type === 'addStep' ? this.$t(`common['当前项目存在未完成的作业，无法添加小步骤！']`) : this.$t(`overview['当前项目存在未完成的作业，无法删除小步骤！']`)
         this.$message({
           type: 'error',
-          message: `当前项目存在未完成的作业，无法${msg}小步骤！`
+          message: msg
         });
       })
     },

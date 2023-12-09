@@ -21,7 +21,7 @@
               @clearTag="clearTag" 
               style="min-height: 34px;width:100%;padding-bottom:2px;margin-bottom:12px;border-bottom:1px solid #dad5d5"/>
               <div class="tagsFromBtn">
-                <filterTags 
+                <filterTags
                 :showFilterContent="showFilterContent" 
                 :oneClearTag="oneClearTag" 
                 :icons="search.icons"
@@ -45,7 +45,7 @@
                     <el-button type="danger" icon="el-icon-remove-outline" size="mini" @click="deleteScriptInput(index)" style="margin-left: 8px;" plain></el-button>
                   </div>
                   <div class="scriptMessage" style="color: #F56C6C;font-size: 12px;" v-if="scriptRulesInput(item,index)">
-                    名称仅支持大小写字母、数组及下划线
+                    {{$t(`script['名称仅支持大小写字母、数字及下划线(首位为字母)']`)}}
                   </div>
                 </el-form-item>
               </div>
@@ -62,7 +62,7 @@
                     <el-button type="danger" icon="el-icon-remove-outline" size="mini" @click="deleteScriptOutput(index)" style="margin-left: 8px;" plain></el-button>
                   </div>
                   <div class="scriptMessage" style="color: #F56C6C;font-size: 12px;" v-if="scriptRulesOutput(item,index)">
-                    名称仅支持大小写字母、数组及下划线
+                    {{$t(`script['名称仅支持大小写字母、数字及下划线(首位为字母)']`)}}
                   </div>
                 </el-form-item>
               </div>
@@ -84,7 +84,7 @@
                   </div>
                   <el-input type="textarea" v-model="item.comment" :placeholder="`${$t(`script['参数']`)} ${index+1} ${$t(`common['描述']`)}`"></el-input>
                   <div class="egoMessage" style="color: #F56C6C;font-size: 12px;" v-if="scriptRulesEgo(item,index)">
-                    英文名称仅支持大小写字母、数组及下划线
+                    {{$t(`script['名称仅支持大小写字母、数字及下划线(首位为字母)']`)}}
                   </div>
                 </div>
               </div>
@@ -92,8 +92,8 @@
           </el-form-item>
         </el-form>
         <span class="drawer-footer">
-          <el-button size="mini" @click="DrawerScriptProps.dialogVisible = false">取 消</el-button>
-          <el-button size="mini" type="primary" @click="submitForm('ruleForm')">{{ DrawerScriptProps.type == 'add'?'创 建 算 法':'编 辑 算 法'}} </el-button>
+          <el-button size="mini" @click="DrawerScriptProps.dialogVisible = false">{{ $t(`script['取消']`) }}</el-button>
+          <el-button size="mini" type="primary" @click="submitForm('ruleForm')">{{ DrawerScriptProps.type == 'add'?$t(`common['创建']`):$t(`common['编辑']`)}}{{ $t(`script['算法']`) }} </el-button>
         </span>
       </div>
     </el-drawer>
@@ -115,7 +115,7 @@ export default {
   data() {
     var checktags = (rule, value, callback) => {
       if (value.length == 0) {
-        return callback(new Error('tags 不能为空'));
+        return callback(new Error(`tags ${this.$t(`script['不能为空']`)}`));
       }else {
         return callback()
       }
@@ -124,7 +124,7 @@ export default {
       if(!value){
         callback(new Error(this.$t(`script['请输入算法英文名称']`)));
       }else if (!this.checkSpecialKey(value)) {
-        callback(new Error("名称仅支持大小写字母、数组及下划线"));
+        callback(new Error(this.$t(`script['名称仅支持大小写字母、数字及下划线(首位为字母)']`)));
       } else {
         callback();
       }
@@ -150,7 +150,7 @@ export default {
           { required: true, validator:validateInput, trigger: 'blur' }
         ],
         title: [
-          { required: true, message: '请输入中文名称', trigger: 'blur' }
+          { required: true, message: this.$t(`script['请输入中文名称']`), trigger: 'blur' }
         ],
         tags: [
           { required: true, validator:checktags, trigger: 'blur' }
@@ -274,7 +274,11 @@ export default {
       this.ruleForm.parameter.splice(index, 1);
     },
     handleClose(done) {
-      this.$confirm(this.$t(`common['确认关闭？']`))
+      this.$confirm(this.$t(`common['确认关闭']`)+'？',i18n.global.t(`common['系统提示']`), {
+            confirmButtonText: i18n.global.t(`common['确定']`),
+            cancelButtonText: i18n.global.t(`common['取消']`),
+            type: 'warning'
+        })
         .then(_ => {
           done();
           this.DrawerScriptProps.dialogVisible = false
@@ -363,7 +367,7 @@ export default {
                 if(rule){
                   this.$notify({
                     title: this.$t(`common['警告']`),
-                    message: `自身参数 ${i+1} 英文命名规范有误`,
+                    message: `${this.$t(`script['自身参数']`)} ${i+1} ${this.$t(`script['命名规范有误']`)}`,
                     type: 'warning'
                   });
                   return;
@@ -371,7 +375,7 @@ export default {
             }else{
               this.$notify({
                 title: this.$t(`common['警告']`),
-                message: '请完善自身参数' + (i+1),
+                message: `${this.$t(`script['请完善自身参数']`)}` + (i+1),
                 type: 'warning'
               });
               return;
@@ -386,8 +390,8 @@ export default {
           func_custom_script(ruleForm,this.DrawerScriptProps.type == 'add'?'POST':'PATCH').then(res=>{
             this.$emit('closeDrawerScript')
             this.$notify({
-              title: '成功',
-              message: `算法 ${ruleForm.name} ${this.DrawerScriptProps.type == 'add'?'创建':'修改'}成功`,
+              title: this.$t(`common['成功']`),
+              message: `${this.$t(`common['算法']`)} ${ruleForm.name} ${this.DrawerScriptProps.type == 'add'?this.$t(`common['创建']`):this.$t(`common['修改']`)}${this.$t(`common['成功']`)}`,
               type: 'success'
             });
           })

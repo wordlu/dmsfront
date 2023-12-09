@@ -637,7 +637,7 @@ const actions = {
             delete tmp.children[i].component;
           }
           if(tmp.meta.cat == 'menu'){
-
+            console.log(tmp,'tmp')
             state.menuList.push(tmp)
           }
           accessRoutes.push(tmp)

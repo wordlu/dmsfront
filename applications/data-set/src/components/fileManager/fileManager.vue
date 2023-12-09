@@ -2,7 +2,7 @@
   <div>
     <el-dialog
       id="fileManager"
-      title="文件管理器"
+      :title="$t(`dataSet['文件管理器']`)"
       :visible.sync="fileManagerProps.dialogVisible"
       width="1000px"
       v-dialogDrag

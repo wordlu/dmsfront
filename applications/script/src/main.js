@@ -5,9 +5,10 @@ import routers from './router'
 import store from './store'
 import './icons' // icon
 import './utils/elDialog'
-
+import i18n from './lang'
 import ElementUI from 'element-ui';
 import 'element-ui/lib/theme-chalk/index.css';
+import './permission' // permission control
 Vue.use(ElementUI);
 
 Vue.config.productionTip = false
@@ -20,6 +21,7 @@ function render(props) {
   instance = new Vue({
     router,
     store,
+    i18n,
     render: h => h(App)
   }).$mount('#script'); // 这里是挂载到自己的html中  基座会拿到这个挂载后的html 将其插入进去
 }
@@ -40,6 +42,9 @@ export async function mount(props) {
   const { dmsApi,setting } = props
   Vue.prototype.$CommandInfoIsVisible = setting //显示隐藏方法共享
   Vue.prototype.$api = dmsApi //api方法共享
+  props.onGlobalStateChange((state, prev) => {
+    i18n.locale = state.lang
+  });
   render(props)
 }
 

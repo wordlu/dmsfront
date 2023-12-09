@@ -51,7 +51,7 @@
         label="持续时间"
         width="100">
         <template #default="scope">
-          <span>持续{{ scope.row.durations }}s</span>
+          <span>{{$t(`sceneLib['持续']`)}}{{ scope.row.durations }}s</span>
         </template>
       </el-table-column>
       <el-table-column
@@ -65,14 +65,14 @@
               </span>
               <template #dropdown>
                 <el-dropdown-menu>
-                  <el-dropdown-item :command="{label:'场景详情',id:scope.row.id}" :icon="MoreFilled">场景详情</el-dropdown-item>
+                  <el-dropdown-item :command="{label:'场景详情',id:scope.row.id}" :icon="MoreFilled">{{$t(`sceneLib['场景详情']`)}}</el-dropdown-item>
                   <el-dropdown-item :command="{
                     label:'数据可视化',
                     id:scope.row.id,
                     dataset:scope.row.dataset,
                     endtime:scope.row.endtime,
                     starttime:scope.row.starttime
-                  }" :icon="MoreFilled">数据可视化</el-dropdown-item>
+                  }" :icon="MoreFilled">{{$t(`sceneLib['数据可视化']`)}}</el-dropdown-item>
                   <!-- <el-dropdown-item :icon="MoreFilled">场景详情</el-dropdown-item> -->
                   <!-- <el-dropdown-item command="编辑" :icon="MoreFilled">编辑</el-dropdown-item>
                   <el-dropdown-item command="删除" :icon="MoreFilled">删除</el-dropdown-item> -->

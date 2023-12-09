@@ -4,6 +4,7 @@ import routers from './router'
 import store from '@/store'
 import '@/icons'  // 导入图标资源
 import SvgIcon from '@/components/SvgIcon/index.vue'// svg component
+import './permission' // permission control
 
 import ElementPlus from 'element-plus'
 import '@/styles/element.scss'
@@ -35,6 +36,9 @@ export async function bootstrap(props) {
 // to do
 export async function mount(props) {
   console.log('加载了')
+  props.onGlobalStateChange((state, prev) => {
+    i18n.global.locale.value = state.lang
+  });
   render(props)
 }
 

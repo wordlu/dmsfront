@@ -21,7 +21,7 @@
       <!-- <el-dropdown-item :disabled="language==='es'" command="es">
         Español
       </el-dropdown-item> -->
-      <el-dropdown-item :disabled="language==='ja'" command="ja">
+      <el-dropdown-item :disabled="language==='jp'" command="jp">
         日本語
       </el-dropdown-item>
     </el-dropdown-menu>
@@ -40,7 +40,7 @@ export default {
   methods: {
     handleSetLanguage(lang) {
       let message = ''
-      if(lang == 'ja'){
+      if(lang == 'jp'){
         $('.html').css('font-family','msgothic')
         $('body').css('font-family','msgothic')
         message = 'Switch Language Success'
@@ -58,7 +58,7 @@ export default {
     saveLanguageInfo(lang,message){
       this.$i18n.locale = lang
       this.$store.dispatch('app/setLanguage', lang)
-      actions.setGlobalState({msg:lang});
+      actions.setGlobalState({lang:lang});
       this.$message({
         message: message,
         type: 'success'

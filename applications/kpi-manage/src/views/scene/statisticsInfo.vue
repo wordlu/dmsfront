@@ -7,7 +7,7 @@
           <template #label>
             <span class="custom-tabs-label">
               <img src="/icon/default/kpi/总览.svg" alt="" class="tab-icon">
-              <span>总览</span>
+              <span>{{ $t(`kpi['总览']`) }}</span>
             </span>
           </template>
           <overview @getChartWidth="getChartWidth" :runid="runid"></overview>
@@ -16,7 +16,7 @@
           <template #label>
             <span class="custom-tabs-label">
               <img src="/icon/default/kpi/分类统计.svg" alt="" class="tab-icon">
-              <span>分类指标</span>
+              <span>{{ $t(`kpi['分类指标']`) }}</span>
             </span>
           </template>
           <classifyVue :chartItemWidth="chartItemWidth" ref="classify"/>
@@ -25,7 +25,7 @@
           <template #label>
             <span class="custom-tabs-label">
               <img src="/icon/default/kpi/误差统计.svg" alt="" class="tab-icon">
-              <span>误差指标</span>
+              <span>{{ $t(`kpi['误差指标']`) }}</span>
             </span>
           </template>
           <errorIndicatorVue :chartItemWidth="chartItemWidth" ref="errorIndicator"/>
@@ -34,7 +34,7 @@
           <template #label>
             <span class="custom-tabs-label">
               <img src="/icon/default/kpi/错误场景.svg" alt="" class="tab-icon">
-              <span>错误场景</span>
+              <span>{{ $t(`kpi['错误场景']`) }}</span>
             </span>
           </template>
           <errorScenarioVue :runid="runid" ref="errorScenario"/>
@@ -43,7 +43,7 @@
           <template #label>
             <span class="custom-tabs-label">
               <img src="/icon/default/kpi/帧数分布.svg" alt="" class="tab-icon">
-              <span>KPI可视化</span>
+              <span>{{ $t(`kpi['KPI可视化']`) }}</span>
             </span>
           </template>
           <visualizationVue :runid="runid" :sceneInfo="sceneInfo" ref="visualization"/>
@@ -71,7 +71,7 @@
 
         <!-- 创建报告 -->
           <el-dialog v-model="createKpiVisible" 
-            :before-close="handleClose" title="创建KPI报告"
+            :before-close="handleClose" :title="$t(`kpi['创建KPI报告']`)"
             :width="800" :height="484">
             <createKpiVue :createKpi="createKpi" :sceneInfo="sceneInfo" @closeDialog="handleClose" />
           </el-dialog>

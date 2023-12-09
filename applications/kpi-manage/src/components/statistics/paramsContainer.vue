@@ -1,10 +1,10 @@
 <template>
   <div class="logsContainer">
     <div class="btn">
-      <el-button class="download" type="primary" @click="createReport">创建报告</el-button>
+      <el-button class="download" type="primary" @click="createReport"> {{ $t(`kpi['创建报告']`) }}</el-button>
     </div>
     <div class="header">
-      <span class="Time-Line">系统参数</span>
+      <span class="Time-Line">{{ $t(`kpi['系统参数']`) }}</span>
     </div>
     <el-collapse class="collapse-area" v-model="activeNames" @change="handleChange">
       <!-- <el-collapse-item title="时空同步前DUT" name="1">
@@ -19,7 +19,7 @@
           <span> {{ item.value }}</span>
         </div>
       </el-collapse-item> -->
-      <el-collapse-item title="时空同步match后的DUT和GT" name="3">
+      <el-collapse-item :title="$t(`kpi['时空同步match后的DUT和GT']`)" name="3">
         <div v-for="(item,index) in systemParamsInfo" :key="item.title+index">
           <span>{{ item.title }}</span>:
           <span> {{ item.value }}</span>

@@ -6,7 +6,7 @@
         <div class="Grey-Background-box">
           <img src="/icon/default/场景库首页.svg" style="width: 40px;height: 40px;" alt="">
         </div>
-        <span>场景库</span>
+        <span>{{ $t(`sceneLib['场景库']`) }}</span>
       </div>
     </div>
     <!-- 筛选 -->
@@ -19,7 +19,7 @@
           clearable
           style="width:320px"
           class="inline-input w-50"
-          placeholder="搜索数据集名称"
+          :placeholder="$t(`sceneLib['搜索数据集名称']`)"
           @select="handleSelect"
           @clear="clearInput"
         />
@@ -28,8 +28,8 @@
           type="datetimerange"
           style="width:373px; height: 37px; margin-left: 10px;"
           range-separator="-"
-          start-placeholder="开始时间"
-          end-placeholder="结束时间"
+          :start-placeholder="$t(`common['开始时间']`)"
+          :end-placeholder="$t(`common['结束时间']`)"
           @change="startEndDateChange"
         />
         <div class="vertical"></div>
@@ -88,10 +88,6 @@ onMounted(() => {
     state.value= route.query?.dataSetName
     search.value.input = res.data[0].id
   })
-  
-
-  
-  
 });
 const { proxy } = getCurrentInstance()
 
@@ -152,12 +148,10 @@ const querySearch = (queryString, cb) => {
 }
 
 const handleSelect = (item) => {
-  console.log(item,'选择')
   search.value.input = item.id
 }
 
 const clearInput = ()=>{
-  console.log('被清理了')
   search.value.input = null
 }
 

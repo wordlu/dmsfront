@@ -35,6 +35,11 @@
             </el-option>
           </el-select>
         </div>
+        <div class="search-input">
+          <div class="reSearch" @click="reSearch">
+            {{ $t(`common['重置']`) }}
+          </div>
+        </div>
       </div>
       <usersTable ref="usersTable" :iconsall="iconsall" @getGroups="getGroups"  :search="search" @contactDialog="addScript"/>
     </div>
@@ -104,6 +109,13 @@ export default {
     this.getgroups1()
   },
   methods:{
+    reSearch(){
+      this.search = {
+        name:'',
+        tenant:'',
+        groups:''
+      }
+    },
     handleSelectChange(id){
       const foundItem = this.treesOptions.find(item => item.id === id);
       this.search.res = foundItem
@@ -212,6 +224,10 @@ export default {
       background: #F9F9FB;
       border-radius: 12px;
       display: flex;
+
+      .el-input__prefix, .el-input__suffix{
+        color: #5A5E72;
+      }
       .search-input{
         width: 220px;
         padding-right: 22px;
@@ -226,6 +242,19 @@ export default {
           margin-top: -14px;
           right: -1px;
         }
+      }
+
+      .reSearch{
+        display: flex;
+        width: 80px;
+        padding: 5px 12px;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+
+        border-radius: 4px;
+        background: var(--01-netural-n-060, #EDEEF3);
+        cursor: pointer;
       }
     }
   }

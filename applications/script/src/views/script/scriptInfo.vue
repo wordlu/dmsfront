@@ -7,13 +7,13 @@
       <div class="bot">
         <div class="bot-l">
           <div class="top">
-            <div class="title">算法MD</div>
+            <div class="title">{{ $t(`script['算法MD']`) }}</div>
             <div class="top-l">
               <div class="md-content" style="height: 100px;" v-html="descriptionMData"></div>
             </div>
           </div>
           <div class="bottom">
-            <div class="title">算法参数</div>
+            <div class="title">{{ $t(`script['算法参数']`) }}</div>
             <div class="main">
               <el-form :model="scriptInfoParamsKeyValue" ref="ruleForm" size="mini" label-width="0px" v-if="scriptInfoParamsKeys.length > 0">
                 <el-collapse>
@@ -25,7 +25,7 @@
                             class="script-param-input"
                             type="input"
                             size="mini"
-                            placeholder="请输入内容"
+                            :placeholder="$t(`common['请输入内容']`)"
                             v-model="scriptInfoParamsKeyValue[item.key]">
                           </el-input>
                         </el-form-item>
@@ -34,16 +34,16 @@
                     </el-collapse-item>
                 </el-collapse>
               </el-form>
-              <div class="no-param" v-else>暂无参数</div>
+              <div class="no-param" v-else>{{ $t(`script['暂无参数']`) }}</div>
             </div>
           </div>
           <div class="save-btn">
-            <el-button size="mini" type="primary" v-if="scriptInfoParamsKeys.length > 0" @click="saveScriptParams">保存</el-button>
+            <el-button size="mini" type="primary" v-if="scriptInfoParamsKeys.length > 0" @click="saveScriptParams">{{ $t(`common['保存']`) }}</el-button>
           </div>
         </div>
         
         <div class="bot-r">
-          <div class="title">算法介绍</div>
+          <div class="title">{{ $t(`script['算法介绍']`) }}</div>
           <div class="main">
             <!-- <div v-html="richText"></div> -->
             <div class="md-content" v-html="introductionMData"></div>
@@ -91,7 +91,7 @@ export default {
       this.scriptInfoParamsData.keys =  this.scriptInfoParamsKeys
       this.$api['updateItem']('parameter-templates',this.parameterId,this.scriptInfoParamsData).then(res=>{
         this.$message({
-          message: `保存成功`,
+          message: this.$t(`script['保存成功']`),
           type: 'success'
         });
 

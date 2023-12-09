@@ -10,42 +10,32 @@
       :data="tableData"
       stripe
       style="width: calc(100%-56px);height: calc(100% - 0px);overflow: auto;">
-      <!-- 公司名称 -->
       <el-table-column
-        label="taskname" >
+        :label="$t(`overview['公司']`)">
         <template slot-scope="scope">
         {{scope.row?.tenant}}
         </template>
       </el-table-column>
       <el-table-column
-        label="account" >
+        :label="$t(`overview['账户']`)">
         <template slot-scope="scope">
         {{scope.row?.account}}
         </template>
       </el-table-column>
-      <!-- 用户名称 -->
       <el-table-column
-        label="用户名称" >
+        :label="$t(`overview['用户名称']`)">
         <template slot-scope="scope">
         {{scope.row?.name}}{{(params.groups!=''&&(scope.row?.id==search.res?.owner))?' (组长)':''}}
         </template>
       </el-table-column>
-      <!-- <el-table-column
-        prop="id"
-        label="id" >
-        <template slot-scope="scope">
-        {{scope.row.id}}
-        </template>
-      </el-table-column> -->
-      <!-- 数据集名称 -->
-      <el-table-column >
+      <el-table-column 
+        :label="$t(`overview['用户组']`)">
         <template slot-scope="scope">
           <span v-for="(item2,index) in (scope.row.relationships.groups?.data?scope.row.relationships.groups?.data:[])" :key="index">{{groupsMap[item2.id]}} </span>
         </template>
       </el-table-column>
       <el-table-column
-        prop="name"
-        label="操作"
+        :label="$t(`common['操作']`)"
         width="50">
         <template slot-scope="scope">
           <el-dropdown @command="(val) => handleCommand(val, scope.row)">
@@ -55,7 +45,7 @@
             <el-dropdown-menu slot="dropdown">
               <!-- <el-dropdown-item command="changePwd" icon="el-icon-more">修改密码</el-dropdown-item> -->
               <!-- <el-dropdown-item command="edit" icon="el-icon-more">编辑</el-dropdown-item> -->
-              <el-dropdown-item  command="del" icon="el-icon-more">{{ $t('common[删除]') }}</el-dropdown-item>
+              <el-dropdown-item  command="del" icon="el-icon-more">{{ $t(`common['删除']`) }}</el-dropdown-item>
             </el-dropdown-menu>
           </el-dropdown>
         </template>
@@ -73,20 +63,20 @@
       </el-pagination>
     </div>
     <!-- dialog -->
-    <el-dialog title="新建用户" width="500px" :visible.sync="addDialog">
-      <el-input v-model="addData.name" placeholder="姓名" style="margin-bottom: 10px;"></el-input>
+    <el-dialog :title="$t(`overview['新建用户']`)" width="500px" :visible.sync="addDialog">
+      <el-input v-model="addData.name" :placeholder="$t(`overview['姓名']`)" style="margin-bottom: 10px;"></el-input>
       <br>
-      <el-input v-model="addData.tenant" placeholder="公司"></el-input>
+      <el-input v-model="addData.tenant" :placeholder="$t(`overview['公司']`)"></el-input>
       <span slot="footer" class="dialog-footer">
-        <el-button @click="addDialog = false">取 消</el-button>
-        <el-button type="primary" @click="addUserhandle">确 定</el-button>
+        <el-button @click="addDialog = false">{{$t(`common['取消']`)}}</el-button>
+        <el-button type="primary" @click="addUserhandle">{{$t(`common['确认']`)}}</el-button>
       </span>
     </el-dialog>
     <!-- 编辑 -->
-    <el-dialog title="编辑用户" width="500px" :visible.sync="editDialog">
-      <el-input v-model="editData.name" placeholder="姓名" style="margin-bottom: 10px;"></el-input>
-      <el-input v-model="editData.tenant" placeholder="公司" style="margin-bottom: 10px;"></el-input>
-      <el-select v-model="editDataGroups" multiple  placeholder="用户组">
+    <el-dialog :title="$t(`overview['编辑用户']`)" width="500px" :visible.sync="editDialog">
+      <el-input v-model="editData.name" :placeholder="$t(`overview['姓名']`)" style="margin-bottom: 10px;"></el-input>
+      <el-input v-model="editData.tenant" :placeholder="$t(`overview['公司']`)" style="margin-bottom: 10px;"></el-input>
+      <el-select v-model="editDataGroups" multiple :placeholder="$t(`overview['用户组']`)">
         <el-option
           v-for="item in treesOptions"
           @change="$forceUpdate()"
@@ -96,8 +86,8 @@
         </el-option>
       </el-select>
       <span slot="footer" class="dialog-footer">
-        <el-button @click="editDialog = false">取 消</el-button>
-        <el-button type="primary" @click="editHandle()">确 定</el-button>
+        <el-button @click="editDialog = false">{{$t(`common['取消']`)}}</el-button>
+        <el-button type="primary" @click="editHandle()">{{$t(`common['确认']`)}}</el-button>
       </span>
     </el-dialog>
     <changePasswordVue :changePasswordProps="changePasswordProps" v-if="changePasswordProps.dialogVisible" />
@@ -203,7 +193,7 @@ export default {
           
           this.$emit('getGroups')
           this.$message({
-            message: '编辑成功',
+            message: this.$t(`common['编辑成功']`),
             type: 'success'
           });
         }).catch(err=>{
@@ -216,7 +206,7 @@ export default {
       this.$labelApi['addItem']('users',this.addData).then(res=>{
         this.getList()
         this.$message({
-          message: '新增用户成功',
+          message: this.$t(`overview['新增用户成功']`),
           type: 'success'
         });
         this.addDialog= false
@@ -226,7 +216,7 @@ export default {
         this.$labelApi['addItem']('users',this.addData).then(res=>{
         this.getList()
         this.$message({
-          message: '新增用户成功',
+          message: this.$t(`overview['新增用户成功']`),
           type: 'success'
         });
         this.addDialog= false
@@ -237,7 +227,7 @@ export default {
       syncUser().then(res=>{
         this.getList()
         this.$message({
-          message: "用户同步完成",
+          message: this.$t(`overview['用户同步完成']`),
           type: 'success'
         })
       }).catch(_ => {})
@@ -417,7 +407,16 @@ export default {
     right: 10px;
   }
   .el-table__header-wrapper{
-    display: none;
+    // display: none;
+    .cell{
+      color: var(--01-netural-n-300, #8D91A5);
+      /* Small/text-sm/CN-Medium */
+      font-family: PingFang SC;
+      font-size: 12px;
+      font-style: normal;
+      font-weight: 500;
+      line-height: 20px; /* 166.667% */
+    }
   }
   .paging{
     display: flex;

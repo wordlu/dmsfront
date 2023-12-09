@@ -15,7 +15,8 @@ const getters = {
   countFrame: state => state.videoStatus.countFrame,
   csvRows: state => state.videoStatus.csvRows,
   imgUrl: state => state.videoStatus.imgUrl,
-  frameList: state => state.videoStatus.frameList
+  frameList: state => state.videoStatus.frameList,
+  hasLang: state => state.language.hasLang,
 }
 export default getters
 

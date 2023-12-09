@@ -56,8 +56,8 @@
       </div>
       <!-- 右边部分 日志栏 -->
       <div class="project-list-right">
-        <div>{{ jsonData.companyIntroduction }}</div>
-        <div>{{ jsonData.moreInfo }}{{ jsonData.email }}, {{ jsonData.phone }}.</div>
+        <div>{{ $t(`projectList['${jsonData.projectIntroduction}']`) }}</div>
+        <div>{{ $t(`projectList['${jsonData.moreInfo}']`) }}{{ jsonData.email }}, {{ jsonData.phone }}.</div>
       </div>
     </div>
   </div>
@@ -101,7 +101,6 @@ async function toProjectInfo(row){
     const hostprefixVal = row.hostprefix ? row.hostprefix + '.' : ''
     const hostprefix = window.location.hostname === 'localhost' ? '' : hostprefixVal
     const url = `${window.location.protocol}//${hostprefix}${window.location.host}/project/projectInfo/${row.id}`
-    console.log(url,window.location,'跳转信息')
     window.open(url)
   }
 }
@@ -239,7 +238,6 @@ $sizeToPc:12px;
           margin-right: 11px;
         }
         .list-header-title{
-          width: 80px;
           /* Header/text-xl/CN-Medium */
           font-family: 'Noto Sans SC';
           font-style: normal;

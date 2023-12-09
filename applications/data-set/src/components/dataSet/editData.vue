@@ -2,22 +2,22 @@
   <div id="addData">
     <el-dialog
       v-dialogDrag
-      title="编辑数据集"
+      :title="$t(`dataSet['编辑数据集']`)"
       v-loading="loading"
       :visible.sync="editDataProps.dialogVisible"
       width="480px"
       :before-close="handleClose">
       <span>
         <el-form :model="ruleForm" :rules="rules" ref="ruleForm" size="mini" label-width="100px" class="demo-ruleForm">
-          <el-form-item label="数据集名称" prop="name">
+          <el-form-item :label="$t(`dataSet['数据集名称']`)" prop="name">
             <el-input v-model="ruleForm.name"></el-input>
           </el-form-item>
-          <el-form-item label="连接器类型">
+          <el-form-item :label="$t(`dataSet['连接器类型']`)">
             <el-radio-group v-model="activeConnectorCategory" @change="changeActiveConnectorCategory">
               <el-radio v-for="(item,index) in connectorconfigs" :key="index" :label="item.category"></el-radio>
             </el-radio-group>
           </el-form-item>
-          <el-form-item label="连接器名称" prop="connector">
+          <el-form-item :label="$t(`dataSet['连接器名称']`)" prop="connector">
             <el-select disabled v-model="ruleForm.connector" placeholder="请选择连接器名称" @change="changeConnector">
               <span v-for="(item,index) in connectorconfigs" :key="index">
                 <span v-if="item.category == activeConnectorCategory">
@@ -27,15 +27,15 @@
             </el-select>
             <!-- <el-button type="primary" @click="openAddConnector" icon="el-icon-plus" style="margin-left:10px" size="mini" plain>新增连接器</el-button> -->
           </el-form-item>
-          <el-form-item label="数据位置" prop="prefix">
+          <el-form-item :label="$t(`dataSet['数据位置']`)" prop="prefix">
             <el-input ref="input" disabled v-model="ruleForm.prefix" @focus="getPrefix" @blur="setPrefix"></el-input>
           </el-form-item>
-          <el-form-item label="数据类型" prop="category">
+          <el-form-item :label="$t(`dataSet['数据类型']`)" prop="category">
             <el-select disabled v-model="ruleForm.category" placeholder="请选择数据类型">
               <el-option v-for="item in dataType" :key="item.value" :label="item.name" :value="item.value"></el-option>
             </el-select>
           </el-form-item>
-          <el-form-item label="数据集tag标" prop="tags">
+          <el-form-item :label="$t(`dataSet['数据集tag标']`)" prop="tags">
             <tags :icons="search.icons" :hasClear="true" @clearTag="clearTag" style="min-height: 34px;width:100%;padding-bottom:2px;margin-bottom:12px;border-bottom:1px solid #dad5d5"/>
             <div class="tagsFromBtn">
               <filterTags 
@@ -55,8 +55,8 @@
         <addConnector :connectorconfigs="connectorconfigs" @closeConnector="closeConnector" @setAddConnectorInnerVisible="setAddConnectorInnerVisible" :innerVisible="addConnectorInnerVisible" v-if="addConnectorInnerVisible"/>
       </span>
       <span slot="footer" class="dialog-footer">
-        <el-button size="mini" @click="editDataProps.dialogVisible = false">取 消</el-button>
-        <el-button size="mini" type="primary" @click="submitForm('ruleForm')">确 认 编 辑</el-button>
+        <el-button size="mini" @click="editDataProps.dialogVisible = false">{{$t(`common['取消']`)}}</el-button>
+        <el-button size="mini" type="primary" @click="submitForm('ruleForm')">{{$t(`common['确认']`)}}</el-button>
       </span>
     </el-dialog>
   </div>
@@ -128,19 +128,19 @@ export default {
       },
       rules: {
         name: [
-          { required: true, message: '请输入数据集名称', trigger: 'blur' }
+          { required: true, message: this.$t(`dataSet['请输入数据集名称']`), trigger: 'blur' }
         ],
         prefix: [
-          { required: true, message: '请选择数据地址', trigger: 'blur' },
+          { required: true, message: this.$t(`dataSet['请选择数据地址']`), trigger: 'blur' },
         ],
         connector: [
-          { required: true, message: '请选择连接器', trigger: 'change' }
+          { required: true, message: this.$t(`dataSet['请选择连接器']`), trigger: 'change' }
         ],
         category: [
-          { required: true, message: '请选择活连接器类型', trigger: 'change' }
+          { required: true, message: this.$t(`dataSet['请选择连接器类型']`), trigger: 'change' }
         ],
         tags:[
-          { type: 'array', required: true, message: '请至少选择一个标签' }
+          { type: 'array', required: true, message: this.$t(`dataSet['请至少选择一个标签']`) }
         ]
       },
       connectorconfigs:[],
@@ -279,7 +279,10 @@ export default {
       }
     },
     handleClose(){
-      this.$confirm('确认关闭？')
+      this.$confirm(this.$t(`common['确认关闭']`),'',{
+        confirmButtonText:this.$t(`common['确认']`),
+        cancelButtonText:this.$t(`common['取消']`),
+      })
         .then(_ => {
           this.editDataProps.dialogVisible = false
         })
@@ -291,10 +294,9 @@ export default {
           console.log(this.ruleForm,'this.ruleForm')
           this.$api['updateItem']('datasets',this.editDataProps.row.id,this.ruleForm).then(res=>{
             this.$message({
-              message: `名为 ${this.ruleForm.name} 的数据编辑成功`,
+              message: `${this.ruleForm.name} ${this.$t(`common['编辑成功']`)}`,
               type: 'success'
             });
-
             this.$emit('closeEditDataDom');
           })
         } else {

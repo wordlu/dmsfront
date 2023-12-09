@@ -3,7 +3,7 @@
     <div class="check-type">
       <div class="radio-area">
         <el-radio-group v-model="radioData" class="ml-4">
-          <el-radio v-for="item in redioArray" :key="item.key+item.value" :label="item.key" size="large">{{ item.value }}</el-radio>
+          <el-radio v-for="item in redioArray" :key="item.key+item.value" :label="item.key" size="large">{{ $t(`kpi['${item.value}']`) }}</el-radio>
         </el-radio-group>
       </div>
       <div class="videos">

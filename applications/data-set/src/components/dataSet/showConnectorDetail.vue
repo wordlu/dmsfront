@@ -196,7 +196,10 @@ export default {
       return connectors;
     },
     handleClose(){
-      this.$confirm(this.$t(`dataSet['确认关闭？']`))
+      this.$confirm(this.$t(`common['确认关闭']`),'',{
+        confirmButtonText:this.$t(`common['确认']`),
+        cancelButtonText:this.$t(`common['取消']`),
+      })
         .then(_ => {
           this.addDataProps.dialogVisible = false
         })

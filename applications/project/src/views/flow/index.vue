@@ -1,27 +1,27 @@
 <template>
   <div id="flow">
     <flowView :execution="execution" :isStop="isStop" :isRuning="isRuning" :pollingNum="pollingNum" @setClickNode="getClickNode" :clickNodeId="clickNodeId" :clickDataSetName="clickDataSetName"/>
-    <params :execParams="execParams" :isRuning="isRuning" @run="updateParams" @stop="stopRuning"  :switchClick="switchClick"/>
+    <params :execParams="execParams" :isRuning="isRuning" @run="updateParams" @stop="stopRuning" :switchClick="switchClick"/>
     <dataSet v-if="showDataSet" @handler="setDataSet" />
   </div>
 </template>
+<script setup>
+import flowView from '@/components/flow/flowView.vue';
+import params from '@/components/flow/params.vue';
+import dataSet from '@/components/flow/dataSet/index.vue';
+</script>
 
 <script>
 import { onBeforeUnmount , setup } from 'vue';
-import params from '@/components/flow/params.vue';
 import { fetchFlowExecute , updateFlowExecute , stopFlowExecute , fetchFlowHistory , fetchFlowstatus } from '@/api/flow';
-import flowView from '@/components/flow/flowView.vue';
 import jsCookie from 'js-cookie';
-import dataSet from '@/components/flow/dataSet/index.vue';
 import { ElMessageBox } from 'element-plus';
+import i18n from '../../lang/index'
 
 let timer = null
 let isUnmount = false
 
 export default {
-  components: {
-    params,flowView,dataSet
-  },
   data() {
     this.flowId = ''
     this.runResult = {}
@@ -103,10 +103,10 @@ export default {
             this.updateStatus()
           }
         }).catch(err => {
-          ElMessageBox.alert('启动失败！', '操作提示', { confirmButtonText: 'OK' })
+          ElMessageBox.alert(i18n.global.t(`flow['启动失败']`)+'！', i18n.global.t(`flow['操作提示']`), { confirmButtonText: 'OK' })
         })
       }else{
-        ElMessageBox.alert('未指定数据集', '操作提示', { confirmButtonText: 'OK' })
+        ElMessageBox.alert(i18n.global.t(`flow['未指定数据集']`),i18n.global.t(`flow['操作提示']`), { confirmButtonText: 'OK' })
         this.switchClick = true
       }
     },
@@ -124,27 +124,27 @@ export default {
           fetchFlowHistory({runids:this.activeRunId}).then(res=>{
             let data = (res.data || []).map(i => i.attributes)
             if(data[0].status == 'failed'){
-              ElMessageBox.confirm('运行失败，请前往历史界面查看具体详情', 'Warning', { confirmButtonText: '前往历史记录',cancelButtonText: '取消',type: 'warning' }).then(() => {
+              ElMessageBox.confirm(i18n.global.t(`flow['运行失败，请前往历史界面查看具体详情']`), 'Warning', { confirmButtonText: i18n.global.t(`flow['前往历史记录']`),cancelButtonText: i18n.global.t(`flow['取消']`),type: 'warning' }).then(() => {
                 this.$router.push(`/project/projectFlowHistory/${jsCookie.get('flowId')}`)
               }).catch(() => {})
               this.isRuning = false
               this.updateStatus()
             }else if(data[0].status == 'success'){
-              ElMessageBox.confirm('运行成功，请前往历史界面查看具体详情', 'Success', { confirmButtonText: '前往历史记录',cancelButtonText: '取消',type: 'success' }).then(() => {
+              ElMessageBox.confirm(i18n.global.t(`flow['运行成功，请前往历史界面查看具体详情']`), 'Success', { confirmButtonText: i18n.global.t(`flow['前往历史记录']`),cancelButtonText:i18n.global.t(`flow['取消']`),type: 'success' }).then(() => {
                 this.$router.push(`/project/projectFlowHistory/${jsCookie.get('flowId')}`)
               }).catch(() => {})
-              this.isRuning = false
-              this.activeRunId = null
-              this.dagName = null
-              this.execution = ''
-              this.updateStatus()
+              this.isRuning = false;
+              this.activeRunId = null;
+              this.dagName = null;
+              this.execution = '';
+              this.updateStatus();
               this.pollingNum++;
             }else{
-              this.updateStatus()
+              this.updateStatus();
               this.pollingNum++;
             }
           }).catch((err)=>{
-            ElMessageBox.alert(err, '系统错误', { confirmButtonText: 'OK' })
+            ElMessageBox.alert(err, i18n.global.t(`flow['系统错误']`), { confirmButtonText: 'OK' });
           })
         },3000)
       }

@@ -1,17 +1,18 @@
 import { ElMessageBox } from 'element-plus'
 import { h } from 'vue'
 import jsonData from '@/assets/pageConfig'
+import i18n from '@/lang';
 
 export const contactMessageBox = function ( callback ) {
   ElMessageBox({
-    title: `${jsonData.title}`,
+    title: `${i18n.global.t(`projectList['${jsonData.title}']`)}`,
     message: h('div', null, [
-      h('div', { style: 'color: #5A5E72;fontSize: 14px; margin: 0px 0px 16px 10px;' }, `邮箱:  ${jsonData.email}`),
-      h('div', { style: 'color: #5A5E72;fontSize: 14px; margin-left: 10px;' }, `电话:  ${jsonData.phone}`),
+      h('div', { style: 'color: #5A5E72;fontSize: 14px; margin: 0px 0px 16px 10px;' }, `${i18n.global.t(`common['邮箱']`)}:  ${jsonData.email}`),
+      h('div', { style: 'color: #5A5E72;fontSize: 14px; margin-left: 10px;' }, `${i18n.global.t(`common['电话']`)}:  ${jsonData.phone}`),
     ]),
     showCancelButton: true,
-    confirmButtonText: '确定',
-    cancelButtonText: '取消',
+    confirmButtonText: `${i18n.global.t(`common['确认']`)}`,
+    cancelButtonText: `${i18n.global.t(`common['取消']`)}`,
     customStyle: 'height: 190px !important;',
     beforeClose: (action, instance, done) => {
       if (action === 'confirm') {

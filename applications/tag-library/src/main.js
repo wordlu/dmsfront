@@ -4,7 +4,8 @@ import routers from './router'
 import store from '@/store'
 import '@/icons'  // 导入图标资源
 import SvgIcon from '@/components/SvgIcon/index.vue'// svg component
-
+import i18n from './lang'
+import './permission' // permission control
 
 import ElementPlus from 'element-plus'
 import '@/styles/element.scss'
@@ -12,13 +13,12 @@ import zhCn from 'element-plus/dist/locale/zh-cn.mjs'
 
 import * as ElementPlusIconsVue from '@element-plus/icons-vue'
 
-
 let instance = null
 let router = null
 function render(props) {
   const { dmsApi } = props
   router = routers
-  instance = createApp(App).component('svg-icon', SvgIcon).use(store).use(router).use(ElementPlus, { locale: zhCn })
+  instance = createApp(App).component('svg-icon', SvgIcon).use(i18n).use(store).use(router).use(ElementPlus, { locale: zhCn })
   for (const [key, component] of Object.entries(ElementPlusIconsVue)) {
     instance.component(key, component)
   }
@@ -36,11 +36,15 @@ export async function bootstrap(props) {
 
 // to do
 export async function mount(props) {
+  props.onGlobalStateChange((state, prev) => {
+    i18n.global.locale.value = state.lang
+  });
   render(props)
 }
 
 export async function unmount(props) {
   instance.unmount()
+  instance._container.innerHTML = '';
   instance=null;
   router=null;
 }

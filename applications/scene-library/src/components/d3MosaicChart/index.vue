@@ -6,6 +6,7 @@
 
 <script>
 import * as d3 from 'd3'
+import i18n from '@/lang'
 // import {chart} from "@/assets/js/chart.js"
 export default {
     name: 'HelloWorld',
@@ -63,7 +64,7 @@ export default {
                 gridColor: 'rgba(255, 255, 255, 0.8)',
                 ShowGridX: [1, 2, 3, 4, 5, 6, 7 ,8, 9, 10],
                 ShowGridY: [20, 40, 60, 80, 100, 120, 140 ,160, 180, 200],
-                title: '图表',
+                title: i18n.global.t(`sceneLib['图表']`),
                 pointSize: 5,
                 hoverColor: 'white',
                 animateDuration: 1000
