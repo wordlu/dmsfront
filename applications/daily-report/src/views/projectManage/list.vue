@@ -1,14 +1,24 @@
 <template>
   <div id="projectManage">
     <el-card class="box-card">
+      <!-- 按钮 -->
+      <span class="from-item">
+          <!-- <el-button @click="search" type="success" icon="el-icon-search" size="mini">搜索</el-button> -->
+          <el-button icon="el-icon-download" @click="exportList" size="mini" type="warning">项目列表导出</el-button>
+          <!-- exportList2 -->
+          <!-- <el-button icon="el-icon-download" @click="exportList2" size="mini" type="warning">项目人员借调导出</el-button> -->
+          <el-button @click="downData('people')" style="margin-left: 10px;" size="mini" type="primary">项目人员借调导出<i class="el-icon-download el-icon--right"></i></el-button>
+          <el-button icon="el-icon-plus" @click="addProject" size="mini" :disabled="!isVp" type="primary">新建项目</el-button>
+        </span>
       <div class="header">
+        <!-- 筛选 -->
         <span class="from-item">
           <b>项目名称：</b>
-          <el-input size="mini" v-model="searchs.name" placeholder="请输入项目名称" clearable></el-input>
+          <el-input size="mini" v-model="searchs.name" placeholder="请输入项目名称" clearable @change="search" @input="search"></el-input>
         </span>
         <span class="from-item">
           <b>项目经理：</b>
-          <el-select v-model="searchs.manager" filterable placeholder="请选择项目经理" size="mini" clearable>
+          <el-select v-model="searchs.manager" filterable placeholder="请选择项目经理" size="mini" clearable  @change="search">
             <el-option
               v-for="item in managers"
               :key="item.account"
@@ -19,7 +29,7 @@
         </span>
         <span class="from-item">
           <b>部门：</b>
-          <el-select v-model="searchs.department" filterable placeholder="请选择部门" size="mini"  :disabled="!isVp"  :clearable="this.func_reviewers_info.user_department.department =='rdvp'">
+          <el-select v-model="searchs.department" filterable placeholder="请选择部门" size="mini"  :disabled="!isVp"  :clearable="this.func_reviewers_info.user_department.department =='rdvp'"  @change="search">
             <el-option
               v-for="item in departments"
               :key="item"
@@ -30,7 +40,7 @@
         </span>
         <span class="from-item">
           <b>项目状态：</b>
-          <el-select v-model="searchs.status" filterable placeholder="请选择项目状态" size="mini" clearable>
+          <el-select v-model="searchs.status" filterable placeholder="请选择项目状态" size="mini" clearable  @change="search">
             <el-option
               v-for="item in status"
               :key="item"
@@ -41,7 +51,7 @@
         </span>
         <span class="from-item">
           <b>项目类型：</b>
-          <el-select v-model="searchs.projecttype" filterable placeholder="请选择项目类型" size="mini" clearable>
+          <el-select v-model="searchs.projecttype" filterable placeholder="请选择项目类型" size="mini" clearable  @change="search">
             <el-option
               v-for="item in projecttypes"
               :key="item"
@@ -50,15 +60,8 @@
             </el-option>
           </el-select>
         </span>
-        <span class="from-item">
-          <el-button @click="search" type="success" icon="el-icon-search" size="mini">搜索</el-button>
-          <el-button icon="el-icon-plus" @click="addProject" size="mini" :disabled="!isVp" type="primary">新建项目</el-button>
-          <el-button icon="el-icon-download" @click="exportList" size="mini" type="warning">项目列表导出</el-button>
-          <!-- exportList2 -->
-          <!-- <el-button icon="el-icon-download" @click="exportList2" size="mini" type="warning">项目人员借调导出</el-button> -->
-          <el-button @click="downData('people')" style="margin-left: 10px;" size="mini" type="primary">项目人员借调导出<i class="el-icon-download el-icon--right"></i></el-button>
-        </span>
       </div>
+
       <div class="projectList">
         <el-table
           :data="tableData"
@@ -481,6 +484,8 @@ export default {
 
 <style lang="scss">
 #projectManage{
+
+
   padding: 10px;
   width: 100%;
   height: 100%;
@@ -499,16 +504,34 @@ export default {
       .header{
         display: flex;
         flex-wrap: wrap;
+        border-radius: 12px;
+        background: #F9F9FB;
+        padding: 12px;
+        // .from-item{
+        //   display: inline-block;
+        //   margin-right: 15px;
+        //   padding: 5px 0;
+        //   display: flex;
+        //   align-items: center;
+        //   .el-input{
+        //     width: 180px;
+        //   }
+        // }
+        //
         .from-item{
-          display: inline-block;
+          // display: inline-block;
+          display: flex;
+          flex-direction: column;
           margin-right: 15px;
           padding: 5px 0;
-          display: flex;
-          align-items: center;
-          .el-input{
-            width: 180px;
+
+          b {
+            color: #8D91A5;
+            font-size: 12px;
+            margin-bottom: 4px;
           }
         }
+        //
       }
     }
   }
