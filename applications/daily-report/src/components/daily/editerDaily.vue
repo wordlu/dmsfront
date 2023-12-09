@@ -1,20 +1,20 @@
 <template>
-  <div id="editerDaily">
+  <div id="editerDaily-content">
     <el-dialog id="editerDaily1"
       :title="editerDailyProps.title"
       :visible.sync="editerDailyProps.dialogVisible"
-      width="70%"
+      width="1200px"
       top="50px"
       v-dialogDrag
       :before-close="handleClose">
       <span>
-        <el-form :model="ruleForm" :inline="true" :rules="rules" ref="ruleForm" label-width="100px" class="demo-ruleForm" size="mini"
+        <el-form :model="ruleForm" :inline="true" :rules="rules" ref="ruleForm" class="demo-ruleForm" size="mini"
           v-loading="loading"
           element-loading-text="自动拉取日报"
           element-loading-spinner="el-icon-loading"
           element-loading-background="rgba(0, 0, 0, 0.8)">
-          <el-form-item label="部门" prop="region">
-            <el-select v-model="ruleForm.department" placeholder="请选择部门">
+          <el-form-item label="用户组名称" prop="region" label-width="100px">
+            <el-select v-model="ruleForm.department" placeholder="请选择用户组名称">
               <el-option :label="func_reviewers_info.user_department.department"></el-option>
             </el-select>
           </el-form-item>
@@ -38,18 +38,21 @@
             </el-date-picker>
           </el-form-item>
 
-          <el-button type="success" size="mini"
+          <el-button type="info" size="mini" class="jira-import"
+            icon="el-icon-upload2"
+            plain
             :disabled="ruleForm.date1 == defaultDate?false:true"
             @click="importJiraTask"
             v-if="!editerDailyProps.row && editerDailyProps.type !== 'writeUp'">自动导入jira任务</el-button>
-
           <br>
 
-          <div style="padding:7px 45px">
+          <div class="table-area">
             <el-table
+              size="mini"
               :data="tableData"
               style="width: 100%"
-              height="600px"
+              height="360px"
+              :header-cell-class-name="headerCellClassName"
               :default-sort = "{prop: 'date', order: 'descending'}">
               <el-table-column
                 type="index"
@@ -199,17 +202,23 @@
               </el-table-column>
             </el-table>
           </div>
+          <div class="create-btn-area">
+            <div class="create-btn" @click="handleAdd(tableData.length, {})">
+              <i class="el-icon-circle-plus-outline"></i>
+              <span class="title">新增条例</span>
+            </div>
+          </div>
 
           <div class="submitForm">
             <span v-if="!notTodayTask && !editerDailyProps.row" style="font-size:10px;color:red;line-height: 28px;margin-right: 10px;">* 所选日期已经提交过日报</span>
-            <el-button size="mini" :disabled="!notTodayTask && !editerDailyProps.row" type="primary" @click="submitForm('ruleForm')" :loading="btnloading">{{editerDailyProps.row?"提交编辑":"创建日报"}}</el-button>
             <el-button size="mini" @click="closeDialog">取消</el-button>
+            <el-button size="mini" :disabled="!notTodayTask && !editerDailyProps.row" type="primary" @click="submitForm('ruleForm')" :loading="btnloading">{{editerDailyProps.row?"提交编辑":"创建"}}</el-button>
           </div>
         </el-form>
       </span>
     </el-dialog>
     <!-- 弹窗中弹窗 -->
-    <el-dialog id="editerDaily" v-if="editer.dialogVisible"
+    <el-dialog id="editerDaily-detail" v-if="editer.dialogVisible"
       title="填写日报详情"
       :visible.sync="editer.dialogVisible"
       width="1000px"
@@ -218,7 +227,7 @@
       :show-close="true"
       :before-close="handleClose2">
       <span>
-        <el-form :model="tableData[editerData.index]"  ref="ruleForm2" label-width="200" class="demo-ruleForm" size="mini">
+        <el-form :model="tableData[editerData.index]"  ref="ruleForm2" label-width="115px" class="demo-ruleForm" size="mini">
           <div style="display: flex;">
               <el-form-item  style="flex: 1;" label="项目名称"  prop="projectkey" :rules="[{ required: true, message: '请选择项目', trigger: 'blur' }]">
               <el-select v-model="tableData[editerData.index].projectkey" @change="changeProjectkey(tableData[editerData.index])" placeholder="请选择项目"  size="mini">
@@ -351,7 +360,8 @@ export default {
       },
       rules: {
       },
-      tableData:[{type:"add-row",normaltime:0,overtime:0}],
+      // tableData:[{type:"add-row",normaltime:0,overtime:0}],
+      tableData:[],
       currentPage: 1,
       loading: false,
       workTypes:[
@@ -412,6 +422,12 @@ export default {
 
   },
   methods:{
+    headerCellClassName({row, column, rowIndex, columnIndex}) {
+      if (column.label === '任务' || column.label === '项目' || column.label === '进展描述') {
+        return "headerCelldefault textLeft"
+      }
+      return "headerCelldefault"
+    },
     getWorkday(){
       func_is_workday({'check_date':this.ruleForm.date1}).then(res=>{
         console.log(res.check_date);
@@ -871,15 +887,14 @@ export default {
       this.getWorkday()
       // this.editerData = {}
       this.editerData.index = index
+      console.log(index,11111)
 
-
-      console.log('index',index,'this.tableData',this.tableData,row);
+      // console.log('index',index,'this.tableData',this.tableData,row);
       // 没有填
-      if(index == 0){
-        this.$set(this.tableData[index],"type","add")
+      if(index === 0){
         this.tableData.push({type:"add-row",normaltime:0,overtime:0});
+        this.$set(this.tableData[index],"type","add")
         this.total = this.tableData.length;
-        console.log('index',index,'this.tableData',this.tableData,row,'没填');
         this.editer.dialogVisible = true
 
       }else{
@@ -917,20 +932,6 @@ export default {
           this.editer.dialogVisible = true
         }
       }
-
-
-      // if(!row.summary || !row.worktype || !row.normaltime  || !row.status){
-      //   this.$confirm('请完善任务内容(任务名称、工时类型、正常工时及任务状态属于必填内容)', '提示', {
-      //     confirmButtonText: '确定',
-      //     showCancelButton:true,
-      //     type: 'warning'
-      //   })
-      // }else{
-
-      //   this.$set(this.tableData[index],"type",true)
-      //   this.tableData.push({type:"add-row",projectKey:"无",normaltime:0,overtime:0});
-      //   this.total = this.tableData.length;
-      // }
     },
     handleDelete(index,row){
       if(row.id){
@@ -1015,24 +1016,115 @@ export default {
   background: rgba($color: #67C23A, $alpha: 1);
   color: azure!important;;
 }
-#editerDaily{
+#editerDaily-content{
 
-  .el-form-item__label{
-    width: 120px !important;
+  .el-icon-success {
+    color: #50BBAE !important;
   }
+  .el-icon-error {
+    color: #EB4747 !important;
+  }
+  .el-icon-edit-outline {
+    color: #FF7900 !important;
+  }
+
+  .el-button--primary {
+    color: #fff;
+    border-radius: 4px;
+    background-color: #FF7900;
+    border-color: #FF7900;
+  }
+
+  .button-normal:hover, .button-normal:active, .button-normal:focus {
+    color: #FF7900;
+    border-radius: 4px;
+    border-color: #FF7900;
+  }
+
   .submitForm{
     width: 100%;
     display: flex;
     justify-content: right;
   }
+
+  .el-dialog__header {
+
+    .el-dialog__title {
+        font-size: 18px;
+        color: #313235;
+        font-weight: 600;
+    }
+  }
 }
 
 #editerDaily1{
 
-.el-form-item__label{
-  width: 61px !important;
-}
+  .el-form-item__label{
+    // width: 61px !important;
+  }
 
+  .jira-import {
+    float: right;
+    background-color: #F3F4F7;
+    border: none;
+    color: #5A5E72;
+  }
+
+  .jira-import:hover {
+    color: #5A5E72;
+  }
+
+  .table-area {
+    padding:7px 10px 0;
+
+    .el-table {
+      border-radius: 8px 8px 0px 0px;
+      border: 1px solid #E1E3EB;
+    }
+  }
+
+  .create-btn-area {
+    margin: 0 10px 28px;
+    height: 72px;
+    border-radius: 0px 0px 8px 8px;
+    border: 1px solid #E1E3EB;
+    border-top: none;
+    padding: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    .create-btn {
+      // margin: 12px;
+      width: 100%;
+      height: 100%;
+      border-radius: 8px;
+      background: #F9F9FB;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #FF7900;
+      cursor: pointer;
+
+      .title {
+        margin-left: 4px;
+      }
+    }
+  }
+
+  .headerCelldefault {
+    color: #8D91A5 !important;
+    background: #f3f4f7 !important;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 500;
+    border-right: none !important;
+  }
+
+  .textLeft {
+    text-align: left !important;
+  }
+ 
 }
 
 
