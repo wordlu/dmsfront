@@ -8,10 +8,6 @@
       :page-size="options.limit"
       :total="total">
     </el-pagination>
-    <!-- <el-button @click="bulkReview" type="primary" size="mini" icon="el-icon-search">
-      批量审核通过
-    </el-button> -->
-    <!-- row-key="id" -->
     <el-table
       :data="tableData"
       style="width: 100%;"
@@ -30,15 +26,10 @@
       >
       <el-table-column
         label="日期"
-
         align="center"
         width="130">
         <template slot-scope="scope">
-          <span v-if="!scope.row.hasChildren">
-            {{ scope.row.date?dateFormat('YYYY-mm-dd',scope.row.date):'' }}
-          </span>
-          <span v-else>
-          </span>
+          {{ scope.row.date?dateFormat('YYYY-mm-dd',scope.row.date):'' }}
         </template>
       </el-table-column>
 
@@ -73,7 +64,7 @@
           style="padding: 0;"
           width="120">
           <template slot-scope="scope">
-            <div v-if="!scope.row.hasChildren" class="projectkey">
+            <div class="projectkey">
               <el-tag style="margin-bottom: 2px;width: 106px;" type="info">{{ scope.row.projectkey }}</el-tag>
             </div>
           </template>
@@ -86,7 +77,7 @@
           style="padding: 0;"
           width="120">
           <template slot-scope="scope">
-            <div v-if="!scope.row.hasChildren" class="reviewer_account">
+            <div  class="reviewer_account">
               <el-tag style="margin-bottom: 2px;" type="warning">{{ scope.row.reviewer_account }}</el-tag>
             </div>
           </template>
@@ -97,7 +88,7 @@
           show-overflow-tooltip
           min-width="180">
           <template slot-scope="scope">
-          <span v-if="!scope.row.hasChildren">
+          <span >
             {{ scope.row.summary }}
           </span>
         </template>
@@ -108,7 +99,7 @@
           label="工时类型"
           width="150">
           <template slot-scope="scope">
-            <div v-if="!scope.row.hasChildren" class="worktype">
+            <div  class="worktype">
               <el-tag style="margin-bottom: 2px;width: 106px;" effect="plain" type="warning">{{ scope.row.worktype }}</el-tag>
             </div>
           </template>
@@ -119,9 +110,7 @@
           align="center"
           width="132">
           <template slot-scope="scope">
-            <div v-if="!scope.row.hasChildren" class="normal-time">
-              <!-- <el-tag type="success" style="margin-bottom: 2px;">{{ scope.row.normaltime }} 小时</el-tag>
-              <el-tag type="danger">{{ scope.row.overtime }} 小时</el-tag> -->
+            <div  class="normal-time">
               <span class="normaltime">{{ scope.row.normaltime }}小时</span>
               <span class="separate">|</span>
               <span class="overtime">{{ scope.row.overtime }}小时</span>
@@ -145,32 +134,16 @@
                 </el-descriptions-item>
               </el-descriptions>
               <svg-icon slot="reference" icon-class="详情" style="cursor: pointer;" />
-              <!-- <el-link type="info" slot="reference">详细信息</el-link> -->
             </el-popover>
 
           </template>
         </el-table-column>
-
-      <!-- </el-table-column> -->
-
       <el-table-column
         fixed="right"
         align="center"
         label="操作"
         width="60"
         >
-        <!-- <template slot-scope="scope">
-          <span v-if="scope.row.hasChildren && listType.name == 'dailyList'">
-
-            <el-button type="text" size="small" @click="editer(scope.row,'update')" :disabled="setReviewstatus(scope.row.reviewstatus).status == '已审核'?true:setReviewstatus(scope.row.reviewstatus).status == '审核不通过'?false:true">编辑</el-button>
-
-            <el-button @click="handleClick(scope.row)" type="text" size="small">详情</el-button>
-
-            <el-tooltip v-if="isEgo(scope.row).isNoPass" class="item" effect="dark" :content="`已被审核员 ${isEgo(scope.row).noPassName.toString()} 置为不通过 `+(scope.row.rejectreason?scope.row.rejectreason:'')" placement="left">
-              <i class="el-icon-warning" style="color:#E6A23C"></i>
-            </el-tooltip>
-          </span>
-        </template> -->
         <template slot-scope="scope">
           <el-dropdown @command="(val) => handleCommand(val, scope.row)" class="table-opt">
             <span class="el-dropdown-link">
@@ -181,24 +154,12 @@
                 :disabled="setReviewstatus(scope.row.reviewstatus).status == '已审核'?true:setReviewstatus(scope.row.reviewstatus).status == '审核不通过'?false:true"
                 command="编辑" icon="el-icon-more">编辑</el-dropdown-item>
               <el-dropdown-item command="详情" icon="el-icon-more">详情</el-dropdown-item>
-              <!-- <el-tooltip v-if="isEgo(scope.row).isNoPass" class="item" effect="dark" :content="`已被审核员 ${isEgo(scope.row).noPassName.toString()} 置为不通过 `+(scope.row.rejectreason?scope.row.rejectreason:'')" placement="left">
-                <i class="el-icon-warning" style="color:#E6A23C"></i>
-              </el-tooltip> -->
             </el-dropdown-menu>
           </el-dropdown>
         </template>
       </el-table-column>
     </el-table>
 
-    <!-- <el-pagination
-      :current-page.sync="currentPage"
-      @size-change="handleSizeChange"
-      @current-change="handleCurrentChange"
-      :page-sizes="[10, 20, 30, 40]"
-      :page-size="options.limit"
-      layout="total, sizes, prev, pager, next, jumper"
-      :total="total">
-    </el-pagination> -->
     <!-- 审核弹窗 -->
     <el-dialog
       :visible.sync="dialogVisible"
@@ -1118,7 +1079,6 @@ export default {
         }
         // self.tableData = list;
         self.tableTreeData = list
-        console.log("listtttt",list)
         const arr = self.fn(list)
         self.tableData = arr
         self.fiftertableData = arr
