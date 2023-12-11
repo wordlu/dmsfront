@@ -2,7 +2,7 @@
   <div id="searchFromBtn">
     <div class="from-item-btn" v-if="listType.name == 'dailyList'">
       <!-- @click="openEditerDaily('writeUp');setCookie('Fill_in_date', item, 7);" v-for="item in not_writeList.slice(0,1)" :key="item" {{item}}-->
-      <el-button  class="button-normal complete-btn" size="mini" icon="el-icon-edit" plain @click="dropdownDropClick">
+      <el-button  class="button-normal complete-btn" size="mini" icon="el-icon-edit" plain @click="dropdownDropClick" v-for="item in not_writeList.slice(0,1)">
         <span style="font-family:monospace;">补填</span>
         <!-- <i class="el-icon-arrow-down el-icon--right"></i> -->
       </el-button>
