@@ -4,7 +4,7 @@
       <div class="form-area">
         <span class="from-item">
           <b>项目</b>
-          <el-select v-model="searchs.projects" filterable placeholder="请选择" size="mini" @change="projectsChange">
+          <el-select v-model="searchs.projects" filterable placeholder="请选择" size="mini" @change="projectsChange();searchList()" >
             <el-option
               v-for="item in projects"
               :key="item.projectkey"
@@ -16,7 +16,7 @@
         <!-- 隐藏售前项目搜索 -->
         <span class="from-item"  v-if="false&&searchs.projects =='售前项目'">
           <b>售前项目</b>
-          <el-select v-model="projects2pre" filterable placeholder="请选择" size="mini" clearable>
+          <el-select v-model="projects2pre" filterable placeholder="请选择" size="mini" clearable @change="searchList">
             <el-option
               v-for="item in projects2"
               :key="item.projectkey"
@@ -28,7 +28,7 @@
         </span>
         <span class="from-item">
           <b>部门</b>
-          <el-select v-model="searchs.department" filterable placeholder="请选择" size="mini" clearable @change="changeDepartments">
+          <el-select v-model="searchs.department" filterable placeholder="请选择" size="mini" clearable @change="changeDepartments();searchList()">
             <el-option
               v-for="item in departments"
               :key="item"
@@ -39,7 +39,7 @@
         </span>
         <span class="from-item">
         <b>用户名称</b>
-        <el-select v-model="searchs.account" filterable placeholder="请选择" size="mini">
+        <el-select v-model="searchs.account" filterable placeholder="请选择" size="mini" @change="searchList()" >
           <el-option
             v-for="item in members"
             :key="item"
@@ -50,7 +50,7 @@
       </span>
         <span class="from-item">
           <b>审核状态</b>
-          <el-select v-model="searchs.status" placeholder="请选择" size="mini">
+          <el-select v-model="searchs.status" placeholder="请选择" size="mini" @change="searchList()">
             <el-option
               v-for="item in auditStatus"
               :key="item.value"
