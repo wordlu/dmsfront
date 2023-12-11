@@ -1,8 +1,10 @@
 <template>
   <div id="projectManage">
+
     <el-card class="box-card">
+      <span class="title">项目管理</span>
       <!-- 按钮 -->
-      <span class="from-item">
+      <span class="from-item" style="text-align: right;position: relative;bottom: 25px;" >
           <!-- <el-button @click="search" type="success" icon="el-icon-search" size="mini">搜索</el-button> -->
           <el-button icon="el-icon-download" @click="exportList" size="mini" type="warning">项目列表导出</el-button>
           <!-- exportList2 -->
@@ -67,7 +69,21 @@
           :data="tableData"
           border
           height="100%"
-          style="width: 100%;">
+          style="width: 100%;"
+          class="no-border-table"
+
+
+
+          tooltip-effect="dark"
+          :header-cell-style="{ color:'#000000', 'line-hight':'32px', 'text-align': 'center','background': 'rgba(240, 241, 245, 1)'}"
+          :header-cell-class-name="headerCellClassName"
+
+          >
+          <!--   :span-method="objectSpanMethod"
+          :row-class-name="rowClassName"
+          :cell-class-name="cellClassName"
+          :header-cell-class-name="headerCellClassName" -->
+
           <el-table-column
             fixed
             prop="projectnumber"
@@ -82,7 +98,7 @@
           <el-table-column
             prop="approve"
             label="公司是否立项"
-           >
+            width="120">
             <template slot-scope="scope">
               {{ scope.row.approve?'公司立项':'公司未立项' }}
             </template>
@@ -94,12 +110,12 @@
           <el-table-column
             prop="projecttype"
             label="项目类型"
-            width="200">
+            width="140">
           </el-table-column>
           <el-table-column
             prop="status"
             label="项目状态"
-            width="120">
+            width="100">
           </el-table-column>
           <el-table-column
             prop="source"
@@ -292,6 +308,44 @@ export default {
     this.getManager()
   },
   methods:{
+    //
+    objectSpanMethod:function ({ row, column, rowIndex, columnIndex }) {
+      if (columnIndex === 0 || columnIndex === 1 || column.label === '操作') {
+        if (rowIndex === 0 || row.date != this.tableData[rowIndex-1].date) {
+          let rowspan = 0;
+          this.tableData.forEach( element => {
+            if (element.date === row.date) {
+              rowspan ++;
+            }
+          });
+          return [rowspan, 1];
+        }else {
+          return [0, 0];
+        }
+      }
+    },
+    headerCellClassName({row, column, rowIndex, columnIndex}) {
+      if (column.label === '状态' || column.label === '描述') {
+        return "headerCelldefault withBorder"
+      } else if (column.label === '任务' || column.label === '项目') {
+        return "headerCelldefault textLeft"
+      }
+      return "headerCelldefault"
+    },
+    cellClassName({row,column,rowIndex,columnIndex}){
+      if(columnIndex === 0){
+        return "columnIndex0"
+      }
+      if(columnIndex === 1 || column.label === '操作'){
+        return "columnIndex1"
+      }
+    },
+    rowClassName({ row, rowIndex }) {
+      // 在此处根据条件来判断是否需要显示多选框，返回对应的类名
+      // 示例：根据 row 的某个属性来判断是否显示多选框
+      return (row.hasChildren&&row.status!=='审核通过') ? 'show-checkbox-row' : 'hidden-checkbox-row';
+    },
+    //
     downData(type){
       this.downDataProps.dialogVisible = true;
       this.downDataProps.type = type
@@ -484,12 +538,21 @@ export default {
 
 <style lang="scss">
 #projectManage{
-
-
   padding: 10px;
   width: 100%;
   height: 100%;
   font-size: 14px;
+  .title{
+    font-family: Poppins;
+          font-style: normal;
+          font-weight: 600;
+          // font-size: 16px;
+          font-size: 28px;
+          line-height: 40px;
+          color: #2d2f39;
+          margin-left: 12px;
+  }
+
   .el-card{
     width: 100%;
     height: calc(100vh - 105px);
@@ -502,6 +565,7 @@ export default {
         height: 100%;
       }
       .header{
+        // margin-top: 8px;
         display: flex;
         flex-wrap: wrap;
         border-radius: 12px;
@@ -534,6 +598,25 @@ export default {
         //
       }
     }
+  }
+  .custom-table .el-table__header th {
+    font-size: 12px;  /* 设置表头文字大小为16像素 */
+    // 其他样式...
+  }
+  //
+  .headerCelldefault {
+    color: #8D91A5 !important;
+    background: #f3f4f7 !important;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 500;
+    border-right: none !important;
+  }
+  .withBorder {
+    border-right: 1px solid #dfe6ec !important;
+  }
+  .textLeft {
+    text-align: left !important;
   }
 }
 </style>
