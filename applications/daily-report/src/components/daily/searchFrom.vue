@@ -16,7 +16,7 @@
         <!-- 隐藏售前项目搜索 -->
         <span class="from-item"  v-if="false&&searchs.projects =='售前项目'">
           <b>售前项目</b>
-          <el-select v-model="projects2pre" filterable placeholder="请选择" size="mini" clearable>
+          <el-select v-model="projects2pre" filterable placeholder="请选择" size="mini" clearable  @change="projects2preChange">
             <el-option
               v-for="item in projects2"
               :key="item.projectkey"
@@ -39,7 +39,7 @@
         </span>
         <span class="from-item">
         <b>用户名称</b>
-        <el-select v-model="searchs.account" filterable placeholder="请选择" size="mini">
+        <el-select v-model="searchs.account" filterable placeholder="请选择" size="mini" @change="changeAccount">
           <el-option
             v-for="item in members"
             :key="item"
@@ -255,14 +255,19 @@ export default {
     })
   },
   methods:{
-    projectsChange(val){
-      if (val =='售前项目') {
-
-      }
+    projectsChange() {
+      this.searchList()
+    },
+    projects2preChange() {
+      this.searchList()
     },
     changeDepartments(){
       this.members = JSON.parse(JSON.stringify(this.func_reviewers_info.departments[this.searchs.department].members))
       this.members.unshift('全部')
+      this.searchList()
+    },
+    changeAccount() {
+      this.searchList()
     },
     func_report_bulk_review(){
       // alert(1)
