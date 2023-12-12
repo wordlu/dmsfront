@@ -50,7 +50,7 @@
       </span>
         <span class="from-item">
           <b>审核状态</b>
-          <el-select v-model="searchs.status" placeholder="请选择" size="mini">
+          <el-select v-model="searchs.status" placeholder="请选择" size="mini" @change="changeStatus">
             <el-option
               v-for="item in auditStatus"
               :key="item.value"
@@ -262,11 +262,16 @@ export default {
       this.searchList()
     },
     changeDepartments(){
-      this.members = JSON.parse(JSON.stringify(this.func_reviewers_info.departments[this.searchs.department].members))
-      this.members.unshift('全部')
+      if (this.searchs.department) {
+        this.members = JSON.parse(JSON.stringify(this.func_reviewers_info.departments[this.searchs.department].members))
+        this.members.unshift('全部')
+      }
       this.searchList()
     },
     changeAccount() {
+      this.searchList()
+    },
+    changeStatus() {
       this.searchList()
     },
     func_report_bulk_review(){
