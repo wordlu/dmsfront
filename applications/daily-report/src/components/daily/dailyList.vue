@@ -727,12 +727,13 @@ export default {
       return "headerCelldefault"
     },
     cellClassName({row,column,rowIndex,columnIndex}){
-      if(column.label === '日期'){
-        return "columnIndex0"
-      }
-      if(column.label === '状态' || column.label === '操作'){
-        return "columnIndex1"
-      }
+      // if(column.label === '日期'){
+      //   return "columnIndex0"
+      // }
+      // if(column.label === '状态' || column.label === '操作'){
+      //   return "columnIndex1"
+      // }
+      return "columnIndex0"
     },
     setReviewstatus(reviewstatus){
       if(reviewstatus.filter((item)=>{
@@ -1199,7 +1200,7 @@ export default {
 </script>
 
 <style lang="scss" >
-.el-tooltip__popper { 
+.el-tooltip__popper {
   max-width:50%;
 }
 #dailyList{
@@ -1249,7 +1250,7 @@ export default {
 
   // 去掉hover背景色
   .el-table tbody tr:hover>td, .el-table__fixed-right tbody tr:hover>td{
-      background-color:#fff !important 
+      background-color:#fff !important
   }
 
   .pagination-normal {
