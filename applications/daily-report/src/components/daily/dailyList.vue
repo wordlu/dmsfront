@@ -52,7 +52,12 @@
           {{ scope.row.date?dateFormat('YYYY-mm-dd',scope.row.date):'' }}
         </template>
       </el-table-column>
-
+      <el-table-column
+        label="填写人"
+        prop="account"
+        align="center"
+        width="130">
+      </el-table-column>
       <el-table-column
         prop="status"
         label="状态"
@@ -182,14 +187,34 @@
               <!-- 如果是审核人 -->
               <!-- 判断自己是否审核过 -->
               <span v-if="!isEgo(scope.row).review">
-                <el-link type="primary"  @click="showReviewDialog(getParentData(scope.row),'pass')" :disabled="(isEgo(scope.row).isNoPass&&(isEgo(scope.row).noPassName.toString()!==func_reviewers_info.user_department.self_account))">审核</el-link>
-                <el-tooltip v-if="isEgo(scope.row).isNoPass" class="item" effect="dark" :content="`已被审核员 ${isEgo(scope.row).noPassName.toString()} 置为不通过`" placement="left">
+                <el-link
+                  type="primary"
+                  @click="showReviewDialog(getParentData(scope.row),'pass')"
+                  :disabled="(isEgo(scope.row).isNoPass&&(isEgo(scope.row).noPassName.toString()!==func_reviewers_info.user_department.self_account))">
+                  审核
+                </el-link>
+
+                <el-tooltip
+                  v-if="isEgo(scope.row).isNoPass" class="item" effect="dark"
+                  :content="`已被审核员 ${isEgo(scope.row).noPassName.toString()} 置为不通过`"
+                  placement="left">
                   <i class="el-icon-warning" style="color:#E6A23C"></i>
                 </el-tooltip>
               </span>
+
               <span v-if="isEgo(scope.row).review">
-                <el-link type="primary" v-if="(scope.row.status == '已审核' || scope.row.status == '审核不通过' || scope.row.status == '审核中' || scope.row.status == '审核通过')" @click="showReviewDialog(getParentData(scope.row),'rePass')" :disabled="((scope.row.status == '审核不通过')&&(isEgo(scope.row).noPassName.toString()!=func_reviewers_info.user_department.self_account))">重新审核</el-link>
-                <el-tooltip v-if="isEgo(scope.row).isNoPass&&(isEgo(scope.row).noPassName.toString()==func_reviewers_info.user_department.self_account)" class="item" effect="dark" :content="`已被审核员 ${isEgo(scope.row).noPassName.toString()} 置为不通过 `+(scope.row.rejectreason?scope.row.rejectreason:'')" placement="left">
+                <el-link type="primary"
+                  v-if="(scope.row.status == '已审核' || scope.row.status == '审核不通过' || scope.row.status == '审核中' || scope.row.status == '审核通过')"
+                  @click="showReviewDialog(getParentData(scope.row),'rePass')"
+                  :disabled="((scope.row.status == '审核不通过')&&(isEgo(scope.row).noPassName.toString()!=func_reviewers_info.user_department.self_account))">
+                  重新审核
+                </el-link>
+
+                <el-tooltip
+                  v-if="isEgo(scope.row).isNoPass&&(isEgo(scope.row).noPassName.toString()==func_reviewers_info.user_department.self_account)"
+                  class="item" effect="dark"
+                  :content="`已被审核员 ${isEgo(scope.row).noPassName.toString()} 置为不通过 `+(scope.row.rejectreason?scope.row.rejectreason:'')"
+                  placement="left">
                   <i class="el-icon-warning" style="color:#E6A23C"></i>
                 </el-tooltip>
               </span>
@@ -704,7 +729,7 @@ export default {
     //   }
     // },
     objectSpanMethod:function ({ row, column, rowIndex, columnIndex }) {
-      if (columnIndex === 0 || column.label === '日期' || column.label === '状态' || column.label === '操作') {
+      if (columnIndex === 0 || column.label === '日期' || column.label === '状态' || column.label === '操作' || column.label === '填写人') {
         if (rowIndex === 0 || row.date != this.tableData[rowIndex-1].date || row.account != this.tableData[rowIndex-1].account) {
           let rowspan = 0;
           this.tableData.forEach( element => {
@@ -972,7 +997,7 @@ export default {
       });
     },
     getParentData(rowdata) {
-      return this.tableTreeData.filter(it => it.id === rowdata.parentId)[0]
+      return this.tableTreeData.filter(it => it.id === rowdata.parentId || it.id === rowdata.id)[0]
     },
     handleClick(row) {
       this.$emit('openReViewDaily',row)
@@ -1030,13 +1055,11 @@ export default {
 
               console.log('兼容后端问题时间增加一天'+nextDayDateStr);
 
-
               options['date_max'] = nextDayDateStr
             }else{
               options['date_max'] = searchInfo[key][0]
             }
             // 兼容后端问题时间增加一天 end
-
 
           }if(key == 'status'){
             options.status = {
@@ -1069,7 +1092,6 @@ export default {
           // this.aboutMe = false
           if(this.aboutMe){
             var task_children = []
-            // console.log(list[i])
             for (let j=0;j < list[i].children.length;j++){
               if (list[i].account == self.filterReviewer(list[i].children[j].projectkey)) {
                 // 项目经理写自己项目，于我相关展示上一级部门经理
@@ -1135,6 +1157,7 @@ export default {
             val.reviewers = top.reviewers
             val.childStatus = val.status
             val.status = top.status
+            val.account = top.account
             res.push(val)
           }
           (el.hasChildren && el.children.length === 0) && res.push(el)
