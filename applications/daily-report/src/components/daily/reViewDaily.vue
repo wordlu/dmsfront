@@ -170,7 +170,7 @@ export default {
       ],
       taskStatus:[
         "待开始","进行中（正常）","进行中（延期）","已完成"
-      ]
+      ] 
     }
   },
   computed: {
@@ -193,7 +193,7 @@ export default {
       if(arr.length>0){
         return arr[0].name
       }else{
-        returnprojectkey
+        return projectkey
       }
     },
     dateFormat(fmt, date) {
