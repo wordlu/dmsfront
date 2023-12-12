@@ -6,11 +6,11 @@
       <!-- 按钮 -->
       <span class="from-item" style="text-align: right;position: relative;bottom: 25px;" >
           <!-- <el-button @click="search" type="success" icon="el-icon-search" size="mini">搜索</el-button> -->
-          <el-button icon="el-icon-download" @click="exportList" size="mini" type="warning">项目列表导出</el-button>
+          <el-button icon="el-icon-download" class="button-normal" @click="exportList" size="mini">项目列表导出</el-button>
           <!-- exportList2 -->
           <!-- <el-button icon="el-icon-download" @click="exportList2" size="mini" type="warning">项目人员借调导出</el-button> -->
-          <el-button @click="downData('people')" style="margin-left: 10px;" size="mini" type="primary">项目人员借调导出<i class="el-icon-download el-icon--right"></i></el-button>
-          <el-button icon="el-icon-plus" @click="addProject" size="mini" :disabled="!isVp" type="primary">新建项目</el-button>
+          <el-button @click="downData('people')" class="button-normal" style="margin-left: 10px;" size="mini">项目人员借调导出<i class="el-icon-download el-icon--right"></i></el-button>
+          <el-button icon="el-icon-plus" class="button-normal" @click="addProject" size="mini" :disabled="!isVp" >新建项目</el-button>
         </span>
       <div class="header">
         <!-- 筛选 -->
@@ -71,12 +71,10 @@
           height="100%"
           style="width: 100%;"
           class="no-border-table"
-
-
-
           tooltip-effect="dark"
-          :header-cell-style="{ color:'#000000', 'line-hight':'32px', 'text-align': 'center','background': 'rgba(240, 241, 245, 1)'}"
+          :header-cell-style="{ color:'#000000', 'line-hight':'23px', 'text-align': 'center','background': 'rgba(240, 241, 245, 1)'}"
           :header-cell-class-name="headerCellClassName"
+          :cell-class-name="cellClassName"
 
           >
           <!--   :span-method="objectSpanMethod"
@@ -94,18 +92,32 @@
             prop="name"
             label="项目名称"
             width="180">
+            <template slot-scope="scope">
+            <div class="projectkey">
+              <el-tag v-if="scope.row.name" style="margin-bottom: 2px;" type="info">{{ scope.row.name }}</el-tag>
+              <span v-else></span>
+            </div>
+          </template>
           </el-table-column>
           <el-table-column
             prop="approve"
             label="公司是否立项"
             width="120">
             <template slot-scope="scope">
-              {{ scope.row.approve?'公司立项':'公司未立项' }}
+
+              <span v-if="scope.row.approve" style="margin-bottom: 2px;color: rgba(80, 187, 174, 1);" >{{ scope.row.approve?'公司立项':'公司未立项' }}</span>
+              <span v-else>{{ scope.row.approve?'公司立项':'公司未立项' }}</span>
             </template>
           </el-table-column>
           <el-table-column
             prop="manager"
             label="项目经理">
+            <template slot-scope="scope">
+              <div  class="reviewer_account">
+                <el-tag v-if="scope.row.manager" style="margin-bottom: 2px;" type="warning">{{ scope.row.manager }}</el-tag>
+                <span v-else></span>
+              </div>
+            </template>
           </el-table-column>
           <el-table-column
             prop="projecttype"
@@ -116,6 +128,13 @@
             prop="status"
             label="项目状态"
             width="100">
+            <template slot-scope="scope">
+              <div  class="reviewer_account">
+                <el-tag  v-if="scope.row.status" style="margin-bottom: 2px;background: white; color: orangered;" type="warning">{{ scope.row.status }}</el-tag>
+                <span v-else></span>
+                <!-- <el-tag v-if="scope.row.status !== '进行中'" style="margin-bottom: 2px;" type="error">{{ scope.row.status }}</el-tag> -->
+              </div>
+            </template>
           </el-table-column>
           <el-table-column
             prop="source"
@@ -134,45 +153,59 @@
           </el-table-column>
           <el-table-column
             prop="startdate"
-            label="开始时间"
-            width="150">
+            label="时间范围"
+            width="185">
             <template slot-scope="scope">
-              {{ dateFormat('YYYY-mm-dd',scope.row.startdate) }}
+              {{ dateFormat('YYYY-mm-dd',scope.row.startdate)+'至' }} {{ dateFormat('YYYY-mm-dd',scope.row.enddate) }}
             </template>
           </el-table-column>
-          <el-table-column
+          <!-- <el-table-column
             prop="enddate"
             label="结束时间"
             width="150">
             <template slot-scope="scope">
               {{ dateFormat('YYYY-mm-dd',scope.row.enddate) }}
             </template>
-          </el-table-column>
+          </el-table-column> -->
           <el-table-column
             prop="startdate"
-            label="实际开始时间"
-            width="150">
+            label="实际时间范围"
+            width="190">
             <template slot-scope="scope">
-              {{ scope.row.actualstartdate?dateFormat('YYYY-mm-dd',scope.row.actualstartdate):'' }}
+              {{ (scope.row.actualstartdate?dateFormat('YYYY-mm-dd',scope.row.actualstartdate)+'至':'') }}{{ scope.row.actualenddate?dateFormat('YYYY-mm-dd',scope.row.actualenddate):'' }}
             </template>
           </el-table-column>
-          <el-table-column
+          <!-- <el-table-column
             prop="enddate"
             label="实际结束时间"
             width="150">
             <template slot-scope="scope">
               {{ scope.row.actualenddate?dateFormat('YYYY-mm-dd',scope.row.actualenddate):'' }}
             </template>
-          </el-table-column>
+          </el-table-column> -->
           <el-table-column
             fixed="right"
             label="操作"
-            width="140">
-            <template slot-scope="scope">
+            width="60">
+            <!-- <el-button type="text" @click="exportList2(scope.row)" size="small" :disabled="!isVp">人员借调导出</el-button> -->
+            <!-- <template slot-scope="scope">
               <el-button type="text" @click="editObject(scope.row)" size="small" :disabled="!isVp">编辑</el-button>
               <el-link type="danger" @click="deleteObject(scope.row)" size="small" :disabled="!isVp">删除</el-link>
-              <!-- <el-button type="text" @click="exportList2(scope.row)" size="small" :disabled="!isVp">人员借调导出</el-button> -->
               <el-button type="text" :disabled="scope.row.status =='已关闭'" @click="showPeopleSet(scope.row)" size="small">添加人员</el-button>
+            </template> -->
+
+            <template slot-scope="scope">
+              <el-dropdown @command="(val) => handleCommand(val, scope.row)" class="table-opt">
+                <span class="el-dropdown-link">
+                  <el-button @click="handleClickDropdown(scope.row)" type="text" size="small" icon="el-icon-more"></el-button>
+                </span>
+                <el-dropdown-menu slot="dropdown">
+                  <el-dropdown-item command="编辑" @click="editObject(scope.row)" size="small" :disabled="!isVp" icon="el-icon-more">编辑</el-dropdown-item>
+                  <el-dropdown-item command="删除" @click="deleteObject(scope.row)" size="small" :disabled="!isVp" icon="el-icon-more">删除</el-dropdown-item>
+                  <el-dropdown-item command="添加人员" :disabled="scope.row.status =='已关闭'" @click="showPeopleSet(scope.row)" size="small" icon="el-icon-more">添加人员</el-dropdown-item>
+
+                </el-dropdown-menu>
+              </el-dropdown>
             </template>
           </el-table-column>
         </el-table>
@@ -309,6 +342,22 @@ export default {
   },
   methods:{
     //
+    handleCommand(command, row) {
+      console.log(command, row)
+      // const row = this.tableTreeData.filter(it => it.id === rowdata.parentId)[0]
+      if (!row) return;
+      if (command == '编辑'){
+        this.editObject(row)
+
+      } else if (command == '删除'){
+        this.deleteObject(row)
+      } else if (command == '添加人员'){
+        this.showPeopleSet(row)
+      }
+    },
+    handleClickDropdown(e){
+      this.activeRow = e
+    },
     objectSpanMethod:function ({ row, column, rowIndex, columnIndex }) {
       if (columnIndex === 0 || columnIndex === 1 || column.label === '操作') {
         if (rowIndex === 0 || row.date != this.tableData[rowIndex-1].date) {
@@ -344,6 +393,14 @@ export default {
       // 在此处根据条件来判断是否需要显示多选框，返回对应的类名
       // 示例：根据 row 的某个属性来判断是否显示多选框
       return (row.hasChildren&&row.status!=='审核通过') ? 'show-checkbox-row' : 'hidden-checkbox-row';
+    },
+    cellClassName({row,column,rowIndex,columnIndex}){
+      if(column.label === '日期'){
+        return "columnIndex0"
+      }
+      if(column.label === '状态' || column.label === '操作'){
+        return "columnIndex1"
+      }
     },
     //
     downData(type){
@@ -619,4 +676,28 @@ export default {
     text-align: left !important;
   }
 }
+
+.button-normal:hover, .button-normal:active, .button-normal:focus {
+    color: #FF7900;
+    border-radius: 4px;
+    border-color: #FF7900;
+    background: white;
+  }
+
+  .complete-btn {
+    width: 100px;
+    padding: 7px 30px 7px 15px;
+    margin-right: -14px;
+  }
+  .columnIndex0 {
+    // background-color: red;
+    border-right: none !important;
+    vertical-align: top !important;
+  }
+  .columnIndex1 {
+    // background-color: red;
+    // border-left: none !important;
+    vertical-align: top !important;
+  }
+
 </style>
