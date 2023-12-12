@@ -270,7 +270,6 @@ export default {
   },
   methods: {
     handleCommand(command, rowdata) {
-      console.log(command, row)
       const row = this.tableTreeData.filter(it => it.id === rowdata.parentId)[0]
       if (!row) return;
       if (command == '编辑'){
@@ -575,7 +574,6 @@ export default {
       }else{
         this.$api['findAll']('projects',{shortname:projectkey}).then(res=>{
           // this.projects = res.data;
-          console.log('res.data', res.data)
           return res.data[0].name
         })
         // return projectkey
@@ -602,7 +600,6 @@ export default {
         //   review:false
         // }
       }
-      // console.log(row,'isego');
       let idx;
       let isNoPass = false
       let noPassName = []
