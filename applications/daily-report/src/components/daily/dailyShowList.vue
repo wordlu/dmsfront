@@ -145,15 +145,15 @@
         width="60"
         >
         <template slot-scope="scope">
-          <el-dropdown @command="(val) => handleCommand(val, scope.row)" class="table-opt" trigger="click">
+          <el-dropdown @command="(val) => handleCommand(val, scope.row)" class="table-opt" trigger="hover">
             <span class="el-dropdown-link">
               <el-button @click="handleClickDropdown(scope.row)" type="text" size="small" icon="el-icon-more"></el-button>
             </span>
             <el-dropdown-menu slot="dropdown">
               <el-dropdown-item 
                 :disabled="setReviewstatus(scope.row.reviewstatus).status == '已审核'?true:setReviewstatus(scope.row.reviewstatus).status == '审核不通过'?false:true"
-                command="编辑" icon="el-icon-more">编辑</el-dropdown-item>
-              <el-dropdown-item command="详情" icon="el-icon-more">详情</el-dropdown-item>
+                command="编辑">编辑</el-dropdown-item>
+              <el-dropdown-item command="详情">详情</el-dropdown-item>
             </el-dropdown-menu>
           </el-dropdown>
         </template>
@@ -1161,6 +1161,10 @@ export default {
 .el-tooltip__popper { 
   max-width:50%;
 }
+.el-button--primary {
+  background-color: #FF7900 !important;
+  border-color: #FF7900 !important;
+}
 #dailyList{
   // height:67.5vh;
   height:59.5vh;
@@ -1186,6 +1190,15 @@ export default {
     color: #EB4747 !important;
   }
   .el-icon-edit-outline {
+    color: #FF7900 !important;
+  }
+
+  .el-radio__input.is-checked .el-radio__inner {
+    border-color: #FF7900 !important;
+    background: #FF7900 !important;
+  }
+
+  .el-radio__input.is-checked+.el-radio__label {
     color: #FF7900 !important;
   }
 

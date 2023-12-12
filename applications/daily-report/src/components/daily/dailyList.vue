@@ -173,7 +173,7 @@
         width="60"
         >
         <template slot-scope="scope">
-          <el-dropdown @command="(val) => handleCommand(val, scope.row)" class="table-opt" trigger="click">
+          <el-dropdown @command="(val) => handleCommand(val, scope.row)" class="table-opt" trigger="hover">
             <span class="el-dropdown-link">
               <el-button @click="handleClickDropdown(scope.row)" type="text" size="small" icon="el-icon-more"></el-button>
             </span>
@@ -325,7 +325,7 @@ export default {
   },
   methods: {
     handleCommand(command, rowdata) {
-      const row = this.tableTreeData.filter(it => it.id === rowdata.parentId || rowdata.id)[0]
+      const row = this.tableTreeData.filter(it => it.id === rowdata.parentId || it.id === rowdata.id)[0]
       if (!row) return;
       if (command == '审核'){
         this.showReviewDialog(row,'pass')
