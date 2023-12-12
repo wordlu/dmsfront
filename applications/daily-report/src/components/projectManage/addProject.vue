@@ -3,53 +3,95 @@
     <el-dialog
       :title="addProjectProps.type == 'edit'?'编辑项目':'新建项目'"
       :visible.sync="addProjectProps.dialogVisible"
-      width="800px"
+      width="850px"
       top="50px"
       v-dialogDrag
       :before-close="handleClose">
       <span>
-        <el-form :model="ruleForm" :rules="rules" size="mini"
-                                        clearable ref="ruleForm" label-width="120px" class="demo-ruleForm">
-          <el-form-item label="项目名称" prop="name">
-            <el-input v-model="ruleForm.name"></el-input>
-          </el-form-item>
-          <el-form-item label="项目缩写" prop="shortname">
-            <el-input v-model="ruleForm.shortname"></el-input>
-          </el-form-item>
-          <el-form-item label="项目编号" prop="projectnumber">
-            <el-input v-model="ruleForm.projectnumber"></el-input>
-          </el-form-item>
-          <el-form-item label="项目来源" prop="source">
-            <el-select v-model="ruleForm.source" placeholder="请选择项目来源">
-              <el-option v-for="(item,index) in sources" :key="index" :label="item" :value="item"></el-option>
-            </el-select>
-          </el-form-item>
-          <el-form-item label="所属部门" prop="department">
-            <el-select v-model="ruleForm.department" placeholder="请选择部门" @change="setdepartments">
-              <el-option v-for="(item,index) in departments" :key="index" :label="item" :value="item"></el-option>
-            </el-select>
-          </el-form-item>
-          <el-form-item label="项目经理" prop="manager">
-            <el-select v-model="ruleForm.manager" placeholder="请选择项目经理">
-              <!-- .filter((item) => item.account) -->
-              <el-option v-for="(item,index) in managers.filter((item) => (item.account!=='shujuan.chu'&&item.account!=='qun.wang'))" :key="index" :label="item.account" :value="item.account"></el-option>
-            </el-select>
-          </el-form-item>
-          <el-form-item label="项目类型" prop="projecttype">
-            <el-select v-model="ruleForm.projecttype" placeholder="请选择项目类型">
-              <el-option v-for="(item,index) in projecttypes" :key="index" :label="item" :value="item"></el-option>
-            </el-select>
-          </el-form-item>
-          <el-form-item label="项目状态" prop="status">
-            <el-select v-model="ruleForm.status" placeholder="请选择项目状态">
-              <el-option v-for="(item,index) in status" :key="index" :label="item" :value="item"></el-option>
-            </el-select>
-          </el-form-item>
-          <el-form-item label="公司是否已立项" prop="approve">
-            <el-select v-model="ruleForm.approve" placeholder="请选择项目状态">
-              <el-option v-for="(item,index) in approves" :label="item.label" :value="item.value" :key="index"></el-option>
-            </el-select>
-          </el-form-item>
+        <el-form :model="ruleForm" :rules="rules" size="mini" clearable ref="ruleForm" label-width="120px" class="demo-ruleForm">
+          <el-row>
+            <el-col :span="8">
+              <el-form-item label="项目名称" prop="name">
+                <el-input v-model="ruleForm.name"></el-input>
+              </el-form-item>
+            </el-col>
+            <el-col :span="8">
+              <el-form-item label="项目缩写" prop="shortname">
+                <el-input v-model="ruleForm.shortname"></el-input>
+              </el-form-item>
+            </el-col>
+            <el-col :span="8">
+              <el-form-item label="项目编号" prop="projectnumber">
+                <el-input v-model="ruleForm.projectnumber"></el-input>
+              </el-form-item>
+            </el-col>
+          </el-row>
+          <el-row>
+            <el-col :span="8">
+              <el-form-item label="项目来源" prop="source">
+                <el-select v-model="ruleForm.source" placeholder="请选择项目来源">
+                  <el-option v-for="(item,index) in sources" :key="index" :label="item" :value="item"></el-option>
+                </el-select>
+              </el-form-item>
+            </el-col>
+            <el-col :span="8">
+            </el-col>
+            <el-col :span="8">
+            </el-col>
+          </el-row>
+          <el-row>
+            <el-col :span="8">
+              <el-form-item label="所属部门" prop="department">
+                <el-select v-model="ruleForm.department" placeholder="请选择部门" @change="setdepartments">
+                  <el-option v-for="(item,index) in departments" :key="index" :label="item" :value="item"></el-option>
+                </el-select>
+              </el-form-item>
+            </el-col>
+            <el-col :span="8">
+              <el-form-item label="项目经理" prop="manager">
+                <el-select v-model="ruleForm.manager" placeholder="请选择项目经理">
+                  <!-- .filter((item) => item.account) -->
+                  <el-option v-for="(item,index) in managers.filter((item) => (item.account!=='shujuan.chu'&&item.account!=='qun.wang'))" :key="index" :label="item.account" :value="item.account"></el-option>
+                </el-select>
+              </el-form-item>
+            </el-col>
+            <el-col :span="8">
+            </el-col>
+          </el-row>
+
+          <el-row>
+            <el-col :span="8">
+              <el-form-item label="项目类型" prop="projecttype">
+                <el-select v-model="ruleForm.projecttype" placeholder="请选择项目类型">
+                  <el-option v-for="(item,index) in projecttypes" :key="index" :label="item" :value="item"></el-option>
+                </el-select>
+              </el-form-item>
+            </el-col>
+            <el-col :span="8">
+            </el-col>
+            <el-col :span="8">
+            </el-col>
+          </el-row>
+
+          <el-row>
+            <el-col :span="8">
+              <el-form-item label="项目状态" prop="status">
+                <el-select v-model="ruleForm.status" placeholder="请选择项目状态">
+                  <el-option v-for="(item,index) in status" :key="index" :label="item" :value="item"></el-option>
+                </el-select>
+              </el-form-item>
+            </el-col>
+            <el-col :span="8">
+              <el-form-item label="公司是否已立项" prop="approve">
+                <el-select v-model="ruleForm.approve" placeholder="请选择项目状态">
+                  <el-option v-for="(item,index) in approves" :label="item.label" :value="item.value" :key="index"></el-option>
+                </el-select>
+              </el-form-item>
+            </el-col>
+            <el-col :span="8">
+            </el-col>
+          </el-row>
+
           <el-form-item label="起止日期" prop="dates" required>
             <el-date-picker
               v-model="ruleForm.dates"
@@ -65,7 +107,9 @@
             </el-date-picker>
           </el-form-item>
 
-          <el-form-item label="实际开始日期" prop="actuaDates">
+          <el-row>
+            <el-col :span="12">
+              <el-form-item label="实际开始日期" prop="actuaDates">
             <el-date-picker
               v-model="ruleForm.actualstartdate"
               align="right"
@@ -74,6 +118,8 @@
               :picker-options="pickerOptions">
             </el-date-picker>
           </el-form-item>
+            </el-col>
+            <el-col :span="12">
 
           <el-form-item label="实际结束时间" prop="actuaDates">
             <el-date-picker
@@ -84,21 +130,10 @@
               :picker-options="pickerOptions">
             </el-date-picker>
           </el-form-item>
+            </el-col>
 
-          <!-- <el-form-item label="实际起止日期" prop="actuaDates">
-            <el-date-picker
-              v-model="ruleForm.actuaDates"
-              type="daterange"
-              align="center"
-              unlink-panels
-              range-separator="至"
-              start-placeholder="开始日期"
-              end-placeholder="结束日期"
-              value-format="yyyy-MM-dd"
-              clearable
-              :picker-options="pickerOptions">
-            </el-date-picker>
-          </el-form-item> -->
+          </el-row>
+
           <el-form-item label="项目实施等级" prop="projectlevel">
             <el-select v-model="ruleForm.projectlevel" placeholder="请选择项目实施等级">
               <el-option label="标准" value="标准"></el-option>
@@ -107,27 +142,21 @@
               <el-option label="敏捷" value="敏捷"></el-option>
             </el-select>
           </el-form-item>
-          <el-form-item label="备注" prop="remark">
+          <el-form-item label="进展描述" prop="remark" required>
             <el-input type="textarea" v-model="ruleForm.remark"></el-input>
           </el-form-item>
-          <el-form-item>
+          <el-form-item style="text-align: right;">
             <!-- <el-select v-model="checkedUsers" placeholder="请选择参与人员" multiple filterable  @change="userChange">
               <el-option v-for="(item,index) in userList" :key="index" :label="item.account" :value="item.id"></el-option>
             </el-select>
             <el-button type="primary" @click="editUser()">配置借调人员时间</el-button> -->
-            <el-button v-if="addProjectProps.type == 'add'" type="primary" @click="submitForm('ruleForm')">创建</el-button>
-            <el-button v-if="addProjectProps.type == 'add'" @click="resetForm('ruleForm')">重置</el-button>
+            <el-button v-if="addProjectProps.type == 'add'" type="primary" @click="submitForm('ruleForm')" class="addppp">新增</el-button>
+            <!-- <el-button v-if="addProjectProps.type == 'add'" @click="resetForm('ruleForm')">重置</el-button> -->
             <el-button v-if="addProjectProps.type == 'edit'" size="mini" clearable type="primary" @click="submitForm('ruleForm')">确定修改</el-button>
-            <el-button type="danger" size="mini" clearable @click="addProjectProps.dialogVisible = false" plain>取 消</el-button>
+            <!-- <el-button type="danger" size="mini" clearable @click="addProjectProps.dialogVisible = false" plain>取 消</el-button> -->
           </el-form-item>
         </el-form>
       </span>
-      <!-- <span slot="footer" class="dialog-footer">
-        <el-button size="mini"
-                                        clearable @click="addProjectProps.dialogVisible = false">取 消</el-button>
-        <el-button size="mini"
-                                        clearable type="primary" @click="addProjectProps.dialogVisible = false">确 定</el-button>
-      </span> -->
     </el-dialog>
     <!-- 配置人员 -->
 
@@ -313,9 +342,12 @@ export default {
         status: [
           { required: true, message: '请选择项目状态', trigger: 'change' }
         ],
-        // dates: [
-        //   { type: 'date', required: true, message: '请选择日期', trigger: 'change' }
-        // ]
+        dates: [
+          { required: true, message: '起止日期必填', trigger: 'change' }
+        ],
+        remark: [
+          { required: true, message: '进展描述必填', trigger: 'change' }
+        ],
       },
       sources:[
         '研发中心','新业务部','数据业务部'
@@ -649,9 +681,13 @@ export default {
     }
   }
 }
+
 </script>
+<style scoped>
+</style>
 
 <style>
+
 #peopleEditP input.el-input__inner {
     width: 135px !important;
 }
