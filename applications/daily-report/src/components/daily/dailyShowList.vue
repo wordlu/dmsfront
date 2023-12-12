@@ -145,7 +145,7 @@
         width="60"
         >
         <template slot-scope="scope">
-          <el-dropdown @command="(val) => handleCommand(val, scope.row)" class="table-opt">
+          <el-dropdown @command="(val) => handleCommand(val, scope.row)" class="table-opt" trigger="click">
             <span class="el-dropdown-link">
               <el-button @click="handleClickDropdown(scope.row)" type="text" size="small" icon="el-icon-more"></el-button>
             </span>

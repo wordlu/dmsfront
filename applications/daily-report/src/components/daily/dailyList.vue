@@ -170,57 +170,44 @@
         fixed="right"
         align="center"
         label="操作"
-        width="200"
+        width="60"
         >
         <template slot-scope="scope">
-          <!-- <span v-if="scope.row.hasChildren && listType.name == 'dailyList'">
-
-            <el-button type="text" size="small" @click="editer(scope.row,'update')" :disabled="setReviewstatus(scope.row.reviewstatus).status == '已审核'?true:setReviewstatus(scope.row.reviewstatus).status == '审核不通过'?false:true">编辑</el-button>
-            <el-button @click="handleClick(scope.row)" type="text" size="small">详情</el-button>
-            <el-tooltip v-if="isEgo(scope.row).isNoPass" class="item" effect="dark" :content="`已被审核员 ${isEgo(scope.row).noPassName.toString()} 置为不通过 `+(scope.row.rejectreason?scope.row.rejectreason:'')" placement="left">
-              <i class="el-icon-warning" style="color:#E6A23C"></i>
-            </el-tooltip>
-          </span> -->
-          <span >
-            <!-- 判断是不是审核人 -->
-            <span v-if="isEgo(scope.row).isReviewers">
-              <!-- 如果是审核人 -->
-              <!-- 判断自己是否审核过 -->
-              <span v-if="!isEgo(scope.row).review">
-                <el-link 
-                  type="primary"  
-                  @click="showReviewDialog(getParentData(scope.row),'pass')" 
-                  :disabled="(isEgo(scope.row).isNoPass&&(isEgo(scope.row).noPassName.toString()!==func_reviewers_info.user_department.self_account))">
-                  审核
-                </el-link>
-
+          <el-dropdown @command="(val) => handleCommand(val, scope.row)" class="table-opt" trigger="click">
+            <span class="el-dropdown-link">
+              <el-button @click="handleClickDropdown(scope.row)" type="text" size="small" icon="el-icon-more"></el-button>
+            </span>
+            <el-dropdown-menu slot="dropdown">
+              <!-- 首次审核 -->
+              <el-dropdown-item 
+                v-if="!isEgo(scope.row).review"
+                :disabled="(isEgo(scope.row).isNoPass&&(isEgo(scope.row).noPassName.toString()!==func_reviewers_info.user_department.self_account))"
+                command="审核">
+                审核
                 <el-tooltip 
-                  v-if="isEgo(scope.row).isNoPass" class="item" effect="dark" 
+                  v-if="!isEgo(scope.row).review && isEgo(scope.row).isNoPass" class="item" effect="dark" 
                   :content="`已被审核员 ${isEgo(scope.row).noPassName.toString()} 置为不通过`" 
                   placement="left">
-                  <i class="el-icon-warning" style="color:#E6A23C"></i>
+                  <span><i class="el-icon-warning" style="color:#E6A23C"></i></span>
                 </el-tooltip>
-              </span>
-
-              <span v-if="isEgo(scope.row).review">
-                <el-link type="primary" 
-                  v-if="(scope.row.status == '已审核' || scope.row.status == '审核不通过' || scope.row.status == '审核中' || scope.row.status == '审核通过')" 
-                  @click="showReviewDialog(getParentData(scope.row),'rePass')" 
-                  :disabled="((scope.row.status == '审核不通过')&&(isEgo(scope.row).noPassName.toString()!=func_reviewers_info.user_department.self_account))">
-                  重新审核
-                </el-link>
-
+              </el-dropdown-item>
+              <!-- 重新审核 -->
+              <el-dropdown-item 
+                v-if="isEgo(scope.row).review && ((scope.row.status == '已审核' || scope.row.status == '审核不通过' || scope.row.status == '审核中' || scope.row.status == '审核通过'))"
+                :disabled="((scope.row.status == '审核不通过')&&(isEgo(scope.row).noPassName.toString()!=func_reviewers_info.user_department.self_account))"
+                command="重新审核">
+                重新审核
                 <el-tooltip 
-                  v-if="isEgo(scope.row).isNoPass&&(isEgo(scope.row).noPassName.toString()==func_reviewers_info.user_department.self_account)" 
+                  v-if="isEgo(scope.row).review && isEgo(scope.row).isNoPass&&(isEgo(scope.row).noPassName.toString()==func_reviewers_info.user_department.self_account)" 
                   class="item" effect="dark" 
                   :content="`已被审核员 ${isEgo(scope.row).noPassName.toString()} 置为不通过 `+(scope.row.rejectreason?scope.row.rejectreason:'')" 
                   placement="left">
                   <i class="el-icon-warning" style="color:#E6A23C"></i>
                 </el-tooltip>
-              </span>
-            </span>
-            <el-button @click="handleClick(getParentData(scope.row))" type="text" size="small">详情</el-button>
-          </span>
+              </el-dropdown-item>
+              <el-dropdown-item command="详情">详情</el-dropdown-item>
+            </el-dropdown-menu>
+          </el-dropdown>
         </template>
       </el-table-column>
     </el-table>
@@ -337,6 +324,17 @@ export default {
 
   },
   methods: {
+    handleCommand(command, rowdata) {
+      const row = this.tableTreeData.filter(it => it.id === rowdata.parentId || rowdata.id)[0]
+      if (!row) return;
+      if (command == '审核'){
+        this.showReviewDialog(row,'pass')
+      } else if (command == '重新审核'){
+        this.showReviewDialog(row,'rePass')
+      } else if (command == '详情'){
+        this.handleClick(row)
+      }
+    },
     handleClickDropdown(e){
       this.activeRow = e
     },
@@ -557,8 +555,8 @@ export default {
 
     bulkReview(){
       //批量审核
-      const report_ids = this.multipleSelection.map((obj) => obj.id);
-
+      const report_ids = this.multipleSelection.map((obj) => obj.parentId || obj.id);
+      
       func_report_bulk_review({
         "report_ids":report_ids,
         "review":1
@@ -589,13 +587,13 @@ export default {
         if (item.selected) {
           // 允许选中的逻辑
           // 例如：
-          if (item.hasChildren&&item.status!=='审核通过') {
+          if (item.status!=='审核通过') {
           }else{
             item.selected = false; // 不允许选中 id 为 1 的数据
           }
         }
       }
-      const list = val.filter((item) => item.hasChildren&&item.status!=='审核通过');
+      const list = val.filter((item) => item.status!=='审核通过');
       this.multipleSelection = list;
       console.log(list);
     },
