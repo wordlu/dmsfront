@@ -4,7 +4,7 @@
       <div class="form-area">
         <span class="from-item">
           <b>项目</b>
-          <el-select v-model="searchs.projects" filterable placeholder="请选择" size="mini" @change="projectsChange">
+          <el-select v-model="searchs.projects" filterable placeholder="请选择" size="mini" @change="projectsChange();searchList()" >
             <el-option
               v-for="item in projects"
               :key="item.projectkey"
@@ -28,7 +28,7 @@
         </span>
         <span class="from-item">
           <b>部门</b>
-          <el-select v-model="searchs.department" filterable placeholder="请选择" size="mini" clearable @change="changeDepartments">
+          <el-select v-model="searchs.department" filterable placeholder="请选择" size="mini" clearable @change="changeDepartments();searchList()">
             <el-option
               v-for="item in departments"
               :key="item"
