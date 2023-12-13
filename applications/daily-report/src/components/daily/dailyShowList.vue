@@ -65,7 +65,7 @@
           width="120">
           <template slot-scope="scope">
             <div class="projectkey">
-              <el-tag style="margin-bottom: 2px;width: 106px;" type="info">{{ scope.row.projectkey }}</el-tag>
+              <el-tag v-if="scope.row.projectkey" style="margin-bottom: 2px;width: 106px;" type="info">{{ scope.row.projectkey }}</el-tag>
             </div>
           </template>
         </el-table-column>
@@ -78,7 +78,7 @@
           width="120">
           <template slot-scope="scope">
             <div  class="reviewer_account">
-              <el-tag style="margin-bottom: 2px;" type="warning">{{ scope.row.reviewer_account }}</el-tag>
+              <el-tag v-if="scope.row.reviewer_account" style="margin-bottom: 2px;" type="warning">{{ scope.row.reviewer_account }}</el-tag>
             </div>
           </template>
         </el-table-column>
@@ -100,7 +100,7 @@
           width="150">
           <template slot-scope="scope">
             <div  class="worktype">
-              <el-tag style="margin-bottom: 2px;width: 106px;" effect="plain" type="warning">{{ scope.row.worktype }}</el-tag>
+              <el-tag v-if="scope.row.worktype" style="margin-bottom: 2px;width: 106px;" effect="plain" type="warning">{{ scope.row.worktype }}</el-tag>
             </div>
           </template>
         </el-table-column>
@@ -159,37 +159,6 @@
         </template>
       </el-table-column>
     </el-table>
-
-    <!-- 审核弹窗 -->
-    <el-dialog
-      :visible.sync="dialogVisible"
-      title="审核日报"
-      width="400px"
-      :before-close="handleClose"
-      >
-      <span style="margin: 0px;"> {{`审核账户 ${this.rowReviewRow.account}的日报(${this.dateFormat('YYYY-mm-dd',this.rowReviewRow.date)}日)`}}</span>
-
-      <br>
-      <br>
-      <br>
-
-      <el-radio v-model="reviewStatus" label="通过">通过</el-radio>
-      <el-radio v-model="reviewStatus" label="不通过">不通过</el-radio>
-      <el-input
-        type="textarea"
-        :rows="3"
-        v-if="reviewStatus === '不通过'"
-        v-model="rejectReason"
-        placeholder="请输入不通过原因"
-        style="margin-top: 10px;"
-      ></el-input>
-      <span slot="footer" class="dialog-footer">
-        <el-button size="mini" @click="dialogVisible = false">取 消</el-button>
-        <el-button size="mini" type="primary" v-if="(this.rowReviewRow.status == '已审核' || this.rowReviewRow.status == '审核不通过' || this.rowReviewRow.status == '审核中' || this.rowReviewRow.status == '审核通过')" @click="reSubmitReview">确定</el-button>
-        <el-button size="mini" type="primary" v-else @click="submitReview" >确定</el-button>
-      </span>
-
-    </el-dialog>
   </div>
 </template>
 
