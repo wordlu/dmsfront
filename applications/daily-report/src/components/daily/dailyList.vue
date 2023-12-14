@@ -82,15 +82,18 @@
         prop="account"
         label="任务详情"
         width="120"> -->
+
         <el-table-column
           prop="projectkey"
           label="项目"
           align="center"
           style="padding: 0;"
-          width="120">
+          width="240">
           <template slot-scope="scope">
             <div class="projectkey">
-              <el-tag v-if="scope.row.projectkey" style="margin-bottom: 2px;width: 106px;" type="info">{{ scope.row.projectkey }}</el-tag>
+              <el-tag v-if="scope.row.projectkey" style="margin-bottom: 2px;width: 206px;" type="info">
+                {{ scope.row.projectkey === '售前项目' ? scope.row.secprojectname : filterName(scope.row.projectkey) }}
+              </el-tag>
               <span v-else></span>
             </div>
           </template>
@@ -750,13 +753,12 @@ export default {
       return "headerCelldefault"
     },
     cellClassName({row,column,rowIndex,columnIndex}){
-      // if(column.label === '日期'){
-      //   return "columnIndex0"
-      // }
-      // if(column.label === '状态' || column.label === '操作'){
-      //   return "columnIndex1"
-      // }
-      return "columnIndex0"
+      if(column.label === '日期' || column.label === '填写人'){
+        return "columnIndex0"
+      }
+      if(column.label === '状态' || column.label === '操作'){
+        return "columnIndex1"
+      }
     },
     setReviewstatus(reviewstatus){
       if(reviewstatus.filter((item)=>{
