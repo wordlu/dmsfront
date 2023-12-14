@@ -77,7 +77,7 @@
                   </el-select> -->
                   <span v-if="scope.row.type == 'add-row'"></span>
                   <!-- <span v-else>{{ scope.row.projectkey }}</span> -->
-                  <span v-else>{{ filterTableValue('name','projectkey',scope.row.projectkey,filterProjects()) }}</span>
+                  <span v-else>{{ filterTableValue('project_name','project_key',scope.row.projectkey,filterProjects()) }}</span>
                 </template>
               </el-table-column>
               <el-table-column
@@ -93,7 +93,7 @@
                     </el-option>
                   </el-select> -->
                   <span v-if="scope.row.type == 'add-row'"></span>
-                  <span v-else>{{  filterTableValue('projectkey','projectkey',scope.row.projectkey,filterProjects()) }}</span>
+                  <span v-else>{{  filterTableValue('project_key','project_key',scope.row.projectkey,filterProjects()) }}</span>
                 </template>
               </el-table-column>
               <el-table-column
@@ -111,8 +111,10 @@
                   </el-select> -->
 
                   <!-- <el-input size="mini" v-model.trim="scope.row.secprojectname" :disabled="!hassecprojectname(scope.row.projectkey)" v-if="scope.row.type == 'add'" placeholder="请输入内容"></el-input> -->
+                  
                   <span v-if="scope.row.type == 'add-row'"></span>
-                  <span v-else>{{ filterTableValue('name','secprojectname',scope.row.secprojectname,secprojectList.filter((item)=>{return ((item.status !== '已关闭')&&(item.status !== '暂停')&&(item.level ==2))}))  }}</span>
+                  <span v-else-if="!hassecprojectname(scope.row.projectkey)"></span>
+                  <span v-else>{{ scope.row.secprojectname }}</span>
                 </template>
               </el-table-column>
               <el-table-column
@@ -236,9 +238,9 @@
               <el-select v-model="tableData[editerData.index].projectkey" @change="changeProjectkey(tableData[editerData.index])" placeholder="请选择项目"  size="mini">
                 <el-option
                   v-for="item in filterProjects()"
-                  :key="item.projectkey"
-                  :label="item.name"
-                  :value="item.projectkey">
+                  :key="item.project_key"
+                  :label="item.project_name"
+                  :value="item.project_key">
                 </el-option>
               </el-select>
             </el-form-item>
@@ -246,21 +248,21 @@
               <el-select v-model="tableData[editerData.index].projectkey" @change="changeProjectkey(tableData[editerData.index])" placeholder="请选择项目"  size="mini">
                 <el-option
                   v-for="item in filterProjects()"
-                  :key="item.projectkey"
-                  :label="item.projectkey"
-                  :value="item.projectkey">
+                  :key="item.project_key"
+                  :label="item.project_key"
+                  :value="item.project_key">
                 </el-option>
               </el-select>
             </el-form-item>
             <el-form-item style="flex: 1;" label="售前项目名称" prop="secprojectname" :rules="[{ required: hassecprojectname(tableData[editerData.index].projectkey), message: '请选择项目', trigger: 'blur' }]">
               <el-select v-model="tableData[editerData.index].secprojectname" :disabled="!hassecprojectname(tableData[editerData.index].projectkey)" placeholder="请选择项目"  size="mini">
-                      <el-option
-                        v-for="item in secprojectList.filter((item)=>{return ((item.status !== '已关闭')&&(item.status !== '暂停')&&(item.level ==2))})"
-                        :key="item.name"
-                        :label="item.name"
-                        :value="item.name">
-                      </el-option>
-                    </el-select>
+                <el-option
+                  v-for="item in secprojectList.filter((item)=>{return ((item.status !== '已关闭')&&(item.status !== '暂停')&&(item.level ==2))})"
+                  :key="item.name"
+                  :label="item.name"
+                  :value="item.name">
+                </el-option>
+              </el-select>
             </el-form-item>
           </div>
             <el-form-item label="任务" prop="summary"  :rules="[{ required: true, message: '请输入任务', trigger: 'blur' }]">
@@ -398,7 +400,8 @@ import Cookies from 'js-cookie'
 var monthInfo = []
 export default {
   props:{
-    editerDailyProps:Object
+    editerDailyProps: Object,
+    projectReviewers: Array
   },
   data(){
     return{
@@ -563,10 +566,14 @@ export default {
       return arr;
     },
     filterProjects(){
-      let arr = this.func_reviewers_info.projects.filter((item)=>{
-        return ((item.status !== '已关闭')&&(item.status !== '暂停')&&(item.level ==1))
-      })
-      return arr;
+      // let arr = this.func_reviewers_info.projects.filter((item)=>{
+      //   return ((item.status !== '已关闭')&&(item.status !== '暂停')&&(item.level ==1))
+      // })
+      // return arr;
+      return this.projectReviewers.filter(it => it.project_status !== '已关闭' && it.project_status !== '暂停' && it.project_level === 1 )
+    },
+    filterSecprojectData() {
+      return this.secprojectList.filter((item)=>{return ((item.status !== '已关闭')&&(item.status !== '暂停')&&(item.level ==2))})
     },
     hassecprojectname(arg){
       let arr = this.secprojectnames.filter((item)=>{
@@ -763,42 +770,41 @@ export default {
         }
         for(let i=0;i<this.tableData.length;i++){
           if(i < this.tableData.length-1){
-            //寻找审核人
-            if(this.tableData[i].projectkey){
-              //找到当前项目对应的人员信息
-              let itemReviewer = this.func_reviewers_info.projects.filter((item)=>{
-                return item.projectkey == this.tableData[i].projectkey
-              })
+          //   //寻找审核人
+          //   if(this.tableData[i].projectkey){
+          //     //找到当前项目对应的人员信息
+          //     let itemReviewer = this.func_reviewers_info.projects.filter((item)=>{
+          //       return item.projectkey == this.tableData[i].projectkey
+          //     })
 
-              if(itemReviewer.length>0){
-                // 若项目没有指定负责人，则直接指向自己的上级
-                if(itemReviewer[0].projectlead == '' || !itemReviewer[0].projectlead){
-                  reviewers.push(this.func_reviewers_info.user_department.leader)
-                }else{
-                  // 若项目负责人等于自己
-                  if(itemReviewer[0].projectlead == Cookies.get('account')){
-                    // 若账号是部门的负责人 则指向大部门vp
-                    if(Cookies.get('account') == this.func_reviewers_info.user_department.leader){
-                      reviewers.push(this.func_reviewers_info.rdvp[0])
-                    }else{
-                      // 否则指向自己的领导
-                      reviewers.push(this.func_reviewers_info.user_department.leader)
-                    }
-                  }else{
-                    // 否则直接指向项目负责人
-                    reviewers.push(itemReviewer[0].projectlead)
-                  }
-                }
-              }
+          //     if(itemReviewer.length>0){
+          //       // 若项目没有指定负责人，则直接指向自己的上级
+          //       if(itemReviewer[0].projectlead == '' || !itemReviewer[0].projectlead){
+          //         reviewers.push(this.func_reviewers_info.user_department.leader)
+          //       }else{
+          //         // 若项目负责人等于自己
+          //         if(itemReviewer[0].projectlead == Cookies.get('account')){
+          //           // 若账号是部门的负责人 则指向大部门vp
+          //           if(Cookies.get('account') == this.func_reviewers_info.user_department.leader){
+          //             reviewers.push(this.func_reviewers_info.rdvp[0])
+          //           }else{
+          //             // 否则指向自己的领导
+          //             reviewers.push(this.func_reviewers_info.user_department.leader)
+          //           }
+          //         }else{
+          //           // 否则直接指向项目负责人
+          //           reviewers.push(itemReviewer[0].projectlead)
+          //         }
+          //       }
+          //     }
 
-              //获取所有的项目
-              projects.push(this.tableData[i].projectkey)
+          //     //获取所有的项目
+          //     projects.push(this.tableData[i].projectkey)
 
-            }else{
-              // this.tableData[i].projectkey = "无"
-              this.tableData[i].projectkey = ""
-              reviewers.push(this.func_reviewers_info.user_department.leader)
-            }
+          //   }else{
+          //     this.tableData[i].projectkey = "无"
+          //     reviewers.push(this.func_reviewers_info.user_department.leader)
+          //   }
 
             if(!this.tableData[i].summary || !this.tableData[i].worktype || !this.tableData[i].status){
               this.$confirm(`请完善序号为 ${i + 1} 任务内容(任务名称、工时类型、正常工时及任务状态属于必填内容)`, '提示', {
@@ -840,6 +846,13 @@ export default {
               overtime += parseFloat(this.tableData[i].overtime)
             }
 
+            //根据项目确定审核人
+            if (this.tableData[i].projectkey) {
+              const data = this.projectReviewers.find(it => it.project_key === this.tableData[i].projectkey)
+              if (data) {
+                reviewers.push(data.reviewer)
+              }
+            }
             //获取所有的项目
             projects.push(this.tableData[i].projectkey)
 
