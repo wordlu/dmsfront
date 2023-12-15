@@ -5,13 +5,13 @@
       <span class="title">项目管理</span>
       <!-- 按钮 -->
       <span class="from-item" style="text-align: right;position: relative;bottom: 25px;" >
-          <!-- <el-button @click="search" type="success" icon="el-icon-search" size="mini">搜索</el-button> -->
-          <el-button icon="el-icon-download" class="button-normal" @click="exportList" size="mini">项目列表导出</el-button>
-          <!-- exportList2 -->
-          <!-- <el-button icon="el-icon-download" @click="exportList2" size="mini" type="warning">项目人员借调导出</el-button> -->
-          <el-button @click="downData('people')" class="button-normal" style="margin-left: 10px;" size="mini">项目人员借调导出<i class="el-icon-download el-icon--right"></i></el-button>
-          <el-button icon="el-icon-plus" class="button-normal" @click="addProject" size="mini" :disabled="!isVp" >新建项目</el-button>
-        </span>
+        <!-- <el-button @click="search" type="success" icon="el-icon-search" size="mini">搜索</el-button> -->
+        <el-button icon="el-icon-download" class="button-normal" @click="exportList" size="mini">项目列表导出</el-button>
+        <!-- exportList2 -->
+        <!-- <el-button icon="el-icon-download" @click="exportList2" size="mini" type="warning">项目人员借调导出</el-button> -->
+        <el-button @click="downData('people')" class="button-normal" style="margin-left: 10px;" size="mini">项目人员借调导出<i class="el-icon-download el-icon--right"></i></el-button>
+        <el-button icon="el-icon-plus" class="button-normal" @click="addProject" size="mini" :disabled="!isVp" >新建项目</el-button>
+      </span>
       <div class="header">
         <!-- 筛选 -->
         <span class="from-item">

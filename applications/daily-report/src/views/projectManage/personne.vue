@@ -3,6 +3,16 @@
     <!-- 组织架构树 -->
     <!-- <zTreeVue  @child-event="handleChildEvent" @reData="reData" :treesOptions="treesOptions" @groupsList="groupsList" @getUserList="getUserList()"/> -->
     <el-card class="box-card">
+      <span class="title">人员管理</span>
+      <!-- 按钮 -->
+      <span class="from-item" style="text-align: right;position: relative;bottom: 25px;" v-if="!editPersonProps">
+        <!-- <el-button @click="search" type="success" icon="el-icon-search" size="mini">搜索</el-button> -->
+          <el-button icon="el-icon-edit" @click="addPersonne" size="mini" type="primary">人员录入</el-button>
+          <!-- <el-button @click="updateFile" icon="el-icon-document-add" size="mini" type="success">批量导入</el-button> -->
+      </span>
+        <!-- <span class="from-item" >
+
+        </span> -->
       <div class="header">
         <span class="from-item">
           <b>人员名称：</b>
@@ -41,17 +51,20 @@
             </el-option>
           </el-select>
         </span>
-        <span class="from-item" v-if="!editPersonProps">
-          <el-button @click="search" type="success" icon="el-icon-search" size="mini">搜索</el-button>
-          <el-button icon="el-icon-edit" @click="addPersonne" size="mini" type="primary">人员录入</el-button>
-          <el-button @click="updateFile" icon="el-icon-document-add" size="mini" type="success">批量导入</el-button>
-        </span>
+
       </div>
       <el-table
         :data="tableData"
         border
         height="100%"
-        style="width: 100%">
+        style="width: 100%"
+        class="no-border-table"
+        tooltip-effect="dark"
+        :header-cell-style="{ color:'#000000', 'line-hight':'23px', 'text-align': 'left','background': 'rgba(240, 241, 245, 1)'}"
+        :header-cell-class-name="headerCellClassName"
+        :cell-class-name="cellClassName"
+        align="center"
+        >
         <el-table-column
           fixed
           prop="account"
@@ -78,12 +91,30 @@
         <el-table-column v-if="!editPersonProps"
           fixed="right"
           label="操作"
-          width="180">
-          <template slot-scope="scope">
+          width="60">
+
+
+          <!-- <template slot-scope="scope">
             <el-button type="text" size="small" @click="editPersonne(scope.row)">编辑</el-button>
             <el-button type="text" size="small" @click="updatePassWord(scope.row)">修改密码</el-button>
             <el-link style="margin-left: 10px;" type="danger" size="small" @click="deletePersonne(scope.row)">删除</el-link>
-          </template>
+          </template> -->
+
+          <!--  -->
+          <template slot-scope="scope">
+              <el-dropdown @command="(val) => handleCommand(val, scope.row)" class="table-opt">
+                <span class="el-dropdown-link">
+                  <el-button @click="handleClickDropdown(scope.row)" type="text" size="small" icon="el-icon-more"></el-button>
+                </span>
+                <el-dropdown-menu slot="dropdown">
+                  <el-dropdown-item command="编辑"  size="small"  icon="el-icon-more">编辑</el-dropdown-item>
+                  <el-dropdown-item command="修改密码"  size="small" icon="el-icon-more">修改密码</el-dropdown-item>
+                  <el-dropdown-item command="删除"  size="small" icon="el-icon-more">删除</el-dropdown-item>
+
+
+                </el-dropdown-menu>
+              </el-dropdown>
+            </template>
         </el-table-column>
         <el-table-column v-else
           fixed="right"
@@ -188,6 +219,41 @@ export default {
     this.getList()
   },
   methods:{
+    handleCommand(command, row) {
+      console.log(command, row)
+      // const row = this.tableTreeData.filter(it => it.id === rowdata.parentId)[0]
+      if (!row) return;
+      if (command == '编辑'){
+        this.editPersonne(row)
+
+      } else if (command == '删除'){
+        this.deletePersonne(row)
+      } else if (command == '修改密码'){
+        this.updatePassWord(row)
+      }
+    },
+    handleClickDropdown(e){
+      this.activeRow = e
+    },
+    //
+    headerCellClassName({row, column, rowIndex, columnIndex}) {
+      if (column.label === '状态' || column.label === '描述') {
+        return "headerCelldefault withBorder"
+      } else if (column.label === '任务' || column.label === '项目') {
+        return "headerCelldefault textLeft"
+      }
+      return "headerCelldefault"
+    },
+    cellClassName({row,column,rowIndex,columnIndex}){
+      // if(columnIndex === 0){
+      //   return "columnIndex0"
+      // }
+      // if(columnIndex === 1 || column.label === '操作'){
+      //   return "columnIndex1"
+      // }
+      return "columnIndex0"
+    },
+
     addPerson2Project(row){
       this.$emit('childEvent', row);
     },
@@ -415,6 +481,16 @@ export default {
   height: 100%;
   font-size: 14px;
   // display: flex;
+  .title{
+    font-family: Poppins;
+          font-style: normal;
+          font-weight: 600;
+          // font-size: 16px;
+          font-size: 28px;
+          line-height: 40px;
+          color: #2d2f39;
+          margin-left: 12px;
+  }
   .el-card{
     width: 100%;
     height: calc(100vh - 105px);
@@ -423,21 +499,95 @@ export default {
       display: flex;
       overflow: auto;
       flex-direction: column;
+      // .header{
+      //   display: flex;
+      //   flex-wrap: wrap;
+      //   .from-item{
+      //     display: inline-block;
+      //     margin-right: 15px;
+      //     padding: 5px 0;
+      //     display: flex;
+      //     align-items: center;
+      //     .el-input{
+      //       width: 180px;
+      //     }
+      //   }
+      // }
       .header{
+        // margin-top: 8px;
         display: flex;
         flex-wrap: wrap;
+        border-radius: 12px;
+        background: #F9F9FB;
+        padding: 12px;
+        // .from-item{
+        //   display: inline-block;
+        //   margin-right: 15px;
+        //   padding: 5px 0;
+        //   display: flex;
+        //   align-items: center;
+        //   .el-input{
+        //     width: 180px;
+        //   }
+        // }
+        //
         .from-item{
-          display: inline-block;
+          // display: inline-block;
+          display: flex;
+          flex-direction: column;
           margin-right: 15px;
           padding: 5px 0;
-          display: flex;
-          align-items: center;
-          .el-input{
-            width: 180px;
+
+          b {
+            color: #8D91A5;
+            font-size: 12px;
+            margin-bottom: 4px;
           }
         }
+        //
       }
     }
   }
+  //
+  .headerCelldefault {
+    color: #8D91A5 !important;
+    background: #f3f4f7 !important;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 500;
+    border-right: none !important;
+    // text-align: left;
+  }
+  .withBorder {
+    border-right: 1px solid #dfe6ec !important;
+  }
+  .textLeft {
+    text-align: left !important;
+  }
+
 }
+
+.button-normal:hover, .button-normal:active, .button-normal:focus {
+    color: #FF7900;
+    border-radius: 4px;
+    border-color: #FF7900;
+    background: white;
+  }
+
+  .complete-btn {
+    width: 100px;
+    padding: 7px 30px 7px 15px;
+    margin-right: -14px;
+  }
+  .columnIndex0 {
+    // background-color: red;
+    border-right: none !important;
+    vertical-align: top !important;
+    text-align: center;
+  }
+  .columnIndex1 {
+    // background-color: red;
+    // border-left: none !important;
+    vertical-align: top !important;
+  }
 </style>
