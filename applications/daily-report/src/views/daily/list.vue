@@ -30,7 +30,7 @@ import searchFromButton from '@/components/daily/searchFromButton.vue';
 import dailyListVue from '@/components/daily/dailyShowList.vue';
 import editerDailyVue from '@/components/daily/editerDaily.vue';
 import reViewDaily from '@/components/daily/reViewDaily.vue';
-import { func_report_unwrite, func_reviewers_v2, func_review_projects } from '@/api/dailyReport';
+import { func_report_unwrite, func_reviewers_v2 } from '@/api/dailyReport';
 
 export default {
   components:{ searchFrom , dailyListVue , editerDailyVue , reViewDaily, searchFromButton },
@@ -100,14 +100,6 @@ export default {
         console.log("func_reviewers_v2")
         this.projectReviewers = res.data.map(it => it.attributes)
         this.reList++
-      }).catch(err=>{
-      })
-    },
-    getFunc_review_projects() {
-      func_review_projects({}).then(res=>{
-        console.log("func_review_projects", res)
-        // this.projectReviewers = res.data.map(it => it.attributes)
-        // this.reList++
       }).catch(err=>{
       })
     },

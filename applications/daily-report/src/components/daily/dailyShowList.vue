@@ -996,12 +996,11 @@ export default {
       })
     },
     setReviews() {
-      if(this.tableData.length < 1) return; 
+      // if(this.tableData.length < 1) return; 
       this.tableData.forEach(item => {
         const data = this.projectReviewers.find(it => it.project_key === item.projectkey)
         if (data) item.reviewer_account = data.reviewer
       })
-      this.$forceUpdate()
     },
     fn(source, top){
       let res = []
