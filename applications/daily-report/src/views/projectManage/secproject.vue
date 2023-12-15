@@ -1,14 +1,22 @@
 <template>
   <div id="secproject">
+
     <el-card class="box-card">
+      <span class="title">售前管理</span>
+    <!-- 按钮 -->
+    <span class="from-item" style="text-align: right;position: relative;bottom: 25px;" >
+          <!-- <el-button @click="search" type="success" icon="el-icon-search" size="mini">搜索</el-button> -->
+          <el-button icon="el-icon-plus" @click="addProject" size="mini" type="primary">新建售前机会</el-button>
+          <el-button icon="el-icon-download" @click="exportList" size="mini" type="warning">售前项目列表导出</el-button>
+    </span>
       <div class="header">
         <span class="from-item">
           <b>项目名称：</b>
-          <el-input size="mini" v-model="searchs.name" placeholder="请输入项目名称" clearable></el-input>
+          <el-input size="mini" v-model="searchs.name" placeholder="请输入项目名称" clearable @input ="search"></el-input>
         </span>
         <span class="from-item">
           <b>项目经理：</b>
-          <el-select v-model="searchs.manager" filterable placeholder="请选择项目经理" size="mini" clearable>
+          <el-select v-model="searchs.manager" filterable placeholder="请选择项目经理" size="mini" clearable @change ="search">
             <el-option
               v-for="item in managers"
               :key="item"
@@ -19,7 +27,7 @@
         </span>
         <span class="from-item">
           <b>部门：</b>
-          <el-select v-model="searchs.department" filterable placeholder="请选择部门" size="mini" clearable>
+          <el-select v-model="searchs.department" filterable placeholder="请选择部门" size="mini" clearable @change ="search">
             <el-option
               v-for="item in departments"
               :key="item"
@@ -28,23 +36,21 @@
             </el-option>
           </el-select>
         </span>
-        <span class="from-item">
-          <el-button @click="search" type="success" icon="el-icon-search" size="mini">搜索</el-button>
-          <el-button icon="el-icon-plus" @click="addProject" size="mini" type="primary">新建售前机会</el-button>
-          <el-button icon="el-icon-download" @click="exportList" size="mini" type="warning">售前项目列表导出</el-button>
-        </span>
       </div>
       <div class="projectList">
         <el-table
           :data="tableData"
           border
           height="100%"
-          style="width: 100%;">
+          style="width: 100%;"
+          :header-cell-style="{ color:'#000000', 'line-hight':'23px', 'text-align': 'left','background': 'rgba(240, 241, 245, 1)'}"
+          :header-cell-class-name="headerCellClassName"
+          :cell-class-name="cellClassName">
           <el-table-column
             fixed
             prop="name"
             label="项目名称"
-            width="180">
+            min-width="180">
           </el-table-column>
           <el-table-column
             prop="manager"
@@ -96,12 +102,20 @@
           <el-table-column
             fixed="right"
             label="操作"
-            width="140">
+            width="60">
+
+
             <template slot-scope="scope">
-              <el-button type="text" v-if="scope.row.status !== '已关闭'&&scope.row.status !== '已关闭'" @click="editObject(scope.row)" size="small">编辑</el-button>
-              <el-link type="danger" @click="deleteObject(scope.row)" size="small">删除</el-link>
-              <!-- 如果不属于售前的项目 and 没有approvaldate的字段 就会显示 立项按钮 -->
-              <el-button type="text" v-if="(scope.row.status !== '关闭'&&scope.row.status !== '已关闭')&&!hassecprojectname(scope.row.shortname) && !scope.row.approvaldate" @click="projectApproval(scope.row)" size="small">关联</el-button>
+              <el-dropdown @command="(val) => handleCommand(val, scope.row)" class="table-opt">
+                <span class="el-dropdown-link">
+                  <el-button @click="handleClickDropdown(scope.row)" type="text" size="small" icon="el-icon-more"></el-button>
+                </span>
+                <el-dropdown-menu slot="dropdown">
+                  <el-dropdown-item command="编辑"  size="small" v-if="scope.row.status !== '已关闭'&&scope.row.status !== '已关闭'" icon="el-icon-more">编辑</el-dropdown-item>
+                  <el-dropdown-item command="删除"  size="small"  icon="el-icon-more">删除</el-dropdown-item>
+                  <el-dropdown-item command="关联"  size="small" v-if="(scope.row.status !== '关闭'&&scope.row.status !== '已关闭')&&!hassecprojectname(scope.row.shortname) && !scope.row.approvaldate" icon="el-icon-more">关联</el-dropdown-item>
+                </el-dropdown-menu>
+              </el-dropdown>
             </template>
           </el-table-column>
         </el-table>
@@ -192,6 +206,35 @@ export default {
     this.getManager()
   },
   methods:{
+    handleCommand(command, row) {
+      console.log(command, row)
+      // const row = this.tableTreeData.filter(it => it.id === rowdata.parentId)[0]
+      if (!row) return;
+      if (command == '编辑'){
+        this.editObject(row)
+      } else if (command == '删除'){
+        this.deleteObject(row)
+      } else if (command == '关联'){
+        this.projectApproval(row)
+      }
+    },
+    headerCellClassName({row, column, rowIndex, columnIndex}) {
+      if (column.label === '状态' || column.label === '描述') {
+        return "headerCelldefault withBorder"
+      } else if (column.label === '任务' || column.label === '项目') {
+        return "headerCelldefault textLeft"
+      }
+      return "headerCelldefault"
+    },
+    cellClassName({row,column,rowIndex,columnIndex}){
+      // if(columnIndex === 0){
+      //   return "columnIndex0"
+      // }
+      // if(columnIndex === 1 || column.label === '操作'){
+      //   return "columnIndex1"
+      // }
+      return "columnIndex0"
+    },
     getCurrentDateTime() {
       const currentDate = new Date();
       const year = currentDate.getFullYear(); // 获取年份
@@ -366,6 +409,16 @@ export default {
   width: 100%;
   height: 100%;
   font-size: 14px;
+  .title{
+    font-family: Poppins;
+          font-style: normal;
+          font-weight: 600;
+          // font-size: 16px;
+          font-size: 28px;
+          line-height: 40px;
+          color: #2d2f39;
+          margin-left: 12px;
+  }
   .el-card{
     width: 100%;
     height: calc(100vh - 105px);
@@ -378,20 +431,81 @@ export default {
         height: 100%;
       }
       .header{
+        // margin-top: 8px;
         display: flex;
         flex-wrap: wrap;
+        border-radius: 12px;
+        background: #F9F9FB;
+        padding: 12px;
+        // .from-item{
+        //   display: inline-block;
+        //   margin-right: 15px;
+        //   padding: 5px 0;
+        //   display: flex;
+        //   align-items: center;
+        //   .el-input{
+        //     width: 180px;
+        //   }
+        // }
+        //
         .from-item{
-          display: inline-block;
+          // display: inline-block;
+          display: flex;
+          flex-direction: column;
           margin-right: 15px;
           padding: 5px 0;
-          display: flex;
-          align-items: center;
-          .el-input{
-            width: 180px;
+
+          b {
+            color: #8D91A5;
+            font-size: 12px;
+            margin-bottom: 4px;
           }
         }
+        //
       }
     }
   }
+  .custom-table .el-table__header th {
+    font-size: 12px;  /* 设置表头文字大小为16像素 */
+    // 其他样式...
+  }
+  //
+  .headerCelldefault {
+    color: #8D91A5 !important;
+    background: #f3f4f7 !important;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 500;
+    border-right: none !important;
+  }
+  .withBorder {
+    border-right: 1px solid #dfe6ec !important;
+  }
+  .textLeft {
+    text-align: left !important;
+  }
 }
+
+.button-normal:hover, .button-normal:active, .button-normal:focus {
+    color: #FF7900;
+    border-radius: 4px;
+    border-color: #FF7900;
+    background: white;
+  }
+
+  .complete-btn {
+    width: 100px;
+    padding: 7px 30px 7px 15px;
+    margin-right: -14px;
+  }
+  .columnIndex0 {
+    // background-color: red;
+    border-right: none !important;
+    vertical-align: top !important;
+  }
+  .columnIndex1 {
+    // background-color: red;
+    // border-left: none !important;
+    vertical-align: top !important;
+  }
 </style>
