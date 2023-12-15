@@ -14,6 +14,21 @@ export function func_reviewers(){
   })
 }
 
+export function func_reviewers_v2(params) {
+  return request({
+    url: `/api/func-reviewers-v2/`,
+    method: 'GET',
+    params
+  })
+}
+
+export function func_review_projects() {
+  return request({
+    url: `/api/func-review-projects/`,
+    method: 'GET'
+  })
+}
+
 export function func_report_statistics(data){
   let url = '/api/func_report_statistics/'
   let matrix = Object.entries(data)

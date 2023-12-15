@@ -17,8 +17,8 @@
       <searchFrom  ref="childRef" @setSearchInfo="getSearchInfo" @openEditerDaily="openEditerDaily" :listType="{ name: 'dailyList' }" :not_writeList="not_write"/>
     </el-card>
     <el-card class="box-card" style="height:72.5vh;display: flex;" shadow="never">
-      <dailyListVue :searchInfo="searchInfo" :reList="reList" :listType="{ name: 'dailyList' }" @openEditerDaily="openEditerDaily"  @openReViewDaily="openReViewDaily"/>
-      <editerDailyVue :editerDailyProps="editerDailyProps" @closeEditer="closeEditer"  @writeUprefresh="writeUprefresh" v-if="editerDailyProps.dialogVisible" />
+      <dailyListVue :projectReviewers="projectReviewers" :searchInfo="searchInfo" :reList="reList" :listType="{ name: 'dailyList' }" @openEditerDaily="openEditerDaily"  @openReViewDaily="openReViewDaily"/>
+      <editerDailyVue :projectReviewers="projectReviewers" :editerDailyProps="editerDailyProps" @closeEditer="closeEditer"  @writeUprefresh="writeUprefresh" v-if="editerDailyProps.dialogVisible" />
       <reViewDaily :reViewDailyProps="reViewDailyProps" v-if="reViewDailyProps.dialogVisible"/>
     </el-card>
   </div>
@@ -30,7 +30,8 @@ import searchFromButton from '@/components/daily/searchFromButton.vue';
 import dailyListVue from '@/components/daily/dailyShowList.vue';
 import editerDailyVue from '@/components/daily/editerDaily.vue';
 import reViewDaily from '@/components/daily/reViewDaily.vue';
-import { func_report_unwrite } from '@/api/dailyReport'
+import { func_report_unwrite, func_reviewers_v2, func_review_projects } from '@/api/dailyReport';
+
 export default {
   components:{ searchFrom , dailyListVue , editerDailyVue , reViewDaily, searchFromButton },
   data(){
@@ -46,12 +47,15 @@ export default {
       searchInfo:{},
       reList:0,
       not_write:[],
+      projectReviewers: []
     }
   },
   created(){
 
   },
   mounted(){
+    this.getFunc_reviewers_v2()
+    this.getFunc_review_projects()
     const account = this.getCookie("account");
     this.getFunc_report_unwrite(account)
   },
@@ -87,9 +91,23 @@ export default {
     //
     getFunc_report_unwrite(account){
       func_report_unwrite({'account':account}).then(res=>{
-        // console.log(res,'节假日');
         this.not_write =(res.not_write&&res.not_write.length>0)? res.not_write.reverse():[];
-        // alert(res)
+      }).catch(err=>{
+      })
+    },
+    getFunc_reviewers_v2() {
+      func_reviewers_v2({}).then(res=>{
+        console.log("func_reviewers_v2")
+        this.projectReviewers = res.data.map(it => it.attributes)
+        this.reList++
+      }).catch(err=>{
+      })
+    },
+    getFunc_review_projects() {
+      func_review_projects({}).then(res=>{
+        console.log("func_review_projects", res)
+        // this.projectReviewers = res.data.map(it => it.attributes)
+        // this.reList++
       }).catch(err=>{
       })
     },

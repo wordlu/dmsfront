@@ -62,15 +62,17 @@
           label="项目"
           align="center"
           style="padding: 0;"
-          width="120">
+          width="240">
           <template slot-scope="scope">
             <div class="projectkey">
-              <el-tag style="margin-bottom: 2px;width: 106px;" type="info">{{ scope.row.projectkey }}</el-tag>
+              <!-- <el-tag v-if="scope.row.projectkey" style="margin-bottom: 2px;width: 106px;" type="info">{{ scope.row.projectkey }}</el-tag> -->
+              <el-tag v-if="scope.row.projectkey" style="margin-bottom: 2px;width: 206px;" type="info">
+                {{ scope.row.projectkey === '售前项目' ? scope.row.secprojectname : filterName(scope.row.projectkey) }}
+              </el-tag>
             </div>
           </template>
         </el-table-column>
         <el-table-column
-        v-if="$store.getters.func_reviewers_info.user_department.department !==''"
           prop="reviewer_account"
           label="审核人"
           align="center"
@@ -78,7 +80,7 @@
           width="120">
           <template slot-scope="scope">
             <div  class="reviewer_account">
-              <el-tag style="margin-bottom: 2px;" type="warning">{{ scope.row.reviewer_account }}</el-tag>
+              <el-tag v-if="scope.row.reviewer_account" style="margin-bottom: 2px;" type="warning">{{ scope.row.reviewer_account }}</el-tag>
             </div>
           </template>
         </el-table-column>
@@ -100,7 +102,7 @@
           width="150">
           <template slot-scope="scope">
             <div  class="worktype">
-              <el-tag style="margin-bottom: 2px;width: 106px;" effect="plain" type="warning">{{ scope.row.worktype }}</el-tag>
+              <el-tag v-if="scope.row.worktype" style="margin-bottom: 2px;width: 106px;" effect="plain" type="warning">{{ scope.row.worktype }}</el-tag>
             </div>
           </template>
         </el-table-column>
@@ -159,37 +161,6 @@
         </template>
       </el-table-column>
     </el-table>
-
-    <!-- 审核弹窗 -->
-    <el-dialog
-      :visible.sync="dialogVisible"
-      title="审核日报"
-      width="400px"
-      :before-close="handleClose"
-      >
-      <span style="margin: 0px;"> {{`审核账户 ${this.rowReviewRow.account}的日报(${this.dateFormat('YYYY-mm-dd',this.rowReviewRow.date)}日)`}}</span>
-
-      <br>
-      <br>
-      <br>
-
-      <el-radio v-model="reviewStatus" label="通过">通过</el-radio>
-      <el-radio v-model="reviewStatus" label="不通过">不通过</el-radio>
-      <el-input
-        type="textarea"
-        :rows="3"
-        v-if="reviewStatus === '不通过'"
-        v-model="rejectReason"
-        placeholder="请输入不通过原因"
-        style="margin-top: 10px;"
-      ></el-input>
-      <span slot="footer" class="dialog-footer">
-        <el-button size="mini" @click="dialogVisible = false">取 消</el-button>
-        <el-button size="mini" type="primary" v-if="(this.rowReviewRow.status == '已审核' || this.rowReviewRow.status == '审核不通过' || this.rowReviewRow.status == '审核中' || this.rowReviewRow.status == '审核通过')" @click="reSubmitReview">确定</el-button>
-        <el-button size="mini" type="primary" v-else @click="submitReview" >确定</el-button>
-      </span>
-
-    </el-dialog>
   </div>
 </template>
 
@@ -201,7 +172,8 @@ export default {
   props:{
     listType:Object,
     reList:Number,
-    searchInfo:Object
+    searchInfo:Object,
+    projectReviewers: Array
   },
   data() {
     return {
@@ -232,22 +204,17 @@ export default {
   watch:{
     reList(newVal,oldVal){
       this.options.offset = 0
-      // this.options.limit = 10
       this.currentPage = 1
       this.getList(this.searchInfo)
     },
     searchInfo: {
       handler: function (val) {
         this.options.offset = 0
-        // this.options.limit = 10
         this.currentPage = 1
-
         this.getList(val)
-
-
       },
       deep: true
-    }
+    },
   },
   computed: {
     func_reviewers_info() {
@@ -262,7 +229,6 @@ export default {
 
   },
   mounted() {
-    // this.getList(this.searchInfo)
     this.$nextTick(()=>{
       this.tableHeight = $('#dailyList').height() - 32-40;
     })
@@ -1019,69 +985,23 @@ export default {
           list[i].hasChildren = true;
           let relationships = list[i].relationships.tasks.data;
           list[i].children = this.setChildren(relationships,res.included);
-          // if (this.func_reviewers_info.user_department.department =="rdvp") {
-
-          // }else if(this.aboutMe){
-          //   list[i].children = list[i].children.filter(item => self.filterReviewer(item.projectkey) == self.func_reviewers_info.user_department.self_account);
-          // }
-          // 主要用来拼接每个任务的审核人员
-            // 过滤开关
-          // this.aboutMe = false
-          if(this.aboutMe){
-            var task_children = []
-            // console.log(list[i])
-            for (let j=0;j < list[i].children.length;j++){
-              if (list[i].account == self.filterReviewer(list[i].children[j].projectkey)) {
-                // 项目经理写自己项目，于我相关展示上一级部门经理
-                for (var r_k in this.func_reviewers_info.departments){
-                  if (self.func_reviewers_info.departments[r_k].members.indexOf(list[i].account)>=0
-                    && self.func_reviewers_info.user_department.self_account == self.func_reviewers_info.departments[r_k].leader){
-                      list[i].children[j].reviewer_account = self.func_reviewers_info.user_department.self_account
-                      task_children.push(list[i].children[j])
-                  }
-                }
-              }else if(self.func_reviewers_info.roles.department_manager.indexOf(list[i].account)>=0){
-                list[i].children[j].reviewer_account = self.func_reviewers_info.user_department.self_account
-                task_children.push(list[i].children[j])
-              }else if(self.filterReviewer(list[i].children[j].projectkey) == self.func_reviewers_info.user_department.self_account){
-                list[i].children[j].reviewer_account = self.func_reviewers_info.user_department.self_account
-                task_children.push(list[i].children[j])
-              }
-            }
-            list[i].children = task_children;
-            // list[i].children = list[i].children.filter(item => self.filterReviewer(item.projectkey) == self.func_reviewers_info.user_department.self_account);
-          }else{
-            // console.log(list[i])
-            for (let j=0;j < list[i].children.length;j++){
-              if (list[i].account == self.filterReviewer(list[i].children[j].projectkey)) {
-                // 项目经理写自己项目，于我相关展示上一级部门经理
-                for (var r_k in this.func_reviewers_info.departments){
-                  if (self.func_reviewers_info.departments[r_k].members.indexOf(list[i].account)>=0
-                    && self.func_reviewers_info.user_department.self_account == self.func_reviewers_info.departments[r_k].leader){
-                    list[i].children[j].reviewer_account = self.func_reviewers_info.user_department.self_account
-                  }
-                }
-              }else if(self.func_reviewers_info.roles.department_manager.indexOf(list[i].account)>=0){
-                list[i].children[j].reviewer_account = self.func_reviewers_info.user_department.self_account
-                // task_children.push(list[i].children[j])
-              }else if(self.filterReviewer(list[i].children[j].projectkey) == self.func_reviewers_info.user_department.self_account){
-                list[i].children[j].reviewer_account = self.func_reviewers_info.user_department.self_account
-                // task_children.push(list[i].children[j])
-              }
-              else{
-                list[i].children[j].reviewer_account = self.filterReviewer(list[i].children[j].projectkey)
-              }
-            }
-          }
         }
-        // self.tableData = list;
         self.tableTreeData = list
         const arr = self.fn(list)
         self.tableData = arr
         self.fiftertableData = arr
         console.log(this.fiftertableData,'fiftertableData');
         self.loading = false;
+        this.setReviews()
       })
+    },
+    setReviews() {
+      if(this.tableData.length < 1) return; 
+      this.tableData.forEach(item => {
+        const data = this.projectReviewers.find(it => it.project_key === item.projectkey)
+        if (data) item.reviewer_account = data.reviewer
+      })
+      this.$forceUpdate()
     },
     fn(source, top){
       let res = []
