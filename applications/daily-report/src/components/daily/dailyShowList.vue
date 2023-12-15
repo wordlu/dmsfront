@@ -80,7 +80,7 @@
           width="120">
           <template slot-scope="scope">
             <div  class="reviewer_account">
-              <el-tag v-if="scope.row.reviewer_account" style="margin-bottom: 2px;" type="warning">{{ scope.row.reviewer_account }}</el-tag>
+              <el-tag v-if="scope.row.reviewer" style="margin-bottom: 2px;" type="warning">{{ scope.row.reviewer }}</el-tag>
             </div>
           </template>
         </el-table-column>
@@ -992,14 +992,6 @@ export default {
         self.fiftertableData = arr
         console.log(this.fiftertableData,'fiftertableData');
         self.loading = false;
-        this.setReviews()
-      })
-    },
-    setReviews() {
-      // if(this.tableData.length < 1) return; 
-      this.tableData.forEach(item => {
-        const data = this.projectReviewers.find(it => it.project_key === item.projectkey)
-        if (data) item.reviewer_account = data.reviewer
       })
     },
     fn(source, top){

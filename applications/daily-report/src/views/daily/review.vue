@@ -31,7 +31,6 @@
 import searchFrom from '@/components/daily/searchFrom.vue';
 import dailyListVue from '@/components/daily/dailyList.vue';
 import reViewDaily from '@/components/daily/reViewDaily.vue';
-import { func_review_projects } from '@/api/dailyReport';
 
 export default {
   components:{ searchFrom , dailyListVue , reViewDaily },
@@ -39,7 +38,6 @@ export default {
     return {
       showAll:true,
       searchInfo:{},
-      projectMembers: [],
       reViewDailyProps:{
         dialogVisible:false,
         row:null
@@ -47,16 +45,8 @@ export default {
     }
   },
   mounted(){
-    this.getFunc_review_projects()
   },
   methods:{
-    getFunc_review_projects() {
-      func_review_projects({}).then(res=>{
-        console.log("func_review_projects", res)
-        this.projectMembers = res.data.map(it => it.attributes)
-      }).catch(err=>{
-      })
-    },
     // showAllHandle(val){
     //   const childInstance = this.$refs.dailyListVue;
 

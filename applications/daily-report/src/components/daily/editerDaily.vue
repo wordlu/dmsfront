@@ -2,6 +2,7 @@
   <div id="editerDaily-content">
     <el-dialog id="editerDaily1"
       :title="editerDailyProps.title"
+      :close-on-click-modal="false"
       :visible.sync="editerDailyProps.dialogVisible"
       width="1200px"
       tooltip-effect="dark"
@@ -480,9 +481,6 @@ export default {
   created(){
     if (this.$store.getters.func_reviewers_info) {
       sessionStorage.setItem('func_reviewers_info', JSON.stringify(this.$store.getters.func_reviewers_info));
-      // const userString = sessionStorage.getItem('func_reviewers_info');
-      // const storedUser = JSON.parse(userString);
-      // console.log(storedUser,'func_reviewers_info');
     }
 
     if(this.editerDailyProps.row){
@@ -566,10 +564,6 @@ export default {
       return arr;
     },
     filterProjects(){
-      // let arr = this.func_reviewers_info.projects.filter((item)=>{
-      //   return ((item.status !== '已关闭')&&(item.status !== '暂停')&&(item.level ==1))
-      // })
-      // return arr;
       return this.projectReviewers.filter(it => it.project_status !== '已关闭' && it.project_status !== '暂停' && it.project_level === 1 )
     },
     filterSecprojectData() {
@@ -850,6 +844,7 @@ export default {
             if (this.tableData[i].projectkey) {
               const data = this.projectReviewers.find(it => it.project_key === this.tableData[i].projectkey)
               if (data) {
+                this.tableData[i].reviewer = data.reviewer
                 reviewers.push(data.reviewer)
               }
             }
@@ -986,9 +981,6 @@ export default {
       // this.editerData = {}
       this.editerData.index = index
       this.editer.dialogVisible = true
-
-
-
     },
     handleAdd(index,row){
        // 获取节假期状态
@@ -1087,18 +1079,20 @@ export default {
       }
     },
     handleClose(){
-      this.$confirm('确认关闭？')
-        .then(_ => {
-          this.editerDailyProps.dialogVisible = false;
-        })
-        .catch(_ => {});
+      // this.$confirm('确认关闭？')
+      //   .then(_ => {
+      //     this.editerDailyProps.dialogVisible = false;
+      //   })
+      //   .catch(_ => {});
+      this.editerDailyProps.dialogVisible = false;
     },
     handleClose2(){
-      this.$confirm('确认关闭？')
-        .then(_ => {
-          this.editer.dialogVisible = false;
-        })
-        .catch(_ => {});
+      // this.$confirm('确认关闭？')
+      //   .then(_ => {
+      //     this.editer.dialogVisible = false;
+      //   })
+      //   .catch(_ => {});
+      this.editer.dialogVisible = false;
     },
     formatter(row, column) {
       return row.address;

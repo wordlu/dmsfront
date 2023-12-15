@@ -17,7 +17,7 @@
       <searchFrom  ref="childRef" @setSearchInfo="getSearchInfo" @openEditerDaily="openEditerDaily" :listType="{ name: 'dailyList' }" :not_writeList="not_write"/>
     </el-card>
     <el-card class="box-card" style="height:72.5vh;display: flex;" shadow="never">
-      <dailyListVue :projectReviewers="projectReviewers" :searchInfo="searchInfo" :reList="reList" :listType="{ name: 'dailyList' }" @openEditerDaily="openEditerDaily"  @openReViewDaily="openReViewDaily"/>
+      <dailyListVue :searchInfo="searchInfo" :reList="reList" :listType="{ name: 'dailyList' }" @openEditerDaily="openEditerDaily"  @openReViewDaily="openReViewDaily"/>
       <editerDailyVue :projectReviewers="projectReviewers" :editerDailyProps="editerDailyProps" @closeEditer="closeEditer"  @writeUprefresh="writeUprefresh" v-if="editerDailyProps.dialogVisible" />
       <reViewDaily :reViewDailyProps="reViewDailyProps" v-if="reViewDailyProps.dialogVisible"/>
     </el-card>
@@ -55,7 +55,6 @@ export default {
   },
   mounted(){
     this.getFunc_reviewers_v2()
-    this.getFunc_review_projects()
     const account = this.getCookie("account");
     this.getFunc_report_unwrite(account)
   },
