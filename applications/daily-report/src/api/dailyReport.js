@@ -210,3 +210,15 @@ export function func_projectuserlog_export(params){
 }
 
 
+//action
+export function fetchComponentsAction(query) {
+  return request({
+    url: `http://${window.server.ssoPrefix}/api/access-policy/action`,
+    method: 'get',
+    headers: {
+      'Ld-Project': query.LDProject
+    }
+  })
+}
+
+

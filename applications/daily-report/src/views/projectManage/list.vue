@@ -10,7 +10,7 @@
         <!-- exportList2 -->
         <!-- <el-button icon="el-icon-download" @click="exportList2" size="mini" type="warning">项目人员借调导出</el-button> -->
         <el-button @click="downData('people')" class="button-normal" style="margin-left: 10px;" size="mini">项目人员借调导出<i class="el-icon-download el-icon--right"></i></el-button>
-        <el-button icon="el-icon-plus" class="button-normal" @click="addProject" size="mini" :disabled="!isVp" >新建项目</el-button>
+        <el-button icon="el-icon-plus" class="button-normal" @click="addProject" size="mini" :disabled="btnFrontend('buttonporjectListCreateProject')" >新建项目</el-button>
       </span>
       <div class="header">
         <!-- 筛选 -->
@@ -200,8 +200,8 @@
                   <el-button @click="handleClickDropdown(scope.row)" type="text" size="small" icon="el-icon-more"></el-button>
                 </span>
                 <el-dropdown-menu slot="dropdown">
-                  <el-dropdown-item command="编辑" @click="editObject(scope.row)" size="small" :disabled="!isVp" icon="el-icon-more">编辑</el-dropdown-item>
-                  <el-dropdown-item command="删除" @click="deleteObject(scope.row)" size="small" :disabled="!isVp" icon="el-icon-more">删除</el-dropdown-item>
+                  <el-dropdown-item command="编辑" @click="editObject(scope.row)" size="small" :disabled="btnFrontend('buttonporjectListEditProject')" icon="el-icon-more">编辑</el-dropdown-item>
+                  <el-dropdown-item command="删除" @click="deleteObject(scope.row)" size="small" :disabled="btnFrontend('buttonporjectListDeleteProject')" icon="el-icon-more">删除</el-dropdown-item>
                   <el-dropdown-item command="添加人员" :disabled="scope.row.status =='已关闭'" @click="showPeopleSet(scope.row)" size="small" icon="el-icon-more">添加人员</el-dropdown-item>
 
                 </el-dropdown-menu>
@@ -237,7 +237,7 @@ import addProject from '../../components/projectManage/addProject.vue'
 import editPerson from '@/components/projectManage/editPerson.vue'
 
 import projectApprovalVue from '@/components/projectManage/projectApproval.vue'
-import { func_projectuserlog_export  } from '@/api/dailyReport'
+import { fetchComponentsAction } from '@/api/dailyReport'
 
 import downDataPeople from '@/components/daily/downDataPeople.vue'
 export default {
@@ -308,7 +308,8 @@ export default {
         {"projectlevel":'项目实施等级'},
         {"remark":"备注"}
 
-      ]
+      ],
+      frontend:[],//权限
     }
   },
   computed: {
@@ -317,6 +318,20 @@ export default {
     }
   },
   created(){
+    // 日报和标注 获取权限
+    const data = {
+        LDProject: encodeURI('dailyReport')
+      }
+      fetchComponentsAction(data).then(res=>{
+      // this.managers = res.data
+      console.log(res,'项目管理');
+      this.frontend = res.frontend
+    })
+
+
+
+
+
     for(let key in this.func_reviewers_info.departments){
       this.departments.push(key)
     }
@@ -341,6 +356,10 @@ export default {
     this.getManager()
   },
   methods:{
+    btnFrontend(btn){
+      return !this.frontend.includes(btn)
+
+    },
     //
     handleCommand(command, row) {
       console.log(command, row)
