@@ -46,6 +46,7 @@ export default {
   },
   route: {
     roleDetail: "用户组详情页",
+    首页:'首页',
   },
   Labelling: {
     LabellingTask: "标注任务",

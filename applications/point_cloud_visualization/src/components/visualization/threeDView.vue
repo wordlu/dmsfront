@@ -129,7 +129,7 @@ onBeforeUnmount(()=>{
         <span></span>
       </div>
       <div class="loadingText">
-        数据解压中请耐心等待...
+        {{ $t('数据解压中请耐心等待') }}...
       </div>
     </div>
     <div id="three"></div>

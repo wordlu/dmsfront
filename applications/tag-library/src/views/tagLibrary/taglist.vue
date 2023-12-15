@@ -36,6 +36,7 @@
     <!-- <addTripTags @setAddTagsInnerVisible="setAddTagsInnerVisibleTrip" :innerVisible="addTagsInnerVisibleTrip" v-if="addTagsInnerVisibleTrip"/> -->
     <!--  -->
     <el-dialog
+      v-if="addTagsInnerVisibleTrip"
       id="addTags"
       width="30%"
       :title="$t(`common['新增标签']`)"
@@ -76,17 +77,23 @@
 <script  setup>
 import { ref } from 'vue'
 import { ElMessageBox } from 'element-plus'
+import { useI18n } from 'vue-i18n'
+const { t } = useI18n()
 
 const dialogVisible = ref(false)
 
 const handleClose = (done) => {
-  ElMessageBox.confirm('Are you sure to close this dialog?')
-    .then(() => {
-      done()
-    })
-    .catch(() => {
-      // catch error
-    })
+  ElMessageBox.confirm(t(`common['确认关闭']`)+'？',t(`common['系统提示']`), {
+    confirmButtonText: t(`common['确定']`),
+    cancelButtonText: t(`common['取消']`),
+    type: 'warning'
+  })
+  .then(() => {
+    done()
+  })
+  .catch(() => {
+    // catch error
+  })
 }
 </script>
 <script>
@@ -94,18 +101,15 @@ const handleClose = (done) => {
 import tagTable from '@/components/tagTable/index.vue'
 import { h, ref } from 'vue'
 import { contactMessageBox } from "@/utils/messageBox"
-import tags from '@/components/dialog/tags.vue';//
-// import addTripTags from '@/components/dialog/addTripTags.vue' ;
+import tags from '@/components/dialog/tags.vue';
 import i18n from '@/lang';
 export default {
   components:{
     tagTable,
     tags
-    // addTripTags
   },
   data(){
     return{
-      // 
       ruleForm: {
         name: '',
         category: '',
@@ -125,11 +129,10 @@ export default {
         //   { required: true, message: '请选择标签样式' }
         // ],
         notes: [
-          { required: true, message:i18n.global.t(`common['请填写备注']`), trigger: 'blur' }
+          { required: true, message: i18n.global.t(`common['请填写备注']`), trigger: 'blur' }
         ]
       },
       tripIcons: [],
-      // 
       innerVisible:false,
       addTagsInnerVisibleTrip:false,
       search:{
@@ -147,7 +150,6 @@ export default {
   },
   methods:{
     openAddtagsTrip(){
-      console.log(this.addTagsInnerVisibleTrip,'this.addTagsInnerVisibleTrip');
       const h = this.$createElement;
       this.addTagsInnerVisibleTrip = true
     },

@@ -7,7 +7,7 @@
         <!-- runId & 状态 -->
         <div class="list-item-line">
           <span class="list-item-id" :title="item.runid">{{ item.runid }}</span>
-          <span class="run-status" :class="getStatusClass(item.status)">{{ getStatus(item.status) }}</span>
+          <span class="run-status" :class="getStatusClass(item.status)">{{ $t(`common['${getStatus(item.status)}']`) }}</span>
         </div>
         
         <!-- 执行时间 & 执行人 -->
@@ -26,8 +26,8 @@
         </div>
       </div>
       <p v-if="!data.length" class="tip-text">{{ $t(`common['暂无数据']`) }}</p>
-      <p v-else-if="loading" class="tip-text">加载中...</p>
-      <p v-else-if="noMore" class="tip-text">到底了</p>
+      <p v-else-if="loading" class="tip-text">{{$t(`common['加载中']`)}}...</p>
+      <p v-else-if="noMore" class="tip-text">{{$t(`common['到底了']`)}}</p>
     </div>
   </div>
 </template>

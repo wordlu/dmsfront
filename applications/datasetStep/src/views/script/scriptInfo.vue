@@ -16,7 +16,6 @@
     <!-- 算法详情 -->
     <div class="content">
       <div class="bot">
-        
         <div class="bot-l">
           <div class="top">
             <div class="title">算法MD</div>

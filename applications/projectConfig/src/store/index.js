@@ -24,6 +24,8 @@ export default new Vuex.Store({
 
         await mergeLocale('projectConfig')
         await mergeLocale('common')
+        await mergeLocale('labelMenu')
+        await mergeLocale('manpowerSet')
 
         resolve(true)
 

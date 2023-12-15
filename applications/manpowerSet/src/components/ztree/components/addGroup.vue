@@ -57,13 +57,13 @@ export default {
       loading:false,
       rules: {
         owner: [
-          { required: true, message: '请选择组长', trigger: 'blur' }
+          { required: true, message: this.$t(`overview['请选择组长']`), trigger: 'blur' }
         ],
         name: [
-          { required: true, message: '请输入用户组名称', trigger: 'blur' }
+          { required: true, message: this.$t(`overview['请输入用户组名称']`), trigger: 'blur' }
         ],
         users: [
-          { required: true, message: '请选择成员', trigger: 'blur' }
+          { required: true, message: this.$t(`overview['请选择成员']`), trigger: 'blur' }
         ]
       },
       users:[]
@@ -94,7 +94,10 @@ export default {
       })
     },
     handleClose(done) {
-      this.$confirm('确认关闭？')
+      this.$confirm(this.$t(`common['确认关闭']`)+'？',i18n.global.t(`common['系统提示']`), {
+          confirmButtonText: i18n.global.t(`common['确定']`),
+          cancelButtonText: i18n.global.t(`common['取消']`),
+        })
         .then(_ => {
           this.cancel()
           done();
@@ -117,8 +120,8 @@ export default {
 
           if (this.ruleForm.users.length ==1&&this.ruleForm.users[0] ==usersArr[0]) {
             this.$notify({
-                title: `请修改成员`,
-                message: `必须有非组长成员`,
+                title: this.$t(`overview['请修改成员']`),
+                message: this.$t(`overview['必须有非组长成员']`),
                 type: 'info'
               });
 
@@ -135,8 +138,8 @@ export default {
               this.$emit('getGroups')
               this.loading = false
               this.$notify({
-                title: `修改成功`,
-                message: `用户组 ${this.ruleForm.name} 修改成功`,
+                title: this.$t(`overview['修改成功']`),
+                message: `${this.$t(`overview['用户组']`)} ${this.ruleForm.name} ${this.$t(`overview['修改成功']`)}`,
                 type: 'success'
               });
               // 更新列表
@@ -151,8 +154,8 @@ export default {
               this.$emit('getGroups')
               this.loading = false
               this.$notify({
-                title: `创建成功`,
-                message: `用户组 ${this.ruleForm.name} 创建成功`,
+                title: this.$t(`overview['创建成功']`),
+                message: `${this.$t(`overview['用户组']`)} ${this.ruleForm.name} ${this.$t(`overview['创建成功']`)}`,
                 type: 'success'
               });
               // 更新列表

@@ -179,7 +179,10 @@ export default {
     },
     deleteLevel(node) {
       if (node.data) {
-        this.$confirm(node.data.name+this.$t(`overview['将会永久删除信息，是否删除？']`))
+        this.$confirm(node.data.name+this.$t(`overview['将会永久删除信息，是否删除？']`),this.$t(`common['系统提示']`), {
+            confirmButtonText: this.$t(`common['确认']`),
+            cancelButtonText: this.$t(`common['取消']`)
+        })
         .then(_ => {
           label_tasks_groups_remove(node.data)
           .then(res=>{

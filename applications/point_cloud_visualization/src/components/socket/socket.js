@@ -24,7 +24,6 @@ let encodeWs;
 let activeCam;
 let splitInfo;
 let group = new THREE.Group();
-let loadingWs = true;
 scene.add(group);
 let odAllGroup = { //当前帧目标物组合
   list:new Array()
@@ -47,8 +46,6 @@ export const createHub = async ()=>{
     client_name: getQueryString('client_name')
   }).then(res=>{
     if(res.data.data.status == "Succeeded"){
-      const time = new Date(new Date().getTime() + 30 * 60 * 1000);
-      jsCookie.set('pods_hub',res.data.data.pod_url, { expires: time });
       podUrl.value = res.data.data.pod_url;
       initSocket()
     }
@@ -62,7 +59,6 @@ export const pcdencode = ()=>{
 
 // 初始化socket
 export const initSocket = ()=>{
-  podUrl.value = jsCookie.get('pods_hub');
   ws = new WebSocket(`${podUrl.value}check`);
   dataSet = dataSetStore();
 

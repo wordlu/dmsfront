@@ -103,10 +103,10 @@ export default {
             this.updateStatus()
           }
         }).catch(err => {
-          ElMessageBox.alert(i18n.global.t(`flow['启动失败']`)+'！', i18n.global.t(`flow['操作提示']`), { confirmButtonText: 'OK' })
+          ElMessageBox.alert(i18n.global.t(`flow['启动失败']`)+'！', i18n.global.t(`common['操作提示']`), { confirmButtonText: 'OK' })
         })
       }else{
-        ElMessageBox.alert(i18n.global.t(`flow['未指定数据集']`),i18n.global.t(`flow['操作提示']`), { confirmButtonText: 'OK' })
+        ElMessageBox.alert(i18n.global.t(`flow['未指定数据集']`),i18n.global.t(`common['操作提示']`), { confirmButtonText: 'OK' })
         this.switchClick = true
       }
     },
@@ -124,21 +124,24 @@ export default {
           fetchFlowHistory({runids:this.activeRunId}).then(res=>{
             let data = (res.data || []).map(i => i.attributes)
             if(data[0].status == 'failed'){
-              ElMessageBox.confirm(i18n.global.t(`flow['运行失败，请前往历史界面查看具体详情']`), 'Warning', { confirmButtonText: i18n.global.t(`flow['前往历史记录']`),cancelButtonText: i18n.global.t(`flow['取消']`),type: 'warning' }).then(() => {
+              ElMessageBox.confirm(i18n.global.t(`flow['运行失败，请前往历史界面查看具体详情']`), 'Warning', { confirmButtonText: i18n.global.t(`flow['前往历史记录']`),cancelButtonText: i18n.global.t(`common['取消']`),type: 'warning' }).then(() => {
                 this.$router.push(`/project/projectFlowHistory/${jsCookie.get('flowId')}`)
               }).catch(() => {})
               this.isRuning = false
               this.updateStatus()
             }else if(data[0].status == 'success'){
-              ElMessageBox.confirm(i18n.global.t(`flow['运行成功，请前往历史界面查看具体详情']`), 'Success', { confirmButtonText: i18n.global.t(`flow['前往历史记录']`),cancelButtonText:i18n.global.t(`flow['取消']`),type: 'success' }).then(() => {
+              ElMessageBox.confirm(i18n.global.t(`flow['运行成功，请前往历史界面查看具体详情']`), 'Success', { confirmButtonText: i18n.global.t(`flow['前往历史记录']`),cancelButtonText:i18n.global.t(`common['取消']`),type: 'success' }).then(() => {
                 this.$router.push(`/project/projectFlowHistory/${jsCookie.get('flowId')}`)
               }).catch(() => {})
-              this.isRuning = false;
-              this.activeRunId = null;
-              this.dagName = null;
-              this.execution = '';
               this.updateStatus();
               this.pollingNum++;
+              this.isRuning = false;
+              setTimeout(()=>{
+                this.updateStatus();
+                this.activeRunId = null;
+                this.dagName = null;
+                this.execution = '';
+              },2000)
             }else{
               this.updateStatus();
               this.pollingNum++;

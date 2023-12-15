@@ -4,9 +4,10 @@ import App from './App.vue';
 import router from './router';
 import { createPinia } from 'pinia';
 import Vue3DraggableResizable from 'vue3-draggable-resizable';
+import i18n from './lang'
 //default styles
 import 'vue3-draggable-resizable/dist/Vue3DraggableResizable.css';
 
 const pinia = createPinia();
 const app = createApp(App);
-app.use(router).use(pinia).use(Vue3DraggableResizable).mount('#app');
+app.use(router).use(pinia).use(i18n).use(Vue3DraggableResizable).mount('#app');

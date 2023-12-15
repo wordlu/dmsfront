@@ -846,6 +846,35 @@ export default {
 .script_table{
   height: 100%;
   // padding-top: 15px;
+  .el-menu--horizontal>.el-menu-item.is-active{
+    color: var(--01-netural-n-700, #2D2F39);
+
+    /* General/text-lg/CN-Medium */
+    font-family: PingFang SC;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 500;
+    border-bottom: none!important;
+  }
+  .el-menu--horizontal>.el-menu-item.is-active::after {
+    content: '';
+    width: 50%;
+    height: 0px;
+    display: block;
+    margin: 0 auto;
+    border-bottom: 2px solid #FF7900;
+  }
+
+  .el-menu--horizontal>.el-menu-item{
+    color: var(--01-netural-n-300, #8D91A5);
+
+    /* General/text-lg/CN-Medium */
+    font-family: PingFang SC;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 500;
+  }
+
   .cell-cursor {
     cursor: pointer;
   }

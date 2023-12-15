@@ -59,7 +59,10 @@ export default {
   },
   methods: {
     handleClose(done) {
-      this.$confirm('确认关闭？')
+      this.$confirm(this.$t(`common['确认关闭']`)+'？',i18n.global.t(`common['系统提示']`), {
+          confirmButtonText: i18n.global.t(`common['确定']`),
+          cancelButtonText: i18n.global.t(`common['取消']`),
+        })
         .then(_ => {
           done();
         })

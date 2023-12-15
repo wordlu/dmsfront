@@ -40,18 +40,23 @@
 <script setup>
 import { ref } from 'vue'
 import { ElMessageBox } from 'element-plus'
-import i18n from '@/lang';
+import { useI18n } from 'vue-i18n'
+const { t } = useI18n()
 
 const dialogVisible = ref(false)
 
 const handleClose = (done) => {
-  ElMessageBox.confirm('Are you sure to close this dialog?')
-    .then(() => {
-      done()
-    })
-    .catch(() => {
-      // catch error
-    })
+  ElMessageBox.confirm(t(`common['确认关闭']`)+'？',t(`common['系统提示']`), {
+    confirmButtonText: t(`common['确定']`),
+    cancelButtonText: t(`common['取消']`),
+    type: 'warning'
+  })
+  .then(() => {
+    done()
+  })
+  .catch(() => {
+    // catch error
+  })
 }
 </script>
 

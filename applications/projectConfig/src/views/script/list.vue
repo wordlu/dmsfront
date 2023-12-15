@@ -1,77 +1,108 @@
 <template>
   <div id="scriptList">
-    <div class="step-area">
-      <div v-for="(item,index) in steplist" :key="item.id+index" class="step-content-item">
-        <div class="step-item">
-          <div class="step-title">{{ item.name }}</div>
-          <div class="step-groups">
-            <div class="step-groups-list" >
-              <el-collapse v-model="activeNames" @change="handleChange">
-                <el-collapse-item
-                  :name="it.id" 
-                  :title="it.name"
-                  v-for="it in item.hierarchies" 
-                  :key="it.id">
-                  <template slot="title">
-                    <span class="name">{{it.name}}</span>
-                    <el-button icon="el-icon-delete" size="mini" circle @click.stop="delHierarchies(it, item)"></el-button>
-                  </template>
-                  <div
-                    class="drop-area"
-                    @dragover="allowDrop" 
-                    @drop="fileDrop($event, it, item)"
-                  >
-                    <el-tag 
-                      @click="selectTag(group)"
-                      :closable="currentTag.id === group.id"
-                      @close="deleteTag(it, group)"
-                      class="drag-tag" effect="dark" color="#ff7700"
-                      v-for="(group,index) in it.groups" 
-                      :key="group.id+index"
-                      type="warning">
-                      {{ group.name }}
-                    </el-tag>
-                  </div>
-                <!-- <el-button type="danger" icon="el-icon-delete" size="mini" circle></el-button> -->
-                </el-collapse-item>
-              </el-collapse>
+    <!-- 头部 -->
+    <div class="header">
+      <div class="title">
+        <div class="Grey-Background-box">
+          <img src="/icon/default/算法首页小图标.svg" style="width: 40px;height: 40px;" alt="">
+        </div>
+        <span>{{ $t(`labelMenu['项目配置']`) }}</span>
+      </div>
+      <div class="btn-add">
+        <!-- <el-button @click="contactDialog('add')" type="primary" icon="el-icon-plus">{{ $t(`script['新增算法']`) }}</el-button> -->
+        <!-- <el-button type="info" icon="el-icon-plus" @click="clickAdd">新增算法</el-button> -->
+      </div>
+    </div>
+    <div class="scriptList">
+      <div class="step-area">
+        <div v-for="(item,index) in steplist" :key="item.id+index" class="step-content-item">
+          <div class="step-item">
+            <div class="step-title">{{ item.name }}</div>
+            <div class="step-groups">
+              <div class="step-groups-list" >
+                <el-collapse v-model="activeNames" @change="handleChange" v-for="it in item.hierarchies" 
+                    :key="it.id">
+                  <el-collapse-item
+                    :name="it.id" 
+                    :title="it.name"
+                    >
+                    <template slot="title">
+                      <span class="name">
+                        <svg-icon icon-class="Arrow_drop_top" class="Arrow_drop_top" style="margin-right: 8px;"/>
+                        {{it.name}}
+                      </span>
+                      <svg-icon icon-class="remove_svg" class="remove_svg" @click.stop="delHierarchies(it, item)"/>
+                      
+                      <!-- <el-button icon="el-icon-delete" size="mini" circle @click.stop="delHierarchies(it, item)"></el-button> -->
+                    </template>
+                    <div
+                      class="drop-area"
+                      @dragover="allowDrop" 
+                      @drop="fileDrop($event, it, item)"
+                    >
+                      <el-tag 
+                        @click="selectTag(group)"
+                        :closable="currentTag.id === group.id"
+                        @close="deleteTag(it, group)"
+                        class="drag-tag" effect="dark" color="#ff7700"
+                        v-for="(group,index) in it.groups" 
+                        :key="group.id+index"
+                        type="warning">
+                        <svg-icon icon-class="drag-1" class="drag-1"/>
+                        {{ group.name }}
+                      </el-tag>
+                    </div>
+                  <!-- <el-button type="danger" icon="el-icon-delete" size="mini" circle></el-button> -->
+                  </el-collapse-item>
+                </el-collapse>
+              </div>
             </div>
-          </div>
-          <div class="btn-area">
-            <el-button type="success" @click="addGroup(item)" icon="el-icon-plus" size="mini" circle></el-button>
+            <div class="btn-area" @click="addGroup(item)">
+              <svg-icon icon-class="addNew" class="addNew" style="width: 20px;height:20px"/>
+              {{ $t(`common['新增']`) }}
+              <!-- <el-button type="success" icon="el-icon-plus" size="mini" circle></el-button> -->
+            </div>
           </div>
         </div>
       </div>
-    </div>
-    <div class="drag-area">
-      <div v-for="(groupsItem,index) in groupList" :key="groupsItem.cat+index" class="drag-area-item">
-        <div class="group-cat">{{ groupsItem.name }}: </div>
-        <div 
-          draggable="true"
-          @dragover="allowDrop"
-          @dragstart="dragStart($event, index, item)"
-          v-for="(item,index) in groupsItem.groups" :key="item.id">
-          <el-tag class="drag-tag" type="warning" effect="dark" color="#ff7700">
-            {{ item.name }}
-          </el-tag>
+      <div class="drag-area">
+        <div class="drag-area-header">
+          {{ $t(`projectConfig['用户组']`) }}
+        </div>
+        <div class="drag-area-container">
+          <div v-for="(groupsItem,index) in groupList" :key="groupsItem.cat+index" class="drag-area-item">
+            <div class="group-cat">{{ groupsItem.name }}</div>
+            <div class="drag-tags">
+              <div 
+                draggable="true"
+                @dragover="allowDrop"
+                @dragstart="dragStart($event, index, item)"
+                v-for="(item,index) in groupsItem.groups" :key="item.id">
+                <el-tag class="drag-tag" type="warning" effect="dark" color="#ff7700">
+                  <svg-icon icon-class="drag-1" class="drag-1"/>
+                  {{ item.name }}
+                </el-tag>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
     <el-dialog
-      :title="$t(`overview['新增步骤']`)"
+      :title="$t(`projectConfig['新增步骤']`)"
       :visible.sync="dialogVisible"
       width="30%"
       :before-close="handleClose">
       <el-form :model="ruleForm" :rules="rules" size="mini" ref="ruleForm" label-width="100px" class="demo-ruleForm">
-        <el-form-item :label="$t(`overview['步骤名称']`)" prop="name">
+        <el-form-item :label="$t(`projectConfig['步骤名称']`)" prop="name">
           <el-input v-model="ruleForm.name" ></el-input>
         </el-form-item>
-        <el-form-item :label="$t(`overview['所属组']`)" prop="resource">
+        <el-form-item :label="$t(`projectConfig['所属组']`)" prop="resource">
           <el-radio-group v-model="ruleForm.resource">
-            <el-radio :label="$t(`overview['标注']`)"></el-radio>
-            <el-radio :label="$t(`overview['质检']`)"></el-radio>
-            <el-radio :label="$t(`overview['验收']`)"></el-radio>
-            <el-radio :label="$t(`overview['挑选']`)"></el-radio>
+            <el-radio :label="$t(`projectConfig['标注']`)"></el-radio>
+            <el-radio :label="$t(`projectConfig['质检']`)"></el-radio>
+            <el-radio :label="$t(`projectConfig['验收']`)"></el-radio>
+            <el-radio :label="$t(`projectConfig['挑选']`)"></el-radio>
           </el-radio-group>
         </el-form-item>
       </el-form>
@@ -106,10 +137,10 @@ export default {
       dialogVisible: false,
       rules: {
         name: [
-            { required: true, message: this.$t(`overview['请输入步骤名称']`), trigger: 'blur' }
+            { required: true, message: this.$t(`projectConfig['请输入步骤名称']`), trigger: 'blur' }
         ],
         resource: [
-            { required: true, message: this.$t(`overview['请选择所属组']`), trigger: 'change' }
+            { required: true, message: this.$t(`projectConfig['请选择所属组']`), trigger: 'change' }
         ],
       },
       ruleForm:{
@@ -132,7 +163,7 @@ export default {
       if (groups.length === 0) {
         this.$message({
             type: 'warning',
-            message: this.$t(`overview['每个小步骤至少保留一个组!']`)
+            message: this.$t(`common['每个小步骤至少保留一个组']`)+'!'
           });
           return;
       }
@@ -143,12 +174,15 @@ export default {
       this.currentTag = data
     },
     delHierarchies(data, step) {
-      this.$confirm(this.$t(`overview['是否确认删除？']`))
+      this.$confirm(this.$t(`common['确认删除']`)+'？','',{
+        confirmButtonText:this.$t(`common['确认']`),
+        cancelButtonText:this.$t(`common['取消']`),
+      })
       .then(_ => {
         if (step.hierarchies.length === 1) {
           this.$message({
             type: 'warning',
-            message: this.$t(`overview['请至少保留一个小步骤!']`)
+            message: this.$t(`common['请至少保留一个小步骤']`)+'!'
           });
           return;
         }
@@ -210,7 +244,7 @@ export default {
       if (groupIds.includes(this.fileMiddleData.id)) {
         this.$message({
           type: 'warning',
-          message: this.fileMiddleData.name+this.$t(`overview['已经存在']`)
+          message: this.fileMiddleData.name+this.$t(`projectConfig['已经存在']`)
         });
       } else {
         data.groups.push(this.fileMiddleData)
@@ -266,7 +300,7 @@ export default {
           }).catch((err) => { 
             this.$message({
               type: 'error',
-              message: this.$t(`overview['添加失败']`)
+              message: this.$t(`projectConfig['添加失败']`)
             });       
           })
         } else {
@@ -292,14 +326,14 @@ export default {
           this.$labelApi['removeitem']('hierarchies',subStep.id).then(res=>{
             this.$message({
               type: 'success',
-              message: this.$t(`overview['删除成功!']`)
+              message: this.$t(`common['删除成功']`)+'!'
             });
             this.getSteps()
           })
           return;
         }
         // 根据executions的数量判断是否可以添加删除，>0不能添加删除
-        const msg = type === 'addStep' ? this.$t(`common['当前项目存在未完成的作业，无法添加小步骤！']`) : this.$t(`overview['当前项目存在未完成的作业，无法删除小步骤！']`)
+        const msg = type === 'addStep' ? this.$t(`common['当前项目存在未完成的作业，无法添加小步骤']`)+'！' : this.$t(`common['当前项目存在未完成的作业，无法删除小步骤']`)+'！'
         this.$message({
           type: 'error',
           message: msg
@@ -327,109 +361,251 @@ export default {
 </script>
 
 <style lang="scss">
+.el-message-box{
+  .el-button--primary{
+    background: #FF7900!important;
+    border-color: #FF7900!important;
+  }
+}
 #scriptList{
-  height: 100%;
+  height: calc(100% - 35px);
   overflow: auto;
   padding: 0 24px;
+  padding-top: 0px;
   display: flex;
+  flex-direction: column;
   padding: 20px;
-
-  .step-area {
+  // 头部
+  .header{
     width: 100%;
     display: flex;
-    height: calc(100vh - 360px);
     justify-content: space-between;
-
-    .step-content-item {
-      width: 100%;
-      height: 100%;
-    }
-
-    .step-item {
-      width: 100%;
-      height: 100%;
-      padding: 0 10px;
-
-      .step-title {
-        background: #F9F9FB;
-        border: 1px solid #E1E3EB;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        height: 40px;
-      }
-
-      .step-groups {
-        max-height: calc(100% - 100px);
-        overflow: auto;
-        margin-bottom: 26px;
-
-        .step-groups-list {
-          height: auto;
-          padding: 10px;
-          min-height: 100px;
-          // border: 1px solid #E1E3EB;
-          border-top: 0px;
-          display: flex;
-
-          .el-collapse {
-            width: 100%;
-            border-top: none;
-            border-bottom: none;
-          }
-
-          .drop-area {
-            min-height: 40px;
-          }
-
-          .name {
-            // max-width: 100px;
-            // width: 100px;
-            // overflow: hidden;
-            margin-right: 20px;
-          }
-        }
-      }
-
-      .btn-area {
-        margin-top: 10px;
-        text-align: right;
-
-        .el-button {
-          background: #ff7700;
-          border: 1px solid #ff7700;
-        }
+    align-items: center;
+    margin-bottom: 40px;
+    .btn-add{
+      .el-button--primary{
+        background: #FF7900;
+        border-color: #FF7900;
+        border-radius: 8px;
       }
     }
-  }
-  .drag-tag {
-    margin: 4px;
-    cursor: pointer;
-  }
-
-  .drag-area {
-    width: calc(100% - 240px);
-    position: absolute;
-    height: 200px;
-    display: flex;
-    bottom: 20px;
-    padding: 20px;
-    border-top: 1px solid #eee;
-    flex-direction: column;
-    background: #fff;
-    overflow: auto;
-    
-    .drag-area-item {
+    .title{
       display: flex;
       align-items: center;
-      margin-bottom: 10px;
-
-      .group-cat {
-        color: #2D2F39;
-        font-size: 16px;
+      .Grey-Background-box{
+        width: 40px;
+        height: 40px;
+        background: #F3F4F7;
+        border-radius: 8px;
+      }
+      span{
+        /* Header/text-3xl/I-EL-Medium */
+        font-family: 'Poppins';
         font-style: normal;
         font-weight: 600;
-        margin-right: 10px;
+        font-size: 28px;
+        line-height: 40px;
+        /* identical to box height, or 143% */
+        /* 01 Netural/N700 */
+        color: #2D2F39;
+        margin-left: 12px;
+      }
+    }
+  }
+  .scriptList{
+    width: 100%;
+    height: 100%;
+    padding: 10px;
+    overflow: auto;
+    display: flex;
+    .step-area {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+
+      .step-content-item {
+        width: 100%;
+        height: 100%;
+        border-radius: 12px;
+        background: var(--01-netural-n-020, #F9F9FB);
+        margin: 4px;
+        box-shadow: 0 2px 12px 0 rgba(0,0,0,.1);
+      }
+
+      .step-item {
+        width: 100%;
+        height: 100%;
+        padding: 16px;
+
+        .step-title {
+          color: var(--01-netural-n-700, #2D2F39);
+          text-align: center;
+          
+          /* Header/text-18/CN-Medium */
+          font-family: PingFang SC;
+          font-size: 18px;
+          font-style: normal;
+          font-weight: 600;
+          line-height: 28px; /* 155.556% */
+        }
+
+        .step-groups {
+          height: calc(100% - 100px);
+          // max-height: calc(100% - 100px);
+          overflow: auto;
+          margin-bottom: 26px;
+
+          .step-groups-list {
+            height: 100%;
+            padding: 10px;
+            min-height: 100px;
+            // border: 1px solid #E1E3EB;
+            border-top: 0px;
+            display: flex;
+            flex-direction: column;
+
+            .el-collapse {
+              width: 100%;
+              border-top: none;
+              border-bottom: none;
+              margin-bottom: 12px;
+            }
+
+            .drop-area {
+              // min-height: 40px;
+              padding: 14px 8px;
+            }
+
+            .el-collapse-item__content{
+              padding-bottom: 0px;
+            }
+
+            .name {
+              // max-width: 100px;
+              // width: 100px;
+              // overflow: hidden;
+              margin-right: 20px;
+            }
+          }
+        }
+
+        .btn-area {
+          width: 100%;
+          margin-top: 10px;
+          display: flex;
+          padding: 5px 12px 5px 10px;
+          justify-content: center;
+          align-items: center;
+          gap: 4px;
+
+          border-radius: 8px;
+          background: var(--02-brand-p-50, #FFF1E5);
+
+          color: var(--02-brand-p-400, #FF7900);
+          text-align: center;
+
+          /* General/text-md/CN-Medium */
+          font-family: PingFang SC;
+          font-size: 14px;
+          font-style: normal;
+          font-weight: 500;
+          line-height: 22px; /* 157.143% */
+          align-items: center;
+          cursor: pointer;
+        }
+      }
+
+      .btn-area:hover{
+        background-color: rgba(255, 119, 0,.5);
+        // color: #ffffff;
+      }
+    }
+    .el-icon-arrow-right:before{
+      display: none;
+    }
+    .el-collapse{
+      border-radius: 8px;
+      // background: var(--01-netural-n-000, #FFF);
+
+      /* Light/Depth-Z100 */
+      box-shadow: 0px 2px 4px 0px rgba(0, 0, 0, 0.04), 0px 0px 1px 0px rgba(0, 0, 0, 0.04);
+      overflow: hidden;
+    }
+    .el-collapse-item__header{
+      padding: 8px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between!important;
+      border-bottom: none!important;
+      position: relative;
+      .remove_svg{
+        position: absolute;
+        right: 10px;
+        top: 18px;
+      }
+    }
+    .drag-tag {
+      // margin: 4px;
+      margin-right: 8px;
+      cursor: pointer;
+    }
+    .drag-area {
+      width: 320px;
+      display: flex;
+      padding: 20px;
+      border-top: 1px solid #eee;
+      flex-direction: column;
+      // background: #fff;
+      overflow: auto;
+
+      border-radius: 12px;
+      background: var(--01-netural-n-000, #FFF);
+      box-shadow: 0 2px 12px 0 rgba(0,0,0,.1);
+      .drag-area-item {
+        // display: flex;
+        // align-items: center;
+        margin-bottom: 10px;
+
+        .drag-tags{
+          display: flex;
+          flex-wrap: wrap;
+          padding: 4px 0;
+        }
+
+        .group-cat {
+          color: var(--01-netural-n-700, #2D2F39);
+
+          /* General/text-lg/CN-Medium */
+          font-family: PingFang SC;
+          font-size: 16px;
+          font-style: normal;
+          font-weight: 600;
+          line-height: 24px; /* 150% */
+
+          // color: #2D2F39;
+          // font-size: 16px;
+          // font-style: normal;
+          // font-weight: 600;
+          // margin-right: 10px;
+        }
+      }
+
+      .drag-area-container{
+        flex: 1;
+        overflow: auto;
+      }
+
+      .drag-area-header{
+        color: var(--01-netural-n-700, #2D2F39);
+
+        /* Header/text-xl/CN-Medium */
+        font-family: PingFang SC;
+        font-size: 20px;
+        font-style: normal;
+        font-weight: 550;
+        line-height: 28px; /* 140% */
+        margin-bottom: 20px;
       }
     }
   }

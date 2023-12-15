@@ -1,47 +1,62 @@
 <template>
   <div id="scriptList">
-    <!-- 树 -->
-    <zTreeVue ref="zTreeVue"  @child-event="handleChildEvent" @reData="reData" :treesOptions="treesOptions" />
-    <!-- <button>新增</button> -->
-    <div class="table_list">
-      <!-- 筛选 -->
-      <div class="search">
-        <div class="search-input">
-          <el-input style="width: 200px;"
-            :placeholder="$t(`overview['搜索用户名称']`)"
-            prefix-icon="el-icon-search"
-            clearable
-            size="small"
-            v-model="search.name">
-          </el-input>
+     <!-- 头部 -->
+     <div class="header">
+      <div class="title">
+        <div class="Grey-Background-box">
+          <img src="/icon/default/算法首页小图标.svg" style="width: 40px;height: 40px;" alt="">
         </div>
-        <div class="search-input">
-          <el-input style="width: 200px;"
-            :placeholder=" $t(`overview['搜索公司名称']`)"
-            prefix-icon="el-icon-search"
-            clearable
-            size="small"
-            v-model="search.tenant">
-          </el-input>
-          <div class="vertical"></div>
-        </div>
-        <div class="search-input">
-          <el-select v-model="search.groups" @clear="clearUserGroup" clearable filterable size="small" :placeholder="$t(`overview['搜索用户组']`)" @change="handleSelectChange">
-            <el-option
-              v-for="item in treesOptions"
-              :key="item.id"
-              :label="item.name"
-              :value="item.id">
-            </el-option>
-          </el-select>
-        </div>
-        <div class="search-input">
-          <div class="reSearch" @click="reSearch">
-            {{ $t(`common['重置']`) }}
+        <span>{{ $t(`labelMenu['人员配置']`) }}</span>
+      </div>
+      <div class="btn-add">
+        <!-- <el-button @click="contactDialog('add')" type="primary" icon="el-icon-plus">{{ $t(`script['新增算法']`) }}</el-button> -->
+        <!-- <el-button type="info" icon="el-icon-plus" @click="clickAdd">新增算法</el-button> -->
+      </div>
+    </div>
+    <div style="display: flex;height: 90%;">
+      <!-- 树 -->
+      <zTreeVue ref="zTreeVue"  @child-event="handleChildEvent" @reData="reData" :treesOptions="treesOptions" />
+      <!-- <button>新增</button> -->
+      <div class="table_list">
+        <!-- 筛选 -->
+        <div class="search">
+          <div class="search-input">
+            <el-input style="width: 200px;"
+              :placeholder="$t(`overview['搜索用户名称']`)"
+              prefix-icon="el-icon-search"
+              clearable
+              size="small"
+              v-model="search.name">
+            </el-input>
+          </div>
+          <div class="search-input">
+            <el-input style="width: 200px;"
+              :placeholder=" $t(`overview['搜索公司名称']`)"
+              prefix-icon="el-icon-search"
+              clearable
+              size="small"
+              v-model="search.tenant">
+            </el-input>
+            <div class="vertical"></div>
+          </div>
+          <div class="search-input">
+            <el-select v-model="search.groups" @clear="clearUserGroup" clearable filterable size="small" :placeholder="$t(`overview['搜索用户组']`)" @change="handleSelectChange">
+              <el-option
+                v-for="item in treesOptions"
+                :key="item.id"
+                :label="item.name"
+                :value="item.id">
+              </el-option>
+            </el-select>
+          </div>
+          <div class="search-input">
+            <div class="reSearch" @click="reSearch">
+              {{ $t(`common['重置']`) }}
+            </div>
           </div>
         </div>
+        <usersTable ref="usersTable" :iconsall="iconsall" @getGroups="getGroups"  :search="search" @contactDialog="addScript"/>
       </div>
-      <usersTable ref="usersTable" :iconsall="iconsall" @getGroups="getGroups"  :search="search" @contactDialog="addScript"/>
     </div>
   </div>
 </template>
@@ -101,7 +116,6 @@ export default {
   },
   watch:{
     dataFromZTREE(newValue, oldValue) {
-
       this.search.groups = newValue.id||''
     }
   },
@@ -130,7 +144,6 @@ export default {
     reData(){
       this.$refs.usersTable.getList();
 
-      console.log("this.$emit('reData')list");
       this.search.groups = ''
 
       this.getgroups1()
@@ -207,6 +220,45 @@ export default {
   overflow: auto;
   padding: 0 24px;
   display: flex;
+  flex-direction: column;
+
+  // 头部
+  .header{
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+    .btn-add{
+      .el-button--primary{
+        background: #FF7900;
+        border-color: #FF7900;
+        border-radius: 8px;
+      }
+    }
+    .title{
+      display: flex;
+      align-items: center;
+      .Grey-Background-box{
+        width: 40px;
+        height: 40px;
+        background: #F3F4F7;
+        border-radius: 8px;
+      }
+      span{
+        /* Header/text-3xl/I-EL-Medium */
+        font-family: 'Poppins';
+        font-style: normal;
+        font-weight: 600;
+        font-size: 28px;
+        line-height: 40px;
+        /* identical to box height, or 143% */
+        /* 01 Netural/N700 */
+        color: #2D2F39;
+        margin-left: 12px;
+      }
+    }
+  }
   
   .tags{
     margin-left: 8px;

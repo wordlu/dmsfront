@@ -19,14 +19,16 @@
         
         <lang-select class="right-menu-item hover-effect" style="margin-left: 10px;margin-top: 3px;"/>
       </div>
-      
     </div>
-    <div class="breadcrumb">
+    <div class="breadcrumb" v-if="window.server.project !== 'label'">
       <Breadcrumb id="breadcrumb-container" class="breadcrumb-container" v-show="activeRouter !== '/project/projectlist'"/>
     </div>
     <div id="main">
       <navMenu :activeRouter="activeRouter" v-if="navMenutype == 'navMenu'"></navMenu>
       <div :id="navMenutype == 'navMenu'?'containerMenu':'container'">
+        <div class="breadcrumb" v-if="window.server.project == 'label'">
+          <Breadcrumb id="breadcrumb-container" class="breadcrumb-container" v-show="activeRouter !== '/project/projectlist'"/>
+        </div>
         <section id="Appmicro"></section>
         <router-view />
       </div>
@@ -61,6 +63,7 @@ export default {
         this.navMenutype = 'Dropdown'
       }
       this.activeRouter = to.path
+      
     }
   },
   created(){
@@ -69,6 +72,7 @@ export default {
     }else{
       this.navMenutype = 'Dropdown'
     }
+    console.log(this.$route,'this.$route')
     this.activeRouter = this.$route.path;
     this.account = Cookies.get('account');
   },

@@ -1,7 +1,7 @@
 <template>
   <div id="scriptList">
     <div class="header-area">
-      <el-steps :active="active" finish-status="wait" process-status="finish" class="step-area">
+      <!-- <el-steps :active="active" finish-status="wait" process-status="finish" class="step-area">
         <el-step 
           v-for="(item, index) in steplist"
           :key="item.id"
@@ -11,7 +11,24 @@
           @mouseover.native="handleMouseOver(index,item)"
           @click.native="next(index, item)">
         </el-step>
-      </el-steps>
+      </el-steps> -->
+
+      <div class="ld-steps">
+        <div v-for="(item, index) in steplist" :key="item.id" :class="active == index?'step-item-active':'step-item'"
+          @click="next(index, item)"
+          @mouseover="handleMouseOver(index,item)">
+          <el-tooltip :content="currentHoverStepId === item.id ? stepDescription : ''" placement="bottom" effect="light">
+            <span class="step-item-span">
+              <div class="step-item-index">
+                {{ index + 1 }}
+              </div>
+              {{ item.name }}
+              </span>
+          </el-tooltip>
+          
+          <div class="line" v-if="steplist.length > 1 && index !== steplist.length-1"></div>
+        </div>
+      </div>
     </div>
     <iframe
       ref="iframe"
@@ -179,6 +196,81 @@ export default {
   padding: 0 24px;
   // display: flex;
   padding: 20px;
+  .ld-steps{
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    .line{
+      width: 80px;
+      height: 2px;
+      flex-shrink: 0;
+      border-radius: 99px;
+      background: var(--01-netural-n-040, #1b1c1d);
+      position: absolute;
+      right: -90px;
+    }
+
+    .step-item{
+      display: inline-flex;
+      padding: 12px 24px;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+
+      border-radius: 8px;
+      background: var(--01-netural-n-020, #F9F9FB);
+      position: relative;
+
+      margin-left: 100px;
+      cursor: pointer;
+      color: #5A5E72;
+
+      .step-item-index{
+        width: 24px;
+        height: 24px;
+        background: #5A5E72;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #F9F9FB;
+        font-weight: 500;
+        margin-right: 8px;
+      }
+    }
+
+    .step-item-span{
+      display: flex;
+      align-items: center;
+    }
+
+    .step-item-active{
+      display: inline-flex;
+      padding: 12px 24px;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+
+      border-radius: 8px;
+      background: var(--02-brand-p-50, #FFF1E5);
+      position: relative;
+      margin-left: 100px;
+      cursor: pointer;
+      color: #FF7900;
+      .step-item-index{
+        width: 24px;
+        height: 24px;
+        background: #FF7900;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #F9F9FB;
+        font-weight: 500;
+        margin-right: 8px;
+      }
+    }
+  }
 
   .btn-area {
     display: flex;
@@ -189,6 +281,7 @@ export default {
   .header-area {
     width: 100%;
     display: flex;
+    flex-direction: column;
     align-items: center;
 
     .step-area {

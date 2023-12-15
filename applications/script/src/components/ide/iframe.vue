@@ -10,6 +10,7 @@
       <div class="top-bar-bth">
         <el-button type="danger" @click="exitIde" size="mini">exit</el-button>
         <el-button type="success" @click="getCode" size="mini">save</el-button>
+        <el-button type="warning" icon="el-icon-refresh" @click="getAlgo()" circle></el-button>
         <el-button type="warning" :disabled="open" @click="createCode" size="mini">open vscode</el-button>
       </div>
     </div>

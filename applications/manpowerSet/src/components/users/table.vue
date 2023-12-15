@@ -301,9 +301,7 @@ export default {
       this.params.offset = this.params.limit * (val - 1)
       this.getList()
     },
-    handleClick(){
-      
-    },
+    handleClick(){},
     byteToTB(e){
         let byte = e
         if(byte > 0){
@@ -345,7 +343,10 @@ export default {
         this.editDataGroups = [...JSON.parse(JSON.stringify(row.relationships.groups?.data?row.relationships.groups?.data:[])).map(item => item.id)]
         this.editDataGroupsUserId = row.id
       }else if(command == 'del'){
-        this.$confirm(this.$t(`overview['此操作将会永久删除用户信息，是否删除？']`))
+        this.$confirm(this.$t(`overview['此操作将会永久删除用户信息，是否删除？']`),this.$t(`common['系统提示']`), {
+            confirmButtonText: this.$t(`common['确认']`),
+            cancelButtonText: this.$t(`common['取消']`)
+        })
         .then(_ => {
           deleteUser(row.id).then(res=>{
               this.getList()
@@ -377,7 +378,6 @@ export default {
       background-color: rgba($color: #FF7900, $alpha: .1);
     }
   }
-  
   .el-dialog__title{
     font-family: 'PingFang SC';
     font-style: normal;
@@ -403,7 +403,7 @@ export default {
   }
   .addUser{
     position: absolute;
-    top:-45px;
+    top:-130px;
     right: 10px;
   }
   .el-table__header-wrapper{

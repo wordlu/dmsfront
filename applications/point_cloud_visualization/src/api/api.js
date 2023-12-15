@@ -20,6 +20,7 @@ export function Post(model,params){
   return request({
     url:model,
     method:'POST',
+    timeout:3600000,
     data:params
   })
 }

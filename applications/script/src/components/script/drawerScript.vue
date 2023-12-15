@@ -1,7 +1,7 @@
 <template>
   <div id="addScript">
     <el-drawer
-    :title="DrawerScriptProps.type == 'add'?$t(`script['新增算法']`):$t(`script['编辑算法']`)"
+    :title="DrawerScriptProps.type == 'add'?$t(`script['新增算法']`):$t(`script['算法编辑']`)"
     :visible.sync="DrawerScriptProps.dialogVisible"
     direction="rtl"
     size="600px"
@@ -92,7 +92,7 @@
           </el-form-item>
         </el-form>
         <span class="drawer-footer">
-          <el-button size="mini" @click="DrawerScriptProps.dialogVisible = false">{{ $t(`script['取消']`) }}</el-button>
+          <el-button size="mini" @click="DrawerScriptProps.dialogVisible = false">{{ $t(`common['取消']`) }}</el-button>
           <el-button size="mini" type="primary" @click="submitForm('ruleForm')">{{ DrawerScriptProps.type == 'add'?$t(`common['创建']`):$t(`common['编辑']`)}}{{ $t(`script['算法']`) }} </el-button>
         </span>
       </div>
@@ -274,16 +274,7 @@ export default {
       this.ruleForm.parameter.splice(index, 1);
     },
     handleClose(done) {
-      this.$confirm(this.$t(`common['确认关闭']`)+'？',i18n.global.t(`common['系统提示']`), {
-            confirmButtonText: i18n.global.t(`common['确定']`),
-            cancelButtonText: i18n.global.t(`common['取消']`),
-            type: 'warning'
-        })
-        .then(_ => {
-          done();
-          this.DrawerScriptProps.dialogVisible = false
-        })
-        .catch(_ => {});
+      this.$emit('closeDrawerScript')
     },
     submitForm(formName) {
       this.$refs[formName].validate((valid) => {

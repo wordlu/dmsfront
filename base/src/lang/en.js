@@ -41,6 +41,7 @@ export default {
   },
   route: {
     roleDetail: "role Info",
+    projectlist:'dashboard',
   },
   TableListName: {
     type: "Type",

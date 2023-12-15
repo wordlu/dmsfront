@@ -6,6 +6,7 @@ export default {
     averageVelocity:'平均速度(km/h)'
   },
   route: {
+    projectlist:'ホームページ',
     dashboard: 'ホームページ',
     roleCreation:'職能権限',
     datamap:'データマップ',
