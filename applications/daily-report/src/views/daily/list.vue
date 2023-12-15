@@ -17,7 +17,7 @@
       <searchFrom  ref="childRef" @setSearchInfo="getSearchInfo" @openEditerDaily="openEditerDaily" :listType="{ name: 'dailyList' }" :not_writeList="not_write"/>
     </el-card>
     <el-card class="box-card" style="height:72.5vh;display: flex;" shadow="never">
-      <dailyListVue :projectReviewers="projectReviewers" :searchInfo="searchInfo" :reList="reList" :listType="{ name: 'dailyList' }" @openEditerDaily="openEditerDaily"  @openReViewDaily="openReViewDaily"/>
+      <dailyListVue :searchInfo="searchInfo" :reList="reList" :listType="{ name: 'dailyList' }" @openEditerDaily="openEditerDaily"  @openReViewDaily="openReViewDaily"/>
       <editerDailyVue :projectReviewers="projectReviewers" :editerDailyProps="editerDailyProps" @closeEditer="closeEditer"  @writeUprefresh="writeUprefresh" v-if="editerDailyProps.dialogVisible" />
       <reViewDaily :reViewDailyProps="reViewDailyProps" v-if="reViewDailyProps.dialogVisible"/>
     </el-card>
@@ -30,7 +30,7 @@ import searchFromButton from '@/components/daily/searchFromButton.vue';
 import dailyListVue from '@/components/daily/dailyShowList.vue';
 import editerDailyVue from '@/components/daily/editerDaily.vue';
 import reViewDaily from '@/components/daily/reViewDaily.vue';
-import { func_report_unwrite, func_reviewers_v2, func_review_projects } from '@/api/dailyReport';
+import { func_report_unwrite, func_reviewers_v2 } from '@/api/dailyReport';
 
 export default {
   components:{ searchFrom , dailyListVue , editerDailyVue , reViewDaily, searchFromButton },
@@ -55,7 +55,6 @@ export default {
   },
   mounted(){
     this.getFunc_reviewers_v2()
-    this.getFunc_review_projects()
     const account = this.getCookie("account");
     this.getFunc_report_unwrite(account)
   },
@@ -100,14 +99,6 @@ export default {
         console.log("func_reviewers_v2")
         this.projectReviewers = res.data.map(it => it.attributes)
         this.reList++
-      }).catch(err=>{
-      })
-    },
-    getFunc_review_projects() {
-      func_review_projects({}).then(res=>{
-        console.log("func_review_projects", res)
-        // this.projectReviewers = res.data.map(it => it.attributes)
-        // this.reList++
       }).catch(err=>{
       })
     },

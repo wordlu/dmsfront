@@ -10,11 +10,11 @@
             批量审核通过
           </el-button>
           <!-- <el-switch :disabled="$store.getters.func_reviewers_info.user_department.department =='rdvp'" style="vertical-align: middle;position: relative;top: 4px;left: 4px;" -->
-          <el-switch v-if="false"  style="vertical-align: middle;position: relative;top: 4px;left: 4px;"
+          <!-- <el-switch v-if="false"  style="vertical-align: middle;position: relative;top: 4px;left: 4px;"
             @change="showAllHandle"
             v-model="showAll"
             active-text="与我有关">
-          </el-switch>
+          </el-switch> -->
         </span>
       </div>
       <searchFrom @setSearchInfo="getSearchInfo"  :searchInfo="searchInfo" :func_report_bulk_review="func_report_bulk_review"  :listType="{name:'dailyReview'}" />
@@ -44,12 +44,14 @@ export default {
       }
     }
   },
+  mounted(){
+  },
   methods:{
-    showAllHandle(val){
-      const childInstance = this.$refs.dailyListVue;
+    // showAllHandle(val){
+    //   const childInstance = this.$refs.dailyListVue;
 
-      childInstance.showAboutMe(val)
-    },
+    //   childInstance.showAboutMe(val)
+    // },
     // 批量审核
     func_report_bulk_review(){
       // alert(2)

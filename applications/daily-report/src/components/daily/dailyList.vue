@@ -107,7 +107,7 @@
           width="120">
           <template slot-scope="scope">
             <div  class="reviewer_account">
-              <el-tag v-if="scope.row.reviewer_account" style="margin-bottom: 2px;" type="warning">{{ scope.row.reviewer_account }}</el-tag>
+              <el-tag v-if="scope.row.reviewer" style="margin-bottom: 2px;" type="warning">{{ scope.row.reviewer }}</el-tag>
               <span v-else></span>
             </div>
           </template>
@@ -257,9 +257,9 @@ import { func_report_bulk_review } from '@/api/dailyReport'
 
 export default {
   props:{
-    listType:Object,
-    reList:Number,
-    searchInfo:Object
+    listType: Object,
+    reList: Number,
+    searchInfo: Object,
   },
   data() {
     return {
@@ -574,12 +574,13 @@ export default {
       })
       //
     },
-    showAboutMe(val){
-      this.aboutMe = val
-      // alert(val)
-      //此处调用列表数据----------
-      this.getList(this.searchInfo)
-    },
+    // showAboutMe(val){
+    //   console.log("showAboutMe")
+    //   this.aboutMe = val
+    //   // alert(val)
+    //   //此处调用列表数据----------
+    //   this.getList(this.searchInfo)
+    // },
     rowClassName({ row, rowIndex }) {
       // 在此处根据条件来判断是否需要显示多选框，返回对应的类名
       // 示例：根据 row 的某个属性来判断是否显示多选框
@@ -1006,13 +1007,10 @@ export default {
       this.$emit('openEditerDaily',true,type,row)
     },
     handleSizeChange(val) {
-      console.log(val);
       this.options.limit = val
       this.getList(this.searchInfo)
     },
     handleCurrentChange(val) {
-
-      console.log(val);
       this.options.offset = (val - 1) * this.options.limit;
       this.getList(this.searchInfo)
     },
@@ -1082,63 +1080,10 @@ export default {
           list[i].hasChildren = true;
           let relationships = list[i].relationships.tasks.data;
           list[i].children = this.setChildren(relationships,res.included);
-          // if (this.func_reviewers_info.user_department.department =="rdvp") {
-
-          // }else if(this.aboutMe){
-          //   list[i].children = list[i].children.filter(item => self.filterReviewer(item.projectkey) == self.func_reviewers_info.user_department.self_account);
-          // }
-          // 主要用来拼接每个任务的审核人员
-            // 过滤开关
-          // this.aboutMe = false
-          if(this.aboutMe){
-            var task_children = []
-            for (let j=0;j < list[i].children.length;j++){
-              if (list[i].account == self.filterReviewer(list[i].children[j].projectkey)) {
-                // 项目经理写自己项目，于我相关展示上一级部门经理
-                for (var r_k in this.func_reviewers_info.departments){
-                  if (self.func_reviewers_info.departments[r_k].members.indexOf(list[i].account)>=0
-                    && self.func_reviewers_info.user_department.self_account == self.func_reviewers_info.departments[r_k].leader){
-                      list[i].children[j].reviewer_account = self.func_reviewers_info.user_department.self_account
-                      task_children.push(list[i].children[j])
-                  }
-                }
-              }else if(self.func_reviewers_info.roles.department_manager.indexOf(list[i].account)>=0){
-                list[i].children[j].reviewer_account = self.func_reviewers_info.user_department.self_account
-                task_children.push(list[i].children[j])
-              }else if(self.filterReviewer(list[i].children[j].projectkey) == self.func_reviewers_info.user_department.self_account){
-                list[i].children[j].reviewer_account = self.func_reviewers_info.user_department.self_account
-                task_children.push(list[i].children[j])
-              }
-            }
-            list[i].children = task_children;
-            // list[i].children = list[i].children.filter(item => self.filterReviewer(item.projectkey) == self.func_reviewers_info.user_department.self_account);
-          }else{
-            // console.log(list[i])
-            for (let j=0;j < list[i].children.length;j++){
-              if (list[i].account == self.filterReviewer(list[i].children[j].projectkey)) {
-                // 项目经理写自己项目，于我相关展示上一级部门经理
-                for (var r_k in this.func_reviewers_info.departments){
-                  if (self.func_reviewers_info.departments[r_k].members.indexOf(list[i].account)>=0
-                    && self.func_reviewers_info.user_department.self_account == self.func_reviewers_info.departments[r_k].leader){
-                    list[i].children[j].reviewer_account = self.func_reviewers_info.user_department.self_account
-                  }
-                }
-              }else if(self.func_reviewers_info.roles.department_manager.indexOf(list[i].account)>=0){
-                list[i].children[j].reviewer_account = self.func_reviewers_info.user_department.self_account
-                // task_children.push(list[i].children[j])
-              }else if(self.filterReviewer(list[i].children[j].projectkey) == self.func_reviewers_info.user_department.self_account){
-                list[i].children[j].reviewer_account = self.func_reviewers_info.user_department.self_account
-                // task_children.push(list[i].children[j])
-              }
-              else{
-                list[i].children[j].reviewer_account = self.filterReviewer(list[i].children[j].projectkey)
-              }
-            }
-          }
         }
-        // self.tableData = list;
         self.tableTreeData = list
-        const arr = self.fn(list)
+        const taskList = self.fn(list)
+        const arr = taskList.filter(it => it.reviewer === Cookies.get('account'))
         self.tableData = arr
         self.fiftertableData = arr
         console.log(this.fiftertableData,'fiftertableData');
