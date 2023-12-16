@@ -72,7 +72,7 @@
           style="width: 100%;"
           class="no-border-table"
           tooltip-effect="dark"
-          :header-cell-style="{ color:'#000000', 'line-hight':'23px', 'text-align': 'center','background': 'rgba(240, 241, 245, 1)'}"
+          :header-cell-style="{ color:'#000000', 'line-hight':'23px', 'text-align': 'left','background': 'rgba(240, 241, 245, 1)'}"
           :header-cell-class-name="headerCellClassName"
           :cell-class-name="cellClassName"
 
