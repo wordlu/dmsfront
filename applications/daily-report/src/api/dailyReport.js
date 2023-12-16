@@ -1,5 +1,15 @@
 import request from '@/utils/request'
 
+// 图表请求
+export function func_report_statistics_charts(data) {
+  let url = '/api/func-report-statistics-charts'
+  return request({
+    url: url,
+    method:'POST',
+    data
+  })
+}
+
 export function getJiraTasks(){
   return request({
     url: `/api/func_pull_jira/`,

@@ -1,6 +1,6 @@
 {
   "name": "dailyReport",
-  "version": "2023.1215.1702631347961",
+  "version": "2023.1216.1702712170626",
   "description": "A magical vue admin. An out-of-box UI solution for enterprise applications. Newest development stack of vue. Lots of awesome features",
   "author": " <xin.he@liangdao.ai>",
   "license": "MIT",
@@ -112,7 +112,7 @@
     "chalk": "2.4.2",
     "chokidar": "2.1.5",
     "connect": "3.6.6",
-    "d3": "^7.8.4",
+    "d3": "^7.8.5",
     "eslint": "5.15.3",
     "eslint-plugin-vue": "5.2.2",
     "html-webpack-plugin": "3.2.0",

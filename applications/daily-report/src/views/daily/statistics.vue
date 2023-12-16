@@ -3,13 +3,8 @@
     <el-card class="box-card" style="margin-bottom:5px" shadow="never">
       <div slot="header" class="date-picker clearfix-card">
         <div class="statistics-title left-area">
-          <!-- <span class="icon-title">
-            <i class="el-icon-s-data"></i>
-          </span> -->
           <span class="title">日报统计</span>
         </div>
-
-        <!-- <div class="shu"></div> -->
         <div class="form-area">
           <label class="label-title" v-if="tabPositionPage == 'projectlead'">
             项目选择
@@ -57,12 +52,12 @@
           <label class="label-title" v-if="tabPositionPage == 'department_leader'">
             部门选择
           </label>
-          <el-select v-model="project" size="mini" v-if="tabPositionPage == 'department_leader'" filterable placeholder="请选择部门">
+          <el-select v-model="departmentVal" size="mini" v-if="tabPositionPage == 'department_leader'" filterable placeholder="请选择部门">
             <el-option
               v-for="item in projects"
-              :key="item"
-              :label="item"
-              :value="item">
+              :key="item.id"
+              :label="item.name"
+              :value="item.id">
             </el-option>
           </el-select>
 
@@ -118,7 +113,7 @@
       </el-tab-pane>
       <el-tab-pane name="department_leader" v-if="isDepartment_leader">
         <span slot="label"><i class="el-icon-help"></i> 部门统计</span>
-        <department :search="search" :activeProject="project" :projectKey="projectKey" :tabPosition="tabPosition" @setProjects="getProjects" v-if="tabPositionPage == 'department_leader'"/>
+        <department :search="search" :departmentVal="departmentVal" :activeProject="project" :projectKey="projectKey" :tabPosition="tabPosition" @setProjects="getProjects" v-if="tabPositionPage == 'department_leader'"/>
       </el-tab-pane>
       <!-- <el-tab-pane label="研发中心" name="rdvp" v-if="rdvp">
         <RDCenterVue :search="search" :activeProject="project" :projectKey="projectKey" @setProjects="getProjects" v-if="tabPositionPage == 'rdvp'"/>
@@ -136,8 +131,8 @@ import personalVue from '@/components/dailyStatistics/personal.vue'
 // import RDCenterVue from '@/components/dailyStatistics/RDCenter.vue';
 import downDataVue from '@/components/daily/downData.vue'
 
-import projectVue from '@/components/dailyStatisticsNew/project'
-import department from '@/components/dailyStatisticsNew/department';
+import projectVue from '@/components/dailyStatisticsD3/project'
+import department from '@/components/dailyStatisticsD3/department';
 import RDCenterVue from '@/components/dailyStatisticsNew/RDCenter'
 
 import Cookies from 'js-cookie'
@@ -147,7 +142,7 @@ export default {
     projectVue,
     department,
     RDCenterVue,
-    downDataVue
+    downDataVue,
   },
   data(){
     return{
@@ -199,7 +194,8 @@ export default {
       projectOptions:{
         level:1
       },
-      activeProject:''
+      activeProject:'',
+      departmentVal: ''
     }
   },
   watch:{
@@ -268,8 +264,8 @@ export default {
       this.search.end_date = [val[1]]
     },
     getProjects(e){
-
       if(this.tabPositionPage == 'projectlead'){
+        // 项目
         let arr = this.func_reviewers_info.projects.filter(item => item.level == 1 && item.name!=='研发中心数据管理事务项目')
 
         this.projects = arr
@@ -277,8 +273,10 @@ export default {
         this.projectKey = this.projects[0].projectkey
         this.project = this.projects[0].name
       }else{
+        // 部门
         this.projects = e
-        this.project = this.projects[0]
+        this.project = this.projects[0]['id']
+        this.departmentVal = this.project
       }
     },
     defaultDate(day){
@@ -344,6 +342,10 @@ export default {
   height: calc(100vh - 85px);
   font-size: 14px;
   background-color: #fff;
+
+  .el-card__body {
+    padding: 6px;
+  }
 
   .el-tabs--border-card {
     border: none;

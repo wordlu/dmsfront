@@ -1,31 +1,38 @@
 <template>
-  <div id="department"
+  <div id="project-chart"
     v-loading="loading"
     element-loading-text="拼命加载中"
     element-loading-spinner="el-icon-loading">
-    <div v-if="showWorkType" style="display: flex;">
-      <pieChart chartId="dep-pie" :pieData="pieData" :legend="legend" :activeProject="activeProject" :projectKey="projectKey" :title="'各项目投入工作量 (人/天)'" v-if="showWorkType" />
-      <pieChart chartId="date-pie" :pieData="Workinghours.pieData" :legend="Workinghours.legend" :projectKey="projectKey" :activeProject="activeProject" :title="'正常-加班工时对比 (人/天) 负荷率 ' + ((Workinghours.pieData[0])?((Workinghours.pieData[0]+Workinghours.pieData[1]) / Workinghours.pieData[0]).toFixed(2):(''))" v-if="showWorkType" />
-      <el-card class="box-card" >
+    <div class="chart-area">
+      <div class="chart-item mr">
+        <insightpage  :allData="allData1" />
+      </div>
+      <div class="chart-item mr">
+        <insightpage  :allData="allData2" />
+      </div>
+      <div class="chart-item" >
         <div class="table">
-          <div style="color: red;font-size: 18px;">
+          <h2 class="title">
             工时排名 (人/时)
-          </div>
+          </h2>
           <el-table
             :data="labelData"
-            stripe
+            size="mini"
             :cell-style="rowStyle"
             height="300"
             style="width: 100%">
             <el-table-column
               prop="account"
               label="姓名"
-              width="100">
+              width="140">
+              <template #default="scope">
+                  {{scope.$index+1}}.{{ scope.row.account }}
+              </template>
             </el-table-column>
             <el-table-column
               prop="sumnortime"
               label="正常工时"
-              width="100">
+              width="80">
               <template #default="scope">
                 <div>
                   {{ formatCurrency(scope.row.sumnortime) }}
@@ -35,43 +42,54 @@
             <el-table-column
               prop="sumovertime"
               label="加班工时"
-              width="100">
+              width="80">
               <template #default="scope">
-                <div>
-                  {{ formatCurrency(scope.row.sumovertime) }}
-                </div>
-              </template>
+                  <div>
+                    {{ formatCurrency(scope.row.sumovertime) }}
+                  </div>
+                </template>
             </el-table-column>
             <el-table-column
               label="合计"
-              width="100">
+              width="80">
               <template slot-scope="scope">
-                {{ formatCurrency(scope.row.sumnortime,scope.row.sumovertime) }}
-              </template>
+                  {{ formatCurrency(scope.row.sumnortime,scope.row.sumovertime) }}
+                </template>
             </el-table-column>
           </el-table>
         </div>
-      </el-card>
+      </div>
     </div>
     <div>
-      <workloadbar :updated="updated" :statisticsData="linedatas" :type="'project'" :activeProject="activeProject" :title="'项目投入明细 (总时长)'" v-if="showWorkType2"/>
+      <div class="chart-item mt" ref="chartItemAll">
+        <insightpage  :allData="allData4" />
+      </div>
     </div>
   </div>
 </template>
 
 <script>
-import { func_report_statistics , func_report_compute } from '@/api/dailyReport'
-import pieChart from '../chart/pieChart.vue';
 import workloadbar from '../chart/workloadbar.vue';
+import insightpage from '@/components/d3BaseChartFilter/insightpage.vue'
+import { func_report_statistics_charts, } from '@/api/dailyReport'
+import { departmentParams } from '../requiredParams'
 
 export default {
   components:{
-    pieChart , workloadbar
+    insightpage,
+    // pieChart , 
+    workloadbar, 
   },
   props:{
     search:Object,
     activeProject:String,
-    tabPosition:String
+    projectKey:String,
+    departmentVal: String
+  },
+  computed: {
+    func_reviewers_info() {
+      return this.$store.getters.func_reviewers_info
+    }
   },
   data(){
     return{
@@ -79,166 +97,216 @@ export default {
       statisticsData:[],
       showWorkType:false,
       showWorkType2:false,
-      pieData:[],
       projects:[],
       datas:[],
-      legendArr:[],
+      linedatas:[],
+      pieData:[],
       legend:[],
       Workinghours:{
         pieData:[],
         legend:[],
       },
       labelData:[],
-      updated:0
+      updated:0,
+      allData1: {
+        "data": [],
+        "activeContent": {
+            "policyName": "arcPie",
+            "index": 1,
+            "x": "",
+            "y": ""
+        },
+        "initHeight": 280,
+        "initWidth": 400,
+        "initTitle": "各项目投入工作量 (人/天)",
+        "needTitle": true
+      },
+      allData2: {
+        "data": [],
+        "activeContent": {
+            "policyName": "arcPie",
+            "index": 12,
+            "x": "",
+            "y": ""
+        },
+        "initHeight": 280,
+        "initWidth": 400,
+        "initTitle": "",
+        "needTitle": true
+      },
+      allData4: {
+        "data": [],
+        "activeContent": {
+            "policyName": "stack",
+            "index": 3,
+            "x": "",
+            "y": ""
+        },
+        "initHeight": 280,
+        "initWidth": 1000,
+        "initTitle": "项目投入明细（总时长）",
+        "needTitle": true
+      },
+      currentDeaprtment: ''
     }
   },
   watch:{
     search: {
       handler: function (val) {
-        this.getStatisicsInfo(true)
+        console.log("111")
+        this.getStatisicsInfo()
       },
       deep: true
     },
-    activeProject(newV){
-      for(let i=0;i<this.statisticsData.length;i++){
-        for(let key in this.statisticsData[i]){
-          if(key == newV){
-            this.linedatas = this.statisticsData[i][key]
-          }
-        }
-      }
-
-      let options = {
-        department:newV,
-        stat_type:this.search.stat_type,
-        start_date:this.search.start_date,
-        end_date:this.search.end_date
-      }
-
-      func_report_compute(options).then(res=>{
-        this.datas = res.data
-        this.pieData = []
-        this.legend = []
-        this.Workinghours.pieData = []
-        this.Workinghours.legend = []
-        for(let key in this.datas.group_alltime){
-          this.pieData.push(this.datas.group_alltime[key])
-          this.legend.push({
-            lable:key
-          })
-        }
-        let labels = []
-        for(let key in this.datas.account_bar){
-          labels.push({
-            account:key,
-            sumnortime:this.datas.account_bar[key][0],
-            sumovertime:this.datas.account_bar[key][1]
-          })
-        }
-
-        this.labelData = labels.sort(function(a, b){
-          return (b.sumovertime+b.sumnortime) - (a.sumovertime+a.sumnortime)
-          // return b.sumovertime - a.sumovertime
-        });
-
-        this.Workinghours.pieData = [this.datas.normaltime,this.datas.overtime]
-        this.Workinghours.legend = [
-          {
-            lable:"正常工时"
-          },{
-            lable:"加班工时"
-          },
-        ]
-
-        this.showWorkType = true
-      })
-      this.updated ++
-      this.loading = false;
+    departmentVal(newV){
+      this.loading = true
+      this.getStatisicsInfo()
+    },
+    projectKey(newV){
+      this.loading = true
+      this.search.projectkey = newV
+      this.getStatisicsInfo()
     }
   },
-  created(){
+  async created(){
+    await this.getDepartments()
     this.getStatisicsInfo()
   },
+  async mounted() {
+    this.chartItemWidth = this.$refs.chartItemAll.offsetWidth - 24 * 4
+    this.allData1.initWidth = this.chartItemWidth / 3
+    this.allData2.initWidth = this.chartItemWidth / 3
+    this.allData4.initWidth = this.chartItemWidth
+  },
   methods:{
+    getDepartments() {
+      const arr = []
+      for (let key in this.func_reviewers_info.departments) {
+         arr.push({
+          id: this.func_reviewers_info.departments[key]['id'],
+          name: key,
+         })
+      }
+      this.$emit('setProjects', arr)
+    },
     // 格式化两位小数
     formatCurrency(...values) {
       const sum = values.reduce((acc, value) => acc + (+value || 0), 0);
       return sum.toFixed(2);
-      // return amount.toFixed(2);
     },
     rowStyle({row, column, rowIndex, columnIndex}){
-      if(rowIndex == 0){
-        return 'background:#F56C6C'
-      }else if(rowIndex == 1){
-        return 'background:#E6A23C'
-      }else if(rowIndex == 2){
-        return 'background:#409EFF'
+      if (column.label === '正常工时') {
+        return 'color: #50BBAE;border: none'
+      } else if (column.label === '加班工时') {
+        return 'color: #EB4747;border: none'
+      } else {
+        return 'color: #2D2F39;border: none;font-size: 12px;'
       }
     },
-    setLegendArr(arr){
-      this.legendArr = arr;
+    setValuesForParams(data) {
+      return  data.replace('&startDateValue', this.search.start_date).replace('&endDateValue', this.search.end_date).replace('&departmentidValue', this.departmentVal)
     },
-    async getStatisicsInfo(update){
-      await func_report_statistics(this.search).then(res=>{
-        this.statisticsData = res.data
-        this.projects = []
-
-        for(let i=0;i<this.statisticsData.length;i++){
-          for(let key in this.statisticsData[i]){
-            this.projects.push(key)
-          }
-        }
-        this.$emit('setProjects',this.projects)
-        if(!this.activeProject){
-
-        }else{
-          for(let i=0;i<this.statisticsData.length;i++){
-            for(let key in this.statisticsData[i]){
-              if(key == this.activeProject){
-                this.linedatas = this.statisticsData[i][key]
-              }
-            }
-          }
-        }
-        this.showWorkType2 = true
+    async getStatisicsInfo(){
+      this.search.projectkey = this.projectKey
+      
+      // 各部门投入工作量 (人/天)
+      const allData1ParamsString = JSON.stringify(departmentParams.allData1Params)
+      const allData1ParamsData = this.setValuesForParams(allData1ParamsString)
+      console.log(22222)
+      console.log(this.departmentVal)
+      func_report_statistics_charts(JSON.parse(allData1ParamsData)).then(res=>{
+        this.allData1.activeContent.x = "name"
+        this.allData1.activeContent.y = "sumtime"
+        this.allData1.data = res.data
       })
-    }
+
+      // 正常-加班工时对比 (人/天) 
+      const allData2ParamsString = JSON.stringify(departmentParams.allData2Params)
+      const allData2ParamsData = this.setValuesForParams(allData2ParamsString)
+      func_report_statistics_charts(JSON.parse(allData2ParamsData)).then(res=>{
+        this.allData2.activeContent.x = "x"
+        this.allData2.activeContent.y = "y"
+        const load_rate = res.data[0] ? res.data[0]['load_rate'].toFixed(2) : 0
+        this.allData2.initTitle = `正常-加班工时对比 (人/天)  负荷率${load_rate}`
+        const data = res.data.map(it => {
+          const arr = [
+            {
+              x: '正常工时',
+              y: it.sumnortime
+            },
+            {
+              x: '加班工时',
+              y: it.sumovertime
+            }
+          ]
+          return arr
+        })
+        this.allData2.data = data.flat()
+      })
+
+      // 工时排名 (人/时)
+      const allData3ParamsString = JSON.stringify(departmentParams.allData3Params)
+      const allData3ParamsData = this.setValuesForParams(allData3ParamsString)
+      func_report_statistics_charts(JSON.parse(allData3ParamsData)).then(res=>{
+        this.labelData = res.data.slice(0,7)
+      })
+
+      // 项目投入明细（总时长）
+      const allData4ParamsString = JSON.stringify(departmentParams.allData4Params)
+      const allData4ParamsData = this.setValuesForParams(allData4ParamsString)
+      func_report_statistics_charts(JSON.parse(allData4ParamsData)).then(res=>{
+        this.allData4.activeContent.x = "name"
+        this.allData4.activeContent.y = "z"
+        this.allData4.activeContent.z = "y"
+        this.allData4.data = res.data
+      })
+      this.loading = false
+    },
   }
 }
 </script>
 
 <style lang="scss">
-#department{
-  width: 100%;
+#project-chart{
   height: 100%;
+  // display: flex;
   overflow: auto;
-  .legend{
-    width: 100%;
-    padding: 15px;
+
+  .chart-area {
     display: flex;
-    flex-wrap: wrap;
-    font-size: 12px;
-    .legend-item{
-      width: 200px;
-      margin-right: 20px;
-      margin-bottom: 10px;
-      .color-box{
-        display: inline-block;
-        width: 20px;
-        height: 8px;
+  }
+  .mr {
+    margin-right: 24px;
+  }
+  .mt {
+    margin: 24px 10px 10px 0 ;
+  }
+  .chart-item {
+      border: 1px solid #F3F4F7;
+      padding: 0 24px 24px;
+      height: 350px;
+
+      .table {
+
+        .title {
+          margin: auto 0;
+          color: #2D2F39;
+          font-size: 18px;
+          font-style: normal;
+          font-weight: 600;
+          line-height: 40px;
+        }
+
+        .el-table thead {
+          font-size: 12px;
+          color: #8D91A5;
+          font-weight: normal;
+        }
+
+        .el-table::before {
+          background-color: #fff;
+        }
       }
     }
-  }
-  .date-picker{
-    width: 100%;
-    padding: 10px 0;
-    display: flex;
-    justify-content: center;
-  }
-  .workload{
-    width: 100%;
-    display: flex;
-    margin-bottom: 10px;
-  }
 }
 </style>
