@@ -1,12 +1,15 @@
 <template>
   <div :class="{'has-logo':showLogo}">
-    <logo v-if="showLogo" :collapse="isCollapse" />
+    <!-- <logo v-if="showLogo" :collapse="isCollapse" /> -->
     <el-scrollbar wrap-class="scrollbar-wrapper">
       <el-menu
         class="layout1-menu"
         :router="false"
+        ref="menus"
+        @close="handleClose"
+        :default-openeds="defaultOpeneds"
         :default-active="activeMenu"
-        :collapse="isCollapse"
+        :collapse="false"
         :background-color="variables.menuBg"
         :text-color="variables.menuText"
         :unique-opened="false"
@@ -54,7 +57,15 @@ export default {
     },
     isCollapse() {
       return !this.sidebar.opened
+    },
+    defaultOpeneds() {
+      return this.permission_routes.map(it => it.path)
     }
+  },
+  methods: {
+    handleClose(key, keyPath) {
+      this.$refs.menus.open(keyPath);
+    },
   }
 }
 </script>
@@ -62,7 +73,7 @@ export default {
 <style lang="scss" scoped>
   .layout1-menu {
     background-color: #fff;
-
+    min-width: 100px;
     .el-submenu__title {
       background-color: #fff;
     }
