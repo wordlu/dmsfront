@@ -153,7 +153,10 @@
             </span>
             <el-dropdown-menu slot="dropdown">
               <el-dropdown-item
-                :disabled="setReviewstatus(scope.row.reviewstatus).status == '已审核'?true:setReviewstatus(scope.row.reviewstatus).status == '审核不通过'?true:setReviewstatus(scope.row.reviewstatus).status == '未审核'?false:true"
+                :disabled="setReviewstatus(scope.row.reviewstatus).status == '已审核'?true
+                :setReviewstatus(scope.row.reviewstatus).status == '审核不通过'?false
+                :setReviewstatus(scope.row.reviewstatus).status == '未审核'?false
+                :true"
                 command="编辑">编辑</el-dropdown-item>
               <el-dropdown-item command="详情">详情</el-dropdown-item>
             </el-dropdown-menu>

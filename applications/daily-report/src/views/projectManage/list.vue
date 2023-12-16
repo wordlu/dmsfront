@@ -6,10 +6,11 @@
       <!-- 按钮 -->
       <span class="from-item" style="text-align: right;position: relative;bottom: 25px;" >
         <!-- <el-button @click="search" type="success" icon="el-icon-search" size="mini">搜索</el-button> -->
-        <el-button icon="el-icon-download" class="button-normal" @click="exportList" size="mini">项目列表导出</el-button>
+
+        <el-button icon="el-icon-download" class="button-normal" @click="exportList" size="mini" :disabled="btnFrontend('buttonporjectListexport')">项目列表导出</el-button>
         <!-- exportList2 -->
         <!-- <el-button icon="el-icon-download" @click="exportList2" size="mini" type="warning">项目人员借调导出</el-button> -->
-        <el-button @click="downData('people')" class="button-normal" style="margin-left: 10px;" size="mini">项目人员借调导出<i class="el-icon-download el-icon--right"></i></el-button>
+        <el-button @click="downData('people')" class="button-normal" style="margin-left: 10px;" size="mini" :disabled="btnFrontend('buttonporjecttransferexport')">项目人员借调导出<i class="el-icon-download el-icon--right"></i></el-button>
         <el-button icon="el-icon-plus" class="button-normal" @click="addProject" size="mini" :disabled="btnFrontend('buttonporjectListCreateProject')" >新建项目</el-button>
       </span>
       <div class="header">
@@ -72,7 +73,7 @@
           style="width: 100%;"
           class="no-border-table"
           tooltip-effect="dark"
-          :header-cell-style="{ color:'#000000', 'line-hight':'23px', 'text-align': 'center','background': 'rgba(240, 241, 245, 1)'}"
+          :header-cell-style="{ color:'#000000', 'line-hight':'23px', 'text-align': 'left','background': 'rgba(240, 241, 245, 1)'}"
           :header-cell-class-name="headerCellClassName"
           :cell-class-name="cellClassName"
 
