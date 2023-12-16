@@ -258,7 +258,16 @@ export default {
         this.allData4.activeContent.x = "name"
         this.allData4.activeContent.y = "z"
         this.allData4.activeContent.z = "y"
-        this.allData4.data = res.data
+        const arr = res.data.sort((a,b) => {
+          const bsum = res.data.filter(it => it.name === b.name).reduce(function(prev, curr, idx, arr){
+            return prev.z + curr.z;
+          });
+          const asum = res.data.filter(it => it.name === a.name).reduce(function(prev, curr, idx, arr){
+            return prev.z + curr.z;
+          });
+          return bsum - asum
+        })
+        this.allData4.data = arr
       })
       this.loading = false
     },
@@ -285,6 +294,7 @@ export default {
       border: 1px solid #F3F4F7;
       padding: 0 24px 24px;
       height: 350px;
+      border-radius: 12px;
 
       .table {
 

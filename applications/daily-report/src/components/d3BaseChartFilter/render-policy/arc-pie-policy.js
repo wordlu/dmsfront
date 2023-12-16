@@ -71,7 +71,7 @@ export default class PhPieChartPolicy extends policy{
         const strokeWidth = this.strokeWidth
         const strokeLinejoin = this.strokeLinejoin
         const padAngle = this.padAngle
-        const colorArray = ['#22bbf2', '#ff7900', '#FFA581', '#FEC929', '#44CB4A', '#619CDF', '#6C54FF', '#BD4DB9', '#75b937', '#00a199', '#00953c', '#006bbc', '#5e2385', '#b5338c', '#fa7a45', '#e9b6d4', '#beb7d9', '#7facd6']
+        const colorArray = ['#22bbf2', '#ff7900', '#50BBAE', '#EB4747', '#FEC929', '#44CB4A', '#619CDF', '#6C54FF', '#BD4DB9', '#75b937', '#00a199', '#00953c', '#006bbc', '#5e2385', '#b5338c', '#fa7a45', '#e9b6d4', '#beb7d9', '#7facd6']
         const legendArray = []
 
         const colorScale = d3.scaleOrdinal()

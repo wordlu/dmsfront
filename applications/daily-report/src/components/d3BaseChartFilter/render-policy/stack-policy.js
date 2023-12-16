@@ -318,7 +318,7 @@ export default class PhStackChartPolicy extends policy{
         const xScale = d3.scaleBand(xDomain, xRange).paddingInner(xPadding);
         const yScale = yType(yDomain, yRange);
         // const color = d3.scaleOrdinal(zDomain, d3.schemeSpectral[zDomain.size]);
-        const colorArray = ['#FFA581', '#FEC929', '#44CB4A', '#619CDF', '#6C54FF', '#BD4DB9']
+        const colorArray = [ '#FFA581', '#FF7900', '#50BBAE','#EB4747','#D522F2',  '#FEC929',  '#44CB4A', '#619CDF', '#6C54FF', '#BD4DB9']
         const color = d3.scaleOrdinal()
             .domain(d3.range(zDomain.size))
             .range(colorArray);
