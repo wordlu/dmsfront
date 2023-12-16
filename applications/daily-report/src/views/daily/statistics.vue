@@ -1,45 +1,18 @@
 <template>
-  <div id="statistics">
-    <el-card class="box-card" style="margin-bottom:5px">
-      <div class="date-picker">
-        <div class="statistics-title">
-          <span class="icon-title">
+  <div id="statisticsD3">
+    <el-card class="box-card" style="margin-bottom:5px" shadow="never">
+      <div slot="header" class="date-picker clearfix-card">
+        <div class="statistics-title left-area">
+          <!-- <span class="icon-title">
             <i class="el-icon-s-data"></i>
-          </span>
+          </span> -->
           <span class="title">日报统计</span>
         </div>
 
-        <div class="shu"></div>
-        <!-- <el-date-picker
-          v-model="value2"
-          type="daterange"
-          align="right"
-          unlink-panels
-          size="mini"
-          readonly
-          @change="getChangeValue(value2)"
-          range-separator="至"
-          start-placeholder="开始日期"
-          end-placeholder="结束日期"
-          value-format="yyyy-MM-dd"
-          :picker-options="pickerOptions">
-        </el-date-picker> -->
-
-        <!-- <el-radio-group size="mini" v-model="tabPosition" style="margin-bottom: 30px;">
-
-        <el-radio-group size="mini" v-model="tabPosition" style="margin-bottom: 30px;">
-          <el-radio-button @click.native="defaultDate(0)" label="今天"></el-radio-button>
-          <el-radio-button @click.native="defaultDate(7)" label="最近一周"></el-radio-button>
-          <el-radio-button @click.native="defaultDate(30)" label="最近一月"></el-radio-button>
-          <el-radio-button @click.native="defaultDate(60)" label="最近一季度"></el-radio-button>
-          <el-radio-button @click.native="defaultDate(183)" label="最近半年"></el-radio-button>
-          <el-radio-button @click.native="defaultDate(365)" label="最近一年"></el-radio-button>
-        </el-radio-group> -->
-
-
-        <div style="display: flex;">
-          <label style="margin:0px 15px;line-height: 31px;" v-if="tabPositionPage == 'projectlead'">
-            项目选择:
+        <!-- <div class="shu"></div> -->
+        <div class="form-area">
+          <label class="label-title" v-if="tabPositionPage == 'projectlead'">
+            项目选择
           </label>
           <el-select v-model="project" @change="setprojectKey(project)" size="mini" v-if="tabPositionPage == 'projectlead'" filterable placeholder="请选择项目">
             <el-option-group
@@ -78,15 +51,11 @@
                 :value="item.name">
               </el-option>
             </el-option-group>
-
-
-
-
           </el-select>
 
 
-          <label style="margin:0px 15px;line-height: 31px;" v-if="tabPositionPage == 'department_leader'">
-            部门选择:
+          <label class="label-title" v-if="tabPositionPage == 'department_leader'">
+            部门选择
           </label>
           <el-select v-model="project" size="mini" v-if="tabPositionPage == 'department_leader'" filterable placeholder="请选择部门">
             <el-option
@@ -98,31 +67,62 @@
           </el-select>
 
           <div v-if="tabPositionPage == 'projectlead'">
-            <el-button @click="downData('project')" style="margin-left: 10px;" size="mini" type="primary">项目数据导出<i class="el-icon-download el-icon--right"></i></el-button>
+            <el-button  class="button-normal complete-btn" size="mini" icon="el-icon-download" plain @click="dropdownDropClick">
+              <span style="font-family:monospace;">导出</span>
+              <!-- <i class="el-icon-arrow-down el-icon--right"></i> -->
+            </el-button>
+            <el-dropdown class="drop-btn" trigger="click" ref="dropdownDrop" @command="(val) => downData(val)">
+              <span class="el-dropdown-link">
+                <i class="el-icon-arrow-down el-icon--right"></i>
+              </span>
+              <el-dropdown-menu slot="dropdown"  class="btn-wrapper">
+                <div >
+                  <el-dropdown-item  command="project">项目数据导出</el-dropdown-item>
+                  <el-dropdown-item  command="pre">售前项目数据导出</el-dropdown-item>
+                </div>
+              </el-dropdown-menu>
+            </el-dropdown>
+            <!-- <el-button @click="downData('project')" style="margin-left: 10px;" size="mini" type="primary">项目数据导出<i class="el-icon-download el-icon--right"></i></el-button> -->
             <!-- 售前项目导出 -->
-            <el-button @click="downData('pre')" style="margin-left: 10px;" size="mini" type="primary">售前项目数据导出<i class="el-icon-download el-icon--right"></i></el-button>
+            <!-- <el-button @click="downData('pre')" style="margin-left: 10px;" size="mini" type="primary">售前项目数据导出<i class="el-icon-download el-icon--right"></i></el-button> -->
           </div>
 
           <div v-if="tabPositionPage == 'department_leader'">
-            <el-button @click="downData('department')" style="margin-left: 10px;" size="mini" type="primary">部门数据导出<i class="el-icon-download el-icon--right"></i></el-button>
+            <el-button  class="button-normal complete-btn" size="mini" icon="el-icon-download" plain @click="dropdownDropClick">
+              <span style="font-family:monospace;">导出</span>
+              <!-- <i class="el-icon-arrow-down el-icon--right"></i> -->
+            </el-button>
+            <el-dropdown class="drop-btn" trigger="click" ref="dropdownDrop" @command="(val) => downData(val)">
+              <span class="el-dropdown-link">
+                <i class="el-icon-arrow-down el-icon--right"></i>
+              </span>
+              <el-dropdown-menu slot="dropdown"  class="btn-wrapper">
+                <div >
+                  <el-dropdown-item  command="department">部门数据导出</el-dropdown-item>
+                </div>
+              </el-dropdown-menu>
+            </el-dropdown>
+            <!-- <el-button @click="downData('department')" style="margin-left: 10px;" size="mini" type="primary">部门数据导出<i class="el-icon-download el-icon--right"></i></el-button> -->
           </div>
 
-          <div v-if="tabPositionPage == 'rdvp'">
+          <!-- <div v-if="tabPositionPage == 'rdvp'">
             <el-button @click="downData('all')" style="margin-left: 10px;" size="mini" type="primary">数据导出<i class="el-icon-download el-icon--right"></i></el-button>
-          </div>
+          </div> -->
         </div>
       </div>
     </el-card>
     <el-tabs type="border-card" v-model="tabPositionPage" style="overflow: auto;">
-      <el-tab-pane label="项目统计" name="projectlead" v-if="isProjectlead">
+      <el-tab-pane name="projectlead" v-if="isProjectlead">
+        <span slot="label"><i class="el-icon-tickets"></i> 项目统计</span>
         <projectVue :search="search" :activeProject="project" :projectKey="projectKey" @setProjects="getProjects" v-if="tabPositionPage == 'projectlead'"/>
       </el-tab-pane>
-      <el-tab-pane label="部门统计" name="department_leader" v-if="isDepartment_leader">
+      <el-tab-pane name="department_leader" v-if="isDepartment_leader">
+        <span slot="label"><i class="el-icon-help"></i> 部门统计</span>
         <department :search="search" :activeProject="project" :projectKey="projectKey" :tabPosition="tabPosition" @setProjects="getProjects" v-if="tabPositionPage == 'department_leader'"/>
       </el-tab-pane>
-      <el-tab-pane label="研发中心" name="rdvp" v-if="rdvp">
+      <!-- <el-tab-pane label="研发中心" name="rdvp" v-if="rdvp">
         <RDCenterVue :search="search" :activeProject="project" :projectKey="projectKey" @setProjects="getProjects" v-if="tabPositionPage == 'rdvp'"/>
-      </el-tab-pane>
+      </el-tab-pane> -->
     </el-tabs>
 
     <downDataVue :downDataProps="downDataProps" v-if="downDataProps.dialogVisible"/>
@@ -238,6 +238,10 @@ export default {
     }
   },
   methods:{
+    dropdownDropClick() {
+      //开启菜单
+      this.$refs.dropdownDrop.show();
+    },
     setprojectKey(val){
       this.projects.forEach(item => {
         if(item.name == this.project){
@@ -330,15 +334,92 @@ export default {
 </script>
 
 <style lang="scss">
-#statistics{
+.el-dropdown-menu__item:not(.is-disabled):hover, .el-dropdown-menu__item:focus {
+  background-color: #FFF1E5;
+  color: #FF7900;
+}
+#statisticsD3{
   padding: 10px;
   width: 100%;
   height: calc(100vh - 85px);
   font-size: 14px;
+  background-color: #fff;
+
+  .el-tabs--border-card {
+    border: none;
+    box-shadow: none;
+  }
+
+  .el-tabs--border-card>.el-tabs__header {
+    background-color: #fff;
+    border-bottom: 1px solid #F3F4F7;
+  }
+
+  .el-tabs--border-card>.el-tabs__header .el-tabs__item.is-active {
+    color: #2D2F39;
+    background-color: #fff;
+    border-right-color: #FFF;
+    border-left-color: #FFF;
+    border-bottom: 1PX solid #FF7900;
+    font-weight: bold;
+  }
+
+  .el-tabs--border-card>.el-tabs__header .el-tabs__item:hover {
+    font-weight: bold;
+    color: #2D2F39;
+  }
+
+  .el-card {
+    width: 100%;
+    border: none;
+
+    .el-card__header {
+      padding: 8px 20px;
+      border: none;
+
+      .clearfix-card {
+        display: flex;
+        justify-content: space-between;
+        // flex-direction: column;
+        align-items: center;
+
+        .left-area {
+          display: flex;
+          align-items: center;
+        }
+
+        .title {
+          font-family: Poppins;
+          font-style: normal;
+          font-weight: 600;
+          // font-size: 16px;
+          font-size: 28px;
+          line-height: 40px;
+          color: #2d2f39;
+          margin-left: 12px;
+        }
+
+        .icon-title {
+          width: 28px;
+          height: 28px;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          background: #ff7900;
+          color: aliceblue;
+          border-radius: 5px;
+          font-size: 16px;
+        }
+      }
+    }
+  }
+
   .date-picker{
     width: 100%;
     display: flex;
     align-items: center;
+    justify-content: space-between;
+
     .shu{
       height: 15px;
       width: 2px;
@@ -370,15 +451,15 @@ export default {
   .statistics-title{
     display: flex;
     align-items: center;
-    .title{
-      font-family: Poppins;
-      font-style: normal;
-      font-weight: 600;
-      font-size: 16px;
-      line-height: 40px;
-      color: #2d2f39;
-      margin-left: 12px;
-    }
+    // .title{
+    //   font-family: Poppins;
+    //   font-style: normal;
+    //   font-weight: 600;
+    //   font-size: 16px;
+    //   line-height: 40px;
+    //   color: #2d2f39;
+    //   margin-left: 12px;
+    // }
     .icon-title{
       width: 28px;
       height: 28px;
@@ -389,6 +470,44 @@ export default {
       color: aliceblue;
       border-radius: 5px;
       font-size: 16px;
+    }
+  }
+
+  .form-area {
+    display: flex;
+
+    .label-title {
+      margin:0px 6px;
+      line-height: 31px;
+      font-weight: normal;
+      color: #8D91A5;
+      font-size: 14px;
+    }
+
+    .el-button--primary {
+      color: #fff;
+      border-radius: 4px;
+      background-color: #FF7900;
+      border-color: #FF7900;
+    }
+
+    .button-normal:hover, .button-normal:active, .button-normal:focus {
+      color: #FF7900;
+      border-radius: 4px;
+      border-color: #FF7900;
+    }
+
+    .complete-btn {
+      width: 100px;
+      padding: 7px 30px 7px 15px;
+      // margin-right: -14px;
+      margin-left: 10px;
+    }
+
+    .drop-btn {
+      position: relative;
+      left: -30px;
+      top: 1px;
     }
   }
 }

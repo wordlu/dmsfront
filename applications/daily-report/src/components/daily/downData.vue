@@ -270,11 +270,12 @@ export default {
       }))
     },
     handleClose(done) {
-      this.$confirm('确认关闭？')
-        .then(_ => {
-          done();
-        })
-        .catch(_ => {});
+      // this.$confirm('确认关闭？')
+      //   .then(_ => {
+      //     done();
+      //   })
+      //   .catch(_ => {});
+      done();
     },
     getChangeValue(val){
       this.down.start_date = [val[0]]
