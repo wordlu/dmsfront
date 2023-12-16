@@ -5,7 +5,7 @@ export default class PhPieChartPolicy extends policy{
         super(id, datasource)
         this.width = 640            // the outer width of the chart, in pixels
         this.height = 400           // the outer height of the chart, in pixels
-        this.marginBottom = 40      // the bottom margin, in pixels
+        this.marginBottom = 90      // the bottom margin, in pixels
 
         this.colors = undefined
         this.format = ","           // a format specifier string for the y-axis
@@ -139,7 +139,6 @@ export default class PhPieChartPolicy extends policy{
               return title(d.data)
             });
 
-
         // 图例
         svg.append("foreignObject")//先往svg中塞个foreignObject
             .attr('y', outerRadius+8)
@@ -156,8 +155,9 @@ export default class PhPieChartPolicy extends policy{
             .enter()
             .append("xhtml:div")//塞上flex布局的div，放置正方形和文字
             .attr("class","legend")
+            .attr("title", (d) => d.key)
             .style("display", "flex")
-            .style("height", () => marginBottom+'px')
+            .style("height", () => 16+'px')
             .each(function(){
                 let _svg = d3.select(this)
                   .append("svg")
