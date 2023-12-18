@@ -5,7 +5,7 @@
         v-for="(item,i) in subSteps"
         :key="item.assignment_name+i"
         :index="item.assignment_name">{{ item.assignment_name }}({{ item.count }})</el-menu-item>
-      <el-menu-item :index="chartStepName">{{ chartStepName }}</el-menu-item>
+      <el-menu-item :index="chartStepName">{{$t(`stepList['${chartStepName}']`)}}</el-menu-item>
     </el-menu>
     <!-- task -->
     <div v-if="activeIndex !== chartStepName">
@@ -13,19 +13,19 @@
       <div class="search">
         <div class="search-input">
           <el-input
-            placeholder="搜索数据集名称"
+            :placeholder="$t(`stepList['搜索数据集名称']`)"
             prefix-icon="el-icon-search"
             clearable
             v-model="searchForm.input">
           </el-input>
         </div>
         <div class="search-input">
-          <el-select v-model="searchForm.status" multiple placeholder="选择任务状态" clearable>
+          <el-select v-model="searchForm.status" multiple :placeholder="$t(`stepList['选择任务状态']`)" clearable>
             <el-option v-for="item in status_count" :key="item.status" :label="getStatusLabel(item.status, item.count)" :value="item.status"></el-option>
           </el-select>
         </div>
         <div class="search-input" v-if="is_owner">
-          <el-select v-model="searchForm.operator" multiple placeholder="选择操作员" clearable>
+          <el-select v-model="searchForm.operator" multiple :placeholder="$t(`stepList['选择操作员']`)" clearable>
             <el-option v-for="item in group_member" :key="item._user_id" :label="item.name" :value="item._user_id"></el-option>
           </el-select>
         </div>
@@ -35,9 +35,9 @@
             v-model="searchForm.time"
             type="datetimerange"
             :picker-options="pickerOptions"
-            range-separator="至"
-            start-placeholder="开始日期"
-            end-placeholder="结束日期"
+            range-separator="-"
+            :start-placeholder="$t(`stepList['开始日期']`)"
+            :end-placeholder="$t(`stepList['结束日期']`)"
             align="right">
           </el-date-picker>
         </div>
@@ -75,7 +75,7 @@
           </template>
         </el-table-column>
         <!-- bag名 -->
-        <el-table-column label="bag名" 
+        <el-table-column :label="'bag'+$t(`stepList['名']`)" 
           :sortable="true" :sort-method="sortByDate"
           show-overflow-tooltip width="240px" class-name="cell-cursor">
           <template slot-scope="scope">
@@ -86,7 +86,7 @@
          <el-table-column
           v-if="is_owner"
           show-overflow-tooltip
-          label="操作员"
+          :label="$t(`stepList['操作员']`)"
           width="120px">
           <template slot-scope="scope">
           {{scope.row.attributes.current? scope.row.attributes.current.user_name : '--'}}
@@ -95,7 +95,7 @@
         <!-- 任务名称 -->
         <el-table-column
           show-overflow-tooltip
-          label="数据集名称" 
+          :label="$t(`stepList['数据集名称']`)" 
           width="160px">
           <template slot-scope="scope">
           {{getRowData(scope.row, 'datasetName')}}
@@ -103,14 +103,14 @@
         </el-table-column>
         <!-- 时间 -->
         <el-table-column 
-          label="时间" width="330px">
+          :label="$t(`stepList['时间']`)" width="330px">
           <template slot-scope="scope">
             {{ formatter(getRowData(scope.row, 'startdate'),"yyyy-MM-dd hh:mm:ss") }} - {{ formatter(getRowData(scope.row, 'enddate'),"yyyy-MM-dd hh:mm:ss") }}
           </template>
         </el-table-column>
         <!-- 标注数据集 tag-->
         <el-table-column  
-          label="标签" align="center">
+          :label="$t(`stepList['标签']`)" align="center">
           <template slot-scope="scope">
             <tags :icons="filterTags(getRowData(scope.row, 'dataseTags'), 'noTrip')" :hasClear="false"/>
           </template>
@@ -121,19 +121,19 @@
             {{getRowData(scope.row, 'datasetPrefix')}}
           </template>
         </el-table-column> -->
-        <el-table-column width="80px" label="作业状态" >
+        <el-table-column width="80px" :label="$t(`stepList['作业状态']`)" >
           <template slot-scope="scope">
            {{ getRowData(scope.row, 'operatingStatus') }}
           </template>
         </el-table-column>
         <!-- 状态 -->
-        <el-table-column width="80px" label="任务状态" >
+        <el-table-column width="80px" :label="$t(`stepList['任务状态']`)" >
           <template slot-scope="scope">
           {{getRowData(scope.row, 'status')}}
           </template>
         </el-table-column>
         <!-- 帧数 -->
-        <el-table-column width="80px" label="帧数" >
+        <el-table-column width="80px" :label="$t(`stepList['帧数']`)" >
           <template slot-scope="scope">
           {{getRowData(scope.row, 'framenum')}}
           </template>
@@ -146,8 +146,8 @@
         </el-table-column> -->
         <!-- 操作列 -->
         <el-table-column
-            prop="name"
-          label="操作"
+          prop="name"
+          :label="$t(`stepList['操作']`)"
           width="50">
           <template slot-scope="scope">
             <el-dropdown @command="(val) => handleCommand(val, scope.row)">
@@ -156,17 +156,17 @@
               </span>
               <el-dropdown-menu slot="dropdown">
                 <el-dropdown-item  command="开始" icon="el-icon-more"
-                  v-show="!is_admin && showDropdownMenu(scope.row, '开始') && isAppointor(scope.row)">开始任务</el-dropdown-item>
+                  v-show="!is_admin && showDropdownMenu(scope.row, '开始') && isAppointor(scope.row)">{{$t(`stepList['开始任务']`)}}</el-dropdown-item>
                 <el-dropdown-item  command="完成" icon="el-icon-more"
-                  v-show="!is_admin && showDropdownMenu(scope.row, '完成') && isAppointor(scope.row)">提交任务</el-dropdown-item>
+                  v-show="!is_admin && showDropdownMenu(scope.row, '完成') && isAppointor(scope.row)">{{$t(`stepList['提交任务']`)}}</el-dropdown-item>
                 <el-dropdown-item  command="跳过" icon="el-icon-more"
-                  v-show="!is_admin && showDropdownMenu(scope.row, '跳过') && isAppointor(scope.row)">跳过任务</el-dropdown-item>
+                  v-show="!is_admin && showDropdownMenu(scope.row, '跳过') && isAppointor(scope.row)">{{$t(`stepList['跳过任务']`)}}</el-dropdown-item>
                 <el-dropdown-item  command="打回" icon="el-icon-more"
-                  v-show="!is_admin && showDropdownMenu(scope.row, '打回') && isAppointor(scope.row)">驳回任务</el-dropdown-item>
+                  v-show="!is_admin && showDropdownMenu(scope.row, '打回') && isAppointor(scope.row)">{{$t(`stepList['驳回任务']`)}}</el-dropdown-item>
                 <el-dropdown-item  command="重新分配" icon="el-icon-more"
-                  v-show="!is_admin && is_owner && getRowData(scope.row, 'operatingStatus') === '待开始'">重新分配</el-dropdown-item>
+                  v-show="!is_admin && is_owner && getRowData(scope.row, 'operatingStatus') === '待开始'">{{$t(`stepList['重新分配']`)}}</el-dropdown-item>
                 <el-dropdown-item  command="查看详情" icon="el-icon-more"
-                  v-show="showDropdownMenu(scope.row, '查看详情')">查看详情</el-dropdown-item>
+                  v-show="showDropdownMenu(scope.row, '查看详情')">{{$t(`stepList['查看详情']`)}}</el-dropdown-item>
               </el-dropdown-menu>
             </el-dropdown>
           </template>
@@ -183,23 +183,23 @@
         </el-pagination>
       </div>
       <!-- 详细信息 -->
-      <el-dialog title="详细信息" :visible.sync="showDetailsDialog">
-        <el-descriptions title="数据集信息" v-show="is_owner">
-          <el-descriptions-item label="数据集名称">
+      <el-dialog :title="$t(`stepList['详细信息']`)" :visible.sync="showDetailsDialog">
+        <el-descriptions :title="$t(`stepList['数据集信息']`)" v-show="is_owner">
+          <el-descriptions-item :label="$t(`stepList['数据集名称']`)">
             {{getRowData(currentRow, 'datasetName')}}
           </el-descriptions-item>
-          <el-descriptions-item label="数据集标签">
+          <el-descriptions-item :label="$t(`stepList['数据集标签']`)">
             <tags :icons="filterTags(getRowData(currentRow, 'dataseTags'), 'noTrip')" :hasClear="false"/>
           </el-descriptions-item>
       </el-descriptions>
-        <el-descriptions title="任务信息" v-show="is_owner">
-            <el-descriptions-item label="操作员">
+        <el-descriptions :title="$t(`stepList['任务信息']`)" v-show="is_owner">
+            <el-descriptions-item :label="$t(`stepList['操作员']`)">
               {{getRowData(currentRow, 'user_name')}}
             </el-descriptions-item>
-            <el-descriptions-item label="作业状态">
+            <el-descriptions-item :label="$t(`stepList['作业状态']`)">
               {{getRowData(currentRow, 'operatingStatus')}}
             </el-descriptions-item>
-            <el-descriptions-item label="任务状态">
+            <el-descriptions-item :label="$t(`stepList['任务状态']`)">
               {{getRowData(currentRow, 'status')}}
             </el-descriptions-item>
             <el-descriptions-item 
@@ -208,10 +208,10 @@
               :label="item.value">
               {{ getTimeDate(DetailsDialogData[item.key], item.value) }}
             </el-descriptions-item>
-            <el-descriptions-item label="帧数">
+            <el-descriptions-item :label="$t(`stepList['帧数']`)">
               {{getRowData(currentRow, 'framenum')}}
             </el-descriptions-item>
-            <el-descriptions-item label="人工耗时(小时)">
+            <el-descriptions-item :label="$t(`stepList['人工耗时']`)+'('+$t(`stepList['小时']`)+')'">
               {{parseFloat((getRowData(currentRow, 'workhours') / 3600).toFixed(4))}}
             </el-descriptions-item>
             <el-descriptions-item 
@@ -221,7 +221,7 @@
               {{ val }}
             </el-descriptions-item>
         </el-descriptions>
-        <div class="errot-title">comments错误信息</div>
+        <div class="errot-title">comments{{ $t(`stepList['错误信息']`) }}</div>
         <el-table border
           height="250"
           :data="DetailsDialogComments" 
@@ -239,7 +239,7 @@
       <el-row :gutter="12">
         <el-col :span="3" v-for="(value,keyName) in cardArray" :key="keyName" style="margin-bottom: 20px;min-width:180px">
           <el-card shadow="always" :body-style="{ 'text-align':'center' }">
-            <div class="card-name">{{ keyName }}</div>
+            <div class="card-name">{{$t(`stepList['${keyName}']`)}}</div>
             <div class="card-value">{{ value }}</div>
           </el-card>
         </el-col>
@@ -281,7 +281,7 @@ export default {
     return{
       pickerOptions: {
           shortcuts: [{
-            text: '最近一周',
+            text: this.$t(`stepList['最近一周']`),
             onClick(picker) {
               const end = new Date();
               const start = new Date();
@@ -289,7 +289,7 @@ export default {
               picker.$emit('pick', [start, end]);
             }
           }, {
-            text: '最近一个月',
+            text: this.$t(`stepList['最近一个月']`),
             onClick(picker) {
               const end = new Date();
               const start = new Date();
@@ -297,7 +297,7 @@ export default {
               picker.$emit('pick', [start, end]);
             }
           }, {
-            text: '最近三个月',
+            text: this.$t(`stepList['最近三个月']`),
             onClick(picker) {
               const end = new Date();
               const start = new Date();
@@ -744,7 +744,7 @@ export default {
       func_label_task_transition(paramsData).then(() => {
         this.$message({
           type: 'success',
-          message: '操作成功'
+          message: this.$t(`stepList['操作成功']`)
         });
         this.getList(this.activeIndex)
         // 开始任务需要调用qt
@@ -759,7 +759,7 @@ export default {
         }
       }).catch(err => {
         const {errors: [{detail}]} = err
-        const str = detail ? detail : '操作失败'
+        const str = detail ? detail : this.$t(`stepList['操作失败']`)
         this.$message({
           type: 'error',
           message: str
@@ -785,7 +785,7 @@ export default {
       }).catch(_ => {
         this.$message({
           type: 'error',
-          message: '请求qt操作失败'
+          message: this.$t(`stepList['请求qt操作失败']`)
         });
       })
     },

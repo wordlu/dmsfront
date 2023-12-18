@@ -3,14 +3,14 @@
     <div class="filter-btn" @click.stop="openFilterContent">
       <svg-icon icon-class="scriptListFilter" class="scriptListFilter" style="width:15px;height:15px"/>
       <span>
-        筛选
+        {{ $t(`common['筛选']`) }}
       </span>
       <svg-icon icon-class="scriptlistRight" class="scriptlistRight" style="width:12px;height:12px"/>
     </div>
     <div class="filter-btn-content" ref="filterContent" v-show="showFilterContent">
       <div class="filter-bar">
         <el-autocomplete
-          placeholder="搜索标签"
+          :placeholder="$t(`common['搜索标签']`)"
           prefix-icon="el-icon-search"
           style="height:32px;width:208px"
           :fetch-suggestions="querySearchAsync"
@@ -21,13 +21,13 @@
         </el-autocomplete>
 
         <button class="refilter-btn" @click="reFilter">
-          重置筛选
+          {{ $t(`common['重置筛选']`) }}
         </button>
       </div>
 
       <div class="filter-icons">
         <el-tooltip class="item" v-for="(item,index) in restaurants" :key="index" effect="dark" :content="item.name" placement="bottom">
-          <el-badge :value="item.hasItem?'已选':''" class="item" type="primary">
+          <el-badge :value="item.hasItem?$t(`common['已选']`):''" class="item" type="primary">
             <span @click="seticons(item)" :key="index" class="icon-item"  :style="{'background':item.color}">
               <img v-if="item.sub != 'custom'" :src="'/'+item.pattern" alt="" style="width:32px;height:32px">
               <span class="icon-item-custom" v-if="item.sub == 'custom'">

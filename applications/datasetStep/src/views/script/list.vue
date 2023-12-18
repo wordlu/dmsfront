@@ -11,7 +11,7 @@
       </el-steps>
     </div> -->
     <div class="btn-area">
-      <el-button size="mini" class="create-task" @click="dialogVisible = true">创建任务</el-button>
+      <el-button size="mini" class="create-task" @click="dialogVisible = true">{{$t(`common['创建任务']`)}}</el-button>
     </div>
     <iframe 
       id="frames"
@@ -20,14 +20,14 @@
       :src="url">
     </iframe>
     <el-dialog v-if="dialogVisible"
-      title="创建任务"
+      :title="$t(`common['创建任务']`)"
       :visible.sync="dialogVisible"
       width="80%"
       :before-close="handleClose">
       <datasetList :projectId="projectId" :currentStep="currentStep" ref="datasetList"/>
       <span slot="footer" class="dialog-footer">
-        <el-button @click="dialogVisible = false">取 消</el-button>
-        <el-button type="primary" @click="createTask">确 定</el-button>
+        <el-button @click="dialogVisible = false">{{$t(`common['取消']`)}}</el-button>
+        <el-button type="primary" @click="createTask">{{$t(`common['确认']`)}}</el-button>
       </span>
     </el-dialog>
   </div>
@@ -51,7 +51,13 @@ export default {
       projectId: '',
       currentStep: {},
       url: '',
-      dialogVisible: false
+      dialogVisible: false,
+      sourceuri:null
+    }
+  },
+  watch:{
+    '$i18n.locale'(newValue) {
+      this.setUrl(newValue)
     }
   },
   created() {
@@ -59,7 +65,6 @@ export default {
   },
   mounted(){
     document.domain = window.server.domain.substr(1)
-
   },
   methods:{
     createTask() {
@@ -98,9 +103,12 @@ export default {
     //   this.projectId = data['res-id']
     //   this.getUrl(data)
     // },
+    setUrl(lang){
+      this.url = this.sourceuri + this.iframeSrc + this.projectId + '?urlType=iframeUrl'+`&lang=${lang}`
+    },
     getUrl(data, urlParam) {
       this.currentStep = data
-      this.url = data.sourceuri + this.iframeSrc + this.projectId + '?urlType=iframeUrl'
+      this.url = data.sourceuri + this.iframeSrc + this.projectId + '?urlType=iframeUrl'+`&lang=${jsCookie.get('language')}`
       if (urlParam) this.url = this.url + urlParam
     },
     getSteps() {
@@ -112,12 +120,17 @@ export default {
         this.steplist = res.data
         if (this.steplist[0]) {
           this.projectId = this.steplist[0]['res-id']
+          this.sourceuri = this.steplist[0].sourceuri
           this.getUrl(this.steplist[0])
         }
       })
     },
     handleClose(done) {
-      this.$confirm('确认关闭？')
+      this.$confirm(this.$t(`common['确认关闭']`)+'？',this.$t(`common['系统提示']`), {
+            confirmButtonText: this.$t(`common['确定']`),
+            cancelButtonText: this.$t(`common['取消']`),
+            type: 'warning'
+        })
         .then(_ => {
           done();
         })

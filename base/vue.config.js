@@ -80,7 +80,7 @@ module.exports = {
         //zhulu.dms
         // target: "http://zhulu.dms.liangdao.ai.10.86.14.200.nip.io",
 
-        target: "http://hx-kpi.dms.10.86.14.200.nip.io/",
+        target: "http://bosch-label-project1214.dms.10.86.14.200.nip.io/",
         changeOrigin: true,
         ws: true,
         pathRewrite:{
@@ -88,7 +88,7 @@ module.exports = {
         }
       },
       '/langs': {
-        target: "http://hx-kpi.dms.10.86.14.200.nip.io/",
+        target: "http://bosch-label-project1214.dms.10.86.14.200.nip.io/",
         changeOrigin: true,
         ws: true,
         pathRewrite:{

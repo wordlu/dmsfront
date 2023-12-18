@@ -15,7 +15,6 @@
               {{ $t(`navMenu['退出登录']`) }}
             </div>
           </div>
-
           <lang-select class="right-menu-item hover-effect" style="margin-left: 10px;margin-top: 3px;"/>
         </div>
       </div>
@@ -75,7 +74,6 @@ export default {
     if (urlType === 'iframeUrl') {
       this.showNav = false
     }
-    console.log('this.showNav', this.showNav)
     if (this.$route.meta.cat == 'menu') {
       this.navMenutype = 'navMenu'
     } else {

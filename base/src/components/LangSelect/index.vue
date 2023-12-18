@@ -43,7 +43,7 @@ export default {
       if(lang == 'jp'){
         $('.html').css('font-family','msgothic')
         $('body').css('font-family','msgothic')
-        message = 'Switch Language Success'
+        message = '言語の切り替えは成功しました'
       }else if(lang == 'en'){
         $('.html').css('font-family','calibrii')
         $('body').css('font-family','calibrii')

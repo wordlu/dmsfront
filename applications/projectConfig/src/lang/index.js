@@ -1,7 +1,6 @@
 import Vue from 'vue'
 import VueI18n from 'vue-i18n'
 import axios from 'axios'
-axios.defaults.withCredentials = true;
 import jscookie from 'js-cookie'
  
 Vue.use(VueI18n);

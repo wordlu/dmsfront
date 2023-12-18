@@ -61,7 +61,14 @@ export default {
       datasetPrefix: '',
       skipStep: '',
       stepDescription: '',
-      currentHoverStepId: ''
+      currentHoverStepId: '',
+      sourceuri:null
+    }
+  },
+  watch:{
+    '$i18n.locale'(newValue) {
+      console.log(newValue,'翻译切换')
+      this.setUrl(newValue)
     }
   },
   created() {
@@ -155,6 +162,9 @@ export default {
       this.projectId = data['res-id']
       this.getUrl(data, urlParam)
     },
+    setUrl(lang){
+      this.url = this.sourceuri + this.iframeSrc + this.projectId + '?urlType=iframeUrl'+`&lang=${lang}`
+    },
     getUrl(data, urlParam) {
       this.currentStep = data
       this.url = data.sourceuri + this.iframeSrc + this.projectId + '?urlType=iframeUrl'
@@ -166,6 +176,7 @@ export default {
         this.steplist = res.data
         if (this.steplist[0]) {
           this.projectId = this.steplist[0]['res-id']
+          this.sourceuri = this.steplist[0].sourceuri
           this.getUrl(this.steplist[0])
         }
         this.skipStep && this.skipToStep()

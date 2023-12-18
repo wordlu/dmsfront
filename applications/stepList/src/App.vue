@@ -4,6 +4,30 @@
   </div>
 </template>
 
+<script>
+export default {
+  created(){
+    let params = this.getQueryVariable()
+    if(params.lang){
+      this.$i18n.locale = params.lang
+    }
+  },
+  methods:{
+    getQueryVariable() {
+      let href = window.location.href
+      let query = href.substring(href.indexOf('?')+1);
+      let vars = query.split("&");
+      let obj = {}
+      for (var i = 0; i < vars.length; i++) {
+        let pair = vars[i].split("=");
+        obj[pair[0]] = pair[1]
+      }
+      return obj;
+    }
+  }
+}
+</script>
+
 <style lang="scss">
 *{
   padding: 0;

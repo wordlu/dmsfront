@@ -4,7 +4,7 @@
     <div class="search">
       <div class="search-input">
         <el-input
-          placeholder="搜索数据集名称"
+          :placeholder="$t(`common['搜索数据集名称']`)"
           prefix-icon="el-icon-search"
           style="height:40px;width:320px"
           clearable
@@ -25,12 +25,10 @@
         @setShowFilterContent="setShowFilterContent" />
       <tagsVue style="height: 32px;margin-top: 4px;" :icons="search.icons" @clearTag="clearTag" :hasClear="true"/>
     </div>
-
     <!-- 列表 -->
     <div class="table_list">
       <dataSetTable ref="dataSetTable" :currentStep="currentStep" :projectId="projectId" :reList="reList" :iconsall="iconsall" :search="search" @openEditDataDom="openEditDataDom" @showDetailClick="showDetailClick" />
     </div>
-
   </div>
 </template>
 

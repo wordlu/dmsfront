@@ -2,7 +2,7 @@
     <div class="page">
         <div v-if="needTitle" class="title-panel">
             <!-- <img :src="img1" /> -->
-            <h2>{{dashboardTitle}}</h2>
+            <h2>{{$t(`stepList['${dashboardTitle}']`)}}</h2>
         </div>
         <div class="container" >
             <div class="right">
