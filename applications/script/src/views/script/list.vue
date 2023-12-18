@@ -80,6 +80,7 @@ export default {
   methods:{
     closeDrawerScript(){
       this.DrawerScriptProps.dialogVisible = false
+      this.DrawerScriptProps.row = null
       this.reList++
     },
     setAllTags(tags){

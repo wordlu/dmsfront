@@ -92,7 +92,7 @@
           </el-form-item>
         </el-form>
         <span class="drawer-footer">
-          <el-button size="mini" @click="DrawerScriptProps.dialogVisible = false">{{ $t(`common['取消']`) }}</el-button>
+          <el-button size="mini" @click="DrawerScriptProps.dialogVisible = false;DrawerScriptProps.row = null">{{ $t(`common['取消']`) }}</el-button>
           <el-button size="mini" type="primary" @click="submitForm('ruleForm')">{{ DrawerScriptProps.type == 'add'?$t(`common['创建']`):$t(`common['编辑']`)}}{{ $t(`script['算法']`) }} </el-button>
         </span>
       </div>
