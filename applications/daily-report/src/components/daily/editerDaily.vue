@@ -78,7 +78,7 @@
                   </el-select> -->
                   <span v-if="scope.row.type == 'add-row'"></span>
                   <!-- <span v-else>{{ scope.row.projectkey }}</span> -->
-                  <span v-else>{{ filterTableValue('project_name','project_key',scope.row.projectkey,filterProjects()) }}</span>
+                  <span v-else>{{ filterTableValue('project_name','project_key',scope.row.projectkey,filterProjectsAll()) }}</span>
                 </template>
               </el-table-column>
               <el-table-column
@@ -94,7 +94,7 @@
                     </el-option>
                   </el-select> -->
                   <span v-if="scope.row.type == 'add-row'"></span>
-                  <span v-else>{{  filterTableValue('project_key','project_key',scope.row.projectkey,filterProjects()) }}</span>
+                  <span v-else>{{  filterTableValue('project_key','project_key',scope.row.projectkey,filterProjectsAll()) }}</span>
                 </template>
               </el-table-column>
               <el-table-column
@@ -112,7 +112,7 @@
                   </el-select> -->
 
                   <!-- <el-input size="mini" v-model.trim="scope.row.secprojectname" :disabled="!hassecprojectname(scope.row.projectkey)" v-if="scope.row.type == 'add'" placeholder="请输入内容"></el-input> -->
-                  
+
                   <span v-if="scope.row.type == 'add-row'"></span>
                   <span v-else-if="!hassecprojectname(scope.row.projectkey)"></span>
                   <span v-else>{{ scope.row.secprojectname }}</span>
@@ -565,6 +565,9 @@ export default {
     },
     filterProjects(){
       return this.projectReviewers.filter(it => it.project_status !== '已关闭' && it.project_status !== '暂停' && it.project_level === 1 )
+    },
+    filterProjectsAll(){
+      return this.projectReviewers.filter(it => it.project_level === 1 )
     },
     filterSecprojectData() {
       return this.secprojectList.filter((item)=>{return ((item.status !== '已关闭')&&(item.status !== '暂停')&&(item.level ==2))})
@@ -1235,7 +1238,7 @@ export default {
   .textLeft {
     text-align: left !important;
   }
- 
+
 }
 
 
