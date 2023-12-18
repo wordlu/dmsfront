@@ -233,7 +233,7 @@
       <!-- 编辑/新增一条 -->
       <div v-if="editer.dialogVisible" class="change-table-data">
       <span class="to-back" @click="toBack">返回上一级</span>
-        <el-form :model="tableData[editerData.index]"  ref="ruleForm2" label-width="115px" class="demo-ruleForm" size="mini">
+        <el-form :model="tableData[editerData.index]"  :disabled="changeDisabled(tableData[editerData.index].projectkey)" ref="ruleForm2" label-width="115px" class="demo-ruleForm" size="mini">
           <div style="display: flex;">
               <el-form-item  style="flex: 1;" label="项目名称"  prop="projectkey" :rules="[{ required: true, message: '请选择项目', trigger: 'blur' }]">
               <el-select v-model="tableData[editerData.index].projectkey" @change="changeProjectkey(tableData[editerData.index])" placeholder="请选择项目"  size="mini">
@@ -302,7 +302,7 @@
             <el-input size="mini" type="textarea" :rows="5"  v-model="tableData[editerData.index].comments"  placeholder="请输入内容"></el-input>
           </el-form-item>
           <div class="submitForm">
-            <el-button size="mini" type="primary" @click="submitFormEdit('ruleForm2')" :loading="btnloading">确认</el-button>
+            <el-button size="mini" type="primary" :disabled="false" @click="submitFormEdit('ruleForm2')" :loading="btnloading">确认</el-button>
             <!-- <el-button size="mini" @click="editer.dialogVisible=false">取消</el-button> -->
           </div>
         </el-form>
@@ -529,6 +529,10 @@ export default {
         this.is_workday = res.check_date
       })
     },
+    changeDisabled(projectkey) {
+      const arr = this.projectReviewers.filter(it => it.project_status === '已关闭' && it.project_level === 1 ).map(it => it.project_key)
+      return arr.includes(projectkey)
+    },
     submitFormEdit(formName) {
         this.$refs[formName].validate((valid) => {
           if (valid) {
@@ -536,7 +540,6 @@ export default {
             // this.tableData.splice(this.tableData.length - 1, 0, this.editerData);
             // 判断项目是否关闭状态
             const arr = this.projectReviewers.filter(it => it.project_status === '已关闭' && it.project_level === 1 ).map(it => it.project_key)
-            console.log(arr)
             if (arr.includes(this.$refs[formName].model.projectkey)) {
               this.$confirm('已关闭的项目不能进行修改', '提示', {
                 confirmButtonText: '确定',
