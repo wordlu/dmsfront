@@ -13,7 +13,7 @@
       <div class="chart-item" >
         <div class="table">
           <h2 class="title">
-            工时排名 (人/时)
+            工时排名前{{labelData.length}}名 (人/时)
           </h2>
           <el-table
             :data="labelData"

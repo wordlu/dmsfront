@@ -125,7 +125,7 @@
 </template>
 
 <script>
-import personalVue from '@/components/dailyStatistics/personal.vue'
+// import personalVue from '@/components/dailyStatistics/personal.vue'
 // import projectVue from '@/components/dailyStatistics/project.vue';
 // import department from '@/components/dailyStatistics/department.vue';
 // import RDCenterVue from '@/components/dailyStatistics/RDCenter.vue';
@@ -138,7 +138,7 @@ import RDCenterVue from '@/components/dailyStatisticsNew/RDCenter'
 import Cookies from 'js-cookie'
 export default {
   components:{
-    personalVue,
+    // personalVue,
     projectVue,
     department,
     RDCenterVue,
@@ -231,6 +231,10 @@ export default {
       if(this.func_reviewers_info.projects[i].projectlead == Cookies.get("account")){
         this.isProjectlead = true
       }
+    }
+
+    if (this.isDepartment_leader === true) {
+      this.tabPositionPage = 'department_leader'
     }
   },
   methods:{

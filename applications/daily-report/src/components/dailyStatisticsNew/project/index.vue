@@ -161,7 +161,6 @@ export default {
         }
         this.updated ++
       })
-      // this.search.projectkey = this.projectKey
       await func_report_compute(this.search).then(res =>{
         this.datas = res.data
         this.pieData = []
