@@ -128,7 +128,8 @@ export default {
   },
   created(){
     if (this.downDataProps.type == 'project') {
-      this.project = this.func_reviewers_info.projects[0].projectkey
+      this.project =this.downDataProps.project||this.func_reviewers_info.projects[0].projectkey
+
     }
 
     if(this.downDataProps.type !== 'project'){
@@ -137,6 +138,7 @@ export default {
 
   },
   mounted () {
+
   },
   methods: {
     getCookie(name) {

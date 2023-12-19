@@ -248,6 +248,9 @@ export default {
           this.projectKey = item.projectkey;
         }
       });
+      // 将当前筛选的项目字段传递到导出数据时间范围页面，用户不需要重新选择项目
+      this.downDataProps.project = this.project
+
     },
     filterRdvp(){
       let arr = this.func_reviewers_info.rdvp.filter((item)=>{
