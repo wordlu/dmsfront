@@ -92,7 +92,7 @@
           <el-table-column
             prop="name"
             label="项目名称"
-            width="180">
+            min-width="180">
             <template slot-scope="scope">
             <div class="projectkey">
               <el-tag v-if="scope.row.name" style="margin-bottom: 2px;" type="info">{{ scope.row.name }}</el-tag>
@@ -112,7 +112,8 @@
           </el-table-column>
           <el-table-column
             prop="manager"
-            label="项目经理">
+            label="项目经理"
+            width="100">
             <template slot-scope="scope">
               <div  class="reviewer_account">
                 <el-tag v-if="scope.row.manager" style="margin-bottom: 2px;" type="warning">{{ scope.row.manager }}</el-tag>
@@ -150,7 +151,7 @@
           <el-table-column
             prop="projectlevel"
             label="项目实施等级"
-            width="120">
+            width="100">
           </el-table-column>
           <el-table-column
             prop="startdate"
