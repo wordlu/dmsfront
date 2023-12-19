@@ -94,7 +94,7 @@ module.exports = {
           pkg = JSON.parse(pkg);
           pkg.version = `${version}`
           // pkg.name = packageName;
-          fs.writeFileSync(pkgPath, JSON.stringify(pkg, null, 2));
+          // fs.writeFileSync(pkgPath, JSON.stringify(pkg, null, 2));
         });
       },
       new webpack.DefinePlugin({
