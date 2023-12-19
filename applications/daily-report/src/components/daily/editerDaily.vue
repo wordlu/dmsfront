@@ -226,7 +226,7 @@
           <div class="submitForm">
             <span v-if="!notTodayTask && !editerDailyProps.row" style="font-size:10px;color:red;line-height: 28px;margin-right: 10px;">* 所选日期已经提交过日报</span>
             <el-button size="mini" @click="closeDialog">取消</el-button>
-            <el-button size="mini" :disabled="!notTodayTask && !editerDailyProps.row" type="primary" @click="submitForm('ruleForm')" :loading="btnloading">{{editerDailyProps.row?"提交编辑":"创建"}}</el-button>
+            <el-button size="mini" :disabled="!notTodayTask && !editerDailyProps.row" type="primary" @click="submitForm('ruleForm')" :loading="btnloading">{{editerDailyProps.row?"提交编辑":"保存"}}</el-button>
           </div>
         </el-form>
       </div>
@@ -302,7 +302,7 @@
             <el-input size="mini" type="textarea" :rows="5"  v-model="tableData[editerData.index].comments"  placeholder="请输入内容"></el-input>
           </el-form-item>
           <div class="submitForm">
-            <el-button size="mini" type="primary" :disabled="false" @click="submitFormEdit('ruleForm2')" :loading="btnloading">确认</el-button>
+            <el-button size="mini" type="primary" :disabled="false" @click="submitFormEdit('ruleForm2')" :loading="btnloading">保存</el-button>
             <!-- <el-button size="mini" @click="editer.dialogVisible=false">取消</el-button> -->
           </div>
         </el-form>
