@@ -116,7 +116,7 @@
             width="100">
             <template slot-scope="scope">
               <div  class="reviewer_account">
-                <el-tag v-if="scope.row.manager" style="margin-bottom: 2px;" type="warning">{{ scope.row.manager }}</el-tag>
+                <el-tag v-if="scope.row.manager" style="margin-bottom: 2px;" type="info">{{ scope.row.manager }}</el-tag>
                 <span v-else></span>
               </div>
             </template>
