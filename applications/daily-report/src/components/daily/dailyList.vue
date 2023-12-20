@@ -148,7 +148,7 @@
             </div>
           </template>
         </el-table-column>
-        <el-table-column
+        <!-- <el-table-column
           label="描述"
           width="50">
           <template slot-scope="scope">
@@ -168,7 +168,7 @@
             </el-popover>
 
           </template>
-        </el-table-column>
+        </el-table-column> -->
       <el-table-column
         fixed="right"
         align="center"
@@ -182,28 +182,28 @@
             </span>
             <el-dropdown-menu slot="dropdown">
               <!-- 首次审核 -->
-              <el-dropdown-item 
+              <el-dropdown-item
                 v-if="!isEgo(scope.row).review"
                 :disabled="(isEgo(scope.row).isNoPass&&(isEgo(scope.row).noPassName.toString()!==func_reviewers_info.user_department.self_account))"
                 command="审核">
                 审核
-                <el-tooltip 
-                  v-if="!isEgo(scope.row).review && isEgo(scope.row).isNoPass" class="item" effect="dark" 
-                  :content="`已被审核员 ${isEgo(scope.row).noPassName.toString()} 置为不通过`" 
+                <el-tooltip
+                  v-if="!isEgo(scope.row).review && isEgo(scope.row).isNoPass" class="item" effect="dark"
+                  :content="`已被审核员 ${isEgo(scope.row).noPassName.toString()} 置为不通过`"
                   placement="left">
                   <span><i class="el-icon-warning" style="color:#E6A23C"></i></span>
                 </el-tooltip>
               </el-dropdown-item>
               <!-- 重新审核 -->
-              <el-dropdown-item 
+              <el-dropdown-item
                 v-if="isEgo(scope.row).review && ((scope.row.status == '已审核' || scope.row.status == '审核不通过' || scope.row.status == '审核中' || scope.row.status == '审核通过'))"
                 :disabled="((scope.row.status == '审核不通过')&&(isEgo(scope.row).noPassName.toString()!=func_reviewers_info.user_department.self_account))"
                 command="重新审核">
                 重新审核
-                <el-tooltip 
-                  v-if="isEgo(scope.row).review && isEgo(scope.row).isNoPass&&(isEgo(scope.row).noPassName.toString()==func_reviewers_info.user_department.self_account)" 
-                  class="item" effect="dark" 
-                  :content="`已被审核员 ${isEgo(scope.row).noPassName.toString()} 置为不通过 `+(scope.row.rejectreason?scope.row.rejectreason:'')" 
+                <el-tooltip
+                  v-if="isEgo(scope.row).review && isEgo(scope.row).isNoPass&&(isEgo(scope.row).noPassName.toString()==func_reviewers_info.user_department.self_account)"
+                  class="item" effect="dark"
+                  :content="`已被审核员 ${isEgo(scope.row).noPassName.toString()} 置为不通过 `+(scope.row.rejectreason?scope.row.rejectreason:'')"
                   placement="left">
                   <i class="el-icon-warning" style="color:#E6A23C"></i>
                 </el-tooltip>
@@ -559,7 +559,7 @@ export default {
     bulkReview(){
       //批量审核
       const report_ids = this.multipleSelection.map((obj) => obj.parentId || obj.id);
-      
+
       func_report_bulk_review({
         "report_ids":report_ids,
         "review":1
@@ -635,7 +635,7 @@ export default {
       }else{
         this.$api['findAll']('projects',{shortname:projectkey}).then(res=>{
           // this.projects = res.data;
-          
+
           return res.data[0].name
         })
         // return projectkey
@@ -662,7 +662,7 @@ export default {
         //   review:false
         // }
       }
-      
+
       let idx;
       let isNoPass = false
       let noPassName = []

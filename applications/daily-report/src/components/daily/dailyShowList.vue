@@ -119,7 +119,7 @@
             </div>
           </template>
         </el-table-column>
-        <el-table-column
+        <!-- <el-table-column
           label="描述"
           width="50">
           <template slot-scope="scope">
@@ -139,7 +139,7 @@
             </el-popover>
 
           </template>
-        </el-table-column>
+        </el-table-column> -->
       <el-table-column
         fixed="right"
         align="center"

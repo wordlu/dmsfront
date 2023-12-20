@@ -1,7 +1,7 @@
 <template>
   <div id="editerDaily-content">
     <el-dialog id="editerDaily1"
-      :title="editerDailyProps.title"
+      :title="editerDailyProps.title+` `+ruleForm.date1"
       :close-on-click-modal="false"
       :visible.sync="editerDailyProps.dialogVisible"
       width="1200px"
@@ -16,19 +16,19 @@
           element-loading-text="自动拉取日报"
           element-loading-spinner="el-icon-loading"
           element-loading-background="rgba(0, 0, 0, 0.8)">
-          <el-form-item label="用户组名称" prop="region" label-width="100px">
+          <el-form-item label="用户组名称" prop="region" label-width="100px" v-show="false">
             <el-select v-model="ruleForm.department" placeholder="请选择用户组名称">
               <el-option :label="func_reviewers_info.user_department.department"></el-option>
             </el-select>
           </el-form-item>
 
-          <el-form-item label="姓名" prop="region">
+          <el-form-item label="姓名" prop="region" v-show="false">
             <el-select v-model="ruleForm.region" placeholder="请选择姓名">
               <el-option :label="ruleForm.region"></el-option>
             </el-select>
           </el-form-item>
 
-          <el-form-item label="日期" prop="date1">
+          <el-form-item label="日期" prop="date1" v-show="false">
             <el-date-picker
               disabled
               v-model="ruleForm.date1"
@@ -226,7 +226,7 @@
           <div class="submitForm">
             <span v-if="!notTodayTask && !editerDailyProps.row" style="font-size:10px;color:red;line-height: 28px;margin-right: 10px;">* 所选日期已经提交过日报</span>
             <el-button size="mini" @click="closeDialog">取消</el-button>
-            <el-button size="mini" :disabled="!notTodayTask && !editerDailyProps.row" type="primary" @click="submitForm('ruleForm')" :loading="btnloading">{{editerDailyProps.row?"提交编辑":"保存"}}</el-button>
+            <el-button size="mini" :disabled="!notTodayTask && !editerDailyProps.row" type="primary" @click="submitForm('ruleForm')" :loading="btnloading">{{editerDailyProps.row?"保存":"保存"}}</el-button>
           </div>
         </el-form>
       </div>
