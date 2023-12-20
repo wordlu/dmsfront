@@ -26,7 +26,7 @@
             </el-option>
           </el-select>
         </span>
-        <span class="from-item">
+        <!-- <span class="from-item">
           <b>部门</b>
 
           <el-select v-model="searchs.department" filterable placeholder="请选择" size="mini" clearable @change="changeDepartments();searchList()" :disabled="this.listType.name !== 'dailyReview'">
@@ -37,9 +37,9 @@
               :value="item">
             </el-option>
           </el-select>
-        </span>
+        </span> -->
         <span class="from-item">
-        <b>用户名称</b>
+        <b>项目成员</b>
         <el-select v-model="searchs.account" filterable placeholder="请选择" size="mini"  @change="changeAccount" :disabled="this.listType.name !== 'dailyReview'">
           <el-option
             v-for="item in members"
