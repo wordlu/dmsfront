@@ -59,7 +59,6 @@ import showdown from 'showdown'
 import JsonViewer from 'vue-json-viewer'
 import { getMdData } from '@/api/script';
 import sideBarVue from '@/components/sideBar/sideBar.vue';
-// import * as readme from '../../../README.md'
 
 export default {
   components: { sideBarVue , JsonViewer },

@@ -9,7 +9,7 @@
         <span>算法</span>
       </div>
       <div class="btn-add">
-        <el-button @click="contactDialog('add')" type="primary" icon="el-icon-plus">新增算法</el-button>
+        <!-- <el-button @click="contactDialog('add')" type="primary" icon="el-icon-plus">新增算法</el-button> -->
         <!-- <el-button type="info" icon="el-icon-plus" @click="clickAdd">新增算法</el-button> -->
       </div>
     </div>
