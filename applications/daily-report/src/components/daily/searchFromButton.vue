@@ -12,7 +12,7 @@
         </span>
         <el-dropdown-menu slot="dropdown"  class="btn-wrapper">
           <div >
-            <el-dropdown-item  v-for="item in not_writeList.slice(0,6)" :key="item" command="item">  <el-button type="danger" size="mini" icon="el-icon-edit-outline" @click="openEditerDaily('writeUp');setCookie('Fill_in_date', item, 7);" plain>
+            <el-dropdown-item  v-for="item in not_writeList" :key="item" command="item">  <el-button type="danger" size="mini" icon="el-icon-edit-outline" @click="openEditerDaily('writeUp');setCookie('Fill_in_date', item, 7);" plain>
               <span  style="font-family:monospace;">补填 {{item}}</span>
             </el-button><br></el-dropdown-item>
           </div>
