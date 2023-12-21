@@ -17,21 +17,21 @@
             <div class="main">
               <el-form :model="scriptInfoParamsKeyValue" ref="ruleForm" size="mini" label-width="0px" v-if="scriptInfoParamsKeys.length > 0">
                 <el-collapse>
-                    <el-collapse-item :name="item.key"  v-for="(item, index) in scriptInfoParamsKeys" :key="item.key+index">
-                      <template slot="title">
-                        {{item.title}} ({{ item.key }}): 
-                        <el-form-item label="">
-                          <el-input
-                            class="script-param-input"
-                            type="input"
-                            size="mini"
-                            :placeholder="$t(`common['请输入内容']`)"
-                            v-model="scriptInfoParamsKeyValue[item.key]">
-                          </el-input>
-                        </el-form-item>
-                      </template>
-                      <div style="margin-left: 8px;">{{ item.comment }}</div> 
-                    </el-collapse-item>
+                  <el-collapse-item :name="item.key" v-for="(item, index) in scriptInfoParamsKeys" :key="item.key+index">
+                    <template slot="title">
+                      {{item.title}} ({{ item.key }}): 
+                      <el-form-item label="">
+                        <el-input
+                          class="script-param-input"
+                          type="input"
+                          size="mini"
+                          :placeholder="$t(`common['请输入内容']`)"
+                          v-model="scriptInfoParamsKeyValue[item.key]">
+                        </el-input>
+                      </el-form-item>
+                    </template>
+                    <div style="margin-left: 8px;">{{ item.comment }}</div> 
+                  </el-collapse-item>
                 </el-collapse>
               </el-form>
               <div class="no-param" v-else>{{ $t(`script['暂无参数']`) }}</div>
@@ -91,7 +91,7 @@ export default {
       this.scriptInfoParamsData.keys =  this.scriptInfoParamsKeys
       this.$api['updateItem']('parameter-templates',this.parameterId,this.scriptInfoParamsData).then(res=>{
         this.$message({
-          message: this.$t(`script['保存成功']`),
+          message: this.$t(`common['保存成功']`),
           type: 'success'
         });
 

@@ -24,7 +24,7 @@
           </el-form-item>
           <el-form-item :label="$t(`dataSet['连接器类型']`)" v-if="activeTab == 1">
             <el-radio-group v-model="activeConnectorCategory" @change="changeActiveConnectorCategory">
-              <el-radio v-for="(item,index) in connectorconfigs" :key="index" :label="$t(`dataSet['${item.category}']`)"></el-radio>
+              <el-radio v-for="(item,index) in connectorconfigs" :key="index" :label="item.category">{{ $t(`dataSet['${item.category}']`) }}</el-radio>
             </el-radio-group>
           </el-form-item>
           <el-form-item :label="$t(`dataSet['连接器名称']`)" prop="connector" v-if="activeTab == 1">

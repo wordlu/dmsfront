@@ -367,6 +367,9 @@ export default {
     border-color: #FF7900!important;
   }
 }
+.el-radio{
+  margin-bottom: 4px!important;
+}
 #scriptList{
   height: calc(100% - 35px);
   overflow: auto;
@@ -375,6 +378,7 @@ export default {
   display: flex;
   flex-direction: column;
   padding: 20px;
+  
   // 头部
   .header{
     width: 100%;

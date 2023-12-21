@@ -11,7 +11,7 @@
             <el-input v-model="ruleForm.name"></el-input>
           </el-form-item>
           <el-form-item :label="$t(`overview['指定组长']`)" prop="owner">
-            <el-select v-model="ruleForm.owner" filterable clearable placeholder="请选择">
+            <el-select v-model="ruleForm.owner" filterable clearable :placeholder="$t(`common['请选择']`)">
               <el-option
                 v-for="item in users"
                 :key="item.id"
@@ -21,7 +21,7 @@
             </el-select>
           </el-form-item>
           <el-form-item :label="$t(`overview['指定成员']`)" prop="users" style="width: 100%;">
-            <el-select v-model="ruleForm.users" multiple filterable clearable placeholder="请选择">
+            <el-select v-model="ruleForm.users" multiple filterable clearable :placeholder="$t(`common['请选择']`)">
               <el-option
                 v-for="item in users"
                 :key="item.id"
@@ -94,13 +94,12 @@ export default {
       })
     },
     handleClose(done) {
-      this.$confirm(this.$t(`common['确认关闭']`)+'？',i18n.global.t(`common['系统提示']`), {
-          confirmButtonText: i18n.global.t(`common['确定']`),
-          cancelButtonText: i18n.global.t(`common['取消']`),
+      this.$confirm(this.$t(`common['确认关闭']`)+'？',this.$t(`common['系统提示']`), {
+          confirmButtonText: this.$t(`common['确定']`),
+          cancelButtonText: this.$t(`common['取消']`),
         })
         .then(_ => {
           this.cancel()
-          done();
         })
         .catch(_ => {});
     },
@@ -120,10 +119,10 @@ export default {
 
           if (this.ruleForm.users.length ==1&&this.ruleForm.users[0] ==usersArr[0]) {
             this.$notify({
-                title: this.$t(`overview['请修改成员']`),
-                message: this.$t(`overview['必须有非组长成员']`),
-                type: 'info'
-              });
+              title: this.$t(`overview['请修改成员']`),
+              message: this.$t(`overview['必须有非组长成员']`),
+              type: 'info'
+            });
 
             this.loading = false
             return

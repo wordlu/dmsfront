@@ -8,7 +8,6 @@ import i18n from './lang';
 import './permission' // permission control
 import jscookie from 'js-cookie'
 
-
 import ElementUI from 'element-ui';
 import 'element-ui/lib/theme-chalk/index.css';
 Vue.use(ElementUI);

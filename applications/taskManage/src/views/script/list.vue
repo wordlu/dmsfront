@@ -67,7 +67,6 @@ export default {
   },
   watch:{
     '$i18n.locale'(newValue) {
-      console.log(newValue,'翻译切换')
       this.setUrl(newValue)
     }
   },
@@ -99,7 +98,7 @@ export default {
         'filter[status]': 'running'
       }
       findAllJsonapiData(sourceuri, params).then((res) => {
-        this.stepDescription = res.meta.count ? `当前有${res.meta.count}个任务正在处理中，请耐心等待。` : '当前暂无任务正在处理。'
+        this.stepDescription = res.meta.count ? this.$t(`taskManage['当前有 {count} 个任务正在处理中，请耐心等待。']`, { "count": res.meta.count }) : this.$t(`taskManage['当前暂无任务正在处理。']`)
       })
     },
     getUrlKey: function (name) {
@@ -119,15 +118,15 @@ export default {
         cat = rowData['current']['cat']
       }
       let params = {
-          "path": data.targetPath,
-          "category": cat,
-          "action": data.type
+        "path": data.targetPath,
+        "category": cat,
+        "action": data.type
       }
       if (data.type === '开始' || data.type === '复制路径') {
         methods = 'ctx_start' //开始
         params = {
-            "path": rowData['current']['dataset']['prefix'],
-            "only_copy": data.type === '复制路径'
+          "path": rowData['current']['dataset']['prefix'],
+          "only_copy": data.type === '复制路径'
         }
       }
       qtwebMsg.sendMsg(methods, JSON.stringify(params), (qtData) => this.submitTaskStep(this.currentStepData, qtData))
@@ -145,7 +144,7 @@ export default {
       if (data.type === '复制路径' || data.type === '开始') {
         this.$message({
           type: 'success',
-          message: '路径已复制到剪贴板'
+          message: this.$t(`common['路径已复制到剪贴板']`)
         });
       }
       if(data.type === '复制路径') return;
@@ -167,7 +166,7 @@ export default {
     },
     getUrl(data, urlParam) {
       this.currentStep = data
-      this.url = data.sourceuri + this.iframeSrc + this.projectId + '?urlType=iframeUrl'
+      this.url = data.sourceuri + this.iframeSrc + this.projectId + '?urlType=iframeUrl'+`&lang=${jsCookie.get('language')}`
       if (urlParam) this.url = this.url + urlParam
     },
     getSteps() {

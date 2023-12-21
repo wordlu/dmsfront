@@ -6,7 +6,7 @@
           v-for="(item, index) in steplist"
           :key="item.id"
           :title="item.name" 
-          icon="el-icon-share" 
+          icon="el-icon-share"
           @click.native="next(index, item)"></el-step>
       </el-steps>
     </div> -->
@@ -72,7 +72,7 @@ export default {
       if (multipleSelection.length < 1) {
         this.$message({
           type: 'warning',
-          message: '请至少选择一条数据'
+          message: this.$t(`overview['请至少选择一条数据']`)
         });
         return
       }
@@ -86,12 +86,12 @@ export default {
       }).then(data => {
         this.$message({
           type: 'success',
-          message: '创建任务成功'
+          message: this.$t(`overview['创建任务成功']`)
         });
         this.dialogVisible = false
       }).catch(err => {
         const {errors: [{detail}]} = err
-        const str = detail ? detail : '创建任务失败'
+        const str = detail ? detail : this.$t(`overview['创建任务失败']`)
         this.$message({
           type: 'error',
           message: str

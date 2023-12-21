@@ -21,7 +21,8 @@ export default new Vuex.Store({
           zh: {},
           jp: {}
         };
-
+        
+        await mergeLocale('datasetStep')
         await mergeLocale('dataSet')
         await mergeLocale('common')
 

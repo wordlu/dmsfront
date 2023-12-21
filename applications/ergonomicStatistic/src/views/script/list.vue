@@ -289,7 +289,7 @@ export default {
     },
     changeGroupList(isTotal=false){
       const params = {
-          fork: 'screen'
+        fork: 'screen'
       }
       if (!isTotal){
         if (this.stepForm.stepValue) params['hierarchiesname'] = this.stepForm.stepValue
@@ -304,12 +304,11 @@ export default {
         })
         this.groupList = grouparr
       })
-
     },
     //TODO 调用一次接口，将变量置于内存，changeUserList、getUserList、changeGroupList合并成一个方法
     changeUserList(isTotal=false) {
       const params = {
-          fork: 'screen'
+        fork: 'screen'
       }
       if (!isTotal){
         if (this.stepForm.stepValue) params['hierarchiesname'] = this.stepForm.stepValue
@@ -329,7 +328,7 @@ export default {
     getUserList(isTotal=false) {
       // 添加步骤信息
       const params = {
-          fork: 'screen'
+        fork: 'screen'
       }
       if (!isTotal){
         if (this.stepForm.stepValue) params['hierarchiesname'] = this.stepForm.stepValue

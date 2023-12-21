@@ -6,6 +6,7 @@ import store from './store'
 import './icons' // icon
 import './permission' // permission control
 import i18n from './lang';
+import jscookie from 'js-cookie'
 
 import ElementUI from 'element-ui';
 import 'element-ui/lib/theme-chalk/index.css';
@@ -46,7 +47,7 @@ export async function mount(props) {
   Vue.prototype.$labelApi = labelApi //api方法共享
   Vue.prototype.$labelCaApi = labelCaApi //api方法共享
   props.onGlobalStateChange((state, prev) => {
-    i18n.locale = state.lang
+    i18n.locale = state.lang ==''?(jscookie.get('language')?jscookie.get('language'):'zh'):state.lang
   });
   render(props)
 }

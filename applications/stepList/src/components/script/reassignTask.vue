@@ -6,8 +6,8 @@
       :before-close="handleClose">
       <span>
         <el-form :model="ruleForm" :rules="rules" ref="ruleForm" size="small" label-width="100px" class="demo-ruleForm">
-          <el-form-item label="人员指定" prop="operator">
-            <el-select v-model="ruleForm.operator" filterable clearable placeholder="请选择">
+          <el-form-item :label="$t(`stepList['人员指定']`)" prop="operator">
+            <el-select v-model="ruleForm.operator" filterable clearable :placeholder="$t(`stepList['请选择']`)">
               <el-option
                 v-for="item in reassignTaskProps.group_member"
                 :key="item._user_id"
@@ -17,8 +17,8 @@
             </el-select>
           </el-form-item>
           <el-form-item>
-            <el-button type="primary" @click="submitForm('ruleForm')" :loading="loading">重新分配</el-button>
-            <el-button @click="cancel">取 消</el-button>
+            <el-button type="primary" @click="submitForm('ruleForm')" :loading="loading">{{$t(`stepList['重新分配']`)}}</el-button>
+            <el-button @click="cancel">{{$t(`common['取消']`)}}</el-button>
           </el-form-item>
         </el-form>
       </span>
@@ -39,7 +39,7 @@ export default {
       loading:false,
       rules: {
         operator: [
-          { required: true, message: '请选择工作人员', trigger: 'blur' }
+          { required: true, message: this.$t(`stepList['请选择工作人员']`), trigger: 'blur' }
         ]
       },
       activeUser:null
@@ -54,26 +54,29 @@ export default {
       this.$api['findItem']('Assignment',this.reassignTaskProps.row.attributes.current._id).then(res=>{
         console.log(res,'Assignment')
         if(res.attributes.status !== '待开始'){
-          this.$confirm('该任务已经开始，不能重新分配', '提示', {
-            confirmButtonText: '确定',
+          this.$confirm(this.$t(`stepList['该任务已经开始，不能重新分配']`), this.$t(`common['系统提示']`), {
+            confirmButtonText: this.$t(`common['确认']`),
             showCancelButton:false,
             type: 'warning'
           }).then(() => {
             this.$message({
               type: 'success',
-              message: '删除成功!'
+              message: this.$t(`common['删除成功']`)+'!'
             });
           }).catch(() => {
             this.$message({
               type: 'info',
-              message: '已取消删除'
+              message: this.$t(`common['已取消删除']`)
             });          
           });
         }
       })
     },
     handleClose(done) {
-      this.$confirm('确认关闭？')
+      this.$confirm(this.$t(`common['确认关闭']`),'',{
+        confirmButtonText:this.$t(`common['确认']`),
+        cancelButtonText:this.$t(`common['取消']`),
+      })
         .then(_ => {
           this.cancel()
           done();
@@ -89,7 +92,7 @@ export default {
           this.loading = true
           this.$api['updateItem']('Assignment',this.reassignTaskProps.row.attributes.current._id,this.ruleForm).then(res=>{
             this.$message({
-              message: '分配成功',
+              message: this.$t(`stepList['分配成功']`),
               type: 'success'
             });
             this.$emit('getList',this.reassignTaskProps.activeIndex)

@@ -1,7 +1,6 @@
 import {createI18n} from 'vue-i18n'
-import axios from 'axios'
-import jscookie from 'js-cookie'
-  
+import jscookie from 'js-cookie';
+ 
 const messages = {
   en: {},
   zh: {},
@@ -14,18 +13,5 @@ const i18n = createI18n({
   globalInjection: true, // 全局注册$t方法
   messages,
 });
-
-// mergeLocale('tagLib');
-// mergeLocale('common');
-
-// function mergeLocale(project){
-//   for(let key in messages){
-//     axios.get(`/langs/${project}/${key}.json`).then(res=>{
-//       i18n.global.mergeLocaleMessage(key, res.data);
-//     }).catch((err)=>{
-//       console.log(err,'err');
-//     })
-//   }
-// }
 
 export default i18n;

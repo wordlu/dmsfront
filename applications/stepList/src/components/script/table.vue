@@ -75,8 +75,9 @@
           </template>
         </el-table-column>
         <!-- bag名 -->
-        <el-table-column :label="'bag'+$t(`stepList['名']`)" 
+        <el-table-column :label="$t(`stepList['包名']`)" 
           :sortable="true" :sort-method="sortByDate"
+          :column-key="'file'"
           show-overflow-tooltip width="240px" class-name="cell-cursor">
           <template slot-scope="scope">
             {{getBagName(getRowData(scope.row, 'datasetPrefix'))}}
@@ -418,7 +419,7 @@ export default {
       return `${name}（${count}）`
     },
     bagCellClick(row, column, cell, event) {
-      if (column.label === "bag名") {
+      if (column.columnKey === "file") {
         // 发送qt消息，仅复制路径
         window.parent.postMessage({
             cmd: "请求QT",

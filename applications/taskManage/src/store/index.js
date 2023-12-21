@@ -23,6 +23,7 @@ export default new Vuex.Store({
         };
 
         await mergeLocale('common')
+        await mergeLocale('taskManage')
 
         resolve(true)
 

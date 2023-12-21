@@ -2,7 +2,7 @@
   <div id="addData">
     <el-dialog
       v-dialogDrag
-      :title="$t(`dataSet['编辑数据集']`)"
+      :title="$t(`common['编辑数据集']`)"
       v-loading="loading"
       :visible.sync="editDataProps.dialogVisible"
       width="480px"
