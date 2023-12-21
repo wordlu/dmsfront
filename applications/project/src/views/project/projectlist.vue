@@ -154,6 +154,7 @@ export default {
       // 标注：base、cx查list
       this.$api['findAll']('projects',{}).then(res=>{
         this.projectList = res.data
+        jsCookie.set('customflow',res.data.customflow)
       }).catch(error=>{
         console.log(error)
       })

@@ -14,7 +14,7 @@
         <svg-icon class="openlevel" icon-class="openlevel" style="width: 12px;height: 12px;" v-if="item.openlevel" />
         <div class="list-item-l2" v-if="item.openlevel && item.isShow">
           <div class="list-item-l2-list">
-            <div class="list-item-l2-item" v-for="(l2_item,l2_index) in item.children" :key="l2_index" @click.stop="toPath(l2_item)">
+            <div class="list-item-l2-item" v-for="(l2_item,l2_index) in item.children" :key="l2_index" @click.stop="toPath(l2_item)" v-if="l2_item.isShow">
               {{ l2_item.name }}
             </div>
           </div>
@@ -64,16 +64,19 @@ export default {
               name:"编辑流程",
               path:`/project/flowEdit/`,
               idType:'flowId',
+              isShow:jsCookie.get('customflow') == 'true'?true:false
             },
             {
               name:"当前流程",
               path:`/project/projectFlow/`,
               idType:'flowId',
+              isShow:true
             },
             {
               name:"历史记录",
               path:`/project/projectFlowHistory/`,
               idType:'flowId',
+              isShow:true
             }
           ]
         },
@@ -154,7 +157,7 @@ export default {
           }else{
             this.$router.push(item.path)
           }
-
+          window.location.reload()
         }
       }
     }
