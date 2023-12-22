@@ -1141,7 +1141,7 @@ export default {
       top: 24px;
       color: #FF7900;
       font-size: 14px;
-      left: 96px;
+      left: 200px;
       cursor: pointer;
     }
   }

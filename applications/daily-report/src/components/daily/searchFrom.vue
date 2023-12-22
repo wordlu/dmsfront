@@ -38,17 +38,17 @@
             </el-option>
           </el-select>
         </span> -->
-        <span class="from-item">
+        <span class="from-item" v-if="this.listType.name == 'dailyReview'">
         <b>项目成员</b>
-        <el-select v-model="searchs.account" filterable placeholder="请选择" size="mini"  @change="changeAccount" :disabled="this.listType.name !== 'dailyReview'">
-          <el-option
-            v-for="item in members"
-            :key="item"
-            :label="item"
-            :value="item">
-          </el-option>
-        </el-select>
-      </span>
+          <el-select v-model="searchs.account" filterable placeholder="请选择" size="mini"  @change="changeAccount" :disabled="this.listType.name !== 'dailyReview'" >
+            <el-option
+              v-for="item in members"
+              :key="item"
+              :label="item"
+              :value="item">
+            </el-option>
+          </el-select>
+        </span>
         <span class="from-item">
           <b>审核状态</b>
           <el-select v-model="searchs.status" placeholder="请选择" size="mini" @change="changeStatus">
