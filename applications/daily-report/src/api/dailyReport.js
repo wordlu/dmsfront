@@ -134,10 +134,10 @@ export function updatePassword(data){
     data
   })
 }
-
+// 新人员导入
 export function func_report_user(data){
   return request({
-    url: `/api/func_report_user/`,
+    url: `/api/func-users`,
     method: 'POST',
     data
   })
@@ -228,6 +228,14 @@ export function fetchComponentsAction(query) {
     headers: {
       'Ld-Project': query.LDProject
     }
+  })
+}
+
+// 新人员树
+export function func_users_tree(){
+  return request({
+    url: `/api/func-users/`,
+    method: 'GET',
   })
 }
 

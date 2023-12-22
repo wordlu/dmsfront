@@ -12,7 +12,7 @@
       </div>
     </div>
     <div class="group-tree-box">
-      <el-tree :data="trees" :props="treeProps" :lazy="true" :load="loadNode" @node-click="handleNodeClick"></el-tree>
+      <el-tree :data="trees" :props="treeProps" :lazy="false" @node-click="handleNodeClick"></el-tree>
     </div>
     <!-- dialog -->
     <addPTempGroupVue :addPTempGroupProps="addPTempGroupProps" @reList="getUserList()" v-if="addPTempGroupProps.dialogVisible"/>
@@ -22,6 +22,8 @@
 <script>
 // import {groups_children,label_tasks_groups_remove } from '@/api/label_dms'
 import addPTempGroupVue from '@/components/projectManage/addPTempGroup.vue'
+import { func_users_tree } from '@/api/dailyReport'
+
 export default {
   components:{
     addPTempGroupVue
@@ -64,73 +66,21 @@ export default {
       this.addPTempGroupProps.row = this.selectedNode
       this.addPTempGroupProps.dialogVisible = true
     },
-    loadNode(node, resolve) {
-      if (node.level === 2) {
-
-        console.log(node,'2');
-        if (node.data.cat == "departments") {
-          // let department  = node.data.name
-          // let data= {
-          //   "department":department
-          // }
-
-          let departmentid  = node.data.relationships.department.data.id
-          let data= {
-            "departmentid":departmentid
-          }
-          this.$emit('child-event', data);
-        }else if(node.data.cat == "groups") {
-          let group  = node.data.relationships.group.data.id
-          let data= {
-            "groups":group
-          }
-          this.$emit('child-event', data);
-        }
-        resolve([]);
-
-      } else if (node.level === 1) {
-
-
-
-        console.log(node,'node');
-        if (node.data) {
-          this.$api['findAll']('structures',{parent:node.data.id,include:'group'}).then(res=>{
-
-            this.$emit('groupsList', res.data);
-            console.log(res, "tttttt");
-
-
-            // 二级临时组打开 特殊处理
-            if(node.data.cat == "groups"){
-              // 覆盖name
-              let includedArr = [...res.included]
-              let dataArr = [...res.data]
-              const map = new Map();
-              includedArr.forEach(obj => map.set(obj.id, obj));
-              dataArr.forEach(obj => {
-                if (map.has(obj.relationships.group.data.id)) {
-                  const matchedObj = map.get(obj.relationships.group.data.id);
-                  obj.name = matchedObj.name;
-                  console.log(matchedObj.name,'matchedObj');
-                }
-              });
-              resolve(dataArr);
-            }else{
-              resolve(res.data);
-            }
-
-
-          })
-
-        }
-      }
-    },
     // 组织架构一级
     getGroups(){
+
       this.$api['findAll']('structures',{level:1,}).then(res=>{
 
         this.trees = res.data;
-        console.log(this.trees, "tttttt");
+        console.log(res.data,'老接口');
+        // console.log(this.trees, "tttttt");
+      })
+      // return
+      func_users_tree().then(res=>{
+        console.log(res.data,'新接口');
+
+        this.trees = res.data;
+        // console.log(this.trees, "tttttt");
       })
     },
     addGroup(){
@@ -279,6 +229,21 @@ export default {
       return null;
     },
     handleNodeClick(node) {
+
+
+      //
+      if (node.level === 2) {
+        console.log(node,'2');
+        let departmentid  = node.departmentid
+          let data= {
+            "departmentid":departmentid
+          }
+          console.log(data,'data');
+          this.$emit('child-event', data);
+
+      }
+      return
+      //
       this.selectedNode = node;
 
       this.level2groupid = null

@@ -1,7 +1,7 @@
 <template>
   <div id="personne">
     <!-- 组织架构树 -->
-    <!-- <zTreeVue  @child-event="handleChildEvent" @reData="reData" :treesOptions="treesOptions" @groupsList="groupsList" @getUserList="getUserList()"/> -->
+    <zTreeVue  @child-event="handleChildEvent" @reData="reData" :treesOptions="treesOptions" @groupsList="groupsList" @getUserList="getUserList()"/>
     <el-card class="box-card">
       <span class="title">人员管理</span>
       <!-- 按钮 -->
@@ -77,9 +77,12 @@
           width="250">
         </el-table-column>
         <el-table-column
-          prop="role"
+          prop="roles"
           label="角色"
           width="250">
+          <template slot-scope="scope">
+            {{ scope.row.role!=''?scope.row.role:scope.row.roles.join(',') }}
+          </template>
         </el-table-column>
         <el-table-column
           prop="created"
@@ -148,14 +151,14 @@
 import addPersonneVue from '@/components/projectManage/addPersonne.vue'
 import uploadFileVue from '@/components/projectManage/uploadFile.vue'
 import updatePassWordProps from '@/components/projectManage/updatePassWord.vue'
-// import zTreeVue from '@/components/ztree/index.vue'
+import zTreeVue from '@/components/ztree/index.vue'
 export default {
   props:{
     editPersonProps:''
   },
   components:{
     addPersonneVue , uploadFileVue , updatePassWordProps,
-    // zTreeVue
+    zTreeVue
   },
   data(){
     return{
@@ -439,13 +442,13 @@ export default {
       this.getList(this.searchInfo);
     },
     addPersonne(){
-      this.$message({
-        showClose: true,
-        duration:0,
-        message: '请联系管理员进行操作,后期开发,请联系管理员张天阳tianyang.zhang@liangdao.ai'
-      })
+      // this.$message({
+      //   showClose: true,
+      //   duration:0,
+      //   message: '请联系管理员进行操作,后期开发,请联系管理员张天阳tianyang.zhang@liangdao.ai'
+      // })
 
-      return
+      // return
       this.addPersonneProps.dialogVisible = true;
     },
     dateFormat(fmt, date) {
@@ -476,11 +479,11 @@ export default {
 
 <style lang="scss">
 #personne{
-  padding: 10px;
+  // padding: 10px;
   width: 100%;
   height: 100%;
   font-size: 14px;
-  // display: flex;
+  display: flex;
   .title{
     font-family: Poppins;
           font-style: normal;
@@ -493,7 +496,7 @@ export default {
   }
   .el-card{
     width: 100%;
-    height: calc(100vh - 105px);
+    height: calc(100vh - 85px);
     .el-card__body{
       height: 100%;
       display: flex;
