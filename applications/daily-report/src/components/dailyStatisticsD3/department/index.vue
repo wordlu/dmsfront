@@ -212,8 +212,6 @@ export default {
       // 各部门投入工作量 (人/天)
       const allData1ParamsString = JSON.stringify(departmentParams.allData1Params)
       const allData1ParamsData = this.setValuesForParams(allData1ParamsString)
-      console.log(22222)
-      console.log(this.departmentVal)
       func_report_statistics_charts(JSON.parse(allData1ParamsData)).then(res=>{
         this.allData1.activeContent.x = "name"
         this.allData1.activeContent.y = "sumtime"

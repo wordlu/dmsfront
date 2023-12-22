@@ -148,6 +148,9 @@ export default class PhPieChartPolicy extends policy{
             .append("xhtml:div")//塞上支持flex布局的div container
             .style("display", "flex")
             .style("flex-wrap", "wrap")
+            .style("padding-bottom", "10px")
+            .style("height", "45px")
+            .style("overflow-y", "auto")
             .style("justify-content", "center")
             .style("width", () => width+'px')
             .selectAll(".legend")

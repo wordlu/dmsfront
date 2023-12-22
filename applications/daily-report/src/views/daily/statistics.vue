@@ -6,6 +6,7 @@
           <span class="title">日报统计</span>
         </div>
         <div class="form-area">
+          <!-- 项目统计 -->
           <label class="label-title" v-if="tabPositionPage == 'projectlead'">
             项目选择
           </label>
@@ -48,7 +49,7 @@
             </el-option-group>
           </el-select>
 
-
+          <!-- 部门统计 -->
           <label class="label-title" v-if="tabPositionPage == 'department_leader'">
             部门选择
           </label>
@@ -82,7 +83,20 @@
             <!-- <el-button @click="downData('pre')" style="margin-left: 10px;" size="mini" type="primary">售前项目数据导出<i class="el-icon-download el-icon--right"></i></el-button> -->
           </div>
 
-          <div v-if="tabPositionPage == 'department_leader'">
+          <!-- BU统计 -->
+          <label class="label-title" v-if="tabPositionPage == 'rdvp'">
+            BU选择
+          </label>
+          <el-select v-model="BUVal" size="mini" v-if="tabPositionPage == 'rdvp'" filterable placeholder="请选择部门">
+            <el-option
+              v-for="item in BUArray"
+              :key="item.id"
+              :label="item.name"
+              :value="item.id">
+            </el-option>
+          </el-select>
+
+          <div v-if="tabPositionPage == 'rdvp'">
             <el-button  class="button-normal complete-btn" size="mini" icon="el-icon-download" plain @click="dropdownDropClick">
               <span style="font-family:monospace;">导出</span>
               <!-- <i class="el-icon-arrow-down el-icon--right"></i> -->
@@ -93,11 +107,10 @@
               </span>
               <el-dropdown-menu slot="dropdown"  class="btn-wrapper">
                 <div >
-                  <el-dropdown-item  command="department">部门数据导出</el-dropdown-item>
+                  <el-dropdown-item  command='all'>数据导出</el-dropdown-item>
                 </div>
               </el-dropdown-menu>
             </el-dropdown>
-            <!-- <el-button @click="downData('department')" style="margin-left: 10px;" size="mini" type="primary">部门数据导出<i class="el-icon-download el-icon--right"></i></el-button> -->
           </div>
 
           <!-- <div v-if="tabPositionPage == 'rdvp'">
@@ -115,9 +128,10 @@
         <span slot="label"><i class="el-icon-help"></i> 部门统计</span>
         <department :search="search" :departmentVal="departmentVal" :activeProject="project" :projectKey="projectKey" :tabPosition="tabPosition" @setProjects="getProjects" v-if="tabPositionPage == 'department_leader'"/>
       </el-tab-pane>
-      <!-- <el-tab-pane label="研发中心" name="rdvp" v-if="rdvp">
-        <RDCenterVue :search="search" :activeProject="project" :projectKey="projectKey" @setProjects="getProjects" v-if="tabPositionPage == 'rdvp'"/>
-      </el-tab-pane> -->
+      <el-tab-pane name="rdvp" v-if="rdvp">
+        <span slot="label"><i class="el-icon-tickets"></i> BU统计</span>
+        <RDCenterVue :search="search" :BUVal="BUVal" :activeProject="project" :projectKey="projectKey" @setProjects="getProjects" v-if="tabPositionPage == 'rdvp'"/>
+      </el-tab-pane>
     </el-tabs>
 
     <downDataVue :downDataProps="downDataProps" v-if="downDataProps.dialogVisible"/>
@@ -133,7 +147,7 @@ import downDataVue from '@/components/daily/downData.vue'
 
 import projectVue from '@/components/dailyStatisticsD3/project'
 import department from '@/components/dailyStatisticsD3/department';
-import RDCenterVue from '@/components/dailyStatisticsNew/RDCenter'
+import RDCenterVue from '@/components/dailyStatisticsD3/RDCenter'
 
 import Cookies from 'js-cookie'
 export default {
@@ -195,7 +209,9 @@ export default {
         level:1
       },
       activeProject:'',
-      departmentVal: ''
+      departmentVal: '',
+      BUArray: [],
+      BUVal: ''
     }
   },
   watch:{
@@ -225,6 +241,7 @@ export default {
       this.isProjectlead = true
       this.isDepartment_leader = true
       this.rdvp = true
+      this.getBUData()
     }
 
     for(let i=0;i<this.func_reviewers_info.projects.length;i++){
@@ -238,6 +255,15 @@ export default {
     }
   },
   methods:{
+    getBUData() {
+      let options={
+        'filter[level]': 1
+      }
+      this.$api['findAll']('structures',options).then(async res=>{
+        this.BUArray = res.data
+        this.BUVal = res.data[0] ? res.data[0]['id'] : ''
+      })
+    },
     dropdownDropClick() {
       //开启菜单
       this.$refs.dropdownDrop.show();
