@@ -82,7 +82,8 @@
           label="角色"
           width="250">
           <template slot-scope="scope">
-            {{ scope.row.role!=''?scope.row.role:scope.row.roles.join(',') }}
+            <!-- {{ scope.row.role!=''?scope.row.role:scope.row.roles.join(',') }} -->
+            {{scope.row.roles.join(',')}}
           </template>
         </el-table-column>
         <el-table-column
@@ -113,6 +114,7 @@
                 <el-dropdown-menu slot="dropdown">
                   <!-- <el-dropdown-item command="编辑"  size="small"  icon="el-icon-more">编辑</el-dropdown-item> -->
                   <el-dropdown-item command="修改密码"  size="small" icon="el-icon-more">修改密码</el-dropdown-item>
+                  <el-dropdown-item command="归档"  size="small" icon="el-icon-more">归档</el-dropdown-item>
                   <!-- <el-dropdown-item command="删除"  size="small" icon="el-icon-more">删除</el-dropdown-item> -->
 
 
@@ -148,7 +150,8 @@
 </template>
 
 <script>
-// import { get_departments } from '@/api/dailyReport'
+import { func_users_synchronous,func_remove_user_roles } from '@/api/dailyReport'
+
 import addPersonneVue from '@/components/projectManage/addPersonne.vue'
 import uploadFileVue from '@/components/projectManage/uploadFile.vue'
 import updatePassWordProps from '@/components/projectManage/updatePassWord.vue'
@@ -225,7 +228,19 @@ export default {
   methods:{
 
     synchronization() {
+      // this.$message({
+      //   message: '同步中'
+      // })
       // 人员同步
+      func_users_synchronous().then((res)=>{
+
+        console.log(res.data.message);
+        this.$message({
+          type: 'success',
+          message: res.data.message
+      })
+        // alert('人员同步')
+      })
     },
     handleCommand(command, row) {
       console.log(command, row)
@@ -238,7 +253,20 @@ export default {
         this.deletePersonne(row)
       } else if (command == '修改密码'){
         this.updatePassWord(row)
+      } else if (command == '归档'){
+        this.remove_user_roles(row)
       }
+    },
+    remove_user_roles(row){
+      func_remove_user_roles(row).then((res)=>{
+        // alert('归档')
+        // console.log(res);
+        this.$message({
+            type: 'success',
+            message: res.data.message||res.data.msg
+          });
+
+      })
     },
     handleClickDropdown(e){
       this.activeRow = e
