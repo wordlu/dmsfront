@@ -381,13 +381,13 @@ export default {
       })
     },
     updatePassWord(row){
-      this.$message({
-        showClose: true,
-        duration:0,
-        message: '请联系管理员进行操作,后期开发,请联系管理员张天阳tianyang.zhang@liangdao.ai'
-      })
+      // this.$message({
+      //   showClose: true,
+      //   duration:0,
+      //   message: '请联系管理员进行操作,后期开发,请联系管理员张天阳tianyang.zhang@liangdao.ai'
+      // })
 
-      return
+      // return
       this.updatePassWordProps.row = row
       this.updatePassWordProps.dialogVisible = true
     },
