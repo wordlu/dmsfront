@@ -7,8 +7,9 @@
       <!-- 按钮 -->
       <span class="from-item" style="text-align: right;position: relative;bottom: 25px;" v-if="!editPersonProps">
         <!-- <el-button @click="search" type="success" icon="el-icon-search" size="mini">搜索</el-button> -->
-          <el-button icon="el-icon-edit" @click="addPersonne" size="mini" type="primary">人员录入</el-button>
+          <!-- <el-button icon="el-icon-edit" @click="addPersonne" size="mini" type="primary">人员录入</el-button> -->
           <!-- <el-button @click="updateFile" icon="el-icon-document-add" size="mini" type="success">批量导入</el-button> -->
+          <el-button icon="el-icon-edit" @click="synchronization" size="mini" type="primary">人员同步</el-button>
       </span>
         <!-- <span class="from-item" >
 
@@ -110,9 +111,9 @@
                   <el-button @click="handleClickDropdown(scope.row)" type="text" size="small" icon="el-icon-more"></el-button>
                 </span>
                 <el-dropdown-menu slot="dropdown">
-                  <el-dropdown-item command="编辑"  size="small"  icon="el-icon-more">编辑</el-dropdown-item>
+                  <!-- <el-dropdown-item command="编辑"  size="small"  icon="el-icon-more">编辑</el-dropdown-item> -->
                   <el-dropdown-item command="修改密码"  size="small" icon="el-icon-more">修改密码</el-dropdown-item>
-                  <el-dropdown-item command="删除"  size="small" icon="el-icon-more">删除</el-dropdown-item>
+                  <!-- <el-dropdown-item command="删除"  size="small" icon="el-icon-more">删除</el-dropdown-item> -->
 
 
                 </el-dropdown-menu>
@@ -222,6 +223,10 @@ export default {
     this.getList()
   },
   methods:{
+
+    synchronization() {
+      // 人员同步
+    },
     handleCommand(command, row) {
       console.log(command, row)
       // const row = this.tableTreeData.filter(it => it.id === rowdata.parentId)[0]
