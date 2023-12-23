@@ -18,7 +18,7 @@
           </div>
         </el-dropdown-menu>
       </el-dropdown>
-      <el-button size="mini" class="button-normal" icon="el-icon-upload2" @click="updateFile()" plain>日 报 导 入</el-button>
+      <el-button size="mini" class="button-normal" icon="el-icon-upload2" @click="updateFile()" plain v-if="accountValue =='alfredyang'">日 报 导 入</el-button>
       <el-button type="primary" size="mini" icon="el-icon-plus" @click="openEditerDaily('write')">填 写 日 报</el-button>
     </div>
     <uploadFileVue :uploadFileProps="uploadFileProps" @reList="reList" v-if="uploadFileProps.dialogVisible"/>
@@ -138,6 +138,10 @@ export default {
     this.getNowTime()
   },
   mounted() {
+    this.accountValue = this.getCookieValue('account');
+
+    // console.log('Account Value:', this.accountValue);
+
     this.$nextTick(()=>{
       this.searchs.status = this.auditStatus[0].value
       if(this.listType.name == 'dailyReview'){
@@ -183,6 +187,18 @@ export default {
     })
   },
   methods:{
+    getCookieValue(cookieName) {
+      const cookies = document.cookie.split('; ');
+
+      for (const cookie of cookies) {
+        const [name, value] = cookie.split('=');
+        if (name === cookieName) {
+          return value;
+        }
+      }
+
+      return null; // 如果找不到指定的Cookie，则返回null或其他默认值
+    },
     dropdownDropClick() {
       //开启菜单
       this.$refs.dropdownDrop.show();

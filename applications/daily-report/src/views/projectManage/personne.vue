@@ -17,7 +17,7 @@
       <div class="header">
         <span class="from-item">
           <b>人员名称：</b>
-          <el-input size="mini" v-model="searchs.account" placeholder="请输入人员名称" clearable></el-input>
+          <el-input size="mini" v-model="searchs.name" placeholder="请输入人员名称" clearable></el-input>
         </span>
         <span class="from-item">
           <b>部门：</b>
@@ -68,9 +68,13 @@
         >
         <el-table-column
           fixed
-          prop="account"
+          prop="name"
           label="名称"
           width="250">
+          <template slot-scope="scope">
+
+            {{scope.row.name||scope.row.account}}
+          </template>
         </el-table-column>
         <el-table-column
           prop="department"
@@ -169,7 +173,7 @@ export default {
       treesOptions:[],
       departments:[],
       searchs:{
-        account:null,
+        name:null,
         // department:null,
         departmentid:null,
         groups:null,
