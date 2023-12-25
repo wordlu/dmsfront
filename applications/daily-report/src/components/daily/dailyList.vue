@@ -286,6 +286,7 @@ export default {
       tableHeight:0,
       loading:false,
       projects:[],
+      projects1:[],
       multipleSelection:[],
       activeRow:{},
       usernamesArray: []
@@ -635,6 +636,9 @@ export default {
       this.$api['findAll']('projects',{level:2}).then(res=>{
         this.projects = res.data;
       })
+      this.$api['findAll']('projects',{level:1}).then(res=>{
+        this.projects1 = res.data;
+      })
     },
     filerProject(name){
       let arr = this.projects.filter(item=>{
@@ -647,6 +651,7 @@ export default {
       }
     },
     filterName(projectkey){
+      // console.log(projectkey);
       let arr =  this.func_reviewers_info.projects.filter(item=>{
         return item.projectkey == projectkey
       })
@@ -654,11 +659,22 @@ export default {
       if(arr.length>0){
         return arr[0].name
       }else{
-        this.$api['findAll']('projects',{shortname:projectkey}).then(res=>{
-          // this.projects = res.data;
-          
-          return res.data[0].name
+        let arr2 = this.projects1.filter(item=>{
+          return item.shortname == projectkey
         })
+        if(arr2.length>0){
+          return arr2[0].name
+        }else{
+          return projectkey
+        }
+
+
+
+        // this.$api['findAll']('projects',{shortname:projectkey}).then(res=>{
+        //   // this.projects = res.data;
+
+        //   return res.data[0].name
+        // })
         // return projectkey
       }
     },

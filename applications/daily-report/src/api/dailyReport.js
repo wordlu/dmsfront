@@ -239,4 +239,39 @@ export function func_users_tree(){
   })
 }
 
+// 新 部门列表
+export function func_users_dep(params){
+  return request({
+    url: `/api/func-users/`,
+    method: 'GET',
+    params
+  })
+}
+// 新 同步
+export function func_users_synchronous(){
+  return request({
+    url: `/api/func-users-synchronous/`,
+    method: 'GET',
+  })
+}
+
+// 人员归档
+export function func_remove_user_roles(data){
+  return request({
+    url: `/api/func-remove-user-roles/`,
+    method: 'POST',
+    data
+  })
+}
+// 新 项目列表
+export function func_user_projects(params){
+  return request({
+    url: `/api/func-user-projects`,
+    method: 'GET',
+    params
+  })
+}
+
+
+
 

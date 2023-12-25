@@ -69,15 +69,15 @@ export default {
     // 组织架构一级
     getGroups(){
 
-      this.$api['findAll']('structures',{level:1,}).then(res=>{
+      // this.$api['findAll']('structures',{level:1,}).then(res=>{
 
-        this.trees = res.data;
-        console.log(res.data,'老接口');
-        // console.log(this.trees, "tttttt");
-      })
+      //   this.trees = res.data;
+      //   console.log(res.data,'老接口');
+      //   // console.log(this.trees, "tttttt");
+      // })
       // return
       func_users_tree().then(res=>{
-        console.log(res.data,'新接口');
+        // console.log(res.data,'新接口');
 
         this.trees = res.data;
         // console.log(this.trees, "tttttt");

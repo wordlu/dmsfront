@@ -907,7 +907,11 @@ export default {
         }
 
         if(normaltime <= 8){
-          this.$confirm(`正常工时为 ${normaltime} 小时，加班工时为 ${overtime} 小时 是否提交?`, '提示', {
+
+          let let8=(normaltime==8) ?`正常工时为 ${normaltime} 小时，加班工时为 ${overtime} 小时 是否提交?`:'正常工时未满8小时是否提交?'
+
+
+          this.$confirm(`${let8}`, '提示', {
             confirmButtonText: '确定',
             showCancelButton:true,
             type: 'warning'

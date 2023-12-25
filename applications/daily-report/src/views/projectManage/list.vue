@@ -32,7 +32,7 @@
         </span>
         <span class="from-item">
           <b>部门：</b>
-          <el-select v-model="searchs.department" filterable placeholder="请选择部门" size="mini"  :disabled="!isVp"  :clearable="this.func_reviewers_info.user_department.department =='rdvp'"  @change="search">
+          <el-select v-model="searchs.department" filterable placeholder="请选择部门" size="mini"    :clearable="this.func_reviewers_info.user_department.department =='rdvp'"  @change="search">
             <el-option
               v-for="item in departments"
               :key="item"
@@ -242,6 +242,9 @@ import projectApprovalVue from '@/components/projectManage/projectApproval.vue'
 import { fetchComponentsAction } from '@/api/dailyReport'
 
 import downDataPeople from '@/components/daily/downDataPeople.vue'
+import { func_users_dep } from '@/api/dailyReport'
+
+
 export default {
   components:{
     addProject , projectApprovalVue,downDataPeople,editPerson
@@ -337,6 +340,12 @@ export default {
     for(let key in this.func_reviewers_info.departments){
       this.departments.push(key)
     }
+    console.log(this.departments,'this.departments');
+    func_users_dep({'dailytype':'dailyStatistics'})
+    .then(res=>{
+        console.log(res.data,'departments');
+
+      })
     let account = Cookies.get('account')
     for(let i=0;i<this.func_reviewers_info.rdvp.length;i++){
       if(this.func_reviewers_info.rdvp[i] == account){

@@ -101,6 +101,8 @@
 <script>
 import Cookies from 'js-cookie'
 import uploadFileVue from '@/components/projectManage/uploadFile2.vue'
+//
+import { func_user_projects } from '@/api/dailyReport'
 export default {
   components:{
     uploadFileVue
@@ -212,10 +214,13 @@ export default {
   },
   mounted() {
     this.$nextTick(()=>{
-      this.searchs.status = this.auditStatus[0].value
+
+
       if(this.listType.name == 'dailyReview'){
         this.searchs.account = '全部'
+        this.searchs.status = this.auditStatus[1].value
       }else{
+        this.searchs.status = this.auditStatus[0].value
         this.searchs.account = Cookies.get("account")
         this.accounts.push(this.searchs.account)
       }
@@ -240,16 +245,34 @@ export default {
         }else{
           this.members = [Cookies.get("account")]
         }
-
+        // 日
         this.projects = JSON.parse(JSON.stringify(this.func_reviewers_info.projects));
         this.projects2 = this.projects.filter(item => item.level == 2);
 
-        this.projects = this.projects.filter(item => item.level == 1);
+
+        func_user_projects({
+          'dailytype':  this.listType.name
+        }).then((res)=>{
+          console.log(res.data,'对比',JSON.parse(JSON.stringify(this.func_reviewers_info.projects)));
+          // return
+          if (this.listType.name !== 'dailyReview') {
+            this.projects = res.data;
+          }else{
+            this.projects = this.projects.filter(item => item.level == 1);
+          }
+
+          this.projects.unshift({projectkey: "全部",projectlead: ""})
+
+          // this.projects2 = this.projects.filter(item => item.level == 2);
+
+          // this.projects = this.projects.filter(item => item.level == 1);
+        })
+
         console.log(this.projects,'this.projects');
         // 过滤
 
       }
-      this.projects.unshift({projectkey: "全部",projectlead: ""})
+
       this.searchs.projects = "全部"
       this.searchs_bak = JSON.parse(JSON.stringify(this.searchs))
       this.$emit('setSearchInfo',JSON.parse(JSON.stringify(this.searchs)))

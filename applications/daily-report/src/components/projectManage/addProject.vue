@@ -17,7 +17,7 @@
             </el-col>
             <el-col :span="8">
               <el-form-item label="项目缩写" prop="shortname">
-                <el-input v-model="ruleForm.shortname"></el-input>
+                <el-input v-model="ruleForm.shortname" :disabled="addProjectProps.type == 'edit'"></el-input>
               </el-form-item>
             </el-col>
             <el-col :span="8">

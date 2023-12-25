@@ -18,7 +18,7 @@
         </span>
       </div>
       <searchFrom @setSearchInfo="getSearchInfo"  :searchInfo="searchInfo" :func_report_bulk_review="func_report_bulk_review"  :listType="{name:'dailyReview'}" />
-      
+
     </el-card>
     <el-card class="box-card" style="height:76.5vh;display: flex;" shadow="never">
       <dailyListVue ref="dailyListVue" :searchInfo="searchInfo" :listType="{name:'dailyReview'}" @openReViewDaily="openReViewDaily" />
