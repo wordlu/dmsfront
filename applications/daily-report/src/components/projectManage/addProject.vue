@@ -27,6 +27,7 @@
             </el-col>
           </el-row>
           <el-row>
+            <!-- todo -->
             <el-col :span="8">
               <el-form-item label="项目来源" prop="source">
                 <el-select v-model="ruleForm.source" placeholder="请选择项目来源">
@@ -51,7 +52,7 @@
               <el-form-item label="项目经理" prop="manager">
                 <el-select v-model="ruleForm.manager" placeholder="请选择项目经理">
                   <!-- .filter((item) => item.account) -->
-                  <el-option v-for="(item,index) in managers.filter((item) => (item.account!=='shujuan.chu'&&item.account!=='qun.wang'))" :key="index" :label="item.account" :value="item.account"></el-option>
+                  <el-option v-for="(item,index) in managers" :key="index" :label="item" :value="item"></el-option>
                 </el-select>
               </el-form-item>
             </el-col>
@@ -273,7 +274,8 @@
 
 <script>
 
-import { getProject_new ,addProject_new } from '@/api/dailyReport'
+// todo
+import { getProject_new ,addProject_new,func_bu_dep_manager } from '@/api/dailyReport'
 export default {
   props:{
     addProjectProps:{
@@ -282,6 +284,7 @@ export default {
   },
   data() {
     return {
+      get_bu_dep_managerData:[],
       personNum:'',//编辑项目
       users:[],//编辑项目用户情况
       checkedUsers:[],//选中用户列表
@@ -350,7 +353,7 @@ export default {
         ],
       },
       sources:[
-        '研发中心','新业务部','数据业务部'
+        // '研发中心','新业务部','数据业务部'
       ],
       departments:[],
       projecttypes:[
@@ -406,57 +409,71 @@ export default {
       return this.$store.getters.func_reviewers_info
     }
   },
+  watch: {
+    // 监视 message 数据的变化
+        // 监听 ruleForm.source 的变化
+    'ruleForm.source': function(newValue, oldValue) {
+      console.log('ruleForm.source 变化了，新值为:', newValue, '旧值为:', oldValue);
+      if (!newValue) {
+        return
+      }else{
+        // 已经改变
+        if(!oldValue){
+          // 首次 或者插入
+
+        }else{
+          this.ruleForm.department = '';
+          this.ruleForm.manager = ''
+        }
+      }
+      if (this.ruleForm.department) {
+        // this.ruleForm.department = ''
+      }
+      let departments = this.get_bu_dep_managerData.filter(item => item.bu_name === newValue);
+
+      this.departments = departments[0].departments.map(item => item.children_department_name)
+
+      // let departments2 = departments.departments.map(item => item.children_department_name)
+
+      // this.departments = departments.departments.map(item => item.children_department_name);
+      console.log(departments[0].departments.map(item => item.children_department_name),'表');
+      // 在这里执行你想要的操作
+    },
+    'ruleForm.department': function(newValue, oldValue) {
+      console.log('ruleForm.source 变化了，新值为:', newValue, '旧值为:', oldValue);
+      if (!newValue) {
+        return
+      }else{
+
+      }
+
+      let departments = this.get_bu_dep_managerData.filter(item => item.bu_name === this.ruleForm.source);
+      let manList = departments[0].departments.filter(item => item.children_department_name === newValue)
+      this.managers = manList[0].manager
+      console.log(manList[0],'部门变化');
+      // 在这里执行你想要的操作
+    },
+    'ruleForm.manager': function(newValue, oldValue) {
+      console.log('ruleForm.source 变化了，新值为:', newValue, '旧值为:', oldValue);
+      if (!oldValue) {
+        return
+      }
+      // 在这里执行你想要的操作
+    }
+  },
   created(){
-    let projectId =  ''
-    if(this.addProjectProps.type == 'edit'){
-      let row = JSON.parse(JSON.stringify(this.addProjectProps.row))
-      projectId = row.id
-      console.log(row,'rrr');
-      this.ruleForm.shortname = row.shortname;
-      this.ruleForm.projectnumber = row.projectnumber;
-      this.ruleForm.name = row.name
-      this.ruleForm.startdate = row.startdate
-      this.ruleForm.enddate = row.enddate
-      this.ruleForm.source = row.source
-      this.ruleForm.department = row.department
-      this.ruleForm.projecttype = row.projecttype
-      this.ruleForm.manager = row.manager
-      this.ruleForm.status = row.status
-      this.ruleForm.level = 1
-      this.ruleForm.approve = row.approve
-      this.ruleForm.remark = row.remark
-      this.ruleForm.departmentid = row.relationships.departmentid.data.id
-      if (row.actualstartdate) {
-        this.ruleForm.actualstartdate = row.actualstartdate
-      }
-      if (row.actualenddate) {
-        this.ruleForm.actualenddate = row.actualenddate
-      }
-
-      if (row.projectlevel) {
-        this.ruleForm.projectlevel = row.projectlevel
-      }
 
 
+    // 项目来源、项目经理、所属部门应联动
+    this.get_bu_dep_manager()
 
+    // for(let key in this.func_reviewers_info.departments){
+    //   if(key !== '售前部门'){
+    //     this.departments.push(key)
+    //   }
+    // }
 
-      if(row.startdate){
-        this.ruleForm.dates = [row.startdate,row.enddate]
-      }
-
-      // if(row.actualstartdate){
-      //   this.ruleForm.actualstartdate = [row.actualstartdate,row.actualenddate]
-      // }else{
-      //   this.ruleForm.actuaDates = []
-      // }
-    }
-    for(let key in this.func_reviewers_info.departments){
-      if(key !== '售前部门'){
-        this.departments.push(key)
-      }
-    }
-
-    this.getManager()
+    // this.getManager()
 
     this.getUserList()//获取用户列表
 
@@ -493,8 +510,65 @@ export default {
     })
 
   },
-  methods: {
+  mounted(){
 
+  },
+  methods: {
+    editProject(){
+      let projectId =  ''
+      if(this.addProjectProps.type == 'edit'){
+        let row = JSON.parse(JSON.stringify(this.addProjectProps.row))
+        projectId = row.id
+        console.log(row,'rrr');
+        this.ruleForm.shortname = row.shortname;
+        this.ruleForm.projectnumber = row.projectnumber;
+        this.ruleForm.name = row.name
+        this.ruleForm.startdate = row.startdate
+        this.ruleForm.enddate = row.enddate
+        this.ruleForm.source = row.source
+        this.ruleForm.department = row.department
+        this.ruleForm.projecttype = row.projecttype
+        this.ruleForm.manager = row.manager
+        this.ruleForm.status = row.status
+        this.ruleForm.level = 1
+        this.ruleForm.approve = row.approve
+        this.ruleForm.remark = row.remark
+        this.ruleForm.departmentid = row.relationships.departmentid.data.id
+        if (row.actualstartdate) {
+          this.ruleForm.actualstartdate = row.actualstartdate
+        }
+        if (row.actualenddate) {
+          this.ruleForm.actualenddate = row.actualenddate
+        }
+
+        if (row.projectlevel) {
+          this.ruleForm.projectlevel = row.projectlevel
+        }
+
+
+
+
+        if(row.startdate){
+          this.ruleForm.dates = [row.startdate,row.enddate]
+        }
+
+        // if(row.actualstartdate){
+        //   this.ruleForm.actualstartdate = [row.actualstartdate,row.actualenddate]
+        // }else{
+        //   this.ruleForm.actuaDates = []
+        // }
+      }
+    },
+    get_bu_dep_manager(){
+      func_bu_dep_manager().then((res)=>{
+        console.log(res,'func_bu_dep_manager');
+        let originalArray = res.data
+        this.sources = originalArray.map(item => item.bu_name);
+        this.get_bu_dep_managerData = res.data
+
+        this.editProject()
+      })
+    },
     userChange(list){
       console.log(list);
       const updatedArrayTwo = [...this.users];
@@ -554,13 +628,13 @@ export default {
       }
 
     },
-    getManager(){
-      this.$api['findAll']('users',{
-        role:'项目经理'
-      }).then(res=>{
-        this.managers = res.data
-      })
-    },
+    // getManager(){
+    //   this.$api['findAll']('users',{
+    //     role:'项目经理'
+    //   }).then(res=>{
+    //     this.managers = res.data
+    //   })
+    // },
     handleClose(done) {
       this.$confirm('确认关闭？')
         .then(_ => {
