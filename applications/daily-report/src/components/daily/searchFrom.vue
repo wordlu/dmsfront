@@ -254,12 +254,13 @@ export default {
           'dailytype':  this.listType.name
         }).then((res)=>{
           console.log(res.data,'对比',JSON.parse(JSON.stringify(this.func_reviewers_info.projects)));
+          this.projects = res.data;
           // return
-          if (this.listType.name !== 'dailyReview') {
-            this.projects = res.data;
-          }else{
-            this.projects = this.projects.filter(item => item.level == 1);
-          }
+          // if (this.listType.name !== 'dailyReview') {
+          //   this.projects = res.data;
+          // }else{
+          //   this.projects = this.projects.filter(item => item.level == 1);
+          // }
 
           this.projects.unshift({projectkey: "全部",projectlead: ""})
 

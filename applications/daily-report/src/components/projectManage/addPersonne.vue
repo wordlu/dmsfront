@@ -143,7 +143,7 @@ export default {
               this.$message.error(err.errors[0].detail);
             }).finally(() => {
               this.loading=false
-              });
+            });
             return
 
             this.$api['updateItem']('users',this.addPersonneProps.row.id,this.ruleForm).then(res=>{
