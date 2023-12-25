@@ -104,10 +104,13 @@
           label="审核人"
           align="center"
           style="padding: 0;"
-          width="120">
+          width="60">
           <template slot-scope="scope">
             <div  class="reviewer_account">
-              <el-tag v-if="scope.row.reviewer" style="margin-bottom: 2px;" type="info">{{ scope.row.reviewer }}</el-tag>
+              <!-- <el-tag v-if="scope.row.reviewer" style="margin-bottom: 2px;" type="warning">{{ scope.row.reviewer }}</el-tag> -->
+              <el-tooltip  v-if="scope.row.reviewer" class="item" effect="dark" :content="getUserCNName(scope.row.reviewer)" placement="top">
+                <el-button type="text" class="cn-name">{{ getUserLastName(scope.row.reviewer) }}</el-button>
+              </el-tooltip>
               <span v-else></span>
             </div>
           </template>
@@ -148,7 +151,7 @@
             </div>
           </template>
         </el-table-column>
-        <!-- <el-table-column
+        <el-table-column
           label="描述"
           width="50">
           <template slot-scope="scope">
@@ -168,7 +171,7 @@
             </el-popover>
 
           </template>
-        </el-table-column> -->
+        </el-table-column>
       <el-table-column
         fixed="right"
         align="center"
@@ -182,28 +185,28 @@
             </span>
             <el-dropdown-menu slot="dropdown">
               <!-- 首次审核 -->
-              <el-dropdown-item
+              <el-dropdown-item 
                 v-if="!isEgo(scope.row).review"
                 :disabled="(isEgo(scope.row).isNoPass&&(isEgo(scope.row).noPassName.toString()!==func_reviewers_info.user_department.self_account))"
                 command="审核">
                 审核
-                <el-tooltip
-                  v-if="!isEgo(scope.row).review && isEgo(scope.row).isNoPass" class="item" effect="dark"
-                  :content="`已被审核员 ${isEgo(scope.row).noPassName.toString()} 置为不通过`"
+                <el-tooltip 
+                  v-if="!isEgo(scope.row).review && isEgo(scope.row).isNoPass" class="item" effect="dark" 
+                  :content="`已被审核员 ${isEgo(scope.row).noPassName.toString()} 置为不通过`" 
                   placement="left">
                   <span><i class="el-icon-warning" style="color:#E6A23C"></i></span>
                 </el-tooltip>
               </el-dropdown-item>
               <!-- 重新审核 -->
-              <el-dropdown-item
+              <el-dropdown-item 
                 v-if="isEgo(scope.row).review && ((scope.row.status == '已审核' || scope.row.status == '审核不通过' || scope.row.status == '审核中' || scope.row.status == '审核通过'))"
                 :disabled="((scope.row.status == '审核不通过')&&(isEgo(scope.row).noPassName.toString()!=func_reviewers_info.user_department.self_account))"
                 command="重新审核">
                 重新审核
-                <el-tooltip
-                  v-if="isEgo(scope.row).review && isEgo(scope.row).isNoPass&&(isEgo(scope.row).noPassName.toString()==func_reviewers_info.user_department.self_account)"
-                  class="item" effect="dark"
-                  :content="`已被审核员 ${isEgo(scope.row).noPassName.toString()} 置为不通过 `+(scope.row.rejectreason?scope.row.rejectreason:'')"
+                <el-tooltip 
+                  v-if="isEgo(scope.row).review && isEgo(scope.row).isNoPass&&(isEgo(scope.row).noPassName.toString()==func_reviewers_info.user_department.self_account)" 
+                  class="item" effect="dark" 
+                  :content="`已被审核员 ${isEgo(scope.row).noPassName.toString()} 置为不通过 `+(scope.row.rejectreason?scope.row.rejectreason:'')" 
                   placement="left">
                   <i class="el-icon-warning" style="color:#E6A23C"></i>
                 </el-tooltip>
@@ -285,6 +288,7 @@ export default {
       projects:[],
       multipleSelection:[],
       activeRow:{},
+      usernamesArray: []
     }
   },
   watch:{
@@ -327,6 +331,23 @@ export default {
 
   },
   methods: {
+    getUserNames(str) {
+      if (!str) return;
+      const params = {
+        'account': str
+      }
+      this.$api['findAll']('users',params).then(res=>{
+        this.usernamesArray = res.data
+      })
+    },
+    getUserCNName(val) {
+      const data = this.usernamesArray.find(it => it.account === val)
+      return data ? data.name : val
+    },
+    getUserLastName(val) {
+      const data = this.usernamesArray.find(it => it.account === val)
+      return data ? data.name.charAt(data.name.length - 1) : val.split('.').pop()
+    },
     handleCommand(command, rowdata) {
       const row = this.tableTreeData.filter(it => it.id === rowdata.parentId || it.id === rowdata.id)[0]
       if (!row) return;
@@ -559,7 +580,7 @@ export default {
     bulkReview(){
       //批量审核
       const report_ids = this.multipleSelection.map((obj) => obj.parentId || obj.id);
-
+      
       func_report_bulk_review({
         "report_ids":report_ids,
         "review":1
@@ -635,7 +656,7 @@ export default {
       }else{
         this.$api['findAll']('projects',{shortname:projectkey}).then(res=>{
           // this.projects = res.data;
-
+          
           return res.data[0].name
         })
         // return projectkey
@@ -662,7 +683,7 @@ export default {
         //   review:false
         // }
       }
-
+      
       let idx;
       let isNoPass = false
       let noPassName = []
@@ -1014,7 +1035,7 @@ export default {
       this.options.offset = (val - 1) * this.options.limit;
       this.getList(this.searchInfo)
     },
-    getList(searchInfo){
+    async getList(searchInfo){
       // 日报列表页面 不过滤
       if(this.listType.name == 'dailyList'){
           this.aboutMe = false
@@ -1081,9 +1102,12 @@ export default {
           let relationships = list[i].relationships.tasks.data;
           list[i].children = this.setChildren(relationships,res.included);
         }
+        
         self.tableTreeData = list
         const taskList = self.fn(list)
         const arr = taskList.filter(it => it.reviewer === Cookies.get('account'))
+        const accounts = Array.from(new Set(arr.map(it => it.reviewer))).filter(it => it).toString()
+        await this.getUserNames(accounts)
         self.tableData = arr
         self.fiftertableData = arr
         console.log(this.fiftertableData,'fiftertableData');
@@ -1281,6 +1305,21 @@ html body #dailyList .show-checkbox-row .el-checkbox__inner{
 }
 
 .reviewer_account {
+  display: flex;
+  justify-content: center;
+
+  .cn-name {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #FF7900;
+    font-size: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+  }
+
   .el-tag.el-tag--warning {
     background-color: #FF7900;
     border-color: #FF7900;
