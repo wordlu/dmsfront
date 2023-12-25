@@ -281,5 +281,15 @@ export function func_user_projects(params){
 }
 
 
+// 新  新建项目三级bu联动
+export function func_bu_dep_manager(){
+  return request({
+    url: `/api/func-bu-dep-manager`,
+    method: 'GET',
+
+  })
+}
+
+
 
 
