@@ -10,6 +10,14 @@ export function func_report_statistics_charts(data) {
   })
 }
 
+// BU统计
+export function func_users_bu() {
+  return request({
+    url: `/api/func-users-bu`,
+    method: 'GET'
+  })
+}
+
 export function getJiraTasks(){
   return request({
     url: `/api/func_pull_jira/`,

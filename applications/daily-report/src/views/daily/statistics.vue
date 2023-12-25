@@ -84,7 +84,7 @@
           </div>
 
           <!-- BU统计 -->
-          <label class="label-title" v-if="tabPositionPage == 'rdvp'">
+          <!-- <label class="label-title" v-if="tabPositionPage == 'rdvp'">
             BU选择
           </label>
           <el-select v-model="BUVal" size="mini" v-if="tabPositionPage == 'rdvp'" filterable placeholder="请选择部门">
@@ -94,7 +94,7 @@
               :label="item.name"
               :value="item.id">
             </el-option>
-          </el-select>
+          </el-select> -->
 
           <div v-if="tabPositionPage == 'rdvp'">
             <el-button  class="button-normal complete-btn" size="mini" icon="el-icon-download" plain @click="dropdownDropClick">
@@ -148,6 +148,7 @@ import downDataVue from '@/components/daily/downData.vue'
 import projectVue from '@/components/dailyStatisticsD3/project'
 import department from '@/components/dailyStatisticsD3/department';
 import RDCenterVue from '@/components/dailyStatisticsD3/RDCenter'
+import { func_users_bu } from '@/api/dailyReport'
 
 import Cookies from 'js-cookie'
 export default {
@@ -256,13 +257,16 @@ export default {
   },
   methods:{
     getBUData() {
-      let options={
-        'filter[level]': 1
-      }
-      this.$api['findAll']('structures',options).then(async res=>{
-        this.BUArray = res.data
-        this.BUVal = res.data[0] ? res.data[0]['id'] : ''
+      func_users_bu().then(res=>{
+        this.BUVal = res.data ? res.data.structureid : ''
       })
+      // let options={
+      //   'filter[level]': 1
+      // }
+      // this.$api['findAll']('structures',options).then(async res=>{
+      //   this.BUArray = res.data
+      //   this.BUVal = res.data[0] ? res.data[0]['id'] : ''
+      // })
     },
     dropdownDropClick() {
       //开启菜单
