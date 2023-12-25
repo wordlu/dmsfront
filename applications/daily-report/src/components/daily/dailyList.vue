@@ -80,6 +80,21 @@
             <i class="el-icon-error" v-if="setReviewstatus(scope.row.reviewstatus).status == '审核不通过'" style="color:#F56C6C">
               {{(setReviewstatus(scope.row.reviewstatus).status=='审核中'||setReviewstatus(scope.row.reviewstatus).status=='未审核')?'待审核':setReviewstatus(scope.row.reviewstatus).status}}
             </i>
+            <!-- 提示信息 -->
+            <el-tooltip
+              v-if="isEgo(scope.row).review && isEgo(scope.row).isNoPass&&(isEgo(scope.row).noPassName.toString()==func_reviewers_info.user_department.self_account)"
+              class="item" effect="dark"
+              :content="`已被审核员 ${isEgo(scope.row).noPassName.toString()} 置为不通过 `+(scope.row.rejectreason?scope.row.rejectreason:'')"
+              placement="top">
+              <i class="el-icon-warning" style="color:#E6A23C"></i>
+            </el-tooltip>
+            <el-tooltip
+              v-if="!isEgo(scope.row).review && isEgo(scope.row).isNoPass" class="item" effect="dark"
+              :content="`已被审核员 ${isEgo(scope.row).noPassName.toString()} 置为不通过`"
+              placement="left">
+              <span><i class="el-icon-warning" style="color:#E6A23C"></i></span>
+            </el-tooltip>
+
             <i class="el-icon-edit-outline" v-if="((setReviewstatus(scope.row.reviewstatus).status == '未审核')||(setReviewstatus(scope.row.reviewstatus).status == '审核中'))" style="color:#409EFF">
               {{(setReviewstatus(scope.row.reviewstatus).status=='审核中'||setReviewstatus(scope.row.reviewstatus).status=='未审核')?'待审核':setReviewstatus(scope.row.reviewstatus).status}}
             </i>
