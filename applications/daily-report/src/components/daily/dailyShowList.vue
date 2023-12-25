@@ -1043,6 +1043,7 @@ export default {
             const val = el
             val.date = top.date
             val.reviewstatus = top.reviewstatus
+            val.rejectreason = top.rejectreason
             val.reviewers = top.reviewers
             val.parentId = top.id
             res.push(val)
