@@ -180,14 +180,14 @@ export default {
   },
   methods:{
     getDepartments() {
-      const arr = []
-      for (let key in this.func_reviewers_info.departments) {
-         arr.push({
-          id: this.func_reviewers_info.departments[key]['id'],
-          name: key,
-         })
-      }
-      this.$emit('setProjects', arr)
+      // const arr = []
+      // for (let key in this.func_reviewers_info.departments) {
+      //    arr.push({
+      //     id: this.func_reviewers_info.departments[key]['id'],
+      //     name: key,
+      //    })
+      // }
+      this.$emit('setProjects')
     },
     // 格式化两位小数
     formatCurrency(...values) {

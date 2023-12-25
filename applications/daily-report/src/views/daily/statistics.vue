@@ -169,7 +169,7 @@ import downDataVue from '@/components/daily/downData.vue'
 import projectVue from '@/components/dailyStatisticsD3/project'
 import department from '@/components/dailyStatisticsD3/department';
 import RDCenterVue from '@/components/dailyStatisticsD3/RDCenter'
-import { func_users_bu } from '@/api/dailyReport'
+import { func_users_bu, func_user_projects } from '@/api/dailyReport'
 
 import Cookies from 'js-cookie'
 export default {
@@ -237,12 +237,14 @@ export default {
     }
   },
   watch:{
-    tabPositionPage(newV){
+    async tabPositionPage(newV){
       if(newV == 'projectlead'){
-        this.getProjects()
+        await this.getProjects()
       }
-      this.project = this.projects[0].name
-      this.projectKey = this.projects[0].projectkey
+      if (this.projects[0]) {
+        this.project = this.projects[0].name
+        this.projectKey = this.projects[0].projectkey
+      }
       this.search.stat_type = newV
     }
   },
@@ -322,20 +324,37 @@ export default {
       this.search.end_date = [val[1]]
     },
     getProjects(e){
-      if(this.tabPositionPage == 'projectlead'){
-        // 项目
-        let arr = this.func_reviewers_info.projects.filter(item => item.level == 1 && item.name!=='研发中心数据管理事务项目')
+      func_user_projects({
+          'dailytype':  'dailyStatistics'
+      }).then(res=>{
+        if(this.tabPositionPage == 'projectlead'){
+          // 项目
+          // let arr = this.func_reviewers_info.projects.filter(item => item.level == 1 && item.name!=='研发中心数据管理事务项目')
+          this.projects = res.data.projects
+          this.projects.forEach(it => it.projectkey = it.shortname)
+          this.projectKey = this.projects[0].projectkey
+          this.project = this.projects[0].name
+        }else{
+          // 部门
+          this.projects = res.data.departments
+          this.project = this.projects[0]['id']
+          this.departmentVal = this.project
+        }
+      })
+      // if(this.tabPositionPage == 'projectlead'){
+      //   // 项目
+      //   let arr = this.func_reviewers_info.projects.filter(item => item.level == 1 && item.name!=='研发中心数据管理事务项目')
 
-        this.projects = arr
+      //   this.projects = arr
 
-        this.projectKey = this.projects[0].projectkey
-        this.project = this.projects[0].name
-      }else{
-        // 部门
-        this.projects = e
-        this.project = this.projects[0]['id']
-        this.departmentVal = this.project
-      }
+      //   this.projectKey = this.projects[0].projectkey
+      //   this.project = this.projects[0].name
+      // }else{
+      //   // 部门
+      //   this.projects = e
+      //   this.project = this.projects[0]['id']
+      //   this.departmentVal = this.project
+      // }
     },
     defaultDate(day){
       if(this.clickIdx == 1){
