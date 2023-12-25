@@ -10,7 +10,7 @@
         <!-- 项目 -->
         <div style="margin-bottom: 10px;" v-if="downDataProps.type == 'project'">
           <label style="width: 80px;display: inline-block;text-align: right;">项目：</label>
-          <el-select v-model="project" size="mini" filterable placeholder="请选择">
+          <el-select v-model="project" size="mini" filterable placeholder="请选择" disabled>
             <el-option
               v-for="item in func_reviewers_info.projects.filter((item)=>{return item.level == 1})"
               :key="item.projectkey"
@@ -37,8 +37,14 @@
         </div>
         <div style="margin-bottom: 10px;" v-if="downDataProps.type == 'department'">
           <label style="width: 80px;display: inline-block;text-align: right;">部门：</label>
-          <el-select v-model="department" size="mini" filterable placeholder="请选择">
-            <el-option v-for="(value,key) in this.$store.getters.func_reviewers_info.departments" :key="key" :value="key">{{key}}</el-option>
+          <el-select v-model="department" size="mini" filterable placeholder="请选择" disabled>
+            <!-- <el-option v-for="(value,key) in this.$store.getters.func_reviewers_info.departments" :key="key" :value="key">{{key}}</el-option> -->
+            <el-option
+              v-for="item in projects"
+              :key="item.id"
+              :label="item.name"
+              :value="item.id">
+            </el-option>
           </el-select>
         </div>
         <div style="margin-bottom: 10px;">
@@ -77,7 +83,9 @@ export default {
     downDataProps:{
       type:Object
     },
-    BUVal: String
+    BUVal: String,
+    currentProjectKey: String,
+    projects: Array
   },
   data() {
     return {
@@ -123,17 +131,16 @@ export default {
   },
   computed: {
     func_reviewers_info() {
-      console.log(this.$store.getters.func_reviewers_info,'this.$store.getters.func_reviewers_info');
       return this.$store.getters.func_reviewers_info
     }
   },
   created(){
     if (this.downDataProps.type == 'project') {
-      this.project =this.downDataProps.project||this.func_reviewers_info.projects[0].projectkey
-
-    }
-
-    if(this.downDataProps.type !== 'project'){
+      // this.project =this.downDataProps.project||this.func_reviewers_info.projects[0].projectkey
+      this.project = this.downDataProps.project
+    } else if (this.downDataProps.type == 'department') {
+      this.department = this.downDataProps.project
+    } else {
       this.defaultDate(30)
     }
 
@@ -178,11 +185,11 @@ export default {
       }
 
       if(this.downDataProps.type == 'project'){
-        options.projectkey = this.project
+        options.projectkey = this.currentProjectKey
       }
 
       if (this.downDataProps.type =='department') {
-        options.department = this.department
+        options.department = this.currentProjectKey
 
         // 新导出
         func_report_department_export(options).then(res=>{
