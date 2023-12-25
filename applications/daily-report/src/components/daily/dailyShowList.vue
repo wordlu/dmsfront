@@ -1236,12 +1236,14 @@ html body #dailyList .show-checkbox-row .el-checkbox__inner{
     width: 24px;
     height: 24px;
     border-radius: 50%;
-    background: #FF7900;
+    // background: #FF7900;
+    background: transparent;
     font-size: 12px;
     display: flex;
     justify-content: center;
     align-items: center;
-    color: #fff;
+    color: #2D2F39;
+    // color: #fff;
   }
 
   .el-tag.el-tag--warning {
