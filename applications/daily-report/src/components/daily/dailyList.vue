@@ -1166,6 +1166,7 @@ export default {
             val.reviewstatus = top.reviewstatus
             val.parentId = top.id
             val.reviewers = top.reviewers
+            val.rejectreason = top.rejectreason
             val.childStatus = val.status
             val.status = top.status
             val.account = top.account

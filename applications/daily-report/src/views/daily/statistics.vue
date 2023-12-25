@@ -336,7 +336,7 @@ export default {
           this.project = this.projects[0].name
         }else{
           // 部门
-          this.projects = res.data.departments
+          this.projects = res.data.departments.filter(it => it.level === 2)
           this.project = this.projects[0]['id']
           this.departmentVal = this.project
         }
