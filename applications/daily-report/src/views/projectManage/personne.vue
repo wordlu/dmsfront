@@ -21,12 +21,12 @@
         </span>
         <span class="from-item">
           <b>部门：</b>
-          <el-select v-model="searchs.departmentid" filterable placeholder="请选择部门" size="mini" :clearable="this.func_reviewers_info.user_department.department =='rdvp'">
+          <el-select v-model="searchs.departmentid" filterable placeholder="请选择部门" size="mini" >
             <el-option
-              v-for="item in departments.filter((item) => item.cat =='departments')"
+              v-for="item in departments.filter((item) => item.level =='2')"
               :key="item.id"
               :label="item.name"
-              :value="item.departmentid">
+              :value="item.id">
             </el-option>
           </el-select>
         </span>
@@ -154,7 +154,7 @@
 </template>
 
 <script>
-import { func_users_synchronous,func_remove_user_roles } from '@/api/dailyReport'
+import { func_users_synchronous,func_remove_user_roles ,func_user_projects} from '@/api/dailyReport'
 
 import addPersonneVue from '@/components/projectManage/addPersonne.vue'
 import uploadFileVue from '@/components/projectManage/uploadFile.vue'
@@ -233,6 +233,7 @@ export default {
     this.getList()
   },
   methods:{
+
 
     synchronization() {
       // this.$message({
@@ -344,6 +345,8 @@ export default {
       // this.dataFromZTREE = dataFromChild;
     },
     getDepartments(){
+
+
       this.$api['findAll']('structures',{level:2})
       .then(res=>{
 
@@ -366,13 +369,14 @@ export default {
         return item; // 对于其他对象，保持不变
 
         });
-        if (this.func_reviewers_info.user_department.department =='rdvp') {
-          this.departments = departments
-          console.log(departments,'departments');
-        }else{
-          this.departments = departments.filter((item) => item.name ==this.func_reviewers_info.user_department.department);
-          this.searchs.departmentid = this.departments[0].departmentid
-        }
+
+        // if (this.func_reviewers_info.user_department.department =='rdvp') {
+        //   this.departments = departments
+        //   console.log(departments,'departments');
+        // }else{
+        //   this.departments = departments.filter((item) => item.name ==this.func_reviewers_info.user_department.department);
+        //   this.searchs.departmentid = this.departments[0].departmentid
+        // }
 
 
         // this.total = res.count;
@@ -380,12 +384,32 @@ export default {
       })
 
 
-      this.$api['findAll']('groups')
-      .then(res=>{
-        console.log(res,'groups');
-        // this.tableData = res.data;
-        // this.total = res.count;
+      // this.$api['findAll']('groups')
+      // .then(res=>{
+      //   console.log(res,'groups');
+      //   // this.tableData = res.data;
+      //   // this.total = res.count;
+      // })
+
+
+      // 部门
+      func_user_projects({'dailytype':'dailyStatistics'}).then( res=>{
+          console.log(res.data,'data---');
+          let list=res.data.departments
+
+          // const accounts = Array.from(new Set(res.data.projects.map(it => it.manager))).filter(it => it).toString()
+          // await this.getUserNames(accounts)
+          // this.tableData = res.data.projects;
+          // this.departments = list.map(item => item.name);
+          this.departments = list
+          // this.department = this.departments.filter((item) => item.level =='2')
+          this.searchs.departmentid = this.departments[1].id
+
+          // this.total = res.count
+
+
       })
+
     },
     updatePassWord(row){
       // this.$message({
