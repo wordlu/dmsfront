@@ -56,12 +56,13 @@
         label="填写人"
         prop="account"
         align="center"
-        width="60">
+        width="140">
         <template slot-scope="scope">
             <div  class="reviewer_account">
-              <el-tooltip  v-if="scope.row.account" class="item" effect="dark" :content="getUserCNName(scope.row.account)" placement="top">
+              <!-- <el-tooltip  v-if="scope.row.account" class="item" effect="dark" :content="getUserCNName(scope.row.account)" placement="top">
                 <el-button type="text" class="cn-acc-name">{{ getUserLastName(scope.row.account) }}</el-button>
-              </el-tooltip>
+              </el-tooltip> -->
+              <span style="color: #FF7900;" v-if="scope.row.account">{{ getUserCNName(scope.row.account) }}</span>
               <span v-else></span>
             </div>
           </template>
@@ -79,6 +80,21 @@
             <i class="el-icon-error" v-if="setReviewstatus(scope.row.reviewstatus).status == '审核不通过'" style="color:#F56C6C">
               {{(setReviewstatus(scope.row.reviewstatus).status=='审核中'||setReviewstatus(scope.row.reviewstatus).status=='未审核')?'待审核':setReviewstatus(scope.row.reviewstatus).status}}
             </i>
+            <!-- 提示信息 -->
+            <el-tooltip
+              v-if="isEgo(scope.row).review && isEgo(scope.row).isNoPass&&(isEgo(scope.row).noPassName.toString()==func_reviewers_info.user_department.self_account)"
+              class="item" effect="dark"
+              :content="`已被审核员 ${isEgo(scope.row).noPassName.toString()} 置为不通过 `+(scope.row.rejectreason?scope.row.rejectreason:'')"
+              placement="top">
+              <i class="el-icon-warning" style="color:#E6A23C"></i>
+            </el-tooltip>
+            <el-tooltip
+              v-if="!isEgo(scope.row).review && isEgo(scope.row).isNoPass" class="item" effect="dark"
+              :content="`已被审核员 ${isEgo(scope.row).noPassName.toString()} 置为不通过`"
+              placement="left">
+              <span><i class="el-icon-warning" style="color:#E6A23C"></i></span>
+            </el-tooltip>
+
             <i class="el-icon-edit-outline" v-if="((setReviewstatus(scope.row.reviewstatus).status == '未审核')||(setReviewstatus(scope.row.reviewstatus).status == '审核中'))" style="color:#409EFF">
               {{(setReviewstatus(scope.row.reviewstatus).status=='审核中'||setReviewstatus(scope.row.reviewstatus).status=='未审核')?'待审核':setReviewstatus(scope.row.reviewstatus).status}}
             </i>
@@ -112,13 +128,14 @@
           label="审核人"
           align="center"
           style="padding: 0;"
-          width="60">
+          width="140">
           <template slot-scope="scope">
             <div  class="reviewer_account">
               <!-- <el-tag v-if="scope.row.reviewer" style="margin-bottom: 2px;" type="warning">{{ scope.row.reviewer }}</el-tag> -->
-              <el-tooltip  v-if="scope.row.reviewer" class="item" effect="dark" :content="getUserCNName(scope.row.reviewer)" placement="top">
+              <!-- <el-tooltip  v-if="scope.row.reviewer" class="item" effect="dark" :content="getUserCNName(scope.row.reviewer)" placement="top">
                 <el-button type="text" class="cn-name">{{ getUserLastName(scope.row.reviewer) }}</el-button>
-              </el-tooltip>
+              </el-tooltip> -->
+              <span v-if="scope.row.reviewer">{{ getUserCNName(scope.row.reviewer) }}</span>
               <span v-else></span>
             </div>
           </template>

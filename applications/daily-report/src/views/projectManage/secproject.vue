@@ -55,7 +55,14 @@
           <el-table-column
             prop="manager"
             label="项目经理"
-            width="150">
+            width="100">
+            <template slot-scope="scope">
+              <div  class="reviewer_account">
+                <!-- <el-tag v-if="scope.row.manager" style="margin-bottom: 2px;" type="info">{{ scope.row.manager }}</el-tag> -->
+                <span v-if="scope.row.manager">{{ getUserCNName(scope.row.manager) }}</span>
+                <span v-else></span>
+              </div>
+            </template>
           </el-table-column>
           <el-table-column
             prop="projecttype"
@@ -193,7 +200,8 @@ export default {
         {"source":"项目来源"},
         {"startdate":"开始时间"},
         {"enddate":"结束时间"}
-      ]
+      ],
+      usernamesArray: [],
     }
   },
   computed: {
@@ -206,6 +214,19 @@ export default {
     this.getManager()
   },
   methods:{
+    getUserNames(str) {
+      if (!str) return;
+      const params = {
+        'account': str
+      }
+      this.$api['findAll']('users',params).then(res=>{
+        this.usernamesArray = res.data
+      })
+    },
+    getUserCNName(val) {
+      const data = this.usernamesArray.find(it => it.account === val)
+      return data ? data.name : val
+    },
     handleCommand(command, row) {
       console.log(command, row)
       // const row = this.tableTreeData.filter(it => it.id === rowdata.parentId)[0]
@@ -364,7 +385,9 @@ export default {
       this.addProjectProps.dialogVisible = true
     },
     getList(){
-      this.$api['findAll']('projects',this.options).then(res=>{
+      this.$api['findAll']('projects',this.options).then(async res=>{
+        const accounts = Array.from(new Set(res.data.map(it => it.manager))).filter(it => it).toString()
+        await this.getUserNames(accounts)
         this.tableData = res.data;
         this.total = res.count
       })
