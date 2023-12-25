@@ -139,6 +139,7 @@ export default {
       // this.project =this.downDataProps.project||this.func_reviewers_info.projects[0].projectkey
       this.project = this.downDataProps.project
     } else if (this.downDataProps.type == 'department') {
+      this.defaultDate(30)
       this.department = this.downDataProps.project
     } else {
       this.defaultDate(30)
