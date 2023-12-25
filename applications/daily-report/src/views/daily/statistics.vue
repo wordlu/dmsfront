@@ -49,19 +49,6 @@
             </el-option-group>
           </el-select>
 
-          <!-- 部门统计 -->
-          <label class="label-title" v-if="tabPositionPage == 'department_leader'">
-            部门选择
-          </label>
-          <el-select v-model="departmentVal" size="mini" v-if="tabPositionPage == 'department_leader'" filterable placeholder="请选择部门">
-            <el-option
-              v-for="item in projects"
-              :key="item.id"
-              :label="item.name"
-              :value="item.id">
-            </el-option>
-          </el-select>
-
           <div v-if="tabPositionPage == 'projectlead'">
             <el-button  class="button-normal complete-btn" size="mini" icon="el-icon-download" plain @click="dropdownDropClick">
               <span style="font-family:monospace;">导出</span>
@@ -82,6 +69,39 @@
             <!-- 售前项目导出 -->
             <!-- <el-button @click="downData('pre')" style="margin-left: 10px;" size="mini" type="primary">售前项目数据导出<i class="el-icon-download el-icon--right"></i></el-button> -->
           </div>
+
+          <!-- 部门统计 -->
+          <label class="label-title" v-if="tabPositionPage == 'department_leader'">
+            部门选择
+          </label>
+          <el-select v-model="departmentVal" size="mini" v-if="tabPositionPage == 'department_leader'" filterable placeholder="请选择部门">
+            <el-option
+              v-for="item in projects"
+              :key="item.id"
+              :label="item.name"
+              :value="item.id">
+            </el-option>
+          </el-select>
+
+          <div v-if="tabPositionPage == 'department_leader'">
+            <el-button  class="button-normal complete-btn" size="mini" icon="el-icon-download" plain @click="dropdownDropClick">
+              <span style="font-family:monospace;">导出</span>
+              <!-- <i class="el-icon-arrow-down el-icon--right"></i> -->
+            </el-button>
+            <el-dropdown class="drop-btn" trigger="click" ref="dropdownDrop" @command="(val) => downData(val)">
+              <span class="el-dropdown-link">
+                <i class="el-icon-arrow-down el-icon--right"></i>
+              </span>
+              <el-dropdown-menu slot="dropdown"  class="btn-wrapper">
+                <div >
+                  <el-dropdown-item  command='department'>部门数据导出</el-dropdown-item>
+                </div>
+              </el-dropdown-menu>
+            </el-dropdown>
+
+          </div>
+
+          
 
           <!-- BU统计 -->
           <!-- <label class="label-title" v-if="tabPositionPage == 'rdvp'">
@@ -111,6 +131,7 @@
                 </div>
               </el-dropdown-menu>
             </el-dropdown>
+
           </div>
 
           <!-- <div v-if="tabPositionPage == 'rdvp'">
@@ -134,7 +155,7 @@
       </el-tab-pane>
     </el-tabs>
 
-    <downDataVue :downDataProps="downDataProps" v-if="downDataProps.dialogVisible"/>
+    <downDataVue :downDataProps="downDataProps" :BUVal="BUVal" v-if="downDataProps.dialogVisible"/>
   </div>
 </template>
 
