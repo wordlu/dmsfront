@@ -116,7 +116,8 @@
             width="100">
             <template slot-scope="scope">
               <div  class="reviewer_account">
-                <el-tag v-if="scope.row.manager" style="margin-bottom: 2px;" type="info">{{ scope.row.manager }}</el-tag>
+                <!-- <el-tag v-if="scope.row.manager" style="margin-bottom: 2px;" type="info">{{ scope.row.manager }}</el-tag> -->
+                <span v-if="scope.row.manager">{{ getUserCNName(scope.row.manager) }}</span>
                 <span v-else></span>
               </div>
             </template>
@@ -315,6 +316,7 @@ export default {
 
       ],
       frontend:[],//权限
+      usernamesArray: [],
     }
   },
   computed: {
@@ -367,6 +369,23 @@ export default {
     this.getManager()
   },
   methods:{
+    getUserNames(str) {
+      if (!str) return;
+      const params = {
+        'account': str
+      }
+      this.$api['findAll']('users',params).then(res=>{
+        this.usernamesArray = res.data
+      })
+    },
+    getUserCNName(val) {
+      const data = this.usernamesArray.find(it => it.account === val)
+      return data ? data.name : val
+    },
+    getUserLastName(val) {
+      const data = this.usernamesArray.find(it => it.account === val)
+      return data ? data.name.charAt(data.name.length - 1) : val.split('.').pop()
+    },
     btnFrontend(btn){
       return !this.frontend.includes(btn)
 
@@ -584,7 +603,9 @@ export default {
       this.addProjectProps.dialogVisible = true
     },
     getList(){
-      this.$api['findAll']('projects',this.options).then(res=>{
+      this.$api['findAll']('projects',this.options).then(async res=>{
+        const accounts = Array.from(new Set(res.data.map(it => it.manager))).filter(it => it).toString()
+        await this.getUserNames(accounts)
         this.tableData = res.data;
         this.total = res.count
       })

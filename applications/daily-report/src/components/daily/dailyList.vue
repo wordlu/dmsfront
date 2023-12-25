@@ -56,12 +56,13 @@
         label="填写人"
         prop="account"
         align="center"
-        width="60">
+        width="140">
         <template slot-scope="scope">
             <div  class="reviewer_account">
-              <el-tooltip  v-if="scope.row.account" class="item" effect="dark" :content="getUserCNName(scope.row.account)" placement="top">
+              <!-- <el-tooltip  v-if="scope.row.account" class="item" effect="dark" :content="getUserCNName(scope.row.account)" placement="top">
                 <el-button type="text" class="cn-acc-name">{{ getUserLastName(scope.row.account) }}</el-button>
-              </el-tooltip>
+              </el-tooltip> -->
+              <span style="color: #FF7900;" v-if="scope.row.account">{{ getUserCNName(scope.row.account) }}</span>
               <span v-else></span>
             </div>
           </template>
@@ -112,13 +113,14 @@
           label="审核人"
           align="center"
           style="padding: 0;"
-          width="60">
+          width="140">
           <template slot-scope="scope">
             <div  class="reviewer_account">
               <!-- <el-tag v-if="scope.row.reviewer" style="margin-bottom: 2px;" type="warning">{{ scope.row.reviewer }}</el-tag> -->
-              <el-tooltip  v-if="scope.row.reviewer" class="item" effect="dark" :content="getUserCNName(scope.row.reviewer)" placement="top">
+              <!-- <el-tooltip  v-if="scope.row.reviewer" class="item" effect="dark" :content="getUserCNName(scope.row.reviewer)" placement="top">
                 <el-button type="text" class="cn-name">{{ getUserLastName(scope.row.reviewer) }}</el-button>
-              </el-tooltip>
+              </el-tooltip> -->
+              <span v-if="scope.row.reviewer">{{ getUserCNName(scope.row.reviewer) }}</span>
               <span v-else></span>
             </div>
           </template>
