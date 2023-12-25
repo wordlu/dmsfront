@@ -156,10 +156,10 @@
               <el-button @click="handleClickDropdown(scope.row)" type="text" size="small" icon="el-icon-more"></el-button>
             </span>
             <el-dropdown-menu slot="dropdown">
-              <el-dropdown-item 
+              <el-dropdown-item
                 :disabled="setReviewstatus(scope.row.reviewstatus).status == '已审核'?true:setReviewstatus(scope.row.reviewstatus).status == '审核不通过'?false:true"
                 command="编辑">编辑</el-dropdown-item>
-              <el-dropdown-item command="详情">详情</el-dropdown-item>
+              <!-- <el-dropdown-item command="详情">详情</el-dropdown-item> -->
             </el-dropdown-menu>
           </el-dropdown>
         </template>
@@ -1100,7 +1100,7 @@ export default {
 </script>
 
 <style lang="scss" >
-.el-tooltip__popper { 
+.el-tooltip__popper {
   max-width:50%;
 }
 .el-button--primary {
@@ -1164,7 +1164,7 @@ export default {
 
   // 去掉hover背景色
   .el-table tbody tr:hover>td, .el-table__fixed-right tbody tr:hover>td{
-      background-color:#fff !important 
+      background-color:#fff !important
   }
 
   .pagination-normal {
