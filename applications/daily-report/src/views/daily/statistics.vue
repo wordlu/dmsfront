@@ -74,7 +74,7 @@
           <label class="label-title" v-if="tabPositionPage == 'department_leader'">
             部门选择
           </label>
-          <el-select v-model="departmentVal" size="mini" v-if="tabPositionPage == 'department_leader'" filterable placeholder="请选择部门">
+          <el-select v-model="departmentVal" @change="setprojectKey1(departmentVal)" size="mini" v-if="tabPositionPage == 'department_leader'" filterable placeholder="请选择部门">
             <el-option
               v-for="item in projects"
               :key="item.id"
@@ -155,7 +155,7 @@
       </el-tab-pane>
     </el-tabs>
 
-    <downDataVue :downDataProps="downDataProps" :BUVal="BUVal" v-if="downDataProps.dialogVisible"/>
+    <downDataVue :downDataProps="downDataProps" :BUVal="BUVal" :currentProjectKey="projectKey" :projects="projects" v-if="downDataProps.dialogVisible"/>
   </div>
 </template>
 
@@ -302,8 +302,11 @@ export default {
         }
       });
       // 将当前筛选的项目字段传递到导出数据时间范围页面，用户不需要重新选择项目
-      this.downDataProps.project = this.project
-
+      this.downDataProps.project = this.projectKey
+    },
+    setprojectKey1(val) {
+      this.projectKey = val
+      this.downDataProps.project = val
     },
     filterRdvp(){
       let arr = this.func_reviewers_info.rdvp.filter((item)=>{
@@ -334,11 +337,14 @@ export default {
           this.projects.forEach(it => it.projectkey = it.shortname)
           this.projectKey = this.projects[0].projectkey
           this.project = this.projects[0].name
+          this.setprojectKey(this.project)
         }else{
           // 部门
           this.projects = res.data.departments.filter(it => it.level === 2)
           this.project = this.projects[0]['id']
+          this.projectKey = this.project
           this.departmentVal = this.project
+          this.setprojectKey1(this.project)
         }
       })
       // if(this.tabPositionPage == 'projectlead'){
