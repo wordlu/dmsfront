@@ -56,7 +56,15 @@
         label="填写人"
         prop="account"
         align="center"
-        width="130">
+        width="60">
+        <template slot-scope="scope">
+            <div  class="reviewer_account">
+              <el-tooltip  v-if="scope.row.account" class="item" effect="dark" :content="getUserCNName(scope.row.account)" placement="top">
+                <el-button type="text" class="cn-name">{{ getUserLastName(scope.row.account) }}</el-button>
+              </el-tooltip>
+              <span v-else></span>
+            </div>
+          </template>
       </el-table-column>
       <el-table-column
         prop="status"
@@ -1118,11 +1126,13 @@ export default {
           let relationships = list[i].relationships.tasks.data;
           list[i].children = this.setChildren(relationships,res.included);
         }
-
+        
         self.tableTreeData = list
         const taskList = self.fn(list)
         const arr = taskList.filter(it => it.reviewer === Cookies.get('account'))
-        const accounts = Array.from(new Set(arr.map(it => it.reviewer))).filter(it => it).toString()
+        const rev_arr = arr.map(it => it.reviewer)
+        const acc_arr = arr.map(it => it.account)
+        const accounts = Array.from(new Set([rev_arr,acc_arr].flat())).filter(it => it).toString()
         await this.getUserNames(accounts)
         self.tableData = arr
         self.fiftertableData = arr
