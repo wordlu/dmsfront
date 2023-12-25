@@ -243,7 +243,7 @@ import projectApprovalVue from '@/components/projectManage/projectApproval.vue'
 import { fetchComponentsAction } from '@/api/dailyReport'
 
 import downDataPeople from '@/components/daily/downDataPeople.vue'
-import { func_users_dep } from '@/api/dailyReport'
+import { func_user_projects } from '@/api/dailyReport'
 
 
 export default {
@@ -339,15 +339,12 @@ export default {
 
 
 
-    for(let key in this.func_reviewers_info.departments){
-      this.departments.push(key)
-    }
-    console.log(this.departments,'this.departments');
-    func_users_dep({'dailytype':'dailyStatistics'})
-    .then(res=>{
-        console.log(res.data,'departments');
+    // for(let key in this.func_reviewers_info.departments){
+    //   this.departments.push(key)
+    // }
+    // console.log(this.departments,'this.departments');
 
-      })
+
     let account = Cookies.get('account')
     for(let i=0;i<this.func_reviewers_info.rdvp.length;i++){
       if(this.func_reviewers_info.rdvp[i] == account){
@@ -603,12 +600,23 @@ export default {
       this.addProjectProps.dialogVisible = true
     },
     getList(){
-      this.$api['findAll']('projects',this.options).then(async res=>{
-        const accounts = Array.from(new Set(res.data.map(it => it.manager))).filter(it => it).toString()
-        await this.getUserNames(accounts)
-        this.tableData = res.data;
-        this.total = res.count
+
+      func_user_projects({'dailytype':'dailyStatistics'}).then(async res=>{
+          console.log(res.data,'data---');
+          let list=res.data.departments
+
+          const accounts = Array.from(new Set(res.data.projects.map(it => it.manager))).filter(it => it).toString()
+          await this.getUserNames(accounts)
+          this.tableData = res.data.projects;
+          this.departments = list.map(item => item.name);
+          // this.total = res.count
+
+
       })
+      // this.$api['findAll']('projects',this.options).then(res=>{
+      //   this.tableData = res.data;
+      //   this.total = res.count
+      // })
     },
     handleSizeChange(val) {
       this.options.limit = val

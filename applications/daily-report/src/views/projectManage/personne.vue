@@ -43,7 +43,7 @@
         </span> -->
         <span class="from-item" >
           <b>角色：</b>
-          <el-select v-model="searchs.role" filterable placeholder="请选择角色" size="mini" clearable>
+          <el-select v-model="searchs.roles" filterable placeholder="请选择角色" size="mini" clearable>
             <el-option
               v-for="item in roles"
               :key="item"
@@ -177,7 +177,7 @@ export default {
         // department:null,
         departmentid:null,
         groups:null,
-        role:null
+        roles:null
       },
       options:{
         limit:15,
@@ -197,8 +197,11 @@ export default {
       updatePassWordProps:{
         dialogVisible:false
       },
+      // roles:[
+      //   '部门成员','项目经理','部门负责人'
+      // ],
       roles:[
-        '部门成员','项目经理','部门负责人'
+        'user','manager','depmanager','presalemanager','rdvp'
       ],
     }
   },

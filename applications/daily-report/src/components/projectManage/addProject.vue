@@ -414,6 +414,7 @@ export default {
         // 监听 ruleForm.source 的变化
     'ruleForm.source': function(newValue, oldValue) {
       console.log('ruleForm.source 变化了，新值为:', newValue, '旧值为:', oldValue);
+      return
       if (!newValue) {
         return
       }else{
@@ -447,11 +448,18 @@ export default {
 
       }
 
-      let departments = this.get_bu_dep_managerData.filter(item => item.bu_name === this.ruleForm.source);
-      let manList = departments[0].departments.filter(item => item.children_department_name === newValue)
+      // let departments = this.get_bu_dep_managerData.filter(item => item.bu_name === this.ruleForm.source);
+      let mergedArray = [].concat(...this.get_bu_dep_managerData.map(obj => obj.departments));
+
+      let manList = mergedArray.filter(obj => obj.children_department_name === newValue);
+
+      // let manList = mergedArray.filter(item => item.children_department_name === newValue)
       this.managers = manList[0].manager
-      console.log(manList[0],'部门变化');
+      console.log(manList,'部门变化');
       // 在这里执行你想要的操作
+      if (this.ruleForm.manager&&oldValue) {
+        this.ruleForm.manager = ''
+      }
     },
     'ruleForm.manager': function(newValue, oldValue) {
       console.log('ruleForm.source 变化了，新值为:', newValue, '旧值为:', oldValue);
@@ -565,6 +573,12 @@ export default {
         let originalArray = res.data
         this.sources = originalArray.map(item => item.bu_name);
         this.get_bu_dep_managerData = res.data
+
+
+
+        let mergedArray = [].concat(...originalArray.map(obj => obj.departments));
+        this.departments = mergedArray.map(item => item.children_department_name)
+        console.log(mergedArray,'mergedArray');
 
         this.editProject()
       })
