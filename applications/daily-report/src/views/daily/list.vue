@@ -87,7 +87,6 @@ export default {
       }
       document.cookie = name + '=' + encodeURIComponent(value) + expires + '; path=/';
     },
-    //
     getFunc_report_unwrite(account){
       func_report_unwrite({'account':account}).then(res=>{
         this.not_write =(res.not_write&&res.not_write.length>0)? res.not_write.reverse():[];
@@ -96,7 +95,6 @@ export default {
     },
     getFunc_reviewers_v2() {
       func_reviewers_v2({}).then(res=>{
-        console.log("func_reviewers_v2")
         this.projectReviewers = res.data.map(it => it.attributes)
         this.reList++
       }).catch(err=>{
