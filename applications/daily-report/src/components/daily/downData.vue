@@ -190,7 +190,8 @@ export default {
       }
 
       if (this.downDataProps.type =='department') {
-        options.department = this.currentProjectKey
+        const data = this.projects.find(it => it.id === this.currentProjectKey)
+        options.department = data ? data.name : ''
 
         // 新导出
         func_report_department_export(options).then(res=>{
