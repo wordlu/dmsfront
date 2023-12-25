@@ -76,7 +76,8 @@ export default {
   props:{
     downDataProps:{
       type:Object
-    }
+    },
+    BUVal: String
   },
   data() {
     return {
@@ -209,7 +210,8 @@ export default {
         })
 
         return
-      }else if (this.downDataProps.type =='pre') {
+      }
+      else if (this.downDataProps.type =='pre') {
 
         options.project_name = this.project
 
@@ -241,6 +243,11 @@ export default {
         })
 
         return
+      }
+
+      // BU统计
+      else if (this.downDataProps.type =='all') {
+        options.structure_id = this.BUVal
       }
 
 
