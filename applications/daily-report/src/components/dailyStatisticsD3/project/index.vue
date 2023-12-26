@@ -125,7 +125,7 @@ export default {
         },
         "initHeight": 280,
         "initWidth": 400,
-        "initTitle": "",
+        "initTitle": "正常-加班工时对比 (人/天)",
         "needTitle": true
       },
       allData4: {
@@ -188,6 +188,10 @@ export default {
     setValuesForParams(data) {
       return  data.replace('&startDateValue', this.search.start_date).replace('&endDateValue', this.search.end_date).replace('&projectkeyValue', this.search.projectkey)
     },
+    getLoadRate(data) {
+      // 负荷率=总工时/正常工时
+      return data && data.sumnortime ? ((data.sumnortime + data.sumovertime) / data.sumnortime).toFixed(2) : 0
+    },
     async getStatisicsInfo(){
       this.search.projectkey = this.projectKey
       
@@ -206,8 +210,11 @@ export default {
       func_report_statistics_charts(JSON.parse(allData2ParamsData)).then(res=>{
         this.allData2.activeContent.x = "x"
         this.allData2.activeContent.y = "y"
-        const load_rate = res.data[0] ? res.data[0]['load_rate'].toFixed(2) : 0
-        this.allData2.initTitle = `正常-加班工时对比 (人/天)  负荷率${load_rate}`
+        const load_rate = this.getLoadRate(res.data[0])
+        this.allData2.initTitle = `正常-加班工时对比 (人/天)`
+        if (load_rate) {
+          this.allData2.initTitle = `正常-加班工时对比 (人/天)  负荷率${load_rate}`
+        }
         const data = res.data.map(it => {
           const arr = [
             {
