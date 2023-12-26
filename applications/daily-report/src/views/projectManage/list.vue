@@ -263,6 +263,7 @@ export default {
         level:1
       },
       isVp:false,
+      isLeader:false,
       tableData: [],
       currentPage: 1,
       total:0,
@@ -346,6 +347,9 @@ export default {
 
       }else{
         if (this.func_reviewers_info.user_department.department !='rdvp') {
+          if(this.func_reviewers_info.user_department.leader == account){
+            this.isLeader = true
+          }
           this.searchs.department = this.func_reviewers_info.user_department.department
         }
         // this.searchs.department = this.func_reviewers_info.user_department.department
@@ -570,7 +574,7 @@ export default {
       }
     },
     async getManager(){
-      if(this.isVp){
+      if(this.isVp || this.isLeader){
         await this.$api['findAll']('users',{
           role:'项目经理'
         }).then(res=>{
