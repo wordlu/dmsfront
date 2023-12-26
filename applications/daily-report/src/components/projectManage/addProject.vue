@@ -104,7 +104,9 @@
               end-placeholder="结束日期"
               value-format="yyyy-MM-dd"
               clearable
-              :picker-options="pickerOptions">
+              :picker-options="pickerOptions"
+              @input="$forceUpdate()">
+              >
             </el-date-picker>
           </el-form-item>
 
