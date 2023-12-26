@@ -153,7 +153,6 @@ export default {
   watch:{
     search: {
       handler: function (val) {
-        console.log("111")
         this.getStatisicsInfo()
       },
       deep: true

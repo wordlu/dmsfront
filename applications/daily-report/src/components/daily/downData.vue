@@ -12,14 +12,14 @@
           <label style="width: 80px;display: inline-block;text-align: right;">项目：</label>
           <el-select v-model="project" size="mini" filterable placeholder="请选择" disabled>
             <el-option
-              v-for="item in func_reviewers_info.projects.filter((item)=>{return item.level == 1})"
+              v-for="item in projects.filter((item)=>{return item.level === 1})"
               :key="item.projectkey"
               :label="item.name"
               :value="item.projectkey">
             </el-option>
           </el-select>
         </div>
-        <!-- 售前项目  projects.filter((item)=>{return item.level == 2}-->
+        <!-- 售前项目 -->
         <div style="margin-bottom: 10px;" v-if="downDataProps.type == 'pre'">
           <label style="width: 80px;display: inline-block;text-align: right;">项目：</label>
           <el-select v-model="project" size="mini" filterable placeholder="请选择">
@@ -28,7 +28,7 @@
               value="">
             </el-option>
             <el-option
-              v-for="item in func_reviewers_info.projects.filter((item)=>{return item.level == 2})"
+              v-for="item in projects.filter((item)=>{return item.level === 2})"
               :key="item.projectkey"
               :label="item.name"
               :value="item.projectkey">

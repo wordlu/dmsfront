@@ -14,7 +14,7 @@
             <el-option-group
               label="进行中">
               <el-option
-                v-for="item in projects.filter(item => item.status == '进行中' && item.name!=='研发中心数据管理事务项目')"
+                v-for="item in projects.filter(item => item.status == '进行中' && item.level === 1 && item.name!=='研发中心数据管理事务项目')"
                 :key="item.projectkey"
                 :label="item.name"
                 :value="item.name">
@@ -23,7 +23,7 @@
             <el-option-group
               label="延期">
               <el-option
-                v-for="item in projects.filter((item)=>{return item.status == '延期'})"
+                v-for="item in projects.filter((item)=>{return item.status == '延期' && item.level === 1})"
                 :key="item.projectkey"
                 :label="item.name"
                 :value="item.name">
@@ -32,7 +32,7 @@
             <el-option-group
               label="暂停">
               <el-option
-                v-for="item in projects.filter((item)=>{return item.status == '暂停'})"
+                v-for="item in projects.filter((item)=>{return item.status == '暂停' && item.level === 1})"
                 :key="item.projectkey"
                 :label="item.name"
                 :value="item.name">
@@ -41,14 +41,13 @@
             <el-option-group
               label="已关闭">
               <el-option
-                v-for="item in projects.filter((item)=>{return item.status == '已关闭'})"
+                v-for="item in projects.filter((item)=>{return item.status == '已关闭' && item.level === 1})"
                 :key="item.projectkey"
                 :label="item.name"
                 :value="item.name">
               </el-option>
             </el-option-group>
           </el-select>
-
           <div v-if="tabPositionPage == 'projectlead'">
             <el-button  class="button-normal complete-btn" size="mini" icon="el-icon-download" plain @click="dropdownDropClick">
               <span style="font-family:monospace;">导出</span>
@@ -61,14 +60,12 @@
               <el-dropdown-menu slot="dropdown"  class="btn-wrapper">
                 <div >
                   <el-dropdown-item  command="project">项目数据导出</el-dropdown-item>
-                  <el-dropdown-item  command="pre">售前项目数据导出</el-dropdown-item>
+                  <el-dropdown-item  command="pre" v-if="showExportPre">售前项目数据导出</el-dropdown-item>
                 </div>
               </el-dropdown-menu>
             </el-dropdown>
-            <!-- <el-button @click="downData('project')" style="margin-left: 10px;" size="mini" type="primary">项目数据导出<i class="el-icon-download el-icon--right"></i></el-button> -->
-            <!-- 售前项目导出 -->
-            <!-- <el-button @click="downData('pre')" style="margin-left: 10px;" size="mini" type="primary">售前项目数据导出<i class="el-icon-download el-icon--right"></i></el-button> -->
           </div>
+          <!-- 项目统计END -->
 
           <!-- 部门统计 -->
           <label class="label-title" v-if="tabPositionPage == 'department_leader'">
@@ -98,24 +95,10 @@
                 </div>
               </el-dropdown-menu>
             </el-dropdown>
-
           </div>
-
-          
+          <!-- 部门统计END -->
 
           <!-- BU统计 -->
-          <!-- <label class="label-title" v-if="tabPositionPage == 'rdvp'">
-            BU选择
-          </label>
-          <el-select v-model="BUVal" size="mini" v-if="tabPositionPage == 'rdvp'" filterable placeholder="请选择部门">
-            <el-option
-              v-for="item in BUArray"
-              :key="item.id"
-              :label="item.name"
-              :value="item.id">
-            </el-option>
-          </el-select> -->
-
           <div v-if="tabPositionPage == 'rdvp'">
             <el-button  class="button-normal complete-btn" size="mini" icon="el-icon-download" plain @click="dropdownDropClick">
               <span style="font-family:monospace;">导出</span>
@@ -131,15 +114,12 @@
                 </div>
               </el-dropdown-menu>
             </el-dropdown>
-
           </div>
-
-          <!-- <div v-if="tabPositionPage == 'rdvp'">
-            <el-button @click="downData('all')" style="margin-left: 10px;" size="mini" type="primary">数据导出<i class="el-icon-download el-icon--right"></i></el-button>
-          </div> -->
+          <!-- BU统计END -->
         </div>
       </div>
     </el-card>
+
     <el-tabs type="border-card" v-model="tabPositionPage" style="overflow: auto;">
       <el-tab-pane name="projectlead" v-if="isProjectlead">
         <span slot="label"><i class="el-icon-tickets"></i> 项目统计</span>
@@ -160,10 +140,6 @@
 </template>
 
 <script>
-// import personalVue from '@/components/dailyStatistics/personal.vue'
-// import projectVue from '@/components/dailyStatistics/project.vue';
-// import department from '@/components/dailyStatistics/department.vue';
-// import RDCenterVue from '@/components/dailyStatistics/RDCenter.vue';
 import downDataVue from '@/components/daily/downData.vue'
 
 import projectVue from '@/components/dailyStatisticsD3/project'
@@ -174,7 +150,6 @@ import { func_users_bu, func_user_projects } from '@/api/dailyReport'
 import Cookies from 'js-cookie'
 export default {
   components:{
-    // personalVue,
     projectVue,
     department,
     RDCenterVue,
@@ -233,7 +208,8 @@ export default {
       activeProject:'',
       departmentVal: '',
       BUArray: [],
-      BUVal: ''
+      BUVal: '',
+      showExportPre: false, //是否展示导出售前项目按钮
     }
   },
   watch:{
@@ -332,12 +308,15 @@ export default {
       }).then(res=>{
         if(this.tabPositionPage == 'projectlead'){
           // 项目
-          // let arr = this.func_reviewers_info.projects.filter(item => item.level == 1 && item.name!=='研发中心数据管理事务项目')
           this.projects = res.data.projects
-          this.projects.forEach(it => it.projectkey = it.shortname)
-          this.projectKey = this.projects[0].projectkey
-          this.project = this.projects[0].name
-          this.setprojectKey(this.project)
+          this.projects.forEach(it => it.projectkey = it.shortname) //兼容原来的projectkey字段
+          const showProjects = this.projects.filter(item => item.level === 1 && item.name!=='研发中心数据管理事务项目')
+          if (showProjects.length > 0) {
+            this.projectKey = showProjects[0].projectkey
+            this.project = showProjects[0].name
+            this.setprojectKey(this.project)
+          }
+          this.showExportPre = Boolean(this.projects.find(it => it.shortname === '售前项目'))
         }else{
           // 部门
           this.projects = res.data.departments.filter(it => it.level === 2)
@@ -347,20 +326,6 @@ export default {
           this.setprojectKey1(this.project)
         }
       })
-      // if(this.tabPositionPage == 'projectlead'){
-      //   // 项目
-      //   let arr = this.func_reviewers_info.projects.filter(item => item.level == 1 && item.name!=='研发中心数据管理事务项目')
-
-      //   this.projects = arr
-
-      //   this.projectKey = this.projects[0].projectkey
-      //   this.project = this.projects[0].name
-      // }else{
-      //   // 部门
-      //   this.projects = e
-      //   this.project = this.projects[0]['id']
-      //   this.departmentVal = this.project
-      // }
     },
     defaultDate(day){
       if(this.clickIdx == 1){
