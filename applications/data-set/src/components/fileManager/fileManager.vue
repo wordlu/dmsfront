@@ -26,11 +26,10 @@
               </span>
             </span>
           </div>
-
           <div class="file-search">
             <el-input
               size="small"
-              :placeholder="`在${filePath.length == 0?'根':filePath.split('/')[filePath.split('/').length-1]}目录搜索`"
+              :placeholder="$t(`common['文件搜索']`)"
               prefix-icon="el-icon-search"
               @change="searchFile"
               v-model="input2">
@@ -40,10 +39,10 @@
         <div class="file-container">
           <div class="file-list-title">
             <div class="name">
-              名称
+              {{ $t(`common['名称']`) }}
             </div>
             <div class="type">
-              类型
+              {{ $t(`common['类型']`) }}
             </div>
           </div>
           <ul class="file-list infinite-list-wrapper"
@@ -51,7 +50,7 @@
             <div class="nullList-icon" v-if="fileList.length == 0 && !loading">
               <svg-icon icon-class="nullList" class="nullList" style="width:96px;height:96px"/>
               <span>
-                数据为空
+                {{ $t(`common['暂无数据']`) }}
               </span>
             </div>
             <li class="file-list-item" v-for="(item,index) in fileList" :key="index">
@@ -74,8 +73,8 @@
         </div>
       </span>
       <span slot="footer" class="dialog-footer">
-        <el-button size="mini" @click="fileManagerProps.dialogVisible = false">取 消</el-button>
-        <el-button size="mini" type="primary" @click="selectSure">确 认 选 择</el-button>
+        <el-button size="mini" @click="fileManagerProps.dialogVisible = false">{{$t(`common['取消']`)}}</el-button>
+        <el-button size="mini" type="primary" @click="selectSure">{{$t(`common['确认']`)}}</el-button>
       </span>
     </el-dialog>
   </div>
@@ -161,8 +160,8 @@ export default {
     },
     selectSure(){
       if(this.selectPath == '' || this.selectPath == null){
-        this.$alert('请选择路径', '提示', {
-          confirmButtonText: '确定'
+        this.$alert(this.$t(`common['请选择路径']`), this.$t(`common['系统提示']`), {
+          confirmButtonText: this.$t(`common['确认']`)
         });
       }else{
         this.$emit('setPath',this.selectPath);

@@ -50,6 +50,7 @@ export default {
 </script>
 
 <style lang="scss">
+
 .logsContainer{
   width: 20%;
   min-width: 330px;
@@ -58,6 +59,10 @@ export default {
   padding: 16px 0px;
   background: #FCFCFD;
   border-radius: 16px;
+
+  .el-collapse-item__header{
+    line-height: normal!important;
+  }
 
   .btn {
     display: flex;

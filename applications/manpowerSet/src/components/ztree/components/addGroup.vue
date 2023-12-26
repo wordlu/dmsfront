@@ -71,8 +71,8 @@ export default {
   },
   created(){
     this.getUsers()
-    
-    this.ruleForm.name = this.addGropProps.type?'':this.ruleForm.name
+    console.log(this.addGropProps,'this.addGropProps')
+    // this.ruleForm.name = this.addGropProps.type?'':this.ruleForm.name
   },
   methods: {
     getUsers(){
@@ -105,7 +105,7 @@ export default {
     },
     cancel(){
       this.addGropProps.parentId = null
-      this.addGropProps.type = null
+      delete this.addGropProps.type
       this.addGropProps.row = null
       this.addGropProps.dialogVisible = false
     },

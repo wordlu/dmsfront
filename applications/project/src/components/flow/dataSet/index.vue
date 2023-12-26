@@ -6,19 +6,19 @@
         <div class="Grey-Background-box">
           <img src="/icon/default/数据集首页图标.svg" style="width: 40px;height: 40px;" alt="">
         </div>
-        <span class="title-name">数据集</span>
-        <span class="title-num">共计{{ totalNum }}项</span>
+        <span class="title-name">{{ $t(`common['数据集']`) }}</span>
+        <span class="title-num">{{ $t(`common['共计 {totalNum} 项']`, { "totalNum": totalNum }) }}</span>
       </div>
       <div class="header-btn">
-        <el-button @click="cancelClick">取消</el-button>
-        <el-button type="primary" @click="sureClick">确定</el-button>
+        <el-button @click="cancelClick">{{ $t(`common['取消']`) }}</el-button>
+        <el-button type="primary" @click="sureClick">{{ $t(`common['确认']`) }}</el-button>
       </div>
     </div>
     <!-- 筛选 -->
     <div class="search">
       <div class="search-input">
         <el-input
-          placeholder="搜索数据集名称"
+          :placeholder="$t(`common['搜索数据集名称']`)"
           :prefix-icon="Search"
           size="small"
           style="width:320px"
@@ -58,6 +58,8 @@ import { Search } from '@element-plus/icons-vue'
 import tableList from './tableList.vue'
 import { ElMessage } from 'element-plus'
 import jsCookie from 'js-cookie'
+import { useI18n } from 'vue-i18n'
+const { t } = useI18n()
 
 const { proxy } = getCurrentInstance()
 const route = useRoute()
@@ -156,12 +158,11 @@ function cancelClick() {
 }
 function sureClick() {
   if (!selectedId.value) {
-    return ElMessage.error('请选择数据集')
+    return ElMessage.error(t(`common['请选择数据集']`))
   }
   const dataset = dataList.value.find(i => i.id === selectedId.value)
   emits('handler', true, dataset)
 }
-
 
 </script>
 

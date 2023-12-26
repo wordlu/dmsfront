@@ -10,12 +10,12 @@
         <!-- <el-button type="success" v-if="!selectedFirstLevel" @click="addFirstLevel" icon="el-icon-plus" size="mini" circle></el-button> -->
         <!-- 二级 -->
         <!-- <el-button type="primary" v-if="selectedFirstLevel" @click="addGroup" icon="el-icon-plus" size="mini" circle></el-button>
-        <el-button  :disabled="outside" type="primary" @click="updateGroup" icon="el-icon-edit" size="mini" circle></el-button>
-        <el-button  :disabled="outside" type="danger" @click="deleteLevel"  icon="el-icon-delete" size="mini" circle></el-button> -->
+        <el-button :disabled="outside" type="primary" @click="updateGroup" icon="el-icon-edit" size="mini" circle></el-button>
+        <el-button :disabled="outside" type="danger" @click="deleteLevel"  icon="el-icon-delete" size="mini" circle></el-button> -->
       </div>
     </div>
     <div class="group-tree-box">
-      <el-tree :data="trees" :props="treeProps" :lazy="true" :load="loadNode"  @current-change="handleNodeClick">
+      <el-tree :data="trees" :props="treeProps" :lazy="true" :load="loadNode" @current-change="handleNodeClick">
         <span class="custom-tree-node" slot-scope="{ node,data }"  @mouseenter="mouseenter(data)" @mouseleave="mouseleave(data)">
           <span class="node-label">
             {{ node.label }}
@@ -34,7 +34,7 @@
         </span>
       </el-tree>
     </div>
-    <addGropVue :addGropProps="addGropProps"  @getGroups="getGroups" @reData="reData" v-if="addGropProps.dialogVisible" />
+    <addGropVue :addGropProps="addGropProps" @getGroups="getGroups" @reData="reData" v-if="addGropProps.dialogVisible" />
   </div>
 </template>
 
@@ -89,7 +89,6 @@ export default {
       // 判断目标元素是否在 el-tree 之外
       const isOutside = !treeElement.contains(target);
       
-
       // 如果点击在 el-tree 之外，执行相应的操作
       if (isOutside) {
         // 用户点击了 el-tree 之外，你可以在这里执行相应的逻辑
@@ -99,7 +98,6 @@ export default {
         
       }else{
         // console.log('用户点击了 el-tree');
-
       }
     },
     loadNode(node, resolve) {
@@ -229,7 +227,9 @@ export default {
           this.getGroups()
           this.$emit('reData')
         })
+        delete this.addGropProps.type
       }).catch(() => {
+        delete this.addGropProps.type
         // this.$message({
         //   type: 'info',
         //   message: this.$t('common["取消输入"]')
@@ -286,7 +286,6 @@ export default {
   
   .el-tree-node__expand-icon{
     color: #303030;
-    // font-size: 14px;
   }
 
   .node-label{

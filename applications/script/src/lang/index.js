@@ -17,18 +17,4 @@ const i18n = new VueI18n({
   messages
 });
 
-// mergeLocale('script')
-// mergeLocale('common')
-
-// async function mergeLocale(project){
-//   for(let key in messages){
-//     axios.get(`/langs/${project}/${key}.json`).then(res=>{
-//       messages[key] = Object.assign(messages[key],res.data)
-//       // i18n.mergeLocaleMessage(key, res.data)
-//     }).catch((err)=>{
-//       console.log(err,'err')
-//     })
-//   }
-// }
-
 export default i18n;
