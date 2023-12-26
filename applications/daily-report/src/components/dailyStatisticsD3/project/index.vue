@@ -112,7 +112,7 @@ export default {
         },
         "initHeight": 280,
         "initWidth": 400,
-        "initTitle": "各部门投入工作量 (人/天)",
+        "initTitle": "投入工作量 (人/天)",
         "needTitle": true
       },
       allData2: {
@@ -138,7 +138,7 @@ export default {
         },
         "initHeight": 280,
         "initWidth": 1000,
-        "initTitle": "人员投入明细 (人/时)",
+        "initTitle": "当月人员投入明细 (人/时)",
         "needTitle": true
       }
     }
