@@ -40,6 +40,7 @@ import LangSelect from '@/components/LangSelect'
 import Search from '@/components/HeaderSearch'
 import Cookies from 'js-cookie'
 
+
 export default {
   components: {
     Breadcrumb,
@@ -62,7 +63,6 @@ export default {
       'device'
     ])
   },
-
   created(){
     // 获取当前地址
     // const currentUrl = window.location.href;
@@ -86,12 +86,12 @@ export default {
     //   // 处理其他情况的逻辑
     //   this.showname =false
     // }
-
+    this.getCookieValue();
   },
   mounted() {
 
     // 在组件挂载后获取cookie值
-    this.getCookieValue();
+
   },
 
   methods: {
@@ -109,13 +109,37 @@ export default {
       // // 获取你需要的cookie的值
       // const account = cookies['account'];
       // this.cookieValue = account;
-      this.cookieValue = Cookies.get('account')
+      this.cookieValue =Cookies.get('account_cn')
+      if (this.cookieValue) {
+        return
+      }else{
+        setTimeout(() => {
+          this.getCookieValue();
+        // 在这里可以执行你想要的操作
+      }, 0);
+      }
+
+
+
+      // const params = {
+      //   'account': this.cookieValue
+      // }
+      // alert(2)
+      // this.$api['findAll']('users',params).then(res=>{
+      //   console.log(res.data,'acc');
+      //   // this.usernamesArray = res.data
+      //   alert(1)
+      // })
+      // alert(3)
+
+
     },
     toggleSideBar() {
       this.$store.dispatch('app/toggleSideBar')
     },
     // 退出登录
     async logout() {
+      Cookies.remove('account_cn');
       await this.$store.dispatch('operation/logout')
       if(process.env.NODE_ENV !== "development"){
         location.href = this.$keycloak.logout
