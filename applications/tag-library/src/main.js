@@ -9,7 +9,6 @@ import './permission' // permission control
 
 import ElementPlus from 'element-plus'
 import '@/styles/element.scss'
-import zhCn from 'element-plus/dist/locale/zh-cn.mjs'
 
 import * as ElementPlusIconsVue from '@element-plus/icons-vue'
 
@@ -18,7 +17,7 @@ let router = null
 function render(props) {
   const { dmsApi } = props
   router = routers
-  instance = createApp(App).component('svg-icon', SvgIcon).use(i18n).use(store).use(router).use(ElementPlus, { locale: zhCn })
+  instance = createApp(App).component('svg-icon', SvgIcon).use(i18n).use(store).use(router).use(ElementPlus)
   for (const [key, component] of Object.entries(ElementPlusIconsVue)) {
     instance.component(key, component)
   }

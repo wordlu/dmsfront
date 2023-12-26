@@ -221,7 +221,7 @@ export default {
       }
     }
     #containerMenu{
-      width: calc(100vw - 200px);
+      width: calc(100vw - 210px);
       #Appmicro,#__qiankun_microapp_wrapper_for_project__,#__qiankun_microapp_wrapper_for_scene_library__{
         width: 100%;
         height: 100%;
@@ -249,7 +249,7 @@ export default {
     }
 
     #containerMenu {
-      width: calc(100vw - 200px);
+      width: calc(100vw - 210px);
 
       #Appmicro,
       #__qiankun_microapp_wrapper_for_project__,

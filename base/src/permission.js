@@ -43,6 +43,16 @@ router.beforeEach(async(to, from, next) => {
     i18n.mergeLocaleMessage('jp', res.data)
   })
 
+  await axios.get(`/langs/labelMenu/zh.json`).then(res=>{
+    i18n.mergeLocaleMessage('zh', res.data)
+  })
+  await axios.get(`/langs/labelMenu/en.json`).then(res=>{
+    i18n.mergeLocaleMessage('en', res.data)
+  })
+  await axios.get(`/langs/labelMenu/jp.json`).then(res=>{
+    i18n.mergeLocaleMessage('jp', res.data)
+  })
+
   await axios.get(`/langs/common/zh.json`).then(res=>{
     i18n.mergeLocaleMessage('zh', res.data)
   })

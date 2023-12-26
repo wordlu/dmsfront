@@ -60,13 +60,13 @@ export default {
 
 <style lang="scss">
 #ld-navMenu{
-  width: 200px;
+  width: 210px;
   min-height: 400px;
   .el-menu-vertical-demo {
     height: 100%;
   }
   .el-menu{
-    width: 200px;
+    width: 210px;
   }
   /* 修改悬浮时的背景颜色和文字颜色 */
   .el-menu-item {

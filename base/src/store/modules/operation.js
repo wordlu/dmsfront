@@ -662,7 +662,7 @@ const actions = {
                 path:`/${menu_code}${pages[i].route}`,
                 component_path: `@${pages[i].uri}`,
                 name: `${pages[i].page_code}`,
-                meta: { title: pages[i].page_code, icon: pages[i].page_code, affix: false , cat:cat },
+                meta: { title: pages[i].page_cn_name, icon: pages[i].page_code, affix: false , cat:cat },
                 hidden:pages[i].hidden == 1?false:true,
               }
             )
