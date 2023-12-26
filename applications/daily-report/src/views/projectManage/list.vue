@@ -32,7 +32,7 @@
         </span>
         <span class="from-item">
           <b>部门：</b>
-          <el-select v-model="searchs.department" filterable placeholder="请选择部门" size="mini"    :clearable="this.func_reviewers_info.user_department.department =='rdvp'"  @change="search">
+          <el-select v-model="searchs.department" filterable placeholder="请选择部门" size="mini"     @change="search">
             <el-option
               v-for="item in departments"
               :key="item"
@@ -334,16 +334,10 @@ export default {
       console.log(res,'项目管理');
       this.frontend = res.frontend
     })
-
-
-
-
-
     // for(let key in this.func_reviewers_info.departments){
     //   this.departments.push(key)
     // }
     // console.log(this.departments,'this.departments');
-
 
     let account = Cookies.get('account')
     for(let i=0;i<this.func_reviewers_info.rdvp.length;i++){
@@ -362,8 +356,28 @@ export default {
       this.searchs.department = this.func_reviewers_info.user_department.department
     }
     // this.getList()
-    this.search()
+
     this.getManager()
+
+    func_user_projects({'dailytype':'dailyStatistics'}).then( res=>{
+          console.log(res.data,'data---');
+          let list=res.data.departments
+
+          // this.tableData = res.data.projects;
+          let list2 = list.filter((item) => item.level == 2 )
+
+          this.departments = list2.map(item => item.name);
+
+          console.log(this.departments[0],'this.department');
+          let set1 = this.departments[0]
+          //
+
+          // this.total = res.count
+          this.searchs.department = set1
+
+          this.search()
+          // this.getList()
+      })
   },
   methods:{
     getUserNames(str) {
@@ -537,7 +551,7 @@ export default {
       }else{
         delete this.options.fuzzyMatch
       }
-
+      console.log(this.options,'this.options')
       this.getList()
     },
     projectApproval(row){
@@ -555,12 +569,19 @@ export default {
         return false
       }
     },
-    getManager(){
-      this.$api['findAll']('users',{
-        role:'项目经理'
-      }).then(res=>{
-        this.managers = res.data
-      })
+    async getManager(){
+      if(this.isVp){
+        await this.$api['findAll']('users',{
+          role:'项目经理'
+        }).then(res=>{
+          this.managers = res.data
+        })
+      }else{
+        this.managers = [{
+          account:Cookies.get('account')
+        }]
+        this.searchs.manager = Cookies.get('account')
+      }
     },
     editObject(row){
       this.addProjectProps.row = row;
@@ -601,22 +622,12 @@ export default {
     },
     getList(){
 
-      func_user_projects({'dailytype':'dailyStatistics'}).then(async res=>{
-          console.log(res.data,'data---');
-          let list=res.data.departments
-
-          const accounts = Array.from(new Set(res.data.projects.map(it => it.manager))).filter(it => it).toString()
-          await this.getUserNames(accounts)
-          this.tableData = res.data.projects;
-          this.departments = list.map(item => item.name);
-          // this.total = res.count
-
-
+      this.$api['findAll']('projects',this.options).then(async res=>{
+        const accounts = Array.from(new Set(res.data.map(it => it.manager))).filter(it => it).toString()
+        await this.getUserNames(accounts)
+        this.tableData = res.data;
+        this.total = res.count
       })
-      // this.$api['findAll']('projects',this.options).then(res=>{
-      //   this.tableData = res.data;
-      //   this.total = res.count
-      // })
     },
     handleSizeChange(val) {
       this.options.limit = val
