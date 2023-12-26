@@ -87,9 +87,9 @@ export default {
     departmentVal: String
   },
   computed: {
-    func_reviewers_info() {
-      return this.$store.getters.func_reviewers_info
-    }
+    // func_reviewers_info() {
+    //   return this.$store.getters.func_reviewers_info
+    // }
   },
   data(){
     return{
@@ -153,7 +153,7 @@ export default {
   watch:{
     search: {
       handler: function (val) {
-        this.getStatisicsInfo()
+        // this.getStatisicsInfo()
       },
       deep: true
     },
@@ -165,11 +165,13 @@ export default {
       this.loading = true
       this.search.projectkey = newV
       this.getStatisicsInfo()
+      console.log("projectKey")
     }
   },
   async created(){
     await this.getDepartments()
-    this.getStatisicsInfo()
+    // this.getStatisicsInfo()
+    // console.log("created")
   },
   async mounted() {
     this.chartItemWidth = this.$refs.chartItemAll.offsetWidth - 24 * 4
@@ -179,13 +181,6 @@ export default {
   },
   methods:{
     getDepartments() {
-      // const arr = []
-      // for (let key in this.func_reviewers_info.departments) {
-      //    arr.push({
-      //     id: this.func_reviewers_info.departments[key]['id'],
-      //     name: key,
-      //    })
-      // }
       this.$emit('setProjects')
     },
     // 格式化两位小数

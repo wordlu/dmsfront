@@ -146,7 +146,7 @@ export default {
   watch:{
     search: {
       handler: function (val) {
-        this.getStatisicsInfo()
+        // this.getStatisicsInfo()
       },
       deep: true
     },
@@ -157,10 +157,12 @@ export default {
       this.loading = true
       this.search.projectkey = newV
       this.getStatisicsInfo()
+      console.log("projectKey", newV)
     }
   },
   created(){
-    this.getStatisicsInfo()
+    // this.getStatisicsInfo()
+    // console.log("created")
   },
   async mounted() {
     this.chartItemWidth = this.$refs.chartItemAll.offsetWidth - 24 * 4

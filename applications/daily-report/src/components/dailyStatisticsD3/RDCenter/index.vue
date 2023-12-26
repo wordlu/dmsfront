@@ -36,7 +36,7 @@ export default {
     },
     search: {
       handler: function (val) {
-        this.getStatisicsInfo(true) 
+        // this.getStatisicsInfo(true) 
       },
       deep: true
     },

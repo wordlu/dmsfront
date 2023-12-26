@@ -71,7 +71,7 @@
           <label class="label-title" v-if="tabPositionPage == 'department_leader'">
             部门选择
           </label>
-          <el-select v-model="departmentVal" @change="setprojectKey1(departmentVal)" size="mini" v-if="tabPositionPage == 'department_leader'" filterable placeholder="请选择部门">
+          <el-select v-model="departmentVal" @change="setDepartmentProjectKey(departmentVal)" size="mini" v-if="tabPositionPage == 'department_leader'" filterable placeholder="请选择部门">
             <el-option
               v-for="item in projects"
               :key="item.id"
@@ -214,58 +214,51 @@ export default {
   },
   watch:{
     async tabPositionPage(newV){
-      if(newV == 'projectlead'){
+      if(newV == 'projectlead') {
         await this.getProjects()
-      }
-      if (this.projects[0]) {
-        this.project = this.projects[0].name
-        this.projectKey = this.projects[0].projectkey
+      } else if (newV == 'rdvp') {
+        this.projectKey = ''
       }
       this.search.stat_type = newV
     }
   },
   computed: {
-    func_reviewers_info() {
-      return this.$store.getters.func_reviewers_info
-    }
   },
   created(){
     this.getProjects()
     this.defaultDate(30)
-    if(this.func_reviewers_info.user_department.leader ==  Cookies.get("account")){
-      this.isProjectlead = true
-      this.isDepartment_leader = true
-    }
-
-    if(this.filterRdvp()){
-      this.isProjectlead = true
-      this.isDepartment_leader = true
-      this.rdvp = true
-      this.getBUData()
-    }
-
-    for(let i=0;i<this.func_reviewers_info.projects.length;i++){
-      if(this.func_reviewers_info.projects[i].projectlead == Cookies.get("account")){
-        this.isProjectlead = true
-      }
-    }
-
-    if (this.isDepartment_leader === true) {
-      this.tabPositionPage = 'department_leader'
-    }
+    this.getUserRoles()
   },
   methods:{
+    getUserRoles() {
+      const params = {
+        'filter[account]': Cookies.get("account")
+      }
+      this.$api['findAll']('users',params).then(res=>{
+        const userData = res.data[0]
+        const roles = userData ? userData.roles : []
+        if (roles.includes('rdvp')) {
+          // vp ---> 项目统计+部门统计+BU统计
+          this.isProjectlead = true
+          this.isDepartment_leader = true
+          this.tabPositionPage = 'department_leader'
+          this.rdvp = true
+          this.getBUData()
+        } else if (roles.includes('depmanager')) {
+          // 部门负责人 ---> 项目统计+部门统计
+          this.isProjectlead = true
+          this.isDepartment_leader = true
+          this.tabPositionPage = 'department_leader'
+        } else if (roles.includes('presalemanager') || roles.includes('manager')) {
+          // 售前项目经理、项目经理 ---> 项目统计
+          this.isProjectlead = true
+        }
+      })
+    },
     getBUData() {
       func_users_bu().then(res=>{
         this.BUVal = res.data ? res.data.structureid : ''
       })
-      // let options={
-      //   'filter[level]': 1
-      // }
-      // this.$api['findAll']('structures',options).then(async res=>{
-      //   this.BUArray = res.data
-      //   this.BUVal = res.data[0] ? res.data[0]['id'] : ''
-      // })
     },
     dropdownDropClick() {
       //开启菜单
@@ -280,19 +273,9 @@ export default {
       // 将当前筛选的项目字段传递到导出数据时间范围页面，用户不需要重新选择项目
       this.downDataProps.project = this.projectKey
     },
-    setprojectKey1(val) {
+    setDepartmentProjectKey(val) {
       this.projectKey = val
-      this.downDataProps.project = val
-    },
-    filterRdvp(){
-      let arr = this.func_reviewers_info.rdvp.filter((item)=>{
-        return item == Cookies.get("account")
-      })
-      if(arr.length > 0){
-        return true
-      }else{
-        return false
-      }
+      this.downDataProps.project = this.projectKey
     },
     downData(type){
       this.downDataProps.dialogVisible = true;
@@ -323,7 +306,7 @@ export default {
           this.project = this.projects[0]['id']
           this.projectKey = this.project
           this.departmentVal = this.project
-          this.setprojectKey1(this.project)
+          this.setDepartmentProjectKey(this.project)
         }
       })
     },
