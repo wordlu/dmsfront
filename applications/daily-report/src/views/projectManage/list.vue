@@ -334,16 +334,10 @@ export default {
       console.log(res,'项目管理');
       this.frontend = res.frontend
     })
-
-
-
-
-
     // for(let key in this.func_reviewers_info.departments){
     //   this.departments.push(key)
     // }
     // console.log(this.departments,'this.departments');
-
 
     let account = Cookies.get('account')
     for(let i=0;i<this.func_reviewers_info.rdvp.length;i++){
@@ -370,7 +364,7 @@ export default {
           let list=res.data.departments
 
           // this.tableData = res.data.projects;
-          let list2 = list.filter((item) => item.level =='2')
+          let list2 = list.filter((item) => item.level == 2 )
 
           this.departments = list2.map(item => item.name);
 
@@ -557,7 +551,7 @@ export default {
       }else{
         delete this.options.fuzzyMatch
       }
-
+      console.log(this.options,'this.options')
       this.getList()
     },
     projectApproval(row){
@@ -575,12 +569,19 @@ export default {
         return false
       }
     },
-    getManager(){
-      this.$api['findAll']('users',{
-        role:'项目经理'
-      }).then(res=>{
-        this.managers = res.data
-      })
+    async getManager(){
+      if(this.isVp){
+        await this.$api['findAll']('users',{
+          role:'项目经理'
+        }).then(res=>{
+          this.managers = res.data
+        })
+      }else{
+        this.managers = [{
+          account:Cookies.get('account')
+        }]
+        this.searchs.manager = Cookies.get('account')
+      }
     },
     editObject(row){
       this.addProjectProps.row = row;
