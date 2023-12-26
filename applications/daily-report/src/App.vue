@@ -8,6 +8,7 @@
 import $ from 'jquery'
 // 多语言 乾坤框架 子服务依赖
 import actions from '@/actions/actions'
+import jsCookie from 'js-cookie'
 export default {
   name: 'App',
   // 语言切换
@@ -27,6 +28,24 @@ export default {
       $('.html').css('font-family','Deng')
       $('body').css('font-family','Deng')
     }
+
+    const account = jsCookie.get('account')
+    const params = {
+        'account': account
+      }
+    this.$api['findAll']('users',params).then(res=>{
+        console.log(res.data[0].name,'acc');
+        let  account_cn = res.data[0].name
+        // this.usernamesArray = res.data
+
+        // 设置一个名为 'account' 的 Cookie，值为 'exampleValue'
+        document.cookie = `account_cn=${account_cn};`
+
+        // 你也可以包含其他选项，比如过期时间和路径
+
+        // alert('accname')
+        // Cookies.set('account_cn', account_cn, { expires: 7, path: '/' });
+      })
   },
   mounted(){
     actions.onGlobalStateChange((state,prevState)=>{
@@ -39,6 +58,11 @@ export default {
         this.$store.dispatch('app/setLanguage', state.msg)
       }
     })
+
+  },
+  destroyed(){
+    Cookies.remove('account_cn');
+    document.cookie = 'account_cn=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
   }
 }
 </script>
