@@ -361,7 +361,7 @@ export default {
     }
     // this.getList()
 
-    this.getManager()
+    
 
     func_user_projects({'dailytype':'dailyStatistics'}).then( res=>{
           console.log(res.data,'data---');
@@ -369,15 +369,16 @@ export default {
 
           // this.tableData = res.data.projects;
           let list2 = list.filter((item) => item.level == 2 )
+          let manager = res.data.manager
 
           this.departments = list2.map(item => item.name);
 
-          console.log(this.departments[0],'this.department');
           let set1 = this.departments[0]
-          //
 
           // this.total = res.count
           this.searchs.department = set1
+
+          this.getManager(manager)
 
           this.search()
           // this.getList()
@@ -573,12 +574,25 @@ export default {
         return false
       }
     },
-    async getManager(){
-      if(this.isVp || this.isLeader){
+    async getManager(manager){
+      if(this.isVp){
         await this.$api['findAll']('users',{
           role:'项目经理'
         }).then(res=>{
           this.managers = res.data
+        })
+      }else if(this.isLeader){
+        await this.$api['findAll']('users',{
+          role:'项目经理'
+        }).then(res=>{
+          this.managers = []
+          for(let i=0;i<res.data.length;i++){
+            for(let j=0;j<manager.length;j++){
+              if(res.data[i].account == manager[i]){
+                this.managers.push(res.data[i])
+              }
+            }
+          }
         })
       }else{
         this.managers = [{
