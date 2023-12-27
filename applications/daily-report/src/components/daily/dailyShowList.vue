@@ -907,7 +907,7 @@ export default {
       this.$emit('openReViewDaily',row)
     },
     editer(row,type){
-      this.$emit('openEditerDaily',true,type,row)
+      this.$emit('openEditerDaily',true,type,row, this.projects1)
     },
     handleSizeChange(val) {
       this.options.limit = val

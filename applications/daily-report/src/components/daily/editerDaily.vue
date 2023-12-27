@@ -308,89 +308,6 @@
         </el-form>
       </div>
     </el-dialog>
-    <!-- 弹窗中弹窗 -->
-    <!-- <el-dialog id="editerDaily-detail" v-if="editer.dialogVisible"
-      title="填写日报详情"
-      :visible.sync="editer.dialogVisible"
-      width="1000px"
-      top="50px"
-      v-dialogDrag
-      :show-close="true"
-      :before-close="handleClose2">
-      <div>
-        <el-form :model="tableData[editerData.index]"  ref="ruleForm2" label-width="115px" class="demo-ruleForm" size="mini">
-          <div style="display: flex;">
-              <el-form-item  style="flex: 1;" label="项目名称"  prop="projectkey" :rules="[{ required: true, message: '请选择项目', trigger: 'blur' }]">
-              <el-select v-model="tableData[editerData.index].projectkey" @change="changeProjectkey(tableData[editerData.index])" placeholder="请选择项目"  size="mini">
-                <el-option
-                  v-for="item in filterProjects()"
-                  :key="item.projectkey"
-                  :label="item.name"
-                  :value="item.projectkey">
-                </el-option>
-              </el-select>
-            </el-form-item>
-            <el-form-item   style="flex: 1;" label="项目缩写" :rules="[{ required: true, message: '请选择项目', trigger: 'blur' }]">
-              <el-select v-model="tableData[editerData.index].projectkey" @change="changeProjectkey(tableData[editerData.index])" placeholder="请选择项目"  size="mini">
-                <el-option
-                  v-for="item in filterProjects()"
-                  :key="item.projectkey"
-                  :label="item.projectkey"
-                  :value="item.projectkey">
-                </el-option>
-              </el-select>
-            </el-form-item>
-            <el-form-item style="flex: 1;" label="售前项目名称" prop="secprojectname" :rules="[{ required: hassecprojectname(tableData[editerData.index].projectkey), message: '请选择项目', trigger: 'blur' }]">
-              <el-select v-model="tableData[editerData.index].secprojectname" :disabled="!hassecprojectname(tableData[editerData.index].projectkey)" placeholder="请选择项目"  size="mini">
-                      <el-option
-                        v-for="item in secprojectList.filter((item)=>{return ((item.status !== '已关闭')&&(item.status !== '暂停')&&(item.level ==2))})"
-                        :key="item.name"
-                        :label="item.name"
-                        :value="item.name">
-                      </el-option>
-                    </el-select>
-            </el-form-item>
-          </div>
-            <el-form-item label="任务" prop="summary"  :rules="[{ required: true, message: '请输入任务', trigger: 'blur' }]">
-              <el-input size="mini" type="textarea" :rows="5"  v-model="tableData[editerData.index].summary"  placeholder="请输入内容"></el-input>
-            </el-form-item>
-          <div style="display: flex;">
-            <el-form-item  style="flex: 1;" label="工时类型" prop="worktype" :rules="[{ required: true, message: '请选择工时类型', trigger: 'blur' }]">
-              <el-select  v-model="tableData[editerData.index].worktype" placeholder="请选择工时类型" size="mini">
-                <el-option
-                  v-for="item in workTypes"
-                  :key="item"
-                  :label="item"
-                  :value="item">
-                </el-option>
-              </el-select>
-            </el-form-item>
-            <el-form-item  style="flex: 1;" label="正常工时(小时)" prop="normaltime" :rules="[{ required: this.is_workday, message: '正常工时工作日必填', trigger: 'blur' }]">
-              <el-input-number :disabled="this.is_workday==0"  v-model="tableData[editerData.index].normaltime" size="mini" :precision="1" :min="0.0" :step="0.5" :max="8"></el-input-number>
-            </el-form-item>
-            <el-form-item  style="flex: 1;" label="加班工时(小时)" min="0"  prop="overtime" :rules="[{ required: !this.is_workday, message: '加班工时节假日必填', trigger: 'blur' }]">
-              <el-input-number v-model="tableData[editerData.index].overtime" size="mini" :precision="1" :min="0.0" :step="0.5" :max="24"></el-input-number>
-            </el-form-item>
-          </div>
-          <el-form-item label="状态" prop="status" :rules="[{ required: true, message: '请选择任务状态', trigger: 'blur' }]">
-                  <el-select v-model="tableData[editerData.index].status" placeholder="请选择任务状态" size="mini">
-                    <el-option
-                      v-for="item in taskStatus"
-                      :key="item"
-                      :label="item"
-                      :value="item">
-                    </el-option>
-                  </el-select>
-          </el-form-item>
-          <el-form-item label="进展描述">
-            <el-input size="mini" type="textarea" :rows="5"  v-model="tableData[editerData.index].comments"  placeholder="请输入内容"></el-input>
-          </el-form-item>
-          <div class="submitForm">
-            <el-button size="mini" type="primary" @click="submitFormEdit('ruleForm2')" :loading="btnloading">确认</el-button>
-          </div>
-        </el-form>
-      </div>
-    </el-dialog> -->
   </div>
 </template>
 
@@ -402,7 +319,8 @@ var monthInfo = []
 export default {
   props:{
     editerDailyProps: Object,
-    projectReviewers: Array
+    projectReviewers: Array,
+    allProjectLevel1: Array,
   },
   data(){
     return{
@@ -515,10 +433,15 @@ export default {
     filterTableValue(key, keyname, value, arr) {
       const data =  arr.filter(it => it[keyname] === value)[0]
       if (!data) {
-        return "1"
-      } else {
-        return data[key]
+        const newData = this.allProjectLevel1.find(it => it.shortname == value)
+        if (newData) {
+          newData.project_key = newData.shortname
+          newData.project_name = newData.name
+        }
+        return newData ? newData[key] : ''
       }
+      return data[key]
+      
     },
     headerCellClassName({row, column, rowIndex, columnIndex}) {
       if (column.label === '任务' || column.label === '项目' || column.label === '进展描述') {

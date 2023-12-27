@@ -18,7 +18,7 @@
     </el-card>
     <el-card class="box-card" style="height:72.5vh;display: flex;" shadow="never">
       <dailyListVue :searchInfo="searchInfo" :reList="reList" :projectReviewers="projectReviewers" :listType="{ name: 'dailyList' }" @openEditerDaily="openEditerDaily"  @openReViewDaily="openReViewDaily"/>
-      <editerDailyVue :projectReviewers="projectReviewers" :editerDailyProps="editerDailyProps" @closeEditer="closeEditer"  @writeUprefresh="writeUprefresh" v-if="editerDailyProps.dialogVisible" />
+      <editerDailyVue :projectReviewers="projectReviewers" :allProjectLevel1="allProjectLevel1" :editerDailyProps="editerDailyProps" @closeEditer="closeEditer"  @writeUprefresh="writeUprefresh" v-if="editerDailyProps.dialogVisible" />
       <reViewDaily :reViewDailyProps="reViewDailyProps" v-if="reViewDailyProps.dialogVisible"/>
     </el-card>
   </div>
@@ -47,7 +47,8 @@ export default {
       searchInfo:{},
       reList:0,
       not_write:[],
-      projectReviewers: []
+      projectReviewers: [],
+      allProjectLevel1: []
     }
   },
   created(){
@@ -104,8 +105,7 @@ export default {
     getSearchInfo(e){
       this.searchInfo = e;
     },
-    openEditerDaily(e,type,row){
-
+    openEditerDaily(e,type,row, allProjectLevel1){
       if(e){
         this.editerDailyProps.dialogVisible = true;
         this.editerDailyProps.type = type;
@@ -117,6 +117,7 @@ export default {
           this.editerDailyProps.title = '编辑日报';
         }
         this.editerDailyProps.row = row
+        this.allProjectLevel1 = allProjectLevel1
       }
     },
     openReViewDaily(e){
