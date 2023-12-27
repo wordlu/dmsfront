@@ -46,7 +46,8 @@
               start-placeholder="开始日期"
               end-placeholder="结束日期"
               value-format="yyyy-MM-dd"
-              :picker-options="pickerOptions">
+              :picker-options="pickerOptions"
+              @input="$forceUpdate()">
             </el-date-picker>
           </el-form-item>
           <el-form-item>
@@ -180,6 +181,9 @@ export default {
 
   },
   methods: {
+    // handleClickDropdown(){
+
+    // },
     getManager(){
       this.managers = this.func_reviewers_info.roles.pre_sale_manager
       this.ruleForm.manager = this.managers[0]

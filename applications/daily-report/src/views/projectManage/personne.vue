@@ -118,7 +118,7 @@
                 <el-dropdown-menu slot="dropdown">
                   <!-- <el-dropdown-item command="编辑"  size="small"  icon="el-icon-more">编辑</el-dropdown-item> -->
                   <el-dropdown-item command="修改密码"  size="small" icon="el-icon-more">修改密码</el-dropdown-item>
-                  <el-dropdown-item command="归档"  size="small" icon="el-icon-more">归档</el-dropdown-item>
+                  <el-dropdown-item command="归档"  :disabled="scope.row.isdeleted" size="small" icon="el-icon-more">归档</el-dropdown-item>
                   <!-- <el-dropdown-item command="删除"  size="small" icon="el-icon-more">删除</el-dropdown-item> -->
 
 
