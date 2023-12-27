@@ -226,7 +226,7 @@
           <div class="submitForm">
             <span v-if="!notTodayTask && !editerDailyProps.row" style="font-size:10px;color:red;line-height: 28px;margin-right: 10px;">* 所选日期已经提交过日报</span>
             <el-button size="mini" @click="closeDialog">取消</el-button>
-            <el-button size="mini" :disabled="!notTodayTask && !editerDailyProps.row" type="primary" @click="submitForm('ruleForm')" :loading="btnloading">{{editerDailyProps.row?"保存":"创建"}}</el-button>
+            <el-button size="mini" :disabled="!notTodayTask && !editerDailyProps.row" type="primary" @click="submitForm('ruleForm')" :loading="btnloading">{{editerDailyProps.row?"保存":"保存"}}</el-button>
           </div>
         </el-form>
       </div>
@@ -302,7 +302,7 @@
             <el-input size="mini" type="textarea" :rows="5"  v-model="tableData[editerData.index].comments"  placeholder="请输入内容"></el-input>
           </el-form-item>
           <div class="submitForm">
-            <el-button size="mini" type="primary" :disabled="false" @click="submitFormEdit('ruleForm2')" :loading="btnloading">新增</el-button>
+            <el-button size="mini" type="primary" :disabled="false" @click="submitFormEdit('ruleForm2')" :loading="btnloading">保存</el-button>
             <!-- <el-button size="mini" @click="editer.dialogVisible=false">取消</el-button> -->
           </div>
         </el-form>
@@ -514,8 +514,11 @@ export default {
     },
     filterTableValue(key, keyname, value, arr) {
       const data =  arr.filter(it => it[keyname] === value)[0]
-      if (!data) return ''
-      return data[key]
+      if (!data) {
+        return "1"
+      } else {
+        return data[key]
+      }
     },
     headerCellClassName({row, column, rowIndex, columnIndex}) {
       if (column.label === '任务' || column.label === '项目' || column.label === '进展描述') {
@@ -781,42 +784,6 @@ export default {
         }
         for(let i=0;i<this.tableData.length;i++){
           if(i < this.tableData.length-1){
-          //   //寻找审核人
-          //   if(this.tableData[i].projectkey){
-          //     //找到当前项目对应的人员信息
-          //     let itemReviewer = this.func_reviewers_info.projects.filter((item)=>{
-          //       return item.projectkey == this.tableData[i].projectkey
-          //     })
-
-          //     if(itemReviewer.length>0){
-          //       // 若项目没有指定负责人，则直接指向自己的上级
-          //       if(itemReviewer[0].projectlead == '' || !itemReviewer[0].projectlead){
-          //         reviewers.push(this.func_reviewers_info.user_department.leader)
-          //       }else{
-          //         // 若项目负责人等于自己
-          //         if(itemReviewer[0].projectlead == Cookies.get('account')){
-          //           // 若账号是部门的负责人 则指向大部门vp
-          //           if(Cookies.get('account') == this.func_reviewers_info.user_department.leader){
-          //             reviewers.push(this.func_reviewers_info.rdvp[0])
-          //           }else{
-          //             // 否则指向自己的领导
-          //             reviewers.push(this.func_reviewers_info.user_department.leader)
-          //           }
-          //         }else{
-          //           // 否则直接指向项目负责人
-          //           reviewers.push(itemReviewer[0].projectlead)
-          //         }
-          //       }
-          //     }
-
-          //     //获取所有的项目
-          //     projects.push(this.tableData[i].projectkey)
-
-          //   }else{
-          //     this.tableData[i].projectkey = "无"
-          //     reviewers.push(this.func_reviewers_info.user_department.leader)
-          //   }
-
             if(!this.tableData[i].summary || !this.tableData[i].worktype || !this.tableData[i].status){
               this.$confirm(`请完善序号为 ${i + 1} 任务内容(任务名称、工时类型、正常工时及任务状态属于必填内容)`, '提示', {
                 confirmButtonText: '确定',
