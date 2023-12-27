@@ -277,7 +277,7 @@ export default {
       searchs:{
         name:null,
         manager:null,
-        status:null,
+        status:'进行中',
         department:null,
         projecttype:null
       },
@@ -361,7 +361,7 @@ export default {
     }
     // this.getList()
 
-    
+
 
     func_user_projects({'dailytype':'dailyStatistics'}).then( res=>{
           console.log(res.data,'data---');
