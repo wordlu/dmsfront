@@ -449,6 +449,7 @@ export default {
       this.editer.dialogVisible = false
     },
     filterTableValue(key, keyname, value, arr) {
+      if (!value) return;
       const data =  arr.filter(it => it[keyname] === value)[0]
       if (!data) {
         const newData = this.allProjectLevel1.find(it => it.shortname == value)
@@ -485,7 +486,7 @@ export default {
             // 判断项目是否关闭状态
             const arr = this.projectReviewers.filter(it => it.project_status === '已关闭' && it.project_level === 1 ).map(it => it.project_key)
             if (arr.includes(this.$refs[formName].model.projectkey)) {
-              this.$confirm('已关闭的项目不能进行修改', '提示', {
+              this.$confirm('项目已关闭或已撤离项目,不可修改', '提示', {
                 confirmButtonText: '确定',
                 showCancelButton:false,
                 type: 'warning'
