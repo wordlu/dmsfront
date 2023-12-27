@@ -36,7 +36,7 @@ export default {
     },
     search: {
       handler: function (val) {
-        this.getStatisicsInfo(true) 
+        // this.getStatisicsInfo(true) 
       },
       deep: true
     },
@@ -93,7 +93,7 @@ export default {
         },
         "initHeight": 420,
         "initWidth": 400,
-        "initTitle": "各部门投入工作量 (人/天)",
+        "initTitle": "投入工作量 (人/天)",
         "needTitle": true
       },
     }

@@ -276,13 +276,7 @@ const projectParams = {
       {
         "$project": {
           "sumnortime": 1,
-          "sumovertime": 1,
-          "load_rate": {
-            "$divide": [
-              "$totaltime",
-              "$sumnortime"
-            ]
-          }
+          "sumovertime": 1
         }
       }
     ]
@@ -548,7 +542,7 @@ const departmentParams = {
     "chartsType": "query_chart",
     "xAxisLabels": ["name"],
     "yAxisLabels": {"column": "sumtime"},
-    "customQuery": [{"$lookup": {"from": "Report", "localField": "report", "foreignField": "_id", "as": "reports"}}, {"$replaceRoot": {"newRoot": {"$mergeObjects": [{"$arrayElemAt": ["$reports", 0]}, "$$ROOT"]}}}, {"$project": {"reports": 0}}, {"$match": {"$expr": {"$and": [{"$gte": ["$date", {"$toDate": "&startDateValue"}]}, {"$lte": ["$date", {"$toDate": "&endDateValue"}]}, {"$gte": [{"$sum": "$reviewstatus"}, {"$size": "$reviewstatus"}]}]}}}, {"$lookup": {"from": "User", "localField": "account", "foreignField": "account", "as": "user"}}, {"$replaceRoot": {"newRoot": {"$mergeObjects": [{"$arrayElemAt": ["$user", 0]}, "$$ROOT"]}}}, {"$project": {"user": 0}}, {"$match": {"departmentid": "&departmentidValue"}}, {"$group": {"_id": null, "sumnortime": {"$sum": "$normaltime"}, "sumovertime": {"$sum": "$overtime"}}}, {"$project": {"sumnortime": {"$divide": ["$sumnortime", 8]}, "sumovertime": {"$divide": ["$sumovertime", 8]}}}, {"$addFields": {"totaltime": {"$sum": ["$sumnortime", "$sumovertime"]}}}, {"$project": {"sumnortime": 1, "sumovertime": 1, "load_rate": {"$divide": ["$totaltime", "$sumnortime"]}}}]
+    "customQuery": [{"$lookup": {"from": "Report", "localField": "report", "foreignField": "_id", "as": "reports"}}, {"$replaceRoot": {"newRoot": {"$mergeObjects": [{"$arrayElemAt": ["$reports", 0]}, "$$ROOT"]}}}, {"$project": {"reports": 0}}, {"$match": {"$expr": {"$and": [{"$gte": ["$date", {"$toDate": "&startDateValue"}]}, {"$lte": ["$date", {"$toDate": "&endDateValue"}]}, {"$gte": [{"$sum": "$reviewstatus"}, {"$size": "$reviewstatus"}]}]}}}, {"$lookup": {"from": "User", "localField": "account", "foreignField": "account", "as": "user"}}, {"$replaceRoot": {"newRoot": {"$mergeObjects": [{"$arrayElemAt": ["$user", 0]}, "$$ROOT"]}}}, {"$project": {"user": 0}}, {"$match": {"departmentid": "&departmentidValue"}}, {"$group": {"_id": null, "sumnortime": {"$sum": "$normaltime"}, "sumovertime": {"$sum": "$overtime"}}}, {"$project": {"sumnortime": {"$divide": ["$sumnortime", 8]}, "sumovertime": {"$divide": ["$sumovertime", 8]}}}, {"$addFields": {"totaltime": {"$sum": ["$sumnortime", "$sumovertime"]}}}, {"$project": {"sumnortime": 1, "sumovertime": 1}}]
   },
   allData3Params: {
     "dataSource": {"db_type": "mongo", "table_name": "Task", "dbname": "LiangdaoReport"},

@@ -1241,6 +1241,11 @@ export default {
 #dailyList{
   // height:67.5vh;
   height:59.5vh;
+
+  .el-dialog {
+    border-radius: 12px;
+  }
+  
   .el-table--medium .el-table__cell {
       padding: 4px 0;
   }

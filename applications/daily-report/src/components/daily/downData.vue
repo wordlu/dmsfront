@@ -130,9 +130,9 @@ export default {
     };
   },
   computed: {
-    func_reviewers_info() {
-      return this.$store.getters.func_reviewers_info
-    }
+    // func_reviewers_info() {
+    //   return this.$store.getters.func_reviewers_info
+    // }
   },
   created(){
     if (this.downDataProps.type == 'project') {

@@ -74,8 +74,14 @@ export default {
   .layout1-menu {
     background-color: #fff;
     min-width: 100px;
-    .el-submenu__title {
+    /deep/.el-submenu__title {
       background-color: #fff;
+      color: #2D2F39;
+      font-weight: bold;
+    }
+
+    /deep/.el-submenu__title i {
+      color: transparent !important;
     }
   }
 </style>

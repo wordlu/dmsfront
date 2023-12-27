@@ -87,9 +87,9 @@ export default {
     departmentVal: String
   },
   computed: {
-    func_reviewers_info() {
-      return this.$store.getters.func_reviewers_info
-    }
+    // func_reviewers_info() {
+    //   return this.$store.getters.func_reviewers_info
+    // }
   },
   data(){
     return{
@@ -153,7 +153,7 @@ export default {
   watch:{
     search: {
       handler: function (val) {
-        this.getStatisicsInfo()
+        // this.getStatisicsInfo()
       },
       deep: true
     },
@@ -165,11 +165,13 @@ export default {
       this.loading = true
       this.search.projectkey = newV
       this.getStatisicsInfo()
+      console.log("projectKey")
     }
   },
   async created(){
     await this.getDepartments()
-    this.getStatisicsInfo()
+    // this.getStatisicsInfo()
+    // console.log("created")
   },
   async mounted() {
     this.chartItemWidth = this.$refs.chartItemAll.offsetWidth - 24 * 4
@@ -179,13 +181,6 @@ export default {
   },
   methods:{
     getDepartments() {
-      // const arr = []
-      // for (let key in this.func_reviewers_info.departments) {
-      //    arr.push({
-      //     id: this.func_reviewers_info.departments[key]['id'],
-      //     name: key,
-      //    })
-      // }
       this.$emit('setProjects')
     },
     // 格式化两位小数
@@ -205,6 +200,10 @@ export default {
     setValuesForParams(data) {
       return  data.replace('&startDateValue', this.search.start_date).replace('&endDateValue', this.search.end_date).replace('&departmentidValue', this.departmentVal)
     },
+    getLoadRate(data) {
+      // 负荷率=总工时/正常工时
+      return data && data.sumnortime ? ((data.sumnortime + data.sumovertime) / data.sumnortime).toFixed(2) : 0
+    },
     async getStatisicsInfo(){
       this.search.projectkey = this.projectKey
       
@@ -223,8 +222,12 @@ export default {
       func_report_statistics_charts(JSON.parse(allData2ParamsData)).then(res=>{
         this.allData2.activeContent.x = "x"
         this.allData2.activeContent.y = "y"
-        const load_rate = res.data[0] ? res.data[0]['load_rate'].toFixed(2) : 0
-        this.allData2.initTitle = `正常-加班工时对比 (人/天)  负荷率${load_rate}`
+        // const load_rate = res.data[0] ? res.data[0]['load_rate'].toFixed(2) : 0
+        const load_rate = this.getLoadRate(res.data[0])
+        this.allData2.initTitle = `正常-加班工时对比 (人/天)`
+        if (load_rate) {
+          this.allData2.initTitle = `正常-加班工时对比 (人/天)  负荷率${load_rate}`
+        }
         const data = res.data.map(it => {
           const arr = [
             {
