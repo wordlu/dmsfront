@@ -193,15 +193,22 @@
                 prop="address"
                 fixed="right"
                 label="操作"
-                width="120"
+                width="60"
                 :formatter="formatter">
                 <template slot-scope="scope">
-                  <!-- <el-link
-                    type="primary"
-                    v-if="scope.row.type == 'add-row'"
-                    @click="handleAdd(scope.$index, scope.row)"
-                  >新增一条</el-link>
-                  <span v-else> -->
+                  <el-dropdown @command="(val) => handleCommand(val, scope.$index, scope.row)" class="table-opt" trigger="hover" v-if="scope.row.type !== 'add-row'">
+                    <span class="el-dropdown-link">
+                      <el-button @click="handleClickDropdown(scope.row)" type="text" size="small" icon="el-icon-more"></el-button>
+                    </span>
+                    <el-dropdown-menu slot="dropdown">
+                      <el-dropdown-item
+                        command="删除">删除</el-dropdown-item>
+                        <el-dropdown-item
+                        command="编辑">编辑</el-dropdown-item>
+                    </el-dropdown-menu>
+                  </el-dropdown>
+                </template>
+                <!-- <template slot-scope="scope">
                   <span v-if="scope.row.type !== 'add-row'">
                     <el-link
                     type="danger"
@@ -212,7 +219,7 @@
                     @click="handleEdit(scope.$index, scope.row)"
                   >编辑</el-link>
                   </span>
-                </template>
+                </template> -->
               </el-table-column>
             </el-table>
           </div>
@@ -427,6 +434,17 @@ export default {
 
   },
   methods:{
+    handleCommand(command, index, rowdata) {
+      if (!rowdata) return;
+      if (command == '编辑'){
+        this.handleEdit(index, rowdata)
+      } else if (command == '删除'){
+        this.handleDelete(index, rowdata)
+      }
+    },
+    handleClickDropdown(e){
+      this.activeRow = e
+    },
     toBack() {
       this.editer.dialogVisible = false
     },
@@ -1085,8 +1103,10 @@ export default {
 
 #editerDaily1{
 
-  .el-form-item__label{
-    // width: 61px !important;
+  .table-opt {
+    .el-icon-more {
+      color: #5a5e72;
+    }
   }
 
   .jira-import {
