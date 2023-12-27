@@ -273,6 +273,7 @@ export default {
             type: 'success',
             message: res.data.message||res.data.msg
           });
+          this.getList()
 
       })
     },
@@ -478,6 +479,7 @@ export default {
       }
 
       if(this.options.account && this.options.account !== ''){
+        // 模糊查询
         this.options.fuzzyMatch = [
           'account',this.options.account
         ]
