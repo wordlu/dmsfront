@@ -230,9 +230,9 @@ export default {
     },
   },
   computed: {
-    func_reviewers_info() {
-      return this.$store.getters.func_reviewers_info
-    }
+    // func_reviewers_info() {
+    //   return this.$store.getters.func_reviewers_info
+    // }
   },
   beforeCreate(){
 
@@ -385,13 +385,6 @@ export default {
         }
 
       }
-
-
-      // 在这里处理审核提交逻辑，包括 reviewStatus、rejectReason 和 auditOpinion 的值
-      console.log('审核状态：', this.reviewStatus);
-      console.log('不通过原因：', this.rejectReason);
-
-
       // 提交审核数据后，关闭对话框
       this.dialogVisible = false;
     },
@@ -533,7 +526,6 @@ export default {
       }
       const list = val.filter((item) => item.hasChildren&&item.status!=='审核通过');
       this.multipleSelection = list;
-      console.log(list);
     },
     selectableFunc(row) {
 
@@ -563,10 +555,12 @@ export default {
       }
     },
     filterName(projectkey){
-      let arr =  this.func_reviewers_info.projects.filter(item=>{
-        return item.projectkey == projectkey
+      // let arr =  this.func_reviewers_info.projects.filter(item=>{
+      //   return item.projectkey == projectkey
+      // })
+      const arr = this.projectReviewers.filter(item=>{
+        return item.project_key === projectkey
       })
-
       if(arr.length>0){
         return arr[0].name
       }else{
@@ -586,10 +580,12 @@ export default {
       }
     },
     filterReviewer(projectkey){
-      let arr =  this.func_reviewers_info.projects.filter(item=>{
-        return item.projectkey == projectkey
+      // let arr =  this.func_reviewers_info.projects.filter(item=>{
+      //   return item.projectkey == projectkey
+      // })
+      const arr = this.projectReviewers.filter(item=>{
+        return item.project_key === projectkey
       })
-
       if(arr.length>0){
         return arr[0].projectlead
       }else{
@@ -597,22 +593,10 @@ export default {
       }
     },
     isEgo(row){
-      if (row.reviewers) {
-
-      }else{
-        //不是审核人
-        // return {
-        //   isReviewers:false,
-        //   review:false
-        // }
-      }
       let idx;
       let isNoPass = false
       let noPassName = []
       // 判断自己是否是审核人
-
-
-
       for(let i=0;i<row.reviewers.length;i++){
         if(row.reviewers[i] == Cookies.get('account')){
           idx = i
@@ -652,27 +636,6 @@ export default {
         }
       }
     },
-    // arraySpanMethod({ row, column, rowIndex, columnIndex }) {
-    //   if(row.summary){
-    //     if(columnIndex == 2){
-    //       return [1, 2];
-    //     }else if(columnIndex == 3){
-    //       return [0, 0];
-    //     }
-    //   }else{
-    //     if(columnIndex == 4){
-    //       return [1, 5];
-    //     }else if(columnIndex == 5){
-    //       return [0, 0];
-    //     }else if(columnIndex == 6){
-    //       return [0, 0];
-    //     }else if(columnIndex == 7){
-    //       return [0, 0];
-    //     }else if(columnIndex == 8){
-    //       return [0, 0];
-    //     }
-    //   }
-    // },
     objectSpanMethod:function ({ row, column, rowIndex, columnIndex }) {
       if (columnIndex === 0 || columnIndex === 1 || column.label === '操作') {
         if (rowIndex === 0 || row.date != this.tableData[rowIndex-1].date) {
@@ -947,13 +910,10 @@ export default {
       this.$emit('openEditerDaily',true,type,row)
     },
     handleSizeChange(val) {
-      console.log(val);
       this.options.limit = val
       this.getList(this.searchInfo)
     },
     handleCurrentChange(val) {
-
-      console.log(val);
       this.options.offset = (val - 1) * this.options.limit;
       this.getList(this.searchInfo)
     },
