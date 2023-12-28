@@ -436,6 +436,16 @@ export default {
   methods:{
     handleCommand(command, index, rowdata) {
       if (!rowdata) return;
+      //判断是否是已关闭或者撤离项目
+      const arr = this.projectReviewers.filter(it => it.project_level === 1 && it.project_status !== '已关闭' ).map(it => it.project_key)
+      if (!arr.includes(rowdata.projectkey)) {
+        this.$confirm('项目已关闭或已撤离项目,不可修改', '提示', {
+          confirmButtonText: '确定',
+          showCancelButton:false,
+          type: 'warning'
+        })
+        return;
+      }
       if (command == '编辑'){
         this.handleEdit(index, rowdata)
       } else if (command == '删除'){
@@ -484,15 +494,15 @@ export default {
             // this.tableData = this.editerData
             // this.tableData.splice(this.tableData.length - 1, 0, this.editerData);
             // 判断项目是否关闭状态
-            const arr = this.projectReviewers.filter(it => it.project_status === '已关闭' && it.project_level === 1 ).map(it => it.project_key)
-            if (arr.includes(this.$refs[formName].model.projectkey)) {
-              this.$confirm('项目已关闭或已撤离项目,不可修改', '提示', {
-                confirmButtonText: '确定',
-                showCancelButton:false,
-                type: 'warning'
-              })
-              return;
-            }
+            // const arr = this.projectReviewers.filter(it => it.project_level === 1 ).map(it => it.project_key)
+            // if (!arr.includes(this.$refs[formName].model.projectkey)) {
+            //   this.$confirm('项目已关闭或已撤离项目,不可修改', '提示', {
+            //     confirmButtonText: '确定',
+            //     showCancelButton:false,
+            //     type: 'warning'
+            //   })
+            //   return;
+            // }
             this.editer.dialogVisible  = false
           } else {
             console.log('error submit!!');

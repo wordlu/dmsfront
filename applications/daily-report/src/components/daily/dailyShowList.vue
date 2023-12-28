@@ -562,7 +562,7 @@ export default {
         return item.project_key === projectkey
       })
       if(arr.length>0){
-        return arr[0].name
+        return arr[0].project_name
       }else{
         let arr2 = this.projects1.filter(item=>{
           return item.shortname == projectkey
