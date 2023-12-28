@@ -8,7 +8,7 @@
       <span>
         <el-form :model="ruleForm" :rules="rules" size="mini" ref="ruleForm" label-width="100px" class="demo-ruleForm">
           <el-form-item label="项目名称" prop="target_project_id">
-            <el-select v-model="ruleForm.target_project_id" placeholder="请选择项目">
+            <el-select v-model="ruleForm.target_project_id" placeholder="请选择项目" filterable>
               <el-option v-for="(item,index) in projects" :key="index" :label="item.name" :value="item.id"></el-option>
             </el-select>
           </el-form-item>
@@ -55,7 +55,11 @@ export default {
   methods: {
     getList(){
       this.$api['findAll']('projects',{level:1}).then(res=>{
+        // console.log(res.data);
+
         this.projects = res.data
+        this.projects = this.projects.filter(item => item.status== '进行中')
+        // console.log(this.projects,'p');
       })
     },
     getAllManager(){
