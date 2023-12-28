@@ -112,10 +112,10 @@
           label="项目"
           align="center"
           style="padding: 0;"
-          width="240">
+          width="260">
           <template slot-scope="scope">
             <div class="projectkey">
-              <el-tag v-if="scope.row.projectkey" class="table-tag-cell" style="margin-bottom: 2px;width: 206px;" type="info">
+              <el-tag v-if="scope.row.projectkey" class="table-tag-cell" style="margin-bottom: 2px;width: 240px;" type="info">
                 {{ scope.row.projectkey === '售前项目' ? scope.row.secprojectname : filterName(scope.row.projectkey) }}
               </el-tag>
               <span v-else></span>

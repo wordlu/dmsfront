@@ -20,12 +20,16 @@
               {{ $t('navbar.dashboard') }}
             </el-dropdown-item>
           </router-link>
+          <el-dropdown-item divided @click.native="changePassword">
+            <span style="display:block;">修改密码</span>
+          </el-dropdown-item>
           <el-dropdown-item divided @click.native="logout">
             <span style="display:block;">{{ $t('navbar.logOut') }}</span>
           </el-dropdown-item>
         </el-dropdown-menu>
       </el-dropdown>
     </div>
+    <updatePassWordProps :updatePassWordProps="updatePassWordProps" @logoutSubmit="logout" v-if="updatePassWordProps.dialogVisible"/>
   </div>
 </template>
 
@@ -38,6 +42,7 @@ import Screenfull from '@/components/Screenfull'
 import SizeSelect from '@/components/SizeSelect'
 import LangSelect from '@/components/LangSelect'
 import Search from '@/components/HeaderSearch'
+import updatePassWordProps from './updatePassWord.vue'
 import Cookies from 'js-cookie'
 
 
@@ -49,11 +54,15 @@ export default {
     Screenfull,
     SizeSelect,
     LangSelect,
-    Search
+    Search,
+    updatePassWordProps
   },
   data() {
     return {
-      cookieValue: ''
+      cookieValue: '',
+      updatePassWordProps:{
+        dialogVisible:false
+      },
     };
   },
   computed: {
@@ -109,7 +118,7 @@ export default {
       // // 获取你需要的cookie的值
       // const account = cookies['account'];
       // this.cookieValue = account;
-      this.cookieValue =Cookies.get('account_cn')
+      this.cookieValue = Cookies.get('account_cn')
       if (this.cookieValue) {
         return
       }else{
@@ -140,6 +149,7 @@ export default {
     // 退出登录
     async logout() {
       Cookies.remove('account_cn');
+      Cookies.remove('account');
       await this.$store.dispatch('operation/logout')
       if(process.env.NODE_ENV !== "development"){
         location.href = this.$keycloak.logout
@@ -151,7 +161,11 @@ export default {
       }else{
       }
 
-    }
+    },
+    changePassword() {
+      this.updatePassWordProps.account = Cookies.get('account')
+      this.updatePassWordProps.dialogVisible = true
+    },
   }
 }
 </script>
