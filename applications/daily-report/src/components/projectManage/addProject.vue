@@ -50,7 +50,7 @@
             </el-col>
             <el-col :span="8">
               <el-form-item label="项目经理" prop="manager">
-                <el-select v-model="ruleForm.manager" placeholder="请选择项目经理">
+                <el-select v-model="ruleForm.manager" filterable placeholder="请选择项目经理">
                   <!-- .filter((item) => item.account) -->
                   <el-option v-for="(item,index) in managers" :key="index" :label="item" :value="item"></el-option>
                 </el-select>
