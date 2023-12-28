@@ -95,6 +95,9 @@ export default {
     //   // 处理其他情况的逻辑
     //   this.showname =false
     // }
+    Cookies.remove('account_cn');
+    document.cookie = 'account_cn=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
+
     this.getCookieValue();
   },
   mounted() {
@@ -102,9 +105,14 @@ export default {
     // 在组件挂载后获取cookie值
 
   },
+  destroyed(){
+    Cookies.remove('account_cn');
+    document.cookie = 'account_cn=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
+  },
 
   methods: {
     getCookieValue() {
+
       // const allCookies = document.cookie;
       // const cookiesArray = allCookies.split(';');
       // const cookies = {};
@@ -122,10 +130,11 @@ export default {
       if (this.cookieValue) {
         return
       }else{
+        console.log('getCookieValue');
         setTimeout(() => {
           this.getCookieValue();
         // 在这里可以执行你想要的操作
-      }, 0);
+      }, 50);
       }
 
 
