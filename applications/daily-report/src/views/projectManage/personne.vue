@@ -46,9 +46,9 @@
           <el-select v-model="searchs.roles" filterable placeholder="请选择角色" size="mini" clearable>
             <el-option
               v-for="item in roles"
-              :key="item"
-              :label="item"
-              :value="item">
+              :key="item.name"
+              :label="item.cn_name"
+              :value="item.name">
             </el-option>
           </el-select>
         </span>
@@ -87,7 +87,8 @@
           width="250">
           <template slot-scope="scope">
             <!-- {{ scope.row.role!=''?scope.row.role:scope.row.roles.join(',') }} -->
-            {{scope.row.roles.join(',')}}
+            <!-- {{scope.row.roles.join(',')}} -->
+            {{ scope.row.roles.map(role => roles.find(item => item.name === role).cn_name).join(', ') }}
           </template>
         </el-table-column>
         <el-table-column
@@ -202,8 +203,12 @@ export default {
       // roles:[
       //   '部门成员','项目经理','部门负责人'
       // ],
-      roles:[
-        'user','manager','depmanager','presalemanager','rdvp'
+      roles: [
+        { name: 'user', cn_name: '普通用户' },
+        { name: 'manager', cn_name: '项目经理' },
+        { name: 'depmanager', cn_name: '部门经理' },
+        { name: 'presalemanager', cn_name: '售前经理' },
+        { name: 'rdvp', cn_name: 'BU经理' }
       ],
     }
   },
