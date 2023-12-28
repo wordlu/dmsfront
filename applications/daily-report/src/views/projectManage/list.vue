@@ -21,7 +21,7 @@
         </span>
         <span class="from-item">
           <b>项目经理：</b>
-          <el-select v-model="searchs.manager" filterable placeholder="请选择项目经理" size="mini" clearable  @change="search">
+          <el-select v-model="searchs.manager" filterable placeholder="请选择项目经理" size="mini" clearable  @change="search" :disabled="btnFrontend('buttonporjectListEditProject')">
             <el-option
               v-for="item in managers"
               :key="item.account"
@@ -32,7 +32,7 @@
         </span>
         <span class="from-item">
           <b>部门：</b>
-          <el-select v-model="searchs.department" filterable placeholder="请选择部门" size="mini"     @change="search">
+          <el-select v-model="searchs.department" filterable placeholder="请选择部门" size="mini"     @change="search" :disabled="btnFrontend('buttonporjectListEditProject')">
             <el-option
               v-for="item in departments"
               :key="item"
@@ -240,10 +240,10 @@ import addProject from '../../components/projectManage/addProject.vue'
 import editPerson from '@/components/projectManage/editPerson.vue'
 
 import projectApprovalVue from '@/components/projectManage/projectApproval.vue'
-import { fetchComponentsAction } from '@/api/dailyReport'
+
 
 import downDataPeople from '@/components/daily/downDataPeople.vue'
-import { func_user_projects } from '@/api/dailyReport'
+import {fetchComponentsAction, func_user_projects } from '@/api/dailyReport'
 
 
 export default {
@@ -328,9 +328,9 @@ export default {
   created(){
     // 日报和标注 获取权限
     const data = {
-        LDProject: encodeURI('dailyReport')
-      }
-      fetchComponentsAction(data).then(res=>{
+      LDProject: encodeURI('dailyReport')
+    }
+    fetchComponentsAction(data).then(res=>{
       // this.managers = res.data
       console.log(res,'项目管理');
       this.frontend = res.frontend

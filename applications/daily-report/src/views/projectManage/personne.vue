@@ -21,7 +21,7 @@
         </span>
         <span class="from-item">
           <b>部门：</b>
-          <el-select v-model="searchs.departmentid" filterable placeholder="请选择部门" size="mini" >
+          <el-select v-model="searchs.departmentid" filterable placeholder="请选择部门" size="mini" :disabled="btnFrontend('buttonporjectListEditProject')">
             <el-option
               v-for="item in departments.filter((item) => item.level =='2')"
               :key="item.id"
@@ -160,6 +160,7 @@ import addPersonneVue from '@/components/projectManage/addPersonne.vue'
 import uploadFileVue from '@/components/projectManage/uploadFile.vue'
 import updatePassWordProps from '@/components/projectManage/updatePassWord.vue'
 import zTreeVue from '@/components/ztree/index.vue'
+import { fetchComponentsAction } from '@/api/dailyReport'
 export default {
   props:{
     editPersonProps:''
@@ -170,6 +171,7 @@ export default {
   },
   data(){
     return{
+      frontend:[],//权限
       treesOptions:[],
       departments:[],
       searchs:{
@@ -220,6 +222,15 @@ export default {
     },
   },
   created(){
+    // 日报和标注 获取权限
+    const data = {
+      LDProject: encodeURI('dailyReport')
+    }
+    fetchComponentsAction(data).then(res=>{
+      // this.managers = res.data
+      console.log(res,'人员管理');
+      this.frontend = res.frontend
+    })
     // 老版本部门功能 getDepartments函数替代
     // for(let key in this.func_reviewers_info.departments){
     //   this.departments.push(key)
@@ -233,6 +244,10 @@ export default {
     this.getList()
   },
   methods:{
+    btnFrontend(btn){
+      return !this.frontend.includes(btn)
+
+    },
 
 
     synchronization() {
