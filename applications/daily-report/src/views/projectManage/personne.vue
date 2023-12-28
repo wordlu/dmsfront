@@ -418,8 +418,10 @@ export default {
           // this.tableData = res.data.projects;
           // this.departments = list.map(item => item.name);
           this.departments = list
-          // this.department = this.departments.filter((item) => item.level =='2')
-          this.searchs.departmentid = this.departments[1].id
+          console.log(list,'func_user_projects');
+          this.department = list.filter((item) => item.level =='2')
+          console.log(this.department,'func_user_projects');
+          this.searchs.departmentid = list.filter((item) => item.level =='2')[0].id
 
           // this.total = res.count
 

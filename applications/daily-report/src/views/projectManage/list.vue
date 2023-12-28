@@ -21,7 +21,7 @@
         </span>
         <span class="from-item">
           <b>项目经理：</b>
-          <el-select v-model="searchs.manager" filterable placeholder="请选择项目经理" size="mini" clearable  @change="search" :disabled="btnFrontend('buttonporjectListEditProject')">
+          <el-select v-model="searchs.manager" filterable placeholder="请选择项目经理" size="mini" clearable  @change="search" :disabled="btnFrontend('menuprojectPersonnelManage')">
             <el-option
               v-for="item in managers"
               :key="item.account"
@@ -334,6 +334,7 @@ export default {
       // this.managers = res.data
       console.log(res,'项目管理');
       this.frontend = res.frontend
+
     })
     // for(let key in this.func_reviewers_info.departments){
     //   this.departments.push(key)
