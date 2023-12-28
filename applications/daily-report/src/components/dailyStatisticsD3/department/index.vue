@@ -22,11 +22,11 @@
             height="300"
             style="width: 100%">
             <el-table-column
-              prop="account"
+              prop="name"
               label="姓名"
               width="140">
               <template #default="scope">
-                  {{scope.$index+1}}. {{ scope.row.account }}
+                  {{scope.$index+1}}. {{ scope.row.name }}
               </template>
             </el-table-column>
             <el-table-column

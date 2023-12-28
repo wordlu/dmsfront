@@ -26,7 +26,7 @@
               label="姓名"
               width="140">
               <template #default="scope">
-                  {{scope.$index+1}}. {{ scope.row.account }}
+                  {{scope.$index+1}}. {{ scope.row.name }}
               </template>
             </el-table-column>
             <el-table-column
@@ -242,14 +242,14 @@ export default {
       const allData4ParamsString = JSON.stringify(projectParams.allData4Params)
       const allData4ParamsData = this.setValuesForParams(allData4ParamsString)
       func_report_statistics_charts(JSON.parse(allData4ParamsData)).then(res=>{
-        this.allData4.activeContent.x = "account"
+        this.allData4.activeContent.x = "name"
         this.allData4.activeContent.y = "z"
         this.allData4.activeContent.z = "y"
         const arr = res.data.sort((a,b) => {
-          const bsum = res.data.filter(it => it.account === b.account).reduce(function(prev, curr, idx, arr){
+          const bsum = res.data.filter(it => it.name === b.name).reduce(function(prev, curr, idx, arr){
             return prev.z + curr.z;
           });
-          const asum = res.data.filter(it => it.account === a.account).reduce(function(prev, curr, idx, arr){
+          const asum = res.data.filter(it => it.name === a.name).reduce(function(prev, curr, idx, arr){
             return prev.z + curr.z;
           });
           return bsum - asum
