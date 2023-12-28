@@ -273,6 +273,7 @@ export default {
             type: 'success',
             message: res.data.message||res.data.msg
           });
+          this.getList()
 
       })
     },
@@ -477,11 +478,22 @@ export default {
         }
       }
 
-      if(this.options.account && this.options.account !== ''){
+      // if(this.options.account && this.options.account !== ''){
+      //   // 模糊查询
+      //   this.options.fuzzyMatch = [
+      //     'account',this.options.account
+      //   ]
+      //   delete this.options.account;
+      // }else{
+      //   delete this.options.fuzzyMatch
+      // }
+
+      if(this.options.name && this.options.name !== ''){
+        // 模糊查询
         this.options.fuzzyMatch = [
-          'account',this.options.account
+          'name',this.options.name
         ]
-        delete this.options.account;
+        delete this.options.name;
       }else{
         delete this.options.fuzzyMatch
       }

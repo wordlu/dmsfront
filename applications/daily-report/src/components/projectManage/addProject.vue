@@ -490,8 +490,7 @@ export default {
     // 获取当前项目借调人员
     getProject_new({
       'project':projectId
-    }).
-    then(res=>{
+    }).then(res=>{
       // this.users = res.data
       console.log(res,'获取当前项目借调人员');
       this.personNum = res.data.length
