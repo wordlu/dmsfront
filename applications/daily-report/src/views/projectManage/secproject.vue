@@ -36,6 +36,17 @@
             </el-option>
           </el-select>
         </span>
+        <span class="from-item">
+          <b>项目状态：</b>
+          <el-select v-model="searchs.status" filterable placeholder="请选择项目状态" size="mini" clearable  @change="search">
+            <el-option
+              v-for="item in status"
+              :key="item"
+              :label="item"
+              :value="item">
+            </el-option>
+          </el-select>
+        </span>
       </div>
       <div class="projectList">
         <el-table
