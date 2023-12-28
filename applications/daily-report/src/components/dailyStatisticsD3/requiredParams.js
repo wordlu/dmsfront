@@ -384,7 +384,7 @@ const projectParams = {
         "$sort": {
           "sumtime": -1
         }
-      }
+      },{"$lookup": {"from": "User", "localField": "account", "foreignField": "account", "as": "users"}}, {"$replaceRoot": {"newRoot": {"$mergeObjects": [{"$arrayElemAt": ["$users", 0]}, "$$ROOT"]}}}, {"$project": {"name": 1, "sumnortime": 1, "sumovertime": 1,"sumtime": 1, "_id": 0}}
     ]
   },
   allData4Params: {
@@ -525,7 +525,7 @@ const projectParams = {
         "$replaceRoot": {
           "newRoot": "$result"
         }
-      }
+      },{"$lookup": {"from": "User", "localField": "account", "foreignField": "account", "as": "users"}}, {"$replaceRoot": {"newRoot": {"$mergeObjects": [{"$arrayElemAt": ["$users", 0]}, "$$ROOT"]}}}, {"$project": {"name": 1, "y": 1, "z": 1, "_id": 0}}
     ]
   }
 }
@@ -549,7 +549,7 @@ const departmentParams = {
     "chartsType": "query_chart",
     "xAxisLabels": ["name"],
     "yAxisLabels": {"column": "sumtime"},
-    "customQuery":[{"$lookup": {"from": "Report", "localField": "report", "foreignField": "_id", "as": "reports"}}, {"$replaceRoot": {"newRoot": {"$mergeObjects": [{"$arrayElemAt": ["$reports", 0]}, "$$ROOT"]}}}, {"$project": {"reports": 0}}, {"$match": {"$expr": {"$and": [{"$gte": ["$date", {"$toDate": "&startDateValue"}]}, {"$lte": ["$date", {"$toDate": "&endDateValue"}]}, {"$gte": [{"$sum": "$reviewstatus"}, {"$size": "$reviewstatus"}]}]}}}, {"$lookup": {"from": "User", "localField": "account", "foreignField": "account", "as": "user"}}, {"$replaceRoot": {"newRoot": {"$mergeObjects": [{"$arrayElemAt": ["$user", 0]}, "$$ROOT"]}}}, {"$project": {"user": 0}}, {"$match": {"departmentid": "&departmentidValue"}}, {"$group": {"_id": {"account": "$account"}, "sumnortime": {"$sum": "$normaltime"}, "sumovertime": {"$sum": "$overtime"}}}, {"$project": {"account": "$_id.account", "sumtime": {"$sum": ["$sumnortime", "$sumovertime"]}, "sumnortime": 1, "sumovertime": 1}}, {"$sort": {"sumtime": -1}}]
+    "customQuery":[{"$lookup": {"from": "Report", "localField": "report", "foreignField": "_id", "as": "reports"}}, {"$replaceRoot": {"newRoot": {"$mergeObjects": [{"$arrayElemAt": ["$reports", 0]}, "$$ROOT"]}}}, {"$project": {"reports": 0}}, {"$match": {"$expr": {"$and": [{"$gte": ["$date", {"$toDate": "&startDateValue"}]}, {"$lte": ["$date", {"$toDate": "&endDateValue"}]}, {"$gte": [{"$sum": "$reviewstatus"}, {"$size": "$reviewstatus"}]}]}}}, {"$lookup": {"from": "User", "localField": "account", "foreignField": "account", "as": "user"}}, {"$replaceRoot": {"newRoot": {"$mergeObjects": [{"$arrayElemAt": ["$user", 0]}, "$$ROOT"]}}}, {"$project": {"user": 0}}, {"$match": {"departmentid": "&departmentidValue"}}, {"$group": {"_id": {"account": "$account"}, "sumnortime": {"$sum": "$normaltime"}, "sumovertime": {"$sum": "$overtime"}}}, {"$project": {"account": "$_id.account", "sumtime": {"$sum": ["$sumnortime", "$sumovertime"]}, "sumnortime": 1, "sumovertime": 1}}, {"$sort": {"sumtime": -1}}, {"$lookup": {"from": "User", "localField": "account", "foreignField": "account", "as": "users"}}, {"$replaceRoot": {"newRoot": {"$mergeObjects": [{"$arrayElemAt": ["$users", 0]}, "$$ROOT"]}}}, {"$project": {"name": 1, "sumnortime": 1, "sumovertime": 1,"sumtime": 1, "_id": 0}}]
   },
   allData4Params: {
     "dataSource": {"db_type": "mongo", "table_name": "Task", "dbname": "LiangdaoReport"},
