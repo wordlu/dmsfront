@@ -90,5 +90,9 @@ export default {
     display: flex;
     justify-content: center;
   }
+
+  .el-dialog {
+    border-radius: 12px;
+  }
 }
 </style>

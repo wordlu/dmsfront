@@ -70,7 +70,7 @@
           <template slot-scope="scope">
             <div class="projectkey">
               <!-- <el-tag v-if="scope.row.projectkey" style="margin-bottom: 2px;width: 106px;" type="info">{{ scope.row.projectkey }}</el-tag> -->
-              <el-tag v-if="scope.row.projectkey" style="margin-bottom: 2px;width: 206px;" type="info">
+              <el-tag v-if="scope.row.projectkey" class="table-tag-cell" style="margin-bottom: 2px;width: 206px;" type="info">
                 {{ scope.row.projectkey === '售前项目' ? scope.row.secprojectname : filterName(scope.row.projectkey) }}
               </el-tag>
             </div>
@@ -99,7 +99,7 @@
           show-overflow-tooltip
           min-width="180">
           <template slot-scope="scope">
-          <span >
+          <span class="summary-cell">
             {{ scope.row.summary }}
           </span>
         </template>
@@ -1080,6 +1080,27 @@ export default {
 #dailyList{
   // height:67.5vh;
   height:59.5vh;
+
+  .summary-cell {
+    color: #2D2F39;
+    font-family: Poppins;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+  }
+
+  .table-tag-cell {
+    color: #5A5E72;
+    font-family: Poppins;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+  }
+
+  .el-table {
+    border-radius: 12px;
+  }
+
   .el-table--medium .el-table__cell {
       padding: 4px 0;
   }

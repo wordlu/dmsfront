@@ -115,7 +115,7 @@
           width="240">
           <template slot-scope="scope">
             <div class="projectkey">
-              <el-tag v-if="scope.row.projectkey" style="margin-bottom: 2px;width: 206px;" type="info">
+              <el-tag v-if="scope.row.projectkey" class="table-tag-cell" style="margin-bottom: 2px;width: 206px;" type="info">
                 {{ scope.row.projectkey === '售前项目' ? scope.row.secprojectname : filterName(scope.row.projectkey) }}
               </el-tag>
               <span v-else></span>
@@ -146,7 +146,7 @@
           show-overflow-tooltip
           min-width="180">
           <template slot-scope="scope">
-            <span >
+            <span class="summary-cell">
               {{ scope.row.summary }}
             </span>
           </template>
