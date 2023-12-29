@@ -24,7 +24,7 @@
           <el-select v-model="searchs.manager" filterable placeholder="请选择项目经理" size="mini" clearable  @change="search" :disabled="isManager&&!isLeader&&!isVp">
             <el-option
               v-for="item in managers"
-              :key="index"
+              :key="item.name"
               :label="item.cn_name"
               :value="item.name">
             </el-option>
@@ -624,6 +624,7 @@ export default {
       }
     },
     editObject(row){
+      console.log(row,'editObject');
       this.addProjectProps.row = row;
       this.addProjectProps.type = 'edit';
       this.addProjectProps.dialogVisible = true;

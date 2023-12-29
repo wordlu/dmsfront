@@ -286,6 +286,7 @@ export default {
   },
   data() {
     return {
+      projectId:'',
       get_bu_dep_managerData:[],
       personNum:'',//编辑项目
       users:[],//编辑项目用户情况
@@ -451,7 +452,7 @@ export default {
       }
 
       // let departments = this.get_bu_dep_managerData.filter(item => item.bu_name === this.ruleForm.source);
-      let mergedArray = [].concat(...this.get_bu_dep_managerData.map(obj => obj.departments));
+      let mergedArray = [].concat(...this.get_bu_dep_managerData.filter(obj => obj.departments).map(obj => obj.departments));
 
       let manList = mergedArray.filter(obj => obj.children_department_name === newValue);
 
@@ -476,7 +477,7 @@ export default {
 
     // 项目来源、项目经理、所属部门应联动
     this.get_bu_dep_manager()
-
+    this.editProject()
     // for(let key in this.func_reviewers_info.departments){
     //   if(key !== '售前部门'){
     //     this.departments.push(key)
@@ -487,9 +488,18 @@ export default {
 
     this.getUserList()//获取用户列表
 
-    // 获取当前项目借调人员
-    getProject_new({
-      'project':projectId
+
+
+
+  },
+  mounted(){
+
+
+
+
+      // 获取当前项目借调人员
+      getProject_new({
+      'project':this.projectId
     }).then(res=>{
       // this.users = res.data
       console.log(res,'获取当前项目借调人员');
@@ -517,17 +527,13 @@ export default {
 
 
     })
-
-  },
-  mounted(){
-
   },
   methods: {
     editProject(){
-      let projectId =  ''
+      // let projectId =  ''
       if(this.addProjectProps.type == 'edit'){
         let row = JSON.parse(JSON.stringify(this.addProjectProps.row))
-        projectId = row.id
+        this.projectId = row.id
         console.log(row,'rrr');
         this.ruleForm.shortname = row.shortname;
         this.ruleForm.projectnumber = row.projectnumber;
@@ -570,18 +576,22 @@ export default {
     },
     get_bu_dep_manager(){
       func_bu_dep_manager().then((res)=>{
-        console.log(res,'func_bu_dep_manager');
+
         let originalArray = res.data
         this.sources = originalArray.map(item => item.bu_name);
+
         this.get_bu_dep_managerData = res.data
+        console.log(this.get_bu_dep_managerData,'func_bu_dep_manager11');
 
 
 
-        let mergedArray = [].concat(...originalArray.map(obj => obj.departments));
+
+        let mergedArray = [].concat(...originalArray.filter(obj => obj.departments).map(obj => obj.departments));
+
         this.departments = mergedArray.map(item => item.children_department_name)
-        console.log(mergedArray,'mergedArray');
 
-        this.editProject()
+
+
       })
     },
     userChange(list){
