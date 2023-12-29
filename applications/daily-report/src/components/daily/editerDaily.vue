@@ -243,7 +243,7 @@
         <el-form :model="tableData[editerData.index]"  :disabled="changeDisabled(tableData[editerData.index].projectkey)" ref="ruleForm2" label-width="115px" class="demo-ruleForm" size="mini">
           <div style="display: flex;">
               <el-form-item  style="flex: 1;" label="项目名称"  prop="projectkey" :rules="[{ required: true, message: '请选择项目', trigger: 'blur' }]">
-              <el-select v-model="tableData[editerData.index].projectkey" @change="changeProjectkey(tableData[editerData.index])" placeholder="请选择项目"  size="mini">
+              <el-select v-model="tableData[editerData.index].projectkey" @change="changeProjectkey(tableData[editerData.index])" placeholder="请选择项目"  size="mini" filterable>
                 <el-option
                   v-for="item in filterProjects()"
                   :key="item.project_key"
@@ -253,7 +253,7 @@
               </el-select>
             </el-form-item>
             <el-form-item   style="flex: 1;" label="项目缩写" :rules="[{ required: true, message: '请选择项目', trigger: 'blur' }]">
-              <el-select v-model="tableData[editerData.index].projectkey" @change="changeProjectkey(tableData[editerData.index])" placeholder="请选择项目"  size="mini">
+              <el-select v-model="tableData[editerData.index].projectkey" @change="changeProjectkey(tableData[editerData.index])" placeholder="请选择项目"  size="mini" filterable>
                 <el-option
                   v-for="item in filterProjects()"
                   :key="item.project_key"
@@ -470,7 +470,7 @@ export default {
         return newData ? newData[key] : ''
       }
       return data[key]
-      
+
     },
     headerCellClassName({row, column, rowIndex, columnIndex}) {
       if (column.label === '任务' || column.label === '项目' || column.label === '进展描述') {
