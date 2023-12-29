@@ -350,7 +350,13 @@ export default {
     }
     if (roles.includes("manager")) {
       this.isManager = true
-      this.searchs.manager = account
+      if (this.isVp) {
+
+      }else{
+        this.searchs.manager = account
+      }
+
+
     }
     if (roles.includes("depmanager")) {
       this.isLeader = true
