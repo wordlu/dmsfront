@@ -264,10 +264,32 @@ export default {
       const data = this.usernamesArray.find(it => it.account === val)
       return data ? data.name.charAt(data.name.length - 1) : val.split('.').pop()
     },
+    matchDate(row) {
+      console.log(row)
+      const nowdate = new Date()
+      const rowdate = new Date(row.date)
+      // const nowdateYear = nowdate.getFullYear()
+      const nowdateMonth = nowdate.getMonth() + 1
+      const nowdateDate = nowdate.getDate()
+      // const rowdateYear = rowdata.getFullYear()
+      const rowdateMonth = rowdate.getMonth() + 1
+      const rowdateDate = rowdate.getDate()
+      if(nowdateDate > 3 && nowdateMonth > rowdateMonth) {
+        return false;
+      }
+      return true;
+    },
     handleCommand(command, rowdata) {
       const row = this.tableTreeData.filter(it => it.id === rowdata.parentId)[0]
       if (!row) return;
       if (command == '编辑'){
+        if (!this.matchDate(rowdata)) {
+          this.$message({
+            message: '不能修改本月份之前数据',
+            type: 'warning'
+          });
+          return;
+        }
         this.editer(row,'update')
       } else if (command == '详情'){
         this.handleClick(row)
