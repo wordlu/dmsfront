@@ -34,7 +34,7 @@ export default {
         'account': account
       }
     this.$api['findAll']('users',params).then(res=>{
-        console.log(res.data[0].name,'acc');
+        // console.log(res.data[0].name,'acc');
         let  account_cn = res.data[0].name
         // this.usernamesArray = res.data
 
@@ -61,7 +61,7 @@ export default {
 
   },
   destroyed(){
-    Cookies.remove('account_cn');
+    jsCookie.remove('account_cn');
     document.cookie = 'account_cn=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
   }
 }
