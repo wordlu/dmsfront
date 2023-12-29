@@ -87,7 +87,7 @@ export default {
   },
   data(){
     return{
-      loading:true,
+      loading:false,
       statisticsData:[],
       showWorkType:false,
       showWorkType2:false,
