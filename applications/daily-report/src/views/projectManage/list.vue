@@ -21,7 +21,7 @@
         </span>
         <span class="from-item">
           <b>项目经理：</b>
-          <el-select v-model="searchs.manager" filterable placeholder="请选择项目经理" size="mini" clearable  @change="search" :disabled="isManager&&!isLeader&&!isVp">
+          <el-select v-model="searchs.manager" filterable placeholder="请选择项目经理" size="mini" clearable  @change="search" :disabled="(isManager&&!isLeader&&!isVp)">
             <el-option
               v-for="item in managers"
               :key="item.name"
@@ -366,21 +366,21 @@ export default {
 
 
 
-    for(let i=0;i<this.func_reviewers_info.rdvp.length;i++){
-      if(this.func_reviewers_info.rdvp[i] == account){
-        this.isVp = true
+    // for(let i=0;i<this.func_reviewers_info.rdvp.length;i++){
+    //   if(this.func_reviewers_info.rdvp[i] == account){
+    //     this.isVp = true
 
-      }else{
-        if (this.func_reviewers_info.user_department.department !='rdvp') {
-          if(this.func_reviewers_info.user_department.leader == account){
-            this.isLeader = true
-          }
-          this.searchs.department = this.func_reviewers_info.user_department.department
-        }
-        // this.searchs.department = this.func_reviewers_info.user_department.department
+    //   }else{
+    //     if (this.func_reviewers_info.user_department.department !='rdvp') {
+    //       if(this.func_reviewers_info.user_department.leader == account){
+    //         this.isLeader = true
+    //       }
+    //       this.searchs.department = this.func_reviewers_info.user_department.department
+    //     }
+    //     // this.searchs.department = this.func_reviewers_info.user_department.department
 
-      }
-    }
+    //   }
+    // }
     if (this.func_reviewers_info.user_department.department !='rdvp') {
       this.searchs.department = this.func_reviewers_info.user_department.department
     }
