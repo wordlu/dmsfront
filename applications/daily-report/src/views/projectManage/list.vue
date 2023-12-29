@@ -21,12 +21,12 @@
         </span>
         <span class="from-item">
           <b>项目经理：</b>
-          <el-select v-model="searchs.manager" filterable placeholder="请选择项目经理" size="mini" clearable  @change="search" :disabled="btnFrontend('menuprojectPersonnelManage')">
+          <el-select v-model="searchs.manager" filterable placeholder="请选择项目经理" size="mini" clearable  @change="search" :disabled="isManager&&!isLeader&&!isVp">
             <el-option
               v-for="item in managers"
-              :key="item.account"
-              :label="item.account"
-              :value="item.account">
+              :key="index"
+              :label="item.cn_name"
+              :value="item.name">
             </el-option>
           </el-select>
         </span>
@@ -264,6 +264,7 @@ export default {
       },
       isVp:false,
       isLeader:false,
+      isManager:false,
       tableData: [],
       currentPage: 1,
       total:0,
@@ -342,6 +343,23 @@ export default {
     // console.log(this.departments,'this.departments');
 
     let account = Cookies.get('account')
+    let roles = Cookies.get('roles')
+
+    if (roles.includes("rdvp")) {
+      this.isVp = true
+    }
+    if (roles.includes("manager")) {
+      this.isManager = true
+      this.searchs.manager = account
+    }
+    if (roles.includes("depmanager")) {
+      this.isLeader = true
+    }
+
+
+
+
+
     for(let i=0;i<this.func_reviewers_info.rdvp.length;i++){
       if(this.func_reviewers_info.rdvp[i] == account){
         this.isVp = true
@@ -365,12 +383,14 @@ export default {
 
 
     func_user_projects({'dailytype':'dailyStatistics'}).then( res=>{
-          console.log(res.data,'data---');
+          console.log(res.data,'data---dailyStatistics');
           let list=res.data.departments
 
           // this.tableData = res.data.projects;
           let list2 = list.filter((item) => item.level == 2 )
-          let manager = res.data.manager
+          // let manager = res.data.manager
+
+          this.managers = res.data.manager
 
           this.departments = list2.map(item => item.name);
 
@@ -379,7 +399,7 @@ export default {
           // this.total = res.count
           this.searchs.department = set1
 
-          this.getManager(manager)
+          // this.getManager(manager)
 
           this.search()
           // this.getList()
@@ -576,6 +596,7 @@ export default {
       }
     },
     async getManager(manager){
+      // return
       if(this.isVp){
         await this.$api['findAll']('users',{
           role:'项目经理'
