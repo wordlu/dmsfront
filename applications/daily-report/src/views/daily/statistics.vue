@@ -298,6 +298,9 @@ export default {
             this.projectKey = showProjects[0].projectkey
             this.project = showProjects[0].name
             this.setprojectKey(this.project)
+          } else {
+            this.projectKey = ''
+            this.project = ''
           }
           this.showExportPre = Boolean(this.projects.find(it => it.shortname === '售前项目'))
         }else{
