@@ -8,7 +8,7 @@
             label="名称"
             >
             <template slot-scope="scope">
-              {{ scope.row.account }}
+              {{ scope.row.name }}
               <span v-if="editPersonProps.row.department !== scope.row.userdepartment" style="color: red;">(借调)</span>
               <!-- {{editPersonProps.row.department}}-{{scope.row.userdepartment}} -->
             </template>
@@ -264,7 +264,7 @@ export default {
           return {
               'account':item.attributes.account,
               'userdepartment':item.attributes.userdepartment,
-
+              'name': item.attributes.name,
               'user':item.attributes.user,
               "notes":item.attributes.notes,
               "planjoindate": item.attributes.planjoindate,

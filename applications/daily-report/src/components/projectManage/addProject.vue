@@ -52,7 +52,7 @@
               <el-form-item label="项目经理" prop="manager">
                 <el-select v-model="ruleForm.manager" filterable placeholder="请选择项目经理">
                   <!-- .filter((item) => item.account) -->
-                  <el-option v-for="(item,index) in managers" :key="index" :label="item" :value="item"></el-option>
+                  <el-option v-for="(item,index) in managers" :key="index.account" :label="item.name" :value="item.account"></el-option>
                 </el-select>
               </el-form-item>
             </el-col>
@@ -320,8 +320,6 @@ export default {
         remark:null,
         actualstartdate:null,
         actualenddate:null,
-
-
       },
       rules: {
         name: [
@@ -444,7 +442,7 @@ export default {
       // 在这里执行你想要的操作
     },
     'ruleForm.department': function(newValue, oldValue) {
-      console.log('ruleForm.source 变化了，新值为:', newValue, '旧值为:', oldValue);
+      console.log('ruleForm.department 变化了，新值为:', newValue, '旧值为:', oldValue);
       if (!newValue) {
         return
       }else{
