@@ -301,6 +301,7 @@ export default {
           } else {
             this.projectKey = ''
             this.project = ''
+            this.downDataProps.project = ''
           }
           this.showExportPre = Boolean(this.projects.find(it => it.shortname === '售前项目'))
         }else{
