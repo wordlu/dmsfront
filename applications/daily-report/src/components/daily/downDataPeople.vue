@@ -45,6 +45,7 @@
 // import { func_report_export,func_report_department_export,func_report_presale_export,func_reviewers} from '@/api/dailyReport'
 import { func_projectuserlog_export  } from '@/api/dailyReport'
 const { export_json_to_excel } = require('@/excel/Export2Excel');
+import jsCookie from 'js-cookie'
 export default {
   props:{
     downDataProps:{
@@ -160,6 +161,8 @@ export default {
       // }
 
       this.loading = true
+      const account = jsCookie.get('account')
+      options.account = account
       func_projectuserlog_export(options)
       .then(res=>{
         this.loading = false
