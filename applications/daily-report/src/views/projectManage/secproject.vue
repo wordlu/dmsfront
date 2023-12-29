@@ -19,9 +19,9 @@
           <el-select v-model="searchs.manager" filterable placeholder="请选择项目经理" size="mini" clearable @change ="search">
             <el-option
               v-for="item in managers"
-              :key="item"
-              :label="item"
-              :value="item">
+              :key="item.name"
+              :label="item.cn_name"
+              :value="item.name">
             </el-option>
           </el-select>
         </span>
@@ -156,6 +156,7 @@
 <script>
 import addProject from '../../components/projectManage/addsecproject.vue'
 import projectApprovalVue from '@/components/projectManage/projectApproval.vue'
+import { func_user_projects } from '@/api/dailyReport'
 const { export_json_to_excel } = require('@/excel/Export2Excel');
 
 export default {
@@ -221,8 +222,12 @@ export default {
     }
   },
   created(){
-    this.getList()
-    this.getManager()
+    func_user_projects({'dailytype':'dailyStatistics'}).then( res=>{
+      console.log(res.data,'data---dailyStatistics');
+      this.getList()
+      this.getManager(res.data.presalemanagers)
+    })
+    
   },
   methods:{
     getUserNames(str) {
@@ -360,8 +365,9 @@ export default {
         return false
       }
     },
-    getManager(){
-      this.managers = this.func_reviewers_info.roles.pre_sale_manager
+    getManager(data){
+      // this.managers = this.func_reviewers_info.roles.pre_sale_manager
+      this.managers = data
     },
     editObject(row){
       this.addProjectProps.row = row;
