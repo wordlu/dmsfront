@@ -84,13 +84,13 @@
             <el-tooltip
               v-if="isEgo(scope.row).review && isEgo(scope.row).isNoPass&&(isEgo(scope.row).noPassName.toString()==func_reviewers_info.user_department.self_account)"
               class="item" effect="dark"
-              :content="`已被审核员 ${isEgo(scope.row).noPassName.toString()} 置为不通过 `+(scope.row.rejectreason?scope.row.rejectreason:'')"
+              :content="`已被审核员 ${getUserCNName(isEgo(scope.row).noPassName.toString())} 置为不通过 `+(scope.row.rejectreason?scope.row.rejectreason:'')"
               placement="top">
               <i class="el-icon-warning" style="color:#E6A23C"></i>
             </el-tooltip>
             <el-tooltip
               v-if="!isEgo(scope.row).review && isEgo(scope.row).isNoPass" class="item" effect="dark"
-              :content="`已被审核员 ${isEgo(scope.row).noPassName.toString()} 置为不通过`"
+              :content="`已被审核员 ${getUserCNName(isEgo(scope.row).noPassName.toString())} 置为不通过`"
               placement="left">
               <span><i class="el-icon-warning" style="color:#E6A23C"></i></span>
             </el-tooltip>
@@ -250,7 +250,7 @@
       width="400px"
       :before-close="handleClose"
       >
-      <span style="margin: 0px;"> {{`审核账户 ${this.rowReviewRow.account}的日报(${this.dateFormat('YYYY-mm-dd',this.rowReviewRow.date)}日)`}}</span>
+      <span style="margin: 0px;"> {{`审核账户 ${getUserCNName(this.rowReviewRow.account)} 的日报(${this.dateFormat('YYYY-mm-dd',this.rowReviewRow.date)}日)`}}</span>
 
       <br>
       <br>

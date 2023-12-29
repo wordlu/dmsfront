@@ -43,9 +43,9 @@
           <el-select v-model="searchs.account" filterable placeholder="请选择" size="mini"  @change="changeAccount" :disabled="this.listType.name !== 'dailyReview'" >
             <el-option
               v-for="item in members"
-              :key="item"
-              :label="item"
-              :value="item">
+              :key="item.name"
+              :label="item.cn_name"
+              :value="item.name">
             </el-option>
           </el-select>
         </span>
@@ -252,7 +252,7 @@ export default {
         // }else{
         //   this.members = [Cookies.get("account")]
         // }
-        console.log(this.members,'this.members');
+        // console.log(this.members,'this.members');
         // 日
         this.projects = JSON.parse(JSON.stringify(this.func_reviewers_info.projects));
         this.projects2 = this.projects.filter(item => item.level == 2);
@@ -270,12 +270,14 @@ export default {
           //   this.projects = this.projects.filter(item => item.level == 1);
           // }
           if(this.listType.name == 'dailyReview'){
-            let mergedAndUniqueArray = [...new Set(res.data.flatMap(obj => obj.users))];
+            // let mergedAndUniqueArray = [...new Set(res.data.flatMap(obj => obj.users))];
+            const arr = res.data.map(it => it.users).flat()
+            const mergedAndUniqueArray = this.uniqueFunc(arr, 'name')
             this.members = mergedAndUniqueArray
           }
 
 
-          this.members.unshift('全部')
+          this.members.unshift({ "name": "全部", "cn_name": "全部" }) 
 
           this.projects.unshift({projectkey: "全部",projectlead: ""})
 
@@ -299,6 +301,10 @@ export default {
     })
   },
   methods:{
+    uniqueFunc(arr, uniId) {
+      const res = new Map();
+      return arr.filter((item) => !res.has(item[uniId]) && res.set(item[uniId], 1));
+    },
     projectsChange() {
       this.searchList()
     },
