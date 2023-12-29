@@ -10,7 +10,7 @@
         <!-- 项目 -->
         <div style="margin-bottom: 10px;" v-if="downDataProps.type == 'project'">
           <label style="width: 80px;display: inline-block;text-align: right;">项目：</label>
-          <el-select v-model="project" size="mini" filterable placeholder="请选择" disabled>
+          <el-select v-model="project" size="mini" filterable placeholder="请选择" multiple>
             <el-option
               v-for="item in projects.filter((item)=>{return item.level === 1})"
               :key="item.projectkey"
@@ -37,7 +37,7 @@
         </div>
         <div style="margin-bottom: 10px;" v-if="downDataProps.type == 'department'">
           <label style="width: 80px;display: inline-block;text-align: right;">部门：</label>
-          <el-select v-model="department" size="mini" filterable placeholder="请选择" disabled>
+          <el-select v-model="department" size="mini" filterable placeholder="请选择">
             <!-- <el-option v-for="(value,key) in this.$store.getters.func_reviewers_info.departments" :key="key" :value="key">{{key}}</el-option> -->
             <el-option
               v-for="item in projects"
@@ -137,7 +137,7 @@ export default {
   created(){
     if (this.downDataProps.type == 'project') {
       // this.project =this.downDataProps.project||this.func_reviewers_info.projects[0].projectkey
-      this.project = this.downDataProps.project
+      this.project = [this.downDataProps.project]
     } else if (this.downDataProps.type == 'department') {
       this.defaultDate(30)
       this.department = this.downDataProps.project
@@ -186,7 +186,8 @@ export default {
       }
 
       if(this.downDataProps.type == 'project'){
-        options.projectkey = this.currentProjectKey
+        // options.projectkey = this.currentProjectKey
+        options.projectkey = this.project.toString()
       }
 
       if (this.downDataProps.type =='department') {
