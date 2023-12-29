@@ -661,18 +661,21 @@ export default {
     //   })
     // },
     handleClose(done) {
-      this.$confirm('确认关闭？')
-        .then(_ => {
-          this.addProjectProps.dialogVisible = false;
-        })
-        .catch(_ => {});
+      // this.$confirm('确认关闭？')
+      //   .then(_ => {
+      //     this.addProjectProps.dialogVisible = false;
+      //   })
+      //   .catch(_ => {});
+      this.addProjectProps.dialogVisible = false;
     },
     handleClose2(done) {
-      this.$confirm('确认关闭？')
-        .then(_ => {
-          this.editUserProps.dialogVisible = false;
-        })
-        .catch(_ => {});
+      // this.$confirm('确认关闭？')
+      //   .then(_ => {
+      //     this.editUserProps.dialogVisible = false;
+      //   })
+      //   .catch(_ => {});
+      this.editUserProps.dialogVisible = false;
+
     },
     submitForm(formName) {
       this.$refs[formName].validate((valid) => {

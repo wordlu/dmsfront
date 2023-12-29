@@ -507,7 +507,7 @@ export default {
       return currentDateTime;
     },
     exportList(){
-      this.$api['findAll']('projects',{sort:'-created',level:1}).then(res=>{
+      this.$api['findAll']('projects',{sort:'-created',level:1,department: this.searchs.department}).then(res=>{
         if(res.data.length > 0){
           let headers = []
           let headers_key = []
