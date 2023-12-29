@@ -48,6 +48,7 @@
             @click="importJiraTask"
             v-if="!editerDailyProps.row && editerDailyProps.type !== 'writeUp'">自动导入jira任务</el-button>
           <br>
+          <br>
 
           <div class="table-area">
             <el-table
