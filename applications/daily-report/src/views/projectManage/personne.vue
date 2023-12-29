@@ -55,7 +55,7 @@
 
       </div>
       <el-table
-        :data="tableData"
+        :data="tableData.filter(obj => obj.isdeleted==false)"
         border
         height="100%"
         style="width: 100%"
