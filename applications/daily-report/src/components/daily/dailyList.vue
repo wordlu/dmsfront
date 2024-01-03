@@ -1143,10 +1143,12 @@ export default {
           let relationships = list[i].relationships.tasks.data;
           list[i].children = this.setChildren(relationships,res.included);
         }
-        
+
         self.tableTreeData = list
         const taskList = self.fn(list)
-        const arr = taskList.filter(it => it.reviewer === Cookies.get('account'))
+        // const arr = taskList.filter(it => it.reviewer === Cookies.get('account'))
+        const arr = taskList
+
         const rev_arr = arr.map(it => it.reviewer)
         const acc_arr = arr.map(it => it.account)
         const accounts = Array.from(new Set([rev_arr,acc_arr].flat())).filter(it => it).toString()
@@ -1245,7 +1247,7 @@ export default {
   .el-dialog {
     border-radius: 12px;
   }
-  
+
   .el-table--medium .el-table__cell {
       padding: 4px 0;
   }
