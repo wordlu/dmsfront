@@ -791,11 +791,12 @@ export default {
             }else{
               // 老版本项目编辑
               // this.$api['updateItem']('projects',this.addProjectProps.row.id,options)
-              // 天阳版本新建项目
+              // 天阳版本编辑项目
               addProject_new2({
                 data:{
                   'type':"projects",
                   attributes:options,
+                  "id": this.addProjectProps.row.id
                 }
               })
               .then(res=>{
