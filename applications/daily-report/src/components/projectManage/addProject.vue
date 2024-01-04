@@ -759,7 +759,11 @@ export default {
                 });
                 this.$emit('reList')
               }).catch(err=>{
-                console.log(err.errors,'项目创建shibai');
+                this.$message({
+                  message:err.detail=="Duplicate key."?'项目缩写重复':err.detail,
+                  type: 'error'
+                });
+                console.log(err,'项目创建shibai');
                 // this.addProjectProps.dialogVisible = false;
 
 
