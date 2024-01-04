@@ -221,7 +221,7 @@ export default {
     searchs:{
       handler(newVal){
         this.search()
-        console.log(this.departments);
+        // console.log(this.departments,'xxx');
       },
       deep: true
     },
@@ -519,6 +519,10 @@ export default {
       }else{
         delete this.options.fuzzyMatch
       }
+      // 重置为页码
+      // this.options.limit = 10;
+      this.options.offset = 0;
+      this.currentPage = 1
 
       this.getList()
     },
@@ -536,6 +540,7 @@ export default {
       this.getList(this.searchInfo);
     },
     handleCurrentChange(val) {
+      this.currentPage = val
       this.options.offset = (val - 1) * this.options.limit;
       this.getList(this.searchInfo);
     },
