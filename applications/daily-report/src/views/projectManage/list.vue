@@ -584,6 +584,9 @@ export default {
         delete this.options.fuzzyMatch
       }
       console.log(this.options,'this.options')
+      this.currentPage = 1
+      this.options.offset = 0;
+
       this.getList()
     },
     projectApproval(row){
@@ -681,6 +684,7 @@ export default {
       this.getList(this.searchInfo)
     },
     handleCurrentChange(val) {
+      this.currentPage = val;
       this.options.offset = (val - 1) * this.options.limit;
       this.getList(this.searchInfo)
     },
