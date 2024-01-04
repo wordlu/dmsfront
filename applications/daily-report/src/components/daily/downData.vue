@@ -48,7 +48,7 @@
           </el-select>
         </div>
         <div style="margin-bottom: 10px;">
-          <label style="width: 80px;display: inline-block;text-align: right;">起止日期：</label>
+          <label style="width: 80px;display: inline-block;text-align: right;">起止日期1：</label>
           <el-date-picker
             v-model="value2"
             type="daterange"
@@ -61,11 +61,12 @@
             end-placeholder="结束日期"
             value-format="yyyy-MM-dd"
             :picker-options="pickerOptions"
-            :clearable="downDataProps.type == 'project'"
+            :clearable="false"
             >
+            <!-- :clearable="downDataProps.type == 'project'" -->
           </el-date-picker>
         </div>
-        <span style="font-size: 12px;color: red;margin-left: 80px;" v-if="downDataProps.type == 'project'">* 不选择起止时间: 默认导出全部数据</span>
+        <!-- <span style="font-size: 12px;color: red;margin-left: 80px;" v-if="downDataProps.type == 'project'">* 不选择起止时间: 默认导出全部数据</span> -->
       </span>
       <span slot="footer" class="dialog-footer">
         <el-button size="mini" @click="downDataProps.dialogVisible = false">取 消</el-button>
@@ -136,16 +137,21 @@ export default {
   },
   created(){
     if (this.downDataProps.type == 'project') {
+      this.defaultDate(30)
+
       // this.project =this.downDataProps.project||this.func_reviewers_info.projects[0].projectkey
       if (this.downDataProps.project) {
         this.project = [this.downDataProps.project]
+
       }
     } else if (this.downDataProps.type == 'department') {
       this.defaultDate(30)
       this.department = this.downDataProps.project
     } else {
       this.defaultDate(30)
+
     }
+
 
   },
   mounted () {
