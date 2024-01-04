@@ -11,7 +11,7 @@
           <i class="el-icon-arrow-down el-icon--right"></i>
         </span>
         <el-dropdown-menu slot="dropdown"  class="btn-wrapper">
-          <div >
+          <div style="overflow-y: scroll; max-height: 500px;">
             <el-dropdown-item  v-for="item in not_writeList" :key="item" command="item">  <el-button type="danger" size="mini" icon="el-icon-edit-outline" @click="openEditerDaily('writeUp');setCookie('Fill_in_date', item, 7);" plain>
               <span  style="font-family:monospace;">补填 {{item}}</span>
             </el-button><br></el-dropdown-item>
