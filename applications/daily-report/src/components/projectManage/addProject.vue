@@ -93,7 +93,7 @@
             </el-col>
           </el-row>
 
-          <el-form-item label="起止日期" prop="dates" required>
+          <el-form-item label="起止日期" prop="dates">
             <el-date-picker
               v-model="ruleForm.dates"
               type="daterange"
@@ -145,7 +145,7 @@
               <el-option label="敏捷" value="敏捷"></el-option>
             </el-select>
           </el-form-item>
-          <el-form-item label="进展描述" prop="remark" required>
+          <el-form-item label="进展描述" prop="remark">
             <el-input type="textarea" v-model="ruleForm.remark"></el-input>
           </el-form-item>
           <el-form-item style="text-align: right;">
@@ -444,30 +444,43 @@ export default {
     'ruleForm.department': function(newValue, oldValue) {
       console.log('ruleForm.department 变化了，新值为:', newValue, '旧值为:', oldValue);
       if (!newValue) {
+
         return
       }else{
 
       }
+      setTimeout(() => {
+             // let departments = this.get_bu_dep_managerData.filter(item => item.bu_name === this.ruleForm.source);
+            let mergedArray = [].concat(...this.get_bu_dep_managerData.filter(obj => obj.departments).map(obj => obj.departments));
 
-      // let departments = this.get_bu_dep_managerData.filter(item => item.bu_name === this.ruleForm.source);
-      let mergedArray = [].concat(...this.get_bu_dep_managerData.filter(obj => obj.departments).map(obj => obj.departments));
+            let manList = mergedArray.filter(obj => obj.children_department_name === newValue);
 
-      let manList = mergedArray.filter(obj => obj.children_department_name === newValue);
+            // let manList = mergedArray.filter(item => item.children_department_name === newValue)
+            this.managers = manList[0].manager
+            console.log(manList,'部门变化');
+            // 在这里执行你想要的操作
+            if (this.ruleForm.manager&&oldValue) {
+              this.ruleForm.manager = ''
+            }
+      }, 300)
 
-      // let manList = mergedArray.filter(item => item.children_department_name === newValue)
-      this.managers = manList[0].manager
-      console.log(manList,'部门变化');
-      // 在这里执行你想要的操作
-      if (this.ruleForm.manager&&oldValue) {
-        this.ruleForm.manager = ''
-      }
     },
     'ruleForm.manager': function(newValue, oldValue) {
       console.log('ruleForm.source 变化了，新值为:', newValue, '旧值为:', oldValue);
       if (!oldValue) {
-        return
+          setTimeout(() => {
+              // let departments = this.get_bu_dep_managerData.filter(item => item.bu_name === this.ruleForm.source);
+              let mergedArray = [].concat(...this.get_bu_dep_managerData.filter(obj => obj.departments).map(obj => obj.departments));
+
+              let manList = mergedArray.filter(obj => obj.children_department_name === newValue);
+
+              // let manList = mergedArray.filter(item => item.children_department_name === newValue)
+              this.managers = manList[0].manager
+              console.log(manList,'首次加载部门变化');
+        }, 300)
       }
       // 在这里执行你想要的操作
+
     }
   },
   created(){
@@ -540,6 +553,8 @@ export default {
         this.ruleForm.enddate = row.enddate
         this.ruleForm.source = row.source
         this.ruleForm.department = row.department
+        this.setdepartments(this.ruleForm.department)
+
         this.ruleForm.projecttype = row.projecttype
         this.ruleForm.manager = row.manager
         this.ruleForm.status = row.status
@@ -697,6 +712,7 @@ export default {
             actualenddate:this.ruleForm.actualenddate,
             departmentid:this.ruleForm.departmentid||this.setdepartments(this.ruleForm.department)
           }
+
 
           // if(this.ruleForm.actuaDates && this.ruleForm.actuaDates.length > 0){
           //   options.actualstartdate = this.ruleForm.actuaDates[0]
