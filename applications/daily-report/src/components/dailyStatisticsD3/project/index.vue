@@ -77,8 +77,8 @@ import { projectParams } from '../requiredParams'
 export default {
   components:{
     insightpage,
-    // pieChart , 
-    workloadbar, 
+    // pieChart ,
+    workloadbar,
   },
   props:{
     search:Object,
@@ -161,7 +161,8 @@ export default {
     }
   },
   created(){
-    // this.getStatisicsInfo()
+    // 兼容产品经理显示
+    this.getStatisicsInfo()
     // console.log("created")
   },
   async mounted() {
@@ -194,7 +195,7 @@ export default {
     },
     async getStatisicsInfo(){
       this.search.projectkey = this.projectKey
-      
+
       // 各部门投入工作量 (人/天)
       const allData1ParamsString = JSON.stringify(projectParams.allData1Params)
       const allData1ParamsData = this.setValuesForParams(allData1ParamsString)
@@ -204,7 +205,7 @@ export default {
         this.allData1.data = res.data
       })
 
-      // 正常-加班工时对比 (人/天) 
+      // 正常-加班工时对比 (人/天)
       const allData2ParamsString = JSON.stringify(projectParams.allData2Params)
       const allData2ParamsData = this.setValuesForParams(allData2ParamsString)
       func_report_statistics_charts(JSON.parse(allData2ParamsData)).then(res=>{
