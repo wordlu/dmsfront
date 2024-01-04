@@ -463,7 +463,7 @@ const projectParams = {
       {
         "$group": {
           "_id": {
-            "account": "$account"
+            "account": "$worktype"
           },
           "sumnortime": {
             "$sum": "$normaltime"
@@ -525,7 +525,7 @@ const projectParams = {
         "$replaceRoot": {
           "newRoot": "$result"
         }
-      },{"$lookup": {"from": "User", "localField": "account", "foreignField": "account", "as": "users"}}, {"$replaceRoot": {"newRoot": {"$mergeObjects": [{"$arrayElemAt": ["$users", 0]}, "$$ROOT"]}}}, {"$project": {"name": 1, "y": 1, "z": 1, "_id": 0}}
+      }
     ]
   }
 }
