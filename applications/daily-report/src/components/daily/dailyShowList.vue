@@ -272,9 +272,10 @@ export default {
       const nowdateMonth = nowdate.getMonth() + 1
       const nowdateDate = nowdate.getDate()
       // const rowdateYear = rowdata.getFullYear()
+
       const rowdateMonth = rowdate.getMonth() + 1
       const rowdateDate = rowdate.getDate()
-      if(nowdateDate > 3 && nowdateMonth > rowdateMonth) {
+      if(nowdateDate > 3 && nowdateMonth != rowdateMonth) {
         return false;
       }
       return true;
