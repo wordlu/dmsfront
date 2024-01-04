@@ -218,6 +218,15 @@ export function addProject_new(data){
   })
 }
 
+// 编辑&创建  天阳2024.1.4
+export function addProject_new2(data){
+  return request({
+    url: `/api/func-projects-keyclock`,
+    method: 'POST',
+    data
+  })
+}
+
 // 项目人员借调导出
 export function func_projectuserlog_export(params){
   return request({
@@ -289,6 +298,9 @@ export function func_bu_dep_manager(){
 
   })
 }
+
+// 天阳 新建项目
+
 
 
 

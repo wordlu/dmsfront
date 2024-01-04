@@ -277,7 +277,7 @@
 <script>
 
 // todo
-import { getProject_new ,addProject_new,func_bu_dep_manager } from '@/api/dailyReport'
+import { getProject_new ,addProject_new,addProject_new2,func_bu_dep_manager } from '@/api/dailyReport'
 export default {
   props:{
     addProjectProps:{
@@ -740,14 +740,29 @@ export default {
               })
 
             }else{
-              // 老版本提交
-              this.$api['addItem']('projects',options).then(res=>{
+              // addProject_new2
+
+              // 老版本新建提交
+              // this.$api['addItem']('projects',options)
+              // 天阳版本新建项目
+              addProject_new2({
+                data:{
+                  'type':"projects",
+                  attributes:options,
+                }
+              })
+              .then(res=>{
                 this.addProjectProps.dialogVisible = false;
                 this.$message({
                   message: `${ options.name } 项目创建成功`,
                   type: 'success'
                 });
                 this.$emit('reList')
+              }).catch(err=>{
+                console.log(err.errors,'项目创建shibai');
+                // this.addProjectProps.dialogVisible = false;
+
+
               })
             }
 
@@ -770,8 +785,16 @@ export default {
               })
 
             }else{
-              // 老版本编辑
-              this.$api['updateItem']('projects',this.addProjectProps.row.id,options).then(res=>{
+              // 老版本项目编辑
+              // this.$api['updateItem']('projects',this.addProjectProps.row.id,options)
+              // 天阳版本新建项目
+              addProject_new2({
+                data:{
+                  'type':"projects",
+                  attributes:options,
+                }
+              })
+              .then(res=>{
                 this.addProjectProps.dialogVisible = false;
                 this.$message({
                   message: `${ options.name } 项目修改成功`,
