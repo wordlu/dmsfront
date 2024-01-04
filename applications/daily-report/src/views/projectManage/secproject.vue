@@ -227,7 +227,7 @@ export default {
       this.getList()
       this.getManager(res.data.presalemanagers)
     })
-    
+
   },
   methods:{
     getUserNames(str) {
@@ -347,6 +347,8 @@ export default {
       }else{
         delete this.options.fuzzyMatch
       }
+      this.currentPage = 1
+      this.options.offset = 0;
 
       this.getList()
     },
@@ -414,6 +416,7 @@ export default {
       this.getList(this.searchInfo)
     },
     handleCurrentChange(val) {
+      this.currentPage = val
       this.options.offset = (val - 1) * this.options.limit;
       this.getList(this.searchInfo)
     },
