@@ -458,6 +458,19 @@ export default {
     },
     toBack() {
       this.editer.dialogVisible = false
+
+      console.log(this.tableData,'this.tableData');
+      // return
+
+      if (!this.tableData[this.tableData.length - 2].normaltime &&
+        !this.tableData[this.tableData.length - 2].overtime &&
+        !this.tableData[this.tableData.length - 2].projectkey &&
+        !this.tableData[this.tableData.length - 2].status &&
+        !this.tableData[this.tableData.length - 2].summary &&
+        !this.tableData[this.tableData.length - 2].worktype) {
+          console.log(this.tableData[this.tableData.length - 2],'this.tableData[this.tableData.length - 1]');
+        this.tableData.splice(-2, 1);
+      }
     },
     filterTableValue(key, keyname, value, arr) {
       if (!value) return;
