@@ -481,8 +481,9 @@ export default {
     },
     getWorkday(){
       func_is_workday({'check_date':this.ruleForm.date1}).then(res=>{
-        console.log(res.check_date);
+        console.log(res.check_date,'is_workday');
         this.is_workday = res.check_date
+        // this.is_workday = 0
       })
     },
     changeDisabled(projectkey) {
