@@ -138,13 +138,13 @@
           </el-table-column>
         </el-table>
       </div>
-      <el-pagination
+      <el-pagination class="jjj"
         @size-change="handleSizeChange"
         @current-change="handleCurrentChange"
         :current-page="currentPage"
         :page-sizes="[15, 20, 30, 40]"
         :page-size="options.limit"
-        layout="total, sizes, prev, pager, next, jumper"
+        layout="prev, pager, next"
         :total="total">
       </el-pagination>
     </el-card>
@@ -462,6 +462,14 @@ export default {
   height: 100%;
   font-size: 14px;
   background: #ffffff;
+  .el-icon-more {
+      color: #5a5e72;
+  }
+  .jjj{
+    display: flex;
+  justify-content: center;
+  // margin-top: 20px; /* 根据需要调整上边距 */
+  }
   .title{
     font-family: Poppins;
           font-style: normal;
