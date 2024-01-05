@@ -399,6 +399,16 @@ export default {
       }
     }
   },
+  watch: {
+    tableData: {
+      handler(newTableData, oldTableData) {
+        // 在这里处理对象变化的逻辑
+        console.log('tableData 发生变化', newTableData, oldTableData);
+        this.validateData('ruleForm2')
+      },
+      deep: true, // 启用深度监听
+    },
+  },
   computed: {
     func_reviewers_info() {
       return this.$store.getters.func_reviewers_info
@@ -504,27 +514,37 @@ export default {
       return arr.includes(projectkey)
     },
     submitFormEdit(formName) {
-        this.$refs[formName].validate((valid) => {
-          if (valid) {
-            // this.tableData = this.editerData
-            // this.tableData.splice(this.tableData.length - 1, 0, this.editerData);
-            // 判断项目是否关闭状态
-            // const arr = this.projectReviewers.filter(it => it.project_level === 1 ).map(it => it.project_key)
-            // if (!arr.includes(this.$refs[formName].model.projectkey)) {
-            //   this.$confirm('项目已关闭或已撤离项目,不可修改', '提示', {
-            //     confirmButtonText: '确定',
-            //     showCancelButton:false,
-            //     type: 'warning'
-            //   })
-            //   return;
-            // }
-            this.editer.dialogVisible  = false
-          } else {
-            console.log('error submit!!');
-            return false;
-          }
-        });
-      },
+      this.$refs[formName].validate((valid) => {
+        if (valid) {
+          // this.tableData = this.editerData
+          // this.tableData.splice(this.tableData.length - 1, 0, this.editerData);
+          // 判断项目是否关闭状态
+          // const arr = this.projectReviewers.filter(it => it.project_level === 1 ).map(it => it.project_key)
+          // if (!arr.includes(this.$refs[formName].model.projectkey)) {
+          //   this.$confirm('项目已关闭或已撤离项目,不可修改', '提示', {
+          //     confirmButtonText: '确定',
+          //     showCancelButton:false,
+          //     type: 'warning'
+          //   })
+          //   return;
+          // }
+          this.editer.dialogVisible  = false
+        } else {
+          console.log('error submit!!');
+          return false;
+        }
+      });
+    },
+    validateData(formName) {
+      this.$refs[formName].validate((valid) => {
+        if (valid) {
+          // this.editer.dialogVisible  = false
+        } else {
+          console.log('error submit!!');
+          // return false;
+        }
+      });
+    },
     getCookie(cookieName) {
       const cookies = document.cookie.split("; ");
       for (const cookie of cookies) {
