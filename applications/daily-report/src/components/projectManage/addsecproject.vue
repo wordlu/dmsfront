@@ -189,11 +189,12 @@ export default {
       this.ruleForm.manager = this.managers[0]
     },
     handleClose(done) {
-      this.$confirm('确认关闭？')
-        .then(_ => {
-          this.addProjectProps.dialogVisible = false;
-        })
-        .catch(_ => {});
+      this.addProjectProps.dialogVisible = false;
+      // this.$confirm('确认关闭？')
+      //   .then(_ => {
+      //     this.addProjectProps.dialogVisible = false;
+      //   })
+      //   .catch(_ => {});
     },
     submitForm(formName) {
       this.$refs[formName].validate((valid) => {

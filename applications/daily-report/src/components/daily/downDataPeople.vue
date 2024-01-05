@@ -196,11 +196,12 @@ export default {
       }))
     },
     handleClose(done) {
-      this.$confirm('确认关闭？')
-        .then(_ => {
-          done();
-        })
-        .catch(_ => {});
+      done();
+      // this.$confirm('确认关闭？')
+      //   .then(_ => {
+      //     done();
+      //   })
+      //   .catch(_ => {});
     },
     getChangeValue(val){
       console.log(val,'时间');
@@ -245,6 +246,9 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+  .el-dialog{
+    border-radius: 12px;
+  }
 .prange{
 font-family: PingFang SC;
 font-size: 14px;

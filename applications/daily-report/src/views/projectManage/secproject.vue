@@ -470,6 +470,9 @@ export default {
   justify-content: center;
   // margin-top: 20px; /* 根据需要调整上边距 */
   }
+  .el-table {
+    border-radius: 12px;
+  }
   .title{
     font-family: Poppins;
           font-style: normal;
@@ -499,6 +502,8 @@ export default {
         border-radius: 12px;
         background: #F9F9FB;
         padding: 12px;
+        position: relative;
+        top: -15px;
         // .from-item{
         //   display: inline-block;
         //   margin-right: 15px;

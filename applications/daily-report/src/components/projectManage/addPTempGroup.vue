@@ -133,13 +133,16 @@ export default {
     },
 
     handleClose(done) {
-      this.$confirm('确认关闭？')
-        .then(_ => {
-          this.addPTempGroupProps.dialogVisible = false
+      this.addPTempGroupProps.dialogVisible = false
           delete this.addPTempGroupProps.row
           delete this.addPTempGroupProps.type
-        })
-        .catch(_ => {});
+      // this.$confirm('确认关闭？')
+      //   .then(_ => {
+      //     this.addPTempGroupProps.dialogVisible = false
+      //     delete this.addPTempGroupProps.row
+      //     delete this.addPTempGroupProps.type
+      //   })
+      //   .catch(_ => {});
     },
     // 提交
     submitForm(formName) {

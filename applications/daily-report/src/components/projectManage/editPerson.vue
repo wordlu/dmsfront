@@ -352,11 +352,12 @@ export default {
         .catch(_ => {});
     },
     handleClose2(done) {
-      this.$confirm('确认关闭？')
-        .then(_ => {
-          this.editUserProps.dialogVisible = false;
-        })
-        .catch(_ => {});
+      this.editUserProps.dialogVisible = false;
+      // this.$confirm('确认关闭？')
+      //   .then(_ => {
+      //     this.editUserProps.dialogVisible = false;
+      //   })
+      //   .catch(_ => {});
     },
     handleClose3(done) {
       this.$confirm('确认关闭？')

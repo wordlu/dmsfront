@@ -96,11 +96,12 @@ export default {
       });
     },
     handleClose(done) {
-      this.$confirm('确认关闭？')
-        .then(_ => {
-          this.projectApprovalProps.dialogVisible = false
-        })
-        .catch(_ => {});
+      this.projectApprovalProps.dialogVisible = false
+      // this.$confirm('确认关闭？')
+      //   .then(_ => {
+      //     this.projectApprovalProps.dialogVisible = false
+      //   })
+      //   .catch(_ => {});
     }
   }
 }

@@ -743,6 +743,9 @@ export default {
   .el-icon-more {
       color: #5a5e72;
   }
+  .el-table {
+    border-radius: 12px;
+  }
   .jjj{
     display: flex;
   justify-content: center;
@@ -774,7 +777,7 @@ export default {
         background: #F9F9FB;
         padding: 12px;
         position: relative;
-        top: -20px;
+        top: -15px;
         // .from-item{
         //   display: inline-block;
         //   margin-right: 15px;

@@ -117,13 +117,16 @@ export default {
       }
     },
     handleClose(done) {
-      this.$confirm('确认关闭？')
-        .then(_ => {
-          this.addPersonneProps.dialogVisible = false
+      this.addPersonneProps.dialogVisible = false
           delete this.addPersonneProps.row
           delete this.addPersonneProps.type
-        })
-        .catch(_ => {});
+      // this.$confirm('确认关闭？')
+      //   .then(_ => {
+      //     this.addPersonneProps.dialogVisible = false
+      //     delete this.addPersonneProps.row
+      //     delete this.addPersonneProps.type
+      //   })
+      //   .catch(_ => {});
     },
     submitForm(formName) {
       this.$refs[formName].validate((valid) => {
