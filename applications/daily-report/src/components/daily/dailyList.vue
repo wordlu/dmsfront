@@ -399,7 +399,8 @@ export default {
     },
 
     handleClose(done) {
-
+      done(); // 关闭对话框
+      return
       this.$confirm(`关闭审核`, '操作提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
