@@ -291,11 +291,17 @@ export default {
       } else if (command == '修改密码'){
         this.updatePassWord(row)
       } else if (command == '归档'){
+
         this.remove_user_roles(row)
       }
     },
     remove_user_roles(row){
-      func_remove_user_roles(row).then((res)=>{
+      this.$confirm('此操作将归档该人员，非组织架构调整请谨慎操作, 是否继续?', '提示', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning'
+      }).then(() => {
+        func_remove_user_roles(row).then((res)=>{
         // alert('归档')
         // console.log(res);
         this.$message({
@@ -305,6 +311,16 @@ export default {
           this.getList()
 
       })
+
+      }).catch(() => {
+        this.$message({
+          type: 'info',
+          message: '已取消归档'
+        });
+      });
+
+
+
     },
     handleClickDropdown(e){
       this.activeRow = e
