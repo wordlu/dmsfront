@@ -1,33 +1,30 @@
 const projectParams = {
   allData1Params: {
-    "dataSource": {
-      "db_type": "mongo",
-      "table_name": "Task",
-      "dbname": "LiangdaoReport"
+    dataSource: {
+      db_type: "mongo",
+      table_name: "Task",
+      dbname: "LiangdaoReport"
     },
-    "chartsType": "query_chart",
-    "xAxisLabels": [
-      "name"
-    ],
-    "yAxisLabels": {
-      "column": "sumtime"
+    chartsType: "query_chart",
+    xAxisLabels: ["name"],
+    yAxisLabels: {
+      column: "sumtime"
     },
-    "customQuery": [{
-        "$lookup": {
-          "from": "Report",
-          "localField": "report",
-          "foreignField": "_id",
-          "as": "reports"
+    customQuery: [
+      {
+        $lookup: {
+          from: "Report",
+          localField: "report",
+          foreignField: "_id",
+          as: "reports"
         }
       },
       {
-        "$replaceRoot": {
-          "newRoot": {
-            "$mergeObjects": [{
-                "$arrayElemAt": [
-                  "$reports",
-                  0
-                ]
+        $replaceRoot: {
+          newRoot: {
+            $mergeObjects: [
+              {
+                $arrayElemAt: ["$reports", 0]
               },
               "$$ROOT"
             ]
@@ -35,83 +32,80 @@ const projectParams = {
         }
       },
       {
-        "$project": {
-          "reports": 0
+        $project: {
+          reports: 0
         }
       },
       {
-        "$match": {
-          "$expr": {
-            "$and": [{
-                "$gte": [
+        $match: {
+          $expr: {
+            $and: [
+              {
+                $gte: [
                   "$date",
                   {
-                    "$toDate": "&startDateValue"
+                    $toDate: "&startDateValue"
                   }
                 ]
               },
               {
-                "$lte": [
+                $lte: [
                   "$date",
                   {
-                    "$toDate": "&endDateValue"
+                    $toDate: "&endDateValue"
                   }
                 ]
               },
               {
-                "$gte": [{
-                    "$sum": "$reviewstatus"
+                $gte: [
+                  {
+                    $sum: "$reviewstatus"
                   },
                   {
-                    "$size": "$reviewstatus"
+                    $size: "$reviewstatus"
                   }
                 ]
               }
             ]
           },
-          "projectkey": "&projectkeyValue"
+          projectkey: "&projectkeyValue"
         }
       },
       {
-        "$group": {
-          "_id": {
-            "account": "$account"
+        $group: {
+          _id: {
+            account: "$account"
           },
-          "sumnortime": {
-            "$sum": "$normaltime"
+          sumnortime: {
+            $sum: "$normaltime"
           },
-          "sumovertime": {
-            "$sum": "$overtime"
+          sumovertime: {
+            $sum: "$overtime"
           }
         }
       },
       {
-        "$project": {
-          "account": "$_id.account",
-          "sumtime": {
-            "$sum": [
-              "$sumnortime",
-              "$sumovertime"
-            ]
+        $project: {
+          account: "$_id.account",
+          sumtime: {
+            $sum: ["$sumnortime", "$sumovertime"]
           }
         }
       },
       {
-        "$lookup": {
-          "from": "User",
-          "localField": "account",
-          "foreignField": "account",
-          "as": "user"
+        $lookup: {
+          from: "User",
+          localField: "account",
+          foreignField: "account",
+          as: "user"
         }
       },
       {
-        "$replaceRoot": {
-          "newRoot": {
-            "$mergeObjects": [{
-                "$arrayElemAt": [
-                  "$user",
-                  0
-                ]
+        $replaceRoot: {
+          newRoot: {
+            $mergeObjects: [
+              {
+                $arrayElemAt: ["$user", 0]
               },
               "$$ROOT"
             ]
@@ -119,31 +113,29 @@ const projectParams = {
         }
       },
       {
-        "$group": {
-          "_id": {
-            "departmentid": "$departmentid"
+        $group: {
+          _id: {
+            departmentid: "$departmentid"
           },
-          "sumtime": {
-            "$sum": "$sumtime"
+          sumtime: {
+            $sum: "$sumtime"
           }
         }
       },
       {
-        "$lookup": {
-          "from": "Department",
-          "localField": "_id.departmentid",
-          "foreignField": "_id",
-          "as": "department"
+        $lookup: {
+          from: "Department",
+          localField: "_id.departmentid",
+          foreignField: "_id",
+          as: "department"
         }
       },
       {
-        "$replaceRoot": {
-          "newRoot": {
-            "$mergeObjects": [{
-                "$arrayElemAt": [
-                  "$department",
-                  0
-                ]
+        $replaceRoot: {
+          newRoot: {
+            $mergeObjects: [
+              {
+                $arrayElemAt: ["$department", 0]
               },
               "$$ROOT"
             ]
@@ -151,47 +143,41 @@ const projectParams = {
         }
       },
       {
-        "$project": {
-          "name": 1,
-          "sumtime": {
-            "$divide": [
-              "$sumtime",
-              8
-            ]
+        $project: {
+          name: 1,
+          sumtime: {
+            $divide: ["$sumtime", 8]
           }
         }
       }
     ]
   },
   allData2Params: {
-    "dataSource": {
-      "db_type": "mongo",
-      "table_name": "Task",
-      "dbname": "LiangdaoReport"
+    dataSource: {
+      db_type: "mongo",
+      table_name: "Task",
+      dbname: "LiangdaoReport"
     },
-    "chartsType": "query_chart",
-    "xAxisLabels": [
-      "name"
-    ],
-    "yAxisLabels": {
-      "column": "sumtime"
+    chartsType: "query_chart",
+    xAxisLabels: ["name"],
+    yAxisLabels: {
+      column: "sumtime"
     },
-    "customQuery": [{
-        "$lookup": {
-          "from": "Report",
-          "localField": "report",
-          "foreignField": "_id",
-          "as": "reports"
+    customQuery: [
+      {
+        $lookup: {
+          from: "Report",
+          localField: "report",
+          foreignField: "_id",
+          as: "reports"
         }
       },
       {
-        "$replaceRoot": {
-          "newRoot": {
-            "$mergeObjects": [{
-                "$arrayElemAt": [
-                  "$reports",
-                  0
-                ]
+        $replaceRoot: {
+          newRoot: {
+            $mergeObjects: [
+              {
+                $arrayElemAt: ["$reports", 0]
               },
               "$$ROOT"
             ]
@@ -199,117 +185,107 @@ const projectParams = {
         }
       },
       {
-        "$project": {
-          "reports": 0
+        $project: {
+          reports: 0
         }
       },
       {
-        "$match": {
-          "$expr": {
-            "$and": [{
-                "$gte": [
+        $match: {
+          $expr: {
+            $and: [
+              {
+                $gte: [
                   "$date",
                   {
-                    "$toDate": "&startDateValue"
+                    $toDate: "&startDateValue"
                   }
                 ]
               },
               {
-                "$lte": [
+                $lte: [
                   "$date",
                   {
-                    "$toDate": "&endDateValue"
+                    $toDate: "&endDateValue"
                   }
                 ]
               },
               {
-                "$gte": [{
-                    "$sum": "$reviewstatus"
+                $gte: [
+                  {
+                    $sum: "$reviewstatus"
                   },
                   {
-                    "$size": "$reviewstatus"
+                    $size: "$reviewstatus"
                   }
                 ]
               }
             ]
           },
-          "projectkey": '&projectkeyValue'
+          projectkey: "&projectkeyValue"
         }
       },
       {
-        "$group": {
-          "_id": null,
-          "sumnortime": {
-            "$sum": "$normaltime"
+        $group: {
+          _id: null,
+          sumnortime: {
+            $sum: "$normaltime"
           },
-          "sumovertime": {
-            "$sum": "$overtime"
+          sumovertime: {
+            $sum: "$overtime"
           }
         }
       },
       {
-        "$project": {
-          "sumnortime": {
-            "$divide": [
-              "$sumnortime",
-              8
-            ]
+        $project: {
+          sumnortime: {
+            $divide: ["$sumnortime", 8]
           },
-          "sumovertime": {
-            "$divide": [
-              "$sumovertime",
-              8
-            ]
+          sumovertime: {
+            $divide: ["$sumovertime", 8]
           }
         }
       },
       {
-        "$addFields": {
-          "totaltime": {
-            "$sum": [
-              "$sumnortime",
-              "$sumovertime"
-            ]
+        $addFields: {
+          totaltime: {
+            $sum: ["$sumnortime", "$sumovertime"]
           }
         }
       },
       {
-        "$project": {
-          "sumnortime": 1,
-          "sumovertime": 1
+        $project: {
+          sumnortime: 1,
+          sumovertime: 1
         }
       }
     ]
   },
   allData3Params: {
-    "dataSource": {
-      "db_type": "mongo",
-      "table_name": "Task",
-      "dbname": "LiangdaoReport"
+    dataSource: {
+      db_type: "mongo",
+      table_name: "Task",
+      dbname: "LiangdaoReport"
     },
-    "chartsType": "query_chart",
-    "xAxisLabels": [
-      "name"
-    ],
-    "yAxisLabels": {
-      "column": "sumtime"
+    chartsType: "query_chart",
+    xAxisLabels: ["name"],
+    yAxisLabels: {
+      column: "sumtime"
     },
-    "customQuery": [{
-        "$lookup": {
-          "from": "Report",
-          "localField": "report",
-          "foreignField": "_id",
-          "as": "reports"
+    customQuery: [
+      {
+        $lookup: {
+          from: "Report",
+          localField: "report",
+          foreignField: "_id",
+          as: "reports"
         }
       },
       {
-        "$replaceRoot": {
-          "newRoot": {
-            "$mergeObjects": [{
-                "$arrayElemAt": [
-                  "$reports",
-                  0
-                ]
+        $replaceRoot: {
+          newRoot: {
+            $mergeObjects: [
+              {
+                $arrayElemAt: ["$reports", 0]
               },
               "$$ROOT"
             ]
@@ -317,105 +293,119 @@ const projectParams = {
         }
       },
       {
-        "$project": {
-          "reports": 0
+        $project: {
+          reports: 0
         }
       },
       {
-        "$match": {
-          "$expr": {
-            "$and": [{
-                "$gte": [
+        $match: {
+          $expr: {
+            $and: [
+              {
+                $gte: [
                   "$date",
                   {
-                    "$toDate": "&startDateValue"
+                    $toDate: "&startDateValue"
                   }
                 ]
               },
               {
-                "$lte": [
+                $lte: [
                   "$date",
                   {
-                    "$toDate": "&endDateValue"
+                    $toDate: "&endDateValue"
                   }
                 ]
               },
               {
-                "$gte": [{
-                    "$sum": "$reviewstatus"
+                $gte: [
+                  {
+                    $sum: "$reviewstatus"
                   },
                   {
-                    "$size": "$reviewstatus"
+                    $size: "$reviewstatus"
                   }
                 ]
               }
             ]
           },
-          "projectkey": "&projectkeyValue"
+          projectkey: "&projectkeyValue"
         }
       },
       {
-        "$group": {
-          "_id": {
-            "account": "$account"
+        $group: {
+          _id: {
+            account: "$account"
           },
-          "sumnortime": {
-            "$sum": "$normaltime"
+          sumnortime: {
+            $sum: "$normaltime"
           },
-          "sumovertime": {
-            "$sum": "$overtime"
+          sumovertime: {
+            $sum: "$overtime"
           }
         }
       },
       {
-        "$project": {
-          "account": "$_id.account",
-          "sumtime": {
-            "$sum": [
-              "$sumnortime",
-              "$sumovertime"
-            ]
+        $project: {
+          account: "$_id.account",
+          sumtime: {
+            $sum: ["$sumnortime", "$sumovertime"]
           },
-          "sumnortime": 1,
-          "sumovertime": 1
+          sumnortime: 1,
+          sumovertime: 1
         }
       },
       {
-        "$sort": {
-          "sumtime": -1
+        $sort: {
+          sumtime: -1
         }
-      },{"$lookup": {"from": "User", "localField": "account", "foreignField": "account", "as": "users"}}, {"$replaceRoot": {"newRoot": {"$mergeObjects": [{"$arrayElemAt": ["$users", 0]}, "$$ROOT"]}}}, {"$project": {"name": 1, "sumnortime": 1, "sumovertime": 1,"sumtime": 1, "_id": 0}}
+      },
+      {
+        $lookup: {
+          from: "User",
+          localField: "account",
+          foreignField: "account",
+          as: "users"
+        }
+      },
+      {
+        $replaceRoot: {
+          newRoot: {
+            $mergeObjects: [{ $arrayElemAt: ["$users", 0] }, "$$ROOT"]
+          }
+        }
+      },
+      {
+        $project: { name: 1, sumnortime: 1, sumovertime: 1, sumtime: 1, _id: 0 }
+      }
     ]
   },
   allData4Params: {
-    "dataSource": {
-      "db_type": "mongo",
-      "table_name": "Task",
-      "dbname": "LiangdaoReport"
+    dataSource: {
+      db_type: "mongo",
+      table_name: "Task",
+      dbname: "LiangdaoReport"
     },
-    "chartsType": "query_chart",
-    "xAxisLabels": [
-      "name"
-    ],
-    "yAxisLabels": {
-      "column": "sumtime"
+    chartsType: "query_chart",
+    xAxisLabels: ["name"],
+    yAxisLabels: {
+      column: "sumtime"
     },
-    "customQuery": [{
-        "$lookup": {
-          "from": "Report",
-          "localField": "report",
-          "foreignField": "_id",
-          "as": "reports"
+    customQuery: [
+      {
+        $lookup: {
+          from: "Report",
+          localField: "report",
+          foreignField: "_id",
+          as: "reports"
         }
       },
       {
-        "$replaceRoot": {
-          "newRoot": {
-            "$mergeObjects": [{
-                "$arrayElemAt": [
-                  "$reports",
-                  0
-                ]
+        $replaceRoot: {
+          newRoot: {
+            $mergeObjects: [
+              {
+                $arrayElemAt: ["$reports", 0]
               },
               "$$ROOT"
             ]
@@ -423,112 +413,112 @@ const projectParams = {
         }
       },
       {
-        "$project": {
-          "reports": 0
+        $project: {
+          reports: 0
         }
       },
       {
-        "$match": {
-          "$expr": {
-            "$and": [{
-                "$gte": [
+        $match: {
+          $expr: {
+            $and: [
+              {
+                $gte: [
                   "$date",
                   {
-                    "$toDate": "&startDateValue"
+                    $toDate: "&startDateValue"
                   }
                 ]
               },
               {
-                "$lte": [
+                $lte: [
                   "$date",
                   {
-                    "$toDate": "&endDateValue"
+                    $toDate: "&endDateValue"
                   }
                 ]
               },
               {
-                "$gte": [{
-                    "$sum": "$reviewstatus"
+                $gte: [
+                  {
+                    $sum: "$reviewstatus"
                   },
                   {
-                    "$size": "$reviewstatus"
+                    $size: "$reviewstatus"
                   }
                 ]
               }
             ]
           },
-          "projectkey": "&projectkeyValue"
+          projectkey: "&projectkeyValue"
         }
       },
       {
-        "$group": {
-          "_id": {
-            "account": "$worktype"
+        $group: {
+          _id: {
+            name: "$worktype"
           },
-          "sumnortime": {
-            "$sum": "$normaltime"
+          sumnortime: {
+            $sum: "$normaltime"
           },
-          "sumovertime": {
-            "$sum": "$overtime"
+          sumovertime: {
+            $sum: "$overtime"
           }
         }
       },
       {
-        "$project": {
-          "account": "$_id.account",
-          "sumtime": {
-            "$sum": [
-              "$sumnortime",
-              "$sumovertime"
-            ]
+        $project: {
+          account: "$_id.name",
+          sumtime: {
+            $sum: ["$sumnortime", "$sumovertime"]
           },
-          "sumnortime": 1,
-          "sumovertime": 1
+          sumnortime: 1,
+          sumovertime: 1
         }
       },
       {
-        "$facet": {
-          "正常工时": [{
-            "$project": {
-              "account": "$_id.account",
-              "y": {
-                "$literal": "正常工时"
-              },
-              "z": "$sumnortime"
+        $facet: {
+          正常工时: [
+            {
+              $project: {
+                name: "$_id.name",
+                y: {
+                  $literal: "正常工时"
+                },
+                z: "$sumnortime"
+              }
             }
-          }],
-          "加班工时": [{
-            "$project": {
-              "account": "$_id.account",
-              "y": {
-                "$literal": "加班工时"
-              },
-              "z": "$sumovertime"
+          ],
+          加班工时: [
+            {
+              $project: {
+                name: "$_id.name",
+                y: {
+                  $literal: "加班工时"
+                },
+                z: "$sumovertime"
+              }
             }
-          }]
+          ]
         }
       },
       {
-        "$project": {
-          "result": {
-            "$concatArrays": [
-              "$正常工时",
-              "$加班工时"
-            ]
+        $project: {
+          result: {
+            $concatArrays: ["$正常工时", "$加班工时"]
           }
         }
       },
       {
-        "$unwind": "$result"
+        $unwind: "$result"
       },
       {
-        "$replaceRoot": {
-          "newRoot": "$result"
+        $replaceRoot: {
+          newRoot: "$result"
         }
       }
     ]
   }
-}
+};
 const departmentParams = {
   allData1Params: {
     "dataSource": {"db_type": "mongo", "table_name": "Task", "dbname": "LiangdaoReport"},

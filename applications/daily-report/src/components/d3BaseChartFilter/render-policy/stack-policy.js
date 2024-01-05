@@ -309,11 +309,11 @@ export default class PhStackChartPolicy extends policy{
             .offset(offset)
             (d3.rollup(I, ([i]) => i, i => X[i], i => Z[i]))
             .map(s => s.map(d => {
-              return Object.assign(d, { i: d.data[1].get(s.key) }) 
+              return Object.assign(d, { i: d.data[1].get(s.key) })
             }));
         // Compute the default y-domain. Note: diverging stacks can be negative.
         const yDomain = d3.extent(series.flat(2));
-
+            console.log(yDomain, "testttttt")
         // Construct scales, axes, and formats.
         const xScale = d3.scaleBand(xDomain, xRange).paddingInner(xPadding);
         const yScale = yType(yDomain, yRange);
@@ -360,17 +360,17 @@ export default class PhStackChartPolicy extends policy{
         // 添加X轴
         svg.append("g")
             .attr("transform", function(d, i) {
-              return "translate(0," + (yScale(0)-marginBottom) + ")"; 
+              return "translate(0," + (yScale(0)-marginBottom) + ")";
             })
             .call(xAxis);
-        
+
         const bar = svg.append("g")
             .selectAll("g")
             .data(series)
             .join("g")
             .attr("fill", ([{i}]) => {
               if (legendArray.filter(it => it.key === Z[i]).length < 1) {
-                legendArray.push({key:Z[i], value:color(Z[i])}) 
+                legendArray.push({key:Z[i], value:color(Z[i])})
               }
               return color(Z[i])
             })
@@ -404,8 +404,8 @@ export default class PhStackChartPolicy extends policy{
               return title(i)
             });
 
-        
-        
+
+
         // 图例
         svg.append("foreignObject")//先往svg中塞个foreignObject
             .attr('y', height - marginBottom)
@@ -444,8 +444,8 @@ export default class PhStackChartPolicy extends policy{
                   .style("font-size", "12px")
                   // .attr("transform", function(d, i, a) {
                   //   const length = d.key ? d.key.length * 6 + 8 : 10
-                    
-                  //   return "translate("+ length +"," + 8 + ")"; 
+
+                  //   return "translate("+ length +"," + 8 + ")";
                   // })
                   .attr("transform", function(d, i, a) {
                     function getTextWidth(str) {
@@ -461,8 +461,8 @@ export default class PhStackChartPolicy extends policy{
                     }
                     const length = d.key ? getTextWidth(d.key)+10: 10
                     // const length = d.key ? d.key.length * 6 + 8 : 10
-                    
-                    return "translate("+ length +"," + 10 + ")"; 
+
+                    return "translate("+ length +"," + 10 + ")";
                   })
 
                 _svg.attr("width", g.node().getBBox().width + 8);
