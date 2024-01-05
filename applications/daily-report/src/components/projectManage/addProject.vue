@@ -832,6 +832,11 @@ export default {
 
 <style>
 
+#addProject .el-form-item__label {
+  color:rgba(141, 145, 165, 1) !important; /* 修改为你想要的颜色 */
+}
+
+
 #peopleEditP input.el-input__inner {
     width: 135px !important;
 }
