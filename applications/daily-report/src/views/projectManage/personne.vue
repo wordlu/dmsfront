@@ -248,6 +248,15 @@ export default {
 
     this.getList()
   },
+  mounted(){
+    // 获取带有 "el-card" 类的元素
+  var cardElement = document.querySelector('.el-card');
+
+    // 移除 "is-always-shadow" 类
+    if (cardElement) {
+      cardElement.classList.remove('is-always-shadow');
+    }
+  },
   methods:{
     btnFrontend(btn){
       return !this.frontend.includes(btn)
@@ -587,6 +596,7 @@ export default {
   height: 100%;
   font-size: 14px;
   display: flex;
+  background-color: #fff;
   .title{
     font-family: Poppins;
           font-style: normal;
@@ -600,6 +610,7 @@ export default {
   .el-card{
     width: 100%;
     height: calc(100vh - 85px);
+    border: none;
     .el-card__body{
       height: 100%;
       display: flex;

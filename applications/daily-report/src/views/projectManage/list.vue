@@ -411,6 +411,15 @@ export default {
           // this.getList()
       })
   },
+  mounted(){
+    // 获取带有 "el-card" 类的元素
+  var cardElement = document.querySelector('.el-card');
+
+    // 移除 "is-always-shadow" 类
+    if (cardElement) {
+      cardElement.classList.remove('is-always-shadow');
+    }
+  },
   methods:{
     getUserNames(str) {
       if (!str) return;
@@ -720,6 +729,7 @@ export default {
   width: 100%;
   height: 100%;
   font-size: 14px;
+  background-color: #fff;
   .title{
     font-family: Poppins;
           font-style: normal;
@@ -734,7 +744,13 @@ export default {
   .el-card{
     width: 100%;
     height: calc(100vh - 105px);
+    border: none;
+
+    .el-card__header{
+      border: none;
+    }
     .el-card__body{
+      border: none;
       height: 100%;
       display: flex;
       overflow: auto;
@@ -749,6 +765,8 @@ export default {
         border-radius: 12px;
         background: #F9F9FB;
         padding: 12px;
+        position: relative;
+        top: -20px;
         // .from-item{
         //   display: inline-block;
         //   margin-right: 15px;
