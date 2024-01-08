@@ -95,7 +95,7 @@
             min-width="180">
             <template slot-scope="scope">
             <div class="projectkey">
-              <el-tag v-if="scope.row.name" style="margin-bottom: 2px;" type="info">{{ scope.row.name }}</el-tag>
+              <el-tag v-if="scope.row.name" style="margin-bottom: 2px;" type="info"><span style="color: rgb(89, 92, 94);">{{ scope.row.name }}</span></el-tag>
               <span v-else></span>
             </div>
           </template>
