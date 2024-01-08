@@ -332,6 +332,7 @@ export default {
   },
   data(){
     return{
+      isSubmitFormEdit:false,
       is_workday:0,
       editer:{
         dialogVisible:false
@@ -415,6 +416,7 @@ export default {
     }
   },
   created(){
+    this.isSubmitFormEdit = false
     if (this.$store.getters.func_reviewers_info) {
       sessionStorage.setItem('func_reviewers_info', JSON.stringify(this.$store.getters.func_reviewers_info));
     }
@@ -514,6 +516,7 @@ export default {
       return arr.includes(projectkey)
     },
     submitFormEdit(formName) {
+      this.isSubmitFormEdit = true
       this.$refs[formName].validate((valid) => {
         if (valid) {
           // this.tableData = this.editerData
@@ -536,14 +539,17 @@ export default {
       });
     },
     validateData(formName) {
-      this.$refs[formName].validate((valid) => {
-        if (valid) {
-          // this.editer.dialogVisible  = false
-        } else {
-          console.log('error submit!!');
-          // return false;
-        }
-      });
+      if (this.isSubmitFormEdit == true) {
+        this.$refs[formName].validate((valid) => {
+          if (valid) {
+            // this.editer.dialogVisible  = false
+          } else {
+            console.log('error submit!!');
+            // return false;
+          }
+        });
+      }
+
     },
     getCookie(cookieName) {
       const cookies = document.cookie.split("; ");
