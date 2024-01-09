@@ -285,7 +285,7 @@ export default {
     deletePersonne(row){
       let usrId = row.user
 
-      this.$confirm('确定要在项目中移出'+row.account+'吗？'+(row.realleavedate?'':'无撤离时间，当前时间将作为人员实际撤离时间') , '提示', {
+      this.$confirm('确定要在项目中移出'+row.name+'吗？'+(row.realleavedate?'':'无撤离时间，当前时间将作为人员实际撤离时间') , '提示', {
           confirmButtonText: '确定',
           cancelButtonText: '取消',
           type: 'warning'
