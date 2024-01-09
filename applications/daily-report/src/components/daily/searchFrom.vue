@@ -209,9 +209,18 @@ export default {
       deep: true
     },
     'searchs.projects': function(newValue, oldValue) {
+
+      // this.members = newValue.users
+      // this.members.unshift({ "name": "全部", "cn_name": "全部" })
+
+      const foundObject = this.projects.find(obj => obj.projectkey === newValue);
+      console.log(foundObject,'foundObject');
+      this.members = [...foundObject.users]
+      this.members.unshift({ "name": "全部", "cn_name": "全部" })
+      this.searchs.account = '全部'
+
       // todo  随着项目变更人员
-
-
+      console.log(newValue, oldValue);
 
       // 在这里执行你想要的操作
     }
@@ -277,9 +286,10 @@ export default {
           }
 
 
-          this.members.unshift({ "name": "全部", "cn_name": "全部" }) 
+          // this.members.unshift({ "name": "全部", "cn_name": "全部" })
+          let members = this.members
 
-          this.projects.unshift({projectkey: "全部",projectlead: ""})
+          this.projects.unshift({projectkey: "全部",projectlead: "",'users':members})
 
           //
 
