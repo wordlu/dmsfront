@@ -7,6 +7,7 @@
         :index="item.assignment_name">{{ item.assignment_name }}({{ item.count }})</el-menu-item>
       <el-menu-item :index="chartStepName">{{$t(`stepList['${chartStepName}']`)}}</el-menu-item>
     </el-menu>
+    <el-button class="refresh" type="danger" icon="el-icon-refresh" size="mini" @click.native="getList(activeIndex)" circle></el-button>
     <!-- task -->
     <div v-if="activeIndex !== chartStepName">
       <!-- 筛选 -->
@@ -564,6 +565,13 @@ export default {
         this.getList(this.activeIndex)
       }).catch(err=>{
         this.hasPermissions = false
+
+        const {errors: [{detail}]} = err
+        const str = detail
+        this.$message({
+          type: 'error',
+          message: str
+        });
         console.log(err)
       })
     },
@@ -582,6 +590,13 @@ export default {
     },
     handleSelect(key, keyPath) {
       this.activeIndex = key
+      this.searchForm = {
+        input:'',
+        icons:[],
+        status: [],
+        time: [],
+        operator: [],
+      }
       if (this.activeIndex === this.chartStepName) {
         this.getChartData()
       } else {
@@ -706,6 +721,12 @@ export default {
         this.status_count = res.meta.status_count
         this._user_id = res.meta._user_id
       }).catch(err=>{
+        const {errors: [{detail}]} = err
+        const str = detail
+        this.$message({
+          type: 'error',
+          message: str
+        });
         console.log(err)
       })
     },
@@ -846,6 +867,12 @@ export default {
 <style lang="scss">
 .script_table{
   height: 100%;
+  position: relative;
+  .refresh{
+    position: absolute;
+    top: 22px;
+    right:10px;
+  }
   // padding-top: 15px;
   .el-menu--horizontal>.el-menu-item.is-active{
     color: var(--01-netural-n-700, #2D2F39);

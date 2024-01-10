@@ -95,7 +95,7 @@
       :before-close="handleClose">
       <el-form :model="ruleForm" :rules="rules" size="mini" ref="ruleForm" label-width="100px" class="demo-ruleForm">
         <el-form-item :label="$t(`projectConfig['步骤名称']`)" prop="name">
-          <el-input v-model="ruleForm.name" ></el-input>
+          <el-input v-model.trim="ruleForm.name" @keyup.native="trimLR"></el-input>
         </el-form-item>
         <el-form-item :label="$t(`projectConfig['所属组']`)" prop="resource">
           <el-radio-group v-model="ruleForm.resource">
@@ -154,6 +154,9 @@ export default {
     this.getSteps()
   },
   methods:{
+    trimLR() {
+      this.ruleForm.name = this.ruleForm.name.replace(/\s/g,"")
+    },
     handleClose() {
       this.$refs.ruleForm.resetFields()
       this.dialogVisible = false
@@ -338,6 +341,11 @@ export default {
           type: 'error',
           message: msg
         });
+      }).catch(error=>{
+        this.$message({
+          type: 'error',
+          message: error.errors[0].detail
+        });
       })
     },
     async getFlowId(data, type, subStep) {
@@ -345,7 +353,12 @@ export default {
       const params = {
         'filter[project]': data['res-id']
       }
-      const flowData = await findAllJsonapiData(sourceuri, params)
+      const flowData = await findAllJsonapiData(sourceuri, params).catch(error=>{
+        this.$message({
+          type: 'error',
+          message: error.errors[0].detail
+        });
+      })
       // const flowData = await this.$api['findAll']('flows', {
       //   'filter[project]': data['res-id']
       // })
