@@ -66,7 +66,7 @@ onMounted(() => {
 
 function getIcons(){
   // project: jsCookie.get('projectId'),
-  proxy.$api['findAll']('tags', {  category: '环境,道路,车辆,trip' }).then(res=>{
+  proxy.$api['findAll']('tags', {  category: '行为交互,环境,道路,车辆,trip,项目,批次,自定义场景' }).then(res=>{
     emits('setAllTags', res.data)
     icons_all.value = res.data
     // this.$emit('setAllTags',this.icons_all)
