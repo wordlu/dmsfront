@@ -65,7 +65,13 @@
               </span>
               <template #dropdown>
                 <el-dropdown-menu>
-                  <el-dropdown-item :command="{label:'场景详情',id:scope.row.id}" :icon="MoreFilled">{{$t(`sceneLib['场景详情']`)}}</el-dropdown-item>
+                  <el-dropdown-item :command="{
+                    label:'场景详情',
+                    id:scope.row.id,
+                    dataset:scope.row.dataset,
+                    endtime:scope.row.endtime,
+                    starttime:scope.row.starttime
+                  }" :icon="MoreFilled">{{$t(`sceneLib['场景详情']`)}}</el-dropdown-item>
                   <el-dropdown-item :command="{
                     label:'数据可视化',
                     id:scope.row.id,
@@ -113,7 +119,13 @@ const router = useRouter()
 
 const handleCommand = (command) => {
   if(command.label == '场景详情'){
-    window.history.pushState(null,'',`/project/sceneLibInfo/${command.id}`)
+    // window.history.pushState(null,'',`/project/sceneLibInfo/${command.id}`)
+    router.push({path:`/project/sceneLibInfo/${command.id}`,query:{
+      dataset:command.dataset,
+      app_name:'scene',
+      endtime:command.endtime,
+      starttime:command.starttime
+    }})
   }else if(command.label == '数据可视化'){
     router.push({name:'visualization',params:{
       dataset:command.dataset,

@@ -1,6 +1,6 @@
 <template>
   <div id="sceneContainer">
-    <div class="camera-area">
+    <!-- <div class="camera-area">
       <div  
         class="camera-video-item"
         v-for="(item, index) in get_camera_video()"
@@ -19,11 +19,17 @@
       controls autoplay>
       <source 
         :src="get_od_video()">
-    </video>
+    </video> -->
+
+    <iframe :src="iframeUrl" frameborder="0" style="width: 100%;height: 100%;"></iframe>
+
   </div>
 </template>
 
 <script setup>
+import { useRoute } from 'vue-router'
+// import pointCloud from '@/views/scene/visualization.vue'
+const { query, params } = useRoute()
 
 const props = defineProps({
   sceneInfo: {
@@ -31,6 +37,8 @@ const props = defineProps({
     required: true
   }
 })
+
+const iframeUrl = `/bevfront/visualization?dataset=${query.dataset}&app_name=${query.app_name}&endtime=${query.endtime}&starttime=${query.starttime}&client_name=${window.server.client_name}`
 
 const getTitle = (item) => {
   return item.title ? item.title : item.type
