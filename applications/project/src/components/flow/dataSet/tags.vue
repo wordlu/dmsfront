@@ -1,9 +1,12 @@
 <template>
   <div class="tags">
     <el-tooltip class="item" v-for="(item,index) in icons" :key="index" effect="dark" :content="item.name" placement="top">
-      <span :class="`icon-item ${item.id === selTagId ? 'icon-item-show' : ''}`" :style="{ 'background' : '#F56C6C' }">
+      <span :class="`icon-item ${item.show?'icon-item-show':''}`" :style="{'background':item.color}">
         <span class="icon-item-Clearday" @click="clickTag(item.id)" >
-          <img :src="'/' +item.pattern" alt="" style="width:32px;height:32px">
+          <img v-if="item.sub != 'custom'" :src="'/'+item.pattern" alt="" style="width:32px;height:32px">
+          <span class="icon-item-Clearday-custom" v-if="item.sub == 'custom'">
+            {{ item.name }}
+          </span>
         </span>
         <div class="clearTag" v-if="item.id === selTagId" @click="clearTag(item.id)">
           <svg-icon icon-class="dataSetListClear" class="dataSetListClear" style="width:16px;height:16px"/>
@@ -63,6 +66,18 @@ function clearTag(id) {
       height: 32px;
       display: flex;
       align-items: center;
+      &-custom {
+        min-width: 32px;
+        height: 100%;
+        display: flex;
+        padding-left: 3px;
+        padding-right: 3px;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        font-weight: 500;
+        color: #fff;
+      }
     }
     .clearTag{
       width: 24px;

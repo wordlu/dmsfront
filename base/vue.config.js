@@ -80,7 +80,7 @@ module.exports = {
         //zhulu.dms
         // target: "http://zhulu.dms.liangdao.ai.10.86.14.200.nip.io",
 
-        target: "http://bosch-label-project1214.dms.10.86.14.200.nip.io/",
+        target: "http://scene.dms.10.86.14.200.nip.io/",
         changeOrigin: true,
         ws: true,
         pathRewrite:{
@@ -88,15 +88,15 @@ module.exports = {
         }
       },
       '/langs': {
-        target: "http://bosch-label-project1214.dms.10.86.14.200.nip.io/",
+        target: "http://scene.dms.10.86.14.200.nip.io/",
         changeOrigin: true,
         ws: true,
         pathRewrite:{
           '^/langs':'/langs'
         }
       },
-      '/icon': {
-        target: 'http://cx.dms.ld-jf.10.86.14.200.nip.io',
+      '/icon': {
+        target: 'http://scene.dms.10.86.14.200.nip.io',
         // target: 'http://ca.dms.ld.10.86.14.200.sslip.io',
         changeOrigin: true,
         ws: true,

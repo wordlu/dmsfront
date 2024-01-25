@@ -201,7 +201,7 @@ function reFilter() {
       flex-wrap: wrap;
       padding: 16px 0px 12px;
       .icon-item{
-        width: 32px;
+        min-width: 32px;
         height: 32px;
         border-radius: 8px;
         margin-left: 12px;
@@ -211,6 +211,18 @@ function reFilter() {
         align-items: center;
         cursor:pointer;
         margin-bottom: 12px;
+        &-Clearday-custom{
+          min-width: 32px;
+          height: 100%;
+          display: flex;
+          padding-left: 3px;
+          padding-right: 3px;
+          align-items: center;
+          justify-content: center;
+          font-size: 12px;
+          font-weight: 500;
+          color: #ffffff;
+        }
       }
     }
   }
