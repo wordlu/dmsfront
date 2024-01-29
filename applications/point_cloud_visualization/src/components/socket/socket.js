@@ -42,9 +42,11 @@ let isData = false;
 // 创建 hub
 export const createHub = async ()=>{
   await Post(`http://dms${parent.window.server.domain}/api/func_pods_hub/`,{
+  // await Post(`http://dms.10.86.14.200.nip.io/api/func_pods_hub/`,{
     service_name: "func-visualization",
     client_name: getQueryString('client_name')
   }).then(res=>{
+    // hub 通道创建成功后才会初始化socket
     if(res.data.data.status == "Succeeded"){
       podUrl.value = res.data.data.pod_url;
       initSocket()
@@ -144,6 +146,8 @@ export const initCamSocket = ()=>{
 
   const cams = dataSet.info.meta_json.cam;
 
+  //生成摄像头数据的结构
+  //cam 摄像头的名称
   for(let cam in cams){
     dataSet.activeCamInfo[cam] = null;
   }
@@ -169,6 +173,7 @@ export const camWsSend = (frame)=>{
         activeCam = evt.data
       }else{
         reader.readAs('ArrayBuffer',evt.data,function(result){
+          // 摄像头数据赋值
           let url = arrayBufferToBase64(result)
           dataSet.activeCamInfo[activeCam] = url
           if(dataSet.activeCam.cam == activeCam){
@@ -228,14 +233,22 @@ export const allWsSend = (frame,play)=>{
     allWs.send(JSON.stringify(options));
 
     allWs.onmessage = async function(evt) {
+      console.log("env.data",evt.data)
+      // 根据后端返回数据格式区分 数据类型
       if(typeof evt.data == 'string'){
         splitInfo = JSON.parse(evt.data);
+        /**
+         * od 真知数据
+         * kpi 包含ref&dut ref是待测数据 dut是真值数据
+         */
         dataSet.odInfo = splitInfo.od?splitInfo.od:[];
         dataSet.kpiInfo = splitInfo.kpi?splitInfo.kpi:[];
       }else{
         reader.readAs('ArrayBuffer',evt.data,function(result){
           for(let key in splitInfo){
+            // activeCamInfo 当前帧的摄像头数据
             if(dataSet.activeCamInfo.hasOwnProperty(key)){
+              // 摄像头数据生成 base64的url
               let url = arrayBufferToBase64(result.slice(splitInfo[key][0],splitInfo[key][1]))
               dataSet.activeCamInfo[key] = url
               if(dataSet.activeCam.cam == key){
@@ -248,6 +261,7 @@ export const allWsSend = (frame,play)=>{
           }
         });
 
+        // 生成车辆的框
         odAllGroup = renderODBox(dataSet.odInfo,odAllGroup,dataSet.activefame-1);
         if(odAllGroup.list.length > 0){
           for(let i=0;i<odAllGroup.list.length;i++){
