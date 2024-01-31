@@ -34,7 +34,8 @@ const enums = {
 export function createNode(nodeType,nodeName,id,position,data,api){
   return new Promise(async (resolve,rejecet)=>{
     node = {
-      taskname:data.title,
+      taskname:data.name,
+      title: data.title,
       category:enums[nodeType],
       sourcePosition:nodeType == 'input'?'position_right':null,
       targetPosition:nodeType == 'output'?'position_left':null,
@@ -51,7 +52,7 @@ export function createNode(nodeType,nodeName,id,position,data,api){
     api['addItem']('nodes',node).then(res=>{
       // 获取node id
       node.id = res._jv.id;
-      node.title = node.taskname?node.taskname:node.category;
+      // node.title = node.taskname?node.taskname:node.category;
       node.index = id;
       node.script = res.script;
       node.point = res.point;

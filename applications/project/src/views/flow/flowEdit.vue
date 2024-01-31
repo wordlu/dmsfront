@@ -38,7 +38,8 @@ async function onDrop(event) {
     data:nodeInfo,
     script:nodeInfo.script,
     point:nodeInfo.point,
-    name:data.title
+    title:data.title,
+    name:nodeInfo.name ? nodeInfo.name : nodeInfo.taskname
   }
 
   addNodes([newNode])
