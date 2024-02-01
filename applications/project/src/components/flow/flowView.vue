@@ -76,6 +76,11 @@ const props = defineProps({
 })
 
 let faileds = []
+const inputNodes = ref([])
+
+defineExpose({
+  inputNodes
+})
 
 watch(()=>props.isRuning,(newValue)=>{
   if(!newValue){
@@ -106,6 +111,7 @@ function getFlowAdapter(){
     customization:1
   }).then(res=>{
     data = res.data.node_adapter
+    inputNodes.value = data.filter(it => it.type == 'input')
     nodes_info.value = res.data.nodes_info;
     for(let i=0;i<data.length;i++){
       if(data[i].type == 'task'){

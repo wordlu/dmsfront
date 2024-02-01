@@ -1,6 +1,6 @@
 <template>
   <div id="flow">
-    <flowView :execution="execution" :isStop="isStop" :isRuning="isRuning" :pollingNum="pollingNum" @setClickNode="getClickNode" :clickNodeId="clickNodeId" :clickDataSetName="clickDataSetName"/>
+    <flowView ref="flowViewRef" :execution="execution" :isStop="isStop" :isRuning="isRuning" :pollingNum="pollingNum" @setClickNode="getClickNode" :clickNodeId="clickNodeId" :clickDataSetName="clickDataSetName"/>
     <params :execParams="execParams" :isRuning="isRuning" @run="updateParams" @stop="stopRuning" :switchClick="switchClick"/>
     <dataSet v-if="showDataSet" @handler="setDataSet" />
   </div>
@@ -83,6 +83,13 @@ export default {
       const input_node_datasets_array = this.nodeDatasetArray.map(it => {
         return {'node': it.clickNodeId, 'dataset': it.clickDataSetId}
       })
+      // 所有input节点都要选择数据集才能运行
+      const inputNodes = this.$refs.flowViewRef.inputNodes
+      if (inputNodes && input_node_datasets_array.length < inputNodes.length) {
+        ElMessageBox.alert(i18n.global.t(`flow['未指定数据集']`),i18n.global.t(`common['操作提示']`), { confirmButtonText: 'OK' })
+        this.switchClick = true
+        return;
+      }
       if(this.clickDataSetId){
         const postData = {
           flow: this.flowId,
