@@ -25,9 +25,9 @@
         prop="tag"
         :label="$t(`kpi['真值数据集']`)">
         <template #default="scope">
-          <span>{{ scope.row.dut_datasetname }}</span>
+          <span>{{ scope.row.ref_datasetname }}</span>
           <div class="tags-area">
-            <tagsNew :icons="filterTagsArray(scope.row.dut_datasettags)" :hasClear="false" :arrangeNumber="6"/>
+            <tagsNew :icons="filterTagsArray(scope.row.ref_datasettags)" :hasClear="false" :arrangeNumber="6"/>
           </div>
         </template>
       </el-table-column>
@@ -35,9 +35,9 @@
         prop="tag"
         :label="$t(`kpi['待测数据集']`)">
         <template #default="scope">
-          <span>{{ scope.row.ref_datasetname }}</span>
+          <span>{{ scope.row.dut_datasetname }}</span>
           <div class="tags-area">
-            <tagsNew :icons="filterTagsArray(scope.row.ref_datasettags)" :hasClear="false" :arrangeNumber="6"/>
+            <tagsNew :icons="filterTagsArray(scope.row.dut_datasettags)" :hasClear="false" :arrangeNumber="6"/>
           </div>
         </template>
       </el-table-column>

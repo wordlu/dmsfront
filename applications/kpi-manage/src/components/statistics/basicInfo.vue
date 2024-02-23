@@ -9,13 +9,13 @@
       </div>
       <div class="truth-dataset basic-info-item border-left">
         <div class="title">{{ $t(`kpi['真值数据集']`) }}</div>
-        <div class="name">{{ sceneInfo.dut_datasetname }}</div>
-        <tagsNew :icons="filterTagsArray(sceneInfo.dut_datasettags)" :hasClear="false" :arrangeNumber="8" />
+        <div class="name">{{ sceneInfo.ref_datasetname }}</div>
+        <tagsNew :icons="filterTagsArray(sceneInfo.ref_datasettags)" :hasClear="false" :arrangeNumber="8" />
       </div>
       <div class="test-dataset basic-info-item border-left">
         <div class="title">{{ $t(`kpi['待测数据集']`) }}</div>
-        <div class="name">{{ sceneInfo.ref_datasetname }}</div>
-        <tagsNew :icons="filterTagsArray(sceneInfo.ref_datasettags)" :hasClear="false" :arrangeNumber="8" />
+        <div class="name">{{ sceneInfo.dut_datasetname }}</div>
+        <tagsNew :icons="filterTagsArray(sceneInfo.dut_datasettags)" :hasClear="false" :arrangeNumber="8" />
       </div>
     </div>
 </template>
