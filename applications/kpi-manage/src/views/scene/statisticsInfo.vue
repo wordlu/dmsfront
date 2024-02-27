@@ -39,7 +39,7 @@
           </template>
           <errorScenarioVue :runid="runid" ref="errorScenario"/>
         </el-tab-pane>
-        <el-tab-pane name="kpiScenario">
+        <!-- <el-tab-pane name="kpiScenario">
           <template #label>
             <span class="custom-tabs-label">
               <img src="/icon/default/kpi/帧数分布.svg" alt="" class="tab-icon">
@@ -47,8 +47,7 @@
             </span>
           </template>
           <visualizationVue :runid="runid" :sceneInfo="sceneInfo" ref="visualization"/>
-          <!-- <errorScenarioVue :runid="runid" ref="errorScenario"/> -->
-        </el-tab-pane>
+        </el-tab-pane> -->
         <!-- <el-tab-pane label="帧数分布图" name="frameDistribute">
           <template #label>
             <span class="custom-tabs-label">
