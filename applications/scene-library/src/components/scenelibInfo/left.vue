@@ -63,12 +63,12 @@
         </div>
       </div>
       <div class="btns">
-        <el-popover :visible="visible" placement="top" :width="224">
+        <!-- <el-popover :visible="visible" placement="top" :width="224">
           <div class="btns-popover">
             <div class="popover-export-btn" @click="Openx_click">
               <div>Openx</div>
               <svg-icon v-if="isExportOpenxIng" icon-class="loading_1" class="loading_1" style="width: 18px; height: 18px;margin-right:4px"/>
-              <el-icon v-else style="width: 24px; height: 24px;"><Download /></el-icon>
+              <el-icon v-else style="width: 24px; height: 24px;" ><Download /></el-icon>
             </div>
             <div class="popover-export-btn" @click="ExportScene_click">
               <div>{{$t(`sceneLib['场景数据']`)}}</div>
@@ -80,7 +80,8 @@
           <template #reference>
             <el-button @click="visible = !visible">{{$t(`sceneLib['导出']`)}}<el-icon style="width: 24px; height: 24px;"><Download /></el-icon></el-button>
           </template>
-        </el-popover>
+        </el-popover> -->
+        <el-button class="exp-btn" disabled>{{$t(`sceneLib['导出']`)}}<el-icon style="width: 24px; height: 24px;"><Download /></el-icon></el-button>
       </div>
       
 
@@ -300,15 +301,14 @@ function clearTime(){
 .btns-popover {
   display: flex;
   flex-direction: column;
-  
-  .popover-export-btn {
-    height: 48px;
-    display: flex;
-    align-items: center;
-    cursor: pointer;
-    justify-content: space-between;
-    color: #FF7900;
-  }
+}
+.popover-export-btn {
+  height: 48px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  justify-content: space-between;
+  color: #FF7900;
 }
 #scenelibInfo-left{
   width: 280px;
@@ -371,6 +371,14 @@ function clearTime(){
         margin-top: 20px;
         width: 258px;
         height: 40px;
+        background: #FFF1E5;
+        color: #FF7900;
+        border: none;
+      }
+      .exp-btn {
+        margin: 20px 0;
+        width: 258px;
+        /* height: 40px; */
         background: #FFF1E5;
         color: #FF7900;
         border: none;
