@@ -126,14 +126,14 @@ const next=()=>{
   <div id="videoBar">
     <div class="control">
       <div class="control-prev control-item" @click="prev" style="margin-right: 10px;">
-        <img src="../../../assets/prev.svg" alt="" style="margin-right: 3px;">
+        <img src="../../../assets/prev.svg" alt="" style="margin-right: 3px;" />
       </div>
       <div class="control-stop" @click="start">
-        <img src="../../../assets/pause.svg" alt="" v-if="isStart">
-        <img src="../../../assets/stop.svg" alt="" class="marginLeft3" v-else>
+        <img src="../../../assets/pause.svg" alt="" v-if="isStart" />
+        <img src="../../../assets/stop.svg" alt="" class="marginLeft3" v-else />
       </div>
       <div class="control-next control-item" @click="next" style="margin-left: 10px;">
-        <img src="../../../assets/next.svg" alt="" style="margin-left: 3px;">
+        <img src="../../../assets/next.svg" alt="" style="margin-left: 3px;" />
       </div>
     </div>
     <div class="Progress">
