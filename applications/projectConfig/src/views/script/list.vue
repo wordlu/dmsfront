@@ -28,7 +28,8 @@
                     >
                     <template slot="title">
                       <span class="name">
-                        <svg-icon icon-class="Arrow_drop_top" class="Arrow_drop_top" style="margin-right: 8px;"/>
+                        <svg-icon icon-class="Arrow_drop_top" v-show="!activeNames.includes(it.id)" class="Arrow_drop_top" style="margin-right: 8px;"/>
+                        <svg-icon icon-class="Arrow_drop_down" v-show="activeNames.includes(it.id)" class="Arrow_drop_down" style="margin-right: 8px;"/>
                         {{it.name}}
                       </span>
                       <svg-icon icon-class="remove_svg" class="remove_svg" @click.stop="delHierarchies(it, item)"/>
@@ -130,7 +131,7 @@ export default {
   data(){
     return{
       groupList:[],
-      activeNames:  ['1'],
+      activeNames:  [],
       steplist: [],
       users:[],
       currentTag: {},
