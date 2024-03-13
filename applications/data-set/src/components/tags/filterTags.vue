@@ -120,7 +120,7 @@ export default {
     },
     getIcons(){
       //project:this.$route.params.id, 
-      this.$api['findAll']('tags',{category: this.categoryStr, name: this.iconName}).then(res=>{
+      this.$api['findAll']('tags',{"sort": "-priority", "category": this.categoryStr, "name": this.iconName}).then(res=>{
         this.icons_all = res.data
         this.$emit('setAllTags',this.icons_all)
         this.setIconsAllStatus()

@@ -107,7 +107,7 @@ export default {
     },
     getIcons(){
       //project:this.$route.params.id,
-      this.$api['findAll']('tags',{ category: this.ruleForm.category, name: this.ruleForm.category}).then(res=>{
+      this.$api['findAll']('tags',{ "sort": "-priority", category: this.ruleForm.category, name: this.ruleForm.category}).then(res=>{
         this.ruleForm.pattern = res.data[0].pattern
         this.ruleForm.color = res.data[0].color
         this.tripIcons = res.data
