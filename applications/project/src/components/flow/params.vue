@@ -22,7 +22,7 @@
                 :value="item_selete.value"></el-option>
             </el-select>
             <!-- 傻叉需求画图 -->
-            <div v-else-if="val.name+p_val.key==='roi_synchronizationpos'">
+            <!-- <div v-else-if="val.name+p_val.key==='roi_synchronizationpos'">
               <el-input
                 placeholder="请输入坐标点,例如[[10, 10],[20, 10],[20, 20]]"
                 class="params-item-key-val" 
@@ -31,7 +31,7 @@
               <div class="roi_synchronizationpoint_list">
                 <canvas ref="canvas" :width="canvasWidth" :height="canvasHeight"></canvas>
               </div>
-            </div>
+            </div> -->
             <!-- 原始input -->
             <el-input v-else class="params-item-key-val" v-model="p_val.value" />
           </div>
