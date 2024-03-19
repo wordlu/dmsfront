@@ -89,7 +89,7 @@ export default {
   },
   mounted(){
     // 数据可视化页面因为设置了domain导致跨域问题，暂时先注释掉这一行
-    // document.domain = window.server.domain.substr(1)
+    document.domain = window.server.domain.substr(1)
   },
   methods:{
     openEditDataDom(row){
