@@ -9,7 +9,7 @@
       :before-close="handleClose">
       <span>
         
-        <!-- <div class="tabs">
+        <div class="tabs">
           <div 
             v-for="(item,index) in tabs" 
             :key="index" 
@@ -17,7 +17,7 @@
             @click="setTab(item)">
             {{item.label}}
           </div>
-        </div> -->
+        </div>
 
         <el-form :model="ruleForm" :rules="rules" ref="ruleForm" size="mini" label-width="100px" class="demo-ruleForm">
           <el-form-item label="数据集名称" prop="name">
@@ -285,7 +285,7 @@ export default {
   },
   created(){
     this.getConnectorConfig()
-    // this.getdataassts()
+    this.getdataassts()
   },
   methods:{
     changeDataasst(data){

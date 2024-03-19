@@ -88,7 +88,7 @@ export default {
     }
   },
   mounted(){
-    document.domain = window.server.domain.substr(1)
+    // document.domain = window.server.domain.substr(1)
   },
   methods:{
     openEditDataDom(row){
