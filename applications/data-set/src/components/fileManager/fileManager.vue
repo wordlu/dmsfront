@@ -141,7 +141,7 @@ export default {
           this.noMore = false
           this.next_token = res.data.next_token
         }
-
+        this.fileList = []
         for(let i=0;i<res.data.children.length;i++){
           this.fileList.push(res.data.children[i])
         }
