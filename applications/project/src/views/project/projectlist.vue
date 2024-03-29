@@ -18,7 +18,7 @@
           <div class="left">
             <svg-icon icon-class="projectList" class="projectListSvg"/>
             <span class="list-header-title">{{ $t(`projectList['项目列表']`) }}</span>
-            <span>1111122222</span>
+            <!-- <span>1111122222</span> -->
           </div>
           <!-- 操作按钮 -->
           <div class="right">
