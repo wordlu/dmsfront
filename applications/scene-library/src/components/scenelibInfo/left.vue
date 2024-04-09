@@ -63,25 +63,54 @@
         </div>
       </div>
       <div class="btns">
-        <!-- <el-popover :visible="visible" placement="top" :width="224">
+        <el-popover :visible="envvisible" placement="top" :width="224">
           <div class="btns-popover">
-            <div class="popover-export-btn" @click="Openx_click">
-              <div>Openx</div>
+            <div class="popover-export-btn" @click="env_click('esmini-app_mac_catalina')">
+              <div>mac</div>
               <svg-icon v-if="isExportOpenxIng" icon-class="loading_1" class="loading_1" style="width: 18px; height: 18px;margin-right:4px"/>
               <el-icon v-else style="width: 24px; height: 24px;" ><Download /></el-icon>
             </div>
+            <div class="popover-export-btn" @click="env_click('esmini-app_ubuntu')">
+              <div>ubuntu</div>
+              <svg-icon v-if="isExportOpenxIng" icon-class="loading_1" class="loading_1" style="width: 18px; height: 18px;margin-right:4px"/>
+              <el-icon v-else style="width: 24px; height: 24px;" ><Download /></el-icon>
+            </div>
+            <div class="popover-export-btn" @click="env_click('esmini-app_win')">
+              <div>windows</div>
+              <svg-icon v-if="isExportOpenxIng" icon-class="loading_1" class="loading_1" style="width: 18px; height: 18px;margin-right:4px"/>
+              <el-icon v-else style="width: 24px; height: 24px;" ><Download /></el-icon>
+            </div>
+          </div>
+          
+          <template #reference>
+            <el-button @click="envvisible = !envvisible">导出环境<el-icon style="width: 24px; height: 24px;"><Download /></el-icon></el-button>
+          </template>
+        </el-popover>
+
+
+        <el-popover :visible="visible" placement="top" :width="224">
+          <div class="btns-popover">
             <div class="popover-export-btn" @click="ExportScene_click">
               <div>{{$t(`sceneLib['场景数据']`)}}</div>
               <svg-icon v-if="exportStatus=='running'" icon-class="loading_1" class="loading_1" style="width: 18px; height: 18px;margin-right:4px"/>
               <el-icon v-else style="width: 24px; height: 24px;"><Download /></el-icon>
             </div>
+            <div class="popover-export-btn" @click="Openx_click">
+              <div>Openx</div>
+              <svg-icon v-if="isExportOpenxIng" icon-class="loading_1" class="loading_1" style="width: 18px; height: 18px;margin-right:4px"/>
+              <el-icon v-else style="width: 24px; height: 24px;" ><Download /></el-icon>
+            </div>
+            <!-- <div class="popover-export-btn" @click="env_click">
+              <div>环境导出</div>
+              <svg-icon v-if="isExportOpenxIng" icon-class="loading_1" class="loading_1" style="width: 18px; height: 18px;margin-right:4px"/>
+              <el-icon v-else style="width: 24px; height: 24px;" ><Download /></el-icon>
+            </div> -->
           </div>
           
           <template #reference>
             <el-button @click="visible = !visible">{{$t(`sceneLib['导出']`)}}<el-icon style="width: 24px; height: 24px;"><Download /></el-icon></el-button>
           </template>
-        </el-popover> -->
-        <el-button class="exp-btn" disabled>{{$t(`sceneLib['导出']`)}}<el-icon style="width: 24px; height: 24px;"><Download /></el-icon></el-button>
+        </el-popover>
       </div>
       
 
@@ -93,15 +122,21 @@
   </div>
 </template>
 <script setup>
-import { ref, } from 'vue'
+import { ref, getCurrentInstance } from 'vue'
 import tagsVue from '../tags/tagsNew.vue'
 import d3MosaicChart from "@/components/d3MosaicChart/index.vue"
 import { Download,  } from '@element-plus/icons-vue'
 import { contactMessageBox } from "@/utils/messageBox"
 import { func_get_scenes_export, func_create_scenes_export, func_get_scenes_openx_export } from '@/api/scene'
+import { findItem } from '@/api/jsonApi'
+import axios from "axios"
+import jsCookie from 'js-cookie'
+
+const { proxy } = getCurrentInstance()
 
 const dialogTableVisible = ref(false)
 const visible = ref(false)
+const envvisible = ref(false)
 const sceneTimeLineWidth = ref(0)
 const sceneTimeLineLeftWidth = ref(0)
 
@@ -171,7 +206,11 @@ const Openx_click = () => {
   }).catch(err=>{
     console.log(err)
   })
-  
+}
+
+const env_click = (filename) => {
+  let url = `${window.location.protocol}//${window.location.host}/oss/esmini/${filename}.zip`
+  downLoadFile(url)
 }
 
 // const Openscenario_click = () => {
@@ -179,7 +218,7 @@ const Openx_click = () => {
 // }
 
 
-const ExportScene_click = () => {
+const ExportScene_click = () => {  
   if(exportStatus.value != 'running'){
     func_scene_export()
   }
@@ -241,26 +280,49 @@ function opentimeLineModalBox() {
 
 function func_scene_export() {
   let params = {scene: props.sceneInfo.id}
-  func_get_scenes_export(params).then(res=>{
-    console.log("func_get_scenes_export", res)
-    exportStatus.value = res.data.status
-    if (res.data.status == "running"){
+  proxy.$api['findItem']('scenes', props.sceneInfo.id).then(res=>{
+    exportStatus.value = res.attributes.exportstatus
+    if (exportStatus.value == "running"){
       getListRefresh()
-    } else if (res.data.status == "success"){
-      downLoadFile(res.data.exportpath)
-    } else if(res.data.status == "failed"){
-      console.log("EEEEEEEE")
+    } else if (exportStatus.value == "success"){
+      downLoadFile(res.attributes.exportpath)
+    } else if(exportStatus.value == "failed"){
+      // TODO: 第一次是failed，去调broker-shell
+      console.log("status:failed")
     } else{
-      func_create_scenes_export(params)
+      // 没有状态的逻辑
+      // func_create_scenes_export(params)
+      brokerShell(params)
       exportStatus.value = "running"
       getListRefresh()
     }
-  }).catch(err=>{
-    console.log(err)
   })
 }
 
+function brokerShell(params) {
+  const headers = {
+      "Content-Type": "application/json",
+      "Accept": "application/json",
+      "Authorization": jsCookie.get('Token'),
+      'Ce-Id': params.scene, 
+      'Ce-Specversion': '0.3', 
+      'Ce-Type': `${window.server.client_name}.event-handle-scenes-split`, 
+      'Ce-Source': window.server.client_name, 
+      'Content-Type': ' application/json'
+    }
+    const data = {"scene_id": params.scene}
+  axios.post('http://kafka-broker-ingress.knative-eventing.10.86.14.200.nip.io/shell/broker-shell', data, {
+      headers: headers
+    }).then((res) => {
+      console.log('broker-shell', res)
+    }).catch(err => {
+      const { response: { data: { errorMessage } } } = err
+    })
+}
+
+
 function downLoadFile (url){
+  console.log('downLoadFile', url)
   window.open(url)
 }
 
@@ -268,20 +330,19 @@ function getListRefresh() {
   //延时刷新
   window.setTimeoutID =  setTimeout(() => {
     let params = {scene: props.sceneInfo.id}
-    func_get_scenes_export(params).then(res => {
-      exportStatus.value = res.data.status
-      if (res.data.status === "running") {
-        console.log("this is running")
+    proxy.$api['findItem']('scenes', props.sceneInfo.id).then(res=>{
+    // func_get_scenes_export(params).then(res => {
+      exportStatus.value = res.attributes.exportstatus
+      if (exportStatus.value === "running") {
         getListRefresh()
-      } else if (res.data.status === "success") {
-        downLoadFile(res.data.exportpath)
+      } else if (exportStatus.value === "success") {
+        downLoadFile(res.attributes.exportpath)
         // 更新完毕清除
         clearTime()
       } else {
         clearTime()
       }
     }).catch(err => {
-      // this.$message.error('创建报告失败');
       console.log('创建报告失败')
     })
   }, 10000);
@@ -363,7 +424,7 @@ function clearTime(){
 
     .btns {
       width: 276px;
-      height: 80px;
+      height: 180px;
       background: #fff;
       position: absolute;
       bottom: 0px;
@@ -374,6 +435,7 @@ function clearTime(){
         background: #FFF1E5;
         color: #FF7900;
         border: none;
+        margin-left: 0;
       }
       .exp-btn {
         margin: 20px 0;
