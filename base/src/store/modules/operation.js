@@ -133,7 +133,7 @@ const state = {
     },
     {
       name: "sceneLibrary",
-      entry: "http://localhost:8084/apps/sceneLibrary",
+      entry: "http://localhost:8085/apps/sceneLibrary",
       container: "#Appmicro",
       activeRule: [],
       props:{}
