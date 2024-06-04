@@ -186,6 +186,21 @@ getSceneInfo()
 </script>
 
 <style lang="scss">
+
+.el-button--primary {
+  background-color: #FF7900;
+  border-color: #FF7900;
+}
+
+.el-checkbox__input.is-checked+.el-checkbox__label {
+  color: #ff7900;
+}
+
+.el-checkbox__input.is-checked .el-checkbox__inner {
+  background-color: #ff7900;
+  border-color: #ff7900;
+}
+
 #sceneLibInfo{
   width: 100%;
   height: 100%;

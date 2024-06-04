@@ -12,6 +12,7 @@ import $pyQt from '@/pyQt/main'
 import Layout1 from '@/layout'
 import Layout2 from '@/layouts/layout2'
 import Layout3 from '@/layouts/layout3'
+import Layout5 from '@/layouts/layout5'
 import i18n from '@/lang'
 import Vue from 'vue'
 import { error } from 'jquery';
@@ -231,7 +232,8 @@ const state = {
   Layouts:{
     layout1:Layout1,
     layout2:Layout2,
-    layout3:Layout3
+    layout3:Layout3,
+    layout5: Layout5
   }
 }
 
