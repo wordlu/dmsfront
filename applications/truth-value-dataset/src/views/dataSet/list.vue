@@ -87,11 +87,6 @@ export default {
       activeRow: null
     }
   },
-  // watch: {    
-  //   '$route' (to, from) {   
-  //     this.$router.go(0);
-  //   }
-  // },
   mounted(){
   },
   methods:{

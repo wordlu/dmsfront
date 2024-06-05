@@ -2,7 +2,8 @@ import Vue from 'vue'
 import VueRouter from 'vue-router'
 import layout from '../layout'
 import dataSetList from '../views/dataSet/list'
-import visualization from '../views/dataSet/visualization.vue'
+import stepList from '../views/script/list'
+// import visualization from '../views/dataSet/visualization.vue'
 Vue.use(VueRouter)
 
 const routes = [
@@ -15,9 +16,14 @@ const routes = [
         name: 'dataSetList',
         component: dataSetList
       },{
-        path: 'dataSet/visualization/:dataset/:app_name',
-        name: 'visualization',
-        component: visualization
+        path: 'task/:id',
+        name: 'stepList',
+        component: stepList
+      },
+      {
+        path: 'kpi/:id',
+        name: 'stepList',
+        component: stepList
       }
     ]
   },

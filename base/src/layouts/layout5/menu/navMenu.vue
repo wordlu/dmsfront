@@ -138,12 +138,12 @@ export default {
           policy: "menuvehicles",
           menuItem: [
             {
-              index: '/vehicles/lists',
+              index: '/truthValueDataset/task/OBU',
               title: '车端',
               policy: "pagevehicleslists",
             },
             {
-              index: '/vehicles/lists',
+              index: '/truthValueDataset/task/RSU',
               title: '场端',
               policy: "pagevehicleslists",
             }
@@ -156,17 +156,17 @@ export default {
           policy: "menuoperation",
           menuItem: [
             {
-              index: '/operation/lines',
+              index: '/truthValueDataset/kpi/OBU',
               title: '车端',
               policy: "pageoperationlines",
             },
             {
-              index: '/operation/dispatchs',
+              index: '/truthValueDataset/kpi/RSU',
               title: '场端',
               policy: "pageoperationdispatchs",
             },
             {
-              index: '/operation/tasks',
+              index: '/truthValueDataset/kpi/DUT',
               title: '场真车DUT',
               policy: "pageoperationtasks",
             }
