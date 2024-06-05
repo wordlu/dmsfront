@@ -1,6 +1,6 @@
 <template>
   <div id="truthValueDataset">
-    <router-view/>
+    <router-view :key="key"/>
   </div>
 </template>
 
@@ -10,6 +10,11 @@ export default {
     let params = this.getQueryVariable()
     if(params.lang){
       this.$i18n.locale = params.lang
+    }
+  },
+  computed: {
+    key() {
+      return this.$route.name?this.$route.name+ +new Date():this.$route+ +new Date()
     }
   },
   methods:{

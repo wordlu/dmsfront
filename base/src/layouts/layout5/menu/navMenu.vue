@@ -112,22 +112,22 @@ export default {
           index: '1',
           title: '数据集',
           type: 'elSubmenu',
-          policy: "menupersonnel",
+          policy: "menutruthValueDataset",
           menuItem: [
             {
               index: '/truthValueDataset/dataSetList/ORIGIN',
               title: '原始数据',
-              policy: "pagepersonnelusers",
+              policy: "pagedataSetListORIGIN",
             },
             {
               index: '/truthValueDataset/dataSetList/OBU',
               title: '车端',
-              policy: "pagepersonnelroles",
+              policy: "pagedataSetListOBU",
             },
             {
               index: '/truthValueDataset/dataSetList/RSU',
               title: '场端',
-              policy: "pagepersonnelroles",
+              policy: "pagedataSetListRSU",
             }
           ]
         },
