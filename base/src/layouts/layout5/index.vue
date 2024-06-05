@@ -8,17 +8,6 @@
           alt=""
         />
       </div>
-      <!-- <div class="menus">
-        <div
-          class="menu-item"
-          :class="{ active: checkRoutePath($route.path, item.moduleName) }"
-          v-for="item in modules"
-          :key="item.url"
-          @click="clickMenu(item.url)"
-        >
-          {{ $t(`common["${item.moduleName}"]`) }}
-        </div>
-      </div> -->
       <div class="login-nav-right">
         <div
           class="userSet"
@@ -95,29 +84,7 @@ export default {
       direction: "ltr",
       showNavMenu: true,
       pathnameArr: ["dmsshell"],
-      window: window,
-      modules: [
-        // {
-        //   moduleName: "首页",
-        //   url: "/homepage/home",
-        // },
-        {
-          moduleName: "资源管理",
-          url: "/project/projectlist",
-        },
-        {
-          moduleName: "运营监控",
-          url: "/project/projectlist",
-        },
-        {
-          moduleName: "数据服务",
-          url: "/project/projectlist",
-        },
-        {
-          moduleName: "风险预警",
-          url: "/project/projectlist",
-        },
-      ],
+      window: window
     };
   },
   watch: {
@@ -137,7 +104,7 @@ export default {
       this.navMenutype = "Dropdown";
     }
     this.activeRouter = this.$route.path;
-    this.account = JSON.parse(Cookies.get("user")).name;
+    // this.account = JSON.parse(Cookies.get("user")).name;
   },
   methods: {
     clickMenu (url) {

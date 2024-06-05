@@ -221,6 +221,14 @@ const state = {
       activeRule: [],
       props:{}
     },
+    {
+      // 真值系统 数据集
+      name: "truthValueDataset",
+      entry: "http://localhost:8100/apps/truthValueDataset",
+      container: "#Appmicro",
+      activeRule: [],
+      props:{}
+    },
   ],
   localeData_route_zh:{
     route:{}

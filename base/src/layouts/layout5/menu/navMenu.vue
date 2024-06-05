@@ -107,8 +107,7 @@ export default {
     },
     async getAllMenu () {
       // @wodelu: TODO-菜单权限
-      debugger
-      if (window.location.pathname.indexOf("project") > -1) {
+      if (window.location.pathname.indexOf("project") > -1 || window.location.pathname.indexOf("truthValueDataset") > -1) {
         this.subMenu = [{
           index: '1',
           title: '数据集',
@@ -116,17 +115,17 @@ export default {
           policy: "menupersonnel",
           menuItem: [
             {
-              index: '/personnel/users',
+              index: '/truthValueDataset/dataSetList/ORIGIN',
               title: '原始数据',
               policy: "pagepersonnelusers",
             },
             {
-              index: '/personnel/roles',
+              index: '/truthValueDataset/dataSetList/OBU',
               title: '车端',
               policy: "pagepersonnelroles",
             },
             {
-              index: '/personnel/roles',
+              index: '/truthValueDataset/dataSetList/RSU',
               title: '场端',
               policy: "pagepersonnelroles",
             }
@@ -248,7 +247,7 @@ export default {
     font-family: PingFang SC;
     font-size: 14px;
     font-weight: 400;
-    line-height: 22px;
+    // line-height: 22px;
     text-align: left;
   }
 }
