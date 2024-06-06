@@ -1,0 +1,841 @@
+<template>
+  <div class="script_table" ref="chartAreaItem" >
+    <div class="head">
+      <div class="title">
+        <i class="el-icon-s-order"></i>
+        <span>{{ $route.params.id == 'OBU' ? "车端" : "场端" }}({{ total }})</span>
+      </div>
+      <div class="btn-area">
+        <el-button size="mini" icon="el-icon-caret-right" class="create-task" @click="createTask">创建任务</el-button>
+      </div>
+    </div>
+    <!-- 筛选 -->
+    <div class="search">
+      <div class="search-input">
+        <el-input
+          placeholder="搜索数据集名称"
+          prefix-icon="el-icon-search"
+          clearable
+          v-model="searchForm.input">
+        </el-input>
+        <div class="vertical"></div>
+      </div>
+      <!-- 筛选按钮 -->
+      <filterTagsVue
+        v-if="showTags"
+        categoryStr="真值系统"
+        :showFilterContent="showFilterContent" 
+        :oneClearTag="oneClearTag" 
+        :ip="filterTagsVueIP"
+        :icons="searchForm.icons"
+        @setAllTags="setAllTags"
+        @reFilter="reFilter"
+        @setShowFilterContent="setShowFilterContent" />
+      <tagsVue style="height: 32px;margin-top: 4px;" :icons="searchForm.icons" @clearTag="clearTag" :hasClear="true"/>
+    </div>
+    <el-table 
+      ref="multipleTable"
+      :key="subStep"
+      :data="tableData"
+      stripe
+      style="width: 100%;height: calc(100vh - 340px);overflow: auto;">
+      <el-table-column
+        prop="id"
+        label="ID"
+        width="120px">
+        <template slot-scope="scope">
+        {{scope.row.id}}
+        </template>
+      </el-table-column>
+      <el-table-column
+        prop="status"
+        label="状态"
+        width="120px">
+        <template slot-scope="scope">
+        {{scope.row.status}}
+        </template>
+      </el-table-column>
+      <el-table-column label="原始数据集" width="100px">
+        <template slot-scope="scope">
+          {{scope.row.dut_dataset}}
+        </template>
+      </el-table-column>
+      <!-- dut_dataset_tags -->
+      <el-table-column  
+        label="原始tag" align="left" width="300px">
+        <template slot-scope="scope">
+          <tags v-if="iconsall.length > 0" :icons="filterTags(scope.row.dut_dataset_tags)" :hasClear="false"/>
+        </template>
+      </el-table-column>
+      <!-- 任务起始时间 -->
+      <el-table-column 
+        label="任务起始时间" width="330px">
+        <template slot-scope="scope">
+          {{ formatter(scope.row.start_time, "yyyy-MM-dd hh:mm:ss") }} - {{ formatter(scope.row.end_time,"yyyy-MM-dd hh:mm:ss") }}
+        </template>
+      </el-table-column>
+      <el-table-column label="真值数据集" width="100px">
+        <template slot-scope="scope">
+          {{scope.row.gt_dataset}}
+        </template>
+      </el-table-column>
+      <!-- gt_dataset_tags -->
+      <el-table-column  
+        label="真值tag" align="left" width="300px">
+        <template slot-scope="scope">
+          <tags v-if="iconsall.length > 0" :icons="filterTags(scope.row.gt_dataset_tags)" :hasClear="false"/>
+        </template>
+      </el-table-column>
+      <el-table-column
+        prop="description"
+        label="描述">
+        <template slot-scope="scope">
+        {{scope.row.description}}
+        </template>
+      </el-table-column>
+      <el-table-column
+        prop="name"
+        label="操作"
+        width="50">
+        <template slot-scope="scope">
+          <el-dropdown @command="(val) => handleCommand(val, scope.row)">
+            <span class="el-dropdown-link">
+              <i class="el-icon-more"></i>
+            </span>
+            <el-dropdown-menu slot="dropdown">
+              <el-dropdown-item command="数据详情" icon="el-icon-more">{{ $t(`dataSet['数据详情']`) }}</el-dropdown-item>
+              <el-dropdown-item command="成果" icon="el-icon-more">成果</el-dropdown-item>
+              <el-dropdown-item command="创建报告" icon="el-icon-more">创建报告</el-dropdown-item>
+            </el-dropdown-menu>
+          </el-dropdown>
+        </template>
+      </el-table-column>
+    </el-table>
+    <div class="paging">
+      <el-pagination
+        @size-change="handleSizeChange"
+        @current-change="handleCurrentChange"
+        :current-page.sync="currentPage"
+        :page-size="10"
+        layout="prev, pager, next, jumper"
+        :total="total">
+      </el-pagination>
+    </div>
+    <el-dialog v-if="dialogVisible"
+      :title="$t(`common['创建任务']`)"
+      :visible.sync="dialogVisible"
+      width="40%"
+      :before-close="handleClose">
+      <span>
+        <el-form :model="ruleForm" :rules="rules" ref="ruleForm" size="mini" label-width="100px" class="demo-ruleForm">
+          <!-- 新增备注 -->
+          <el-form-item label="描述">
+            <el-input
+              type="textarea"
+              :rows="2"
+              placeholder="请填写描述"
+              v-model="ruleForm.description">
+            </el-input>
+          </el-form-item>
+          <!-- 数据集 -->
+          <el-form-item label="DUT数据集" prop="DUTdataset">
+            <el-collapse accordion v-model="DUTdatasetCollapse">
+              <el-collapse-item name="DUTdataset">
+                <div class="dataset-select">
+                  <el-radio-group v-model="datasetcat" style="margin-bottom: 20px;" disabled>
+                    <el-radio-button label="OBU">车端</el-radio-button>
+                    <el-radio-button label="RSU">场端</el-radio-button>
+                  </el-radio-group>
+
+                  <el-select v-model="ruleForm.dutdatasetValue" placeholder="请选择">
+                    <el-option
+                      v-for="item in dutdatasets"
+                      :key="item.id"
+                      :label="item.name"
+                      :value="item.id">
+                    </el-option>
+                  </el-select>
+                </div>
+              </el-collapse-item>
+            </el-collapse>
+          </el-form-item>
+          <el-form-item label="GT数据集" prop="GTdataset">
+            <el-collapse accordion v-model="GTdatasetCollapse">
+              <el-collapse-item name="GTdataset">
+                <div class="dataset-select">
+                  <el-radio-group v-model="datasetcat" style="margin-bottom: 20px;" disabled>
+                    <el-radio-button label="OBU">车端</el-radio-button>
+                    <el-radio-button label="RSU">场端</el-radio-button>
+                  </el-radio-group>
+
+                  <el-select v-model="ruleForm.gtdatasetValue" placeholder="请选择">
+                    <el-option
+                      v-for="item in gtdatasets"
+                      :key="item.id"
+                      :label="item.name"
+                      :value="item.id">
+                    </el-option>
+                  </el-select>
+                </div>
+              </el-collapse-item>
+            </el-collapse>
+          </el-form-item>
+          <!-- 参数配置 -->
+          <el-form-item label="参数配置" prop="script">
+            <el-collapse accordion v-model="scriptCollapse">
+              <el-collapse-item name="script">
+                <div class="params">
+                  <div class="params-list">
+                    <!-- 参数列表 -->
+                    <div class="params-item" v-for="(val, key, index) in execParams" :key="key">
+                      <!-- 分割线 -->
+                      <p class="split-line" :class="{ 'hide': index === 0 }"></p>
+                      <!--参数下子标题  -->
+                      <p class="params-item-name">{{ val.title }}</p>
+                      <!-- 输入参数区域 -->
+                      <div v-for="(p_val, p_key, p_index) in val.params" :key="p_key" :class="{ 'pt-4': p_index !== 0 }">
+                        <p class="params-item-key">{{ p_val.title }}</p>
+                        <!-- 开关 -->
+                        <el-switch v-if="p_val.controltype == 'switch'" v-model="p_val.value" :active-value="'true'"
+                          :inactive-value="'false'"></el-switch>
+                        <!-- 多选 -->
+                        <el-select v-else-if="p_val.controltype == 'select'" class="params-item-key-val" v-model="p_val.value"
+                          @change="(value) => changeOptions(p_val, p_val.key, value)">
+                          <el-option :key="item_selete.label" v-if="p_val.options" v-for="item_selete in p_val.options" :label="item_selete.label"
+                            :value="item_selete.value"></el-option>
+                        </el-select>
+                        <!-- 原始input -->
+                        <el-input v-else class="params-item-key-val" v-model="p_val.value" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </el-collapse-item>
+            </el-collapse>
+          </el-form-item>
+        </el-form>
+      </span>
+      <span slot="footer" class="dialog-footer">
+        <el-button @click="dialogVisible = false">{{$t(`common['取消']`)}}</el-button>
+        <el-button type="primary" @click="createTaskSubmit">{{$t(`common['确认']`)}}</el-button>
+      </span>
+    </el-dialog>
+  </div>
+</template>
+<script>
+import { 
+  func_label_task_transition, 
+  func_list_label_task, 
+  func_label_task_transition_get, 
+  func_collect_data,
+} from '@/api/stepList'
+import tags from '@/components/tags/tags.vue'
+import jsCookie from 'js-cookie'
+// import insightpage from '@/components/d3BaseChartFilter/insightpage.vue'
+// import reassignTaskVue from './reassignTask.vue'
+import tagsVue from '@/components/tags/tags.vue'
+import filterTagsVue from '@/components/tags/filterTagsVue.vue'
+import { func_gts_task_list, fetchFlowExecute, func_gts_ingress, updateFlowExecute } from '@/api/stepList'
+import { findAll } from '@/api/jsonApi'
+
+export default {
+  components:{
+    tags,
+    // insightpage,
+    // reassignTaskVue,
+    tagsVue,
+    filterTagsVue
+  },
+  props:{
+    search:Object,
+  },
+  data(){
+    return{
+      execParams: [],
+      showTags:false,
+      filterTagsVueIP: '',
+      ingress: [],
+      DUTdatasetCollapse: ['DUTdataset'],
+      GTdatasetCollapse: ['GTdataset'],
+      scriptCollapse: ['script'],
+      gtdatasets: [],
+      dutdatasets: [],
+      datasetcat: '',
+      dialogVisible: false,
+      count: 0,
+      rules: {
+        name: [
+          { required: true, message: '请输入标签名称', trigger: 'blur' }
+        ],
+      },
+      searchForm:{
+        input:'',
+        icons:[],
+        status: [],
+        time: [],
+        operator: [],
+      },
+      ruleForm: {
+        gtdatasetValue: '',
+        dutdatasetValue: '',
+        datasetValue: '',
+        connector: 'label-data-connector',
+        tag_id: '',
+        tagsTrip:[],
+        prefix: '',
+        description:'',
+      },
+      iconsall:[],
+      showFilterContent:false,
+      oneClearTag:{},
+      subSteps: ['车端'],
+      subStep: '',
+      activeIndex: '',
+      runArridList:[],//标记已执行的 id列表
+      tableData:[],
+      currentPage:0,
+      total:0,
+      params:{
+        'offset': 0,
+        'limit': 10,
+      },
+      showDetailsDialog: false,
+      DetailsDialogData: {},
+      DetailsDialogDataHeader: [],
+      DetailsDialogComments: [],
+      DetailsDialogCommentsHeader: [],
+      // tableHead: [],
+      skipSubStep: '',
+      chartStepName: '任务统计',
+      cardArray: {},
+      allData1: {
+        data: [],
+        activeContent: {
+          policyName: 'stack',
+          index: 1,
+          x: 'x',
+          y: 'y',
+          z: 'z'
+        },
+        initHeight: 280,
+        initWidth: 0,
+        initTitle: '按步骤统计任务个数',
+        needTitle: true,
+      },
+      is_owner: false,
+      is_admin: jsCookie.get('roles').includes('manager'),
+      reassignTaskProps:{
+        dialogVisible:false
+      },
+      group_member:[],
+      status_count: [],
+      currentRow: {},
+      _user_id: '',
+      removeWorkoffData: {
+        "remove_workoff": false, 
+        "on_working_time": "09:00",
+        "off_working_time": "18:00"
+      },
+      accuracyData: {},
+      hasPermissions:false //拥有权限  允许获取list
+    }
+  },
+  watch:{
+    search:{
+      handler(newVal){
+        let tags = []
+        newVal.icons.forEach(item => {
+          tags.push(item.id)
+        });
+        if(newVal.input !== '' || newVal.input){
+          this.params.fuzzyMatch = [
+            'title',newVal.input
+          ]
+        }else{
+          delete this.params.fuzzyMatch
+        }
+        this.params.tags = tags.toString()
+        this.getList()
+      },
+      deep: true
+    },
+    searchForm: {
+      handler(newVal){
+        this.getList(this.activeIndex)
+      },
+      deep: true
+    },
+    datasetcat(newV,oldV){
+      this.getDatasetList()
+    }
+  },
+  async mounted(){
+    await this.gtsIngress()
+    // this.getTaskList()
+    this.datasetcat = this.$route.params.id
+  },
+  methods: {
+    handleClose(done) {
+      this.$confirm(this.$t(`common['确认关闭']`)+'？',this.$t(`common['系统提示']`), {
+            confirmButtonText: this.$t(`common['确定']`),
+            cancelButtonText: this.$t(`common['取消']`),
+            type: 'warning'
+        })
+        .then(_ => {
+          done();
+        })
+        .catch(_ => {});
+    },
+    gtsIngress() {
+      func_gts_ingress().then(res => {
+        const data = res.data.map(it => it.attributes)
+        this.ingress = data
+        this.filterTagsVueIP = this.getIp()
+        this.getTaskList()
+        this.showTags = true
+      })
+    },
+    getParams() {
+      const flowId = this.getFlowId()
+      fetchFlowExecute(this.filterTagsVueIP, { flow: flowId, get_parameters: 1 }).then(res=> {
+        this.execParams = res.data
+      })
+    },
+    getIp() {
+      let ip = ''
+      if (this.datasetcat === "OBU") {
+        ip = this.ingress.find(it => it.description === '车端评测').ingress
+      } else if (this.datasetcat === "RSU") {
+        ip = this.ingress.find(it => it.description === '车端评测').ingress
+      }
+      return ip
+    },
+    getFlowId() {
+      let flowid = ''
+      if (this.datasetcat === "OBU") {
+        flowid = this.ingress.find(it => it.description === '车端评测').flow_id
+      } else if (this.datasetcat === "RSU") {
+        flowid = this.ingress.find(it => it.description === '车端评测').flow_id
+      }
+      return flowid
+    },
+    getTagId(type) {
+      let id = ''
+      const name = type === "gtdatasets" ? '车端真值' : '车端待测'
+      if (this.datasetcat === "OBU") {
+        id = this.iconsall.find(it => it.name === name).id
+      } else if (this.datasetcat === "RSU") {
+        id = this.iconsall.find(it => it.name === name).id
+      }
+      return id
+    },
+    getDatasetList(type) {
+      if (!this.showTags) return;
+      const ip = this.filterTagsVueIP
+      const tagid = this.getTagId(type)
+      findAll(`${ip}/api/ca_dms/models/datasets`, {"tags": tagid}).then(res => {
+        const data = res.data.map(it => {
+          const item = it.attributes
+          item.id = it.id
+          return item
+        })
+
+        this[type] = data
+      })
+    },
+    createTask() {
+      this.getDatasetList('gtdatasets')
+      this.getDatasetList('dutdatasets')
+      this.getParams()
+      this.dialogVisible = true
+    },
+    createTaskSubmit() {
+      const input_node_datasets_array =  [
+        {
+            "tag_ids": [
+              this.getTagId('gtdatasets')
+            ],
+            "dataset": this.ruleForm.gtdatasetValue
+        },
+        {
+            "tag_ids": [
+              this.getTagId('dutdatasets')
+            ],
+            "dataset": this.ruleForm.dutdatasetValue
+        }
+      ]
+      const postData = {
+        flow:  this.getFlowId(),
+        owner: jsCookie.get('account'),
+        parameters: this.execParams,
+        input_node_datasets: input_node_datasets_array,
+        description: this.ruleForm.description
+      }
+      console.log(postData)
+      updateFlowExecute(this.filterTagsVueIP, postData).then(res => {
+        this.dialogVisible = false
+        this.getTaskList()
+        this.$message({
+          message: `创建任务成功`,
+          type: 'success'
+        });
+      }).catch(err => {
+        console.log(err)
+        this.$message({
+          message: `创建任务失败`,
+          type: 'error'
+        });
+      })
+    },
+    getTaskList() {
+      func_gts_task_list({ip: this.filterTagsVueIP}).then(res => {
+        this.total = res.meta.count
+        this.tableData = res.data.map(it => {
+          const item = it.attributes
+          item.id = it.id
+          return item
+        })
+      })
+    },
+    setAllTags(tags){
+      this.iconsall = tags
+    },
+    setShowFilterContent(bool){
+      this.showFilterContent = bool
+    },
+    clearTag(item){
+      this.oneClearTag = {}
+      this.oneClearTag = item
+    },
+    reFilter(){
+      this.searchForm.icons = []
+    },
+    formatter(thistime, fmt) {
+      if (!thistime) return '--'
+      const isUTC = thistime.indexOf ? (thistime.indexOf('Z') > -1 ? 'UTC' : '') : ''
+      let $this = new Date(thistime)
+      let o = {
+        'M+': $this[`get${isUTC}Month`]() + 1,
+        'd+': $this[`get${isUTC}Date`](),
+        'h+': $this[`get${isUTC}Hours`](),
+        'm+': $this[`get${isUTC}Minutes`](),
+        's+': $this[`get${isUTC}Seconds`](),
+        'q+': Math.floor(($this[`get${isUTC}Month`]() + 3) / 3),
+        'S': $this[`get${isUTC}Milliseconds`]()
+      }
+      if (/(y+)/.test(fmt)) {
+        fmt = fmt.replace(RegExp.$1, ($this[`get${isUTC}FullYear`]() + '').substr(4 - RegExp.$1.length))
+      }
+      for (var k in o) {
+        if (new RegExp('(' + k + ')').test(fmt)) {
+          fmt = fmt.replace(RegExp.$1, (RegExp.$1.length === 1) ? (o[k]) : (('00' + o[k]).substr(('' + o[k]).length)))
+        }
+      }
+      return fmt
+    },
+    filterTags(tags){
+      if (tags ==undefined) {
+        return []
+      }
+      let tagsArr = []
+      let iconsall = this.iconsall;
+      for(let i=0;i<tags.length;i++){
+        for(let j=0;j<iconsall.length;j++){
+          if(iconsall[j].id == tags[i]){
+            tagsArr.push(iconsall[j])
+          }
+        }
+      }
+      return tagsArr;
+    },
+    handleSizeChange(val) {
+      this.params.limit = val
+      this.getTaskList(this.activeIndex)
+    },
+    handleCurrentChange(val) {
+      this.params.offset = this.params.limit * (val - 1)
+      this.getTaskList(this.activeIndex)
+    },
+    handleCommand(command, row) {
+      const flowId = this.getFlowId()
+      if(command == '数据详情'){
+        this.$router.push(`/project/projectTruthValueFlowHistory/${flowId}`)
+      } else if(command == '成果'){
+        this.$emit('showDetailClick', row);
+      } else if(command == '创建报告'){
+        this.$emit('showDetailClick', row);
+      }
+    }
+  },
+}
+</script>
+<style lang="scss">
+
+.script_table{
+  height: 100%;
+  position: relative;
+
+  .params {
+    display: flex;
+    flex-direction: column;
+    max-height:120px;
+
+    &-content {
+      flex: 1;
+      overflow: hidden;
+    }
+
+    &-title {
+      padding: 0 16px;
+      font-weight: 600;
+      font-size: 24px;
+      line-height: 32px;
+      color: #2D2F39;
+    }
+
+    &-list {
+      height: calc(100% - 40px);
+      overflow: auto;
+      padding: 0 16px;
+    }
+
+    &-item {
+      padding-top: 24px 0;
+
+      &-name {
+        margin-top: 24px;
+        font-weight: 600;
+        font-size: 12px;
+        line-height: 20px;
+        color: #2D2F39;
+      }
+
+      &-key {
+        font-size: 14px;
+        line-height: 22px;
+        color: #5A5E72;
+        margin: 12px 0 4px;
+
+        &-val {
+          box-sizing: border-box;
+          height: 40px;
+          border-radius: 4px;
+          font-size: 14px;
+          color: #C2C5D6;
+        }
+      }
+    }
+
+    .run-btn {
+      margin: 0 16px;
+      border-radius: 8px;
+    }
+  }
+
+  .dataset-select {
+    display: flex;
+
+    .el-radio-button__orig-radio:checked+.el-radio-button__inner {
+      background-color: #ff7900;
+      border-color: #ff7900;
+      box-shadow: -1px 0 0 0 #ff7900;
+    }
+
+    .el-radio-button__orig-radio:disabled+.el-radio-button__inner {
+      color: #2D2F39;
+    }
+
+    .el-radio-button__inner:hover {
+      color: #ff7900;
+    }
+
+    .is-active {
+      .el-radio-button__inner:hover {
+        color: #fff;
+      }
+      .el-radio-button__orig-radio:disabled+.el-radio-button__inner {
+        color: #fff;
+      }
+    }
+
+    .el-select .el-input.is-focus .el-input__inner, .el-select .el-input__inner:focus{
+      border-color: #ff7900;
+    }
+
+    .el-radio-group {
+      margin-right: 30px;
+    }
+  }
+
+  .el-collapse {
+    border-top: none !important;
+  }
+
+  .el-button--primary {
+    color: #FFF;
+    background-color: #ff7900 !important;
+    border-color: #ff7900 !important;
+  }
+  .el-button--default:hover {
+    border-color: #ff7900 !important;
+    background-color: #FFF1E5 !important;
+    color: #ff7900 !important;
+  }
+
+  .el-table__header-wrapper {
+    // display: none;
+    .cell{
+      color: #8D91A5 !important;
+      font-size: 12px;
+    }
+  }
+
+  .head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+
+    .btn-area {
+      display: flex;
+      justify-content: flex-end;
+      padding: 5px 24px;
+
+      .create-task {
+        background: #FF7900;
+        border-color: #FF7900;
+        border-radius: 8px;
+        height: 32px;
+        color: #FFF;
+      }
+    }
+
+    .title {
+      font-size: 16px;
+      font-weight: bold;
+      color: #2D2F39;
+    }
+  }
+
+   // 搜索
+   .search {
+    width: 100%;
+    padding: 12px;
+    margin-top: 20px;
+    background: #F9F9FB;
+    border-radius: 12px;
+    display: flex;
+    .search-input{
+      width: 332px;
+      padding-right: 12px;
+      position: relative;
+      .vertical{
+        width: 2px;
+        height: 28px;
+        background: #E1E3EB;
+        border-radius: 99px;
+        position: absolute;
+        top: 50%;
+        margin-top: -14px;
+        right: -1px;
+      }
+    }
+  }
+
+  
+  .refresh{
+    position: absolute;
+    top: 22px;
+    right:10px;
+  }
+  // padding-top: 15px;
+  .el-menu--horizontal>.el-menu-item.is-active{
+    color: var(--01-netural-n-700, #2D2F39);
+
+    /* General/text-lg/CN-Medium */
+    font-family: PingFang SC;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 500;
+    border-bottom: none!important;
+  }
+  .el-menu--horizontal>.el-menu-item.is-active::after {
+    content: '';
+    width: 50%;
+    height: 0px;
+    display: block;
+    margin: 0 auto;
+    border-bottom: 2px solid #FF7900;
+  }
+
+  .el-menu--horizontal>.el-menu-item{
+    color: var(--01-netural-n-300, #8D91A5);
+
+    /* General/text-lg/CN-Medium */
+    font-family: PingFang SC;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 500;
+  }
+
+  .cell-cursor {
+    cursor: pointer;
+  }
+  
+  .el-table__header-wrapper{
+    // display: none;
+  }
+  .show-detail-table {
+    .el-table__header-wrapper{
+      display: flex;
+    }
+  }
+  .paging{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 20px;
+  }
+  .cell{
+    // width: 240px;
+    font-family: 'Noto Sans SC';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 22px;
+    /* or 157% */
+
+    /* 01 Netural/N700 */
+
+    color: #2D2F39;
+
+
+    /* Inside auto layout */
+
+    flex: none;
+    order: 0;
+    flex-grow: 0;
+  }
+
+  .chart-area {
+    margin-top: 20px;
+  }
+
+  .errot-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #303133;
+    margin-bottom: 10px;
+    margin-top: 20px;
+  }
+
+  .el-dropdown,.el-dropdown-link {
+    cursor: pointer;
+    color: #409EFF;
+    display: block;
+    font-size: 18px;
+
+  }
+}
+
+</style>

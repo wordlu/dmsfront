@@ -26,6 +26,14 @@ export function fetchFlowHistory(query) {
   })
 }
 
+export function fetchFlowHistoryTruthValue(query) {
+  return request({
+    url: 'http://geely-kpi.geely.dms.10.86.14.200.nip.io/api/func_list_execution',
+    method: 'get',
+    params: query
+  })
+}
+
 export function fetchFlowLog(query) {
   return request({
     url: '/api/func_dag_logs',

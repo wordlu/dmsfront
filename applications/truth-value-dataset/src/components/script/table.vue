@@ -209,7 +209,7 @@ import {
 import tags from '@/components/tags/tags.vue'
 import jsCookie from 'js-cookie'
 // import insightpage from '@/components/d3BaseChartFilter/insightpage.vue'
-import reassignTaskVue from './reassignTask.vue'
+// import reassignTaskVue from './reassignTask.vue'
 import tagsVue from '@/components/tags/tags.vue'
 import filterTagsVue from '@/components/tags/filterTagsVue.vue'
 import { func_gts_task_list, fetchFlowExecute, func_gts_ingress } from '@/api/stepList'
@@ -219,7 +219,7 @@ export default {
   components:{
     tags,
     // insightpage,
-    reassignTaskVue,
+    // reassignTaskVue,
     tagsVue,
     filterTagsVue
   },
@@ -253,6 +253,11 @@ export default {
         tagsTrip:[],
         prefix: '',
         description:'',
+      },
+      rules: {
+        name: [
+          { required: true, message: '请输入标签名称', trigger: 'blur' }
+        ],
       },
       iconsall:[],
       showFilterContent:false,
@@ -344,6 +349,17 @@ export default {
     this.datasetcat = this.$route.params.id
   },
   methods: {
+    handleClose(done) {
+      this.$confirm(this.$t(`common['确认关闭']`)+'？',this.$t(`common['系统提示']`), {
+            confirmButtonText: this.$t(`common['确定']`),
+            cancelButtonText: this.$t(`common['取消']`),
+            type: 'warning'
+        })
+        .then(_ => {
+          done();
+        })
+        .catch(_ => {});
+    },
     gtsIngress() {
       func_gts_ingress().then(res => {
         const data = res.data.map(it => it.attributes)

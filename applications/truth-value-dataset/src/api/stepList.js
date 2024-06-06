@@ -19,6 +19,14 @@ export function fetchFlowExecute(ip, query) {
   })
 }
 
+export function updateFlowExecute(ip, data) {
+  return request({
+    url: `${ip}/api/func_flow_execute`,
+    method: 'post',
+    data
+  })
+}
+
 //查询空间信息
 export function func_gts_ingress(ip, query) {
   return request({

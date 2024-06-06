@@ -3,6 +3,7 @@ import VueRouter from 'vue-router'
 import layout from '../layout'
 import dataSetList from '../views/dataSet/list'
 import stepList from '../views/script/list'
+import kpiList from '../views/kpiList/list'
 // import visualization from '../views/dataSet/visualization.vue'
 Vue.use(VueRouter)
 
@@ -22,8 +23,8 @@ const routes = [
       },
       {
         path: 'kpi/:id',
-        name: 'stepList',
-        component: stepList
+        name: 'kpiList',
+        component: kpiList
       }
     ]
   },

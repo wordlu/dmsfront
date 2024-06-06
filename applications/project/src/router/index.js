@@ -4,6 +4,7 @@ import projectlist from '../views/project/projectlist'
 import projectInfo from '../views/projectInfo/info'
 import projectFlow from '../views/flow/index'
 import projectFlowHistory from '../views/flow/history'
+import projectTruthValueFlowHistory from '../views/flow/truthValueHistory'
 import flowEdit from '../views/flow/flowEdit'
 
 const routerHistory = createWebHistory()
@@ -37,7 +38,12 @@ const routes = [
         path: 'flowEdit/:id',
         name: 'flowEdit',
         component: flowEdit
-      }
+      },
+      {
+        path: 'projectTruthValueFlowHistory/:id',
+        name: 'projectTruthValueFlowHistory',
+        component: projectTruthValueFlowHistory
+      },
     ]
   },
 ]
