@@ -220,6 +220,14 @@
         <el-button type="primary" @click="createTaskSubmit">{{$t(`common['确认']`)}}</el-button>
       </span>
     </el-dialog>
+
+    <!-- 创建报告 -->
+    <el-dialog v-if="createKpiVisible" 
+      :visible.sync="createKpiVisible"
+      :before-close="handlekpiClose" title="创建KPI报告"
+      width="800" height="484">
+      <createKpiVue :createKpi="createKpi" :sceneInfo="sceneInfo" @closeDialog="handlekpiClose" />
+    </el-dialog>
   </div>
 </template>
 <script>
@@ -237,12 +245,13 @@ import tagsVue from '@/components/tags/tags.vue'
 import filterTagsVue from '@/components/tags/filterTagsVue.vue'
 import { func_gts_task_list, fetchFlowExecute, func_gts_ingress, updateFlowExecute } from '@/api/stepList'
 import { findAll } from '@/api/jsonApi'
+import createKpiVue from "@/components/kpiList/createKpi.vue";
 
 export default {
   components:{
     tags,
     // insightpage,
-    // reassignTaskVue,
+    createKpiVue,
     tagsVue,
     filterTagsVue
   },
@@ -251,6 +260,9 @@ export default {
   },
   data(){
     return{
+      sceneInfo:{},
+      createKpi:{},
+      createKpiVisible: false,
       execParams: [],
       showTags:false,
       filterTagsVueIP: '',
@@ -375,6 +387,9 @@ export default {
     this.datasetcat = this.$route.params.id
   },
   methods: {
+    handlekpiClose() {
+      this.createKpiVisible = false
+    },
     handleClose(done) {
       this.$confirm(this.$t(`common['确认关闭']`)+'？',this.$t(`common['系统提示']`), {
             confirmButtonText: this.$t(`common['确定']`),
@@ -561,9 +576,9 @@ export default {
       if(command == '数据详情'){
         this.$router.push(`/project/projectTruthValueFlowHistory/${flowId}`)
       } else if(command == '成果'){
-        this.$emit('showDetailClick', row);
+        this.$router.push(`/project/kpiManageInfoTruthValue/66617cde69b4c3002fea0343`)
       } else if(command == '创建报告'){
-        this.$emit('showDetailClick', row);
+        this.createKpiVisible = true
       }
     }
   },
@@ -575,6 +590,24 @@ export default {
   height: 100%;
   position: relative;
 
+  .el-button--primary {
+    background-color: #FF7900;
+    border-color: #FF7900;
+  }
+
+  .el-checkbox__input.is-checked+.el-checkbox__label {
+    color: #ff7900;
+  }
+
+  .el-checkbox__input.is-checked .el-checkbox__inner {
+    background-color: #ff7900;
+    border-color: #ff7900;
+  }
+
+  .el-checkbox__input.is-checked .el-checkbox__inner, .el-checkbox__input.is-indeterminate .el-checkbox__inner {
+      background-color: #ff7900;
+      border-color: #ff7900;
+  }
   .params {
     display: flex;
     flex-direction: column;
