@@ -18,7 +18,6 @@ export default {
     tagsVue , filterTagsVue , scriptTable
   },
   mounted() {
-    document.domain = window.server.domain.substr(1)
   },
   data(){
     return{

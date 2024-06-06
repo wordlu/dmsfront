@@ -1,13 +1,30 @@
 import request from '@/utils/request'
 
 //真值系统任务列表
-
 export function func_gts_task_list(params){
   // const url = setQuery(`/api/func_list_label_task`, params)
   const url = `${params.ip}/api/func_gts_task_list`
   return request({
     url: url,
     method: 'GET'
+  })
+}
+
+//运行参数
+export function fetchFlowExecute(ip, query) {
+  return request({
+    url: `${ip}/api/func_flow_execute`,
+    method: 'get',
+    params: query
+  })
+}
+
+//查询空间信息
+export function func_gts_ingress(ip, query) {
+  return request({
+    url: `/api/func_gts_ingress`,
+    method: 'get',
+    params: query
   })
 }
 
