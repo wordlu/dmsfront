@@ -25,27 +25,29 @@
           </el-form-item>
 
           <el-form-item label="MCP设置" prop="mcp_classify">
-            <div style="display: flex; margin-bottom: 10px;">
+            <div style="display: flex; margin-bottom: 10px;align-items: center;">
               <span style="margin-right: 10px; font-weight: bold;">MCP1:</span>
-              <el-checkbox-group v-model="ruleForm.mcp_classify[0]" @change="mcpCheckedChange">
+              <el-checkbox-group style="display:flex;align-items: center;" v-model="ruleForm.mcp_classify[0]" @change="mcpCheckedChange">
                 <el-checkbox v-for="item in AssessmentTypeOptions" :label="item.value" name="classify" :key="item.name">{{item.name}}
                 </el-checkbox>
               </el-checkbox-group>
               <el-button 
+                icon="el-icon-minus"
                 @click="delMcpClassify(0)"
                 circle style="margin-left: 20px;" 
                 v-if="ruleForm.mcp_classify.length == 2"/>
-              <el-button  circle 
+              <el-button  circle icon="el-icon-plus" size="mini"
                 @click="addMcpClassify"
                 style="margin-left: 20px;" v-if="ruleForm.mcp_classify.length < 2"/>
             </div>
-            <div style="display: flex;" v-if="ruleForm.mcp_classify.length == 2">
+            <div style="display: flex;margin-bottom: 10px;align-items: center;" v-if="ruleForm.mcp_classify.length == 2">
               <span style="margin-right: 10px; font-weight: bold;">MCP2:</span>
-              <el-checkbox-group v-model="ruleForm.mcp_classify[1]" @change="mcpCheckedChange">
+              <el-checkbox-group style="display:flex;align-items: center;" v-model="ruleForm.mcp_classify[1]" @change="mcpCheckedChange">
                 <el-checkbox v-for="item in AssessmentTypeOptions" :label="item.value" name="classify" :key="item.name">{{item.name}}
                 </el-checkbox>
               </el-checkbox-group>
               <el-button 
+                icon="el-icon-minus"
                 @click="delMcpClassify(1)"
                 circle style="margin-left: 20px;"  />
             </div>
@@ -122,7 +124,8 @@ export default {
       type: Object
     },
     createKpiVisible: Boolean,
-    sceneInfo: Object
+    sceneInfo: Object,
+    ip: String
   },
   data() {
     return {
@@ -258,7 +261,7 @@ export default {
             "time_interval": [formData.timeInterval],
             "execution_id": '66617cde69b4c3002fea0343'
           }
-          func_kpi_pdf_create(params).then(res => {
+          func_kpi_pdf_create(this.ip, params).then(res => {
             this.dagRunId = res.data.dag_run_id
             if (this.dagRunId) {
               this.closeDialog()
@@ -277,7 +280,7 @@ export default {
     },
     downLoadFile (url){
         let fileName = url.slice(url.lastIndexOf('/') + 1); // 这里是通过从后端获取到的 url  地址中截出来原本的文件名
-        fetch(url)
+        fetch(`${this.ip}${url}`)
           .then((res) => res.blob())
           .then((blob) => {
             const link = document.createElement('a');
@@ -294,7 +297,7 @@ export default {
     getListRefresh() {
       //延时刷新
       window.setTimeoutID =  setTimeout(() => {
-        func_kpi_pdf({dag_run_id: this.dagRunId}).then(res => {
+        func_kpi_pdf(this.ip, {dag_run_id: this.dagRunId}).then(res => {
           if (res.data.status === "running") {
             console.log("this is running")
             this.getListRefresh()

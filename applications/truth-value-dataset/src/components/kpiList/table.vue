@@ -226,7 +226,7 @@
       :visible.sync="createKpiVisible"
       :before-close="handlekpiClose" title="创建KPI报告"
       width="800" height="484">
-      <createKpiVue :createKpi="createKpi" :sceneInfo="sceneInfo" @closeDialog="handlekpiClose" />
+      <createKpiVue :createKpi="createKpi" :ip="filterTagsVueIP" :sceneInfo="sceneInfo" @closeDialog="handlekpiClose" />
     </el-dialog>
   </div>
 </template>
@@ -579,6 +579,7 @@ export default {
         debugger
         this.$router.push(`/project/kpiManageInfoTruthValue/${row.id}?reqip=${this.filterTagsVueIP}`)
       } else if(command == '创建报告'){
+        this.sceneInfo = row
         this.createKpiVisible = true
       }
     }

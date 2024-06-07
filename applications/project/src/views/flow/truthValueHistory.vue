@@ -170,7 +170,9 @@ export default {
         offset: (this.historyPage - 1) * 10,
         limit: 10
       }
-      fetchFlowHistoryTruthValue({ page: query, flow: this.flowId }).then(res=>{
+      const urlParams = new URLSearchParams(window.location.search);
+      const reqip= urlParams.get('reqip');
+      fetchFlowHistoryTruthValue(reqip, { page: query, flow: this.flowId }).then(res=>{
         const list = (res.data || []).map(i => i.attributes)
         this.historyData = this.historyData.concat(list)
         this.historyloading = false
@@ -250,7 +252,9 @@ export default {
       if(this.runids.length>0){
         this.pollingNum++
         this.timer = setTimeout(()=>{
-          fetchFlowHistoryTruthValue({runids:this.runids.toString()}).then(res=>{
+          const urlParams = new URLSearchParams(window.location.search);
+          const reqip= urlParams.get('reqip');
+          fetchFlowHistoryTruthValue(reqip, {runids:this.runids.toString()}).then(res=>{
             let data = (res.data || []).map(i => i.attributes)
             let hasRunning = false
             for(let i=0;i<this.historyData.length;i++){

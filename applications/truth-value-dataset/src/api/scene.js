@@ -61,8 +61,8 @@ export function func_kpi_detail_target_stat(data) {
 }
 
 // 错误场景
-export function func_kpi_error_cases(data) {
-  let url = 'http://geely-kpi.geely.dms.10.86.14.200.nip.io/api/func_kpi_error_cases'
+export function func_kpi_error_cases(ip, data) {
+  let url = `${ip}/api/func_kpi_error_cases`
   let matrix = Object.entries(data)
   matrix.forEach((item,index)=>{
     if(index == 0){
@@ -91,8 +91,8 @@ export function func_charts_adapter(data) {
 }
 
 //创建报告
-export function func_kpi_pdf_create(data) {
-  let url = 'http://geely-kpi.geely.dms.10.86.14.200.nip.io/api/func_kpi_pdf'
+export function func_kpi_pdf_create(ip, data) {
+  let url = `${ip}/api/func_kpi_pdf`
   return request({
     url: url,
     method:'POST',
@@ -101,8 +101,8 @@ export function func_kpi_pdf_create(data) {
 }
 
 //查询报告状态
-export function func_kpi_pdf(data) {
-  let url = 'http://geely-kpi.geely.dms.10.86.14.200.nip.io/api/func_kpi_pdf'
+export function func_kpi_pdf(ip, data) {
+  let url = `${ip}/api/func_kpi_pdf`
   let matrix = Object.entries(data)
   matrix.forEach((item,index)=>{
     if(index == 0){

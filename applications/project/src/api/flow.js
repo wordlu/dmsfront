@@ -26,17 +26,19 @@ export function fetchFlowHistory(query) {
   })
 }
 
-export function fetchFlowHistoryTruthValue(query) {
+export function fetchFlowHistoryTruthValue(ip, query) {
   return request({
-    url: 'http://geely-kpi.geely.dms.10.86.14.200.nip.io/api/func_list_execution',
+    url: `${ip}/api/func_list_execution`,
     method: 'get',
     params: query
   })
 }
 
 export function fetchFlowLog(query) {
+  const urlParams = new URLSearchParams(window.location.search);
+  const reqip= urlParams.get('reqip');
   return request({
-    url: '/api/func_dag_logs',
+    url: `${reqip}/api/func_dag_logs`,
     method: 'get',
     params: query
   })
@@ -67,15 +69,19 @@ export function stopFlowExecute(data) {
 }
 
 export function fetchFlowstatus(data) {
+  const urlParams = new URLSearchParams(window.location.search);
+  const reqip= urlParams.get('reqip');
   return request({
-    url: `/api/func_task_status?dagname=${data.dagname}&runid=${data.runid}&taskname=${data.taskname}`,
+    url: `${reqip}/api/func_task_status?dagname=${data.dagname}&runid=${data.runid}&taskname=${data.taskname}`,
     method: 'get'
   })
 }
 
 
 export function func_flow_adapter(data) {
-  let url = '/api/func_flow_adapter'
+  const urlParams = new URLSearchParams(window.location.search);
+  const reqip= urlParams.get('reqip');
+  let url = `${reqip}/api/func_flow_adapter`
   let matrix = Object.entries(data)
   matrix.forEach((item,index)=>{
     if(index == 0){
