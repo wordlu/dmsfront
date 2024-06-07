@@ -16,7 +16,7 @@
         <historyLog :data="logData" />
       </div>
     </div>
-    <div class="right" v-show="false">
+    <!-- <div class="right" v-show="false">
       <historyList 
         :data="historyData" 
         :loading="historyloading" 
@@ -25,7 +25,7 @@
         :selectedId="selectedId"
         @setSelectedId="getSelectedId"
         @loadMore="getHistory" />
-    </div>
+    </div> -->
   </div>
 </template>
 

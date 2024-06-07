@@ -42,55 +42,78 @@
       <el-table-column
         prop="id"
         label="ID"
-        width="120px">
+        show-overflow-tooltip
+        width="240px">
         <template slot-scope="scope">
         {{scope.row.id}}
         </template>
       </el-table-column>
       <el-table-column
         prop="status"
+        align="left"
         label="状态"
         width="120px">
         <template slot-scope="scope">
-        {{scope.row.status}}
+          <div class="status-tag" :class="'status-tag-'+getStatusTag(scope.row.status)">
+            {{getStatusName(scope.row.status)}}
+          </div>
         </template>
       </el-table-column>
-      <el-table-column label="原始数据集" width="100px">
+      <el-table-column label="待测数据集" width="120px" show-overflow-tooltip>
         <template slot-scope="scope">
           {{scope.row.dut_dataset}}
         </template>
       </el-table-column>
-      <!-- dut_dataset_tags -->
-      <el-table-column  
-        label="原始tag" align="left" width="300px">
-        <template slot-scope="scope">
-          <tags v-if="iconsall.length > 0" :icons="filterTags(scope.row.dut_dataset_tags)" :hasClear="false"/>
-        </template>
-      </el-table-column>
-      <!-- 任务起始时间 -->
-      <el-table-column 
-        label="任务起始时间" width="330px">
-        <template slot-scope="scope">
-          {{ formatter(scope.row.start_time, "yyyy-MM-dd hh:mm:ss") }} - {{ formatter(scope.row.end_time,"yyyy-MM-dd hh:mm:ss") }}
-        </template>
-      </el-table-column>
-      <el-table-column label="真值数据集" width="100px">
+      <el-table-column label="真值数据集" width="120px" show-overflow-tooltip>
         <template slot-scope="scope">
           {{scope.row.gt_dataset}}
         </template>
       </el-table-column>
+      <!-- <el-table-column  
+        label="原始tag" align="center" width="100px">
+        <template slot-scope="scope">
+          <tags v-if="iconsall.length > 0" :icons="filterTags(scope.row.dut_dataset_tags)" :hasClear="false"/>
+        </template>
+      </el-table-column> -->
+      <!-- 任务起始时间 -->
+      <el-table-column 
+        label="任务起始时间" width="200" align="center">
+        <template slot-scope="scope">
+          <div style="display:flex; flex-direction:column; align-items: center;">
+            <div>{{ formatter(scope.row.start_time, "yyyy-MM-dd hh:mm:ss") }}</div>
+            <div> - </div>
+            <div>{{ formatter(scope.row.end_time,"yyyy-MM-dd hh:mm:ss") }}</div>
+          </div>
+        </template>
+      </el-table-column>
+      
       <!-- gt_dataset_tags -->
-      <el-table-column  
-        label="真值tag" align="left" width="300px">
+      <!-- <el-table-column  
+        label="真值tag" align="center" width="100px">
         <template slot-scope="scope">
           <tags v-if="iconsall.length > 0" :icons="filterTags(scope.row.gt_dataset_tags)" :hasClear="false"/>
         </template>
-      </el-table-column>
+      </el-table-column> -->
       <el-table-column
         prop="description"
+        show-overflow-tooltip
+        align="left"
         label="描述">
         <template slot-scope="scope">
         {{scope.row.description}}
+        </template>
+      </el-table-column>
+      <el-table-column
+        prop="overview"
+        align="left"
+        label="overview">
+        <template slot-scope="scope">
+          <div :style="{color: getoverviewstatus(scope.row.over_view, 'mAP')}">
+            mAP: {{getoverview(scope.row.over_view, "mAP")}}
+          </div>
+          <div :style="{color: getoverviewstatus(scope.row.over_view, 'mAP')}">
+            Nds: {{getoverview(scope.row.over_view, "Nds")}}
+          </div>
         </template>
       </el-table-column>
       <el-table-column
@@ -260,6 +283,12 @@ export default {
   },
   data(){
     return{
+      statusMap: {
+        'failed': '失败',
+        'running': '进行中',
+        'success': '已通过',
+        'queued': '排队中'
+      },
       sceneInfo:{},
       createKpi:{},
       createKpiVisible: false,
@@ -387,6 +416,21 @@ export default {
     this.datasetcat = this.$route.params.id
   },
   methods: {
+    getoverviewstatus(data, type) {
+      return data.find(it => it.name === type).color
+    },
+    getoverview(data, type) {
+      const num = data.find(it => it.name === type).value
+      return num.toFixed(4) +'%'
+    },
+    getStatusTag(status) {
+      if (!status) return 'queued' 
+      return status
+    },
+    getStatusName(status) {
+      if (!status) return '排队中' 
+      return this.statusMap[status]
+    },
     handlekpiClose() {
       this.createKpiVisible = false
     },
@@ -755,6 +799,46 @@ export default {
       color: #2D2F39;
     }
   }
+
+  .status-tag {
+    width: 52px;
+    height: 20px;
+    border-radius: 4px;
+    padding-bottom: 2px;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .status-tag-success {
+    border: 1px solid #15B881;
+    color: #15B881;
+    background: #E3F6F0;
+  }
+
+  .status-tag-running {
+    border: 1px solid #FF7900;
+    color: #FF7900;
+    background: #fff2e7;
+  }
+
+  .status-tag-queued {
+    border: 1px solid #F6CE3E;
+    color: #F6CE3E;
+    background: #fdfbea;
+  }
+
+  .status-tag-failed {
+    border: 1px solid #EB4747;
+    color: #EB4747;
+    background: #fde9e9;
+  }
+
+  // 'failed': '失败',
+  //       'running': '进行中',
+  //       'success': '已通过',
+  //       'queued': '排队中'
 
    // 搜索
    .search {

@@ -42,52 +42,62 @@
       <el-table-column
         prop="id"
         label="ID"
-        width="120px">
+        show-overflow-tooltip
+        width="240px">
         <template slot-scope="scope">
         {{scope.row.id}}
         </template>
       </el-table-column>
       <el-table-column
         prop="status"
+        align="left"
         label="状态"
         width="120px">
         <template slot-scope="scope">
-        {{scope.row.status}}
+          <div class="status-tag" :class="'status-tag-'+getStatusTag(scope.row.status)">
+            {{getStatusName(scope.row.status)}}
+          </div>
         </template>
       </el-table-column>
-      <el-table-column label="原始数据集" width="100px">
+      <el-table-column label="原始数据集" width="120px" show-overflow-tooltip>
         <template slot-scope="scope">
           {{scope.row.dut_dataset}}
         </template>
       </el-table-column>
       <!-- dut_dataset_tags -->
       <el-table-column  
-        label="原始tag" align="left" width="300px">
+        label="原始tag" align="center" width="100px">
         <template slot-scope="scope">
           <tags v-if="iconsall.length > 0" :icons="filterTags(scope.row.dut_dataset_tags)" :hasClear="false"/>
         </template>
       </el-table-column>
       <!-- 任务起始时间 -->
       <el-table-column 
-        label="任务起始时间" width="330px">
+        label="任务起始时间" width="240" align="center">
         <template slot-scope="scope">
-          {{ formatter(scope.row.start_time, "yyyy-MM-dd hh:mm:ss") }} - {{ formatter(scope.row.end_time,"yyyy-MM-dd hh:mm:ss") }}
+          <div style="display:flex; flex-direction:column; align-items: center;">
+            <div>{{ formatter(scope.row.start_time, "yyyy-MM-dd hh:mm:ss") }}</div>
+            <div> - </div>
+            <div>{{ formatter(scope.row.end_time,"yyyy-MM-dd hh:mm:ss") }}</div>
+          </div>
         </template>
       </el-table-column>
-      <el-table-column label="真值数据集" width="100px">
+      <el-table-column label="真值数据集" width="120px" show-overflow-tooltip>
         <template slot-scope="scope">
           {{scope.row.gt_dataset}}
         </template>
       </el-table-column>
       <!-- gt_dataset_tags -->
       <el-table-column  
-        label="真值tag" align="left" width="300px">
+        label="真值tag" align="center" width="100px">
         <template slot-scope="scope">
           <tags v-if="iconsall.length > 0" :icons="filterTags(scope.row.gt_dataset_tags)" :hasClear="false"/>
         </template>
       </el-table-column>
       <el-table-column
         prop="description"
+        show-overflow-tooltip
+        align="center"
         label="描述">
         <template slot-scope="scope">
         {{scope.row.description}}
@@ -104,6 +114,8 @@
             </span>
             <el-dropdown-menu slot="dropdown">
               <el-dropdown-item command="数据详情" icon="el-icon-more">数据详情</el-dropdown-item>
+              <el-dropdown-item command="成果" icon="el-icon-more">成果</el-dropdown-item>
+              <el-dropdown-item command="创建报告" icon="el-icon-more">创建报告</el-dropdown-item>
             </el-dropdown-menu>
           </el-dropdown>
         </template>
@@ -115,7 +127,7 @@
         @current-change="handleCurrentChange"
         :current-page.sync="currentPage"
         :page-size="10"
-        layout="prev, pager, next, jumper"
+        layout="prev, pager, next"
         :total="total">
       </el-pagination>
     </div>
@@ -228,6 +240,12 @@ export default {
   },
   data(){
     return{
+      statusMap: {
+        'failed': '失败',
+        'running': '进行中',
+        'success': '已通过',
+        'queued': '排队中'
+      },
       execParams: [],
       showTags:false,
       filterTagsVueIP: '',
@@ -349,6 +367,14 @@ export default {
     this.datasetcat = this.$route.params.id
   },
   methods: {
+    getStatusTag(status) {
+      if (!status) return 'queued' 
+      return status
+    },
+    getStatusName(status) {
+      if (!status) return '排队中' 
+      return this.statusMap[status]
+    },
     handleClose(done) {
       this.$confirm(this.$t(`common['确认关闭']`)+'？',this.$t(`common['系统提示']`), {
             confirmButtonText: this.$t(`common['确定']`),
@@ -494,8 +520,9 @@ export default {
       this.getTaskList(this.activeIndex)
     },
     handleCommand(command, row) {
+      const flowId = this.getFlowId()
       if(command == '数据详情'){
-        this.$emit('showDetailClick', row);
+        this.$router.push(`/project/projectTruthValueFlowHistory/${flowId}?reqip=${this.filterTagsVueIP}`)
       }
     }
   },
