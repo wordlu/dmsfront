@@ -139,23 +139,8 @@ export default {
       actions.setGlobalState({ lang: val });
     },
     logout () {
-      // location.href = this.$keycloak.logout;
-      // this.$store.dispatch('operation/logout')
-      // 暂时没有接口 先把cookie清空 然后跳转hjplatform.hejoydata.com
-      Cookies.remove("Token");
-      Cookies.remove("access_token");
-      Cookies.remove("expiresIn");
-      Cookies.remove("roles");
-      Cookies.remove("refresh_token");
-      Cookies.remove("scope");
-      Cookies.remove("token_type");
-      Cookies.remove("user");
-      this.$message({
-        showClose: true,
-        message: this.$t("common['退出登录成功']"),
-        type: "success",
-      });
-      window.location.href = "hjplatform.hejoydata.com";
+      location.href = this.$keycloak.logout;
+      this.$store.dispatch('operation/logout');
     },
   },
 };

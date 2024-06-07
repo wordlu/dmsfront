@@ -717,6 +717,18 @@ const actions = {
             }
           )
         }
+        // 登录真值系统
+        else if (window.server.client_name === 'geely') {
+          accessRoutes.push(
+            {
+              path: '/',
+              component: layout,
+              redirect: `/truthValueDataset/dataSetList/ORIGIN`,
+              hidden:true,
+              name:'Dashboard'
+            }
+          )
+        }
         else{
           accessRoutes.push(
             {
