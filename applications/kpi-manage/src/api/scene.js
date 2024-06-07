@@ -21,8 +21,8 @@ export function func_kpi_executions(data) {
 }
 
 //真值系统成果页
-export function func_kpi_executions_truthvalue(data) {
-  let url = 'http://geely-kpi.geely.dms.10.86.14.200.nip.io/api/func_kpi_executions'
+export function func_kpi_executions_truthvalue(ip, data) {
+  let url = `${ip}/api/func_kpi_executions`
   let matrix = Object.entries(data)
   matrix.forEach((item,index)=>{
     if(index == 0){
@@ -42,7 +42,9 @@ export function func_kpi_executions_truthvalue(data) {
 
 //整体指标
 export function func_kpi_detail_target_stat(data) {
-  let url = '/api/func_kpi_detail_target_stat'
+  const urlParams = new URLSearchParams(window.location.search);
+  const reqip= urlParams.get('reqip');
+  let url = `${reqip}/api/func_kpi_detail_target_stat`
   let matrix = Object.entries(data)
   matrix.forEach((item,index)=>{
     if(index == 0){
@@ -62,7 +64,9 @@ export function func_kpi_detail_target_stat(data) {
 
 // 错误场景
 export function func_kpi_error_cases(data) {
-  let url = '/api/func_kpi_error_cases'
+  const urlParams = new URLSearchParams(window.location.search);
+  const reqip= urlParams.get('reqip');
+  let url = `${reqip}/api/func_kpi_error_cases`
   let matrix = Object.entries(data)
   matrix.forEach((item,index)=>{
     if(index == 0){
@@ -82,7 +86,9 @@ export function func_kpi_error_cases(data) {
 
 // 图表请求
 export function func_charts_adapter(data) {
-  let url = '/api/func_charts_adapter'
+  const urlParams = new URLSearchParams(window.location.search);
+  const reqip= urlParams.get('reqip');
+  let url = `${reqip}/api/func_charts_adapter`
   return request({
     url: url,
     method:'POST',

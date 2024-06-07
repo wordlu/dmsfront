@@ -304,11 +304,25 @@ export default {
             // 更新完毕清除
             this.clearTime()
           } else {
-            this.$message.error('创建报告失败');
-            this.clearTime()
+            this.$confirm("创建报告失败","系统提示", {
+                confirmButtonText: '确定',
+                cancelButtonText: '取消',
+                type: 'warning'
+            })
+            .then(_ => {
+              this.clearTime()
+            })
+            .catch(_ => {this.clearTime()});
           }
         }).catch(err => {
-          this.$message.error('创建报告失败');
+          this.$confirm("创建报告失败","系统提示", {
+            confirmButtonText: '确定',
+            cancelButtonText: '取消',
+            type: 'warning'
+          })
+          .then(_ => {
+          })
+          .catch(_ => {});
         })
       }, 3000);
       },

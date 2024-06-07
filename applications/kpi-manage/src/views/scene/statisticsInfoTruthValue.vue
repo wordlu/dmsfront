@@ -70,11 +70,11 @@
           v-if="tabActiveName === 'classify' || tabActiveName === 'errorIndicator'"/>
 
         <!-- 创建报告 -->
-          <el-dialog v-model="createKpiVisible" 
+          <!-- <el-dialog v-model="createKpiVisible" 
             :before-close="handleClose" :title="$t(`kpi['创建KPI报告']`)"
             :width="800" :height="484">
             <createKpiVue :createKpi="createKpi" :sceneInfo="sceneInfo" @closeDialog="handleClose" />
-          </el-dialog>
+          </el-dialog> -->
     </div>
   </div>
 </template>
@@ -83,8 +83,8 @@
 import { useRoute } from 'vue-router'
 const route = useRoute()
 import statisticsInfo from "@/components/statistics/basicInfo.vue";
-import paramsContainer from "@/components/statistics/paramsContainer.vue";
-import paramsContainerOverallVue from "@/components/statistics/paramsContainerOverall.vue";
+import paramsContainer from "@/components/statistics/paramsContainerTruthValue.vue";
+import paramsContainerOverallVue from "@/components/statistics/paramsContainerOverallTruthValue.vue";
 import classifyVue from "@/components/statistics/classify.vue";
 import overview from "@/components/statistics/overview.vue";
 import errorIndicatorVue from "@/components/statistics/errorIndicator.vue";
@@ -116,6 +116,9 @@ const overallParamsInfo = ref([])
 const createKpiVisible = ref(false)
 const createKpi = ref({})
 
+const reqip = ref('')
+
+
 let iconsallData = []
 const getIcons = () => {
   // project: jsCookie.get('projectId'), 
@@ -132,7 +135,9 @@ const createReport = () => {
 }
 
 const getSceneInfo = () => {
-  func_kpi_executions_truthvalue({id:route.params.id}).then(res=>{
+  const urlParams = new URLSearchParams(window.location.search);
+  const reqip= urlParams.get('reqip');
+  func_kpi_executions_truthvalue(reqip, {id:route.params.id}).then(res=>{
     let data = res.attributes
     data.id = res.id
     sceneInfo.value = data

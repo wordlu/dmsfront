@@ -103,7 +103,7 @@
               <i class="el-icon-more"></i>
             </span>
             <el-dropdown-menu slot="dropdown">
-              <el-dropdown-item command="数据详情" icon="el-icon-more">{{ $t(`dataSet['数据详情']`) }}</el-dropdown-item>
+              <el-dropdown-item command="数据详情" icon="el-icon-more">数据详情</el-dropdown-item>
               <el-dropdown-item command="成果" icon="el-icon-more">成果</el-dropdown-item>
               <el-dropdown-item command="创建报告" icon="el-icon-more">创建报告</el-dropdown-item>
             </el-dropdown-menu>
@@ -122,7 +122,7 @@
       </el-pagination>
     </div>
     <el-dialog v-if="dialogVisible"
-      :title="$t(`common['创建任务']`)"
+      title="创建任务"
       :visible.sync="dialogVisible"
       width="40%"
       :before-close="handleClose">
@@ -574,9 +574,10 @@ export default {
     handleCommand(command, row) {
       const flowId = this.getFlowId()
       if(command == '数据详情'){
-        this.$router.push(`/project/projectTruthValueFlowHistory/${flowId}`)
+        this.$router.push(`/project/projectTruthValueFlowHistory/${flowId}?reqip=${this.filterTagsVueIP}`)
       } else if(command == '成果'){
-        this.$router.push(`/project/kpiManageInfoTruthValue/66617cde69b4c3002fea0343`)
+        debugger
+        this.$router.push(`/project/kpiManageInfoTruthValue/${row.id}?reqip=${this.filterTagsVueIP}`)
       } else if(command == '创建报告'){
         this.createKpiVisible = true
       }
@@ -589,6 +590,10 @@ export default {
 .script_table{
   height: 100%;
   position: relative;
+
+  .el-dropdown, .el-dropdown-link  {
+    font-size: 14px !important;
+  }
 
   .el-button--primary {
     background-color: #FF7900;

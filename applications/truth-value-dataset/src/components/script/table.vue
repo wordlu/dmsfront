@@ -103,7 +103,7 @@
               <i class="el-icon-more"></i>
             </span>
             <el-dropdown-menu slot="dropdown">
-              <el-dropdown-item command="数据详情" icon="el-icon-more">{{ $t(`dataSet['数据详情']`) }}</el-dropdown-item>
+              <el-dropdown-item command="数据详情" icon="el-icon-more">数据详情</el-dropdown-item>
             </el-dropdown-menu>
           </el-dropdown>
         </template>
@@ -380,7 +380,7 @@ export default {
       if (this.datasetcat === "OBU") {
         ip = this.ingress.find(it => it.description === '车端真值').ingress
       } else if (this.datasetcat === "RSU") {
-        ip = this.ingress.find(it => it.description === '车端评测').ingress
+        ip = this.ingress.find(it => it.description === '场端真值').ingress
       }
       return ip
     },
@@ -389,7 +389,7 @@ export default {
       if (this.datasetcat === "OBU") {
         flowid = this.ingress.find(it => it.description === '车端真值').flow_id
       } else if (this.datasetcat === "RSU") {
-        flowid = this.ingress.find(it => it.description === '车端评测').flow_id
+        flowid = this.ingress.find(it => it.description === '场端真值').flow_id
       }
       return flowid
     },
@@ -398,7 +398,7 @@ export default {
       if (this.datasetcat === "OBU") {
         id = this.iconsall.find(it => it.name === '车端原始').id
       } else if (this.datasetcat === "RSU") {
-        id = this.iconsall.find(it => it.name === '车端待测').id
+        id = this.iconsall.find(it => it.name === '场端原始').id
       }
       return id
     },
@@ -506,6 +506,10 @@ export default {
 .script_table{
   height: 100%;
   position: relative;
+
+  .el-dropdown, .el-dropdown-link {
+    font-size: 14px !important;
+  }
 
   .params {
     display: flex;
