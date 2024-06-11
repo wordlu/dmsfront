@@ -1,7 +1,12 @@
 import router from "./router";
 import store from "./store";
+import jscookie from 'js-cookie';
 
 router.beforeEach(async(to, from, next) => {
+  const { id } = to.params;
+  if (id) {
+    router.app.$i18n.locale = jscookie.get('language')?jscookie.get('language'):'zh';
+  }
   if(store.state.hasLang){
     next()
   }else{
