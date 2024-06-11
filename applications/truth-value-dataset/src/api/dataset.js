@@ -40,6 +40,16 @@ export function func_reg_dataset_post(data) {
   })
 }
 
+
+//更新数据集
+export function func_gts_dataset_put(data) {
+  return request({
+    url: `/api/func_gts_dataset`,
+    method: 'PUT',
+    data
+  })
+}
+
 // 数据集列表
 export function func_gts_dataset(data) {
   let url = `/api/func_gts_dataset`

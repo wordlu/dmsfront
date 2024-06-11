@@ -3,7 +3,6 @@
     <el-dialog
       v-dialogDrag
       :title="$t(`dataSet['数据详情']`)"
-      v-loading="loading"
       :visible.sync="showDetailVisible"
       width="480px"
       :before-close="() => this.$emit('closeShowDetailDialog')">
@@ -12,24 +11,14 @@
           <el-form-item :label="$t(`dataSet['数据集名称']`)+':'" prop="name">
             {{ activeRow.name }}
           </el-form-item>
-          <el-form-item :label="$t(`dataSet['连接器类型']`)+':'">
-            {{ activeConnectorCategory }}
-          </el-form-item>
-          <el-form-item :label="$t(`dataSet['连接器名称']`)+':'" prop="connector">
-            {{ formatterConnector(activeRow.connector) }}
-          </el-form-item>
           <el-form-item :label="$t(`dataSet['数据位置']`)+':'" prop="prefix">
             {{ activeRow.prefix }}
           </el-form-item>
-          <el-form-item :label="$t(`dataSet['数据类型']`)+':'" prop="category">
-            {{ activeRow.category }}
-          </el-form-item>
-          <el-form-item :label="$t(`dataSet['数据大小']`)+':'" prop="size">
-            -
-            <!-- {{ byteToTB(activeRow.size) }} -->
-          </el-form-item>
           <el-form-item :label="$t(`common['创建时间']`)+':'" prop="created">
             {{formatter(activeRow.created, "yyyy-MM-dd hh:mm:ss")}}
+          </el-form-item>
+          <el-form-item :label="$t(`common['描述']`)+':'" prop="created">
+            {{ activeRow.description }}
           </el-form-item>
           <el-form-item :label="$t(`dataSet['数据集tag标']`)+':'" prop="tags">
             <tags :icons="filterTags(activeRow.tags)" style="width:240px"/>
@@ -77,7 +66,7 @@ export default {
   watch:{
   },
   created(){
-    this.getConnectorConfig()
+    // this.getConnectorConfig()
   },
   methods:{
     filterTags(tags){

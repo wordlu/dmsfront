@@ -43,7 +43,7 @@
     </div>
     
     <addDataVue @closeAddDataDom="closeAddDataDom" :addDataProps="addDataProps" v-if="addDataProps.dialogVisible"/>
-    <editData @closeEditDataDom="closeEditDataDom" :editDataProps="editDataProps" v-if="editDataProps.dialogVisible"/>
+    <editData @closeEditDataDom="closeEditDataDom" :iconsall="iconsall" :editDataProps="editDataProps" v-if="editDataProps.dialogVisible"/>
     <showConnectorDetail 
       @closeShowDetailDialog="closeShowDetailDialog" 
       :showDetailVisible="showDetailVisible"

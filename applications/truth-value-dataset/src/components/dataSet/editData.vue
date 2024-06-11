@@ -3,7 +3,6 @@
     <el-dialog
       v-dialogDrag
       :title="$t(`common['编辑数据集']`)"
-      v-loading="loading"
       :visible.sync="editDataProps.dialogVisible"
       width="480px"
       :before-close="handleClose">
@@ -12,42 +11,14 @@
           <el-form-item :label="$t(`dataSet['数据集名称']`)" prop="name">
             <el-input v-model="ruleForm.name"></el-input>
           </el-form-item>
-          <el-form-item :label="$t(`dataSet['连接器类型']`)">
-            <el-radio-group v-model="activeConnectorCategory" @change="changeActiveConnectorCategory">
-              <el-radio v-for="(item,index) in connectorconfigs" :key="index" :label="item.category"></el-radio>
-            </el-radio-group>
-          </el-form-item>
-          <el-form-item :label="$t(`dataSet['连接器名称']`)" prop="connector">
-            <el-select disabled v-model="ruleForm.connector" placeholder="请选择连接器名称" @change="changeConnector">
-              <span v-for="(item,index) in connectorconfigs" :key="index">
-                <span v-if="item.category == activeConnectorCategory">
-                  <el-option v-for="(connector_item,connector_idx) in item.connectors" :key="connector_idx" :label="connector_item.name" :value="connector_item.id"></el-option>
-                </span>
-              </span>
-            </el-select>
-            <!-- <el-button type="primary" @click="openAddConnector" icon="el-icon-plus" style="margin-left:10px" size="mini" plain>新增连接器</el-button> -->
-          </el-form-item>
           <el-form-item :label="$t(`dataSet['数据位置']`)" prop="prefix">
             <el-input ref="input" disabled v-model="ruleForm.prefix" @focus="getPrefix" @blur="setPrefix"></el-input>
           </el-form-item>
-          <el-form-item :label="$t(`dataSet['数据类型']`)" prop="category">
-            <el-select disabled v-model="ruleForm.category" placeholder="请选择数据类型">
-              <el-option v-for="item in dataType" :key="item.value" :label="item.name" :value="item.value"></el-option>
-            </el-select>
+          <el-form-item :label="$t(`common['描述']`)" prop="prefix">
+            <el-input ref="input" v-model="ruleForm.description" @focus="getPrefix" @blur="setPrefix"></el-input>
           </el-form-item>
           <el-form-item :label="$t(`dataSet['数据集tag标']`)" prop="tags">
-            <tags :icons="search.icons" :hasClear="true" @clearTag="clearTag" style="min-height: 34px;width:100%;padding-bottom:2px;margin-bottom:12px;border-bottom:1px solid #dad5d5"/>
-            <div class="tagsFromBtn">
-              <filterTags 
-              :showFilterContent="showFilterContent" 
-              :oneClearTag="oneClearTag" 
-              :icons="search.icons"
-              :reAllTags="reAllTags"
-              @setAllTags="setAllTags"
-              @reFilter="reFilter"
-              @setShowFilterContent="setShowFilterContent" />
-              <!-- <el-button type="primary" @click="openAddtags" icon="el-icon-plus" style="margin-left:10px" size="mini" plain>新增标签</el-button> -->
-            </div>
+            <tags :icons="filterTags(ruleForm.tags)" style="width:240px"/>
           </el-form-item>
         </el-form>
         <fileManager @setPath="getPath" :fileManagerProps="fileManagerProps" v-if="fileManagerProps.dialogVisible" />
@@ -64,15 +35,18 @@
 
 <script>
 import addTagsVue from '../tags/addTags.vue';
-import filterTags from '../tags/filterTags.vue';
+// import filterTags from '../tags/filterTags.vue';
 import tags from '../tags/tags.vue';
 import addConnector from './addConnector.vue';
+import { func_gts_dataset_put } from '@/api/dataset'
 import fileManager from '@/components/fileManager/fileManager.vue';
 export default {
   components:{
-    filterTags , tags , addTagsVue , addConnector , fileManager
+    // filterTags ,
+    tags , addTagsVue , addConnector , fileManager
   },
   props:{
+    iconsall:Array,
     editDataProps:Object
   },
   data() {
@@ -88,59 +62,24 @@ export default {
         input:'',
         icons:[]
       },
-      dataType:[{
-        name: '点云',
-        value: 'pointCloud'
-      }, {
-        name: '摄像头视频',
-        value: 'cameraVideo'
-      }, {
-        name: '感知视频',
-        value: 'perceptualVideo'
-      }, {
-        name: 'can',
-        value: 'can'
-      }, {
-        name: '高精惯导',
-        value: 'inertialNavigation'
-      }, {
-        name: '高精地图',
-        value: 'map'
-      }, {
-        name: '自动化标注成果',
-        value: 'autoLabeling'
-      }, {
-        name: '人工标注成果',
-        value: 'manualLabeling'
-      }],
       addTagsInnerVisible:false,
       addConnectorInnerVisible:false,
-      iconsall:[],
+      // iconsall:[],
       showFilterContent:false,
       loading: true,
       ruleForm: {
         name: '',
-        project: this.$route.params.id,
-        connector: '',
-        tags: [],
+        connector: 'label-data-connector',
+        tag_id: '',
+        tagsTrip:[],
         prefix: '',
-        category: '',
+        description:'',
+        id: '',
+        tags: []
       },
       rules: {
         name: [
           { required: true, message: this.$t(`dataSet['请输入数据集名称']`), trigger: 'blur' }
-        ],
-        prefix: [
-          { required: true, message: this.$t(`dataSet['请选择数据地址']`), trigger: 'blur' },
-        ],
-        connector: [
-          { required: true, message: this.$t(`dataSet['请选择连接器']`), trigger: 'change' }
-        ],
-        category: [
-          { required: true, message: this.$t(`dataSet['请选择连接器类型']`), trigger: 'change' }
-        ],
-        tags:[
-          { type: 'array', required: true, message: this.$t(`dataSet['请至少选择一个标签']`) }
         ]
       },
       connectorconfigs:[],
@@ -150,46 +89,29 @@ export default {
       initTags:false
     };
   },
-  watch:{
-    'search.icons':{
-      handler(newVal){
-        if (newVal && newVal.length > 0) {
-          this.$refs.ruleForm.clearValidate(['tags']);
-        }
-        this.ruleForm.tags = []
-        for(let i=0;i<newVal.length;i++){
-          this.ruleForm.tags.push(newVal[i].id)
-        }
-      },
-      deep: true
-    },
-    iconsall:{
-      handler(newVal){
-        if(!this.initTags){
-          for(let i=0;i<newVal.length;i++){
-            for(let j=0;j<this.editDataProps.row.tags.length;j++){
-              if(newVal[i].id == this.editDataProps.row.tags[j]){
-                newVal[i].hasItem = true
-                this.search.icons.push(newVal[i])
-              }
-            }
-          }
-          this.initTags = true
-        }
-      },
-      deep: true
-    }
-  },
   created(){
     let row = JSON.parse(JSON.stringify(this.editDataProps.row))
-    this.ruleForm.category = row.category
     this.ruleForm.connector = row.connector
+    this.ruleForm.tag_id = row.tags[0]
     this.ruleForm.tags = row.tags
     this.ruleForm.prefix = row.prefix
     this.ruleForm.name = row.name
-    this.getConnectorConfig()
+    this.ruleForm.id = row.id
+    this.ruleForm.description = row.description
   },
   methods:{
+    filterTags(tags){
+      let tagsArr = []
+      let iconsall = this.iconsall;
+      for(let i=0;i<tags.length;i++){
+        for(let j=0;j<iconsall.length;j++){
+          if(iconsall[j].id == tags[i]){
+            tagsArr.push(iconsall[j])
+          }
+        }
+      }
+      return tagsArr;
+    },  
     getPath(path){
       this.ruleForm.prefix = path;
       this.$refs.input.blur();
@@ -291,12 +213,25 @@ export default {
     submitForm(formName) {
       this.$refs[formName].validate((valid) => {
         if (valid) {
-          console.log(this.ruleForm,'this.ruleForm')
-          this.$api['updateItem']('datasets',this.editDataProps.row.id,this.ruleForm).then(res=>{
+          // this.$api['updateItem']('datasets',this.editDataProps.row.id,this.ruleForm).then(res=>{
+          //   this.$message({
+          //     message: `${this.ruleForm.name} ${this.$t(`common['编辑成功']`)}`,
+          //     type: 'success'
+          //   });
+          //   this.$emit('closeEditDataDom');
+          // })
+          func_gts_dataset_put({   
+            "id": this.ruleForm.id,
+            "name": this.ruleForm.name,
+            "description": this.ruleForm.description,
+            "tag_id": this.ruleForm.tag_id,
+            "prefix": this.ruleForm.prefix,
+          }).then(res => {
             this.$message({
               message: `${this.ruleForm.name} ${this.$t(`common['编辑成功']`)}`,
               type: 'success'
             });
+
             this.$emit('closeEditDataDom');
           })
         } else {
