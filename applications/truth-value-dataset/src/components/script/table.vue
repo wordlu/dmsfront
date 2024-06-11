@@ -114,8 +114,6 @@
             </span>
             <el-dropdown-menu slot="dropdown">
               <el-dropdown-item command="数据详情" icon="el-icon-more">数据详情</el-dropdown-item>
-              <el-dropdown-item command="成果" icon="el-icon-more">成果</el-dropdown-item>
-              <el-dropdown-item command="创建报告" icon="el-icon-more">创建报告</el-dropdown-item>
             </el-dropdown-menu>
           </el-dropdown>
         </template>

@@ -74,7 +74,7 @@ export default {
       activeRow:{},
       params:{
         offset:0,
-        limit:10,
+        limit:2,
         sort:'-created',
       },
     }
@@ -95,6 +95,7 @@ export default {
           delete this.params.fuzzyMatch
         }
         this.params.tag_id = tags.toString()
+        this.params.offset = 0
         this.getList()
       },
       deep: true

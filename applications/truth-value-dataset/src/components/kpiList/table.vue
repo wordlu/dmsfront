@@ -465,7 +465,9 @@ export default {
       if (this.datasetcat === "OBU") {
         ip = this.ingress.find(it => it.description === '车端评测').ingress
       } else if (this.datasetcat === "RSU") {
-        ip = this.ingress.find(it => it.description === '车端评测').ingress
+        ip = this.ingress.find(it => it.description === '场端评测').ingress
+      } else {
+        ip = this.ingress.find(it => it.description === '场真车dut').ingress
       }
       return ip
     },
@@ -474,7 +476,9 @@ export default {
       if (this.datasetcat === "OBU") {
         flowid = this.ingress.find(it => it.description === '车端评测').flow_id
       } else if (this.datasetcat === "RSU") {
-        flowid = this.ingress.find(it => it.description === '车端评测').flow_id
+        flowid = this.ingress.find(it => it.description === '场端评测').flow_id
+      } else {
+        flowid = this.ingress.find(it => it.description === '场真车dut').flow_id
       }
       return flowid
     },
