@@ -41,7 +41,6 @@
     <div class="table_list">
       <dataSetTable :reList="reList" :iconsall="iconsall" :search="search" @openEditDataDom="openEditDataDom" @showDetailClick="showDetailClick" />
     </div>
-    
     <addDataVue @closeAddDataDom="closeAddDataDom" :addDataProps="addDataProps" v-if="addDataProps.dialogVisible"/>
     <editData @closeEditDataDom="closeEditDataDom" :iconsall="iconsall" :editDataProps="editDataProps" v-if="editDataProps.dialogVisible"/>
     <showConnectorDetail 

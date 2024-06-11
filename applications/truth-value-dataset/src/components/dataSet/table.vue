@@ -45,7 +45,7 @@
         @size-change="handleSizeChange"
         @current-change="handleCurrentChange"
         :current-page.sync="currentPage"
-        :page-size="10"
+        :page-size="params.limit"
         layout="prev, pager, next, jumper"
         :total="total">
       </el-pagination>
@@ -72,38 +72,11 @@ export default {
       currentPage:0,
       total:0,
       activeRow:{},
-      dataType:[{
-        name: '点云',
-        value: 'pointCloud'
-      }, {
-        name: '摄像头视频',
-        value: 'cameraVideo'
-      }, {
-        name: '感知视频',
-        value: 'perceptualVideo'
-      }, {
-        name: 'can',
-        value: 'can'
-      }, {
-        name: '高精惯导',
-        value: 'inertialNavigation'
-      }, {
-        name: '高精地图',
-        value: 'map'
-      }, {
-        name: '自动化标注成果',
-        value: 'autoLabeling'
-      }, {
-        name: '人工标注成果',
-        value: 'manualLabeling'
-      }],
       params:{
         offset:0,
         limit:10,
         sort:'-created',
-        "filter[created][min]":'2000-01-01 00:00:00'
       },
-      customflow:false
     }
   },
   watch:{
@@ -117,20 +90,17 @@ export default {
           tags.push(item.id)
         });
         if(newVal.input !== '' || newVal.input){
-          this.params.fuzzyMatch = [
-            'name',newVal.input
-          ]
+          this.params.name = newVal.input
         }else{
           delete this.params.fuzzyMatch
         }
-        this.params.tags = tags.toString()
+        this.params.tag_id = tags.toString()
         this.getList()
       },
       deep: true
     }
   },
   created(){
-    this.customflow = jsCookie.get('customflow') === 'true'?true:false
     this.getList()
   },
   methods: {
@@ -147,7 +117,10 @@ export default {
       return tagsArr;
     },
     getList(){
-      func_gts_dataset({category:this.$route.params.id}).then(res => {
+      func_gts_dataset({
+        category:this.$route.params.id,
+        ...this.params
+      }).then(res => {
         this.total = res.meta.count
         this.tableData = res.data.map(it => {
           const item = it.attributes
@@ -217,10 +190,6 @@ export default {
         }else{
             return '0KB'
         }
-    },
-    formatterType(type) {
-      const item = this.dataType.filter(it => it.value === type)[0]
-      return item ? item.name : type
     },
     formatter(thistime, fmt) {
       if (!thistime) return '--'
