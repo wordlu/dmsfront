@@ -51,11 +51,7 @@ service.interceptors.response.use(
       MessageBox.alert(res.errorMessage == "User exists with same username"?'该用户名已存在':res.error_message, '冲突提示', {
         confirmButtonText: '确定'
       });
-    }else{
-      Message.error(res.errorMessage?res.errorMessage:res.error_message)
-    }
-
-    if(error == 'Error: Request failed with status code 401'){
+    } else if(error == 'Error: Request failed with status code 401'){
       if(Cookies.get('refresh_token')){
         if(resetTokenExpire == 0){
           await store.dispatch('operation/resetToken',Cookies.get('refresh_token')).then((res) => {
@@ -95,7 +91,7 @@ service.interceptors.response.use(
         });
       }
       resetTokenExpire++
-    }else if(error == 'Error: Request failed with status code 403'){
+    } else if(error == 'Error: Request failed with status code 403'){
       MessageBox.alert('该账户未分配权限，请联系管理员', '权限分配', {
         confirmButtonText: '确定',
         callback: action => {
@@ -109,6 +105,12 @@ service.interceptors.response.use(
           }
         }
       });
+    } else{
+      let errmsg = res.errorMessage ? res.errorMessage : res.error_message
+      if (!errmsg) {
+        errmsg = res.errors ? res.errors[0].detail : "请求失败"
+      }
+      Message.error(errmsg)
     }
     // return handleResponseError(res, message);
     return Promise.reject(res,message)

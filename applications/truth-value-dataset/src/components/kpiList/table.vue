@@ -620,7 +620,6 @@ export default {
       if(command == '数据详情'){
         this.$router.push(`/project/projectTruthValueFlowHistory/${flowId}?reqip=${this.filterTagsVueIP}`)
       } else if(command == '成果'){
-        debugger
         this.$router.push(`/project/kpiManageInfoTruthValue/${row.id}?reqip=${this.filterTagsVueIP}`)
       } else if(command == '创建报告'){
         this.sceneInfo = row
