@@ -349,7 +349,6 @@ export default {
     },
     getUserList(){
       this.getList()
-      console.log('getUserList');
     },
     groupsList(data){
       console.log(data,'dagroupsList');
@@ -519,6 +518,7 @@ export default {
       this.getList()
     },
     getList(){
+      this.options.isdeleted = false
       this.$api['findAll']('users',this.options).then(res=>{
         this.tableData = res.data;
         this.total = res.count;
