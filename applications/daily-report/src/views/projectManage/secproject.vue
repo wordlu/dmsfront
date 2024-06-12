@@ -129,9 +129,9 @@
                   <el-button @click="handleClickDropdown(scope.row)" type="text" size="small" icon="el-icon-more"></el-button>
                 </span>
                 <el-dropdown-menu slot="dropdown">
-                  <el-dropdown-item command="编辑"  size="small" v-if="scope.row.status !== '已关闭'&&scope.row.status !== '已关闭'" icon="el-icon-more">编辑</el-dropdown-item>
+                  <el-dropdown-item command="编辑"  size="small" v-if="scope.row.status !== '结项'&&scope.row.status !== '结项'" icon="el-icon-more">编辑</el-dropdown-item>
                   <el-dropdown-item command="删除"  size="small"  icon="el-icon-more">删除</el-dropdown-item>
-                  <el-dropdown-item command="关联"  size="small" v-if="(scope.row.status !== '关闭'&&scope.row.status !== '已关闭')&&!hassecprojectname(scope.row.shortname) && !scope.row.approvaldate" icon="el-icon-more">关联</el-dropdown-item>
+                  <el-dropdown-item command="关联"  size="small" v-if="(scope.row.status !== '结项'&&scope.row.status !== '结项')&&!hassecprojectname(scope.row.shortname) && !scope.row.approvaldate" icon="el-icon-more">关联</el-dropdown-item>
                 </el-dropdown-menu>
               </el-dropdown>
             </template>
@@ -188,10 +188,12 @@ export default {
       managers:[],
       departments:["售前部门"],
       status:[
-        '进行中',
+        '售前',
+        '实施',
         '暂停',
-        '已关闭',
-        '延期'
+        '定点失败',
+        '结项',
+        '中止'
       ],
       projecttypes:[
         '售前'

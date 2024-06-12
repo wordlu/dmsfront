@@ -205,7 +205,7 @@
                 <el-dropdown-menu slot="dropdown">
                   <el-dropdown-item command="编辑" @click="editObject(scope.row)" size="small" :disabled="btnFrontend('buttonporjectListEditProject')" icon="el-icon-more">编辑</el-dropdown-item>
                   <el-dropdown-item command="删除" @click="deleteObject(scope.row)" size="small" :disabled="btnFrontend('buttonporjectListDeleteProject')" icon="el-icon-more">删除</el-dropdown-item>
-                  <el-dropdown-item command="添加人员" :disabled="scope.row.status =='已关闭'" @click="showPeopleSet(scope.row)" size="small" icon="el-icon-more">添加人员</el-dropdown-item>
+                  <el-dropdown-item command="添加人员" :disabled="scope.row.status =='结项'" @click="showPeopleSet(scope.row)" size="small" icon="el-icon-more">添加人员</el-dropdown-item>
 
                 </el-dropdown-menu>
               </el-dropdown>
@@ -260,7 +260,7 @@ export default {
         limit:15,
         offset:0,
         sort:'-created',
-        level:1
+        level:2
       },
       isVp:false,
       isLeader:false,
@@ -285,10 +285,16 @@ export default {
       managers:[],
       departments:[],
       status:[
-        '进行中',
+        '售前',
+        '实施',
         '暂停',
-        '已关闭',
-        '延期'
+        '定点失败',
+        '结项',
+        '中止'
+        // '进行中',
+        // '暂停',
+        // '已关闭',
+        // '延期'
       ],
       projecttypes:[
         'SA-客户交付项目','RD-研发项目','MA-售前支持项目','MNG-内部管理项目'
@@ -393,7 +399,7 @@ export default {
           let list=res.data.departments
 
           // this.tableData = res.data.projects;
-          let list2 = list.filter((item) => item.level == 2 )
+          let list2 = list.filter((item) => item.level == 3 )
           // let manager = res.data.manager
 
           this.managers = res.data.manager

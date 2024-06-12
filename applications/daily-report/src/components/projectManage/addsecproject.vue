@@ -117,10 +117,12 @@ export default {
         '售前'
       ],
       status:[
-        '进行中',
+        '售前',
+        '实施',
         '暂停',
-        '已关闭',
-        '延期'
+        '定点失败',
+        '结项',
+        '中止'
       ],
       pickerOptions: {
         shortcuts: [{
