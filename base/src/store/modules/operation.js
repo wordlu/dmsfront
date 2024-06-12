@@ -718,7 +718,7 @@ const actions = {
           )
         }
         // 登录真值系统
-        else if (window.server.client_name === 'geely') {
+        else if (window.server.client_name === 'yz-gt') {
           accessRoutes.push(
             {
               path: '/',
