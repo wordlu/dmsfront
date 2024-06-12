@@ -127,8 +127,8 @@
             </span>
             <el-dropdown-menu slot="dropdown">
               <el-dropdown-item command="数据详情" icon="el-icon-more">数据详情</el-dropdown-item>
-              <el-dropdown-item command="成果" icon="el-icon-more">成果</el-dropdown-item>
-              <el-dropdown-item command="创建报告" icon="el-icon-more">创建报告</el-dropdown-item>
+              <el-dropdown-item v-show="scope.row.status === 'success'" command="成果" icon="el-icon-more">成果</el-dropdown-item>
+              <el-dropdown-item v-show="scope.row.status === 'success'" command="创建报告" icon="el-icon-more">创建报告</el-dropdown-item>
             </el-dropdown-menu>
           </el-dropdown>
         </template>
@@ -150,22 +150,10 @@
       width="40%"
       :before-close="handleClose">
       <span>
-        <el-form :model="ruleForm" :rules="rules" ref="ruleForm" size="mini" label-width="100px" class="demo-ruleForm">
-          <!-- 新增备注 -->
-          <el-form-item label="描述">
-            <el-input
-              type="textarea"
-              :rows="2"
-              placeholder="请填写描述"
-              v-model="ruleForm.description">
-            </el-input>
-          </el-form-item>
-          <!-- 数据集 -->
+        <el-form :model="ruleForm" :rules="rules" ref="ruleForm" size="mini" label-width="100px" class="create-task">
           <el-form-item label="DUT数据集" prop="DUTdataset">
-            <el-collapse accordion v-model="DUTdatasetCollapse">
-              <el-collapse-item name="DUTdataset">
                 <div class="dataset-select">
-                  <el-radio-group v-model="datasetcat" style="margin-bottom: 20px;" disabled>
+                  <el-radio-group v-model="datasetcat_dut" style="margin-bottom: 20px;" disabled>
                     <el-radio-button label="OBU">车端</el-radio-button>
                     <el-radio-button label="RSU">场端</el-radio-button>
                   </el-radio-group>
@@ -179,14 +167,10 @@
                     </el-option>
                   </el-select>
                 </div>
-              </el-collapse-item>
-            </el-collapse>
           </el-form-item>
-          <el-form-item label="GT数据集" prop="GTdataset">
-            <el-collapse accordion v-model="GTdatasetCollapse">
-              <el-collapse-item name="GTdataset">
+          <el-form-item label="GT数据集" prop="GTdataset" class="params-setup">
                 <div class="dataset-select">
-                  <el-radio-group v-model="datasetcat" style="margin-bottom: 20px;" disabled>
+                  <el-radio-group v-model="datasetcat_gt" style="margin-bottom: 20px;" disabled>
                     <el-radio-button label="OBU">车端</el-radio-button>
                     <el-radio-button label="RSU">场端</el-radio-button>
                   </el-radio-group>
@@ -200,46 +184,46 @@
                     </el-option>
                   </el-select>
                 </div>
-              </el-collapse-item>
-            </el-collapse>
           </el-form-item>
           <!-- 参数配置 -->
-          <el-form-item label="参数配置" prop="script">
-            <el-collapse accordion v-model="scriptCollapse">
-              <el-collapse-item name="script">
-                <div class="params">
-                  <div class="params-list">
-                    <!-- 参数列表 -->
-                    <div class="params-item" v-for="(val, key, index) in execParams" :key="key">
-                      <!-- 分割线 -->
-                      <p class="split-line" :class="{ 'hide': index === 0 }"></p>
-                      <!--参数下子标题  -->
-                      <p class="params-item-name">{{ val.title }}</p>
-                      <!-- 输入参数区域 -->
-                      <div v-for="(p_val, p_key, p_index) in val.params" :key="p_key" :class="{ 'pt-4': p_index !== 0 }">
-                        <p class="params-item-key">{{ p_val.title }}</p>
-                        <!-- 开关 -->
-                        <el-switch v-if="p_val.controltype == 'switch'" v-model="p_val.value" :active-value="'true'"
-                          :inactive-value="'false'"></el-switch>
-                        <!-- 多选 -->
-                        <el-select v-else-if="p_val.controltype == 'select'" class="params-item-key-val" v-model="p_val.value"
-                          @change="(value) => changeOptions(p_val, p_val.key, value)">
-                          <el-option :key="item_selete.label" v-if="p_val.options" v-for="item_selete in p_val.options" :label="item_selete.label"
-                            :value="item_selete.value"></el-option>
-                        </el-select>
-                        <!-- 原始input -->
-                        <el-input v-else class="params-item-key-val" v-model="p_val.value" />
-                      </div>
-                    </div>
+          <el-form-item label="" prop="script" v-if="showDetail" class="params-setup">
+            <div class="title">参数配置:</div>
+            <div class="params">
+              <div class="params-list">
+                <!-- 参数列表 -->
+                <div class="params-item" v-for="(val, key, index) in execParams" :key="key">
+                  <!-- 分割线 -->
+                  <p class="split-line" :class="{ 'hide': index === 0 }"></p>
+                  <!--参数下子标题  -->
+                  <p class="params-item-name">{{ val.title }}</p>
+                  <!-- 输入参数区域 -->
+                  <div v-for="(p_val, p_key, p_index) in val.params" :key="p_key" :class="{ 'pt-4': p_index !== 0 }">
+                    <p class="params-item-key">{{ p_val.title }}</p>
+                    <!-- 开关 -->
+                    <el-switch v-if="p_val.controltype == 'switch'" v-model="p_val.value" :active-value="'true'"
+                      :inactive-value="'false'"></el-switch>
+                    <!-- 多选 -->
+                    <el-select v-else-if="p_val.controltype == 'select'" class="params-item-key-val" v-model="p_val.value"
+                      @change="(value) => changeOptions(p_val, p_val.key, value)">
+                      <el-option :key="item_selete.label" v-if="p_val.options" v-for="item_selete in p_val.options" :label="item_selete.label"
+                        :value="item_selete.value"></el-option>
+                    </el-select>
+                    <!-- 原始input -->
+                    <el-input v-else class="params-item-key-val" v-model="p_val.value" />
                   </div>
                 </div>
-              </el-collapse-item>
-            </el-collapse>
+              </div>
+              <div class="empty-params" v-show="isEmptyObject(execParams)">暂无参数</div>
+            </div>
           </el-form-item>
         </el-form>
       </span>
       <span slot="footer" class="dialog-footer">
-        <el-button @click="dialogVisible = false">{{$t(`common['取消']`)}}</el-button>
+        <el-button @click="showDetail = !showDetail">详细信息
+          <i class="el-icon-d-arrow-right el-icon--right" style="transform:rotate(90deg)" v-show="!showDetail"></i>
+          <i class="el-icon-d-arrow-left el-icon--right" style="transform:rotate(90deg)" v-show="showDetail"></i>
+        </el-button>
+        <el-button @click="handleClose">{{$t(`common['取消']`)}}</el-button>
         <el-button type="primary" @click="createTaskSubmit">{{$t(`common['确认']`)}}</el-button>
       </span>
     </el-dialog>
@@ -283,6 +267,7 @@ export default {
   },
   data(){
     return{
+      showDetail: false,
       statusMap: {
         'failed': '失败',
         'running': '进行中',
@@ -301,7 +286,8 @@ export default {
       scriptCollapse: ['script'],
       gtdatasets: [],
       dutdatasets: [],
-      datasetcat: '',
+      datasetcat_gt: '',
+      datasetcat_dut: '',
       dialogVisible: false,
       count: 0,
       rules: {
@@ -406,16 +392,28 @@ export default {
       },
       deep: true
     },
-    datasetcat(newV,oldV){
-      this.getDatasetList()
-    }
+    // datasetcat(newV,oldV){
+    //   this.getDatasetList()
+    // }
   },
   async mounted(){
     await this.gtsIngress()
-    // this.getTaskList()
-    this.datasetcat = this.$route.params.id
+    this.getdatasetcat()
   },
   methods: {
+    getdatasetcat() {
+      const cat = this.$route.params.id
+      if (cat === 'OBU' || cat === 'RSU') {
+        this.datasetcat_dut = cat
+        this.datasetcat_gt = cat
+      } else {
+        this.datasetcat_dut = 'OBU'
+        this.datasetcat_gt = 'RSU'
+      }
+    },
+    isEmptyObject(obj) {
+      return Object.keys(obj).length === 0 && obj.constructor === Object;
+    },
     getoverviewstatus(data, type) {
       return data.find(it => it.name === type).color
     },
@@ -441,7 +439,8 @@ export default {
             type: 'warning'
         })
         .then(_ => {
-          done();
+          this.showDetail = false
+          this.dialogVisible = false
         })
         .catch(_ => {});
     },
@@ -462,9 +461,10 @@ export default {
     },
     getIp() {
       let ip = ''
-      if (this.datasetcat === "OBU") {
+      const cat = this.$route.params.id
+      if (cat === "OBU") {
         ip = this.ingress.find(it => it.description === '车端评测').ingress
-      } else if (this.datasetcat === "RSU") {
+      } else if (cat === "RSU") {
         ip = this.ingress.find(it => it.description === '场端评测').ingress
       } else {
         ip = this.ingress.find(it => it.description === '场真车dut').ingress
@@ -473,9 +473,10 @@ export default {
     },
     getFlowId() {
       let flowid = ''
-      if (this.datasetcat === "OBU") {
+      const cat = this.$route.params.id
+      if (cat === "OBU") {
         flowid = this.ingress.find(it => it.description === '车端评测').flow_id
-      } else if (this.datasetcat === "RSU") {
+      } else if (cat === "RSU") {
         flowid = this.ingress.find(it => it.description === '场端评测').flow_id
       } else {
         flowid = this.ingress.find(it => it.description === '场真车dut').flow_id
@@ -484,10 +485,15 @@ export default {
     },
     getTagId(type) {
       let id = ''
-      const name = type === "gtdatasets" ? '车端真值' : '车端待测'
-      if (this.datasetcat === "OBU") {
+      const datasetcat = type === "gtdatasets" ? 'datasetcat_gt' : 'datasetcat_dut'
+      if (this[datasetcat] === "OBU") {
+        const name = type === "gtdatasets" ? '车端真值' : '车端待测'
         id = this.iconsall.find(it => it.name === name).id
-      } else if (this.datasetcat === "RSU") {
+      } else if (this[datasetcat] === "RSU") {
+        const name = type === "gtdatasets" ? '场端真值' : '场端待测'
+        id = this.iconsall.find(it => it.name === name).id
+      } else {
+        const name = type === "gtdatasets" ? '场端真值' : '车端待测'
         id = this.iconsall.find(it => it.name === name).id
       }
       return id
@@ -639,6 +645,34 @@ export default {
   height: 100%;
   position: relative;
 
+  .el-dialog {
+
+    .el-dialog__body {
+      overflow-y: auto;
+      height: auto;
+
+      .create-task {
+
+        .el-form-item--mini.el-form-item, .el-form-item--small.el-form-item {
+          margin-bottom: 0;
+        }
+
+        .params-setup {
+
+          .title {
+            font-size: 14px;
+            color: #606266;
+            font-weight: bold;
+          }
+          .el-form-item__content {
+            margin-left: 32px !important;
+          }
+        }
+
+      }
+    }
+    }
+
   .el-dropdown, .el-dropdown-link  {
     font-size: 14px !important;
   }
@@ -664,7 +698,7 @@ export default {
   .params {
     display: flex;
     flex-direction: column;
-    max-height:120px;
+    max-height: 400px;
 
     &-content {
       flex: 1;
@@ -689,7 +723,7 @@ export default {
       padding-top: 24px 0;
 
       &-name {
-        margin-top: 24px;
+        margin-top: 10px;
         font-weight: 600;
         font-size: 12px;
         line-height: 20px;
@@ -766,6 +800,11 @@ export default {
     border-color: #ff7900 !important;
     background-color: #FFF1E5 !important;
     color: #ff7900 !important;
+  }
+  .el-button--default:focus {
+    background: #FFF;
+    border: 1px solid #DCDFE6;
+    color: #606266 !important;
   }
 
   .el-table__header-wrapper {

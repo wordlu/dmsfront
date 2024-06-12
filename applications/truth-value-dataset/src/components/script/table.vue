@@ -1,5 +1,5 @@
 <template>
-  <div class="script_table" ref="chartAreaItem" >
+  <div class="script_table_gt" ref="chartAreaItem">
     <div class="head">
       <div class="title">
         <i class="el-icon-s-order"></i>
@@ -12,101 +12,68 @@
     <!-- 筛选 -->
     <div class="search">
       <div class="search-input">
-        <el-input
-          placeholder="搜索数据集名称"
-          prefix-icon="el-icon-search"
-          clearable
-          v-model="searchForm.input">
+        <el-input placeholder="搜索数据集名称" prefix-icon="el-icon-search" clearable v-model="searchForm.input">
         </el-input>
         <div class="vertical"></div>
       </div>
       <!-- 筛选按钮 -->
-      <filterTagsVue
-        v-if="showTags"
-        categoryStr="真值系统"
-        :showFilterContent="showFilterContent" 
-        :oneClearTag="oneClearTag" 
-        :ip="filterTagsVueIP"
-        :icons="searchForm.icons"
-        @setAllTags="setAllTags"
-        @reFilter="reFilter"
-        @setShowFilterContent="setShowFilterContent" />
-      <tagsVue style="height: 32px;margin-top: 4px;" :icons="searchForm.icons" @clearTag="clearTag" :hasClear="true"/>
+      <filterTagsVue v-if="showTags" categoryStr="真值系统" :showFilterContent="showFilterContent"
+        :oneClearTag="oneClearTag" :ip="filterTagsVueIP" :icons="searchForm.icons" @setAllTags="setAllTags"
+        @reFilter="reFilter" @setShowFilterContent="setShowFilterContent" />
+      <tagsVue style="height: 32px;margin-top: 4px;" :icons="searchForm.icons" @clearTag="clearTag" :hasClear="true" />
     </div>
-    <el-table 
-      ref="multipleTable"
-      :key="subStep"
-      :data="tableData"
-      stripe
+    <el-table ref="multipleTable" :key="subStep" :data="tableData" stripe
       style="width: 100%;height: calc(100vh - 340px);overflow: auto;">
-      <el-table-column
-        prop="id"
-        label="ID"
-        show-overflow-tooltip
-        width="240px">
+      <el-table-column prop="id" label="ID" show-overflow-tooltip width="240px">
         <template slot-scope="scope">
-        {{scope.row.id}}
+          {{ scope.row.id }}
         </template>
       </el-table-column>
-      <el-table-column
-        prop="status"
-        align="left"
-        label="状态"
-        width="120px">
+      <el-table-column prop="status" align="left" label="状态" width="120px">
         <template slot-scope="scope">
-          <div class="status-tag" :class="'status-tag-'+getStatusTag(scope.row.status)">
-            {{getStatusName(scope.row.status)}}
+          <div class="status-tag" :class="'status-tag-' + getStatusTag(scope.row.status)">
+            {{ getStatusName(scope.row.status) }}
           </div>
         </template>
       </el-table-column>
       <el-table-column label="原始数据集" width="120px" show-overflow-tooltip>
         <template slot-scope="scope">
-          {{scope.row.dut_dataset}}
+          {{ scope.row.dut_dataset }}
         </template>
       </el-table-column>
       <!-- dut_dataset_tags -->
-      <el-table-column  
-        label="原始tag" align="center" width="100px">
+      <el-table-column label="原始tag" align="center" width="100px">
         <template slot-scope="scope">
-          <tags v-if="iconsall.length > 0" :icons="filterTags(scope.row.dut_dataset_tags)" :hasClear="false"/>
+          <tags v-if="iconsall.length > 0" :icons="filterTags(scope.row.dut_dataset_tags)" :hasClear="false" />
         </template>
       </el-table-column>
       <!-- 任务起始时间 -->
-      <el-table-column 
-        label="任务起始时间" width="240" align="center">
+      <el-table-column label="任务起始时间" width="240" align="center">
         <template slot-scope="scope">
           <div style="display:flex; flex-direction:column; align-items: center;">
             <div>{{ formatter(scope.row.start_time, "yyyy-MM-dd hh:mm:ss") }}</div>
             <div> - </div>
-            <div>{{ formatter(scope.row.end_time,"yyyy-MM-dd hh:mm:ss") }}</div>
+            <div>{{ formatter(scope.row.end_time, "yyyy-MM-dd hh:mm:ss") }}</div>
           </div>
         </template>
       </el-table-column>
       <el-table-column label="真值数据集" width="120px" show-overflow-tooltip>
         <template slot-scope="scope">
-          {{scope.row.gt_dataset}}
+          {{ scope.row.gt_dataset }}
         </template>
       </el-table-column>
       <!-- gt_dataset_tags -->
-      <el-table-column  
-        label="真值tag" align="center" width="100px">
+      <el-table-column label="真值tag" align="center" width="100px">
         <template slot-scope="scope">
-          <tags v-if="iconsall.length > 0" :icons="filterTags(scope.row.gt_dataset_tags)" :hasClear="false"/>
+          <tags v-if="iconsall.length > 0" :icons="filterTags(scope.row.gt_dataset_tags)" :hasClear="false" />
         </template>
       </el-table-column>
-      <el-table-column
-        prop="description"
-        show-overflow-tooltip
-        align="center"
-        label="描述">
+      <el-table-column prop="description" show-overflow-tooltip align="center" label="描述">
         <template slot-scope="scope">
-        {{scope.row.description}}
+          {{ scope.row.description }}
         </template>
       </el-table-column>
-      <el-table-column
-        prop="name"
-        label="操作"
-        width="50">
+      <el-table-column prop="name" label="操作" width="50">
         <template slot-scope="scope">
           <el-dropdown @command="(val) => handleCommand(val, scope.row)">
             <span class="el-dropdown-link">
@@ -120,101 +87,78 @@
       </el-table-column>
     </el-table>
     <div class="paging">
-      <el-pagination
-        @size-change="handleSizeChange"
-        @current-change="handleCurrentChange"
-        :current-page.sync="currentPage"
-        :page-size="10"
-        layout="prev, pager, next"
-        :total="total">
+      <el-pagination @size-change="handleSizeChange" @current-change="handleCurrentChange"
+        :current-page.sync="currentPage" :page-size="10" layout="prev, pager, next" :total="total">
       </el-pagination>
     </div>
-    <el-dialog v-if="dialogVisible"
-      :title="$t(`common['创建任务']`)"
-      :visible.sync="dialogVisible"
-      width="40%"
-      :before-close="handleClose">
+    <el-dialog v-if="dialogVisible" :title="$t(`common['创建任务']`)" :visible.sync="dialogVisible"
+      width="30%" :before-close="handleClose">
       <span>
-        <el-form :model="ruleForm" :rules="rules" ref="ruleForm" size="mini" label-width="100px" class="demo-ruleForm">
-          <!-- 新增备注 -->
-          <el-form-item label="描述">
-            <el-input
-              type="textarea"
-              :rows="2"
-              placeholder="请填写描述"
-              v-model="ruleForm.description">
-            </el-input>
-          </el-form-item>
-          <!-- 数据集 -->
-          <el-form-item label="数据集" prop="dataset">
-            <el-collapse accordion v-model="datasetCollapse">
-              <el-collapse-item name="dataset">
-                <div class="dataset-select">
-                  <el-radio-group v-model="datasetcat" style="margin-bottom: 20px;" disabled>
-                    <el-radio-button label="OBU">车端</el-radio-button>
-                    <el-radio-button label="RSU">场端</el-radio-button>
-                  </el-radio-group>
+        <el-form :model="ruleForm" :rules="rules" ref="ruleForm" size="mini" label-width="100px" class="create-task">
+          <el-form-item label="数据集:" prop="dataset">
+            <div class="dataset-select">
+              <el-radio-group v-model="datasetcat" style="margin-bottom: 20px;" disabled>
+                <el-radio-button label="OBU">车端</el-radio-button>
+                <el-radio-button label="RSU">场端</el-radio-button>
+              </el-radio-group>
 
-                  <el-select v-model="ruleForm.datasetValue" placeholder="请选择">
-                    <el-option
-                      v-for="item in datasets"
-                      :key="item.id"
-                      :label="item.name"
-                      :value="item.id">
-                    </el-option>
-                  </el-select>
-                </div>
-              </el-collapse-item>
-            </el-collapse>
+              <el-select v-model="ruleForm.datasetValue" placeholder="请选择">
+                <el-option v-for="item in datasets" :key="item.id" :label="item.name" :value="item.id">
+                </el-option>
+              </el-select>
+            </div>
           </el-form-item>
           <!-- 参数配置 -->
-          <el-form-item label="参数配置" prop="script">
-            <el-collapse accordion v-model="scriptCollapse">
-              <el-collapse-item name="script">
-                <div class="params">
-                  <div class="params-list">
-                    <!-- 参数列表 -->
-                    <div class="params-item" v-for="(val, key, index) in execParams" :key="key">
-                      <!-- 分割线 -->
-                      <p class="split-line" :class="{ 'hide': index === 0 }"></p>
-                      <!--参数下子标题  -->
-                      <p class="params-item-name">{{ val.title }}</p>
-                      <!-- 输入参数区域 -->
-                      <div v-for="(p_val, p_key, p_index) in val.params" :key="p_key" :class="{ 'pt-4': p_index !== 0 }">
-                        <p class="params-item-key">{{ p_val.title }}</p>
-                        <!-- 开关 -->
-                        <el-switch v-if="p_val.controltype == 'switch'" v-model="p_val.value" :active-value="'true'"
-                          :inactive-value="'false'"></el-switch>
-                        <!-- 多选 -->
-                        <el-select v-else-if="p_val.controltype == 'select'" class="params-item-key-val" v-model="p_val.value"
-                          @change="(value) => changeOptions(p_val, p_val.key, value)">
-                          <el-option :key="item_selete.label" v-if="p_val.options" v-for="item_selete in p_val.options" :label="item_selete.label"
-                            :value="item_selete.value"></el-option>
-                        </el-select>
-                        <!-- 原始input -->
-                        <el-input v-else class="params-item-key-val" v-model="p_val.value" />
-                      </div>
-                    </div>
+          <el-form-item label="" prop="script" v-if="showDetail" class="params-setup">
+            <div class="title">参数配置:</div>
+            <div class="params">
+              <div class="params-list" v-show="!isEmptyObject(execParams)">
+                <!-- 参数列表 -->
+                <div class="params-item" v-for="(val, key, index) in execParams" :key="key">
+                  <!-- 分割线 -->
+                  <p class="split-line" :class="{ 'hide': index === 0 }"></p>
+                  <!--参数下子标题  -->
+                  <p class="params-item-name">{{ val.title }}</p>
+                  <!-- 输入参数区域 -->
+                  <div v-for="(p_val, p_key, p_index) in val.params" :key="p_key" :class="{ 'pt-4': p_index !== 0 }">
+                    <p class="params-item-key">{{ p_val.title }}</p>
+                    <!-- 开关 -->
+                    <el-switch v-if="p_val.controltype == 'switch'" v-model="p_val.value" :active-value="'true'"
+                      :inactive-value="'false'"></el-switch>
+                    <!-- 多选 -->
+                    <el-select v-else-if="p_val.controltype == 'select'" class="params-item-key-val"
+                      v-model="p_val.value" @change="(value) => changeOptions(p_val, p_val.key, value)">
+                      <el-option :key="item_selete.label" v-if="p_val.options" v-for="item_selete in p_val.options"
+                        :label="item_selete.label" :value="item_selete.value"></el-option>
+                    </el-select>
+                    <!-- 原始input -->
+                    <el-input v-else class="params-item-key-val" v-model="p_val.value" />
                   </div>
                 </div>
-              </el-collapse-item>
-            </el-collapse>
+              </div>
+              <div class="empty-params" v-show="isEmptyObject(execParams)">暂无参数</div>
+            </div>
           </el-form-item>
         </el-form>
       </span>
       <span slot="footer" class="dialog-footer">
-        <el-button @click="dialogVisible = false">{{$t(`common['取消']`)}}</el-button>
-        <el-button type="primary" @click="createTaskSubmit">{{$t(`common['确认']`)}}</el-button>
+        <el-button @click="showDetail = !showDetail">详细信息
+          <i class="el-icon-d-arrow-right el-icon--right" style="transform:rotate(90deg)" v-show="!showDetail"></i>
+          <i class="el-icon-d-arrow-left el-icon--right" style="transform:rotate(90deg)" v-show="showDetail"></i>
+        </el-button>
+        <el-button @click="handleClose">{{ $t(`common['取消']`) }}</el-button>
+        <el-button type="primary" @click="createTaskSubmit">{{ $t(`common['确认']`) }}</el-button>
       </span>
     </el-dialog>
   </div>
 </template>
 <script>
-import { 
-  func_label_task_transition, 
-  func_list_label_task, 
-  func_label_task_transition_get, 
+import {
+  func_label_task_transition,
+  func_list_label_task,
+  func_label_task_transition_get,
   func_collect_data,
+  updateFlowExecute
 } from '@/api/stepList'
 import tags from '@/components/tags/tags.vue'
 import jsCookie from 'js-cookie'
@@ -226,18 +170,19 @@ import { func_gts_task_list, fetchFlowExecute, func_gts_ingress } from '@/api/st
 import { findAll } from '@/api/jsonApi'
 
 export default {
-  components:{
+  components: {
     tags,
     // insightpage,
     // reassignTaskVue,
     tagsVue,
     filterTagsVue
   },
-  props:{
-    search:Object,
+  props: {
+    search: Object,
   },
-  data(){
-    return{
+  data() {
+    return {
+      showDetail: false,
       statusMap: {
         'failed': '失败',
         'running': '进行中',
@@ -245,7 +190,7 @@ export default {
         'queued': '排队中'
       },
       execParams: [],
-      showTags:false,
+      showTags: false,
       filterTagsVueIP: '',
       ingress: [],
       datasetCollapse: ['dataset'],
@@ -254,9 +199,9 @@ export default {
       datasetcat: '',
       dialogVisible: false,
       count: 0,
-      searchForm:{
-        input:'',
-        icons:[],
+      searchForm: {
+        input: '',
+        icons: [],
         status: [],
         time: [],
         operator: [],
@@ -266,26 +211,26 @@ export default {
         datasetValue: '',
         connector: 'label-data-connector',
         tag_id: '',
-        tagsTrip:[],
+        tagsTrip: [],
         prefix: '',
-        description:'',
+        description: '',
       },
       rules: {
         name: [
           { required: true, message: '请输入标签名称', trigger: 'blur' }
         ],
       },
-      iconsall:[],
-      showFilterContent:false,
-      oneClearTag:{},
+      iconsall: [],
+      showFilterContent: false,
+      oneClearTag: {},
       subSteps: ['车端'],
       subStep: '',
       activeIndex: '',
-      runArridList:[],//标记已执行的 id列表
-      tableData:[],
-      currentPage:0,
-      total:0,
-      params:{
+      runArridList: [],//标记已执行的 id列表
+      tableData: [],
+      currentPage: 0,
+      total: 0,
+      params: {
         'offset': 0,
         'limit': 10,
       },
@@ -314,34 +259,34 @@ export default {
       },
       is_owner: false,
       is_admin: jsCookie.get('roles').includes('manager'),
-      reassignTaskProps:{
-        dialogVisible:false
+      reassignTaskProps: {
+        dialogVisible: false
       },
-      group_member:[],
+      group_member: [],
       status_count: [],
       currentRow: {},
       _user_id: '',
       removeWorkoffData: {
-        "remove_workoff": false, 
+        "remove_workoff": false,
         "on_working_time": "09:00",
         "off_working_time": "18:00"
       },
       accuracyData: {},
-      hasPermissions:false //拥有权限  允许获取list
+      hasPermissions: false //拥有权限  允许获取list
     }
   },
-  watch:{
-    search:{
-      handler(newVal){
+  watch: {
+    search: {
+      handler(newVal) {
         let tags = []
         newVal.icons.forEach(item => {
           tags.push(item.id)
         });
-        if(newVal.input !== '' || newVal.input){
+        if (newVal.input !== '' || newVal.input) {
           this.params.fuzzyMatch = [
-            'title',newVal.input
+            'title', newVal.input
           ]
-        }else{
+        } else {
           delete this.params.fuzzyMatch
         }
         this.params.tags = tags.toString()
@@ -350,39 +295,44 @@ export default {
       deep: true
     },
     searchForm: {
-      handler(newVal){
+      handler(newVal) {
         this.getList(this.activeIndex)
       },
       deep: true
     },
-    datasetcat(newV,oldV){
+    datasetcat(newV, oldV) {
       this.getDatasetList()
     }
   },
-  async mounted(){
+  async mounted() {
     await this.gtsIngress()
     // this.getTaskList()
     this.datasetcat = this.$route.params.id
   },
   methods: {
+    isEmptyObject(obj) {
+      return Object.keys(obj).length === 0 && obj.constructor === Object;
+    },
     getStatusTag(status) {
-      if (!status) return 'queued' 
+      if (!status) return 'queued'
       return status
     },
     getStatusName(status) {
-      if (!status) return '排队中' 
+      if (!status) return '排队中'
       return this.statusMap[status]
     },
     handleClose(done) {
-      this.$confirm(this.$t(`common['确认关闭']`)+'？',this.$t(`common['系统提示']`), {
-            confirmButtonText: this.$t(`common['确定']`),
-            cancelButtonText: this.$t(`common['取消']`),
-            type: 'warning'
-        })
+      this.$confirm(this.$t(`common['确认关闭']`) + '？', this.$t(`common['系统提示']`), {
+        confirmButtonText: this.$t(`common['确定']`),
+        cancelButtonText: this.$t(`common['取消']`),
+        type: 'warning'
+      })
         .then(_ => {
-          done();
+          this.showDetail = false
+          this.dialogVisible = false
+          // done();
         })
-        .catch(_ => {});
+        .catch(_ => { });
     },
     gtsIngress() {
       func_gts_ingress().then(res => {
@@ -395,7 +345,7 @@ export default {
     },
     getParams() {
       const flowId = this.getFlowId()
-      fetchFlowExecute(this.filterTagsVueIP, { flow: flowId, get_parameters: 1 }).then(res=> {
+      fetchFlowExecute(this.filterTagsVueIP, { flow: flowId, get_parameters: 1 }).then(res => {
         this.execParams = res.data
       })
     },
@@ -430,7 +380,7 @@ export default {
       if (!this.showTags) return;
       const ip = this.filterTagsVueIP
       const tagid = this.getTagId()
-      findAll(`${ip}/api/ca_dms/models/datasets`, {"tags": tagid}).then(res => {
+      findAll(`${ip}/api/ca_dms/models/datasets`, { "tags": tagid }).then(res => {
         const data = res.data.map(it => {
           const item = it.attributes
           item.id = it.id
@@ -446,10 +396,38 @@ export default {
       this.dialogVisible = true
     },
     createTaskSubmit() {
-
+      const input_node_datasets_array =  [
+        {
+            "tag_ids": [
+              this.getTagId('gtdatasets')
+            ],
+            "dataset": this.ruleForm.datasetValue
+        }
+      ]
+      const postData = {
+        flow:  this.getFlowId(),
+        owner: jsCookie.get('account'),
+        parameters: this.execParams,
+        input_node_datasets: input_node_datasets_array
+      }
+      console.log(postData)
+      updateFlowExecute(this.filterTagsVueIP, postData).then(res => {
+        this.dialogVisible = false
+        this.getTaskList()
+        this.$message({
+          message: `创建任务成功`,
+          type: 'success'
+        });
+      }).catch(err => {
+        console.log(err)
+        this.$message({
+          message: `创建任务失败`,
+          type: 'error'
+        });
+      })
     },
     getTaskList() {
-      func_gts_task_list({ip: this.filterTagsVueIP}).then(res => {
+      func_gts_task_list({ ip: this.filterTagsVueIP }).then(res => {
         this.total = res.meta.count
         this.tableData = res.data.map(it => {
           const item = it.attributes
@@ -458,17 +436,17 @@ export default {
         })
       })
     },
-    setAllTags(tags){
+    setAllTags(tags) {
       this.iconsall = tags
     },
-    setShowFilterContent(bool){
+    setShowFilterContent(bool) {
       this.showFilterContent = bool
     },
-    clearTag(item){
+    clearTag(item) {
       this.oneClearTag = {}
       this.oneClearTag = item
     },
-    reFilter(){
+    reFilter() {
       this.searchForm.icons = []
     },
     formatter(thistime, fmt) {
@@ -494,15 +472,15 @@ export default {
       }
       return fmt
     },
-    filterTags(tags){
-      if (tags ==undefined) {
+    filterTags(tags) {
+      if (tags == undefined) {
         return []
       }
       let tagsArr = []
       let iconsall = this.iconsall;
-      for(let i=0;i<tags.length;i++){
-        for(let j=0;j<iconsall.length;j++){
-          if(iconsall[j].id == tags[i]){
+      for (let i = 0; i < tags.length; i++) {
+        for (let j = 0; j < iconsall.length; j++) {
+          if (iconsall[j].id == tags[i]) {
             tagsArr.push(iconsall[j])
           }
         }
@@ -519,7 +497,7 @@ export default {
     },
     handleCommand(command, row) {
       const flowId = this.getFlowId()
-      if(command == '数据详情'){
+      if (command == '数据详情') {
         this.$router.push(`/project/projectTruthValueFlowHistory/${flowId}?reqip=${this.filterTagsVueIP}`)
       }
     }
@@ -527,19 +505,52 @@ export default {
 }
 </script>
 <style lang="scss">
-
-.script_table{
+.script_table_gt {
   height: 100%;
   position: relative;
 
-  .el-dropdown, .el-dropdown-link {
+    .el-dialog {
+
+      .el-dialog__body {
+        overflow-y: auto;
+        height: auto;
+
+        .create-task {
+
+          .el-form-item--mini.el-form-item, .el-form-item--small.el-form-item {
+            margin-bottom: 0;
+          }
+
+          .params-setup {
+
+            .title {
+              font-size: 14px;
+              color: #606266;
+              font-weight: bold;
+            }
+            .el-form-item__content {
+              margin-left: 32px !important;
+            }
+          }
+
+        }
+      }
+    }
+
+  .el-dropdown,
+  .el-dropdown-link {
     font-size: 14px !important;
+  }
+
+  .empty-params {
+    display: flex;
+    justify-content: center;
   }
 
   .params {
     display: flex;
     flex-direction: column;
-    max-height: 140px;
+    max-height: 400px;
 
     &-content {
       flex: 1;
@@ -555,8 +566,6 @@ export default {
     }
 
     &-list {
-      height: calc(100% - 40px);
-      overflow: auto;
       padding: 0 16px;
     }
 
@@ -564,7 +573,7 @@ export default {
       padding-top: 24px 0;
 
       &-name {
-        margin-top: 24px;
+        margin-top: 10px;
         font-weight: 600;
         font-size: 12px;
         line-height: 20px;
@@ -614,12 +623,14 @@ export default {
       .el-radio-button__inner:hover {
         color: #fff;
       }
+
       .el-radio-button__orig-radio:disabled+.el-radio-button__inner {
         color: #fff;
       }
     }
 
-    .el-select .el-input.is-focus .el-input__inner, .el-select .el-input__inner:focus{
+    .el-select .el-input.is-focus .el-input__inner,
+    .el-select .el-input__inner:focus {
       border-color: #ff7900;
     }
 
@@ -637,15 +648,22 @@ export default {
     background-color: #ff7900 !important;
     border-color: #ff7900 !important;
   }
+
   .el-button--default:hover {
     border-color: #ff7900 !important;
     background-color: #FFF1E5 !important;
     color: #ff7900 !important;
   }
+  
+  .el-button--default:focus {
+    background: #FFF;
+    border: 1px solid #DCDFE6;
+    color: #606266 !important;
+  }
 
   .el-table__header-wrapper {
-    // display: none;
-    .cell{
+
+    .cell {
       color: #8D91A5 !important;
       font-size: 12px;
     }
@@ -678,19 +696,21 @@ export default {
     }
   }
 
-   // 搜索
-   .search {
+  // 搜索
+  .search {
     width: 100%;
     padding: 12px;
     margin-top: 20px;
     background: #F9F9FB;
     border-radius: 12px;
     display: flex;
-    .search-input{
+
+    .search-input {
       width: 332px;
       padding-right: 12px;
       position: relative;
-      .vertical{
+
+      .vertical {
         width: 2px;
         height: 28px;
         background: #E1E3EB;
@@ -703,14 +723,15 @@ export default {
     }
   }
 
-  
-  .refresh{
+
+  .refresh {
     position: absolute;
     top: 22px;
-    right:10px;
+    right: 10px;
   }
+
   // padding-top: 15px;
-  .el-menu--horizontal>.el-menu-item.is-active{
+  .el-menu--horizontal>.el-menu-item.is-active {
     color: var(--01-netural-n-700, #2D2F39);
 
     /* General/text-lg/CN-Medium */
@@ -718,8 +739,9 @@ export default {
     font-size: 16px;
     font-style: normal;
     font-weight: 500;
-    border-bottom: none!important;
+    border-bottom: none !important;
   }
+
   .el-menu--horizontal>.el-menu-item.is-active::after {
     content: '';
     width: 50%;
@@ -729,7 +751,7 @@ export default {
     border-bottom: 2px solid #FF7900;
   }
 
-  .el-menu--horizontal>.el-menu-item{
+  .el-menu--horizontal>.el-menu-item {
     color: var(--01-netural-n-300, #8D91A5);
 
     /* General/text-lg/CN-Medium */
@@ -742,22 +764,25 @@ export default {
   .cell-cursor {
     cursor: pointer;
   }
-  
-  .el-table__header-wrapper{
+
+  .el-table__header-wrapper {
     // display: none;
   }
+
   .show-detail-table {
-    .el-table__header-wrapper{
+    .el-table__header-wrapper {
       display: flex;
     }
   }
-  .paging{
+
+  .paging {
     display: flex;
     justify-content: center;
     align-items: center;
     padding-top: 20px;
   }
-  .cell{
+
+  .cell {
     // width: 240px;
     font-family: 'Noto Sans SC';
     font-style: normal;
@@ -790,7 +815,8 @@ export default {
     margin-top: 20px;
   }
 
-  .el-dropdown,.el-dropdown-link {
+  .el-dropdown,
+  .el-dropdown-link {
     cursor: pointer;
     color: #409EFF;
     display: block;
@@ -798,5 +824,4 @@ export default {
 
   }
 }
-
 </style>
