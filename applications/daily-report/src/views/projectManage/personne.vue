@@ -23,7 +23,7 @@
           <b>部门：</b>
           <el-select v-model="searchs.departmentid" filterable placeholder="请选择部门" size="mini" :disabled="btnFrontend('buttonporjectListEditProject')">
             <el-option
-              v-for="item in departments.filter((item) => item.level =='2')"
+              v-for="item in departments.filter((item) => item.level =='3')"
               :key="item.id"
               :label="item.name"
               :value="item.id">
@@ -393,65 +393,29 @@ export default {
     getDepartments(){
 
 
-      this.$api['findAll']('structures',{level:2})
+      this.$api['findAll']('structures',{level:3})
       .then(res=>{
-
         const departments = res.data.map(item => {
           let departmentid = item.relationships.department.data?item.relationships.department.data.id:undefined
           let groupid = item.relationships.group.data?item.relationships.group.data.id:undefined
 
           item.departmentid = departmentid
           item.groupid = groupid
-
-          // if (item.relationships[item.cat].data.id) {
-          //   return {...item, 'searchid': item.relationships[item.cat].data.id }; // 创建包含新属性值的新对象
-          // }
-
-
-        // if (item.relationships.department?.data.id) {
-        //   return {...item, 'departmentid': item.relationships.department.data.id }; // 创建包含新属性值的新对象
-        // }
-
-        return item; // 对于其他对象，保持不变
-
+          return item; // 对于其他对象，保持不变
         });
 
-        // if (this.func_reviewers_info.user_department.department =='rdvp') {
-        //   this.departments = departments
-        //   console.log(departments,'departments');
-        // }else{
-        //   this.departments = departments.filter((item) => item.name ==this.func_reviewers_info.user_department.department);
-        //   this.searchs.departmentid = this.departments[0].departmentid
-        // }
-
-
-        // this.total = res.count;
-
       })
-
-
-      // this.$api['findAll']('groups')
-      // .then(res=>{
-      //   console.log(res,'groups');
-      //   // this.tableData = res.data;
-      //   // this.total = res.count;
-      // })
 
 
       // 部门
       func_user_projects({'dailytype':'dailyStatistics'}).then( res=>{
           console.log(res.data,'data---');
           let list=res.data.departments
-
-          // const accounts = Array.from(new Set(res.data.projects.map(it => it.manager))).filter(it => it).toString()
-          // await this.getUserNames(accounts)
-          // this.tableData = res.data.projects;
-          // this.departments = list.map(item => item.name);
           this.departments = list
           console.log(list,'func_user_projects');
-          this.department = list.filter((item) => item.level =='2')
+          this.department = list.filter((item) => item.level =='3')
           console.log(this.department,'func_user_projects');
-          this.searchs.departmentid = list.filter((item) => item.level =='2')[0].id
+          this.searchs.departmentid = list.filter((item) => item.level =='3')[0].id
 
           // this.total = res.count
 
@@ -621,8 +585,7 @@ export default {
   }
   .jjj{
     display: flex;
-  justify-content: center;
-  // margin-top: 20px; /* 根据需要调整上边距 */
+    justify-content: center;
   }
   .title{
     font-family: Poppins;
