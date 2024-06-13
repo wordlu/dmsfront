@@ -3,14 +3,14 @@
     <!-- 组织架构树 -->
     <zTreeVue  @child-event="handleChildEvent" @reData="reData" :treesOptions="treesOptions" @groupsList="groupsList" @getUserList="getUserList()"/>
     <el-card class="box-card">
-      <span class="title">人员管理</span>
+      <div class="title">人员管理</div>
       <!-- 按钮 -->
-      <span class="from-item" style="text-align: right;position: relative;bottom: 25px;" v-if="!editPersonProps">
+      <div class="from-item" style="text-align: right;position: relative;bottom: 25px;" v-if="!editPersonProps">
         <!-- <el-button @click="search" type="success" icon="el-icon-search" size="mini">搜索</el-button> -->
           <!-- <el-button icon="el-icon-edit" @click="addPersonne" size="mini" type="primary">人员录入</el-button> -->
           <!-- <el-button @click="updateFile" icon="el-icon-document-add" size="mini" type="success">批量导入</el-button> -->
-          <el-button icon="el-icon-edit" @click="synchronization" size="mini" type="primary">人员同步</el-button>
-      </span>
+          <!-- <el-button icon="el-icon-edit" @click="synchronization" size="mini" type="primary">人员同步</el-button> -->
+      </div>
         <!-- <span class="from-item" >
 
         </span> -->
@@ -589,13 +589,14 @@ export default {
   }
   .title{
     font-family: Poppins;
-          font-style: normal;
-          font-weight: 600;
-          // font-size: 16px;
-          font-size: 28px;
-          line-height: 40px;
-          color: #2d2f39;
-          margin-left: 12px;
+    font-style: normal;
+    font-weight: 600;
+    // font-size: 16px;
+    font-size: 28px;
+    line-height: 40px;
+    color: #2d2f39;
+    margin-left: 12px;
+    margin-bottom: 30px;
   }
   .el-card{
     width: 100%;
