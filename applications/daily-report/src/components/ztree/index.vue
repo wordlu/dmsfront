@@ -65,8 +65,21 @@ export default {
     // 组织架构一级
     getGroups(){
       func_users_tree().then(res=>{
-        this.trees = res.data;
+        this.trees = this.filterTree(res.data);
       })
+    },
+
+    filterTree (tree, arr = []) {
+      if (!tree.length) return []
+      for (let item of tree) {
+        if (item.name === "车端智能感知解决方案" || item.name === "企划部门") continue
+        let node = {...item, children: []}
+        arr.push(node)
+        if (item.children && item.children.length) {
+          this.filterTree(item.children, node.children)
+        }
+      }
+      return arr
     },
     addGroup(){
       this.$prompt('请输入临时组名称', '新增临时组', {

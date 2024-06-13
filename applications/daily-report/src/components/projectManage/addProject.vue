@@ -435,7 +435,7 @@ export default {
       }
       let departments = this.get_bu_dep_managerData.filter(item => item.bu_name === newValue);
 
-      this.departments = departments[0].departments.map(item => item.children_department_name)
+      this.departments = departments[0].departments.map(item => item.children_department_name).filter(it => it !== "车端智能感知解决方案" && it !== "企划部门")
 
       // let departments2 = departments.departments.map(item => item.children_department_name)
 

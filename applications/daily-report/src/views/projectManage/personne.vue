@@ -23,7 +23,7 @@
           <b>部门：</b>
           <el-select v-model="searchs.departmentid" filterable placeholder="请选择部门" size="mini" :disabled="btnFrontend('buttonporjectListEditProject')">
             <el-option
-              v-for="item in departments.filter((item) => item.level =='3')"
+              v-for="item in departments.filter((item) => item.level =='3' && item.name !== '车端智能感知解决方案' && item.name !== '企划部门')"
               :key="item.id"
               :label="item.name"
               :value="item.id">

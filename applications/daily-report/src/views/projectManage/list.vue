@@ -404,7 +404,7 @@ export default {
 
           this.managers = res.data.manager
 
-          this.departments = list2.map(item => item.name);
+          this.departments = list2.filter(it => it.name !== "车端智能感知解决方案" && it.name !== "企划部门").map(item => item.name);
 
           let set1 = this.departments[0]
 
