@@ -29,8 +29,8 @@
           <el-row>
             <!-- todo -->
             <el-col :span="8">
-              <el-form-item label="项目来源" prop="source">
-                <el-select v-model="ruleForm.source" placeholder="请选择项目来源">
+              <el-form-item label="项目归属部门" prop="source">
+                <el-select v-model="ruleForm.source" placeholder="请选择项目归属部门">
                   <el-option v-for="(item,index) in sources" :key="index" :label="item" :value="item"></el-option>
                 </el-select>
               </el-form-item>
@@ -42,7 +42,7 @@
           </el-row>
           <el-row>
             <el-col :span="8">
-              <el-form-item label="所属部门" prop="department">
+              <el-form-item label="人员所属部门" prop="department">
                 <el-select v-model="ruleForm.department" placeholder="请选择部门" @change="setdepartments">
                   <el-option v-for="(item,index) in departments" :key="index" :label="item" :value="item"></el-option>
                 </el-select>
@@ -332,7 +332,7 @@ export default {
           { required: true, message: '请输入项目编号', trigger: 'blur' },
         ],
         source: [
-          { required: true, message: '请选择项目来源', trigger: 'change' }
+          { required: true, message: '请选择项目归属部门', trigger: 'change' }
         ],
         department: [
           { required: true, message: '请选择部门', trigger: 'change' }
@@ -543,7 +543,6 @@ export default {
   },
   methods: {
     editProject(){
-      // let projectId =  ''
       if(this.addProjectProps.type == 'edit'){
         let row = JSON.parse(JSON.stringify(this.addProjectProps.row))
         this.projectId = row.id

@@ -260,7 +260,7 @@ export default {
         limit:15,
         offset:0,
         sort:'-created',
-        level:2
+        level:1
       },
       isVp:false,
       isLeader:false,
@@ -278,7 +278,7 @@ export default {
       searchs:{
         name:null,
         manager:null,
-        status:'进行中',
+        status:'实施',
         department:null,
         projecttype:null
       },
