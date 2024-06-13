@@ -141,12 +141,12 @@
           </el-table-column>
           <el-table-column
             prop="source"
-            label="项目来源"
+            label="项目归属部门"
             width="120">
           </el-table-column>
           <el-table-column
             prop="department"
-            label="所属部门"
+            label="人员所属部门"
             width="150">
           </el-table-column>
           <el-table-column
@@ -297,7 +297,7 @@ export default {
         // '延期'
       ],
       projecttypes:[
-        'SA-客户交付项目','RD-研发项目','MA-售前支持项目','MNG-内部管理项目'
+        'SA-客户交付项目','RD-研发项目','MA-售前支持项目','MNG-内部管理项目', 'GA管理服务'
       ],
       secprojectnames:[
         '数据方案售前项目','场端售前项目','车端售前项目','其他售前(数据解决方案)','其他售前(场端智能感知解决方案)','其他售前(车端智能感知解决方案)'
@@ -312,7 +312,7 @@ export default {
         {"approve":"公司是否立项"},
         {"department":"部门"},
         {"projecttype":"项目类型"},
-        {"source":"项目来源"},
+        {"source":"项目归属部门"},
         {"manager":"项目经理"},
         {"status":"项目状态"},
         {"startdate":"项目计划开始时间"},
