@@ -87,7 +87,7 @@
                   </span>
               </template>
           </el-table-column>
-          <el-table-column    label="实际撤离时间">
+          <!-- <el-table-column    label="实际撤离时间">
               <template #default="scope">
                   <span>
                       <el-date-picker
@@ -101,7 +101,7 @@
                     </el-date-picker>
                   </span>
               </template>
-          </el-table-column>
+          </el-table-column> -->
           <el-table-column    label="备注">
               <template #default="scope">
                   <span>
