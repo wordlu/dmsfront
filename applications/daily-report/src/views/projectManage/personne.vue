@@ -141,7 +141,7 @@
         @size-change="handleSizeChange"
         @current-change="handleCurrentChange"
         :current-page="currentPage"
-        :page-sizes="[15, 20, 30, 40]"
+        :page-sizes="[10, 20, 30, 40]"
         :page-size="options.limit"
         layout="prev, pager, next"
         :total="total">
@@ -183,7 +183,7 @@ export default {
         roles:null
       },
       options:{
-        limit:15,
+        limit:10,
         offset:0,
         sort:'-created',
       },
