@@ -73,19 +73,27 @@
             </template>
           </el-table-column>
           <el-table-column    label="实际加入时间">
-              <template #default="scope">
-                  <span>
-                      <el-date-picker
-                          v-model="scope.row.realjoindate"
-                          type="date"
-                          value-format="yyyy-MM-dd"
-                          placeholder="实际加入时间"
+            <template #header>
+              <div style="display: flex; align-items: center;">
+                实际加入时间
+                <span style="color: red; margin-left: 4px;">*</span>
+              </div>
+            </template>
+            <template #default="scope">
+              <div>
+                <el-date-picker
+                      v-model="scope.row.realjoindate"
+                      type="date"
+                      value-format="yyyy-MM-dd"
+                      placeholder="实际加入时间"
 
-                          size="mini"
-                          :clearable="true">
-                    </el-date-picker>
-                  </span>
-              </template>
+                      size="mini"
+                      clearable
+                  >
+                </el-date-picker>
+                <span v-if="isCellRequired(scope.row.realjoindate)" style="color: red;">*</span>
+              </div>
+            </template>
           </el-table-column>
           <!-- <el-table-column    label="实际撤离时间">
               <template #default="scope">
