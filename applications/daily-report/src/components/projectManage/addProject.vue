@@ -145,6 +145,13 @@
               <el-option label="敏捷" value="敏捷"></el-option>
             </el-select>
           </el-form-item>
+          <el-form-item label="工时类型(一类)" prop="worktype">
+            <el-select v-model="ruleForm.worktype" placeholder="请选择工时类型（一类）">
+              <el-option label="立项项目" value="立项项目"></el-option>
+              <el-option label="部门售前项目" value="部门售前项目"></el-option>
+              <el-option label="部门管理" value="部门管理"></el-option>
+            </el-select>
+          </el-form-item>
           <el-form-item label="进展描述" prop="remark">
             <el-input type="textarea" v-model="ruleForm.remark"></el-input>
           </el-form-item>
@@ -317,6 +324,7 @@ export default {
         level:1,
         approve:false,
         projectlevel:'',
+        worktype: '',
         remark:null,
         actualstartdate:null,
         actualenddate:null,
@@ -350,6 +358,9 @@ export default {
           { required: true, message: '起止日期必填', trigger: 'change' }
         ],
         remark: [
+          { required: true, message: '进展描述必填', trigger: 'change' }
+        ],
+        worktype: [
           { required: true, message: '进展描述必填', trigger: 'change' }
         ],
       },
@@ -562,6 +573,7 @@ export default {
         this.ruleForm.level = 1
         this.ruleForm.approve = row.approve
         this.ruleForm.remark = row.remark
+        this.ruleForm.worktype = row.worktype
         this.ruleForm.departmentid = row.relationships.departmentid.data.id
         if (row.actualstartdate) {
           this.ruleForm.actualstartdate = row.actualstartdate
@@ -709,6 +721,7 @@ export default {
             approve:this.ruleForm.approve,
             projectlevel:this.ruleForm.projectlevel,
             remark:this.ruleForm.remark,
+            worktype: this.ruleForm.worktype,
             actualstartdate:this.ruleForm.actualstartdate,
             actualenddate:this.ruleForm.actualenddate,
             departmentid:this.ruleForm.departmentid||this.setdepartments(this.ruleForm.department)
