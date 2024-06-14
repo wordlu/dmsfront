@@ -38,7 +38,6 @@
         <div style="margin-bottom: 10px;" v-if="downDataProps.type == 'department'">
           <label style="width: 80px;display: inline-block;text-align: right;">部门：</label>
           <el-select v-model="department" size="mini" filterable placeholder="请选择">
-            <!-- <el-option v-for="(value,key) in this.$store.getters.func_reviewers_info.departments" :key="key" :value="key">{{key}}</el-option> -->
             <el-option
               v-for="item in projects"
               :key="item.id"
@@ -131,15 +130,10 @@ export default {
     };
   },
   computed: {
-    // func_reviewers_info() {
-    //   return this.$store.getters.func_reviewers_info
-    // }
   },
   created(){
     if (this.downDataProps.type == 'project') {
       this.defaultDate(30)
-
-      // this.project =this.downDataProps.project||this.func_reviewers_info.projects[0].projectkey
       if (this.downDataProps.project) {
         this.project = [this.downDataProps.project]
 

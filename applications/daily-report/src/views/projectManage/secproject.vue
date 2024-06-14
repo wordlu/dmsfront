@@ -379,7 +379,6 @@ export default {
       }
     },
     getManager(data){
-      // this.managers = this.func_reviewers_info.roles.pre_sale_manager
       this.managers = data
     },
     editObject(row){

@@ -97,7 +97,6 @@ export default {
   },
   computed: {
     func_reviewers_info() {
-      console.log(this.$store.getters.func_reviewers_info,'this.$store.getters.func_reviewers_info');
       return this.$store.getters.func_reviewers_info
     }
   },

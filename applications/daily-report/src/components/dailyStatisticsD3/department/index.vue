@@ -87,9 +87,6 @@ export default {
     departmentVal: String
   },
   computed: {
-    // func_reviewers_info() {
-    //   return this.$store.getters.func_reviewers_info
-    // }
   },
   data(){
     return{

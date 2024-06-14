@@ -236,13 +236,6 @@ export default {
       console.log(res,'人员管理');
       this.frontend = res.frontend
     })
-    // 老版本部门功能 getDepartments函数替代
-    // for(let key in this.func_reviewers_info.departments){
-    //   this.departments.push(key)
-    // }
-
-
-
     // 部门 groups
     this.getDepartments()
 

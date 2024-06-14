@@ -89,10 +89,6 @@ export default {
     this.getUserList()
     this.getProjectList()
 
-
-    // for(let key in this.func_reviewers_info.departments){
-    //   this.departments.push(key)
-    // }
     if(this.addPTempGroupProps.type == 'edit'){
       console.log();
 

@@ -338,15 +338,10 @@ export default {
       LDProject: encodeURI('dailyReport')
     }
     fetchComponentsAction(data).then(res=>{
-      // this.managers = res.data
       console.log(res,'项目管理');
       this.frontend = res.frontend
 
     })
-    // for(let key in this.func_reviewers_info.departments){
-    //   this.departments.push(key)
-    // }
-    // console.log(this.departments,'this.departments');
 
     let account = Cookies.get('account')
     let roles = Cookies.get('roles')
@@ -367,31 +362,9 @@ export default {
     if (roles.includes("depmanager")) {
       this.isLeader = true
     }
-
-
-
-
-
-    // for(let i=0;i<this.func_reviewers_info.rdvp.length;i++){
-    //   if(this.func_reviewers_info.rdvp[i] == account){
-    //     this.isVp = true
-
-    //   }else{
-    //     if (this.func_reviewers_info.user_department.department !='rdvp') {
-    //       if(this.func_reviewers_info.user_department.leader == account){
-    //         this.isLeader = true
-    //       }
-    //       this.searchs.department = this.func_reviewers_info.user_department.department
-    //     }
-    //     // this.searchs.department = this.func_reviewers_info.user_department.department
-
-    //   }
-    // }
     if (this.func_reviewers_info.user_department.department !='rdvp') {
       this.searchs.department = this.func_reviewers_info.user_department.department
     }
-    // this.getList()
-
 
 
     func_user_projects({'dailytype':'dailyStatistics'}).then( res=>{

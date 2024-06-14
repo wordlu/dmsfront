@@ -155,7 +155,6 @@ export default {
       let isSec =  this.isSecDepartments()
       if(this.func_reviewers_info){
         // 取消 默认选中部门
-        // this.searchs.department = this.departments[0];
         if(this.listType.name == 'dailyReview'){
           if(!isSec){
             //
@@ -165,7 +164,6 @@ export default {
               this.members = JSON.parse(JSON.stringify(this.func_reviewers_info.departments[this.func_reviewers_info.user_department.department].members))
             }
 
-            // this.members = JSON.parse(JSON.stringify(this.func_reviewers_info.departments[this.departments[0]].members))
           }
           this.members.unshift('全部')
         }else{
@@ -213,12 +211,9 @@ export default {
       this.members.unshift('全部')
     },
     func_report_bulk_review(){
-      // alert(1)
       this.$emit('func_report_bulk_review');
     },
     reList(){
-      // this.getList()
-      //
       this.searchList()
 
     },
@@ -250,7 +245,6 @@ export default {
           return item == Cookies.get("account");
         })
         if(arr.length > 0){
-          // this.departments = []
           return true
         }else{
           return false
@@ -271,7 +265,6 @@ export default {
             this.departments.push(key)
           }
         }
-        //this.departments.push(this.func_reviewers_info.user_department.department)
       }
     },
     searchRefresh(){

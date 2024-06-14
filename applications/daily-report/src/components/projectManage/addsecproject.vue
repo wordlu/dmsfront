@@ -183,20 +183,12 @@ export default {
 
   },
   methods: {
-    // handleClickDropdown(){
-
-    // },
     getManager(){
       this.managers = this.func_reviewers_info.roles.pre_sale_manager
       this.ruleForm.manager = this.managers[0]
     },
     handleClose(done) {
       this.addProjectProps.dialogVisible = false;
-      // this.$confirm('确认关闭？')
-      //   .then(_ => {
-      //     this.addProjectProps.dialogVisible = false;
-      //   })
-      //   .catch(_ => {});
     },
     submitForm(formName) {
       this.$refs[formName].validate((valid) => {

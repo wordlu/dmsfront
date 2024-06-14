@@ -244,25 +244,6 @@ export default {
       this.getDepartments()
       let isSec =  this.isSecDepartments()
       if(this.func_reviewers_info){
-        // 取消 默认选中部门
-        // this.searchs.department = this.departments[0];
-        // if(this.listType.name == 'dailyReview'){
-        //   if(!isSec){
-        //     //
-        //     if(this.func_reviewers_info.user_department.department == "rdvp"){
-        //       this.members = JSON.parse(JSON.stringify(this.func_reviewers_info.departments[this.departments[0]].members))
-        //     }else{
-        //       this.members = JSON.parse(JSON.stringify(this.func_reviewers_info.departments[this.func_reviewers_info.user_department.department].members))
-        //     }
-
-        //     // this.members = JSON.parse(JSON.stringify(this.func_reviewers_info.departments[this.departments[0]].members))
-        //   }
-        //   this.members.unshift('全部')
-        // }else{
-        //   this.members = [Cookies.get("account")]
-        // }
-        // console.log(this.members,'this.members');
-        // 日
         this.projects = JSON.parse(JSON.stringify(this.func_reviewers_info.projects));
         this.projects2 = this.projects.filter(item => item.level == 2);
 
@@ -272,32 +253,15 @@ export default {
         }).then((res)=>{
           console.log(res.data,'对比',JSON.parse(JSON.stringify(this.func_reviewers_info.projects)));
           this.projects = res.data;
-          // return
-          // if (this.listType.name !== 'dailyReview') {
-          //   this.projects = res.data;
-          // }else{
-          //   this.projects = this.projects.filter(item => item.level == 1);
-          // }
           if(this.listType.name == 'dailyReview'){
-            // let mergedAndUniqueArray = [...new Set(res.data.flatMap(obj => obj.users))];
             const arr = res.data.map(it => it.users).flat()
             const mergedAndUniqueArray = this.uniqueFunc(arr, 'name')
             this.members = mergedAndUniqueArray
           }
 
-
-          // this.members.unshift({ "name": "全部", "cn_name": "全部" })
           let members = this.members
 
           this.projects.unshift({projectkey: "全部",projectlead: "",'users':members})
-
-          //
-
-          //
-
-          // this.projects2 = this.projects.filter(item => item.level == 2);
-
-          // this.projects = this.projects.filter(item => item.level == 1);
         })
 
         console.log(this.projects,'this.projects');
@@ -393,7 +357,6 @@ export default {
             this.departments.push(key)
           }
         }
-        //this.departments.push(this.func_reviewers_info.user_department.department)
       }
     },
     searchRefresh(){

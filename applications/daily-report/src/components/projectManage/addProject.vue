@@ -497,24 +497,10 @@ export default {
     }
   },
   created(){
-
-
     // 项目来源、项目经理、所属部门应联动
     this.get_bu_dep_manager()
     this.editProject()
-    // for(let key in this.func_reviewers_info.departments){
-    //   if(key !== '售前部门'){
-    //     this.departments.push(key)
-    //   }
-    // }
-
-    // this.getManager()
-
     this.getUserList()//获取用户列表
-
-
-
-
   },
   mounted(){
 
@@ -679,27 +665,10 @@ export default {
       }
 
     },
-    // getManager(){
-    //   this.$api['findAll']('users',{
-    //     role:'项目经理'
-    //   }).then(res=>{
-    //     this.managers = res.data
-    //   })
-    // },
     handleClose(done) {
-      // this.$confirm('确认关闭？')
-      //   .then(_ => {
-      //     this.addProjectProps.dialogVisible = false;
-      //   })
-      //   .catch(_ => {});
       this.addProjectProps.dialogVisible = false;
     },
     handleClose2(done) {
-      // this.$confirm('确认关闭？')
-      //   .then(_ => {
-      //     this.editUserProps.dialogVisible = false;
-      //   })
-      //   .catch(_ => {});
       this.editUserProps.dialogVisible = false;
 
     },

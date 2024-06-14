@@ -677,7 +677,6 @@ export default {
       }
     },
     filterName(projectkey){
-      // console.log(projectkey);
       let arr =  this.func_reviewers_info.projects.filter(item=>{
         return item.projectkey == projectkey
       })
@@ -693,15 +692,6 @@ export default {
         }else{
           return projectkey
         }
-
-
-
-        // this.$api['findAll']('projects',{shortname:projectkey}).then(res=>{
-        //   // this.projects = res.data;
-
-        //   return res.data[0].name
-        // })
-        // return projectkey
       }
     },
     filterReviewer(projectkey){

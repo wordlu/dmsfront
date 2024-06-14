@@ -230,9 +230,6 @@ export default {
     },
   },
   computed: {
-    // func_reviewers_info() {
-    //   return this.$store.getters.func_reviewers_info
-    // }
   },
   beforeCreate(){
 
@@ -578,9 +575,6 @@ export default {
       }
     },
     filterName(projectkey){
-      // let arr =  this.func_reviewers_info.projects.filter(item=>{
-      //   return item.projectkey == projectkey
-      // })
       const arr = this.projectReviewers.filter(item=>{
         return item.project_key === projectkey
       })
@@ -596,16 +590,11 @@ export default {
           return projectkey
         }
         this.$api['findAll']('projects',{shortname:projectkey}).then(res=>{
-          // this.projects = res.data;
           return res.data[0].name
         })
-        // return projectkey
       }
     },
     filterReviewer(projectkey){
-      // let arr =  this.func_reviewers_info.projects.filter(item=>{
-      //   return item.projectkey == projectkey
-      // })
       const arr = this.projectReviewers.filter(item=>{
         return item.project_key === projectkey
       })

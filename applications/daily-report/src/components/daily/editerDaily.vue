@@ -69,16 +69,7 @@
                 label="项目名称"
                 width="180">
                 <template slot-scope="scope">
-                  <!-- <el-select v-model="scope.row.projectkey" @change="changeProjectkey(scope.row)" placeholder="请选择项目" v-if="scope.row.type == 'add'" size="mini">
-                    <el-option
-                      v-for="item in filterProjects()"
-                      :key="item.projectkey"
-                      :label="item.name"
-                      :value="item.projectkey">
-                    </el-option>
-                  </el-select> -->
                   <span v-if="scope.row.type == 'add-row'"></span>
-                  <!-- <span v-else>{{ scope.row.projectkey }}</span> -->
                   <span v-else>{{ filterTableValue('project_name','project_key',scope.row.projectkey,filterProjectsAll()) }}</span>
                 </template>
               </el-table-column>
@@ -86,14 +77,6 @@
                 label="项目缩写"
                 width="120">
                 <template slot-scope="scope">
-                  <!-- <el-select v-model="scope.row.projectkey" readonly @change="changeProjectkey(scope.row)" placeholder="请选择项目" v-if="scope.row.type == 'add'" size="mini">
-                    <el-option
-                      v-for="item in filterProjects()"
-                      :key="item.projectkey"
-                      :label="item.projectkey"
-                      :value="item.projectkey">
-                    </el-option>
-                  </el-select> -->
                   <span v-if="scope.row.type == 'add-row'"></span>
                   <span v-else>{{  filterTableValue('project_key','project_key',scope.row.projectkey,filterProjectsAll()) }}</span>
                 </template>
@@ -103,17 +86,6 @@
                 show-overflow-tooltip
                 width="180">
                 <template slot-scope="scope">
-                  <!-- <el-select v-model="scope.row.secprojectname" :disabled="!hassecprojectname(scope.row.projectkey)" placeholder="请选择项目" v-if="scope.row.type == 'add'" size="mini">
-                    <el-option
-                      v-for="item in secprojectList.filter((item)=>{return ((item.status !== '已关闭')&&(item.status !== '暂停')&&(item.level ==2))})"
-                      :key="item.name"
-                      :label="item.name"
-                      :value="item.name">
-                    </el-option>
-                  </el-select> -->
-
-                  <!-- <el-input size="mini" v-model.trim="scope.row.secprojectname" :disabled="!hassecprojectname(scope.row.projectkey)" v-if="scope.row.type == 'add'" placeholder="请输入内容"></el-input> -->
-
                   <span v-if="scope.row.type == 'add-row'"></span>
                   <span v-else-if="!hassecprojectname(scope.row.projectkey)"></span>
                   <span v-else>{{ scope.row.secprojectname }}</span>
@@ -123,10 +95,8 @@
                 label="任务"
                 width="180">
                 <template slot-scope="scope">
-                  <!-- <el-input size="mini" v-model.trim="scope.row.summary" v-if="scope.row.type == 'add'" placeholder="请输入内容"></el-input> -->
                   <span v-if="scope.row.type == 'add-row'"></span>
                   <span v-else>{{ scope.row.summary }}</span>
-
                 </template>
               </el-table-column>
               <el-table-column
@@ -136,14 +106,6 @@
                 <template slot-scope="scope">
                   <span v-if="scope.row.type == 'add-row'"></span>
                   <span v-else>{{ scope.row.worktype }}</span>
-                  <!-- <el-select v-else v-model="scope.row.worktype" placeholder="请选择工时类型" size="mini">
-                    <el-option
-                      v-for="item in workTypes"
-                      :key="item"
-                      :label="item"
-                      :value="item">
-                    </el-option>
-                  </el-select> -->
                 </template>
               </el-table-column>
               <el-table-column
@@ -152,7 +114,6 @@
                 <template slot-scope="scope">
                   <span v-if="scope.row.type == 'add-row'"></span>
                   <span v-else>{{ scope.row.normaltime }}</span>
-                  <!-- <el-input-number v-else v-model="scope.row.normaltime" size="mini" :precision="1" :min="0.0" :step="0.5" :max="24"></el-input-number> -->
                 </template>
               </el-table-column>
               <el-table-column
@@ -162,7 +123,6 @@
                 <template slot-scope="scope">
                   <span v-if="scope.row.type == 'add-row'"></span>
                   <span v-else>{{ scope.row.overtime }}</span>
-                  <!-- <el-input-number v-else v-model="scope.row.overtime" size="mini" :precision="1" :min="0.0" :step="0.5" :max="24"></el-input-number> -->
                 </template>
               </el-table-column>
               <el-table-column
@@ -171,14 +131,6 @@
                 <template slot-scope="scope">
                   <span v-if="scope.row.type == 'add-row'"></span>
                   <span v-else>{{ scope.row.status }}</span>
-                  <!-- <el-select v-else v-model="scope.row.status" placeholder="请选择任务状态" size="mini">
-                    <el-option
-                      v-for="item in taskStatus"
-                      :key="item"
-                      :label="item"
-                      :value="item">
-                    </el-option>
-                  </el-select> -->
                 </template>
               </el-table-column>
               <el-table-column
@@ -187,7 +139,6 @@
                 <template slot-scope="scope">
                   <span v-if="scope.row.type == 'add-row'"></span>
                   <span v-else>{{ scope.row.comments }}</span>
-                  <!-- <el-input size="mini" v-else v-model="scope.row.comments"  placeholder="请输入内容"></el-input> -->
                 </template>
               </el-table-column>
               <el-table-column
@@ -209,18 +160,6 @@
                     </el-dropdown-menu>
                   </el-dropdown>
                 </template>
-                <!-- <template slot-scope="scope">
-                  <span v-if="scope.row.type !== 'add-row'">
-                    <el-link
-                    type="danger"
-                    @click="handleDelete(scope.$index, scope.row)"
-                  >删除</el-link>
-                  <el-link
-                    type="primary"
-                    @click="handleEdit(scope.$index, scope.row)"
-                  >编辑</el-link>
-                  </span>
-                </template> -->
               </el-table-column>
             </el-table>
           </div>
@@ -274,12 +213,23 @@
               </el-select>
             </el-form-item>
           </div>
-            <el-form-item label="任务" prop="summary"  :rules="[{ required: true, message: '请输入任务', trigger: 'blur' }]">
-              <!-- <el-input size="mini" type="textarea" :rows="5"  v-model="tableData[editerData.index].comments"  placeholder="请输入内容"></el-input> -->
-              <el-input size="mini" type="textarea" :rows="5"  v-model="tableData[editerData.index].summary"  placeholder="请输入内容"></el-input>
-            </el-form-item>
           <div style="display: flex;">
-            <el-form-item  style="flex: 1;" label="工时类型" prop="worktype" :rules="[{ required: true, message: '请选择工时类型', trigger: 'blur' }]">
+            <el-form-item   style="flex: 1;" label="项目编号">
+              <el-input disabled v-model="tableData[editerData.index].projectnumber" style="width: 180px;"></el-input>
+            </el-form-item>
+            <el-form-item   style="flex: 1;" label="部门名称">
+              <el-input disabled v-model="tableData[editerData.index].department" style="width: 180px;"></el-input>
+            </el-form-item>
+            <el-form-item   style="flex: 1;" label="工时类型(一类)">
+              <el-input disabled v-model="tableData[editerData.index].worktype1" style="width: 180px;"></el-input>
+            </el-form-item>
+          </div>
+          <el-form-item label="任务" prop="summary"  :rules="[{ required: true, message: '请输入任务', trigger: 'blur' }]">
+            <!-- <el-input size="mini" type="textarea" :rows="5"  v-model="tableData[editerData.index].comments"  placeholder="请输入内容"></el-input> -->
+            <el-input size="mini" type="textarea" :rows="5"  v-model="tableData[editerData.index].summary"  placeholder="请输入内容"></el-input>
+          </el-form-item>
+          <div style="display: flex;">
+            <el-form-item  style="flex: 1;" label="工时类型(二类)" prop="worktype" :rules="[{ required: true, message: '请选择工时类型', trigger: 'blur' }]">
               <el-select  v-model="tableData[editerData.index].worktype" placeholder="请选择工时类型" size="mini">
                 <el-option
                   v-for="item in workTypes"
@@ -290,10 +240,10 @@
               </el-select>
             </el-form-item>
             <el-form-item  style="flex: 1;" label="正常工时(小时)" prop="normaltime" :rules="[{ required: this.is_workday, message: '正常工时工作日必填', trigger: 'blur' }]">
-              <el-input-number :disabled="this.is_workday==0"  v-model="tableData[editerData.index].normaltime" size="mini" :precision="1" :min="0.0" :step="0.5" :max="8"></el-input-number>
+              <el-input-number style="width: 180px;" :disabled="this.is_workday==0"  v-model="tableData[editerData.index].normaltime" size="mini" :precision="1" :min="0.0" :step="0.5" :max="8"></el-input-number>
             </el-form-item>
             <el-form-item  style="flex: 1;" label="加班工时(小时)" min="0"  prop="overtime" :rules="[{ required: !this.is_workday, message: '加班工时节假日必填', trigger: 'blur' }]">
-              <el-input-number v-model="tableData[editerData.index].overtime" size="mini" :precision="1" :min="0.0" :step="0.5" :max="24"></el-input-number>
+              <el-input-number style="width: 180px;" v-model="tableData[editerData.index].overtime" size="mini" :precision="1" :min="0.0" :step="0.5" :max="24"></el-input-number>
             </el-form-item>
           </div>
           <el-form-item label="状态" prop="status" :rules="[{ required: true, message: '请选择任务状态', trigger: 'blur' }]">
