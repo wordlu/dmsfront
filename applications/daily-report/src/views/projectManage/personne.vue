@@ -19,7 +19,7 @@
           <b>人员名称：</b>
           <el-input size="mini" v-model="searchs.name" placeholder="请输入人员名称" clearable></el-input>
         </span>
-        <span class="from-item">
+        <!-- <span class="from-item">
           <b>部门：</b>
           <el-select v-model="searchs.departmentid" filterable placeholder="请选择部门" size="mini" :disabled="btnFrontend('buttonporjectListEditProject')">
             <el-option
@@ -29,7 +29,7 @@
               :value="item.id">
             </el-option>
           </el-select>
-        </span>
+        </span> -->
         <!-- <span class="from-item">
           <b>临时组：</b>
           <el-select v-model="searchs.groups" filterable placeholder="请选择临时组" size="mini" clearable>

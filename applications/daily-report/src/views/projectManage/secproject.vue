@@ -1,7 +1,7 @@
 <template>
   <div id="secproject">
     <!-- 组织架构树 -->
-    <zTreeVue  @child-event="handleChildEvent" @reData="reData" :treesOptions="treesOptions" @groupsList="groupsList" @getUserList="getUserList()"/>
+    <zTreeVue  @child-event="handleChildEvent" @reData="reData" :treesOptions="treesOptions" @groupsList="groupsList" />
         
     <el-card class="box-card">
       <span class="title">售前管理</span>
@@ -18,7 +18,7 @@
         </span>
         <span class="from-item">
           <b>项目经理：</b>
-          <el-select v-model="searchs.manager" filterable placeholder="请选择项目经理" size="mini" clearable @change ="search">
+          <el-select v-model="searchs.manager" filterable placeholder="请选择项目经理" size="mini" clearable @change ="search" disabled >
             <el-option
               v-for="item in managers"
               :key="item.name"
@@ -27,7 +27,7 @@
             </el-option>
           </el-select>
         </span>
-        <span class="from-item">
+        <!-- <span class="from-item">
           <b>部门：</b>
           <el-select v-model="searchs.department" filterable placeholder="请选择部门" size="mini" clearable @change ="search">
             <el-option
@@ -37,7 +37,7 @@
               :value="item">
             </el-option>
           </el-select>
-        </span>
+        </span> -->
         <span class="from-item">
           <b>项目状态：</b>
           <el-select v-model="searchs.status" filterable placeholder="请选择项目状态" size="mini" clearable  @change="search">
@@ -186,7 +186,9 @@ export default {
         name:null,
         manager:null,
         status:null,
-        department:"售前部门",
+        // department:"售前部门",
+        // departmentid:null,
+        chancedepartment: null,
         projecttype:null
       },
       managers:[],
@@ -227,17 +229,27 @@ export default {
     //   return this.$store.getters.func_reviewers_info
     // }
   },
+  watch:{
+    searchs:{
+      handler(newVal){
+        this.search()
+        // console.log(this.departments,'xxx');
+      },
+      deep: true
+    },
+  },
   created(){
-    func_user_projects({'dailytype':'dailyStatistics'}).then( res=>{
-      console.log(res.data,'data---dailyStatistics');
-      this.getList()
-      this.getManager(res.data.presalemanagers)
+    // this.managers = await this.$api.
+    const params = {
+      'filter[roles]': 'manager',
+    }
+    this.$api['findAll']('users', params).then(res=>{
+      this.managers = res.data
     })
-
   },
   mounted(){
     // 获取带有 "el-card" 类的元素
-  var cardElement = document.querySelector('.el-card');
+    var cardElement = document.querySelector('.el-card');
 
     // 移除 "is-always-shadow" 类
     if (cardElement) {
@@ -245,24 +257,20 @@ export default {
     }
   },
   methods:{
-    getUserList(){
-      this.options.isdeleted = false
-      this.$api['findAll']('users',this.options).then(res=>{
-        this.tableData = res.data;
-        this.total = res.count;
-      })
-    },
     groupsList(data){},
     reData(){},
-    handleChildEvent(dataFromChild) {
+    async handleChildEvent(dataFromChild) {
       this.options.offset = 0
 
       if (dataFromChild.departmentid) {
         this.searchs.groups = '';
-        this.searchs.departmentid = dataFromChild.departmentid
+        // this.searchs.departmentid = dataFromChild.departmentid
+        const res = await this.$api['findItem']('departments', dataFromChild.departmentid)
+        this.searchs.chancedepartment = res.attributes.name
       }
       if (dataFromChild.groups) {
-        this.searchs.departmentid = '';
+        // this.searchs.departmentid = '';
+        this.searchs.chancedepartment = '';
         this.searchs.groups = dataFromChild.groups
       }
     },
