@@ -7,11 +7,11 @@
       <span class="from-item" style="text-align: right;position: relative;bottom: 25px;" >
         <!-- <el-button @click="search" type="success" icon="el-icon-search" size="mini">搜索</el-button> -->
 
-        <el-button icon="el-icon-download" class="button-normal" @click="exportList" size="mini" :disabled="btnFrontend('buttonporjectListexport')">项目列表导出</el-button>
+        <el-button icon="el-icon-download" class="button-normal" @click="exportList" size="mini" :disabled="isProjectBtnEnabled('buttonporjectListexport')">项目列表导出</el-button>
         <!-- exportList2 -->
         <!-- <el-button icon="el-icon-download" @click="exportList2" size="mini" type="warning">项目人员借调导出</el-button> -->
-        <el-button @click="downData('people')" class="button-normal" style="margin-left: 10px;" size="mini" :disabled="btnFrontend('buttonporjecttransferexport')">项目人员借调导出<i class="el-icon-download el-icon--right"></i></el-button>
-        <el-button icon="el-icon-plus" class="button-normal" @click="addProject" size="mini" :disabled="btnFrontend('buttonporjectListCreateProject')" >新建项目</el-button>
+        <el-button @click="downData('people')" class="button-normal" style="margin-left: 10px;" size="mini" :disabled="isProjectBtnEnabled('buttonporjecttransferexport')">项目人员借调导出<i class="el-icon-download el-icon--right"></i></el-button>
+        <el-button icon="el-icon-plus" class="button-normal" @click="addProject" size="mini" :disabled="isProjectBtnEnabled('buttonporjectListCreateProject')" >新建项目</el-button>
       </span>
       <div class="header">
         <!-- 筛选 -->
@@ -32,7 +32,7 @@
         </span>
         <span class="from-item">
           <b>部门：</b>
-          <el-select v-model="searchs.department" filterable placeholder="请选择部门" size="mini"     @change="search" :disabled="btnFrontend('buttonporjectListEditProject')">
+          <el-select v-model="searchs.department" filterable placeholder="请选择部门" size="mini"     @change="search" :disabled="isProjectBtnEnabled('buttonporjectListEditProject')">
             <el-option
               v-for="item in departments"
               :key="item"
@@ -323,7 +323,7 @@ export default {
         {"remark":"备注"}
 
       ],
-      frontend:[],//权限
+      actions:[],//权限
       usernamesArray: [],
     }
   },
@@ -332,67 +332,89 @@ export default {
     //   return this.$store.getters.func_reviewers_info
     // }
   },
-  created(){
+  async created(){
     // 日报和标注 获取权限
     const data = {
       LDProject: encodeURI('dailyReport')
     }
     fetchComponentsAction(data).then(res=>{
       console.log(res,'项目管理');
-      this.frontend = res.frontend
-
+      this.actions = res.frontend
     })
 
-    let account = Cookies.get('account')
-    let roles = Cookies.get('roles')
-
-    if (roles.includes("rdvp")) {
-      this.isVp = true
+    const department_params = {
+      'filter[self-account]': Cookies.get('account')
     }
-    if (roles.includes("manager")) {
-      this.isManager = true
-      if (this.isVp) {
+    const user_department = await this.$api['findAll']('UserDepartment', department_params)
+    window.console.log(user_department)
 
-      }else{
-        this.searchs.manager = account
-      }
+    // 3 级部门 只能看本身
+    if (user_department.data.d3id) {
+      this.departments.push(data.d3)
+    }    
 
+    // 2 级部门领导可以看1 级所有部门
 
+    const params = {
+      'filter[level]': 1,
+      'filter[status]': '实施',
+      'filter[user-account]': Cookies.get('account')
     }
-    if (roles.includes("depmanager")) {
-      this.isLeader = true
-    }
-    if (this.func_reviewers_info.user_department.department !='rdvp') {
-      this.searchs.department = this.func_reviewers_info.user_department.department
-    }
+    this.$api['findAll']('user-projects', params).then(res=>{
+      debugger
+      window.console.log(res)
+    })
+
+    // let account = Cookies.get('account')
+    // let roles = Cookies.get('roles')
+
+    // if (roles.includes("rdvp")) {
+    //   this.isVp = true
+    // }
+    // if (roles.includes("manager")) {
+    //   this.isManager = true
+    //   if (this.isVp) {
+
+    //   }else{
+    //     this.searchs.manager = account
+    //   }
 
 
-    func_user_projects({'dailytype':'dailyStatistics'}).then( res=>{
-          console.log(res.data,'data---dailyStatistics');
-          let list=res.data.departments
+    // }
+    // if (roles.includes("depmanager")) {
+    //   this.isLeader = true
+    // }
+    // if (this.func_reviewers_info.user_department.department !='rdvp') {
+    //   this.searchs.department = this.func_reviewers_info.user_department.department
+    // }
 
-          // this.tableData = res.data.projects;
-          let list2 = list.filter((item) => item.level == 3 )
-          // let manager = res.data.manager
 
-          this.managers = res.data.manager
+    // func_user_projects({'dailytype':'dailyStatistics'}).then( res=>{
+    //       console.log(res.data,'data---dailyStatistics');
+    //       let list=res.data.departments
 
-          this.departments = list2.filter(it => it.name !== "车端智能感知解决方案" && it.name !== "企划部门").map(item => item.name);
+    //       // this.tableData = res.data.projects;
+    //       let list2 = list.filter((item) => item.level == 3 )
+    //       // let manager = res.data.manager
 
-          let set1 = this.departments[0]
+    //       this.managers = res.data.manager
 
-          // this.total = res.count
-          this.searchs.department = set1
+    //       this.departments = list2.filter(it => it.name !== "车端智能感知解决方案" && it.name !== "企划部门").map(item => item.name);
 
-          // this.getManager(manager)
+    //       let set1 = this.departments[0]
 
-          this.search()
-          // this.getList()
-      })
+    //       // this.total = res.count
+    //       this.searchs.department = set1
+
+    //       // this.getManager(manager)
+
+    //       this.search()
+    //       // this.getList()
+    //   })
   },
   mounted(){
     // 获取带有 "el-card" 类的元素
-  var cardElement = document.querySelector('.el-card');
+    var cardElement = document.querySelector('.el-card');
 
     // 移除 "is-always-shadow" 类
     if (cardElement) {
@@ -417,9 +439,8 @@ export default {
       const data = this.usernamesArray.find(it => it.account === val)
       return data ? data.name.charAt(data.name.length - 1) : val.split('.').pop()
     },
-    btnFrontend(btn){
-      return !this.frontend.includes(btn)
-
+    isProjectBtnEnabled(btn){
+      return !this.actions.includes(btn)
     },
     //
     handleCommand(command, row) {
