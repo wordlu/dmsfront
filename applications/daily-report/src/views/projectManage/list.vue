@@ -1,7 +1,7 @@
 <template>
   <div id="projectManage">
     <!-- 组织架构树 -->
-    <zTreeVue  @child-event="handleChildEvent" @reData="reData" :treesOptions="treesOptions" @groupsList="groupsList" @getUserList="getUserList()"/>
+    <zTreeVue  @child-event="handleChildEvent" @reData="reData" :treesOptions="treesOptions" @groupsList="groupsList" />
     <el-card class="box-card">
       <span class="title">项目管理</span>
       <!-- 按钮 -->
@@ -25,13 +25,13 @@
           <el-select v-model="searchs.manager" filterable placeholder="请选择项目经理" size="mini" clearable  @change="search" :disabled="(isManager&&!isLeader&&!isVp)">
             <el-option
               v-for="item in managers"
-              :key="item.name"
-              :label="item.cn_name"
-              :value="item.name">
+              :key="item.account"
+              :label="item.name"
+              :value="item.account">
             </el-option>
           </el-select>
         </span>
-        <span class="from-item">
+        <!-- <span class="from-item">
           <b>部门：</b>
           <el-select v-model="searchs.department" filterable placeholder="请选择部门" size="mini"     @change="search" :disabled="isProjectBtnEnabled('buttonporjectListEditProject')">
             <el-option
@@ -41,7 +41,7 @@
               :value="item">
             </el-option>
           </el-select>
-        </span>
+        </span> -->
         <span class="from-item">
           <b>项目状态：</b>
           <el-select v-model="searchs.status" filterable placeholder="请选择项目状态" size="mini" clearable  @change="search">
@@ -204,8 +204,8 @@
                   <el-button @click="handleClickDropdown(scope.row)" type="text" size="small" icon="el-icon-more"></el-button>
                 </span>
                 <el-dropdown-menu slot="dropdown">
-                  <el-dropdown-item command="编辑" @click="editObject(scope.row)" size="small" :disabled="btnFrontend('buttonporjectListEditProject')" icon="el-icon-more">编辑</el-dropdown-item>
-                  <el-dropdown-item command="删除" @click="deleteObject(scope.row)" size="small" :disabled="btnFrontend('buttonporjectListDeleteProject')" icon="el-icon-more">删除</el-dropdown-item>
+                  <el-dropdown-item command="编辑" @click="editObject(scope.row)" size="small" :disabled="isProjectBtnEnabled('buttonporjectListEditProject')" icon="el-icon-more">编辑</el-dropdown-item>
+                  <el-dropdown-item command="删除" @click="deleteObject(scope.row)" size="small" :disabled="isProjectBtnEnabled('buttonporjectListDeleteProject')" icon="el-icon-more">删除</el-dropdown-item>
                   <el-dropdown-item command="添加人员" :disabled="scope.row.status =='结项'" @click="showPeopleSet(scope.row)" size="small" icon="el-icon-more">添加人员</el-dropdown-item>
 
                 </el-dropdown-menu>
@@ -282,6 +282,7 @@ export default {
         manager:null,
         status:'实施',
         department:null,
+        departmentid:null,
         projecttype:null
       },
       managers:[],
@@ -344,75 +345,13 @@ export default {
       this.actions = res.frontend
     })
 
-    const department_params = {
-      'filter[self-account]': Cookies.get('account')
-    }
-    const user_department = await this.$api['findAll']('UserDepartment', department_params)
-    window.console.log(user_department)
-
-    // 3 级部门 只能看本身
-    if (user_department.data.d3id) {
-      this.departments.push(data.d3)
-    }    
-
-    // 2 级部门领导可以看1 级所有部门
-
+    // this.managers = await this.$api.
     const params = {
-      'filter[level]': 1,
-      'filter[status]': '实施',
-      'filter[user-account]': Cookies.get('account')
+      'filter[roles]': 'manager',
     }
-    this.$api['findAll']('user-projects', params).then(res=>{
-      debugger
-      window.console.log(res)
+    this.$api['findAll']('users', params).then(res=>{
+      this.managers = res.data
     })
-
-    // let account = Cookies.get('account')
-    // let roles = Cookies.get('roles')
-
-    // if (roles.includes("rdvp")) {
-    //   this.isVp = true
-    // }
-    // if (roles.includes("manager")) {
-    //   this.isManager = true
-    //   if (this.isVp) {
-
-    //   }else{
-    //     this.searchs.manager = account
-    //   }
-
-
-    // }
-    // if (roles.includes("depmanager")) {
-    //   this.isLeader = true
-    // }
-    // if (this.func_reviewers_info.user_department.department !='rdvp') {
-    //   this.searchs.department = this.func_reviewers_info.user_department.department
-    // }
-
-
-    // func_user_projects({'dailytype':'dailyStatistics'}).then( res=>{
-    //       console.log(res.data,'data---dailyStatistics');
-    //       let list=res.data.departments
-
-    //       // this.tableData = res.data.projects;
-    //       let list2 = list.filter((item) => item.level == 3 )
-    //       // let manager = res.data.manager
-
-    //       this.managers = res.data.manager
-
-    //       this.departments = list2.filter(it => it.name !== "车端智能感知解决方案" && it.name !== "企划部门").map(item => item.name);
-
-    //       let set1 = this.departments[0]
-
-    //       // this.total = res.count
-    //       this.searchs.department = set1
-
-    //       // this.getManager(manager)
-
-    //       this.search()
-    //       // this.getList()
-    //   })
   },
   mounted(){
     // 获取带有 "el-card" 类的元素
@@ -424,18 +363,11 @@ export default {
     }
   },
   methods:{
-    getUserList(){
-      this.options.isdeleted = false
-      this.$api['findAll']('users',this.options).then(res=>{
-        this.tableData = res.data;
-        this.total = res.count;
-      })
-    },
     groupsList(data){},
     reData(){},
     handleChildEvent(dataFromChild) {
       this.options.offset = 0
-
+      
       if (dataFromChild.departmentid) {
         this.searchs.groups = '';
         this.searchs.departmentid = dataFromChild.departmentid
@@ -703,7 +635,6 @@ export default {
       this.addProjectProps.dialogVisible = true
     },
     getList(){
-
       this.$api['findAll']('projects',this.options).then(async res=>{
         const accounts = Array.from(new Set(res.data.map(it => it.manager))).filter(it => it).toString()
         await this.getUserNames(accounts)
@@ -742,7 +673,16 @@ export default {
       }
       return fmt
     }
-  }
+  },
+  watch:{
+    searchs:{
+      handler(newVal){
+        this.search()
+        // console.log(this.departments,'xxx');
+      },
+      deep: true
+    },
+  },
 }
 </script>
 
