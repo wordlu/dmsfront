@@ -255,6 +255,11 @@ export default {
   flex-direction: column;
   overflow: hidden;
 
+  .el-tree--highlight-current .el-tree-node.is-current>.el-tree-node__content {
+    background-color: #FFF1E5;
+    color: #ff7900;
+  }
+
   .group-tree-header{
     width: 100%;
     height: 30px;
