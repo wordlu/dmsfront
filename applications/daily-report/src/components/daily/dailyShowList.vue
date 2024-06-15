@@ -1002,6 +1002,7 @@ export default {
         const arr = self.fn(list)
         const accounts = Array.from(new Set(arr.map(it => it.reviewer))).filter(it => it).toString()
         await this.getUserNames(accounts)
+        debugger
         self.tableData = arr
         self.fiftertableData = arr
         console.log(this.fiftertableData,'fiftertableData');

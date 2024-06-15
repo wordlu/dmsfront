@@ -1,5 +1,16 @@
 import request from '@/utils/request'
 
+// 创建日报
+// http://daily-report-dev.10.86.14.200.nip.io/api/func-approve-flow/
+export function func_approve_flow(data) {
+  let url = '/api/func-approve-flow'
+  return request({
+    url: url,
+    method:'POST',
+    data
+  })
+}
+
 // 图表请求
 export function func_report_statistics_charts(data) {
   let url = '/api/func-report-statistics-charts'

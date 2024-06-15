@@ -247,7 +247,7 @@
 
 <script>
 
-import { getJiraTasks,func_is_workday } from '@/api/dailyReport'
+import { getJiraTasks,func_is_workday, func_approve_flow } from '@/api/dailyReport'
 import Cookies from 'js-cookie'
 var monthInfo = []
 export default {
@@ -822,16 +822,6 @@ export default {
               }
               return taskItem
             })
-            // [
-            //     {
-            //         "typename": "Task",
-            //         "data": {"projectkey": "DS", "workhour": 8},
-            //     },
-            //     {
-            //         "typename": "Task",
-            //         "data": {"projectkey": "DS", "workhour": 8},
-            //     },
-            // ]
             const data = {
                 "name": "flow-report-review",
                 "flowdatawrap": flowdatawrap,
@@ -840,70 +830,88 @@ export default {
                 "datadate": this.ruleForm.date1,
             }
             console.log(data)
-            debugger
             if(this.editerDailyProps.row){
+              data.id = this.editerDailyProps.row.id
+              func_approve_flow(data).then(res => {
+                debugger
+                // this.btnloading = false
+                // this.$emit('closeEditer')
+                // this.editerDailyProps.dialogVisible = false;
+                // if(this.editerDailyProps.type == 'writeUp'){
+                //   // 补填成功刷新
+                //   this.$emit('writeUprefresh')
+                // }
 
-              await this.$api['updateItem']('reports',this.editerDailyProps.row.id,{
-                account:Cookies.get('account'),
-                date:this.ruleForm.date1,
-                status:"未审核",
-                reviewers:Array.from(new Set(reviewers)),
-                reviewstatus:reviewstatus,
-                department:this.ruleForm.department||user_department.department,
-                normaltime:normaltime,
-                overtime:overtime,
-                projects:Array.from(new Set(projects))
-              }).then(async res=>{
-                let id = res._jv.id
-                for(let i=0;i<this.tableData.length;i++){
-                  if(i < this.tableData.length - 1){
-                    this.tableData[i].report = id
-                    if(this.tableData[i].id){
-                      await this.$api['updateItem']('tasks',this.tableData[i].id,this.tableData[i]).then(res=>{
-                        console.log(res,'res')
-                      })
-                    }else{
-                      await this.$api['addItem']('tasks',this.tableData[i]).then(res=>{
-                        console.log(res,'res')
-                      })
-                    }
-                  }
-                }
-
-                for(let i=0;i<this.deleteIds.length;i++){
-                  await this.$api['removeitem']('tasks',this.deleteIds[i])
-                }
               })
+
+              // await this.$api['updateItem']('reports',this.editerDailyProps.row.id,{
+              //   account:Cookies.get('account'),
+              //   date:this.ruleForm.date1,
+              //   status:"未审核",
+              //   reviewers:Array.from(new Set(reviewers)),
+              //   reviewstatus:reviewstatus,
+              //   department:this.ruleForm.department||user_department.department,
+              //   normaltime:normaltime,
+              //   overtime:overtime,
+              //   projects:Array.from(new Set(projects))
+              // }).then(async res=>{
+              //   let id = res._jv.id
+              //   for(let i=0;i<this.tableData.length;i++){
+              //     if(i < this.tableData.length - 1){
+              //       this.tableData[i].report = id
+              //       if(this.tableData[i].id){
+              //         await this.$api['updateItem']('tasks',this.tableData[i].id,this.tableData[i]).then(res=>{
+              //           console.log(res,'res')
+              //         })
+              //       }else{
+              //         await this.$api['addItem']('tasks',this.tableData[i]).then(res=>{
+              //           console.log(res,'res')
+              //         })
+              //       }
+              //     }
+              //   }
+
+              //   for(let i=0;i<this.deleteIds.length;i++){
+              //     await this.$api['removeitem']('tasks',this.deleteIds[i])
+              //   }
+              // })
             }else{
               // 防止没有department数据 从sessionStorage获取数据
               // const func_reviewers_info = JSON.parse(sessionStorage.getItem('func_reviewers_info'));
+              func_approve_flow(data).then(res => {
+                debugger
 
-              let options = {
-                account:Cookies.get('account'),
-                date:this.ruleForm.date1,
-                status:"未审核",
-                reviewers:Array.from(new Set(reviewers)),
-                reviewstatus:reviewstatus,
-                department:this.ruleForm.department||user_department.department,
-                normaltime:parseFloat(parseFloat(normaltime).toFixed(1)),
-                overtime:parseFloat(parseFloat(overtime).toFixed(1)),
-                projects:Array.from(new Set(projects))
-              }
-              if(this.editerDailyProps.type == 'writeUp'){
-                options.writeup = true
-              }
-              await this.$api['addItem']('reports',options).then(async res=>{
-                let id = res._jv.id
-                for(let i=0;i<this.tableData.length;i++){
-                  if(i < this.tableData.length - 1){
-                    this.tableData[i].report = id
-                    await this.$api['addItem']('tasks',this.tableData[i]).then(res=>{
-                      console.log(res,'res')
-                    })
-                  }
-                }
               })
             }
+          // }).catch(()=>{
+          //   this.btnloading = false
+          // })
+            //   let options = {
+            //     account:Cookies.get('account'),
+            //     date:this.ruleForm.date1,
+            //     status:"未审核",
+            //     reviewers:Array.from(new Set(reviewers)),
+            //     reviewstatus:reviewstatus,
+            //     department:this.ruleForm.department||user_department.department,
+            //     normaltime:parseFloat(parseFloat(normaltime).toFixed(1)),
+            //     overtime:parseFloat(parseFloat(overtime).toFixed(1)),
+            //     projects:Array.from(new Set(projects))
+            //   }
+            //   if(this.editerDailyProps.type == 'writeUp'){
+            //     options.writeup = true
+            //   }
+            //   await this.$api['addItem']('reports',options).then(async res=>{
+            //     let id = res._jv.id
+            //     for(let i=0;i<this.tableData.length;i++){
+            //       if(i < this.tableData.length - 1){
+            //         this.tableData[i].report = id
+            //         await this.$api['addItem']('tasks',this.tableData[i]).then(res=>{
+            //           console.log(res,'res')
+            //         })
+            //       }
+            //     }
+            //   })
+            // }
             this.btnloading = false
             this.$emit('closeEditer')
             this.editerDailyProps.dialogVisible = false;

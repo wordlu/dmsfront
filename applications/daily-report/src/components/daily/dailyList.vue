@@ -342,7 +342,6 @@ export default {
 
   },
   created(){
-    this.getUserInfo()
     this.getProjects()
   },
   mounted() {
@@ -353,13 +352,6 @@ export default {
 
   },
   methods: {
-    getUserInfo() {
-      // this.user_department = {
-      //   "self_account": "lu.zhang",
-      //   "department": "数据解决方案",
-      //   "leader": "alfredyang"
-      // }
-    },
     getUserNames(str) {
       if (!str) return;
       const params = {
@@ -1095,6 +1087,7 @@ export default {
         const acc_arr = arr.map(it => it.account)
         const accounts = Array.from(new Set([rev_arr,acc_arr].flat())).filter(it => it).toString()
         await this.getUserNames(accounts)
+        debugger
         self.tableData = arr
         self.fiftertableData = arr
         console.log(this.fiftertableData,'fiftertableData');
