@@ -197,17 +197,17 @@ export default {
     }
   },
   computed: {
-    func_reviewers_info() {
-      return this.$store.getters.func_reviewers_info
-    }
+    // func_reviewers_info() {
+    //   return this.$store.getters.func_reviewers_info
+    // }
   },
   watch:{
-    func_reviewers_info: {
-      handler: function () {
+    // func_reviewers_info: {
+    //   handler: function () {
 
-      },
-      deep: true
-    },
+    //   },
+    //   deep: true
+    // },
     'searchs.projects': function(newValue, oldValue) {
 
       // this.members = newValue.users

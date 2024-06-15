@@ -357,11 +357,11 @@ export default {
   },
   methods: {
     getUserInfo() {
-      this.user_department = {
-        "self_account": "lu.zhang",
-        "department": "数据解决方案",
-        "leader": "alfredyang"
-      }
+      // this.user_department = {
+      //   "self_account": "lu.zhang",
+      //   "department": "数据解决方案",
+      //   "leader": "alfredyang"
+      // }
     },
     getUserNames(str) {
       if (!str) return;

@@ -361,14 +361,14 @@ export default {
     },
   },
   computed: {
-    func_reviewers_info() {
-      return this.$store.getters.func_reviewers_info
-    }
+    // func_reviewers_info() {
+    //   return this.$store.getters.func_reviewers_info
+    // }
   },
   created(){
     this.isSubmitFormEdit = false
-    if (this.$store.getters.func_reviewers_info) {
-      sessionStorage.setItem('func_reviewers_info', JSON.stringify(this.$store.getters.func_reviewers_info));
+    if (this.func_reviewers_info) {
+      sessionStorage.setItem('func_reviewers_info', JSON.stringify(this.func_reviewers_info));
     }
 
     if(this.editerDailyProps.row){

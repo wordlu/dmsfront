@@ -95,12 +95,12 @@ export default {
       })
     },
     getFunc_reviewers_v2() {
-      func_reviewers_v2({}).then(res=>{
-        //获取项目审核人
-        this.projectReviewers = res.data.map(it => it.attributes)
-        this.reList++
-      }).catch(err=>{
-      })
+      // func_reviewers_v2({}).then(res=>{
+      //   //获取项目审核人
+      //   this.projectReviewers = res.data.map(it => it.attributes)
+      //   this.reList++
+      // }).catch(err=>{
+      // })
     },
     getSearchInfo(e){
       this.searchInfo = e;
