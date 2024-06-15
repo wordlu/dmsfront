@@ -38,6 +38,7 @@ export default {
   },
   data(){
     return {
+      accountValue: '',
       uploadFileProps:{
         dialogVisible:false
       },
@@ -151,24 +152,24 @@ export default {
         this.accounts.push(this.searchs.account)
       }
 
-      this.getDepartments()
-      let isSec =  this.isSecDepartments()
+      // this.getDepartments()
+      // let isSec =  this.isSecDepartments()
       if(this.func_reviewers_info){
         // 取消 默认选中部门
-        if(this.listType.name == 'dailyReview'){
-          if(!isSec){
-            //
-            if(this.func_reviewers_info.user_department.department == "rdvp"){
-              this.members = JSON.parse(JSON.stringify(this.func_reviewers_info.departments[this.departments[0]].members))
-            }else{
-              this.members = JSON.parse(JSON.stringify(this.func_reviewers_info.departments[this.func_reviewers_info.user_department.department].members))
-            }
+        // if(this.listType.name == 'dailyReview'){
+        //   if(!isSec){
+        //     //
+        //     if(this.func_reviewers_info.user_department.department == "rdvp"){
+        //       this.members = JSON.parse(JSON.stringify(this.func_reviewers_info.departments[this.departments[0]].members))
+        //     }else{
+        //       this.members = JSON.parse(JSON.stringify(this.func_reviewers_info.departments[this.func_reviewers_info.user_department.department].members))
+        //     }
 
-          }
-          this.members.unshift('全部')
-        }else{
-          this.members = [Cookies.get("account")]
-        }
+        //   }
+        //   this.members.unshift('全部')
+        // }else{
+        //   this.members = [Cookies.get("account")]
+        // }
 
         this.projects = JSON.parse(JSON.stringify(this.func_reviewers_info.projects));
         this.projects2 = this.projects.filter(item => item.level == 2);
@@ -206,10 +207,10 @@ export default {
 
       }
     },
-    changeDepartments(){
-      this.members = JSON.parse(JSON.stringify(this.func_reviewers_info.departments[this.searchs.department].members))
-      this.members.unshift('全部')
-    },
+    // changeDepartments(){
+    //   this.members = JSON.parse(JSON.stringify(this.func_reviewers_info.departments[this.searchs.department].members))
+    //   this.members.unshift('全部')
+    // },
     func_report_bulk_review(){
       this.$emit('func_report_bulk_review');
     },
@@ -239,34 +240,34 @@ export default {
       this.$emit('setSearchInfo',JSON.parse(JSON.stringify(data)))
     },
     //是否售前
-    isSecDepartments(){
-      if(this.$route.path == '/dailyReport/dailyReview'){
-        let arr = this.func_reviewers_info.roles.pre_sale_manager.filter((item)=>{
-          return item == Cookies.get("account");
-        })
-        if(arr.length > 0){
-          return true
-        }else{
-          return false
-        }
-      }else{
-        return false
-      }
-    },
-    getDepartments(){
-      if(this.func_reviewers_info.user_department.department == "rdvp"){
-        for(let key in this.func_reviewers_info.departments){
-          this.departments.push(key)
-        }
-      }else{
-        // 打开限制 不局限于自身部门
-        for(let key in this.func_reviewers_info.departments){
-          if (key !=='研发中心') {
-            this.departments.push(key)
-          }
-        }
-      }
-    },
+    // isSecDepartments(){
+    //   if(this.$route.path == '/dailyReport/dailyReview'){
+    //     let arr = this.func_reviewers_info.roles.pre_sale_manager.filter((item)=>{
+    //       return item == Cookies.get("account");
+    //     })
+    //     if(arr.length > 0){
+    //       return true
+    //     }else{
+    //       return false
+    //     }
+    //   }else{
+    //     return false
+    //   }
+    // },
+    // getDepartments(){
+    //   if(this.func_reviewers_info.user_department.department == "rdvp"){
+    //     for(let key in this.func_reviewers_info.departments){
+    //       this.departments.push(key)
+    //     }
+    //   }else{
+    //     // 打开限制 不局限于自身部门
+    //     for(let key in this.func_reviewers_info.departments){
+    //       if (key !=='研发中心') {
+    //         this.departments.push(key)
+    //       }
+    //     }
+    //   }
+    // },
     searchRefresh(){
       this.searchs = JSON.parse(JSON.stringify(this.searchs_bak))
     },
