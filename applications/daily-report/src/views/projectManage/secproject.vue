@@ -1,6 +1,8 @@
 <template>
   <div id="secproject">
-
+    <!-- 组织架构树 -->
+    <zTreeVue  @child-event="handleChildEvent" @reData="reData" :treesOptions="treesOptions" @groupsList="groupsList" @getUserList="getUserList()"/>
+        
     <el-card class="box-card">
       <span class="title">售前管理</span>
     <!-- 按钮 -->
@@ -158,13 +160,15 @@ import addProject from '../../components/projectManage/addsecproject.vue'
 import projectApprovalVue from '@/components/projectManage/projectApproval.vue'
 import { func_user_projects } from '@/api/dailyReport'
 const { export_json_to_excel } = require('@/excel/Export2Excel');
+import zTreeVue from '@/components/ztree/index.vue'
 
 export default {
   components:{
-    addProject , projectApprovalVue
+    addProject , projectApprovalVue,zTreeVue
   },
   data(){
     return{
+      treesOptions:[],
       options:{
         limit:15,
         offset:0,
@@ -241,6 +245,27 @@ export default {
     }
   },
   methods:{
+    getUserList(){
+      this.options.isdeleted = false
+      this.$api['findAll']('users',this.options).then(res=>{
+        this.tableData = res.data;
+        this.total = res.count;
+      })
+    },
+    groupsList(data){},
+    reData(){},
+    handleChildEvent(dataFromChild) {
+      this.options.offset = 0
+
+      if (dataFromChild.departmentid) {
+        this.searchs.groups = '';
+        this.searchs.departmentid = dataFromChild.departmentid
+      }
+      if (dataFromChild.groups) {
+        this.searchs.departmentid = '';
+        this.searchs.groups = dataFromChild.groups
+      }
+    },
     getUserNames(str) {
       if (!str) return;
       const params = {
@@ -462,6 +487,7 @@ export default {
   width: 100%;
   height: 100%;
   font-size: 14px;
+  display: flex;
   background: #ffffff;
   .el-icon-more {
       color: #5a5e72;
