@@ -26,18 +26,6 @@
             </el-option>
           </el-select>
         </span>
-        <!-- <span class="from-item">
-          <b>部门</b>
-
-          <el-select v-model="searchs.department" filterable placeholder="请选择" size="mini" clearable @change="changeDepartments();searchList()" :disabled="this.listType.name !== 'dailyReview'">
-            <el-option
-              v-for="item in departments"
-              :key="item"
-              :label="item"
-              :value="item">
-            </el-option>
-          </el-select>
-        </span> -->
         <span class="from-item" v-if="this.listType.name == 'dailyReview'">
         <b>项目成员</b>
           <el-select v-model="searchs.account" filterable placeholder="请选择" size="mini"  @change="changeAccount" :disabled="this.listType.name !== 'dailyReview'" >
@@ -202,12 +190,6 @@ export default {
     // }
   },
   watch:{
-    // func_reviewers_info: {
-    //   handler: function () {
-
-    //   },
-    //   deep: true
-    // },
     'searchs.projects': function(newValue, oldValue) {
 
       // this.members = newValue.users
@@ -231,7 +213,6 @@ export default {
   mounted() {
     this.$nextTick(()=>{
 
-
       if(this.listType.name == 'dailyReview'){
         this.searchs.account = '全部'
         this.searchs.status = this.auditStatus[1].value
@@ -241,33 +222,51 @@ export default {
         this.accounts.push(this.searchs.account)
       }
 
-      this.getDepartments()
-      let isSec =  this.isSecDepartments()
-      if(this.func_reviewers_info){
-        this.projects = JSON.parse(JSON.stringify(this.func_reviewers_info.projects));
-        this.projects2 = this.projects.filter(item => item.level == 2);
+      //@wodelu
+      // this.getDepartments()
+      // let isSec =  this.isSecDepartments()
+      // this.projects = JSON.parse(JSON.stringify(this.func_reviewers_info.projects));
+      // this.projects2 = this.projects.filter(item => item.level == 2);
+      // func_user_projects({
+      //   'dailytype':  this.listType.name
+      // }).then((res)=>{
+      //   this.projects = res.data;
+      //   if(this.listType.name == 'dailyReview'){
+      //     const arr = res.data.map(it => it.users).flat()
+      //     const mergedAndUniqueArray = this.uniqueFunc(arr, 'name')
+      //     this.members = mergedAndUniqueArray
+      //   }
 
+      //   let members = this.members
 
-        func_user_projects({
-          'dailytype':  this.listType.name
-        }).then((res)=>{
-          console.log(res.data,'对比',JSON.parse(JSON.stringify(this.func_reviewers_info.projects)));
-          this.projects = res.data;
-          if(this.listType.name == 'dailyReview'){
-            const arr = res.data.map(it => it.users).flat()
-            const mergedAndUniqueArray = this.uniqueFunc(arr, 'name')
-            this.members = mergedAndUniqueArray
-          }
+      //   this.projects.unshift({projectkey: "全部",projectlead: "",'users':members})
+      // })
 
-          let members = this.members
-
-          this.projects.unshift({projectkey: "全部",projectlead: "",'users':members})
-        })
-
-        console.log(this.projects,'this.projects');
-        // 过滤
-
+      const params2 = {
+        'filter[level]': 2,
+        'filter[status]': '实施',
       }
+      this.$api['findAll']('user-projects', params2).then(res=>{
+        this.projects2 = res.data;
+      })
+
+      const params1 = {
+        'filter[level]': 1,
+        'filter[status]': '实施',
+        'filter[user-account]': Cookies.get("account")
+      }
+      this.$api['findAll']('user-projects', params1).then(res=>{
+        this.projects = res.data;
+        if(this.listType.name == 'dailyReview'){
+          const arr = res.data.map(it => it.users).flat()
+          const mergedAndUniqueArray = this.uniqueFunc(arr, 'name')
+          this.members = mergedAndUniqueArray
+        }
+
+        let members = this.members
+
+        this.projects.unshift({projectkey: "全部",projectlead: "",'users':members})
+      })
 
       this.searchs.projects = "全部"
       this.searchs_bak = JSON.parse(JSON.stringify(this.searchs))
@@ -283,13 +282,6 @@ export default {
       this.searchList()
     },
     projects2preChange() {
-      this.searchList()
-    },
-    changeDepartments(){
-      if (this.searchs.department) {
-        this.members = JSON.parse(JSON.stringify(this.func_reviewers_info.departments[this.searchs.department].members))
-        this.members.unshift('全部')
-      }
       this.searchList()
     },
     changeAccount() {
@@ -330,35 +322,35 @@ export default {
       this.$emit('setSearchInfo',JSON.parse(JSON.stringify(data)))
     },
     //是否售前
-    isSecDepartments(){
-      if(this.$route.path == '/dailyReport/dailyReview'){
-        let arr = this.func_reviewers_info.roles.pre_sale_manager.filter((item)=>{
-          return item == Cookies.get("account");
-        })
-        if(arr.length > 0){
-          // this.departments = []
-          return true
-        }else{
-          return false
-        }
-      }else{
-        return false
-      }
-    },
-    getDepartments(){
-      if(this.func_reviewers_info.user_department.department == "rdvp"){
-        for(let key in this.func_reviewers_info.departments){
-          this.departments.push(key)
-        }
-      }else{
-        // 打开限制 不局限于自身部门
-        for(let key in this.func_reviewers_info.departments){
-          if (key !=='研发中心') {
-            this.departments.push(key)
-          }
-        }
-      }
-    },
+    // isSecDepartments(){
+    //   if(this.$route.path == '/dailyReport/dailyReview'){
+    //     let arr = this.func_reviewers_info.roles.pre_sale_manager.filter((item)=>{
+    //       return item == Cookies.get("account");
+    //     })
+    //     if(arr.length > 0){
+    //       // this.departments = []
+    //       return true
+    //     }else{
+    //       return false
+    //     }
+    //   }else{
+    //     return false
+    //   }
+    // },
+    // getDepartments(){
+    //   if(this.func_reviewers_info.user_department.department == "rdvp"){
+    //     for(let key in this.func_reviewers_info.departments){
+    //       this.departments.push(key)
+    //     }
+    //   }else{
+    //     // 打开限制 不局限于自身部门
+    //     for(let key in this.func_reviewers_info.departments){
+    //       if (key !=='研发中心') {
+    //         this.departments.push(key)
+    //       }
+    //     }
+    //   }
+    // },
     searchRefresh(){
       this.searchs = JSON.parse(JSON.stringify(this.searchs_bak))
     },

@@ -337,9 +337,6 @@ export default {
     }
   },
   computed: {
-    // func_reviewers_info() {
-    //   return this.$store.getters.func_reviewers_info
-    // }
   },
   beforeCreate(){
 
@@ -683,22 +680,6 @@ export default {
       }
     },
     filterName(projectkey){
-      // let arr =  this.func_reviewers_info.projects.filter(item=>{
-      //   return item.projectkey == projectkey
-      // })
-
-      // if(arr.length>0){
-      //   return arr[0].name
-      // }else{
-      //   let arr2 = this.projects1.filter(item=>{
-      //     return item.shortname == projectkey
-      //   })
-      //   if(arr2.length>0){
-      //     return arr2[0].name
-      //   }else{
-      //     return projectkey
-      //   }
-      // }
       let arr2 = this.projects1.filter(item=>{
         return item.shortname == projectkey
       })
@@ -708,34 +689,11 @@ export default {
         return projectkey
       }
     },
-    // filterReviewer(projectkey){
-    //   let arr =  this.func_reviewers_info.projects.filter(item=>{
-    //     return item.projectkey == projectkey
-    //   })
-
-    //   if(arr.length>0){
-    //     return arr[0].projectlead
-    //   }else{
-    //     return ''
-    //   }
-    // },
     isEgo(row){
-      if (row.reviewers) {
-
-      }else{
-        //不是审核人
-        // return {
-        //   isReviewers:false,
-        //   review:false
-        // }
-      }
-
       let idx;
       let isNoPass = false
       let noPassName = []
       // 判断自己是否是审核人
-
-
 
       for(let i=0;i<row.reviewers.length;i++){
         if(row.reviewers[i] == Cookies.get('account')){
@@ -776,27 +734,6 @@ export default {
         }
       }
     },
-    // arraySpanMethod({ row, column, rowIndex, columnIndex }) {
-    //   if(row.summary){
-    //     if(columnIndex == 2){
-    //       return [1, 2];
-    //     }else if(columnIndex == 3){
-    //       return [0, 0];
-    //     }
-    //   }else{
-    //     if(columnIndex == 4){
-    //       return [1, 5];
-    //     }else if(columnIndex == 5){
-    //       return [0, 0];
-    //     }else if(columnIndex == 6){
-    //       return [0, 0];
-    //     }else if(columnIndex == 7){
-    //       return [0, 0];
-    //     }else if(columnIndex == 8){
-    //       return [0, 0];
-    //     }
-    //   }
-    // },
     objectSpanMethod:function ({ row, column, rowIndex, columnIndex }) {
       if (columnIndex === 0 || column.label === '日期' || column.label === '状态' || column.label === '操作' || column.label === '填写人') {
         if (rowIndex === 0 || row.date != this.tableData[rowIndex-1].date || row.account != this.tableData[rowIndex-1].account) {

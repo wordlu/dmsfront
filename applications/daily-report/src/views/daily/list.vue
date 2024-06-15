@@ -18,7 +18,7 @@
     </el-card>
     <el-card class="box-card" style="height:72.5vh;display: flex;" shadow="never">
       <dailyListVue :searchInfo="searchInfo" :reList="reList" :projectReviewers="projectReviewers" :listType="{ name: 'dailyList' }" @openEditerDaily="openEditerDaily"  @openReViewDaily="openReViewDaily"/>
-      <editerDailyVue :projectReviewers="projectReviewers" :allProjectLevel1="allProjectLevel1" :editerDailyProps="editerDailyProps" @closeEditer="closeEditer"  @writeUprefresh="writeUprefresh" v-if="editerDailyProps.dialogVisible" />
+      <editerDailyVue :projectReviewers="projectReviewers" :user_department="user_department" :allProjectLevel1="allProjectLevel1" :editerDailyProps="editerDailyProps" @closeEditer="closeEditer"  @writeUprefresh="writeUprefresh" v-if="editerDailyProps.dialogVisible" />
       <reViewDaily :reViewDailyProps="reViewDailyProps" v-if="reViewDailyProps.dialogVisible"/>
     </el-card>
   </div>
@@ -48,7 +48,8 @@ export default {
       reList:0,
       not_write:[],
       projectReviewers: [],
-      allProjectLevel1: []
+      allProjectLevel1: [],
+      user_department: {}
     }
   },
   created(){
@@ -58,8 +59,16 @@ export default {
     this.getFunc_reviewers_v2()
     const account = this.getCookie("account");
     this.getFunc_report_unwrite(account)
+    this.getUser_department()
   },
   methods:{
+    getUser_department() {
+      this.user_department = {
+        "self_account": "tingting.shao",
+        "department": "数据解决方案",
+        "leader": "alfredyang"
+      }
+    },
     writeUprefresh(){
       const account = this.getCookie("account");
       this.getFunc_report_unwrite(account)
@@ -95,12 +104,15 @@ export default {
       })
     },
     getFunc_reviewers_v2() {
-      // func_reviewers_v2({}).then(res=>{
-      //   //获取项目审核人
-      //   this.projectReviewers = res.data.map(it => it.attributes)
-      //   this.reList++
-      // }).catch(err=>{
-      // })
+      const params1 = {
+        'filter[level]': 1,
+        'filter[status]': '实施',
+        'filter[user-account]': this.getCookie("account")
+      }
+      this.$api['findAll']('user-projects', params1).then(res=>{
+        this.projectReviewers = res.data;
+        this.reList++
+      })
     },
     getSearchInfo(e){
       this.searchInfo = e;

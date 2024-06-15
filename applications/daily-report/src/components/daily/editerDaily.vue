@@ -16,30 +16,6 @@
           element-loading-text="自动拉取日报"
           element-loading-spinner="el-icon-loading"
           element-loading-background="rgba(0, 0, 0, 0.8)">
-          <el-form-item label="用户组名称" prop="region" label-width="100px" v-show="false">
-            <el-select v-model="ruleForm.department" placeholder="请选择用户组名称">
-              <el-option :label="func_reviewers_info.user_department.department"></el-option>
-            </el-select>
-          </el-form-item>
-
-          <el-form-item label="姓名" prop="region" v-show="false">
-            <el-select v-model="ruleForm.region" placeholder="请选择姓名">
-              <el-option :label="ruleForm.region"></el-option>
-            </el-select>
-          </el-form-item>
-
-          <el-form-item label="日期" prop="date1" v-show="false">
-            <el-date-picker
-              disabled
-              v-model="ruleForm.date1"
-              type="date"
-              value-format="yyyy-MM-dd"
-              placeholder="选择日期"
-              @change="changeDate"
-              :readonly="editerDailyProps.type !== 'writeUp'"
-              :picker-options="pickerOptions">
-            </el-date-picker>
-          </el-form-item>
 
           <el-button type="info" size="mini" class="jira-import"
             icon="el-icon-upload2"
@@ -70,7 +46,7 @@
                 width="180">
                 <template slot-scope="scope">
                   <span v-if="scope.row.type == 'add-row'"></span>
-                  <span v-else>{{ filterTableValue('project_name','project_key',scope.row.projectkey,filterProjectsAll()) }}</span>
+                  <span v-else>{{ filterTableValue('name','projectkey',scope.row.projectkey,filterProjectsAll()) }}</span>
                 </template>
               </el-table-column>
               <el-table-column
@@ -78,7 +54,7 @@
                 width="120">
                 <template slot-scope="scope">
                   <span v-if="scope.row.type == 'add-row'"></span>
-                  <span v-else>{{  filterTableValue('project_key','project_key',scope.row.projectkey,filterProjectsAll()) }}</span>
+                  <span v-else>{{  filterTableValue('projectkey','projectkey',scope.row.projectkey,filterProjectsAll()) }}</span>
                 </template>
               </el-table-column>
               <el-table-column
@@ -186,9 +162,9 @@
               <el-select v-model="tableData[editerData.index].projectkey" @change="changeProjectkey(tableData[editerData.index])" placeholder="请选择项目"  size="mini" filterable>
                 <el-option
                   v-for="item in filterProjects()"
-                  :key="item.project_key"
-                  :label="item.project_name"
-                  :value="item.project_key">
+                  :key="item.projectkey"
+                  :label="item.name"
+                  :value="item.projectkey">
                 </el-option>
               </el-select>
             </el-form-item>
@@ -196,9 +172,9 @@
               <el-select v-model="tableData[editerData.index].projectkey" @change="changeProjectkey(tableData[editerData.index])" placeholder="请选择项目"  size="mini" filterable>
                 <el-option
                   v-for="item in filterProjects()"
-                  :key="item.project_key"
-                  :label="item.project_key"
-                  :value="item.project_key">
+                  :key="item.projectkey"
+                  :label="item.projectkey"
+                  :value="item.projectkey">
                 </el-option>
               </el-select>
             </el-form-item>
@@ -277,6 +253,10 @@ var monthInfo = []
 export default {
   props:{
     editerDailyProps: Object,
+    user_department: {
+      type: Object,
+      default: () => {}
+    },
     projectReviewers: Array,
     allProjectLevel1: Array,
   },
@@ -367,9 +347,9 @@ export default {
   },
   created(){
     this.isSubmitFormEdit = false
-    if (this.func_reviewers_info) {
-      sessionStorage.setItem('func_reviewers_info', JSON.stringify(this.func_reviewers_info));
-    }
+    // if (this.func_reviewers_info) {
+    //   sessionStorage.setItem('func_reviewers_info', JSON.stringify(this.func_reviewers_info));
+    // }
 
     if(this.editerDailyProps.row){
       this.defaultDate = this.dateFormat('YYYY-mm-dd',this.editerDailyProps.row.date)
@@ -383,7 +363,7 @@ export default {
     }
     this.getList()
     this.ruleForm.region = Cookies.get('account')
-    this.ruleForm.department = this.func_reviewers_info.user_department.department
+    // this.ruleForm.department = this.user_department.department
     // this.hasMonthTask()
     this.$nextTick(()=>{
       this.getSecprojectList()
@@ -400,7 +380,7 @@ export default {
     handleCommand(command, index, rowdata) {
       if (!rowdata) return;
       //判断是否是已关闭或者撤离项目
-      const arr = this.projectReviewers.filter(it => it.project_level === 1 && it.project_status !== '已关闭' ).map(it => it.project_key)
+      const arr = this.projectReviewers.filter(it => it.level === 1 && it.status !== '已关闭' ).map(it => it.projectkey)
       if (!arr.includes(rowdata.projectkey)) {
         this.$confirm('项目已关闭或已撤离项目,不可修改', '提示', {
           confirmButtonText: '确定',
@@ -440,8 +420,8 @@ export default {
       if (!data) {
         const newData = this.allProjectLevel1.find(it => it.shortname == value)
         if (newData) {
-          newData.project_key = newData.shortname
-          newData.project_name = newData.name
+          // newData.projectkey = newData.shortname
+          // newData.name = newData.name
         }
         return newData ? newData[key] : ''
       }
@@ -462,7 +442,7 @@ export default {
       })
     },
     changeDisabled(projectkey) {
-      const arr = this.projectReviewers.filter(it => it.project_status === '已关闭' && it.project_level === 1 ).map(it => it.project_key)
+      const arr = this.projectReviewers.filter(it => it.status === '已关闭' && it.level === 1 ).map(it => it.projectkey)
       return arr.includes(projectkey)
     },
     submitFormEdit(formName) {
@@ -472,7 +452,7 @@ export default {
           // this.tableData = this.editerData
           // this.tableData.splice(this.tableData.length - 1, 0, this.editerData);
           // 判断项目是否关闭状态
-          // const arr = this.projectReviewers.filter(it => it.project_level === 1 ).map(it => it.project_key)
+          // const arr = this.projectReviewers.filter(it => it.level === 1 ).map(it => it.projectkey)
           // if (!arr.includes(this.$refs[formName].model.projectkey)) {
           //   this.$confirm('项目已关闭或已撤离项目,不可修改', '提示', {
           //     confirmButtonText: '确定',
@@ -524,14 +504,14 @@ export default {
       return arr;
     },
     filterProjects(){
-      return this.projectReviewers.filter(it => it.project_status !== '已关闭' && it.project_status !== '暂停' && it.project_level === 1 )
+      return this.projectReviewers.filter(it => it.status !== '已关闭' && it.status !== '暂停' && it.level === 1 )
     },
     filterProjectsAll(){
-      return this.projectReviewers.filter(it => it.project_level === 1 )
+      return this.projectReviewers.filter(it => it.level === 1 )
     },
-    filterSecprojectData() {
-      return this.secprojectList.filter((item)=>{return ((item.status !== '已关闭')&&(item.status !== '暂停')&&(item.level ==2))})
-    },
+    // filterSecprojectData() {
+    //   return this.secprojectList.filter((item)=>{return ((item.status !== '已关闭')&&(item.status !== '暂停')&&(item.level ==2))})
+    // },
     hassecprojectname(arg){
       let arr = this.secprojectnames.filter((item)=>{
         return arg == item
@@ -723,7 +703,7 @@ export default {
         let overtime = 0;
         if(this.ruleForm.department == ''){
 
-          this.ruleForm.department = this.func_reviewers_info.user_department.department
+          this.ruleForm.department = this.user_department.department
         }
         for(let i=0;i<this.tableData.length;i++){
           if(i < this.tableData.length-1){
@@ -769,7 +749,7 @@ export default {
 
             //根据项目确定审核人
             if (this.tableData[i].projectkey) {
-              const data = this.projectReviewers.find(it => it.project_key === this.tableData[i].projectkey)
+              const data = this.projectReviewers.find(it => it.projectkey === this.tableData[i].projectkey)
               if (data) {
                 this.tableData[i].reviewer = data.reviewer
                 reviewers.push(data.reviewer)
@@ -828,7 +808,7 @@ export default {
           }).then(async ()=>{
             if(this.editerDailyProps.row){
               // 防止没有department数据 从sessionStorage获取数据
-              const func_reviewers_info = JSON.parse(sessionStorage.getItem('func_reviewers_info'));
+              // const func_reviewers_info = JSON.parse(sessionStorage.getItem('func_reviewers_info'));
 
               await this.$api['updateItem']('reports',this.editerDailyProps.row.id,{
                 account:Cookies.get('account'),
@@ -836,7 +816,7 @@ export default {
                 status:"未审核",
                 reviewers:Array.from(new Set(reviewers)),
                 reviewstatus:reviewstatus,
-                department:this.ruleForm.department||func_reviewers_info.user_department.department,
+                department:this.ruleForm.department||user_department.department,
                 normaltime:normaltime,
                 overtime:overtime,
                 projects:Array.from(new Set(projects))
@@ -863,7 +843,7 @@ export default {
               })
             }else{
               // 防止没有department数据 从sessionStorage获取数据
-              const func_reviewers_info = JSON.parse(sessionStorage.getItem('func_reviewers_info'));
+              // const func_reviewers_info = JSON.parse(sessionStorage.getItem('func_reviewers_info'));
 
               let options = {
                 account:Cookies.get('account'),
@@ -871,7 +851,7 @@ export default {
                 status:"未审核",
                 reviewers:Array.from(new Set(reviewers)),
                 reviewstatus:reviewstatus,
-                department:this.ruleForm.department||func_reviewers_info.user_department.department,
+                department:this.ruleForm.department||user_department.department,
                 normaltime:parseFloat(parseFloat(normaltime).toFixed(1)),
                 overtime:parseFloat(parseFloat(overtime).toFixed(1)),
                 projects:Array.from(new Set(projects))
