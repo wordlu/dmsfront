@@ -701,10 +701,7 @@ export default {
 
         let normaltime = 0;
         let overtime = 0;
-        if(this.ruleForm.department == ''){
-
-          this.ruleForm.department = this.user_department.department
-        }
+        
         for(let i=0;i<this.tableData.length;i++){
           if(i < this.tableData.length-1){
             if(!this.tableData[i].summary || !this.tableData[i].worktype || !this.tableData[i].status){
@@ -806,9 +803,45 @@ export default {
             showCancelButton:true,
             type: 'warning'
           }).then(async ()=>{
+            const flowdatawrap = {
+              "typename": "Report",
+              "data": {
+                  "account": Cookies.get('account'),
+                  "date": this.ruleForm.date1,
+                  "department": this.ruleForm.department||user_department.department,
+                  normaltime:normaltime,
+                  overtime:overtime,
+                  projects:Array.from(new Set(projects))
+              }
+            }
+
+            const stepdatawrap = this.tableData.filter(it => it.type !== 'add-row').map(item => {
+              const taskItem = {
+                "typename": "Task",
+                "data": item,
+              }
+              return taskItem
+            })
+            // [
+            //     {
+            //         "typename": "Task",
+            //         "data": {"projectkey": "DS", "workhour": 8},
+            //     },
+            //     {
+            //         "typename": "Task",
+            //         "data": {"projectkey": "DS", "workhour": 8},
+            //     },
+            // ]
+            const data = {
+                "name": "flow-report-review",
+                "flowdatawrap": flowdatawrap,
+                "stepdatawrap": stepdatawrap,
+                "submitter": Cookies.get('account'),
+                "datadate": this.ruleForm.date1,
+            }
+            console.log(data)
+            debugger
             if(this.editerDailyProps.row){
-              // 防止没有department数据 从sessionStorage获取数据
-              // const func_reviewers_info = JSON.parse(sessionStorage.getItem('func_reviewers_info'));
 
               await this.$api['updateItem']('reports',this.editerDailyProps.row.id,{
                 account:Cookies.get('account'),
