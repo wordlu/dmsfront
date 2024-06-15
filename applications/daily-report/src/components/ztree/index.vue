@@ -8,7 +8,7 @@
       </div> -->
     </div>
     <div class="group-tree-box">
-      <el-tree :data="trees" :props="treeProps" :lazy="false" @node-click="handleNodeClick"></el-tree>
+      <el-tree :data="trees" :props="treeProps" :lazy="false" @node-click="handleNodeClick" highlight-current></el-tree>
     </div>
     <!-- dialog -->
     <addPTempGroupVue :addPTempGroupProps="addPTempGroupProps" @reList="getUserList()" v-if="addPTempGroupProps.dialogVisible"/>
