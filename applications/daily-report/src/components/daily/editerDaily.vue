@@ -363,7 +363,7 @@ export default {
     }
     this.getList()
     this.ruleForm.region = Cookies.get('account')
-    // this.ruleForm.department = this.user_department.department
+    this.ruleForm.department = this.user_department.department
     // this.hasMonthTask()
     this.$nextTick(()=>{
       this.getSecprojectList()

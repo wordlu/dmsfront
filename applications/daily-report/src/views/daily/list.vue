@@ -63,11 +63,13 @@ export default {
   },
   methods:{
     getUser_department() {
-      this.user_department = {
-        "self_account": "tingting.shao",
-        "department": "数据解决方案",
-        "leader": "alfredyang"
+      const params1 = {
+        'filter[self-account]': this.getCookie("account")
       }
+      this.$api['findAll']('UserDepartment', params1).then(res=>{
+        this.user_department = res.data[0]
+        this.user_department.self_account = this.user_department['self-account']
+      })
     },
     writeUprefresh(){
       const account = this.getCookie("account");
