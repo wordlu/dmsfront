@@ -82,7 +82,7 @@
             </i>
             <!-- 提示信息 -->
             <el-tooltip
-              v-if="isEgo(scope.row).review && isEgo(scope.row).isNoPass&&(isEgo(scope.row).noPassName.toString()==func_reviewers_info.user_department.self_account)"
+              v-if="isEgo(scope.row).review && isEgo(scope.row).isNoPass&&(isEgo(scope.row).noPassName.toString()==user_department.self_account)"
               class="item" effect="dark"
               :content="`已被审核员 ${getUserCNName(isEgo(scope.row).noPassName.toString())} 置为不通过 `+(scope.row.rejectreason?scope.row.rejectreason:'')"
               placement="top">
@@ -123,7 +123,7 @@
           </template>
         </el-table-column>
         <el-table-column
-        v-if="$store.getters.func_reviewers_info.user_department.department !==''"
+        v-if="user_department.department !==''"
           prop="projectkey"
           label="审核人"
           align="center"
@@ -212,7 +212,7 @@
               <!-- 首次审核 -->
               <el-dropdown-item
                 v-if="!isEgo(scope.row).review"
-                :disabled="(isEgo(scope.row).isNoPass&&(isEgo(scope.row).noPassName.toString()!==func_reviewers_info.user_department.self_account))"
+                :disabled="(isEgo(scope.row).isNoPass&&(isEgo(scope.row).noPassName.toString()!==user_department.self_account))"
                 command="审核">
                 审核
                 <el-tooltip
@@ -225,11 +225,11 @@
               <!-- 重新审核 -->
               <el-dropdown-item
                 v-if="isEgo(scope.row).review && ((scope.row.status == '已审核' || scope.row.status == '审核不通过' || scope.row.status == '审核中' || scope.row.status == '审核通过'))"
-                :disabled="((scope.row.status == '审核不通过')&&(isEgo(scope.row).noPassName.toString()!=func_reviewers_info.user_department.self_account))"
+                :disabled="((scope.row.status == '审核不通过')&&(isEgo(scope.row).noPassName.toString()!=user_department.self_account))"
                 command="重新审核">
                 重新审核
                 <el-tooltip
-                  v-if="isEgo(scope.row).review && isEgo(scope.row).isNoPass&&(isEgo(scope.row).noPassName.toString()==func_reviewers_info.user_department.self_account)"
+                  v-if="isEgo(scope.row).review && isEgo(scope.row).isNoPass&&(isEgo(scope.row).noPassName.toString()==user_department.self_account)"
                   class="item" effect="dark"
                   :content="`已被审核员 ${isEgo(scope.row).noPassName.toString()} 置为不通过 `+(scope.row.rejectreason?scope.row.rejectreason:'')"
                   placement="left">
@@ -291,13 +291,12 @@ export default {
   },
   data() {
     return {
+      user_department:{},
       // 新审核相关
       rowReviewRow:{},
       dialogVisible: false,
       reviewStatus: '通过',
       rejectReason: '',
-      // auditOpinion: '',
-      //
       fiftertableData:[],
       tableTreeData: [],
       aboutMe:true,
@@ -338,16 +337,16 @@ export default {
     }
   },
   computed: {
-    func_reviewers_info() {
-      return this.$store.getters.func_reviewers_info
-    }
+    // func_reviewers_info() {
+    //   return this.$store.getters.func_reviewers_info
+    // }
   },
   beforeCreate(){
 
   },
   created(){
+    this.getUserInfo()
     this.getProjects()
-
   },
   mounted() {
     // this.getList(this.searchInfo)
@@ -357,6 +356,13 @@ export default {
 
   },
   methods: {
+    getUserInfo() {
+      this.user_department = {
+        "self_account": "lu.zhang",
+        "department": "数据解决方案",
+        "leader": "alfredyang"
+      }
+    },
     getUserNames(str) {
       if (!str) return;
       const params = {
@@ -677,34 +683,42 @@ export default {
       }
     },
     filterName(projectkey){
-      let arr =  this.func_reviewers_info.projects.filter(item=>{
-        return item.projectkey == projectkey
-      })
+      // let arr =  this.func_reviewers_info.projects.filter(item=>{
+      //   return item.projectkey == projectkey
+      // })
 
-      if(arr.length>0){
-        return arr[0].name
+      // if(arr.length>0){
+      //   return arr[0].name
+      // }else{
+      //   let arr2 = this.projects1.filter(item=>{
+      //     return item.shortname == projectkey
+      //   })
+      //   if(arr2.length>0){
+      //     return arr2[0].name
+      //   }else{
+      //     return projectkey
+      //   }
+      // }
+      let arr2 = this.projects1.filter(item=>{
+        return item.shortname == projectkey
+      })
+      if(arr2.length>0){
+        return arr2[0].name
       }else{
-        let arr2 = this.projects1.filter(item=>{
-          return item.shortname == projectkey
-        })
-        if(arr2.length>0){
-          return arr2[0].name
-        }else{
-          return projectkey
-        }
+        return projectkey
       }
     },
-    filterReviewer(projectkey){
-      let arr =  this.func_reviewers_info.projects.filter(item=>{
-        return item.projectkey == projectkey
-      })
+    // filterReviewer(projectkey){
+    //   let arr =  this.func_reviewers_info.projects.filter(item=>{
+    //     return item.projectkey == projectkey
+    //   })
 
-      if(arr.length>0){
-        return arr[0].projectlead
-      }else{
-        return ''
-      }
-    },
+    //   if(arr.length>0){
+    //     return arr[0].projectlead
+    //   }else{
+    //     return ''
+    //   }
+    // },
     isEgo(row){
       if (row.reviewers) {
 

@@ -594,16 +594,16 @@ export default {
         })
       }
     },
-    filterReviewer(projectkey){
-      const arr = this.projectReviewers.filter(item=>{
-        return item.project_key === projectkey
-      })
-      if(arr.length>0){
-        return arr[0].projectlead
-      }else{
-        return ''
-      }
-    },
+    // filterReviewer(projectkey){
+    //   const arr = this.projectReviewers.filter(item=>{
+    //     return item.project_key === projectkey
+    //   })
+    //   if(arr.length>0){
+    //     return arr[0].projectlead
+    //   }else{
+    //     return ''
+    //   }
+    // },
     isEgo(row){
       let idx;
       let isNoPass = false
