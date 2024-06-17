@@ -249,7 +249,7 @@
 
 import { getJiraTasks,func_is_workday, func_approve_flow } from '@/api/dailyReport'
 import Cookies from 'js-cookie'
-var monthInfo = []
+// var monthInfo = []
 export default {
   props:{
     editerDailyProps: Object,
@@ -333,24 +333,13 @@ export default {
   watch: {
     tableData: {
       handler(newTableData, oldTableData) {
-        // 在这里处理对象变化的逻辑
-        console.log('tableData 发生变化', newTableData, oldTableData);
         this.validateData('ruleForm2')
       },
       deep: true, // 启用深度监听
     },
   },
-  computed: {
-    // func_reviewers_info() {
-    //   return this.$store.getters.func_reviewers_info
-    // }
-  },
   created(){
     this.isSubmitFormEdit = false
-    // if (this.func_reviewers_info) {
-    //   sessionStorage.setItem('func_reviewers_info', JSON.stringify(this.func_reviewers_info));
-    // }
-
     if(this.editerDailyProps.row){
       this.defaultDate = this.dateFormat('YYYY-mm-dd',this.editerDailyProps.row.datadate)
       this.ruleForm.date1 = this.dateFormat('YYYY-mm-dd',this.editerDailyProps.row.datadate)
@@ -400,10 +389,6 @@ export default {
     },
     toBack() {
       this.editer.dialogVisible = false
-
-      console.log(this.tableData,'this.tableData');
-      // return
-
       if (!this.tableData[this.tableData.length - 2].normaltime &&
         !this.tableData[this.tableData.length - 2].overtime &&
         !this.tableData[this.tableData.length - 2].projectkey &&
@@ -449,18 +434,6 @@ export default {
       this.isSubmitFormEdit = true
       this.$refs[formName].validate((valid) => {
         if (valid) {
-          // this.tableData = this.editerData
-          // this.tableData.splice(this.tableData.length - 1, 0, this.editerData);
-          // 判断项目是否关闭状态
-          // const arr = this.projectReviewers.filter(it => it.level === 1 ).map(it => it.projectkey)
-          // if (!arr.includes(this.$refs[formName].model.projectkey)) {
-          //   this.$confirm('项目已关闭或已撤离项目,不可修改', '提示', {
-          //     confirmButtonText: '确定',
-          //     showCancelButton:false,
-          //     type: 'warning'
-          //   })
-          //   return;
-          // }
           this.editer.dialogVisible  = false
         } else {
           console.log('error submit!!');
@@ -598,10 +571,10 @@ export default {
 
 
 
-      await this.$api['findAll']('reports',options).then(res=>{
-        console.log(res,'res reports')
-        monthInfo = res.data
-      })
+      // await this.$api['findAll']('reports',options).then(res=>{
+      //   console.log(res,'res reports')
+      //   monthInfo = res.data
+      // })
     },
     async hastodayTask(){
       let options={
@@ -823,104 +796,36 @@ export default {
               return taskItem
             })
             const data = {
-                "name": "flow-report-review",
+                // "name": "flow-report-review",
                 "flowdatawrap": flowdatawrap,
                 "stepdatawrap": stepdatawrap,
-                "submitter": Cookies.get('account'),
+                // "submitter": Cookies.get('account'),
                 "datadate": this.ruleForm.date1,
             }
-            console.log(data)
             if(this.editerDailyProps.row){
-              data.id = this.editerDailyProps.row.id
+              data.flow = this.editerDailyProps.row.id
               func_approve_flow(data).then(res => {
-                debugger
-                // this.btnloading = false
-                // this.$emit('closeEditer')
-                // this.editerDailyProps.dialogVisible = false;
-                // if(this.editerDailyProps.type == 'writeUp'){
-                //   // 补填成功刷新
-                //   this.$emit('writeUprefresh')
-                // }
-
+                this.btnloading = false
+                this.$emit('closeEditer')
+                this.editerDailyProps.dialogVisible = false;
+                if(this.editerDailyProps.type == 'writeUp'){
+                  // 补填成功刷新
+                  this.$emit('writeUprefresh')
+                }
               })
-
-              // await this.$api['updateItem']('reports',this.editerDailyProps.row.id,{
-              //   account:Cookies.get('account'),
-              //   date:this.ruleForm.date1,
-              //   status:"未审核",
-              //   reviewers:Array.from(new Set(reviewers)),
-              //   reviewstatus:reviewstatus,
-              //   department:this.ruleForm.department||user_department.department,
-              //   normaltime:normaltime,
-              //   overtime:overtime,
-              //   projects:Array.from(new Set(projects))
-              // }).then(async res=>{
-              //   let id = res._jv.id
-              //   for(let i=0;i<this.tableData.length;i++){
-              //     if(i < this.tableData.length - 1){
-              //       this.tableData[i].report = id
-              //       if(this.tableData[i].id){
-              //         await this.$api['updateItem']('tasks',this.tableData[i].id,this.tableData[i]).then(res=>{
-              //           console.log(res,'res')
-              //         })
-              //       }else{
-              //         await this.$api['addItem']('tasks',this.tableData[i]).then(res=>{
-              //           console.log(res,'res')
-              //         })
-              //       }
-              //     }
-              //   }
-
-              //   for(let i=0;i<this.deleteIds.length;i++){
-              //     await this.$api['removeitem']('tasks',this.deleteIds[i])
-              //   }
-              // })
             }else{
-              // 防止没有department数据 从sessionStorage获取数据
-              // const func_reviewers_info = JSON.parse(sessionStorage.getItem('func_reviewers_info'));
+              data.name = "flow-report-review"
+              data.submitter = Cookies.get('account')
               func_approve_flow(data).then(res => {
-                debugger
-
+                this.btnloading = false
+                this.$emit('closeEditer')
+                this.editerDailyProps.dialogVisible = false;
+                if(this.editerDailyProps.type == 'writeUp'){
+                  // 补填成功刷新
+                  this.$emit('writeUprefresh')
+                }
               })
             }
-          // }).catch(()=>{
-          //   this.btnloading = false
-          // })
-            //   let options = {
-            //     account:Cookies.get('account'),
-            //     date:this.ruleForm.date1,
-            //     status:"未审核",
-            //     reviewers:Array.from(new Set(reviewers)),
-            //     reviewstatus:reviewstatus,
-            //     department:this.ruleForm.department||user_department.department,
-            //     normaltime:parseFloat(parseFloat(normaltime).toFixed(1)),
-            //     overtime:parseFloat(parseFloat(overtime).toFixed(1)),
-            //     projects:Array.from(new Set(projects))
-            //   }
-            //   if(this.editerDailyProps.type == 'writeUp'){
-            //     options.writeup = true
-            //   }
-            //   await this.$api['addItem']('reports',options).then(async res=>{
-            //     let id = res._jv.id
-            //     for(let i=0;i<this.tableData.length;i++){
-            //       if(i < this.tableData.length - 1){
-            //         this.tableData[i].report = id
-            //         await this.$api['addItem']('tasks',this.tableData[i]).then(res=>{
-            //           console.log(res,'res')
-            //         })
-            //       }
-            //     }
-            //   })
-            // }
-            this.btnloading = false
-            this.$emit('closeEditer')
-            this.editerDailyProps.dialogVisible = false;
-            if(this.editerDailyProps.type == 'writeUp'){
-              // 补填成功刷新
-              this.$emit('writeUprefresh')
-            }
-
-
           }).catch(()=>{
             this.btnloading = false
           })
@@ -1007,13 +912,14 @@ export default {
     getList(){
       let self = this
       if(this.editerDailyProps.row){
-        this.$api['findAll'](`tasks`,{
-          report:this.editerDailyProps.row.id
-        }).then(res=>{
-          for(let i=0;i<res.data.length;i++){
-            this.tableData.unshift(res.data[i])
-          }
-          self.total = 1+res.data.length
+        this.$api['findItem'](`report-flows`,this.editerDailyProps.row.id).then(res=>{
+          const data = res.attributes.steps.map(step => {
+            const datawrap = step.datawrap
+            const tasks = datawrap.map(it => it.data)
+            return tasks
+          }).flat()
+          this.tableData = data.concat(this.tableData)
+          self.total = 1+data.length
         })
       }else{
         self.total = 1
@@ -1031,19 +937,9 @@ export default {
       }
     },
     handleClose(){
-      // this.$confirm('确认关闭？')
-      //   .then(_ => {
-      //     this.editerDailyProps.dialogVisible = false;
-      //   })
-      //   .catch(_ => {});
       this.editerDailyProps.dialogVisible = false;
     },
     handleClose2(){
-      // this.$confirm('确认关闭？')
-      //   .then(_ => {
-      //     this.editer.dialogVisible = false;
-      //   })
-      //   .catch(_ => {});
       this.editer.dialogVisible = false;
     },
     formatter(row, column) {

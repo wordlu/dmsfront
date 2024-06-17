@@ -983,8 +983,12 @@ export default {
             options['datawrap.data.projects'] = {
               batch:searchInfo[key]
             }
+          }else if(key == 'account'){
+            options['submitter'] = {
+              batch:searchInfo[key]
+            }
           }else{
-            // options[key] = searchInfo[key]
+            options[key] = searchInfo[key]
           }
         }
       }
