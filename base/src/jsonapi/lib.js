@@ -25,6 +25,10 @@ function filterQuery(arg,value){
   }else if(arg.includes('sort') || arg.includes('include')){
     // 倒序 sort:'-created' 正序 sort:'created'
     return arg;
+  }else if(arg.includes('datadate_max')){
+    return `filter[datadate][max]`;
+  }else if(arg.includes('datadate_min')){
+    return `filter[datadate][min]`;
   }else if(arg.includes('date_max')){
     return `filter[date][max]`;
   }else if(arg.includes('date_min')){

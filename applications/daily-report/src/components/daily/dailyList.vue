@@ -1064,11 +1064,15 @@ export default {
               batch:searchInfo[key]
             }
           }else{
-            options[key] = searchInfo[key]
+            // options[key] = searchInfo[key]
           }
         }
       }
       delete options.date;
+      // this.$api['findAll']('report-flows', options).then(async res => {
+      //   debugger
+      // })
+      
       this.$api['findAll']('reports',options).then(async res=>{
         let list = JSON.parse(JSON.stringify(res.data))
         self.total = res.count;
@@ -1080,7 +1084,6 @@ export default {
 
         self.tableTreeData = list
         const taskList = self.fn(list)
-        // const arr = taskList.filter(it => it.reviewer === Cookies.get('account'))
         const arr = taskList
 
         const rev_arr = arr.map(it => it.reviewer)

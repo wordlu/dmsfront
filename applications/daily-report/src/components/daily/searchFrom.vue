@@ -165,9 +165,9 @@ export default {
       ],
       searchs:{
         date:[],
-        department:"",
+        // department:"",
         status:"",
-        account:"",
+        // account:"",
         projects:""
       },
       projects2pre:'',

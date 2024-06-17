@@ -352,8 +352,8 @@ export default {
     // }
 
     if(this.editerDailyProps.row){
-      this.defaultDate = this.dateFormat('YYYY-mm-dd',this.editerDailyProps.row.date)
-      this.ruleForm.date1 = this.dateFormat('YYYY-mm-dd',this.editerDailyProps.row.date)
+      this.defaultDate = this.dateFormat('YYYY-mm-dd',this.editerDailyProps.row.datadate)
+      this.ruleForm.date1 = this.dateFormat('YYYY-mm-dd',this.editerDailyProps.row.datadate)
     }else{
       if(this.editerDailyProps.type == 'write'){
         this.getNowTime()

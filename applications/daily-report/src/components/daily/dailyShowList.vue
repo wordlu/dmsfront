@@ -29,7 +29,7 @@
         align="center"
         width="130">
         <template slot-scope="scope">
-          {{ scope.row.date?dateFormat('YYYY-mm-dd',scope.row.date):'' }}
+          {{ scope.row.flowData ? dateFormat('YYYY-mm-dd',scope.row.flowData.datadate) : '' }}
         </template>
       </el-table-column>
 
@@ -39,19 +39,19 @@
         align="center"
         width="140">
         <template slot-scope="scope">
-          <el-link :type="setReviewstatus(scope.row.reviewstatus).type" v-if="scope.row.reviewstatus">
-            <i class="el-icon-success" v-if="setReviewstatus(scope.row.reviewstatus).status == '审核通过'" style="color:#13ce66">
-              {{(setReviewstatus(scope.row.reviewstatus).status=='审核中'||setReviewstatus(scope.row.reviewstatus).status=='未审核')?'待审核':setReviewstatus(scope.row.reviewstatus).status}}
+          <el-link :type="setReviewstatus(scope.row.flowData.status).type" v-if="scope.row.flowData.status">
+            <i class="el-icon-success" v-if="setReviewstatus(scope.row.flowData.status).status == '审核通过'" style="color:#13ce66">
+              {{(setReviewstatus(scope.row.flowData.status).status=='审核中'||setReviewstatus(scope.row.flowData.status).status=='未审核')?'待审核':setReviewstatus(scope.row.flowData.status).status}}
             </i>
-            <i class="el-icon-error" v-if="setReviewstatus(scope.row.reviewstatus).status == '审核不通过'" style="color:#F56C6C">
-              {{(setReviewstatus(scope.row.reviewstatus).status=='审核中'||setReviewstatus(scope.row.reviewstatus).status=='未审核')?'待审核':setReviewstatus(scope.row.reviewstatus).status}}
+            <i class="el-icon-error" v-if="setReviewstatus(scope.row.flowData.status).status == '审核不通过'" style="color:#F56C6C">
+              {{(setReviewstatus(scope.row.flowData.status).status=='审核中'||setReviewstatus(scope.row.flowData.status).status=='未审核')?'待审核':setReviewstatus(scope.row.flowData.status).status}}
             </i>
             <!-- 提示信息 -->
             <el-tooltip v-if="isEgo(scope.row).isNoPass" class="item" effect="dark" :content="`已被审核员 ${getUserCNName(isEgo(scope.row).noPassName.toString())} 置为不通过 `+(scope.row.rejectreason?scope.row.rejectreason:'')" placement="top">
               <i class="el-icon-warning" style="color:#E6A23C"></i>
             </el-tooltip>
-            <i class="el-icon-edit-outline" v-if="((setReviewstatus(scope.row.reviewstatus).status == '未审核')||(setReviewstatus(scope.row.reviewstatus).status == '审核中'))" style="color:#409EFF">
-              {{(setReviewstatus(scope.row.reviewstatus).status=='审核中'||setReviewstatus(scope.row.reviewstatus).status=='未审核')?'待审核':setReviewstatus(scope.row.reviewstatus).status}}
+            <i class="el-icon-edit-outline" v-if="((setReviewstatus(scope.row.flowData.status).status == '未审核')||(setReviewstatus(scope.row.flowData.status).status == '审核中'))" style="color:#409EFF">
+              {{(setReviewstatus(scope.row.flowData.status).status=='审核中'||setReviewstatus(scope.row.flowData.status).status=='未审核')?'待审核':setReviewstatus(scope.row.flowData.status).status}}
             </i>
           </el-link>
         </template>
@@ -77,7 +77,6 @@
           </template>
         </el-table-column>
         <el-table-column
-          prop="reviewer_account"
           label="审核人"
           align="center"
           style="padding: 0;"
@@ -88,7 +87,7 @@
               <!-- <el-tooltip v-if="scope.row.reviewer" class="item" effect="dark" :content="getUserCNName(scope.row.reviewer)" placement="top">
                 <el-button type="text" class="cn-name">{{ getUserLastName(scope.row.reviewer) }}</el-button>
               </el-tooltip> -->
-              <span v-if="scope.row.reviewer">{{ getUserCNName(scope.row.reviewer) }}</span>
+              <span v-if="scope.row.stepData">{{ getUserCNName(scope.row.stepData.approver) }}</span>
               <span v-else></span>
             </div>
           </template>
@@ -162,12 +161,11 @@
             </span>
             <el-dropdown-menu slot="dropdown">
               <el-dropdown-item
-                :disabled="setReviewstatus(scope.row.reviewstatus).status == '已审核'?true
-                :setReviewstatus(scope.row.reviewstatus).status == '审核不通过'?false
-                :setReviewstatus(scope.row.reviewstatus).status == '未审核'?false
+                :disabled="setReviewstatus(scope.row.flowData.status).status == '已审核'?true
+                :setReviewstatus(scope.row.flowData.status).status == '审核不通过'?false
+                :setReviewstatus(scope.row.flowData.status).status == '未审核'?false
                 :true"
                 command="编辑">编辑</el-dropdown-item>
-              <!-- <el-dropdown-item command="详情">详情</el-dropdown-item> -->
             </el-dropdown-menu>
           </el-dropdown>
         </template>
@@ -264,7 +262,7 @@ export default {
     matchDate(row) {
       console.log(row)
       const nowdate = new Date()
-      const rowdate = new Date(row.date)
+      const rowdate = new Date(row.flowData.datadate)
       // const nowdateYear = nowdate.getFullYear()
       const nowdateMonth = nowdate.getMonth() + 1
       const nowdateDate = nowdate.getDate()
@@ -278,7 +276,7 @@ export default {
       return true;
     },
     handleCommand(command, rowdata) {
-      const row = this.tableTreeData.filter(it => it.id === rowdata.parentId)[0]
+      const row = this.tableTreeData.find(it => it.id === rowdata.flowData.id)
       if (!row) return;
       if (command == '编辑'){
         if (!this.matchDate(rowdata)) {
@@ -330,13 +328,13 @@ export default {
             }
           }
           if(index !== null){
-            row.reviewstatus[index] = -1;
+            row.flowData.status[index] = -1;
             this.$api['updateItem']('reports',row.id,{
               account:row.account,
               date:row.date,
               status:"审核不通过",
               reviewers:row.reviewers,
-              reviewstatus:row.reviewstatus,
+              reviewstatus:row.flowData.status,
               department:row.department,
               normaltime:row.normaltime,
               overtime:row.overtime,
@@ -367,11 +365,11 @@ export default {
         }
         if(index !== null){
           let status;
-          row.reviewstatus[index] = 1;
-          let idx = row.reviewstatus.filter((item)=>{
+          row.flowData.status[index] = 1;
+          let idx = row.flowData.status.filter((item)=>{
             return item == 0
           })
-          let noPass = row.reviewstatus.filter((item)=>{
+          let noPass = row.flowData.status.filter((item)=>{
             return item == -1
           })
           if(noPass.length > 0){
@@ -388,7 +386,7 @@ export default {
             date:row.date,
             status:status,
             reviewers:row.reviewers,
-            reviewstatus:row.reviewstatus,
+            reviewstatus:row.flowData.status,
             department:row.department,
             normaltime:row.normaltime,
             overtime:row.overtime,
@@ -420,14 +418,14 @@ export default {
           }
         }
         if(index !== null){
-          row.reviewstatus[index] = -1;
+          row.flowData.status[index] = -1;
 
           this.$api['updateItem']('reports',row.id,{
               account:row.account,
               date:row.date,
               status:"审核不通过",
               reviewers:row.reviewers,
-              reviewstatus:row.reviewstatus,
+              reviewstatus:row.flowData.status,
               department:row.department,
               normaltime:row.normaltime,
               overtime:row.overtime,
@@ -457,12 +455,12 @@ export default {
         }
 
         if(index !== null){
-          row.reviewstatus[index] = 1;
+          row.flowData.status[index] = 1;
           let status = ''
-          let idx = row.reviewstatus.filter((item)=>{
+          let idx = row.flowData.status.filter((item)=>{
             return item == 0
           })
-          let noPass = row.reviewstatus.filter((item)=>{
+          let noPass = row.flowData.status.filter((item)=>{
             return item == -1
           })
 
@@ -481,7 +479,7 @@ export default {
             date:row.date,
             status:status,
             reviewers:row.reviewers,
-            reviewstatus:row.reviewstatus,
+            reviewstatus:row.flowData.status,
             department:row.department,
             normaltime:row.normaltime,
             overtime:row.overtime,
@@ -605,55 +603,59 @@ export default {
     //   }
     // },
     isEgo(row){
-      let idx;
-      let isNoPass = false
-      let noPassName = []
-      // 判断自己是否是审核人
-      for(let i=0;i<row.reviewers.length;i++){
-        if(row.reviewers[i] == Cookies.get('account')){
-          idx = i
-        }
-      }
+      // let idx;
+      // let isNoPass = false
+      // let noPassName = []
+      // // 判断自己是否是审核人
+      // for(let i=0;i<row.reviewers.length;i++){
+      //   if(row.reviewers[i] == Cookies.get('account')){
+      //     idx = i
+      //   }
+      // }
 
-      for(let i=0;i<row.reviewstatus.length;i++){
-        if(row.reviewstatus[i] == -1){
-          isNoPass=true;
-          noPassName.push(row.reviewers[i])
-        }
-      }
+      // for(let i=0;i<row.flowData.status.length;i++){
+      //   if(row.flowData.status[i] == -1){
+      //     isNoPass=true;
+      //     noPassName.push(row.reviewers[i])
+      //   }
+      // }
 
-      //如果是审核人
-      if(idx !== null){
-        // 判断自己是否审核过 未审核 false  审核过 true
-        if(row.reviewstatus[idx] == 0){
-          return {
-            isReviewers:true,
-            review:false,
-            isNoPass:isNoPass,
-            noPassName:noPassName
-          }
-        }else{
-          return {
-            isReviewers:true,
-            review:true,
-            isNoPass:isNoPass,
-            noPassName:noPassName
-          }
-        }
-      }else{
-        //不是审核人
-        return {
-          isReviewers:false,
-          review:false
-        }
+      // //如果是审核人
+      // if(idx !== null){
+      //   // 判断自己是否审核过 未审核 false  审核过 true
+      //   if(row.flowData.status[idx] == 0){
+      //     return {
+      //       isReviewers:true,
+      //       review:false,
+      //       isNoPass:isNoPass,
+      //       noPassName:noPassName
+      //     }
+      //   }else{
+      //     return {
+      //       isReviewers:true,
+      //       review:true,
+      //       isNoPass:isNoPass,
+      //       noPassName:noPassName
+      //     }
+      //   }
+      // }else{
+      //   //不是审核人
+      //   return {
+      //     isReviewers:false,
+      //     review:false
+      //   }
+      // }
+      return {
+        isReviewers:false,
+        review:false
       }
     },
     objectSpanMethod:function ({ row, column, rowIndex, columnIndex }) {
       if (columnIndex === 0 || columnIndex === 1 || column.label === '操作') {
-        if (rowIndex === 0 || row.date != this.tableData[rowIndex-1].date) {
+        if (rowIndex === 0 || row.flowData.datadate != this.tableData[rowIndex-1].flowData.datadate) {
           let rowspan = 0;
           this.tableData.forEach( element => {
-            if (element.date === row.date) {
+            if (element.flowData.datadate === row.flowData.datadate) {
               rowspan ++;
             }
           });
@@ -680,23 +682,17 @@ export default {
       }
     },
     setReviewstatus(reviewstatus){
-      if(reviewstatus.filter((item)=>{
-        return item == -1
-      }).length > 0){
+      if(reviewstatus === "审核不通过"){
         return {
           status:"审核不通过",
           type:'danger'
         }
-      }else if(reviewstatus.filter((item)=>{
-        return item == 0
-      }).length == reviewstatus.length){
+      }else if(reviewstatus === "未审核"){
         return {
           status:"未审核",
           type:'info'
         }
-      }else if(reviewstatus.filter((item)=>{
-        return item == 1
-      }).length == reviewstatus.length){
+      }else if(reviewstatus === "审核通过"){
         return {
           status:"审核通过",
           type:'success'
@@ -708,60 +704,60 @@ export default {
         }
       }
     },
-    pass(row){
-      // 新审核
-      this.$confirm(`通过账户 ${row.account}的日报(${this.dateFormat('YYYY-mm-dd',row.date)}日)`, '操作提示', {
-        confirmButtonText: '确定',
-        cancelButtonText: '取消',
-        type: 'success'
-      }).then(() => {
-        let index = null;
-        for(let i=0;i<row.reviewers.length;i++){
-          if(row.reviewers[i] == Cookies.get('account')){
-            index = i;
-          }
-        }
-        if(index !== null){
-          let status;
-          row.reviewstatus[index] = 1;
-          let idx = row.reviewstatus.filter((item)=>{
-            return item == 0
-          })
-          let noPass = row.reviewstatus.filter((item)=>{
-            return item == -1
-          })
-          if(noPass.length > 0){
-            status = "审核不通过"
-          }else{
-            if(idx.length > 0 ){
-              status = "审核中"
-            }else{
-              status = "审核通过"
-            }
-          }
-          this.$api['updateItem']('reports',row.id,{
-            account:row.account,
-            date:row.date,
-            status:status,
-            reviewers:row.reviewers,
-            reviewstatus:row.reviewstatus,
-            department:row.department,
-            normaltime:row.normaltime,
-            overtime:row.overtime,
-            projects:row.projects
-          }).then(res=>{
-            this.getList(this.searchInfo)
-          })
-        }else{
-          this.$message({
-            message: '您没有审核权限',
-            type: 'warning'
-          });
-        }
-      }).catch(() => {
+    // pass(row){
+    //   // 新审核
+    //   this.$confirm(`通过账户 ${row.account}的日报(${this.dateFormat('YYYY-mm-dd',row.date)}日)`, '操作提示', {
+    //     confirmButtonText: '确定',
+    //     cancelButtonText: '取消',
+    //     type: 'success'
+    //   }).then(() => {
+    //     let index = null;
+    //     for(let i=0;i<row.reviewers.length;i++){
+    //       if(row.reviewers[i] == Cookies.get('account')){
+    //         index = i;
+    //       }
+    //     }
+    //     if(index !== null){
+    //       let status;
+    //       row.flowData.status[index] = 1;
+    //       let idx = row.flowData.status.filter((item)=>{
+    //         return item == 0
+    //       })
+    //       let noPass = row.flowData.status.filter((item)=>{
+    //         return item == -1
+    //       })
+    //       if(noPass.length > 0){
+    //         status = "审核不通过"
+    //       }else{
+    //         if(idx.length > 0 ){
+    //           status = "审核中"
+    //         }else{
+    //           status = "审核通过"
+    //         }
+    //       }
+    //       this.$api['updateItem']('reports',row.id,{
+    //         account:row.account,
+    //         date:row.date,
+    //         status:status,
+    //         reviewers:row.reviewers,
+    //         reviewstatus:row.flowData.status,
+    //         department:row.department,
+    //         normaltime:row.normaltime,
+    //         overtime:row.overtime,
+    //         projects:row.projects
+    //       }).then(res=>{
+    //         this.getList(this.searchInfo)
+    //       })
+    //     }else{
+    //       this.$message({
+    //         message: '您没有审核权限',
+    //         type: 'warning'
+    //       });
+    //     }
+    //   }).catch(() => {
 
-      });
-    },
+    //   });
+    // },
     noPass(row){
       this.$confirm(`不通过账户 ${row.account}的日报(${this.dateFormat('YYYY-mm-dd',row.date)}日)`, '操作提示', {
         confirmButtonText: '确定',
@@ -784,13 +780,13 @@ export default {
             }
           }
           if(index !== null){
-            row.reviewstatus[index] = -1;
+            row.flowData.status[index] = -1;
             this.$api['updateItem']('reports',row.id,{
               account:row.account,
               date:row.date,
               status:"审核不通过",
               reviewers:row.reviewers,
-              reviewstatus:row.reviewstatus,
+              reviewstatus:row.flowData.status,
               department:row.department,
               normaltime:row.normaltime,
               overtime:row.overtime,
@@ -834,12 +830,12 @@ export default {
         }
 
         if(index !== null){
-          row.reviewstatus[index] = 1;
+          row.flowData.status[index] = 1;
           let status = ''
-          let idx = row.reviewstatus.filter((item)=>{
+          let idx = row.flowData.status.filter((item)=>{
             return item == 0
           })
-          let noPass = row.reviewstatus.filter((item)=>{
+          let noPass = row.flowData.status.filter((item)=>{
             return item == -1
           })
 
@@ -858,7 +854,7 @@ export default {
             date:row.date,
             status:status,
             reviewers:row.reviewers,
-            reviewstatus:row.reviewstatus,
+            reviewstatus:row.flowData.status,
             department:row.department,
             normaltime:row.normaltime,
             overtime:row.overtime,
@@ -880,7 +876,7 @@ export default {
           }
         }
         if(index !== null){
-          row.reviewstatus[index] = -1;
+          row.flowData.status[index] = -1;
           // 审核不通过
           this.$prompt('请输入不通过原因', '输入原因', {
           confirmButtonText: '确定',
@@ -894,7 +890,7 @@ export default {
               date:row.date,
               status:"审核不通过",
               reviewers:row.reviewers,
-              reviewstatus:row.reviewstatus,
+              reviewstatus:row.flowData.status,
               department:row.department,
               normaltime:row.normaltime,
               overtime:row.overtime,
@@ -940,8 +936,11 @@ export default {
       let options={
         'page[limit]':self.options.limit,
         'page[offset]':self.options.offset,
-        "sort":"-date",
-        "include":"tasks"
+        "sort":"-datadate",
+        "filter[cat]": "日报审核",
+        "filter[name]":"flow-report-review",
+        // "filter[datawrap.data.projects]":"DS"
+        // "include":"tasks"
       }
       if(this.listType.name == 'dailyReview'){
         options.reviewers = Cookies.get('account')
@@ -950,7 +949,7 @@ export default {
       for(let key in searchInfo){
         if(searchInfo[key] != "全部"){
           if(key == 'date'){
-            options['date_min'] = searchInfo[key][0]
+            options['datadate_min'] = searchInfo[key][0]
             // 兼容后端问题时间增加一天---
             if (searchInfo[key][1]) {
 
@@ -969,49 +968,93 @@ export default {
               console.log('兼容后端问题时间增加一天'+nextDayDateStr);
 
 
-              options['date_max'] = nextDayDateStr
+              options['datadate_max'] = nextDayDateStr
             }else{
-              options['date_max'] = searchInfo[key][0]
+              options['datadate_max'] = searchInfo[key][0]
             }
             // 兼容后端问题时间增加一天 end
 
-
-          }if(key == 'status'){
+          }
+          if(key == 'status'){
             options.status = {
               batch:searchInfo[key]
             }
           }else if(key == 'projects'){
-            options.projects = {
+            options['datawrap.data.projects'] = {
               batch:searchInfo[key]
             }
           }else{
-            options[key] = searchInfo[key]
+            // options[key] = searchInfo[key]
           }
         }
       }
       delete options.date;
-      this.$api['findAll']('reports',options).then(async res=>{
-        let list = JSON.parse(JSON.stringify(res.data))
-        self.total = res.count;
-        for(let i=0;i<list.length;i++){
-          list[i].hasChildren = true;
-          let relationships = list[i].relationships.tasks.data;
-          list[i].children = this.setChildren(relationships,res.included);
-        }
+      this.$api['findAll']('report-flows', options).then(async res => {
+        let list = res.data
+        self.total = res.count
         self.tableTreeData = list
-        const arr = self.fn(list)
-        const accounts = Array.from(new Set(arr.map(it => it.reviewer))).filter(it => it).toString()
+        const steps = list.map(it => {
+          it.steps.forEach(step => {
+            step.flowData = {
+              "name": it.name,
+              "alias": it.alias,
+              "cat": it.cat,
+              "status": it.status,
+              "submitter": it.submitter,
+              "datadate": it.datadate,
+              "created": it.created,
+              "updated": it.updated,
+              "id": it.id
+            }
+          })
+          const item = it.steps
+          return item
+        }).flat()
+        const stepdatawrap = steps.map(it => {
+          it.datawrap.forEach(datawrapItem => {
+            datawrapItem.flowData = it.flowData
+            datawrapItem.stepData = {
+              approver: it.approver
+            }
+          })
+          const item = it.datawrap
+          return item
+        }).flat()
+        const tasks = stepdatawrap.map(it => {
+          const item = it.data
+          it.data.flowData = it.flowData
+          it.data.stepData = it.stepData
+          return item
+        })
+        const accounts = Array.from(new Set(steps.map(it => it.approver))).filter(it => it).toString()
         await this.getUserNames(accounts)
-        debugger
-        self.tableData = arr
-        self.fiftertableData = arr
-        console.log(this.fiftertableData,'fiftertableData');
+        self.tableData = tasks
+        self.fiftertableData = tasks
         self.loading = false;
       })
+      // this.$api['findAll']('reports',options).then(async res=>{
+      //   let list = JSON.parse(JSON.stringify(res.data))
+      //   self.total = res.count;
+      //   for(let i=0;i<list.length;i++){
+      //     list[i].hasChildren = true;
+      //     let relationships = list[i].relationships.tasks.data;
+      //     list[i].children = this.setChildren(relationships,res.included);
+      //   }
+      //   self.tableTreeData = list
+      //   const arr = self.fn(list)
+      //   const accounts = Array.from(new Set(arr.map(it => it.reviewer))).filter(it => it).toString()
+      //   await this.getUserNames(accounts)
+      //   debugger
+      //   self.tableData = arr
+      //   self.fiftertableData = arr
+      //   console.log(this.fiftertableData,'fiftertableData');
+      //   self.loading = false;
+      // })
     },
     fn(source, top){
       let res = []
       source.forEach(el=>{
+        debugger
           if (!el.children) {
             const val = el
             val.date = top.date
