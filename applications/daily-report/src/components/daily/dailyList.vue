@@ -33,17 +33,6 @@
       type="selection"
       width="55">
       </el-table-column>
-
-      <!-- <el-table-column
-        fixed
-        align="center"
-        width="50">
-        <template slot-scope="scope">
-          <span v-if="!scope.row.hasChildren">
-          </span>
-        </template>
-      </el-table-column> -->
-
       <el-table-column
         label="日期"
         align="center"
@@ -524,7 +513,6 @@ export default {
       this.dialogVisible = false;
     },
     reSubmitReview(){
-
       let row = this.rowReviewRow
       if(this.reviewStatus === '不通过'){
         row.reviewstatus[index] = -1;
@@ -601,7 +589,6 @@ export default {
 
     async bulkReview(){
       //批量审核
-      debugger
       // const params = {
       //   "flow": row.flowData['_id'], 
       //   "step": row.id, 
@@ -615,36 +602,42 @@ export default {
       //   this.getList(this.searchInfo)
       //   this.dialogVisible = false;
       // })
-      debugger
+      if(this.multipleSelection.length < 1) {
+        this.$message({
+          message: '请至少选择一条数据',
+          type: 'error'
+        });
+        return;
+      }
+      self.loading = true
       const params = this.multipleSelection.map((obj) => {
         return {
-          "flow": row.flowData['_id'], 
-          "step": row.stepData.id, 
+          "flow": obj.flowData['_id'], 
+          "step": obj.stepData.id, 
           "status": "审核通过"
         }
       });
-      const requests = params.map(param => func_report_bulk_review(param));
-      const responses = await Promise.all(requests);
-      func_report_bulk_review({
-        "report_ids":report_ids,
-        "review":1
-      }).then(res=>{
+      const requests = params.map(param => func_approve_flow_review(param));
+      const responses = await Promise.allSettled(requests);
+      const errorArr = responses
+        .filter(result => result.status === 'rejected')
+      if(errorArr.length > 0) {
         this.$message({
-            message: `批量审核通过`+this.multipleSelection.length+`条`,
-            type: 'success'
-          });
+          message: `批量审核通过${this.multipleSelection.length - errorArr.length}条,${errorArr.length}条审批失败`,
+          type: 'error'
+        });
         this.getList(this.searchInfo)
         this.multipleSelection= []
-
-      })
+      } else {
+        this.$message({
+          message: `批量审核通过${this.multipleSelection.length}条`,
+          type: 'success'
+        });
+        this.getList(this.searchInfo)
+        this.multipleSelection= []
+      }
+      self.loading = false
     },
-    // showAboutMe(val){
-    //   console.log("showAboutMe")
-    //   this.aboutMe = val
-    //   // alert(val)
-    //   //此处调用列表数据----------
-    //   this.getList(this.searchInfo)
-    // },
     rowClassName({ row, rowIndex }) {
       // 在此处根据条件来判断是否需要显示多选框，返回对应的类名
       // 示例：根据 row 的某个属性来判断是否显示多选框
@@ -753,10 +746,10 @@ export default {
     },
     objectSpanMethod:function ({ row, column, rowIndex, columnIndex }) {
       if (columnIndex === 0 || column.label === '日期' || column.label === '操作' || column.label === '填写人') {
-        if (rowIndex === 0 || row.date != this.tableData[rowIndex-1].date || row.account != this.tableData[rowIndex-1].account) {
+        if (rowIndex === 0 || row.flowData.datadate != this.tableData[rowIndex-1].flowData.datadate) {
           let rowspan = 0;
           this.tableData.forEach( element => {
-            if (element.date === row.date && element.account === row.account) {
+            if (element.flowData.datadate === row.flowData.datadate && element.account === row.account) {
               rowspan ++;
             }
           });
@@ -831,213 +824,6 @@ export default {
       //     type:'primary'
       //   }
       // }
-    },
-    pass(row){
-      // 新审核
-      this.$confirm(`通过账户 ${row.account}的日报(${this.dateFormat('YYYY-mm-dd',row.date)}日)`, '操作提示', {
-        confirmButtonText: '确定',
-        cancelButtonText: '取消',
-        type: 'success'
-      }).then(() => {
-        let index = null;
-        for(let i=0;i<row.reviewers.length;i++){
-          if(row.reviewers[i] == Cookies.get('account')){
-            index = i;
-          }
-        }
-        if(index !== null){
-          let status;
-          row.reviewstatus[index] = 1;
-          let idx = row.reviewstatus.filter((item)=>{
-            return item == 0
-          })
-          let noPass = row.reviewstatus.filter((item)=>{
-            return item == -1
-          })
-          if(noPass.length > 0){
-            status = "审核不通过"
-          }else{
-            if(idx.length > 0 ){
-              status = "审核中"
-            }else{
-              status = "审核通过"
-            }
-          }
-          this.$api['updateItem']('reports',row.id,{
-            account:row.account,
-            date:row.date,
-            status:status,
-            reviewers:row.reviewers,
-            reviewstatus:row.reviewstatus,
-            department:row.department,
-            normaltime:row.normaltime,
-            overtime:row.overtime,
-            projects:row.projects
-          }).then(res=>{
-            this.getList(this.searchInfo)
-          })
-        }else{
-          this.$message({
-            message: '您没有审核权限',
-            type: 'warning'
-          });
-        }
-      }).catch(() => {
-
-      });
-    },
-    noPass(row){
-      this.$confirm(`不通过账户 ${row.account}的日报(${this.dateFormat('YYYY-mm-dd',row.date)}日)`, '操作提示', {
-        confirmButtonText: '确定',
-        cancelButtonText: '取消',
-        type: 'error'
-      }).then(() => {
-
-
-        this.$prompt('请输入不通过原因', '输入原因', {
-        confirmButtonText: '确定',
-        cancelButtonText: '取消',
-        inputPattern: /^[^\s]+[\s]*.*$/,
-        inputErrorMessage: '不能为空'
-        }).then(({ value }) => {
-          // 审核
-          let index = null;
-          for(let i=0;i<row.reviewers.length;i++){
-            if(row.reviewers[i] == Cookies.get('account')){
-              index = i;
-            }
-          }
-          if(index !== null){
-            row.reviewstatus[index] = -1;
-            this.$api['updateItem']('reports',row.id,{
-              account:row.account,
-              date:row.date,
-              status:"审核不通过",
-              reviewers:row.reviewers,
-              reviewstatus:row.reviewstatus,
-              department:row.department,
-              normaltime:row.normaltime,
-              overtime:row.overtime,
-              projects:row.projects,
-              rejectreason:value
-            }).then(res=>{
-              this.getList(this.searchInfo)
-            })
-          }else{
-            this.$message({
-              message: '您没有审核权限',
-              type: 'warning'
-            });
-          }
-          // 审核
-        }).catch(() => {
-          this.$message({
-            type: 'info',
-            message: '取消'
-          });
-        });
-
-
-
-
-      }).catch(() => {
-
-      });
-    },
-    rePass(row){
-      this.$confirm(`重审账户 ${row.account}的日报(${this.dateFormat('YYYY-mm-dd',row.date)}日)`, '操作提示', {
-        confirmButtonText: '通过',
-        cancelButtonText: '不通过',
-        type: 'error'
-      }).then(() => {
-        let index = null;
-        for(let i=0;i<row.reviewers.length;i++){
-          if(row.reviewers[i] == Cookies.get('account')){
-            index = i;
-          }
-        }
-
-        if(index !== null){
-          row.reviewstatus[index] = 1;
-          let status = ''
-          let idx = row.reviewstatus.filter((item)=>{
-            return item == 0
-          })
-          let noPass = row.reviewstatus.filter((item)=>{
-            return item == -1
-          })
-
-          if(noPass.length > 0){
-            status = "审核不通过"
-          }else{
-            if(idx.length > 0){
-              status = "审核中"
-            }else{
-              status = "审核通过"
-            }
-          }
-
-          this.$api['updateItem']('reports',row.id,{
-            account:row.account,
-            date:row.date,
-            status:status,
-            reviewers:row.reviewers,
-            reviewstatus:row.reviewstatus,
-            department:row.department,
-            normaltime:row.normaltime,
-            overtime:row.overtime,
-            projects:row.projects
-          }).then(res=>{
-            this.getList(this.searchInfo)
-          })
-        }else{
-          this.$message({
-            message: '您没有审核权限',
-            type: 'warning'
-          });
-        }
-      }).catch(() => {
-        let index = null;
-        for(let i=0;i<row.reviewers.length;i++){
-          if(row.reviewers[i] == Cookies.get('account')){
-            index = i;
-          }
-        }
-        if(index !== null){
-          row.reviewstatus[index] = -1;
-          // 审核不通过
-          this.$prompt('请输入不通过原因', '输入原因', {
-          confirmButtonText: '确定',
-          cancelButtonText: '取消',
-          inputPattern: /^[^\s]+[\s]*.*$/,
-          inputErrorMessage: '不能为空'
-          })
-          .then(({ value }) => {
-            this.$api['updateItem']('reports',row.id,{
-              account:row.account,
-              date:row.date,
-              status:"审核不通过",
-              reviewers:row.reviewers,
-              reviewstatus:row.reviewstatus,
-              department:row.department,
-              normaltime:row.normaltime,
-              overtime:row.overtime,
-              projects:row.projects,
-              rejectreason:value
-            }).then(res=>{
-              this.getList(this.searchInfo)
-            })
-
-          })
-          // 审核不通过
-
-        }else{
-          this.$message({
-            message: '您没有审核权限',
-            type: 'warning'
-          });
-        }
-      });
     },
     getParentData(rowdata) {
       return this.tableTreeData.filter(it => it.id === rowdata.parentId || it.id === rowdata.id)[0]
@@ -1180,26 +966,6 @@ export default {
       //   console.log(this.fiftertableData,'fiftertableData');
       //   self.loading = false;
       // })
-    },
-    fn(source, top){
-      let res = []
-      source.forEach(el=>{
-          if (!el.hasChildren) {
-            const val = el
-            val.date = top.date
-            val.reviewstatus = top.reviewstatus
-            val.parentId = top.id
-            val.reviewers = top.reviewers
-            val.rejectreason = top.rejectreason
-            val.childStatus = val.status
-            val.status = top.status
-            val.account = top.account
-            res.push(val)
-          }
-          (el.hasChildren && el.children.length === 0) && res.push(el)
-          el.hasChildren && res.push(...this.fn(el.children, el))
-      })
-      return res
     },
     setChildren(relationships,included){
       let arr = []
