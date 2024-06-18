@@ -37,7 +37,7 @@
             </el-option>
           </el-select>
         </span>
-        <span class="from-item">
+        <span class="from-item" v-if="this.listType.name == 'dailyList'">
           <b>审核状态</b>
           <el-select v-model="searchs.status" placeholder="请选择" size="mini" @change="changeStatus">
             <el-option
@@ -191,20 +191,23 @@ export default {
   },
   watch:{
     'searchs.projects': function(newValue, oldValue) {
-
-      // this.members = newValue.users
-      // this.members.unshift({ "name": "全部", "cn_name": "全部" })
-
       const foundObject = this.projects.find(obj => obj.projectkey === newValue);
-      console.log(foundObject,'foundObject');
-      this.members = [...foundObject.users]
-      this.members.unshift({ "name": "全部", "cn_name": "全部" })
-      this.searchs.account = '全部'
-
-      // todo  随着项目变更人员
-      console.log(newValue, oldValue);
-
-      // 在这里执行你想要的操作
+      const params2 = {
+        'filter[projectkey]': newValue,
+        'filter[user-isdeleted]': false,
+      }
+      this.$api['findAll']('user-projects', params2).then(res=>{
+        this.members = res.data.map(it => {
+          const item = {
+            name: it['user-account'],
+            cn_name: it['user-name']
+          }
+          return item
+        })
+        this.members.unshift({ "name": "全部", "cn_name": "全部" })
+        this.searchs.account = '全部'
+      })
+      
     }
   },
   created() {

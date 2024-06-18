@@ -353,7 +353,6 @@ export default {
     this.getList()
     this.ruleForm.region = Cookies.get('account')
     this.ruleForm.department = this.user_department.department
-    // this.hasMonthTask()
     this.$nextTick(()=>{
       this.getSecprojectList()
       this.hastodayTask()
@@ -912,7 +911,7 @@ export default {
     getList(){
       let self = this
       if(this.editerDailyProps.row){
-        this.$api['findItem'](`report-flows`,this.editerDailyProps.row.id).then(res=>{
+        this.$api['findItem'](`view-flows`,this.editerDailyProps.row.id).then(res=>{
           const data = res.attributes.steps.map(step => {
             const datawrap = step.datawrap
             const tasks = datawrap.map(it => it.data)

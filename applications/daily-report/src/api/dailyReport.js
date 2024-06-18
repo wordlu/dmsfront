@@ -1,5 +1,15 @@
 import request from '@/utils/request'
 
+//日报审批
+export function func_approve_flow_review(data) {
+  let url = '/api/func-approve-flow'
+  return request({
+    url: url,
+    method:'POST',
+    data
+  })
+}
+
 // 创建日报
 // http://daily-report-dev.10.86.14.200.nip.io/api/func-approve-flow/
 export function func_approve_flow(data) {
