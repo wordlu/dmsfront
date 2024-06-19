@@ -1,9 +1,17 @@
 import request from '@/utils/request'
 
 //真值系统任务列表
-export function func_gts_task_list(params){
+export function func_gts_task_list(ip, data){
   // const url = setQuery(`/api/func_list_label_task`, params)
-  const url = `${params.ip}/api/func_gts_task_list`
+  let url = `${ip}/api/func_gts_task_list`
+  let matrix = Object.entries(data)
+  matrix.forEach((item,index)=>{
+    if(index == 0){
+      url+=`?${item[0]}=${item[1]}`
+    }else{
+      url+=`&${item[0]}=${item[1]}`
+    }
+  })
   return request({
     url: url,
     method: 'GET'

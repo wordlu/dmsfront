@@ -87,8 +87,13 @@
       </el-table-column>
     </el-table>
     <div class="paging">
-      <el-pagination @size-change="handleSizeChange" @current-change="handleCurrentChange"
-        :current-page.sync="currentPage" :page-size="10" layout="prev, pager, next" :total="total">
+      <el-pagination 
+        @size-change="handleSizeChange" 
+        @current-change="handleCurrentChange"
+        :current-page.sync="currentPage" 
+        :page-size="params.limit" 
+        layout="prev, pager, next, jumper"
+        :total="total">
       </el-pagination>
     </div>
     <el-dialog v-if="dialogVisible" :title="$t(`common['创建任务']`)" :visible.sync="dialogVisible"
@@ -241,8 +246,8 @@ export default {
       currentPage: 0,
       total: 0,
       params: {
-        'offset': 0,
-        'limit': 10,
+        offset:0,
+        limit:10,
       },
       showDetailsDialog: false,
       DetailsDialogData: {},
@@ -292,21 +297,19 @@ export default {
         newVal.icons.forEach(item => {
           tags.push(item.id)
         });
-        if (newVal.input !== '' || newVal.input) {
-          this.params.fuzzyMatch = [
-            'title', newVal.input
-          ]
-        } else {
+        if(newVal.input !== '' || newVal.input){
+          this.params.name = newVal.input
+        }else{
           delete this.params.fuzzyMatch
         }
         this.params.tags = tags.toString()
-        this.getList()
+        this.getTaskList()
       },
       deep: true
     },
     searchForm: {
       handler(newVal) {
-        this.getList(this.activeIndex)
+        this.getTaskList(this.activeIndex)
       },
       deep: true
     },
@@ -316,7 +319,6 @@ export default {
   },
   async mounted() {
     await this.gtsIngress()
-    // this.getTaskList()
     this.datasetcat = this.$route.params.id
   },
   methods: {
@@ -448,7 +450,7 @@ export default {
       });
     },
     getTaskList() {
-      func_gts_task_list({ ip: this.filterTagsVueIP }).then(res => {
+        func_gts_task_list(this.filterTagsVueIP, { ...this.params }).then(res => {
         this.total = res.meta.count
         this.tableData = res.data.map(it => {
           const item = it.attributes
