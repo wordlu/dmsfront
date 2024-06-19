@@ -158,40 +158,38 @@
       width="40%"
       :before-close="handleClose">
       <span>
-        <el-form :model="ruleForm" :rules="rules" ref="ruleForm" size="mini" label-width="100px" class="create-task">
+        <el-form :model="ruleForm" :rules="rules" ref="ruleForm" size="mini" label-width="100px" class="create-task-gt-dut">
           <el-form-item label="DUT数据集" prop="DUTdataset">
-                <div class="dataset-select">
-                  <el-radio-group v-model="datasetcat_dut" style="margin-bottom: 20px;" disabled>
-                    <el-radio-button label="OBU">车端</el-radio-button>
-                    <el-radio-button label="RSU">场端</el-radio-button>
-                  </el-radio-group>
-
-                  <el-select v-model="ruleForm.dutdatasetValue" placeholder="请选择">
-                    <el-option
-                      v-for="item in dutdatasets"
-                      :key="item.id"
-                      :label="item.name"
-                      :value="item.id">
-                    </el-option>
-                  </el-select>
-                </div>
+            <div class="dataset-select">
+              <el-radio-group v-model="datasetcat_dut" style="margin-bottom: 20px;" disabled>
+                <el-radio-button label="OBU">车端</el-radio-button>
+                <el-radio-button label="RSU">场端</el-radio-button>
+              </el-radio-group>
+              <el-select v-model="ruleForm.dutdatasetValue" placeholder="请选择">
+                <el-option
+                  v-for="item in dutdatasets"
+                  :key="item.id"
+                  :label="item.name"
+                  :value="item.id">
+                </el-option>
+              </el-select>
+            </div>
           </el-form-item>
-          <el-form-item label="GT数据集" prop="GTdataset" class="params-setup">
-                <div class="dataset-select">
-                  <el-radio-group v-model="datasetcat_gt" style="margin-bottom: 20px;" disabled>
-                    <el-radio-button label="OBU">车端</el-radio-button>
-                    <el-radio-button label="RSU">场端</el-radio-button>
-                  </el-radio-group>
-
-                  <el-select v-model="ruleForm.gtdatasetValue" placeholder="请选择">
-                    <el-option
-                      v-for="item in gtdatasets"
-                      :key="item.id"
-                      :label="item.name"
-                      :value="item.id">
-                    </el-option>
-                  </el-select>
-                </div>
+          <el-form-item label="GT数据集" prop="GTdataset">
+            <div class="dataset-select">
+              <el-radio-group v-model="datasetcat_gt" style="margin-bottom: 20px;" disabled>
+                <el-radio-button label="OBU">车端</el-radio-button>
+                <el-radio-button label="RSU">场端</el-radio-button>
+              </el-radio-group>
+              <el-select v-model="ruleForm.gtdatasetValue" placeholder="请选择">
+                <el-option
+                  v-for="item in gtdatasets"
+                  :key="item.id"
+                  :label="item.name"
+                  :value="item.id">
+                </el-option>
+              </el-select>
+            </div>
           </el-form-item>
           <!-- 参数配置 -->
           <el-form-item label="" prop="script" v-if="showDetail" class="params-setup">
@@ -300,8 +298,11 @@ export default {
       dialogVisible: false,
       count: 0,
       rules: {
-        name: [
-          { required: true, message: '请输入标签名称', trigger: 'blur' }
+        DUTdataset: [
+          { required: true, message: '请选择DUT数据集', trigger: 'change' }
+        ],
+        GTdataset: [
+          { required: true, message: '请选择GT数据集', trigger: 'change' }
         ],
       },
       searchForm:{
@@ -452,8 +453,8 @@ export default {
       this.createKpiVisible = false
     },
     resetDialog() {
-      this.execParams = this.resetExecParams
-      this.ruleForm = this.resetRuleForm
+      this.execParams = JSON.parse(JSON.stringify(this.resetExecParams))
+      this.ruleForm = JSON.parse(JSON.stringify(this.resetRuleForm))
     },
     handleClose(done) {
       this.$confirm(this.$t(`common['确认关闭']`)+'？',this.$t(`common['系统提示']`), {
@@ -544,43 +545,50 @@ export default {
       this.dialogVisible = true
     },
     createTaskSubmit() {
-      const input_node_datasets_array =  [
-        {
-            "tag_ids": [
-              this.getTagId('gtdatasets')
-            ],
-            "dataset": this.ruleForm.gtdatasetValue
-        },
-        {
-            "tag_ids": [
-              this.getTagId('dutdatasets')
-            ],
-            "dataset": this.ruleForm.dutdatasetValue
+      this.$refs['ruleForm'].validate((valid) => {
+        if (valid) {
+          const input_node_datasets_array =  [
+            {
+                "tag_ids": [
+                  this.getTagId('gtdatasets')
+                ],
+                "dataset": this.ruleForm.gtdatasetValue
+            },
+            {
+                "tag_ids": [
+                  this.getTagId('dutdatasets')
+                ],
+                "dataset": this.ruleForm.dutdatasetValue
+            }
+          ]
+          const postData = {
+            flow:  this.getFlowId(),
+            owner: jsCookie.get('account'),
+            parameters: this.execParams,
+            input_node_datasets: input_node_datasets_array,
+            description: this.ruleForm.description
+          }
+          console.log(postData)
+          updateFlowExecute(this.filterTagsVueIP, postData).then(res => {
+            this.dialogVisible = false
+            this.resetDialog()
+            this.getTaskList()
+            this.$message({
+              message: `创建任务成功`,
+              type: 'success'
+            });
+          }).catch(err => {
+            console.log(err)
+            this.$message({
+              message: `创建任务失败`,
+              type: 'error'
+            });
+          })
+        } else {
+          console.log('error submit!!');
+          return false;
         }
-      ]
-      const postData = {
-        flow:  this.getFlowId(),
-        owner: jsCookie.get('account'),
-        parameters: this.execParams,
-        input_node_datasets: input_node_datasets_array,
-        description: this.ruleForm.description
-      }
-      console.log(postData)
-      updateFlowExecute(this.filterTagsVueIP, postData).then(res => {
-        this.dialogVisible = false
-        this.resetDialog()
-        this.getTaskList()
-        this.$message({
-          message: `创建任务成功`,
-          type: 'success'
-        });
-      }).catch(err => {
-        console.log(err)
-        this.$message({
-          message: `创建任务失败`,
-          type: 'error'
-        });
-      })
+      });
     },
     getTaskList() {
       func_gts_task_list({ip: this.filterTagsVueIP}).then(res => {
@@ -677,7 +685,12 @@ export default {
       overflow-y: auto;
       height: auto;
 
-      .create-task {
+      .create-task-gt-dut{
+
+        .el-form-item__error {
+          top: 6px;
+          left: 330px;
+        }
 
         .el-form-item--mini.el-form-item, .el-form-item--small.el-form-item {
           margin-bottom: 0;

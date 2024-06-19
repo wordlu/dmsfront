@@ -36,7 +36,7 @@
           </div>
         </template>
       </el-table-column>
-      <el-table-column label="原始数据集" width="120px" show-overflow-tooltip>
+      <el-table-column label="原始数据集" width="200px" show-overflow-tooltip>
         <template slot-scope="scope">
           {{ scope.row.dut_dataset }}
         </template>
@@ -48,16 +48,16 @@
         </template>
       </el-table-column>
       <!-- 任务起始时间 -->
-      <el-table-column label="任务起始时间" width="240" align="center">
+      <el-table-column label="任务起始时间" width="250" align="center">
         <template slot-scope="scope">
           <div style="display:flex; flex-direction:column; align-items: center;">
-            <div>{{ formatter(scope.row.start_time, "yyyy-MM-dd hh:mm:ss") }}</div>
+            <div>{{ formatter(scope.row.startdate, "yyyy-MM-dd hh:mm:ss") }}</div>
             <div> - </div>
-            <div>{{ formatter(scope.row.end_time, "yyyy-MM-dd hh:mm:ss") }}</div>
+            <div>{{ formatter(scope.row.enddate, "yyyy-MM-dd hh:mm:ss") }}</div>
           </div>
         </template>
       </el-table-column>
-      <el-table-column label="真值数据集" width="120px" show-overflow-tooltip>
+      <el-table-column label="真值数据集" width="200px" show-overflow-tooltip>
         <template slot-scope="scope">
           {{ scope.row.gt_dataset }}
         </template>
@@ -95,7 +95,7 @@
       width="30%" :before-close="handleClose">
       <span>
         <el-form :model="ruleForm" :rules="rules" ref="ruleForm" size="mini" label-width="100px" class="create-task">
-          <el-form-item label="数据集:" prop="dataset">
+          <el-form-item label="数据集:" prop="datasetValue">
             <div class="dataset-select">
               <el-radio-group v-model="datasetcat" style="margin-bottom: 20px;" disabled>
                 <el-radio-button label="OBU">车端</el-radio-button>
@@ -190,6 +190,7 @@ export default {
         'queued': '排队中'
       },
       execParams: [],
+      resetExecParams: [],
       showTags: false,
       filterTagsVueIP: '',
       ingress: [],
@@ -215,9 +216,18 @@ export default {
         prefix: '',
         description: '',
       },
+      resetRuleForm: {
+        name: '',
+        datasetValue: '',
+        connector: 'label-data-connector',
+        tag_id: '',
+        tagsTrip: [],
+        prefix: '',
+        description: '',
+      },
       rules: {
-        name: [
-          { required: true, message: '请输入标签名称', trigger: 'blur' }
+        datasetValue: [
+          { required: true, message: '请选择数据集', trigger: 'change' }
         ],
       },
       iconsall: [],
@@ -321,6 +331,10 @@ export default {
       if (!status) return '排队中'
       return this.statusMap[status]
     },
+    resetDialog() {
+      this.execParams = JSON.parse(JSON.stringify(this.resetExecParams))
+      this.ruleForm = JSON.parse(JSON.stringify(this.resetRuleForm))
+    },
     handleClose(done) {
       this.$confirm(this.$t(`common['确认关闭']`) + '？', this.$t(`common['系统提示']`), {
         confirmButtonText: this.$t(`common['确定']`),
@@ -328,9 +342,9 @@ export default {
         type: 'warning'
       })
         .then(_ => {
+          this.resetDialog()
           this.showDetail = false
           this.dialogVisible = false
-          // done();
         })
         .catch(_ => { });
     },
@@ -396,35 +410,42 @@ export default {
       this.dialogVisible = true
     },
     createTaskSubmit() {
-      const input_node_datasets_array =  [
-        {
-            "tag_ids": [
-              this.getTagId('gtdatasets')
-            ],
-            "dataset": this.ruleForm.datasetValue
+      this.$refs['ruleForm'].validate((valid) => {
+        if (valid) {
+          const input_node_datasets_array =  [
+            {
+                "tag_ids": [
+                  this.getTagId('gtdatasets')
+                ],
+                "dataset": this.ruleForm.datasetValue
+            }
+          ]
+          const postData = {
+            flow:  this.getFlowId(),
+            owner: jsCookie.get('account'),
+            parameters: this.execParams,
+            input_node_datasets: input_node_datasets_array
+          }
+          updateFlowExecute(this.filterTagsVueIP, postData).then(res => {
+            this.resetDialog()
+            this.dialogVisible = false
+            this.getTaskList()
+            this.$message({
+              message: `创建任务成功`,
+              type: 'success'
+            });
+          }).catch(err => {
+            console.log(err)
+            this.$message({
+              message: `创建任务失败`,
+              type: 'error'
+            });
+          })
+        } else {
+          console.log('error submit!!');
+          return false;
         }
-      ]
-      const postData = {
-        flow:  this.getFlowId(),
-        owner: jsCookie.get('account'),
-        parameters: this.execParams,
-        input_node_datasets: input_node_datasets_array
-      }
-      console.log(postData)
-      updateFlowExecute(this.filterTagsVueIP, postData).then(res => {
-        this.dialogVisible = false
-        this.getTaskList()
-        this.$message({
-          message: `创建任务成功`,
-          type: 'success'
-        });
-      }).catch(err => {
-        console.log(err)
-        this.$message({
-          message: `创建任务失败`,
-          type: 'error'
-        });
-      })
+      });
     },
     getTaskList() {
       func_gts_task_list({ ip: this.filterTagsVueIP }).then(res => {
@@ -516,6 +537,11 @@ export default {
         height: auto;
 
         .create-task {
+
+          .el-form-item__error {
+            top: 6px;
+            left: 330px;
+          }
 
           .el-form-item--mini.el-form-item, .el-form-item--small.el-form-item {
             margin-bottom: 0;
