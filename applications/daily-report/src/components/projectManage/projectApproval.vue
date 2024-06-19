@@ -48,27 +48,23 @@ export default {
       projects:[]
     };
   },
-  created(){
-    this.getAllManager()
+  mounted(){
+    // this.getAllManager()
     this.getList()
   },
   methods: {
     getList(){
-      this.$api['findAll']('projects',{level:1}).then(res=>{
-        // console.log(res.data);
-
+      this.$api['findAll']('projects',{level:1, status: "实施"}).then(res=>{
         this.projects = res.data
-        this.projects = this.projects.filter(item => item.status== '进行中')
-        // console.log(this.projects,'p');
       })
     },
-    getAllManager(){
-      this.$api['findAll']('users',{
-        role:'项目经理'
-      }).then(res=>{
-        this.managers = res.data
-      })
-    },
+    // getAllManager(){
+    //   this.$api['findAll']('users',{
+    //     role:'项目经理'
+    //   }).then(res=>{
+    //     this.managers = res.data
+    //   })
+    // },
     submitForm(formName) {
       this.$refs[formName].validate((valid) => {
         if (valid) {

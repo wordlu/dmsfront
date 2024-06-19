@@ -6,13 +6,8 @@
       <span class="title">项目管理</span>
       <!-- 按钮 -->
       <span class="from-item" style="text-align: right;position: relative;bottom: 25px;" >
-        <!-- <el-button @click="search" type="success" icon="el-icon-search" size="mini">搜索</el-button> -->
-
-        <el-button icon="el-icon-download" class="button-normal" @click="exportList" size="mini" :disabled="isProjectBtnEnabled('buttonporjectListexport')">项目列表导出</el-button>
-        <!-- exportList2 -->
-        <!-- <el-button icon="el-icon-download" @click="exportList2" size="mini" type="warning">项目人员借调导出</el-button> -->
-        <el-button @click="downData('people')" class="button-normal" style="margin-left: 10px;" size="mini" :disabled="isProjectBtnEnabled('buttonporjecttransferexport')">项目人员借调导出<i class="el-icon-download el-icon--right"></i></el-button>
-        <el-button icon="el-icon-plus" class="button-normal" @click="addProject" size="mini" :disabled="isProjectBtnEnabled('buttonporjectListCreateProject')" >新建项目</el-button>
+        <el-button icon="el-icon-plus" class="button-normal" @click="addProject" size="mini" type="primary" :disabled="isProjectBtnEnabled('buttonporjectListCreateProject')">新建项目</el-button>
+        <el-button icon="el-icon-download" class="button-normal" @click="exportList" size="mini" type="warning" :disabled="isProjectBtnEnabled('buttonporjectListexport')">项目列表导出</el-button>
       </span>
       <div class="header">
         <!-- 筛选 -->
@@ -31,17 +26,6 @@
             </el-option>
           </el-select>
         </span>
-        <!-- <span class="from-item">
-          <b>部门：</b>
-          <el-select v-model="searchs.department" filterable placeholder="请选择部门" size="mini"     @change="search" :disabled="isProjectBtnEnabled('buttonporjectListEditProject')">
-            <el-option
-              v-for="item in departments"
-              :key="item"
-              :label="item"
-              :value="item">
-            </el-option>
-          </el-select>
-        </span> -->
         <span class="from-item">
           <b>项目状态：</b>
           <el-select v-model="searchs.status" filterable placeholder="请选择项目状态" size="mini" clearable  @change="search">
@@ -147,7 +131,7 @@
           </el-table-column>
           <el-table-column
             prop="department"
-            label="人员所属部门"
+            label="项目归属部门"
             width="150">
           </el-table-column>
           <el-table-column
@@ -205,9 +189,8 @@
                 </span>
                 <el-dropdown-menu slot="dropdown">
                   <el-dropdown-item command="编辑" @click="editObject(scope.row)" size="small" :disabled="isProjectBtnEnabled('buttonporjectListEditProject')" icon="el-icon-more">编辑</el-dropdown-item>
-                  <el-dropdown-item command="删除" @click="deleteObject(scope.row)" size="small" :disabled="isProjectBtnEnabled('buttonporjectListDeleteProject')" icon="el-icon-more">删除</el-dropdown-item>
-                  <el-dropdown-item command="添加人员" :disabled="scope.row.status =='结项'" @click="showPeopleSet(scope.row)" size="small" icon="el-icon-more">添加人员</el-dropdown-item>
-
+                  <!-- <el-dropdown-item command="删除" @click="deleteObject(scope.row)" size="small" :disabled="isProjectBtnEnabled('buttonporjectListDeleteProject')" icon="el-icon-more">删除</el-dropdown-item> -->
+                  <!-- <el-dropdown-item command="添加人员" :disabled="scope.row.status =='结项'" @click="showPeopleSet(scope.row)" size="small" icon="el-icon-more">添加人员</el-dropdown-item> -->
                 </el-dropdown-menu>
               </el-dropdown>
             </template>
@@ -225,9 +208,10 @@
       </el-pagination>
     </el-card>
     <addProject @reList="reList" :addProjectProps="addProjectProps" v-if="addProjectProps.dialogVisible"/>
-    <editPerson @reList="reList" :editPersonProps="editPersonProps" v-if="editPersonProps.dialogVisible"/>
+    <editProject @reList="reList" :addProjectProps="editProjectProps" v-if="editProjectProps.dialogVisible"/>
+    <!-- <editPerson @reList="reList" :editPersonProps="editPersonProps" v-if="editPersonProps.dialogVisible"/> -->
 
-    <projectApprovalVue @reList="reList" :projectApprovalProps="projectApprovalProps" v-if="projectApprovalProps.dialogVisible" />
+    <!-- <projectApprovalVue @reList="reList" :projectApprovalProps="projectApprovalProps" v-if="projectApprovalProps.dialogVisible" /> -->
     <!-- 人员借调 -->
     <downDataPeople :downDataProps="downDataProps" v-if="downDataProps.dialogVisible"/>
   </div>
@@ -237,8 +221,10 @@
 const { export_json_to_excel } = require('@/excel/Export2Excel');
 import Cookies from 'js-cookie'
 
-import addProject from '../../components/projectManage/addProject.vue'
-import editPerson from '@/components/projectManage/editPerson.vue'
+// import addProject from '../../components/projectManage/addProject.vue'
+import addProject from '../../components/projectManage/addProjectFlow.vue'
+import editProject from '../../components/projectManage/editProject.vue'
+// import editPerson from '@/components/projectManage/editPerson.vue'
 
 import projectApprovalVue from '@/components/projectManage/projectApproval.vue'
 
@@ -250,7 +236,7 @@ import zTreeVue from '@/components/ztree/index.vue'
 
 export default {
   components:{
-    addProject , projectApprovalVue,downDataPeople,editPerson,zTreeVue
+    addProject , projectApprovalVue,downDataPeople,zTreeVue,editProject
   },
   data(){
     return{
@@ -272,6 +258,9 @@ export default {
       total:0,
       tableHeight:0,
       addProjectProps:{
+        dialogVisible:false
+      },
+      editProjectProps:{
         dialogVisible:false
       },
       editPersonProps:{
@@ -344,6 +333,15 @@ export default {
       console.log(res,'项目管理');
       this.actions = res.frontend
     })
+  },
+  async mounted(){
+    // 获取带有 "el-card" 类的元素
+    var cardElement = document.querySelector('.el-card');
+
+    // 移除 "is-always-shadow" 类
+    if (cardElement) {
+      cardElement.classList.remove('is-always-shadow');
+    }
 
     // this.managers = await this.$api.
     const params = {
@@ -352,15 +350,6 @@ export default {
     this.$api['findAll']('users', params).then(res=>{
       this.managers = res.data
     })
-  },
-  mounted(){
-    // 获取带有 "el-card" 类的元素
-    var cardElement = document.querySelector('.el-card');
-
-    // 移除 "is-always-shadow" 类
-    if (cardElement) {
-      cardElement.classList.remove('is-always-shadow');
-    }
   },
   methods:{
     groupsList(data){},
@@ -395,7 +384,8 @@ export default {
       return data ? data.name.charAt(data.name.length - 1) : val.split('.').pop()
     },
     isProjectBtnEnabled(btn){
-      return !this.actions.includes(btn)
+      // return !this.actions.includes(btn)
+      return false
     },
     //
     handleCommand(command, row) {
@@ -404,12 +394,12 @@ export default {
       if (!row) return;
       if (command == '编辑'){
         this.editObject(row)
-
-      } else if (command == '删除'){
-        this.deleteObject(row)
-      } else if (command == '添加人员'){
-        this.showPeopleSet(row)
-      }
+      } 
+      // else if (command == '删除'){
+      //   this.deleteObject(row)
+      // } else if (command == '添加人员'){
+      //   this.showPeopleSet(row)
+      // }
     },
     handleClickDropdown(e){
       this.activeRow = e
@@ -530,7 +520,9 @@ export default {
         return v[j]
       }))
     },
-    search(){
+    search() {
+      if (!this.searchs.departmentid) return
+
       for(let key in this.searchs){
         if(this.searchs[key] !== '' && this.searchs[key] !== null){
           this.options[key] = this.searchs[key]
@@ -568,39 +560,11 @@ export default {
         return false
       }
     },
-    async getManager(manager){
-      // return
-      if(this.isVp){
-        await this.$api['findAll']('users',{
-          role:'项目经理'
-        }).then(res=>{
-          this.managers = res.data
-        })
-      }else if(this.isLeader){
-        await this.$api['findAll']('users',{
-          role:'项目经理'
-        }).then(res=>{
-          this.managers = []
-          for(let i=0;i<res.data.length;i++){
-            for(let j=0;j<manager.length;j++){
-              if(res.data[i].account == manager[i]){
-                this.managers.push(res.data[i])
-              }
-            }
-          }
-        })
-      }else{
-        this.managers = [{
-          account:Cookies.get('account')
-        }]
-        this.searchs.manager = Cookies.get('account')
-      }
-    },
     editObject(row){
       console.log(row,'editObject');
-      this.addProjectProps.row = row;
-      this.addProjectProps.type = 'edit';
-      this.addProjectProps.dialogVisible = true;
+      this.editProjectProps.row = row;
+      this.editProjectProps.type = 'edit';
+      this.editProjectProps.dialogVisible = true;
     },
     showPeopleSet(row){
       this.editPersonProps.row = row;
@@ -791,7 +755,7 @@ export default {
   }
 }
 
-.button-normal:hover, .button-normal:active, .button-normal:focus {
+  .button-normal:hover, .button-normal:active, .button-normal:focus {
     color: #FF7900;
     border-radius: 4px;
     border-color: #FF7900;
@@ -813,5 +777,4 @@ export default {
     // border-left: none !important;
     vertical-align: top !important;
   }
-
 </style>

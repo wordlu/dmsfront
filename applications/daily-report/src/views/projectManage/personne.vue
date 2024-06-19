@@ -5,6 +5,13 @@
     <el-card class="box-card">
       <div class="title">人员管理</div>
       <!-- 按钮 -->
+      <span class="from-item" style="text-align: right;position: relative;bottom: 25px;" >
+        <!-- <el-button icon="el-icon-plus" class="button-normal" @click="addProject" size="mini" type="primary" :disabled="isProjectBtnEnabled('buttonporjectListCreateProject')">新建项目</el-button> -->
+        <!-- <el-button icon="el-icon-download" class="button-normal" @click="exportList" size="mini" type="warning" :disabled="isProjectBtnEnabled('buttonporjectListexport')">项目列表导出</el-button> -->
+        <!-- <el-button icon="el-icon-plus" class="button-normal" @click="pushProjectResources" size="mini" type="primary" >将人员配置到项目</el-button> -->
+        <!-- <el-button icon="el-icon-download" class="button-normal" @click="pushProjectResources" size="mini" type="warning" >将人员调离项目</el-button> -->
+      </span>
+      <!-- 按钮 -->
       <div class="from-item" style="text-align: right;position: relative;bottom: 25px;" v-if="!editPersonProps">
         <!-- <el-button @click="search" type="success" icon="el-icon-search" size="mini">搜索</el-button> -->
           <!-- <el-button icon="el-icon-edit" @click="addPersonne" size="mini" type="primary">人员录入</el-button> -->
@@ -148,6 +155,7 @@
       </el-pagination>
     </el-card>
 
+    <!-- <pushPorjectResouces :pushProps="pushProps" v-if="pushProps.dialogVisible"/> -->
     <addPersonneVue :addPersonneProps="addPersonneProps" @reList="reList" v-if="addPersonneProps.dialogVisible"/>
     <uploadFileVue :uploadFileProps="uploadFileProps" @reList="reList" v-if="uploadFileProps.dialogVisible"/>
     <updatePassWordProps :updatePassWordProps="updatePassWordProps" v-if="updatePassWordProps.dialogVisible"/>
@@ -157,6 +165,8 @@
 <script>
 import { func_users_synchronous,func_remove_user_roles ,func_user_projects} from '@/api/dailyReport'
 
+// import pushPorjectResouces from '@/components/projectManage/pushProjectResouces.vue'
+// import pushProjectResources from '@/components/projectManage/pushProjectResouces.vue'
 import addPersonneVue from '@/components/projectManage/addPersonne.vue'
 import uploadFileVue from '@/components/projectManage/uploadFile.vue'
 import updatePassWordProps from '@/components/projectManage/updatePassWord.vue'
@@ -168,7 +178,8 @@ export default {
   },
   components:{
     addPersonneVue , uploadFileVue , updatePassWordProps,
-    zTreeVue
+    zTreeVue, 
+    //pushPorjectResouces
   },
   data(){
     return{
@@ -198,6 +209,9 @@ export default {
         dialogVisible:false
       },
       updatePassWordProps:{
+        dialogVisible:false
+      },
+      pushProps:{
         dialogVisible:false
       },
       // roles:[
@@ -558,6 +572,9 @@ export default {
       }
       return fmt
     },
+    pushProjectResources() {
+      this.pushProps.dialogVisible = true
+    }
   }
 }
 </script>

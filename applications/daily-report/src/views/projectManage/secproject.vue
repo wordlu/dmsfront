@@ -132,7 +132,7 @@
                 </span>
                 <el-dropdown-menu slot="dropdown">
                   <el-dropdown-item command="编辑"  size="small" v-if="scope.row.status !== '结项'&&scope.row.status !== '结项'" icon="el-icon-more">编辑</el-dropdown-item>
-                  <el-dropdown-item command="删除"  size="small"  icon="el-icon-more">删除</el-dropdown-item>
+                  <!-- <el-dropdown-item command="删除"  size="small"  icon="el-icon-more">删除</el-dropdown-item> -->
                   <el-dropdown-item command="关联"  size="small" v-if="(scope.row.status !== '结项'&&scope.row.status !== '结项')&&!hassecprojectname(scope.row.shortname) && !scope.row.approvaldate" icon="el-icon-more">关联</el-dropdown-item>
                 </el-dropdown-menu>
               </el-dropdown>
@@ -151,14 +151,16 @@
       </el-pagination>
     </el-card>
     <addProject @reList="reList" :addProjectProps="addProjectProps" v-if="addProjectProps.dialogVisible"/>
+    <editProject @reList="reList" :addProjectProps="editProjectProps" v-if="editProjectProps.dialogVisible"/>
     <projectApprovalVue @reList="reList" :projectApprovalProps="projectApprovalProps" v-if="projectApprovalProps.dialogVisible" />
   </div>
 </template>
 
 <script>
-import addProject from '../../components/projectManage/addsecproject.vue'
+// import addProject from '../../components/projectManage/addsecproject.vue'
+import addProject from '../../components/projectManage/addPreProjectFlow.vue'
 import projectApprovalVue from '@/components/projectManage/projectApproval.vue'
-import { func_user_projects } from '@/api/dailyReport'
+// import { func_user_projects } from '@/api/dailyReport'
 const { export_json_to_excel } = require('@/excel/Export2Excel');
 import zTreeVue from '@/components/ztree/index.vue'
 
@@ -180,6 +182,9 @@ export default {
       total:0,
       tableHeight:0,
       addProjectProps:{
+        dialogVisible:false
+      },
+      editProjectProps: {
         dialogVisible:false
       },
       searchs:{
@@ -224,11 +229,6 @@ export default {
       usernamesArray: [],
     }
   },
-  computed: {
-    // func_reviewers_info() {
-    //   return this.$store.getters.func_reviewers_info
-    // }
-  },
   watch:{
     searchs:{
       handler(newVal){
@@ -238,15 +238,6 @@ export default {
       deep: true
     },
   },
-  created(){
-    // this.managers = await this.$api.
-    const params = {
-      'filter[roles]': 'manager',
-    }
-    this.$api['findAll']('users', params).then(res=>{
-      this.managers = res.data
-    })
-  },
   mounted(){
     // 获取带有 "el-card" 类的元素
     var cardElement = document.querySelector('.el-card');
@@ -255,6 +246,14 @@ export default {
     if (cardElement) {
       cardElement.classList.remove('is-always-shadow');
     }
+
+    // this.managers = await this.$api.
+    const params = {
+      'filter[roles]': 'manager',
+    }
+    this.$api['findAll']('users', params).then(res=>{
+      this.managers = res.data
+    })
   },
   methods:{
     groupsList(data){},
@@ -415,35 +414,36 @@ export default {
       this.managers = data
     },
     editObject(row){
-      this.addProjectProps.row = row;
-      this.addProjectProps.type = 'edit';
-      this.addProjectProps.dialogVisible = true;
+      this.editProjectProps.row = row;
+      this.editProjectProps.level = 2;
+      this.editProjectProps.dialogVisible = true;
     },
-    deleteObject(row){
-      this.$confirm('此操作将永久删除该项目, 是否继续?', '提示', {
-        confirmButtonText: '确定',
-        cancelButtonText: '取消',
-        type: 'warning'
-      }).then(() => {
-        this.$api['removeitem']('projects',row.id).then(res=>{
-          this.$message({
-            type: 'success',
-            message: '删除成功!'
-          });
-          this.getList()
-        })
-      }).catch(() => {
-        this.$message({
-          type: 'info',
-          message: '已取消删除'
-        });
-      });
-    },
+    // deleteObject(row){
+    //   this.$confirm('此操作将永久删除该项目, 是否继续?', '提示', {
+    //     confirmButtonText: '确定',
+    //     cancelButtonText: '取消',
+    //     type: 'warning'
+    //   }).then(() => {
+    //     this.$api['removeitem']('projects',row.id).then(res=>{
+    //       this.$message({
+    //         type: 'success',
+    //         message: '删除成功!'
+    //       });
+    //       this.getList()
+    //     })
+    //   }).catch(() => {
+    //     this.$message({
+    //       type: 'info',
+    //       message: '已取消删除'
+    //     });
+    //   });
+    // },
     reList(){
       this.getList()
     },
     addProject(){
       this.addProjectProps.type = 'add'
+      this.addProjectProps.level = 2
       this.addProjectProps.dialogVisible = true
     },
     getList(){

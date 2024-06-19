@@ -3,157 +3,39 @@
     <el-card class="box-card" style="margin-bottom:5px" shadow="never">
       <div slot="header" class="date-picker clearfix-card">
         <div class="statistics-title left-area">
-          <span class="title">日报统计</span>
-        </div>
-        <div class="form-area">
-          <!-- 项目统计 -->
-          <label class="label-title" v-if="tabPositionPage == 'projectlead'">
-            项目选择
-          </label>
-          <el-select v-model="project" @change="setprojectKey(project)" size="mini" v-if="tabPositionPage == 'projectlead'" filterable placeholder="请选择项目">
-            <el-option-group
-              label="进行中">
-              <el-option
-                v-for="item in projects.filter(item => item.status == '进行中' && item.level === 1 && item.name!=='研发中心数据管理事务项目')"
-                :key="item.projectkey"
-                :label="item.name"
-                :value="item.name">
-              </el-option>
-            </el-option-group>
-            <el-option-group
-              label="延期">
-              <el-option
-                v-for="item in projects.filter((item)=>{return item.status == '延期' && item.level === 1})"
-                :key="item.projectkey"
-                :label="item.name"
-                :value="item.name">
-              </el-option>
-            </el-option-group>
-            <el-option-group
-              label="暂停">
-              <el-option
-                v-for="item in projects.filter((item)=>{return item.status == '暂停' && item.level === 1})"
-                :key="item.projectkey"
-                :label="item.name"
-                :value="item.name">
-              </el-option>
-            </el-option-group>
-            <el-option-group
-              label="已关闭">
-              <el-option
-                v-for="item in projects.filter((item)=>{return item.status == '已关闭' && item.level === 1})"
-                :key="item.projectkey"
-                :label="item.name"
-                :value="item.name">
-              </el-option>
-            </el-option-group>
-          </el-select>
-          <div v-if="tabPositionPage == 'projectlead'">
-            <el-button  class="button-normal complete-btn" size="mini" icon="el-icon-download" plain @click="dropdownDropClick">
-              <span style="font-family:monospace;">导出</span>
-              <!-- <i class="el-icon-arrow-down el-icon--right"></i> -->
-            </el-button>
-            <el-dropdown class="drop-btn" trigger="click" ref="dropdownDrop" @command="(val) => downData(val)">
-              <span class="el-dropdown-link">
-                <i class="el-icon-arrow-down el-icon--right"></i>
-              </span>
-              <el-dropdown-menu slot="dropdown"  class="btn-wrapper">
-                <div >
-                  <el-dropdown-item  command="project">项目数据导出</el-dropdown-item>
-                  <el-dropdown-item  command="pre" v-if="showExportPre">售前项目数据导出</el-dropdown-item>
-                </div>
-              </el-dropdown-menu>
-            </el-dropdown>
-          </div>
-          <!-- 项目统计END -->
-
-          <!-- 部门统计 -->
-          <label class="label-title" v-if="tabPositionPage == 'department_leader'">
-            部门选择
-          </label>
-          <el-select v-model="departmentVal" @change="setDepartmentProjectKey(departmentVal)" size="mini" v-if="tabPositionPage == 'department_leader'" filterable placeholder="请选择部门">
-            <el-option
-              v-for="item in projects"
-              :key="item.id"
-              :label="item.name"
-              :value="item.id">
-            </el-option>
-          </el-select>
-
-          <div v-if="tabPositionPage == 'department_leader'">
-            <el-button  class="button-normal complete-btn" size="mini" icon="el-icon-download" plain @click="dropdownDropClick">
-              <span style="font-family:monospace;">导出</span>
-              <!-- <i class="el-icon-arrow-down el-icon--right"></i> -->
-            </el-button>
-            <el-dropdown class="drop-btn" trigger="click" ref="dropdownDrop" @command="(val) => downData(val)">
-              <span class="el-dropdown-link">
-                <i class="el-icon-arrow-down el-icon--right"></i>
-              </span>
-              <el-dropdown-menu slot="dropdown"  class="btn-wrapper">
-                <div >
-                  <el-dropdown-item  command='department'>部门数据导出</el-dropdown-item>
-                </div>
-              </el-dropdown-menu>
-            </el-dropdown>
-          </div>
-          <!-- 部门统计END -->
-
-          <!-- BU统计 -->
-          <div v-if="tabPositionPage == 'rdvp'">
-            <el-button  class="button-normal complete-btn" size="mini" icon="el-icon-download" plain @click="dropdownDropClick">
-              <span style="font-family:monospace;">导出</span>
-              <!-- <i class="el-icon-arrow-down el-icon--right"></i> -->
-            </el-button>
-            <el-dropdown class="drop-btn" trigger="click" ref="dropdownDrop" @command="(val) => downData(val)">
-              <span class="el-dropdown-link">
-                <i class="el-icon-arrow-down el-icon--right"></i>
-              </span>
-              <el-dropdown-menu slot="dropdown"  class="btn-wrapper">
-                <div >
-                  <el-dropdown-item  command='all'>数据导出</el-dropdown-item>
-                </div>
-              </el-dropdown-menu>
-            </el-dropdown>
-          </div>
-          <!-- BU统计END -->
+          <span class="title">项目维度报表</span>
         </div>
       </div>
     </el-card>
+    
+    <div class="form-area" id="liangdao-dailyreport">
+      <hot-table :settings="hotSettings"></hot-table>
+    </div>
 
-    <el-tabs type="border-card" v-model="tabPositionPage" style="overflow: auto;">
-      <el-tab-pane name="projectlead" v-if="isProjectlead">
-        <span slot="label"><i class="el-icon-tickets"></i> 项目统计</span>
-        <projectVue :search="search" :activeProject="project" :projectKey="projectKey" @setProjects="getProjects" v-if="tabPositionPage == 'projectlead'"/>
-      </el-tab-pane>
-      <el-tab-pane name="department_leader" v-if="isDepartment_leader">
-        <span slot="label"><i class="el-icon-help"></i> 部门统计</span>
-        <department :search="search" :departmentVal="departmentVal" :activeProject="project" :projectKey="projectKey" :tabPosition="tabPosition" @setProjects="getProjects" v-if="tabPositionPage == 'department_leader'"/>
-      </el-tab-pane>
-      <el-tab-pane name="rdvp" v-if="rdvp">
-        <span slot="label"><i class="el-icon-tickets"></i> BU统计</span>
-        <RDCenterVue :search="search" :BUVal="BUVal" :activeProject="project" :projectKey="projectKey" @setProjects="getProjects" v-if="tabPositionPage == 'rdvp'"/>
-      </el-tab-pane>
-    </el-tabs>
-
-    <downDataVue :downDataProps="downDataProps" :BUVal="BUVal" :currentProjectKey="projectKey" :projects="projects" v-if="downDataProps.dialogVisible"/>
   </div>
 </template>
 
 <script>
-import downDataVue from '@/components/daily/downData.vue'
+import { HotTable } from '@handsontable/vue';
+import { registerAllModules } from 'handsontable/registry';
+import 'handsontable/dist/handsontable.full.css';
+// import downDataVue from '@/components/daily/downData.vue'
 
-import projectVue from '@/components/dailyStatisticsD3/project'
-import department from '@/components/dailyStatisticsD3/department';
-import RDCenterVue from '@/components/dailyStatisticsD3/RDCenter'
-import { func_users_bu, func_user_projects } from '@/api/dailyReport'
+// import projectVue from '@/components/dailyStatisticsD3/project'
+// import department from '@/components/dailyStatisticsD3/department';
+// import RDCenterVue from '@/components/dailyStatisticsD3/RDCenter'
+// import { func_users_bu, func_user_projects } from '@/api/dailyReport'
 
 import Cookies from 'js-cookie'
+
+
 export default {
   components:{
-    projectVue,
-    department,
-    RDCenterVue,
-    downDataVue,
+    HotTable
+    // projectVue,
+    // department,
+    // RDCenterVue,
+    // downDataVue,
   },
   data(){
     return{
@@ -185,183 +67,26 @@ export default {
           }
         }]
       },
-      value2: [],
-      search:{
-        stat_type:'projectlead',
-        start_date:null,
-        end_date:null
-      },
-      projects:[],
-      project:'',
-      projectKey:'',
-      tabPositionPage:'projectlead',
-      isProjectlead:false,
-      isDepartment_leader:false,
-      rdvp:false,
-      clickIdx:1,
-      downDataProps:{
-        dialogVisible: false
-      },
-      projectOptions:{
-        level:1
-      },
-      activeProject:'',
-      departmentVal: '',
-      BUArray: [],
-      BUVal: '',
-      showExportPre: false, //是否展示导出售前项目按钮
-    }
-  },
-  watch:{
-    async tabPositionPage(newV){
-      if(newV == 'projectlead') {
-        await this.getProjects()
-      } else if (newV == 'rdvp') {
-        this.projectKey = ''
+      hotSettings: {
+        data: [
+          ['', 'Ford', 'Volvo', 'Toyota', 'Honda'],
+          ['2016', 10, 11, 12, 13],
+          ['2017', 20, 11, 14, 13],
+          ['2018', 30, 15, 12, 13]
+        ],
+        colHeaders: true,
+        height: 'auto',
+        autoWrapRow: true,
+        autoWrapCol: true,
+        licenseKey: 'non-commercial-and-evaluation'
       }
-      this.search.stat_type = newV
     }
   },
-  computed: {
-  },
-  created(){
-    this.getProjects()
-    this.defaultDate(30)
-    this.getUserRoles()
+  mounted() {
+    registerAllModules()
   },
   methods:{
-    getUserRoles() {
-      const params = {
-        'filter[account]': Cookies.get("account")
-      }
-      this.$api['findAll']('users',params).then(res=>{
-        const userData = res.data[0]
-        const roles = userData ? userData.roles : []
-        if (roles.includes('rdvp')) {
-          // vp ---> 项目统计+部门统计+BU统计
-          this.isProjectlead = true
-          this.isDepartment_leader = true
-          this.tabPositionPage = 'department_leader'
-          this.rdvp = true
-          this.getBUData()
-        } else if (roles.includes('depmanager')) {
-          // 部门负责人 ---> 项目统计+部门统计
-          this.isProjectlead = true
-          this.isDepartment_leader = true
-          this.tabPositionPage = 'department_leader'
-        } else if (roles.includes('presalemanager') || roles.includes('manager')) {
-          // 售前项目经理、项目经理 ---> 项目统计
-          this.isProjectlead = true
-        }
-      })
-    },
-    getBUData() {
-      func_users_bu().then(res=>{
-        this.BUVal = res.data ? res.data.structureid : ''
-      })
-    },
-    dropdownDropClick() {
-      //开启菜单
-      this.$refs.dropdownDrop.show();
-    },
-    setprojectKey(val){
-      this.projects.forEach(item => {
-        if(item.name == this.project){
-          this.projectKey = item.projectkey;
-        }
-      });
-      // 将当前筛选的项目字段传递到导出数据时间范围页面，用户不需要重新选择项目
-      this.downDataProps.project = this.projectKey
-    },
-    setDepartmentProjectKey(val) {
-      this.projectKey = val
-      this.downDataProps.project = this.projectKey
-    },
-    downData(type){
-      this.downDataProps.dialogVisible = true;
-      this.downDataProps.type = type
-    },
-    getChangeValue(val){
-      this.search.start_date = [val[0]]
-      this.search.end_date = [val[1]]
-    },
-    getProjects(e){
-      func_user_projects({
-          'dailytype':  'dailyStatistics'
-      }).then(res=>{
-        if(this.tabPositionPage == 'projectlead'){
-          // 项目
-          this.projects = res.data.projects
-          this.projects.forEach(it => it.projectkey = it.shortname) //兼容原来的projectkey字段
-          const showProjects = this.projects.filter(item => item.level === 1 && item.name!=='研发中心数据管理事务项目')
-          if (showProjects.length > 0) {
-            this.projectKey = showProjects[0].projectkey
-            this.project = showProjects[0].name
-            this.setprojectKey(this.project)
-          } else {
-            this.projectKey = ''
-            this.project = ''
-            this.downDataProps.project = ''
-          }
-          this.showExportPre = Boolean(this.projects.find(it => it.shortname === '售前项目'))
-        }else{
-          // 部门
-          this.projects = res.data.departments.filter(it => it.level === 2)
-          this.project = this.projects[0]['id']
-          this.projectKey = this.project
-          this.departmentVal = this.project
-          this.setDepartmentProjectKey(this.project)
-        }
-      })
-    },
-    defaultDate(day){
-      if(this.clickIdx == 1){
-        const end = new Date();
-        const start = new Date();
-        // start.setTime(start.getTime() - 3600 * 1000 * 24 * day); //30天前
-
-        // 获取当前日期
-        var currentDate = new Date();
-        // 将日期设置为上个月
-        // currentDate.setMonth(currentDate.getMonth() - 1);
-        // 将日期设置为1号
-        currentDate.setDate(1);
-        start.setTime(currentDate) // 修改为上月1号开始
-
-
-        this.value2 = [this.dateFormat('YYYY-mm-dd',start),this.dateFormat('YYYY-mm-dd',end)]
-        this.search = {
-          stat_type:this.tabPositionPage,
-          start_date:this.value2[0],
-          end_date:this.value2[1]
-        }
-        this.clickIdx = 0
-      }else{
-        this.clickIdx++
-      }
-    },
-    dateFormat(fmt, date) {
-      let ret="";
-      date = new Date(date);
-      const opt = {
-        'Y+': date.getFullYear().toString(),
-        'm+': (date.getMonth() + 1).toString(),
-        'd+': date.getDate().toString(),
-        'H+': date.getHours().toString(),
-        'M+': date.getMinutes().toString(),
-        'S+': date.getSeconds().toString()
-      }
-      for (let k in opt) {
-        ret = new RegExp('(' + k + ')').exec(fmt)
-        if (ret) {
-          fmt = fmt.replace(
-            ret[1],
-            ret[1].length == 1 ? opt[k] : opt[k].padStart(ret[1].length, '0')
-          )
-        }
-      }
-      return fmt
-    },
+    
   }
 }
 </script>
@@ -377,6 +102,12 @@ export default {
   height: calc(100vh - 85px);
   font-size: 14px;
   background-color: #fff;
+  display: flex;
+  flex-direction: column;
+
+  #liangdao-dailyreport {
+    flex-grow: 1
+  }
 
   .el-card__body {
     padding: 6px;
@@ -511,41 +242,7 @@ export default {
   }
 
   .form-area {
-    display: flex;
 
-    .label-title {
-      margin:0px 6px;
-      line-height: 31px;
-      font-weight: normal;
-      color: #8D91A5;
-      font-size: 14px;
-    }
-
-    .el-button--primary {
-      color: #fff;
-      border-radius: 4px;
-      background-color: #FF7900;
-      border-color: #FF7900;
-    }
-
-    .button-normal:hover, .button-normal:active, .button-normal:focus {
-      color: #FF7900;
-      border-radius: 4px;
-      border-color: #FF7900;
-    }
-
-    .complete-btn {
-      width: 100px;
-      padding: 7px 30px 7px 15px;
-      // margin-right: -14px;
-      margin-left: 10px;
-    }
-
-    .drop-btn {
-      position: relative;
-      left: -30px;
-      top: 1px;
-    }
   }
 }
 </style>
