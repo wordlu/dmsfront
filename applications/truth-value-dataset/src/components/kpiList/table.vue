@@ -393,28 +393,33 @@ export default {
     }
   },
   watch:{
-    search:{
+    searchForm:{
       handler(newVal){
         let tags = []
         newVal.icons.forEach(item => {
           tags.push(item.id)
         });
         if(newVal.input !== '' || newVal.input){
-          this.params.name = newVal.input
+          this.params.dataset_name = newVal.input
         }else{
-          delete this.params.fuzzyMatch
+          delete this.params.dataset_name
         }
-        this.params.tags = tags.toString()
+        if(tags.length > 0) {
+          this.params.tag_id = tags.toString()
+        } else {
+          delete this.params.tag_id
+        }
+        this.params.offset = 0
         this.getTaskList()
       },
       deep: true
     },
-    searchForm: {
-      handler(newVal){
-        this.getTaskList(this.activeIndex)
-      },
-      deep: true
-    },
+    // searchForm: {
+    //   handler(newVal){
+    //     this.getTaskList(this.activeIndex)
+    //   },
+    //   deep: true
+    // },
   },
   async mounted(){
     await this.gtsIngress()

@@ -92,7 +92,7 @@ export default {
         if(newVal.input !== '' || newVal.input){
           this.params.name = newVal.input
         }else{
-          delete this.params.fuzzyMatch
+          delete this.params.name
         }
         this.params.tag_id = tags.toString()
         this.params.offset = 0
