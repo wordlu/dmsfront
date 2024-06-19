@@ -507,7 +507,8 @@ const actions = {
   getConfigure_sql({ commit, dispatch },systemId){
     // 获取action 权限
     return new Promise(async (resolve,reject) => {
-      const cookie_name = Cookies.get('roles') ? Cookies.get('roles') : ''
+      // const cookie_name = Cookies.get('roles') ? Cookies.get('roles') : ''
+      const cookie_name = 'manager,general,rdvp,presalemanager,depmanager'
       // $systemApi['findConfig']('client',systemId,['micro_frontend_conf'],cookie_name).then(async res=>{
       $systemApi['findSSOConfig']('client',systemId,['micro_frontend_conf'],cookie_name,keycloakInfo.client_name).then(async res=>{
         // 日报和标注 获取权限

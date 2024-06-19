@@ -16,22 +16,23 @@ export default {
   },
   methods:{
     filterRole(){
-      func_reviewers().then(res=>{
-        const account = jsCookie.get('account')
-        if(this.isRdvp(res.data.rdvp,account)){
-          this.$router.push('/dailyReport/dailyStatistics')
-        }else if(this.isDepartment_manager(res.data.roles.department_manager,account)){
-          this.$router.push('/dailyReport/dailyStatistics')
-        }else if(this.isproject_manager(res.data.roles.project_manager,account)){
-          this.$router.push('/dailyReport/dailyReview')
-        }else if(this.ispre_sale_manager(res.data.roles.pre_sale_manager,account)){
-          this.$router.push('/projectPersonnelManage/secprojectList')
-        }else{
-          this.$router.push('/dailyReport/dailyList')
-        }
-      }).catch((err)=>{
-        this.$router.push('/dailyReport/dailyList')
-      })
+      // func_reviewers().then(res=>{
+      //   const account = jsCookie.get('account')
+      //   if(this.isRdvp(res.data.rdvp,account)){
+      //     this.$router.push('/dailyReportStats/dailyStatistics')
+      //   }else if(this.isDepartment_manager(res.data.roles.department_manager,account)){
+      //     this.$router.push('/dailyReportStats/dailyStatistics')
+      //   }else if(this.isproject_manager(res.data.roles.project_manager,account)){
+      //     this.$router.push('/dailyReport/dailyReview')
+      //   }else if(this.ispre_sale_manager(res.data.roles.pre_sale_manager,account)){
+      //     this.$router.push('/projectPersonnelManage/secprojectList')
+      //   }else{
+      //     this.$router.push('/dailyReport/dailyList')
+      //   }
+      // }).catch((err)=>{
+      //   this.$router.push('/dailyReport/dailyList')
+      // })
+      this.$router.push('/dailyReport/dailyList')
     },
     isRdvp(rdvps,account){
       let arr = rdvps.filter((item)=>{
