@@ -104,7 +104,7 @@ export default {
       this.navMenutype = "Dropdown";
     }
     this.activeRouter = this.$route.path;
-    // this.account = JSON.parse(Cookies.get("user")).name;
+    this.account = Cookies.get("account")
   },
   methods: {
     clickMenu (url) {
