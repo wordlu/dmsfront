@@ -286,6 +286,7 @@ export default {
       createKpi:{},
       createKpiVisible: false,
       execParams: [],
+      resetExecParams: [],
       showTags:false,
       filterTagsVueIP: '',
       ingress: [],
@@ -311,6 +312,16 @@ export default {
         operator: [],
       },
       ruleForm: {
+        gtdatasetValue: '',
+        dutdatasetValue: '',
+        datasetValue: '',
+        connector: 'label-data-connector',
+        tag_id: '',
+        tagsTrip:[],
+        prefix: '',
+        description:'',
+      },
+      resetRuleForm: {
         gtdatasetValue: '',
         dutdatasetValue: '',
         datasetValue: '',
@@ -440,6 +451,10 @@ export default {
     handlekpiClose() {
       this.createKpiVisible = false
     },
+    resetDialog() {
+      this.execParams = this.resetExecParams
+      this.ruleForm = this.resetRuleForm
+    },
     handleClose(done) {
       this.$confirm(this.$t(`common['确认关闭']`)+'？',this.$t(`common['系统提示']`), {
             confirmButtonText: this.$t(`common['确定']`),
@@ -447,6 +462,7 @@ export default {
             type: 'warning'
         })
         .then(_ => {
+          this.resetDialog()
           this.showDetail = false
           this.dialogVisible = false
         })
@@ -465,6 +481,7 @@ export default {
       const flowId = this.getFlowId()
       fetchFlowExecute(this.filterTagsVueIP, { flow: flowId, get_parameters: 1 }).then(res=> {
         this.execParams = res.data
+        this.resetExecParams = res.data
       })
     },
     getIp() {
@@ -551,6 +568,7 @@ export default {
       console.log(postData)
       updateFlowExecute(this.filterTagsVueIP, postData).then(res => {
         this.dialogVisible = false
+        this.resetDialog()
         this.getTaskList()
         this.$message({
           message: `创建任务成功`,
