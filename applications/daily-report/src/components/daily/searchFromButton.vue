@@ -80,40 +80,33 @@ export default {
           value:"全部",
           label:"全部"
         },
-        // {
-        //   value:"未审核",
-        //   label:"未审核"
-        // },
-        // {
-        //   value:"审核中",
-        //   label:"审核中"
-        // },
         {
-          value:["未审核",'审核中'],
-          label:"待审核"
+          value:"待提交",
+          label:"待提交"
+        },
+        {
+          value:"审核中",
+          label:"审核中"
         },
         {
           value:"审核通过",
           label:"审核通过"
         },
-        {
-          value:"审核不通过",
-          label:"审核不通过"
-        }
       ],
       searchs:{
         date:[],
-        department:"",
+        // department:"",
         status:"",
-        account:"",
+        // account:"",
         projects:""
       },
       projects2pre:'',
       searchs_bak:{
-        date:[],
-        department:"",
+       date:[],
+        // department:"",
         status:"",
-        account:""
+        // account:"",
+        projects:""
       },
       departments:[],
       accounts:[],
@@ -123,9 +116,6 @@ export default {
     }
   },
   computed: {
-    // func_reviewers_info() {
-    //   return this.$store.getters.func_reviewers_info
-    // }
   },
   watch:{
     func_reviewers_info: {
@@ -140,44 +130,20 @@ export default {
   },
   mounted() {
     this.accountValue = this.getCookieValue('account');
-
-    // console.log('Account Value:', this.accountValue);
-
     this.$nextTick(()=>{
       this.searchs.status = this.auditStatus[0].value
       if(this.listType.name == 'dailyReview'){
-        this.searchs.account = '全部'
+        // this.searchs.account = '全部'
       }else{
-        this.searchs.account = Cookies.get("account")
+        // this.searchs.account = Cookies.get("account")
         this.accounts.push(this.searchs.account)
       }
-
-      // this.getDepartments()
-      // let isSec =  this.isSecDepartments()
       if(this.func_reviewers_info){
-        // 取消 默认选中部门
-        // if(this.listType.name == 'dailyReview'){
-        //   if(!isSec){
-        //     //
-        //     if(this.func_reviewers_info.user_department.department == "rdvp"){
-        //       this.members = JSON.parse(JSON.stringify(this.func_reviewers_info.departments[this.departments[0]].members))
-        //     }else{
-        //       this.members = JSON.parse(JSON.stringify(this.func_reviewers_info.departments[this.func_reviewers_info.user_department.department].members))
-        //     }
-
-        //   }
-        //   this.members.unshift('全部')
-        // }else{
-        //   this.members = [Cookies.get("account")]
-        // }
-
         this.projects = JSON.parse(JSON.stringify(this.func_reviewers_info.projects));
         this.projects2 = this.projects.filter(item => item.level == 2);
 
         this.projects = this.projects.filter(item => item.level == 1);
         console.log(this.projects,'this.projects');
-        // 过滤
-
       }
       this.projects.unshift({projectkey: "全部",projectlead: ""})
       this.searchs.projects = "全部"
@@ -207,10 +173,6 @@ export default {
 
       }
     },
-    // changeDepartments(){
-    //   this.members = JSON.parse(JSON.stringify(this.func_reviewers_info.departments[this.searchs.department].members))
-    //   this.members.unshift('全部')
-    // },
     func_report_bulk_review(){
       this.$emit('func_report_bulk_review');
     },

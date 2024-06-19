@@ -45,7 +45,7 @@
             <i class="el-icon-error" v-else-if="scope.row.flowData.status == '待提交'" style="color:#F56C6C">
               {{ scope.row.flowData.status  }}
             </i>
-            <i class="el-icon-info" v-else style="color:#FF7900">
+            <i class="el-icon-edit-outline" v-else style="color:#FF7900">
               {{ scope.row.flowData.status  }}
             </i>
           </el-link>
@@ -598,11 +598,6 @@ export default {
       this.getList(this.searchInfo)
     },
     async getList(searchInfo){
-      // 日报列表页面 不过滤
-      if(this.listType.name == 'dailyList'){
-          this.aboutMe = false
-      }
-
       let self = this
       self.loading = true
       let options={
@@ -611,11 +606,11 @@ export default {
         "sort":"-datadate",
         "filter[cat]": "日报审核",
         "filter[name]":"flow-report-review",
-        // "filter[datawrap.data.projects]":"DS"
-        // "include":"tasks"
       }
       if(this.listType.name == 'dailyReview'){
         options.reviewers = Cookies.get('account')
+      }else if(this.listType.name == 'dailyList'){
+        options['submitter'] = Cookies.get('account')
       }
 
       for(let key in searchInfo){
@@ -653,10 +648,6 @@ export default {
             }
           }else if(key == 'projects'){
             options['datawrap.data.projects'] = {
-              batch:searchInfo[key]
-            }
-          }else if(key == 'account'){
-            options['submitter'] = {
               batch:searchInfo[key]
             }
           }else{
@@ -720,7 +711,6 @@ export default {
       //   const arr = self.fn(list)
       //   const accounts = Array.from(new Set(arr.map(it => it.reviewer))).filter(it => it).toString()
       //   await this.getUserNames(accounts)
-      //   debugger
       //   self.tableData = arr
       //   self.fiftertableData = arr
       //   console.log(this.fiftertableData,'fiftertableData');
@@ -730,7 +720,6 @@ export default {
     // fn(source, top){
     //   let res = []
     //   source.forEach(el=>{
-    //     debugger
     //       if (!el.children) {
     //         const val = el
     //         val.date = top.date

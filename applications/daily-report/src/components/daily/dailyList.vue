@@ -256,8 +256,9 @@
 
       <span slot="footer" class="dialog-footer">
         <el-button size="mini" @click="dialogVisible = false">取 消</el-button>
-        <el-button size="mini" type="primary" v-if="(this.rowReviewRow.status == '已审核' || this.rowReviewRow.status == '审核不通过' || this.rowReviewRow.status == '审核中' || this.rowReviewRow.status == '审核通过')" @click="reSubmitReview">确定</el-button>
-        <el-button size="mini" type="primary" v-else @click="submitReview" >确定</el-button>
+        <!-- <el-button size="mini" type="primary" v-if="(this.rowReviewRow.status == '已审核' || this.rowReviewRow.status == '审核不通过' || this.rowReviewRow.status == '审核中' || this.rowReviewRow.status == '审核通过')" @click="reSubmitReview">确定</el-button>
+        <el-button size="mini" type="primary" v-else @click="submitReview" >确定</el-button> -->
+        <el-button size="mini" type="primary" @click="submitReview" >确定</el-button>
       </span>
 
     </el-dialog>
@@ -406,40 +407,6 @@ export default {
           this.getList(this.searchInfo)
           this.dialogVisible = false;
         })
-        // // 审核
-        //   let index = null;
-        //   for(let i=0;i<row.reviewers.length;i++){
-        //     if(row.reviewers[i] == Cookies.get('account')){
-        //       index = i;
-        //     }
-        //   }
-        //   if(index !== null){
-        //     row.reviewstatus[index] = -1;
-        //     this.$api['updateItem']('reports',row.id,{
-        //       account:row.account,
-        //       date:row.date,
-        //       status:"审核不通过",
-        //       reviewers:row.reviewers,
-        //       reviewstatus:row.reviewstatus,
-        //       department:row.department,
-        //       normaltime:row.normaltime,
-        //       overtime:row.overtime,
-        //       projects:row.projects,
-        //       rejectreason:this.rejectReason
-        //     }).then(res=>{
-        //       this.$message({
-        //         message: '审核完成',
-        //         type: 'success'
-        //       });
-        //       this.getList(this.searchInfo)
-        //       this.dialogVisible = false;
-        //     })
-        //   }else{
-        //     this.$message({
-        //       message: '您没有审核权限',
-        //       type: 'warning'
-        //     });
-        //   }
 
       }else{
         const params = {
@@ -455,153 +422,85 @@ export default {
           this.getList(this.searchInfo)
           this.dialogVisible = false;
         })
-        // 通过
-        // let index = null;
-        // for(let i=0;i<row.reviewers.length;i++){
-        //   if(row.reviewers[i] == Cookies.get('account')){
-        //     index = i;
-        //   }
-        // }
-        // if(index !== null){
-        //   let status;
-        //   row.reviewstatus[index] = 1;
-        //   let idx = row.reviewstatus.filter((item)=>{
-        //     return item == 0
-        //   })
-        //   let noPass = row.reviewstatus.filter((item)=>{
-        //     return item == -1
-        //   })
-        //   if(noPass.length > 0){
-        //     status = "审核不通过"
-        //   }else{
-        //     if(idx.length > 0 ){
-        //       status = "审核中"
-        //     }else{
-        //       status = "审核通过"
-        //     }
-        //   }
-        //   this.$api['updateItem']('reports',row.id,{
-        //     account:row.account,
-        //     date:row.date,
-        //     status:status,
-        //     reviewers:row.reviewers,
-        //     reviewstatus:row.reviewstatus,
-        //     department:row.department,
-        //     normaltime:row.normaltime,
-        //     overtime:row.overtime,
-        //     projects:row.projects
-        //   }).then(res=>{
-        //     this.getList(this.searchInfo)
-        //     this.dialogVisible = false;
-        //   })
-        // }else{
-        //   this.$message({
-        //     message: '您没有审核权限',
-        //     type: 'warning'
-        //   });
-        // }
-
       }
-
-
-      // 在这里处理审核提交逻辑，包括 reviewStatus、rejectReason 和 auditOpinion 的值
-      console.log('审核状态：', this.reviewStatus);
-      console.log('不通过原因：', this.rejectReason);
-
-
-      // 提交审核数据后，关闭对话框
       this.dialogVisible = false;
     },
-    reSubmitReview(){
-      let row = this.rowReviewRow
-      if(this.reviewStatus === '不通过'){
-        row.reviewstatus[index] = -1;
+    // reSubmitReview(){
+    //   let row = this.rowReviewRow
+    //   if(this.reviewStatus === '不通过'){
+    //     row.reviewstatus[index] = -1;
 
-        this.$api['updateItem']('reports',row.id,{
-            account:row.account,
-            date:row.date,
-            status:"审核不通过",
-            reviewers:row.reviewers,
-            reviewstatus:row.reviewstatus,
-            department:row.department,
-            normaltime:row.normaltime,
-            overtime:row.overtime,
-            projects:row.projects,
-            rejectreason:this.rejectReason
-          }).then(res=>{
-            this.getList(this.searchInfo)
-            this.dialogVisible = false;
-          })
-      }else{
-        debugger
-        const params = {
-          "flow": "LD77111d3e", 
-          "step": "LDe72073f1", 
-          "status": "审核通过"
-        }
-        func_approve_flow_review()
-          // row.reviewstatus[index] = 1;
-          // let status = ''
-          // let idx = row.reviewstatus.filter((item)=>{
-          //   return item == 0
-          // })
-          // let noPass = row.reviewstatus.filter((item)=>{
-          //   return item == -1
-          // })
+    //     this.$api['updateItem']('reports',row.id,{
+    //         account:row.account,
+    //         date:row.date,
+    //         status:"审核不通过",
+    //         reviewers:row.reviewers,
+    //         reviewstatus:row.reviewstatus,
+    //         department:row.department,
+    //         normaltime:row.normaltime,
+    //         overtime:row.overtime,
+    //         projects:row.projects,
+    //         rejectreason:this.rejectReason
+    //       }).then(res=>{
+    //         this.getList(this.searchInfo)
+    //         this.dialogVisible = false;
+    //       })
+    //   }else{
+    //     const params = {
+    //       "flow": "LD77111d3e", 
+    //       "step": "LDe72073f1", 
+    //       "status": "审核通过"
+    //     }
+    //     func_approve_flow_review()
+    //       // row.reviewstatus[index] = 1;
+    //       // let status = ''
+    //       // let idx = row.reviewstatus.filter((item)=>{
+    //       //   return item == 0
+    //       // })
+    //       // let noPass = row.reviewstatus.filter((item)=>{
+    //       //   return item == -1
+    //       // })
 
-          // if(noPass.length > 0){
-          //   status = "审核不通过"
-          // }else{
-          //   if(idx.length > 0){
-          //     status = "审核中"
-          //   }else{
-          //     status = "审核通过"
-          //   }
-          // }
+    //       // if(noPass.length > 0){
+    //       //   status = "审核不通过"
+    //       // }else{
+    //       //   if(idx.length > 0){
+    //       //     status = "审核中"
+    //       //   }else{
+    //       //     status = "审核通过"
+    //       //   }
+    //       // }
 
-          // this.$api['updateItem']('reports',row.id,{
-          //   account:row.account,
-          //   date:row.date,
-          //   status:status,
-          //   reviewers:row.reviewers,
-          //   reviewstatus:row.reviewstatus,
-          //   department:row.department,
-          //   normaltime:row.normaltime,
-          //   overtime:row.overtime,
-          //   projects:row.projects
-          // }).then(res=>{
-          //   this.$message({
-          //       message: '审核完成',
-          //       type: 'success'
-          //     });
-          //   this.getList(this.searchInfo)
-          //   this.dialogVisible = false;
-          // })
-        // }else{
-        //   this.$message({
-        //     message: '您没有审核权限',
-        //     type: 'warning'
-        //   });
-        // }
+    //       // this.$api['updateItem']('reports',row.id,{
+    //       //   account:row.account,
+    //       //   date:row.date,
+    //       //   status:status,
+    //       //   reviewers:row.reviewers,
+    //       //   reviewstatus:row.reviewstatus,
+    //       //   department:row.department,
+    //       //   normaltime:row.normaltime,
+    //       //   overtime:row.overtime,
+    //       //   projects:row.projects
+    //       // }).then(res=>{
+    //       //   this.$message({
+    //       //       message: '审核完成',
+    //       //       type: 'success'
+    //       //     });
+    //       //   this.getList(this.searchInfo)
+    //       //   this.dialogVisible = false;
+    //       // })
+    //     // }else{
+    //     //   this.$message({
+    //     //     message: '您没有审核权限',
+    //     //     type: 'warning'
+    //     //   });
+    //     // }
 
-      }
-    },
+    //   }
+    // },
 
     async bulkReview(){
       //批量审核
-      // const params = {
-      //   "flow": row.flowData['_id'], 
-      //   "step": row.id, 
-      //   "status": "审核通过"
-      // }
-      // func_approve_flow_review(params).then(res => {
-      //   this.$message({
-      //     message: '审核完成',
-      //     type: 'success'
-      //   });
-      //   this.getList(this.searchInfo)
-      //   this.dialogVisible = false;
-      // })
       if(this.multipleSelection.length < 1) {
         this.$message({
           message: '请至少选择一条数据',
@@ -659,7 +558,6 @@ export default {
       console.log(list);
     },
     selectableFunc(row) {
-
       // 自定义行是否可选的逻辑
       // 返回 true 表示可选，返回 false 表示不可选
       // 例如：
@@ -960,7 +858,6 @@ export default {
       //   const acc_arr = arr.map(it => it.account)
       //   const accounts = Array.from(new Set([rev_arr,acc_arr].flat())).filter(it => it).toString()
       //   await this.getUserNames(accounts)
-      //   debugger
       //   self.tableData = arr
       //   self.fiftertableData = arr
       //   console.log(this.fiftertableData,'fiftertableData');

@@ -13,21 +13,8 @@
             </el-option>
           </el-select>
         </span>
-        <!-- 隐藏售前项目搜索 -->
-        <span class="from-item"  v-if="false&&searchs.projects =='售前项目'">
-          <b>售前项目</b>
-          <el-select v-model="projects2pre" filterable placeholder="请选择" size="mini" clearable  @change="projects2preChange">
-            <el-option
-              v-for="item in projects2"
-              :key="item.projectkey"
-              :label="item.name"
-              :value="item.projectkey"
-              >
-            </el-option>
-          </el-select>
-        </span>
         <span class="from-item" v-if="this.listType.name == 'dailyReview'">
-        <b>项目成员</b>
+          <b>项目成员</b>
           <el-select v-model="searchs.account" filterable placeholder="请选择" size="mini"  @change="changeAccount" :disabled="this.listType.name !== 'dailyReview'" >
             <el-option
               v-for="item in members"
@@ -48,39 +35,7 @@
             </el-option>
           </el-select>
         </span>
-        <!-- <span class="from-item">
-          <el-button @click="searchList" type="primary" size="mini" icon="el-icon-search">
-            搜索
-          </el-button>
-        </span>
-        <span class="from-item">
-          <el-button size="mini" @click="searchRefresh" icon="el-icon-refresh">搜索重置</el-button>
-        </span> -->
-        <!-- <el-button v-if="listType.name == 'dailyReview'" style="width: auto;" @click="func_report_bulk_review()" type="primary" size="mini" icon="el-icon-search">
-      批量审核通过
-      </el-button> -->
       </div>
-      <!-- <div>
-        <span class="from-item" v-if="listType.name == 'dailyList'">
-          <el-button type="primary" size="mini" icon="el-icon-edit" @click="openEditerDaily('write')" plain>填 写 日 报</el-button>
-          <el-button type="primary" size="mini" icon="el-icon-upload" @click="updateFile()" plain>日 报 导 入</el-button>
-          <el-button v-for="item in not_writeList.slice(0,1)" :key="item" type="danger" size="mini" icon="el-icon-edit-outline" @click="openEditerDaily('writeUp');setCookie('Fill_in_date', item, 7);" plain>
-            <span style="font-family:monospace;">  补填 {{item}}</span>
-          </el-button>
-          <el-dropdown v-if="not_writeList.length && not_writeList.length>1">
-            <span class="el-dropdown-link">
-              <i class="el-icon-arrow-down el-icon--right"></i>
-            </span>
-            <el-dropdown-menu slot="dropdown"  class="btn-wrapper">
-              <div >
-                <el-dropdown-item  v-for="item in not_writeList.slice(1,6)" :key="item" command="item">  <el-button type="danger" size="mini" icon="el-icon-edit-outline" @click="openEditerDaily('writeUp');setCookie('Fill_in_date', item, 7);" plain>
-                  <span  style="font-family:monospace;">  补填 {{item}}</span>
-                </el-button><br></el-dropdown-item>
-              </div>
-            </el-dropdown-menu>
-          </el-dropdown>
-        </span>
-      </div> -->
     </div>
     <uploadFileVue :uploadFileProps="uploadFileProps" @reList="reList" v-if="uploadFileProps.dialogVisible"/>
   </div>
@@ -89,7 +44,6 @@
 <script>
 import Cookies from 'js-cookie'
 import uploadFileVue from '@/components/projectManage/uploadFile2.vue'
-//
 import { func_user_projects } from '@/api/dailyReport'
 export default {
   components:{
@@ -142,40 +96,31 @@ export default {
           value:"全部",
           label:"全部"
         },
-        // {
-        //   value:"未审核",
-        //   label:"未审核"
-        // },
-        // {
-        //   value:"审核中",
-        //   label:"审核中"
-        // },
         {
-          value:["未审核",'审核中'],
-          label:"待审核"
+          value:"待提交",
+          label:"待提交"
+        },
+        {
+          value:"审核中",
+          label:"审核中"
         },
         {
           value:"审核通过",
           label:"审核通过"
         },
-        {
-          value:"审核不通过",
-          label:"审核不通过"
-        }
       ],
       searchs:{
         date:[],
-        // department:"",
         status:"",
-        account:"",
+        // account:"",
         projects:""
       },
       projects2pre:'',
       searchs_bak:{
         date:[],
-        department:"",
         status:"",
-        account:""
+        // account:"",
+        projects:""
       },
       departments:[],
       accounts:[],
@@ -217,11 +162,11 @@ export default {
     this.$nextTick(()=>{
 
       if(this.listType.name == 'dailyReview'){
-        this.searchs.account = '全部'
-        this.searchs.status = this.auditStatus[1].value
+        // this.searchs.account = '全部'
+        this.searchs.status = "审核中"
       }else{
         this.searchs.status = this.auditStatus[0].value
-        this.searchs.account = Cookies.get("account")
+        // this.searchs.account = Cookies.get("account")
         this.accounts.push(this.searchs.account)
       }
 
