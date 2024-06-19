@@ -60,12 +60,12 @@ export const constantRoutes = [
     name: 'dailyReport',
     meta: { title: 'dailyReport', icon: 'el-icon-s-help' },
     children: [
-      {
-        path: 'dailyStatistics',
-        name: 'dailyStatistics',
-        component: dailyStatistics,
-        meta: { title: 'dailyStatistics', icon: 'dailyStatistics' }
-      },
+      // {
+      //   path: 'dailyStatistics',
+      //   name: 'dailyStatistics',
+      //   component: dailyStatistics,
+      //   meta: { title: 'dailyStatistics', icon: 'dailyStatistics' }
+      // },
       {
         path: 'dailyList',
         name: 'dailyList',
@@ -104,9 +104,55 @@ export const constantRoutes = [
         name: 'secprojectList',
         component: secprojectList,
         meta: { title: 'secprojectList', icon: 'secprojectList' }
+      },
+      {
+        path: 'flowManage',
+        name: 'flowManage',
+        component: secprojectList,
+        meta: { title: 'secprojectList', icon: 'secprojectList' }
       }
     ]
-  }
+  },
+  {
+    path: '/dailyReportStats',
+    component: window.__POWERED_BY_QIANKUN__ ? mainApp : layout,
+    name: 'dailyReportStats',
+    meta: { title: 'dailyReportStats', icon: 'el-icon-s-help' },
+    children: [
+      {
+        path: 'dailyStatistics',
+        name: 'dailyStatistics',
+        component: dailyStatistics,
+        meta: { title: 'dailyStatistics', icon: 'dailyStatistics' }
+      },
+      {
+        path: 'dailyStatisticsDep',
+        name: 'dailyStatisticsDep',
+        component: dailyStatistics,
+        meta: { title: 'dailyStatistics', icon: 'dailyStatistics' }
+      }
+    ]
+  },
+  {
+    path: '/dailyReportMine',
+    component: window.__POWERED_BY_QIANKUN__ ? mainApp : layout,
+    name: 'dailyReportMine',
+    meta: { title: 'dailyReportMine', icon: 'el-icon-s-help' },
+    children: [
+      {
+        path: 'myreview',
+        name: 'myreview',
+        component: dailyReview,
+        meta: { title: 'dailyReportReview', icon: 'dailyReportReview' }
+      },
+      {
+        path: 'personal',
+        name: 'personal',
+        component: dailyList,
+        meta: { title: 'dailyReportList', icon: 'dailyReportList' }
+      },
+    ]
+  },
 ]
 
 /**
