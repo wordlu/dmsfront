@@ -1,5 +1,9 @@
 <template>
-  <div class="script_table" ref="chartAreaItem" >
+  <div class="script_table" 
+    ref="chartAreaItem"  
+    v-loading.fullscreen.lock="fullscreenLoading"
+    element-loading-text="创建任务中..."
+    element-loading-background="rgba(0, 0, 0, 0.3)">
     <div class="head">
       <div class="title">
         <i class="el-icon-s-order"></i>
@@ -273,6 +277,7 @@ export default {
   },
   data(){
     return{
+      fullscreenLoading: false,
       showDetail: false,
       statusMap: {
         'failed': '失败',
@@ -540,6 +545,7 @@ export default {
       this.dialogVisible = true
     },
     createTaskSubmit() {
+      this.fullscreenLoading = true
       this.$refs['ruleForm'].validate((valid) => {
         if (valid) {
           const input_node_datasets_array =  [
@@ -563,9 +569,9 @@ export default {
             input_node_datasets: input_node_datasets_array,
             description: this.ruleForm.description
           }
-          console.log(postData)
           updateFlowExecute(this.filterTagsVueIP, postData).then(res => {
             this.dialogVisible = false
+            this.fullscreenLoading = false
             this.resetDialog()
             this.getTaskList()
             this.$message({
@@ -574,6 +580,7 @@ export default {
             });
           }).catch(err => {
             console.log(err)
+            this.fullscreenLoading = false
             // this.$message({
             //   message: `创建任务失败`,
             //   type: 'error'
@@ -581,6 +588,7 @@ export default {
           })
         } else {
           console.log('error submit!!');
+          this.fullscreenLoading = false
           return false;
         }
       });
