@@ -29,7 +29,7 @@
           <div class="file-search">
             <el-input
               size="small"
-              :placeholder="$t(`common['文件搜索']`)"
+              placeholder="文件搜索"
               prefix-icon="el-icon-search"
               @change="searchFile"
               v-model="input2">

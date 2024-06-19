@@ -259,7 +259,7 @@ export default {
             "mcp_classify": formData.mcp_classify,
             "roi_area": roi_area_arr,
             "time_interval": [formData.timeInterval],
-            "execution_id": '66617cde69b4c3002fea0343'
+            "execution_id": this.sceneInfo.id
           }
           func_kpi_pdf_create(this.ip, params).then(res => {
             this.dagRunId = res.data.dag_run_id

@@ -122,13 +122,13 @@ export default {
       },
       rules: {
         name: [
-          { required: true, message: this.$t(`dataSet['请输入数据集名称']`), trigger: 'blur' }
+          { required: true, message: '请输入数据集名称', trigger: 'blur' }
         ],
         prefix: [
-          { required: true, message: this.$t(`dataSet['请选择数据位置']`), trigger: 'blur' },
+          { required: true, message: '请选择数据位置', trigger: 'blur' },
         ],
         tagsTrip:[
-          { type: 'array', required: true, message: this.$t(`dataSet['请选择一个标签']`) }
+          { type: 'array', required: true, message: '请选择一个标签'}
         ]
       },
       connectorconfigs:[],

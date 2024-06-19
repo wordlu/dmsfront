@@ -59,41 +59,62 @@
           </div>
         </template>
       </el-table-column>
-      <el-table-column label="待测数据集" width="120px" show-overflow-tooltip>
+      <el-table-column label="待测数据集" width="150px" show-overflow-tooltip>
         <template slot-scope="scope">
           {{scope.row.dut_dataset}}
         </template>
       </el-table-column>
-      <el-table-column label="真值数据集" width="120px" show-overflow-tooltip>
+      <el-table-column label="真值数据集" width="150px" show-overflow-tooltip>
         <template slot-scope="scope">
           {{scope.row.gt_dataset}}
         </template>
       </el-table-column>
-      <!-- <el-table-column  
-        label="原始tag" align="center" width="100px">
-        <template slot-scope="scope">
-          <tags v-if="iconsall.length > 0" :icons="filterTags(scope.row.dut_dataset_tags)" :hasClear="false"/>
-        </template>
-      </el-table-column> -->
-      <!-- 任务起始时间 -->
       <el-table-column 
-        label="任务起始时间" width="200" align="center">
+        label="任务起始时间" width="250" align="center">
         <template slot-scope="scope">
           <div style="display:flex; flex-direction:column; align-items: center;">
-            <div>{{ formatter(scope.row.start_time, "yyyy-MM-dd hh:mm:ss") }}</div>
+            <div>{{ formatter(scope.row.startdate, "yyyy-MM-dd hh:mm:ss") }}</div>
             <div> - </div>
-            <div>{{ formatter(scope.row.end_time,"yyyy-MM-dd hh:mm:ss") }}</div>
+            <div>{{ formatter(scope.row.enddate,"yyyy-MM-dd hh:mm:ss") }}</div>
           </div>
         </template>
       </el-table-column>
-      
-      <!-- gt_dataset_tags -->
-      <!-- <el-table-column  
-        label="真值tag" align="center" width="100px">
-        <template slot-scope="scope">
-          <tags v-if="iconsall.length > 0" :icons="filterTags(scope.row.gt_dataset_tags)" :hasClear="false"/>
+      <el-table-column
+        width="300"
+        prop="overview"
+        align="center"
+        label="overview">
+        <template v-slot:header='scope'>
+          <span>
+            overview
+            <el-tooltip
+              :aa="scope"
+              class="item"
+              effect="dark"
+              placement="top-start"
+            >
+            <i class="el-icon-question"> </i>
+          
+            <div style="width: 160px" slot="content">
+              大于60%为优, 50%-60%为中, 小于50%为低
+            </div>
+            </el-tooltip>
+          </span>
         </template>
-      </el-table-column> -->
+        <template slot-scope="scope">
+          <div v-if="scope.row.status === 'success'">
+            <div :style="{color: getoverviewstatus(scope.row.over_view, 'mAP')}">
+              mAP: {{getoverview(scope.row.over_view, "mAP")}}
+            </div>
+            <div :style="{color: getoverviewstatus(scope.row.over_view, 'mAP')}">
+              Nds: {{getoverview(scope.row.over_view, "Nds")}}
+            </div>
+          </div>
+          <div v-else>
+            --
+          </div>
+        </template>
+      </el-table-column>
       <el-table-column
         prop="description"
         show-overflow-tooltip
@@ -101,19 +122,6 @@
         label="描述">
         <template slot-scope="scope">
         {{scope.row.description}}
-        </template>
-      </el-table-column>
-      <el-table-column
-        prop="overview"
-        align="left"
-        label="overview">
-        <template slot-scope="scope">
-          <div :style="{color: getoverviewstatus(scope.row.over_view, 'mAP')}">
-            mAP: {{getoverview(scope.row.over_view, "mAP")}}
-          </div>
-          <div :style="{color: getoverviewstatus(scope.row.over_view, 'mAP')}">
-            Nds: {{getoverview(scope.row.over_view, "Nds")}}
-          </div>
         </template>
       </el-table-column>
       <el-table-column
