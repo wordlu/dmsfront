@@ -38,10 +38,10 @@
             </div>
           </div>
         </div>
-        <lang-select
+        <!-- <lang-select
           class="right-menu-item hover-effect"
           style="margin-left: 10px; margin-top: 9px"
-        />
+        /> -->
       </div>
     </div>
     <div id="main">

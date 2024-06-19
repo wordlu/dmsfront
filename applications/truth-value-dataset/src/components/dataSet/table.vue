@@ -74,7 +74,7 @@ export default {
       activeRow:{},
       params:{
         offset:0,
-        limit:2,
+        limit:10,
         sort:'-created',
       },
     }
