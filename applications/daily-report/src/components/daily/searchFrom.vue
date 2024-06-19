@@ -163,7 +163,7 @@ export default {
 
       if(this.listType.name == 'dailyReview'){
         // this.searchs.account = '全部'
-        this.searchs.status = "审核中"
+        this.searchs.status = "未审核"
       }else{
         this.searchs.status = this.auditStatus[0].value
         // this.searchs.account = Cookies.get("account")
