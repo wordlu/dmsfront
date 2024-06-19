@@ -159,7 +159,7 @@
       :before-close="handleClose">
       <span>
         <el-form :model="ruleForm" :rules="rules" ref="ruleForm" size="mini" label-width="100px" class="create-task-gt-dut">
-          <el-form-item label="DUT数据集" prop="DUTdataset">
+          <el-form-item label="DUT数据集" prop="dutdatasetValue">
             <div class="dataset-select">
               <el-radio-group v-model="datasetcat_dut" style="margin-bottom: 20px;" disabled>
                 <el-radio-button label="OBU">车端</el-radio-button>
@@ -175,7 +175,7 @@
               </el-select>
             </div>
           </el-form-item>
-          <el-form-item label="GT数据集" prop="GTdataset">
+          <el-form-item label="GT数据集" prop="gtdatasetValue">
             <div class="dataset-select">
               <el-radio-group v-model="datasetcat_gt" style="margin-bottom: 20px;" disabled>
                 <el-radio-button label="OBU">车端</el-radio-button>
@@ -298,10 +298,10 @@ export default {
       dialogVisible: false,
       count: 0,
       rules: {
-        DUTdataset: [
+        dutdatasetValue: [
           { required: true, message: '请选择DUT数据集', trigger: 'change' }
         ],
-        GTdataset: [
+        gtdatasetValue: [
           { required: true, message: '请选择GT数据集', trigger: 'change' }
         ],
       },
@@ -574,10 +574,10 @@ export default {
             });
           }).catch(err => {
             console.log(err)
-            this.$message({
-              message: `创建任务失败`,
-              type: 'error'
-            });
+            // this.$message({
+            //   message: `创建任务失败`,
+            //   type: 'error'
+            // });
           })
         } else {
           console.log('error submit!!');

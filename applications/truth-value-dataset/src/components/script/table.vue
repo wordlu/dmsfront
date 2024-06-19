@@ -438,10 +438,10 @@ export default {
             });
           }).catch(err => {
             console.log(err)
-            this.$message({
-              message: `创建任务失败`,
-              type: 'error'
-            });
+            // this.$message({
+            //   message: `创建任务失败`,
+            //   type: 'error'
+            // });
           })
         } else {
           console.log('error submit!!');
