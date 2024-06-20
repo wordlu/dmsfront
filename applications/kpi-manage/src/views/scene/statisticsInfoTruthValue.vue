@@ -39,7 +39,7 @@
           </template>
           <errorScenarioVue :runid="runid" ref="errorScenario"/>
         </el-tab-pane>
-        <el-tab-pane name="kpiScenario">
+        <!-- <el-tab-pane name="kpiScenario">
           <template #label>
             <span class="custom-tabs-label">
               <img src="/icon/default/kpi/帧数分布.svg" alt="" class="tab-icon">
@@ -47,8 +47,7 @@
             </span>
           </template>
           <visualizationVue :runid="runid" :sceneInfo="sceneInfo" ref="visualization"/>
-          <!-- <errorScenarioVue :runid="runid" ref="errorScenario"/> -->
-        </el-tab-pane>
+        </el-tab-pane> -->
         <!-- <el-tab-pane label="帧数分布图" name="frameDistribute">
           <template #label>
             <span class="custom-tabs-label">
@@ -88,10 +87,10 @@ import paramsContainerOverallVue from "@/components/statistics/paramsContainerOv
 import classifyVue from "@/components/statistics/classify.vue";
 import overview from "@/components/statistics/overview.vue";
 import errorIndicatorVue from "@/components/statistics/errorIndicator.vue";
-import errorScenarioVue from "@/components/statistics/errorScenario.vue";
+import errorScenarioVue from "@/components/statistics/errorScenarioTruthValue.vue";
 import frameDistributeVue from "@/components/statistics/frameDistribute.vue";
 import createKpiVue from "@/components/statistics/createKpi.vue";
-import visualizationVue from '@/components/statistics/visualization.vue'
+import visualizationVue from '@/components/statistics/visualizationTruthValue.vue'
 
 import { func_kpi_executions_truthvalue, func_kpi_detail_target_stat } from '@/api/scene'
 import jsCookie from 'js-cookie'
