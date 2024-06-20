@@ -188,6 +188,7 @@
                   <el-button @click="handleClickDropdown(scope.row)" type="text" size="small" icon="el-icon-more"></el-button>
                 </span>
                 <el-dropdown-menu slot="dropdown">
+                  <el-dropdown-item command="详情" @click="detailPage(scope.row)" size="small" :disabled="isProjectBtnEnabled('buttonporjectListEditProject')" icon="el-icon-more">详情</el-dropdown-item>
                   <el-dropdown-item command="编辑" @click="editObject(scope.row)" size="small" :disabled="isProjectBtnEnabled('buttonporjectListEditProject')" icon="el-icon-more">编辑</el-dropdown-item>
                   <!-- <el-dropdown-item command="删除" @click="deleteObject(scope.row)" size="small" :disabled="isProjectBtnEnabled('buttonporjectListDeleteProject')" icon="el-icon-more">删除</el-dropdown-item> -->
                   <!-- <el-dropdown-item command="添加人员" :disabled="scope.row.status =='结项'" @click="showPeopleSet(scope.row)" size="small" icon="el-icon-more">添加人员</el-dropdown-item> -->
@@ -394,7 +395,9 @@ export default {
       if (!row) return;
       if (command == '编辑'){
         this.editObject(row)
-      } 
+      } else if (command == '详情') {
+        this.detailPage(row)
+      }
       // else if (command == '删除'){
       //   this.deleteObject(row)
       // } else if (command == '添加人员'){
@@ -565,6 +568,11 @@ export default {
       this.editProjectProps.row = row;
       this.editProjectProps.type = 'edit';
       this.editProjectProps.dialogVisible = true;
+    },
+    detailPage(row) {
+      console.log('DEBUG redirect to detail page')
+      console.log(row)
+      this.$router.push(`/projectPersonnelManage/porjectDetails/${row.id}`)
     },
     showPeopleSet(row){
       this.editPersonProps.row = row;

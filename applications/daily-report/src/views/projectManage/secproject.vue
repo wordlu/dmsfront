@@ -131,6 +131,7 @@
                   <el-button @click="handleClickDropdown(scope.row)" type="text" size="small" icon="el-icon-more"></el-button>
                 </span>
                 <el-dropdown-menu slot="dropdown">
+                  <el-dropdown-item command="详情"  size="small" icon="el-icon-more">详情</el-dropdown-item>
                   <el-dropdown-item command="编辑"  size="small" v-if="scope.row.status !== '结项'&&scope.row.status !== '结项'" icon="el-icon-more">编辑</el-dropdown-item>
                   <!-- <el-dropdown-item command="删除"  size="small"  icon="el-icon-more">删除</el-dropdown-item> -->
                   <el-dropdown-item command="关联"  size="small" v-if="(scope.row.status !== '结项'&&scope.row.status !== '结项')&&!hassecprojectname(scope.row.shortname) && !scope.row.approvaldate" icon="el-icon-more">关联</el-dropdown-item>
@@ -292,10 +293,12 @@ export default {
       if (!row) return;
       if (command == '编辑'){
         this.editObject(row)
-      } else if (command == '删除'){
-        this.deleteObject(row)
+      // } else if (command == '删除'){
+        // this.deleteObject(row)
       } else if (command == '关联'){
         this.projectApproval(row)
+      } else if (command == '详情'){
+        this.detailPage(row)
       }
     },
     headerCellClassName({row, column, rowIndex, columnIndex}) {
@@ -417,6 +420,11 @@ export default {
       this.editProjectProps.row = row;
       this.editProjectProps.level = 2;
       this.editProjectProps.dialogVisible = true;
+    },
+    detailPage(row) {
+      console.log('DEBUG redirect to detail page')
+      console.log(row)
+      this.$router.push(`/projectPersonnelManage/secporjectDetails/${row.id}`)
     },
     // deleteObject(row){
     //   this.$confirm('此操作将永久删除该项目, 是否继续?', '提示', {

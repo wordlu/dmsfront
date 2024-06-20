@@ -154,6 +154,8 @@
   </template>
   
   <script>
+import Axios from 'axios';
+
   
   // todo
   export default {
@@ -291,12 +293,12 @@
       window.console.log(this.sources)
     },
     methods: {
-      handleClose(done) {
+      handleClose() {
         this.addProjectProps.dialogVisible = false;
         this.emit('reList')
       },
       submitForm(formName) {
-        this.$refs[formName].validate((valid) => {
+        this.$refs[formName].validate(async (valid) => {
           if (valid) {
             let options = {
               shortname: this.ruleForm.shortname,
@@ -307,20 +309,43 @@
               source: this.ruleForm.source,
               department: this.ruleForm.department,
               projecttype: this.ruleForm.projecttype,
-              manager: this.ruleForm.manager,
+              // manager: this.ruleForm.manager,
               status: this.ruleForm.status,
-              level:1,
+              level:2,
+              parent: null,
               approve:this.ruleForm.approve,
               projectlevel:this.ruleForm.projectlevel,
               remark:this.ruleForm.remark,
               worktype: this.ruleForm.worktype,
-              actualstartdate:this.ruleForm.actualstartdate,
-              actualenddate:this.ruleForm.actualenddate,
-              departmentid:this.ruleForm.departmentid||this.setdepartments(this.ruleForm.department)
+              // actualstartdate:this.ruleForm.actualstartdate,
+              // actualenddate:this.ruleForm.actualenddate,
+              // departmentid:this.ruleForm.departmentid||this.setdepartments(this.ruleForm.department)
             }
 
-            // TODO: @alfred, 与刘哲对 创建项目流程
+            const pta = (await this.$api['findAll']('departments', { 'filter[name]': options.department })).data
+            if (pta.length !== 1) throw Exception
+            options.departmentid = pta[0].id
 
+            console.log('DEBUG: alfredyang create pre-project flow debug') 
+            console.log(options)
+
+            const data = {
+              "cat": "create",
+              "name": "flow-create-presale-chance",
+              "flowdatawrap": {
+                "typename": "Project",
+                "data": options
+              },
+              "stepdatawrap": [],
+              "params": {
+                "departmentid": options.departmentid
+              },
+              "datadate": new Date().toISOString().substring(0,10) // 前十位 
+            }
+
+            const res = await func_approve_flow(data)
+            console.log(res)
+            this.handleClose()
           } else {
             console.log('error submit!!');
             return false;
