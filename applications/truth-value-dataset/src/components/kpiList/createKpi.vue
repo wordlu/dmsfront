@@ -252,6 +252,10 @@ export default {
       this.$refs[formName].validate(valid => {
         if (valid) {
           const formData = this.ruleForm
+          if(formData.mcp_classify.length < 1 || formData.mcp_classify[0].length < 1 || (formData.mcp_classify[1] && formData.mcp_classify[1].length < 1)) {
+            this.$message.error('请选择MCP设置');
+            return;
+          }
           const roi_area_arr = this.ruleForm.roi_area.map(it => [0, it])
           const params = {
             "evaluated_version": formData.evaluated_version,
