@@ -125,24 +125,15 @@ export default {
       this.dataSetName = val;
     },
     toAppPage(application_id){
-      this.$api['findItem']('applications',application_id).then(res=>{
-        // this.$router.push(`${res.attributes.path}${jsCookie.get('projectId')}`)
-         //flow 传dataSetName值到场景库搜索
-        this.$router.push({
-          path:`${res.attributes.path}${jsCookie.get('projectId')}`,
-          query: {
-            dataSetName:this.dataSetName
-          }
-        });
-      })
+      const urlParams = new URLSearchParams(window.location.search);
+      const redirect = urlParams.get('redirect')
+      this.$router.push({
+        path:`/${redirect}`,
+      });
     },
     async getClickNode(info,node){
       if(node.type == 'outputCustom'){
-        if(this.activeDag.status == 'success'){
-          this.toAppPage(info.application)
-        }else if(this.activeDag.status == 'failed'){
-          
-        }
+        this.toAppPage()
         return;
       }
       await fetchFlowstatus({

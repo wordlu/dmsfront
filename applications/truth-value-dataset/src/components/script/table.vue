@@ -529,7 +529,7 @@ export default {
     handleCommand(command, row) {
       const flowId = this.getFlowId()
       if (command == '数据详情') {
-        this.$router.push(`/project/projectTruthValueFlowHistory/${flowId}?executionId=${row.id}&reqip=${this.filterTagsVueIP}`)
+        this.$router.push(`/project/projectTruthValueFlowHistory/${flowId}?executionId=${row.id}&reqip=${this.filterTagsVueIP}&redirect=truthValueDataset/task/${this.$route.params.id}`)
       }
     }
   },
