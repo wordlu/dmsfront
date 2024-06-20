@@ -670,7 +670,7 @@ export default {
     handleCommand(command, row) {
       const flowId = this.getFlowId()
       if(command == '数据详情'){
-        this.$router.push(`/project/projectTruthValueFlowHistory/${flowId}?reqip=${this.filterTagsVueIP}`)
+        this.$router.push(`/project/projectTruthValueFlowHistory/${flowId}?executionId=${row.id}&reqip=${this.filterTagsVueIP}`)
       } else if(command == '成果'){
         this.$router.push(`/project/kpiManageInfoTruthValue/${row.id}?reqip=${this.filterTagsVueIP}`)
       } else if(command == '创建报告'){

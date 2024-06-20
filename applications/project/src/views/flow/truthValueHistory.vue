@@ -86,7 +86,7 @@ import historyLog from '@/components/flow/historyLog.vue';
 import historyFlow from '@/components/flow/historyFlow.vue';
 import jsCookie from 'js-cookie';
 
-import { fetchFlowHistoryTruthValue, fetchFlowLog , fetchFlowstatus } from '@/api/flow';
+import { fetchFlowHistoryTruthValue, fetchFlowLog , fetchFlowstatus, func_kpi_executions } from '@/api/flow';
 
 export default {
   components: { historyList, algoDetail, historyLog , historyFlow },
@@ -137,7 +137,6 @@ export default {
       })
     },
     async getClickNode(info,node){
-      debugger
       if(node.type == 'outputCustom'){
         if(this.activeDag.status == 'success'){
           this.toAppPage(info.application)
@@ -172,31 +171,43 @@ export default {
       }
       const urlParams = new URLSearchParams(window.location.search);
       const reqip= urlParams.get('reqip');
-      fetchFlowHistoryTruthValue(reqip, { page: query, flow: this.flowId }).then(res=>{
-        const list = (res.data || []).map(i => i.attributes)
-        this.historyData = this.historyData.concat(list)
+      this.execution = urlParams.get('executionId');
+      func_kpi_executions({id:this.execution}).then(res=>{
+        let data = res.attributes
+        this.historyData.push(data)
         this.historyloading = false
-        if(this.historyData.length !== 0){
-          this.execution = this.historyData[0]['_id']
-          if(this.historyData.length < 10){
-            this.historyNomore = true
-          }
-          if (!res.data?.length) {
-            this.historyNomore = true
-          }
-          for(let i=0;i<this.historyData.length;i++){
-            if(this.historyData[i].status == 'running'){
-              this.runids.push(this.historyData[i].runid)
-            }
-          }
-          this.activeDag = this.historyData[0]
-          this.selectedId = this.activeDag._id
-          this.updateStatus()
-        }else{
-          this.historyNomore = true
-        }
+        this.runids.push(data.runid)
+        this.activeDag = data
+        this.selectedId = res.id
+        this.execution = res.id;
+        this.updateStatus()
         this.showFlow = true
       })
+      // fetchFlowHistoryTruthValue(reqip, { page: query, flow: this.flowId }).then(res=>{
+      //   const list = (res.data || []).map(i => i.attributes)
+      //   this.historyData = this.historyData.concat(list)
+      //   this.historyloading = false
+      //   if(this.historyData.length !== 0){
+      //     this.execution = this.historyData[0]['_id']
+      //     console.log(this.execution)
+      //     if(this.historyData.length < 10){
+      //       this.historyNomore = true
+      //     }
+      //     if (!res.data?.length) {
+      //       this.historyNomore = true
+      //     }
+      //     for(let i=0;i<this.historyData.length;i++){
+      //       if(this.historyData[i].status == 'running'){
+      //         this.runids.push(this.historyData[i].runid)
+      //       }
+      //     }
+      //     this.activeDag = this.historyData[0]
+      //     this.selectedId = this.activeDag._id
+      //     this.updateStatus()
+
+      //   }
+      //   this.showFlow = true
+      // })
     },
     getSelectedId(id,runid,item){
       this.activeDag = item

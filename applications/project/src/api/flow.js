@@ -1,5 +1,27 @@
 import request from '@/utils/request'
 
+//查询flow详情
+export function func_kpi_executions(data) {
+  const urlParams = new URLSearchParams(window.location.search);
+  const reqip= urlParams.get('reqip');
+  let url = `${reqip}/api/func_kpi_executions`
+  let matrix = Object.entries(data)
+  matrix.forEach((item,index)=>{
+    if(index == 0){
+      url+=`?${item[0]}=${item[1]}`
+    }else{
+      url+=`&${item[0]}=${item[1]}`
+    }
+  })
+  return request({
+    url: url,
+    method: 'get',
+    headers: {
+      'Content-Type':'application/vnd.api+json'
+    }
+  })
+}
+
 export function fetchProjectSceneStatistics(query) {
   return request({
     url: '/api/func_project_scene_statistics',
