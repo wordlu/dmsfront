@@ -13,6 +13,8 @@ import dailyReview from '@/views/daily/review'
 import dailyList from '@/views/daily/list'
 import dailyStatistics from '@/views/daily/statistics'
 import porjectList from '@/views/projectManage/list'
+import porjectDetails from '@/views/projectManage/details'
+import secporjectDetails from '@/views/projectManage/secdetails'
 import personneList from '@/views/projectManage/personne'
 import secprojectList from '@/views/projectManage/secproject'
 
@@ -94,6 +96,12 @@ export const constantRoutes = [
         meta: { title: 'porjectList', icon: 'porjectList' }
       },
       {
+        path: 'porjectDetails/:id',
+        name: 'porjectDetails',
+        component: porjectDetails,
+        meta: { title: 'porjectDetails', icon: 'porjectDetails' }
+      },
+      {
         path: 'personneList',
         name: 'personneList',
         component: personneList,
@@ -104,6 +112,12 @@ export const constantRoutes = [
         name: 'secprojectList',
         component: secprojectList,
         meta: { title: 'secprojectList', icon: 'secprojectList' }
+      },
+      {
+        path: 'secporjectDetails/:id',
+        name: 'secporjectDetails',
+        component: secporjectDetails,
+        meta: { title: 'secporjectDetails', icon: 'secporjectDetails' }
       },
       {
         path: 'flowManage',
