@@ -732,6 +732,41 @@ export default {
     }
   }
 
+  .status-tag {
+    width: 52px;
+    height: 20px;
+    border-radius: 4px;
+    padding-bottom: 2px;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .status-tag-success {
+    border: 1px solid #15B881;
+    color: #15B881;
+    background: #E3F6F0;
+  }
+
+  .status-tag-running {
+    border: 1px solid #FF7900;
+    color: #FF7900;
+    background: #fff2e7;
+  }
+
+  .status-tag-queued {
+    border: 1px solid #F6CE3E;
+    color: #F6CE3E;
+    background: #fdfbea;
+  }
+
+  .status-tag-failed {
+    border: 1px solid #EB4747;
+    color: #EB4747;
+    background: #fde9e9;
+  }
+
   // 搜索
   .search {
     width: 100%;
