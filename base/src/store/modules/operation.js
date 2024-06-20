@@ -414,11 +414,15 @@ const actions = {
       Cookies.remove('refresh_token',options)
       Cookies.remove('systemId',options)
       Cookies.remove('roles',options)
+      Cookies.remove('frontendArray',options)
+      Cookies.remove('account',options)
 
       Cookies.remove('Token')
       Cookies.remove('refresh_token')
       Cookies.remove('systemId')
       Cookies.remove('roles')
+      Cookies.remove('frontendArray')
+      Cookies.remove('account')
     resolve('logout')
     })
   },
@@ -705,18 +709,6 @@ const actions = {
             }
           )
         }
-        // 登录space项目，直接跳转详情页
-        else if (window.server.category === 'workspace') {
-          accessRoutes.push(
-            {
-              path: '/',
-              component: layout,
-              redirect: `/project/projectInfo/${window.server.client_name}`,
-              hidden:true,
-              name:'Dashboard'
-            }
-          )
-        }
         // 登录真值系统
         else if (window.server.client_name === 'yz-gt') {
           accessRoutes.push(
@@ -724,6 +716,18 @@ const actions = {
               path: '/',
               component: layout,
               redirect: `/truthValueDataset/dataSetList/ORIGIN`,
+              hidden:true,
+              name:'Dashboard'
+            }
+          )
+        }
+        // 登录space项目，直接跳转详情页
+        else if (window.server.category === 'workspace') {
+          accessRoutes.push(
+            {
+              path: '/',
+              component: layout,
+              redirect: `/project/projectInfo/${window.server.client_name}`,
               hidden:true,
               name:'Dashboard'
             }
@@ -753,11 +757,15 @@ const actions = {
         Cookies.remove('refresh_token',options)
         Cookies.remove('systemId',options)
         Cookies.remove('roles',options)
+        Cookies.remove('frontendArray',options)
+        Cookies.remove('account',options)
 
         Cookies.remove('Token')
         Cookies.remove('refresh_token')
         Cookies.remove('systemId')
         Cookies.remove('roles')
+        Cookies.remove('frontendArray')
+        Cookies.remove('account')
         // location.href = this.$keycloak.logout
       })
     })
