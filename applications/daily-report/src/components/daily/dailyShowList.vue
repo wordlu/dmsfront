@@ -149,6 +149,9 @@
                 <el-dropdown-item
                 :disabled="scope.row.flowData.status !== '待提交'"
                 command="编辑">编辑</el-dropdown-item>
+                <el-dropdown-item
+                :disabled="scope.row.flowData.status !== '审核中'"
+                command="撤回">撤回</el-dropdown-item>
             </el-dropdown-menu>
           </el-dropdown>
         </template>
@@ -159,7 +162,7 @@
 
 <script>
 import Cookies from 'js-cookie'
-import { func_report_bulk_review } from '@/api/dailyReport'
+import { func_report_bulk_review, func_approve_flow } from '@/api/dailyReport'
 
 export default {
   props:{
@@ -266,7 +269,7 @@ export default {
           return;
         }
         this.editer(row,'update')
-      } else if (command == '详情'){
+      } else if (command == '撤回'){
         this.handleClick(row)
       }
     },
@@ -584,7 +587,22 @@ export default {
       });
     },
     handleClick(row) {
-      this.$emit('openReViewDaily',row)
+      func_approve_flow({
+        "cat": "recall", 
+        "flow": row.id
+      }).then(res => {
+        this.$message({
+          message: '撤回日报成功',
+          type: 'success'
+        });
+        this.getList(this.searchInfo)
+      }).catch(err => {
+        const msg = err.errors[0].detail
+        this.$message({
+          message: msg,
+          type: 'error'
+        });
+      })
     },
     editer(row,type){
       this.$emit('openEditerDaily',true,type,row, this.projects1)

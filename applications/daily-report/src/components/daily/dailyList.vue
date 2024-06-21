@@ -594,49 +594,6 @@ export default {
       }
     },
     isEgo(row){
-      // let idx;
-      // let isNoPass = false
-      // let noPassName = []
-      // // 判断自己是否是审核人
-
-      // for(let i=0;i<row.reviewers.length;i++){
-      //   if(row.reviewers[i] == Cookies.get('account')){
-      //     idx = i
-      //   }
-      // }
-
-      // for(let i=0;i<row.reviewstatus.length;i++){
-      //   if(row.reviewstatus[i] == -1){
-      //     isNoPass=true;
-      //     noPassName.push(row.reviewers[i])
-      //   }
-      // }
-
-      // //如果是审核人
-      // if(idx !== null){
-      //   // 判断自己是否审核过 未审核 false  审核过 true
-      //   if(row.reviewstatus[idx] == 0){
-      //     return {
-      //       isReviewers:true,
-      //       review:false,
-      //       isNoPass:isNoPass,
-      //       noPassName:noPassName
-      //     }
-      //   }else{
-      //     return {
-      //       isReviewers:true,
-      //       review:true,
-      //       isNoPass:isNoPass,
-      //       noPassName:noPassName
-      //     }
-      //   }
-      // }else{
-      //   //不是审核人
-      //   return {
-      //     isReviewers:false,
-      //     review:false
-      //   }
-      // }
       return {
         isReviewers:false,
         review:false
