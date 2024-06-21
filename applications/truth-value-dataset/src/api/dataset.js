@@ -1,7 +1,7 @@
 import request from '@/utils/request'
 
-export function func_file_tree(data) {
-  let url = 'http://geely-governance.geely.dms.10.86.14.200.nip.io/api/func_file_tree'
+export function func_file_tree(ip, data) {
+  let url = `${ip}/api/func_file_tree`
   let matrix = Object.entries(data)
   matrix.forEach((item,index)=>{
     if(index == 0){

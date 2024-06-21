@@ -110,12 +110,6 @@ export default {
     };
   },
   computed: {
-    // noMore () {
-    //   return this.count >= 1000
-    // },
-    // disabled () {
-    //   return this.listLoading || this.noMore
-    // }
   },
   created(){
     this.getfileInfo()
@@ -127,14 +121,10 @@ export default {
         this.searchFile()
       }
       
-      // setTimeout(() => {
-      //   this.count += 100
-
-      //   this.loading = false
-      // }, 2000)
     },
     getFileTree(options){
-      func_file_tree(options).then(res=>{
+      const ip = this.fileManagerProps.ingress
+      func_file_tree(ip, options).then(res=>{
         if(!res.data.next_token){
           this.noMore = true
         }else{
