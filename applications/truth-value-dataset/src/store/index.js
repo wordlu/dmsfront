@@ -16,11 +16,6 @@ export default new Vuex.Store({
   actions: {
     async getLangs({ commit }){
       return new Promise(async (resolve, reject) => {
-        // const messages = {
-        //   en: {},
-        //   zh: {},
-        //   jp: {}
-        // };
 
         await mergeLocale()
 
@@ -41,7 +36,13 @@ export default new Vuex.Store({
             }
             const apiEndpoints = fetchLangsData()
             const requests = apiEndpoints.map(endpoint => axios.get(endpoint));
-            await Promise.allSettled(requests);
+            const responses = await Promise.allSettled(requests);
+            responses.forEach((it, index) => {
+              if (it.status == "fulfilled") {
+                const key = apiEndpoints[index].match(/\/([a-z]{2})\.json$/)[1]
+                i18n.mergeLocaleMessage(key, it.value.data)
+              }
+            })
           } catch (error) {
             console.error('多语言文件加载错误：', error);
           }

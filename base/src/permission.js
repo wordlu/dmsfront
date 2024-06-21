@@ -47,7 +47,13 @@ router.beforeEach(async(to, from, next) => {
   const apiEndpoints = fetchLangsData()
   try {
     const requests = apiEndpoints.map(endpoint => axios.get(endpoint));
-    await Promise.allSettled(requests);
+    const responses = await Promise.allSettled(requests);
+    responses.forEach((it, index) => {
+      if (it.status == "fulfilled") {
+        const key = apiEndpoints[index].match(/\/([a-z]{2})\.json$/)[1]
+        i18n.mergeLocaleMessage(key, it.value.data)
+      }
+    })
   } catch (error) {
     console.error('多语言文件加载错误：', error);
   }
