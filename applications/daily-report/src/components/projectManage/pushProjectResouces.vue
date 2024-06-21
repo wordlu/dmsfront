@@ -18,14 +18,46 @@
         </el-select>
 
         <el-transfer
-          filterable
-          :filter-method="filterMethod"
+          :titles="['待调入', '调入']"
+          :button-texts="['调出', '调入']"
           filter-placeholder="请输入人名拼音"
           v-model="value"
           :data="data">
+
         </el-transfer>
+
+        <el-form :model="ruleForm" :rules="rules" size="mini" clearable ref="ruleForm" label-width="120px" class="demo-ruleForm">
+          <el-row>
+            <el-col :span="12">
+              <el-form-item label="实际开始日期" prop="actuaDates">
+                <el-date-picker
+                  v-model="ruleForm.planjoindate"
+                  align="right"
+                  type="date"
+                  placeholder="选择日期" />
+              </el-form-item>
+            </el-col>
+              
+            <el-col :span="12">
+              <el-form-item label="实际结束时间" prop="actuaDates">
+                <el-date-picker
+                  v-model="ruleForm.planleavedate"
+                  align="right"
+                  type="date"
+                  placeholder="选择日期" />
+                </el-date-picker>
+              </el-form-item>
+            </el-col>
+          </el-row>
+
+          <el-form-item label="描述" prop="notes">
+            <el-input type="textarea" v-model="ruleForm.notes"></el-input>
+          </el-form-item>
+        </el-form>
+        
       </span>
-      <el-button type="primay">确定</el-button>
+      <el-button size="small" @click="handleClose">取消</el-button>
+      <el-button size="small" type="primary" @click="confirmPush" :disabled="value.length === 0">确定</el-button>
     </el-dialog>
   </div>
 </template>
@@ -42,28 +74,25 @@
       }
     },
     data() {
-      const generateData = _ => {
-        const data = [];
-        const cities = ['上海', '北京', '广州', '深圳', '南京', '西安', '成都'];
-        const pinyin = ['shanghai', 'beijing', 'guangzhou', 'shenzhen', 'nanjing', 'xian', 'chengdu'];
-        cities.forEach((city, index) => {
-          data.push({
-            label: city,
-            key: index,
-            pinyin: pinyin[index]
-          });
-        });
-        return data;
-      };
       return {
         bus: [],
         departments: [],
         sbu: null,
         sdt: null,
-        data: generateData(),
+        data: [],
         value: [],
-        filterMethod(query, item) {
-          return item.pinyin.indexOf(query) > -1;
+        ruleForm: {
+          planjoindate: null,
+          planleavedate: null,
+          notes: ''
+        },
+        rules: {
+          planjoindate: [
+            { required: true, message: '计划加入时间必填', trigger: 'change' }
+          ],
+          planleavedate: [
+            { required: true, message: '计划调离时间必填', trigger: 'change' }
+          ],
         }
       };
     },
@@ -108,6 +137,11 @@
         this.pushProps.dialogVisible = false
         // this.emit('reList')
       },
+      confirmPush() {
+        const res = this.value
+        this.$emit('confirmPush', res, this.ruleForm.planjoindate, this.ruleForm.planleavedate, this.ruleForm.notes)
+        this.handleClose()
+      }
     }
   }
   

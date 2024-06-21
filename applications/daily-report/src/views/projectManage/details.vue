@@ -327,7 +327,7 @@
         </div>
       </div>
     </div>
-    <pushProjectResouces :pushProps="pushProps" v-if="pushProps.dialogVisible"/>
+    <pushProjectResouces :pushProps="pushProps" @confirmPush="confirmPush" v-if="pushProps.dialogVisible" />
     <!-- <addProject :addProjectProps="pushProps" v-if="pushProps.dialogVisible"/> -->
     <!-- <addProject :addProjectProps="pushProps" /> -->
   </div>
@@ -338,6 +338,7 @@
 // import { registerAllModules } from 'handsontable/registry';
 // import 'handsontable/dist/handsontable.full.css';
 import pushProjectResouces from '../../components/projectManage/pushProjectResouces.vue'
+import { func_approve_flow } from '@/api/dailyReport'
 // import addProject from '../../components/projectManage/addProjectFlow.vue'
 
 export default {
@@ -505,6 +506,63 @@ export default {
       // this.pushProps.users = this.users.map((x) => {
         // return { id: x.id, name: x['user-name']}
       // })
+    },
+    async confirmPush(pushUsers, planjoindate, planleavedate, notes) {
+      console.log('DEBUG alfredyang push resouces')
+      console.log(pushUsers)
+
+      const adi = this.users.map((x) => x['user-account'])
+      const padi = pushUsers.filter((x) => adi.indexOf(x) !== -1)
+      const sadi = pushUsers.filter((x) => adi.indexOf(x) === -1)
+      
+
+      if (sadi.length === 0) {
+        const padin = this.users.filter((x) => padi.indexOf(x['user-account']) !== -1).map((x) => x['user-name']).join(',')
+        this.$message({
+            type: 'info',
+            message: `所选定的 ${padin} 都在项目中，不需要申请`
+        })
+      } 
+      
+      if (sadi.length !== 0) {
+        this.$message({
+          type: 'success',
+          message: `选定用户已经提交调入审批`
+        })
+
+        // TODO: @alfred, 与刘哲对 调入
+        console.log('DEBUG: alfredyang project push resource') 
+
+        const options = sadi.map((x) => {
+          return {
+            typename: "Projectuserlog",
+            data: {
+              account: x,
+              planjoindate: planjoindate.toISOString().substring(0,10), // 前十位
+              planleavedate: planleavedate.toISOString().substring(0,10),// 前十位
+              notes: notes
+            }
+          }
+        })
+        console.log(options)
+
+        const data = {
+          "cat": "create",
+          "name": "flow-project-add-users",
+          "flowdatawrap": {
+            "typename": "Project",
+            "data": {}
+          },
+          "stepdatawrap": options,
+          "params": {
+            'project': this.project.id
+          },
+          "datadate": new Date().toISOString().substring(0,10) // 前十位 
+        }
+
+        const res = await func_approve_flow(data)
+        console.log(res)
+      }
     }
   }
 }
