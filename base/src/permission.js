@@ -33,45 +33,65 @@ router.beforeEach(async(to, from, next) => {
   const hasToken = 'Admin-Token'
   const isToken = Cookies.get('Token')
 
-  await axios.get(`/langs/base/zh.json`).then(res=>{
-    i18n.mergeLocaleMessage('zh', res.data)
-  })
-  await axios.get(`/langs/base/en.json`).then(res=>{
-    i18n.mergeLocaleMessage('en', res.data)
-  })
-  await axios.get(`/langs/base/jp.json`).then(res=>{
-    i18n.mergeLocaleMessage('jp', res.data)
-  })
+  function fetchLangsData() {
+    const langsList = ['base', 'router', 'labelMenu', 'common']
+    const locale = ['zh', 'en', 'jp']
+    const apis = langsList.map(it => {
+      const urls = locale.map(item => {
+        return `/langs/${it}/${item}.json`
+      })
+      return urls
+    }).flat()
+    return apis
+  }
 
-  await axios.get(`/langs/router/zh.json`).then(res=>{
-    i18n.mergeLocaleMessage('zh', res.data)
-  })
-  await axios.get(`/langs/router/en.json`).then(res=>{
-    i18n.mergeLocaleMessage('en', res.data)
-  })
-  await axios.get(`/langs/router/jp.json`).then(res=>{
-    i18n.mergeLocaleMessage('jp', res.data)
-  })
+  const apiEndpoints = fetchLangsData()
+  try {
+    const requests = apiEndpoints.map(endpoint => axios.get(endpoint));
+    await Promise.allSettled(requests);
+  } catch (error) {
+    console.error('多语言文件加载错误：', error);
+  }
+  //写的什么垃圾。。。
+  // await axios.get(`/langs/base/zh.json`).then(res=>{
+  //   i18n.mergeLocaleMessage('zh', res.data)
+  // })
+  // await axios.get(`/langs/base/en.json`).then(res=>{
+  //   i18n.mergeLocaleMessage('en', res.data)
+  // })
+  // await axios.get(`/langs/base/jp.json`).then(res=>{
+  //   i18n.mergeLocaleMessage('jp', res.data)
+  // })
 
-  await axios.get(`/langs/labelMenu/zh.json`).then(res=>{
-    i18n.mergeLocaleMessage('zh', res.data)
-  })
-  await axios.get(`/langs/labelMenu/en.json`).then(res=>{
-    i18n.mergeLocaleMessage('en', res.data)
-  })
-  await axios.get(`/langs/labelMenu/jp.json`).then(res=>{
-    i18n.mergeLocaleMessage('jp', res.data)
-  })
+  // await axios.get(`/langs/router/zh.json`).then(res=>{
+  //   i18n.mergeLocaleMessage('zh', res.data)
+  // })
+  // await axios.get(`/langs/router/en.json`).then(res=>{
+  //   i18n.mergeLocaleMessage('en', res.data)
+  // })
+  // await axios.get(`/langs/router/jp.json`).then(res=>{
+  //   i18n.mergeLocaleMessage('jp', res.data)
+  // })
 
-  await axios.get(`/langs/common/zh.json`).then(res=>{
-    i18n.mergeLocaleMessage('zh', res.data)
-  })
-  await axios.get(`/langs/common/en.json`).then(res=>{
-    i18n.mergeLocaleMessage('en', res.data)
-  })
-  await axios.get(`/langs/common/jp.json`).then(res=>{
-    i18n.mergeLocaleMessage('jp', res.data)
-  })
+  // await axios.get(`/langs/labelMenu/zh.json`).then(res=>{
+  //   i18n.mergeLocaleMessage('zh', res.data)
+  // })
+  // await axios.get(`/langs/labelMenu/en.json`).then(res=>{
+  //   i18n.mergeLocaleMessage('en', res.data)
+  // })
+  // await axios.get(`/langs/labelMenu/jp.json`).then(res=>{
+  //   i18n.mergeLocaleMessage('jp', res.data)
+  // })
+
+  // await axios.get(`/langs/common/zh.json`).then(res=>{
+  //   i18n.mergeLocaleMessage('zh', res.data)
+  // })
+  // await axios.get(`/langs/common/en.json`).then(res=>{
+  //   i18n.mergeLocaleMessage('en', res.data)
+  // })
+  // await axios.get(`/langs/common/jp.json`).then(res=>{
+  //   i18n.mergeLocaleMessage('jp', res.data)
+  // })
 
   if (hasToken && isToken) {
     if (to.path === '/login') {
