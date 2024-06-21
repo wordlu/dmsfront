@@ -165,11 +165,11 @@ export default {
               title: '场端',
               policy: "pageoperationdispatchs",
             },
-            {
-              index: '/truthValueDataset/kpi/DUT',
-              title: '场真车DUT',
-              policy: "pageoperationtasks",
-            }
+            // {
+            //   index: '/truthValueDataset/kpi/DUT',
+            //   title: '场真车DUT',
+            //   policy: "pageoperationtasks",
+            // }
           ]
         }
         ]
