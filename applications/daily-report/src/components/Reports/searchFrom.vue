@@ -3,12 +3,23 @@
       <div class="from">
         <div class="form-area">
           <span class="from-item">
-            <b>日报统计时间</b>
+            <b>统计时间</b>
             <el-date-picker
               v-model="date"
               type="month"
               placeholder="选择月">
             </el-date-picker>
+          </span>
+          <span class="from-item">
+            <b>统计维度</b>
+            <el-select v-model="cat" filterable placeholder="请选择" size="mini" >
+              <el-option
+                v-for="item in cats"
+                :key="item"
+                :label="item"
+                :value="item">
+              </el-option>
+            </el-select>
           </span>
         </div>
       </div>
@@ -25,14 +36,13 @@
     },
     data(){
       return {
-        flow: null,
-        flows: [{ label: "项目创建", value: "flow-create-project" }, { label: "人员调入", value: "flow-project-add-users" }, { label: "人员调出", value: "flow-project-remove-users" }],
-        cat: null,
-        cats:[ "我提交的", "我审批的" ],
-        auditState: null,
-        auditStatus:["审核中","审核通过","待提交","已取消",],
-        date: null
+        cat: "工时类型维度",
+        cats:[ "工时类型维度", "项目类型维度" ],
+        date: new Date()
       }
+    },
+    mounted() {
+
     },
     methods:{
      
@@ -40,6 +50,11 @@
     watch: {
       date: function(n, o) {
         console.log(n)
+        this.$emit("dateChange", n)
+      },
+      cat: function(n, o) {
+        console.log(n)
+        this.$emit("catChange", n)
       }
     }
   }

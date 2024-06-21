@@ -1,10 +1,4 @@
 <template>
-<<<<<<< HEAD
-  <div>
-    我的审批
-  </div>
-</template>
-=======
   <div id="review">
     <el-card class="box-card" style="margin-bottom: 4px;" shadow="never">
       <div slot="header" class="clearfix-card">
@@ -149,4 +143,3 @@ export default {
   }
 }
 </style>
->>>>>>> 52b26c1b25396bae58d2cb5ed999a424c44c04a4

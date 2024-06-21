@@ -7,131 +7,42 @@
         </div>
         <searchFromButton />
       </div>
-      <searchFrom />
+      <searchFrom @dateChange="dateChange" @catChange="catChange" />
     </el-card>
     <el-card class="box-card" style="height:72.5vh;display: flex;" shadow="never">
-      <dailyListVue :searchInfo="searchInfo" :reList="reList" :projectReviewers="projectReviewers" :listType="{ name: 'dailyList' }" @openEditerDaily="openEditerDaily"  @openReViewDaily="openReViewDaily"/>
-      <!-- <editerDailyVue :projectReviewers="projectReviewers" :user_department="user_department" :allProjectLevel1="allProjectLevel1" :editerDailyProps="editerDailyProps" @closeEditer="closeEditer"  @writeUprefresh="writeUprefresh" v-if="editerDailyProps.dialogVisible" /> -->
-      <!-- <reViewDaily :reViewDailyProps="reViewDailyProps" v-if="reViewDailyProps.dialogVisible"/> -->
+      <projectReports :date="date" v-if="catIndex === 1"/>
+      <resouceReports :date="date" v-if="catIndex === 2"/>
     </el-card>
   </div>
 </template>
 
 <script>
-import searchFrom from '@/components/statistics/searchFrom.vue';
-import searchFromButton from '@/components/statistics/searchFromButton.vue';
-import dailyListVue from '@/components/statistics/dailyShowList.vue';
+import searchFrom from '@/components/Reports/searchFrom.vue';
+import searchFromButton from '@/components/Reports/searchFromButton.vue';
+import projectReports from '@/components/Reports/projectReports.vue';
+import resouceReports from '@/components/Reports/resourceReports.vue';
 
 export default {
-  components:{ searchFrom , searchFromButton, dailyListVue },
+  components:{ searchFrom , searchFromButton, projectReports, resouceReports },
   data(){
     return {
-      loading:true,
-      editerDailyProps:{
-        dialogVisible:false
-      },
-      reViewDailyProps:{
-        dialogVisible:false,
-        row:null
-      },
-      searchInfo:{},
-      reList:0,
-      not_write:[],
-      projectReviewers: [],
-      allProjectLevel1: [],
-      user_department: {}
+      catIndex: 1,
+      date: new Date()
     }
   },
-  created(){
-
-  },
   mounted(){
-    this.getFunc_reviewers_v2()
-    const account = this.getCookie("account");
-    this.getFunc_report_unwrite(account)
-    this.getUser_department()
+    
   },
   methods:{
-    getUser_department() {
-      const params1 = {
-        'filter[self-account]': this.getCookie("account")
-      }
-      this.$api['findAll']('UserDepartment', params1).then(res=>{
-        this.user_department = res.data[0]
-        this.user_department.self_account = this.user_department['self-account']
-      })
-    },
-    writeUprefresh(){
-      const account = this.getCookie("account");
-      this.getFunc_report_unwrite(account)
-    },
-    triggerChildFunction(item) {
-      // 获取子组件实例并调用子组件函数
-      this.$refs.childRef.openEditerDaily('writeUp')
-      this.setCookie('Fill_in_date', item, 7); // 设置名为 'username' 的 Cookie，有效期为 7 天
-    },
-    getCookie(cookieName) {
-      const cookies = document.cookie.split("; ");
-      for (const cookie of cookies) {
-        const [name, value] = cookie.split("=");
-        if (name === cookieName) {
-          return decodeURIComponent(value);
-        }
-      }
-      return null;
-    },
-    setCookie(name, value, days) {
-      let expires = '';
-      if (days) {
-        const date = new Date();
-        date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
-        expires = '; expires=' + date.toUTCString();
-      }
-      document.cookie = name + '=' + encodeURIComponent(value) + expires + '; path=/';
-    },
-    getFunc_report_unwrite(account){
-      func_report_unwrite({'account':account}).then(res=>{
-        this.not_write =(res.not_write&&res.not_write.length>0)? res.not_write.reverse():[];
-      }).catch(err=>{
-      })
-    },
-    getFunc_reviewers_v2() {
-      const params1 = {
-        'filter[level]': 1,
-        'filter[status]': '实施',
-        'filter[user-account]': this.getCookie("account")
-      }
-      this.$api['findAll']('user-projects', params1).then(res=>{
-        this.projectReviewers = res.data;
-        this.reList++
-      })
-    },
-    getSearchInfo(e){
-      this.searchInfo = e;
-    },
-    openEditerDaily(e,type,row, allProjectLevel1){
-      if(e){
-        this.editerDailyProps.dialogVisible = true;
-        this.editerDailyProps.type = type;
-        if(type == 'write'){
-          this.editerDailyProps.title = '填写日报';
-        }else if(type == 'writeUp'){
-          this.editerDailyProps.title = '补填日报';
-        }else if(type == 'update'){
-          this.editerDailyProps.title = '编辑日报';
-        }
-        this.editerDailyProps.row = row
-        this.allProjectLevel1 = allProjectLevel1
+    catChange(n) {
+      if (n === '工时类型维度') {
+        this.catIndex = 1
+      } else if (n === '项目类型维度') {
+        this.catIndex = 2
       }
     },
-    openReViewDaily(e){
-      if(e){
-        this.reViewDailyProps.row = e;
-        this.reViewDailyProps.dialogVisible = true;
-      }
-    },
-    closeEditer(){
-      this.reList++
+    dateChange(n) {
+      this.date = n
     }
   }
 }
