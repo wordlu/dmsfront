@@ -17,6 +17,8 @@ import porjectDetails from '@/views/projectManage/details'
 import secporjectDetails from '@/views/projectManage/secdetails'
 import personneList from '@/views/projectManage/personne'
 import secprojectList from '@/views/projectManage/secproject'
+import personal from '@/views/personal/personal'
+import myreview from '@/views/personal/myreview'
 
 export const constantRoutes = [
   {
@@ -156,14 +158,14 @@ export const constantRoutes = [
       {
         path: 'myreview',
         name: 'myreview',
-        component: dailyReview,
-        meta: { title: 'dailyReportReview', icon: 'dailyReportReview' }
+        component: myreview,
+        meta: { title: 'myreview', icon: 'myreview' }
       },
       {
         path: 'personal',
         name: 'personal',
-        component: dailyList,
-        meta: { title: 'dailyReportList', icon: 'dailyReportList' }
+        component: personal,
+        meta: { title: 'personal', icon: 'personal' }
       },
     ]
   },

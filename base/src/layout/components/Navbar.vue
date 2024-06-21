@@ -130,7 +130,6 @@ export default {
       if (this.cookieValue) {
         return
       }else{
-        console.log('getCookieValue');
         setTimeout(() => {
           this.getCookieValue();
         // 在这里可以执行你想要的操作
