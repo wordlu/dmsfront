@@ -1,141 +1,160 @@
 <template>
-  <div id="statisticsD3">
-    <el-card class="box-card" style="margin-bottom:5px" shadow="never">
-      <div slot="header" class="date-picker clearfix-card">
-        <div class="statistics-title left-area">
-          <span class="title">项目维度报表</span>
+  <div id="list">
+    <el-card class="box-card" style="margin-bottom: 4px;" shadow="never">
+      <div slot="header" class="clearfix-card">
+        <div class="left-area">
+          <span class="title">项目报表</span>
         </div>
+        <searchFromButton />
       </div>
+      <searchFrom />
     </el-card>
-    
-    <div class="form-area" id="liangdao-dailyreport">
-      <hot-table :settings="hotSettings"></hot-table>
-    </div>
-
+    <el-card class="box-card" style="height:72.5vh;display: flex;" shadow="never">
+      <dailyListVue :searchInfo="searchInfo" :reList="reList" :projectReviewers="projectReviewers" :listType="{ name: 'dailyList' }" @openEditerDaily="openEditerDaily"  @openReViewDaily="openReViewDaily"/>
+      <!-- <editerDailyVue :projectReviewers="projectReviewers" :user_department="user_department" :allProjectLevel1="allProjectLevel1" :editerDailyProps="editerDailyProps" @closeEditer="closeEditer"  @writeUprefresh="writeUprefresh" v-if="editerDailyProps.dialogVisible" /> -->
+      <!-- <reViewDaily :reViewDailyProps="reViewDailyProps" v-if="reViewDailyProps.dialogVisible"/> -->
+    </el-card>
   </div>
 </template>
 
 <script>
-import { HotTable } from '@handsontable/vue';
-import { registerAllModules } from 'handsontable/registry';
-import 'handsontable/dist/handsontable.full.css';
-// import downDataVue from '@/components/daily/downData.vue'
-
-// import projectVue from '@/components/dailyStatisticsD3/project'
-// import department from '@/components/dailyStatisticsD3/department';
-// import RDCenterVue from '@/components/dailyStatisticsD3/RDCenter'
-// import { func_users_bu, func_user_projects } from '@/api/dailyReport'
-
-import Cookies from 'js-cookie'
-
+import searchFrom from '@/components/statistics/searchFrom.vue';
+import searchFromButton from '@/components/statistics/searchFromButton.vue';
+import dailyListVue from '@/components/statistics/dailyShowList.vue';
 
 export default {
-  components:{
-    HotTable
-    // projectVue,
-    // department,
-    // RDCenterVue,
-    // downDataVue,
-  },
+  components:{ searchFrom , searchFromButton, dailyListVue },
   data(){
-    return{
-      tabPosition:"最近一月",
-      pickerOptions: {
-        shortcuts: [{
-          text: '最近一周',
-          onClick(picker) {
-            const end = new Date();
-            const start = new Date();
-            start.setTime(start.getTime() - 3600 * 1000 * 24 * 7);
-            picker.$emit('pick', [start, end]);
-          }
-        }, {
-          text: '最近一个月',
-          onClick(picker) {
-            const end = new Date();
-            const start = new Date();
-            start.setTime(start.getTime() - 3600 * 1000 * 24 * 30);
-            picker.$emit('pick', [start, end]);
-          }
-        }, {
-          text: '最近三个月',
-          onClick(picker) {
-            const end = new Date();
-            const start = new Date();
-            start.setTime(start.getTime() - 3600 * 1000 * 24 * 90);
-            picker.$emit('pick', [start, end]);
-          }
-        }]
+    return {
+      loading:true,
+      editerDailyProps:{
+        dialogVisible:false
       },
-      hotSettings: {
-        data: [
-          ['', 'Ford', 'Volvo', 'Toyota', 'Honda'],
-          ['2016', 10, 11, 12, 13],
-          ['2017', 20, 11, 14, 13],
-          ['2018', 30, 15, 12, 13]
-        ],
-        colHeaders: true,
-        height: 'auto',
-        autoWrapRow: true,
-        autoWrapCol: true,
-        licenseKey: 'non-commercial-and-evaluation'
-      }
+      reViewDailyProps:{
+        dialogVisible:false,
+        row:null
+      },
+      searchInfo:{},
+      reList:0,
+      not_write:[],
+      projectReviewers: [],
+      allProjectLevel1: [],
+      user_department: {}
     }
   },
-  mounted() {
-    registerAllModules()
+  created(){
+
+  },
+  mounted(){
+    this.getFunc_reviewers_v2()
+    const account = this.getCookie("account");
+    this.getFunc_report_unwrite(account)
+    this.getUser_department()
   },
   methods:{
-    
+    getUser_department() {
+      const params1 = {
+        'filter[self-account]': this.getCookie("account")
+      }
+      this.$api['findAll']('UserDepartment', params1).then(res=>{
+        this.user_department = res.data[0]
+        this.user_department.self_account = this.user_department['self-account']
+      })
+    },
+    writeUprefresh(){
+      const account = this.getCookie("account");
+      this.getFunc_report_unwrite(account)
+    },
+    triggerChildFunction(item) {
+      // 获取子组件实例并调用子组件函数
+      this.$refs.childRef.openEditerDaily('writeUp')
+      this.setCookie('Fill_in_date', item, 7); // 设置名为 'username' 的 Cookie，有效期为 7 天
+    },
+    getCookie(cookieName) {
+      const cookies = document.cookie.split("; ");
+      for (const cookie of cookies) {
+        const [name, value] = cookie.split("=");
+        if (name === cookieName) {
+          return decodeURIComponent(value);
+        }
+      }
+      return null;
+    },
+    setCookie(name, value, days) {
+      let expires = '';
+      if (days) {
+        const date = new Date();
+        date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+        expires = '; expires=' + date.toUTCString();
+      }
+      document.cookie = name + '=' + encodeURIComponent(value) + expires + '; path=/';
+    },
+    getFunc_report_unwrite(account){
+      func_report_unwrite({'account':account}).then(res=>{
+        this.not_write =(res.not_write&&res.not_write.length>0)? res.not_write.reverse():[];
+      }).catch(err=>{
+      })
+    },
+    getFunc_reviewers_v2() {
+      const params1 = {
+        'filter[level]': 1,
+        'filter[status]': '实施',
+        'filter[user-account]': this.getCookie("account")
+      }
+      this.$api['findAll']('user-projects', params1).then(res=>{
+        this.projectReviewers = res.data;
+        this.reList++
+      })
+    },
+    getSearchInfo(e){
+      this.searchInfo = e;
+    },
+    openEditerDaily(e,type,row, allProjectLevel1){
+      if(e){
+        this.editerDailyProps.dialogVisible = true;
+        this.editerDailyProps.type = type;
+        if(type == 'write'){
+          this.editerDailyProps.title = '填写日报';
+        }else if(type == 'writeUp'){
+          this.editerDailyProps.title = '补填日报';
+        }else if(type == 'update'){
+          this.editerDailyProps.title = '编辑日报';
+        }
+        this.editerDailyProps.row = row
+        this.allProjectLevel1 = allProjectLevel1
+      }
+    },
+    openReViewDaily(e){
+      if(e){
+        this.reViewDailyProps.row = e;
+        this.reViewDailyProps.dialogVisible = true;
+      }
+    },
+    closeEditer(){
+      this.reList++
+    }
   }
 }
 </script>
+<style>
+ /* 隐藏文字的样式 */
+    .hidden-text {
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
 
+    /* 鼠标移入时显示文字的样式 */
+    .show-text:hover .hidden-text {
+      opacity: 1;
+    }
+</style>
 <style lang="scss">
-.el-dropdown-menu__item:not(.is-disabled):hover, .el-dropdown-menu__item:focus {
-  background-color: #FFF1E5;
-  color: #FF7900;
-}
-#statisticsD3{
+#list {
   padding: 10px;
   width: 100%;
-  height: calc(100vh - 85px);
+  height: 100%;
   font-size: 14px;
   background-color: #fff;
-  display: flex;
-  flex-direction: column;
-
-  #liangdao-dailyreport {
-    flex-grow: 1
-  }
-
-  .el-card__body {
-    padding: 6px;
-  }
-
-  .el-tabs--border-card {
-    border: none;
-    box-shadow: none;
-  }
-
-  .el-tabs--border-card>.el-tabs__header {
-    background-color: #fff;
-    border-bottom: 1px solid #F3F4F7;
-  }
-
-  .el-tabs--border-card>.el-tabs__header .el-tabs__item.is-active {
-    color: #2D2F39;
-    background-color: #fff;
-    border-right-color: #FFF;
-    border-left-color: #FFF;
-    border-bottom: 1PX solid #FF7900;
-    font-weight: bold;
-  }
-
-  .el-tabs--border-card>.el-tabs__header .el-tabs__item:hover {
-    font-weight: bold;
-    color: #2D2F39;
-  }
 
   .el-card {
     width: 100%;
@@ -167,6 +186,10 @@ export default {
           margin-left: 12px;
         }
 
+        .tips {
+
+        }
+
         .icon-title {
           width: 28px;
           height: 28px;
@@ -180,69 +203,17 @@ export default {
         }
       }
     }
-  }
 
-  .date-picker{
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+    .el-card__body {
+      flex: 1;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: 8px 20px;
 
-    .shu{
-      height: 15px;
-      width: 2px;
-      background: #808083;
-      margin: 0 20px 0 25px;
-      border-radius: 1px;
-    }
-    // justify-content: space-between;
-    .el-radio-group{
-      margin-left: 10px;
-      margin-bottom: 0px!important;
-    }
-  }
-  .el-tabs{
-    width: 100%;
-    height: calc(100% - 70px);
-    display: flex;
-    flex-direction: column;
-    .el-tabs__content{
-      height: 100%;
-      overflow: auto;
-      .el-tab-pane{
-        width: 100%;
-        height: 100%;
+      #dailyList {
+        flex: 1;
       }
     }
   }
-
-  .statistics-title{
-    display: flex;
-    align-items: center;
-    // .title{
-    //   font-family: Poppins;
-    //   font-style: normal;
-    //   font-weight: 600;
-    //   font-size: 16px;
-    //   line-height: 40px;
-    //   color: #2d2f39;
-    //   margin-left: 12px;
-    // }
-    .icon-title{
-      width: 28px;
-      height: 28px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      background: #ff7900;
-      color: aliceblue;
-      border-radius: 5px;
-      font-size: 16px;
-    }
-  }
-
-  .form-area {
-
-  }
-}
-</style>
+}</style>
