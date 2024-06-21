@@ -268,6 +268,13 @@ export default {
           func_kpi_pdf_create(this.ip, params).then(res => {
             this.dagRunId = res.data.dag_run_id
             if (this.dagRunId) {
+              this.$notify.closeAll();
+              this.$notify.info({
+                title: '提示',
+                message: '正在创建报告，请稍候...',
+                position: 'bottom-right',
+                duration: 0
+              });
               this.closeDialog()
               this.getListRefresh()
             } else {
@@ -283,20 +290,20 @@ export default {
       });
     },
     downLoadFile (url){
-        let fileName = url.slice(url.lastIndexOf('/') + 1); // 这里是通过从后端获取到的 url  地址中截出来原本的文件名
-        fetch(`${this.ip}${url}`)
-          .then((res) => res.blob())
-          .then((blob) => {
-            const link = document.createElement('a');
-            link.href = URL.createObjectURL(blob);
-            // 下载文件的名称及文件类型后缀
-            link.download = fileName;
-            document.body.appendChild(link);
-            link.click();
-            //在资源下载完成后 清除 占用的缓存资源
-            window.URL.revokeObjectURL(link.href);
-            document.body.removeChild(link);
-          });
+      let fileName = url.slice(url.lastIndexOf('/') + 1); // 这里是通过从后端获取到的 url  地址中截出来原本的文件名
+      fetch(`${this.ip}${url}`)
+        .then((res) => res.blob())
+        .then((blob) => {
+          const link = document.createElement('a');
+          link.href = URL.createObjectURL(blob);
+          // 下载文件的名称及文件类型后缀
+          link.download = fileName;
+          document.body.appendChild(link);
+          link.click();
+          //在资源下载完成后 清除 占用的缓存资源
+          window.URL.revokeObjectURL(link.href);
+          document.body.removeChild(link);
+        });
     },
     getListRefresh() {
       //延时刷新
@@ -310,7 +317,9 @@ export default {
             this.downLoadFile(path)
             // 更新完毕清除
             this.clearTime()
+            this.$notify.closeAll();
           } else {
+            this.$notify.closeAll();
             this.$confirm("创建报告失败","系统提示", {
                 confirmButtonText: '确定',
                 cancelButtonText: '取消',
@@ -322,6 +331,7 @@ export default {
             .catch(_ => {this.clearTime()});
           }
         }).catch(err => {
+          this.$notify.closeAll();
           this.$confirm("创建报告失败","系统提示", {
             confirmButtonText: '确定',
             cancelButtonText: '取消',
