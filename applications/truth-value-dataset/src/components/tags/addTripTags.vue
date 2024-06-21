@@ -44,7 +44,8 @@ export default {
     tags
   },
   props:{
-    innerVisible:Boolean
+    innerVisible:Boolean,
+    ip: String
   },
   data() {
     return {
@@ -106,12 +107,22 @@ export default {
         .catch(_ => {});
     },
     getIcons(){
-      //project:this.$route.params.id,
-      this.$api['findAll']('tags',{ "sort": "-priority", category: this.ruleForm.category, name: this.ruleForm.category}).then(res=>{
-        this.ruleForm.pattern = res.data[0].pattern
-        this.ruleForm.color = res.data[0].color
-        this.tripIcons = res.data
+      findAll(`${this.ip}/api/ca_dms/models/tags`, {"category": this.categoryStr}).then(res => {
+        const data = res.data.map(it => {
+          const item = it.attributes
+          item.id = it.id
+          return item
+        })
+        this.ruleForm.pattern = data[0].pattern
+        this.ruleForm.color = data[0].color
+        this.tripIcons = data
       })
+      //project:this.$route.params.id,
+      // this.$api['findAll']('tags',{ "sort": "-priority", category: this.ruleForm.category, name: this.ruleForm.category}).then(res=>{
+      //   this.ruleForm.pattern = res.data[0].pattern
+      //   this.ruleForm.color = res.data[0].color
+      //   this.tripIcons = res.data
+      // })
     },
   }
 }

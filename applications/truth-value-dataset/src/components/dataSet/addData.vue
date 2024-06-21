@@ -29,6 +29,7 @@
             <tags :icons="searchTrip.icons" :hasClear="true" @clearTag="clearTagTrip" style="min-height: 34px;width:100%;padding-bottom:2px;margin-bottom:12px;border-bottom:1px solid #dad5d5"/>
             <div class="tagsFromBtn">
               <filterTags 
+              :ip="ingress"
               :showFilterContent="showFilterContentTrip" 
               :oneClearTag="oneClearTagTrip" 
               :icons="searchTrip.icons"
@@ -53,7 +54,7 @@
 
 <script>
 import addTagsVue from '../tags/addTags.vue';
-import addTripTags from '../tags/addTripTags.vue';
+// import addTripTags from '../tags/addTripTags.vue';
 import filterTags from '../tags/filterTags.vue';
 import tags from '../tags/tags.vue';
 import addConnector from './addConnector.vue';
@@ -63,7 +64,7 @@ import { func_reg_dataset , func_reg_dataset_post, func_gts_dataset_post } from 
 
 export default {
   components:{
-    filterTags , tags , addTagsVue , addConnector , fileManager, addTripTags
+    filterTags , tags , addTagsVue , addConnector , fileManager
   },
   props:{
     addDataProps:Object,
