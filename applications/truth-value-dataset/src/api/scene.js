@@ -21,8 +21,8 @@ export function func_kpi_executions(data) {
 }
 
 //真值系统成果页
-export function func_kpi_executions_truthvalue(data) {
-  let url = 'http://geely-kpi.geely.dms.10.86.14.200.nip.io/api/func_kpi_executions'
+export function func_kpi_executions_truthvalue(ip, data) {
+  let url = `${ip}/api/func_kpi_executions`
   let matrix = Object.entries(data)
   matrix.forEach((item,index)=>{
     if(index == 0){

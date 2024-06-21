@@ -26,6 +26,8 @@
       </div>
       <!-- 筛选按钮 -->
       <filterTagsVue 
+        v-if="filterTagsVueIP"
+        :ip="filterTagsVueIP" 
         :reAllTags="reAllTags"
         :showFilterContent="showFilterContent" 
         :oneClearTag="oneClearTag" 
@@ -41,7 +43,7 @@
     <div class="table_list">
       <dataSetTable :reList="reList" :iconsall="iconsall" :search="search" @openEditDataDom="openEditDataDom" @showDetailClick="showDetailClick" />
     </div>
-    <addDataVue @closeAddDataDom="closeAddDataDom" :addDataProps="addDataProps" v-if="addDataProps.dialogVisible"/>
+    <addDataVue @closeAddDataDom="closeAddDataDom" :ingress="filterTagsVueIP" :addDataProps="addDataProps" v-if="addDataProps.dialogVisible"/>
     <editData @closeEditDataDom="closeEditDataDom" :iconsall="iconsall" :editDataProps="editDataProps" v-if="editDataProps.dialogVisible"/>
     <showConnectorDetail 
       @closeShowDetailDialog="closeShowDetailDialog" 
@@ -60,12 +62,14 @@ import dataSetTable from '@/components/dataSet/table.vue'
 import addDataVue from '@/components/dataSet/addData.vue'
 import showConnectorDetail from '@/components/dataSet/showConnectorDetail.vue'
 import editData from '@/components/dataSet/editData.vue'
+import { func_gts_ingress } from '@/api/stepList'
 export default {
   components:{
     tagsVue , filterTagsVue , dataSetTable , addDataVue, showConnectorDetail , editData
   },
   data(){
     return{
+      filterTagsVueIP: '',
       search:{
         input:'',
         icons:[]
@@ -87,8 +91,15 @@ export default {
     }
   },
   mounted(){
+    this.gtsIngress()
   },
   methods:{
+    gtsIngress() {
+      func_gts_ingress().then(res => {
+        const data = res.data.map(it => it.attributes)
+        this.filterTagsVueIP = data[0].ingress
+      })
+    },
     openEditDataDom(row){
       this.editDataProps.dialogVisible = true
       this.editDataProps.row = row

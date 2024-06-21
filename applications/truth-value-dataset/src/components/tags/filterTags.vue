@@ -54,7 +54,8 @@ export default {
       type: String,
       default: () =>  ''
     },
-    reAllTags:Number
+    reAllTags:Number,
+    ip: String
   },
   data(){
     return{
@@ -121,7 +122,7 @@ export default {
       }
     },
     getIcons(){
-      findAll('http://geely-governance.geely.dms.10.86.14.200.nip.io/api/ca_dms/models/tags', {"category": this.categoryStr}).then(res => {
+      findAll(`${this.ip}/api/ca_dms/models/tags`, {"category": this.categoryStr}).then(res => {
         const data = res.data.map(it => {
           const item = it.attributes
           item.id = it.id

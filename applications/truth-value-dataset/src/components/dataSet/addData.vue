@@ -60,14 +60,14 @@ import addConnector from './addConnector.vue';
 import fileManager from '@/components/fileManager/fileManager.vue';
 import { contactMessageBox } from "@/utils/messageBox";
 import { func_reg_dataset , func_reg_dataset_post, func_gts_dataset_post } from '@/api/dataset'
-import { func_gts_ingress } from '@/api/stepList'
 
 export default {
   components:{
     filterTags , tags , addTagsVue , addConnector , fileManager, addTripTags
   },
   props:{
-    addDataProps:Object
+    addDataProps:Object,
+    ingress: String
   },
   data() {
     var validatePrefix = (rule, value, callback) => {
@@ -81,7 +81,6 @@ export default {
       }
     };
     return {
-      ingress: [],
       activeTab:1,
       dataassts:[],
       dataasst:null,
@@ -164,22 +163,15 @@ export default {
     }
   },
   created(){
-    this.gtsIngress()
     this.getConnectorConfig()
   },
   methods:{
-    gtsIngress() {
-      func_gts_ingress().then(res => {
-        const data = res.data.map(it => it.attributes)
-        this.ingress = data
-      })
-    },
     getPath(path){
       this.ruleForm.prefix = path;
       this.$refs.input.blur();
     },
     getPrefix(){
-      this.fileManagerProps.ingress = this.ingress[0].ingress;
+      this.fileManagerProps.ingress = this.ingress;
       this.fileManagerProps.dialogVisible = true;
       this.fileManagerProps.path = "/";
       this.fileManagerProps.connector = "label-data-connector";
