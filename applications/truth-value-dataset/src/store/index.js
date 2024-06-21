@@ -16,24 +16,34 @@ export default new Vuex.Store({
   actions: {
     async getLangs({ commit }){
       return new Promise(async (resolve, reject) => {
-        const messages = {
-          en: {},
-          zh: {},
-          jp: {}
-        };
+        // const messages = {
+        //   en: {},
+        //   zh: {},
+        //   jp: {}
+        // };
 
-        await mergeLocale('dataSet')
-        await mergeLocale('common')
+        await mergeLocale()
 
         resolve(true)
 
-        async function mergeLocale(project){
-          for(let key in messages){
-            await axios.get(`/langs/${project}/${key}.json`).then(res=>{
-              i18n.mergeLocaleMessage(key, res.data)
-            }).catch((err)=>{
-              reject(err)
-            })
+        async function mergeLocale(){
+          try {
+            function fetchLangsData() {
+              const langsList = ['dataSet', 'common']
+              const locale = ['zh', 'en', 'jp']
+              const apis = langsList.map(it => {
+                const urls = locale.map(item => {
+                  return `/langs/${it}/${item}.json`
+                })
+                return urls
+              }).flat()
+              return apis
+            }
+            const apiEndpoints = fetchLangsData()
+            const requests = apiEndpoints.map(endpoint => axios.get(endpoint));
+            await Promise.allSettled(requests);
+          } catch (error) {
+            console.error('多语言文件加载错误：', error);
           }
         }
       })
