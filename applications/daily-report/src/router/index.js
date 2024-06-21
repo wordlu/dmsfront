@@ -19,6 +19,8 @@ import personneList from '@/views/projectManage/personne'
 import secprojectList from '@/views/projectManage/secproject'
 import personal from '@/views/personal/personal'
 import myreview from '@/views/personal/myreview'
+import mysubmitreview from '@/views/personal/mysubmitreview'
+
 
 export const constantRoutes = [
   {
@@ -160,6 +162,12 @@ export const constantRoutes = [
         name: 'myreview',
         component: myreview,
         meta: { title: 'myreview', icon: 'myreview' }
+      },
+      {
+        path: 'mysubmitreview',
+        name: 'mysubmitreview',
+        component: mysubmitreview,
+        meta: { title: 'mysubmitreview', icon: 'mysubmitreview' }
       },
       {
         path: 'personal',
