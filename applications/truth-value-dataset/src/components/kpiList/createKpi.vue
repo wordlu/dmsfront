@@ -1,5 +1,5 @@
 <template>
-  <div id="createKpi">
+  <div id="createKpi"  v-loading.fullscreen.lock="fullscreenLoading">
     <!-- 新增KPI任务 -->
       <span>
         <!-- 新建KPI任务form表单 -->
@@ -129,6 +129,7 @@ export default {
   },
   data() {
     return {
+      fullscreenLoading: false,
       startEndDate:[],
       dagRunId: '',
       // 可选时间 交集
@@ -251,6 +252,7 @@ export default {
     submitForm(formName) {
       this.$refs[formName].validate(valid => {
         if (valid) {
+          this.fullscreenLoading = true;
           const formData = this.ruleForm
           if(formData.mcp_classify.length < 1 || formData.mcp_classify[0].length < 1 || (formData.mcp_classify[1] && formData.mcp_classify[1].length < 1)) {
             this.$message.error('请选择MCP设置');
@@ -267,6 +269,7 @@ export default {
           }
           func_kpi_pdf_create(this.ip, params).then(res => {
             this.dagRunId = res.data.dag_run_id
+            this.fullscreenLoading = false
             if (this.dagRunId) {
               this.$notify.closeAll();
               this.$notify.info({
@@ -281,6 +284,7 @@ export default {
               this.$message.error('创建报告失败');
             }
           }).catch(err => {
+            this.fullscreenLoading = false
             this.$message.error('创建报告失败');
           })
         } else {

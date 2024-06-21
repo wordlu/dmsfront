@@ -133,7 +133,7 @@ export default {
         },
         {
           index: '2',
-          title: '真值',
+          title: '真值生成',
           type: 'elSubmenu',
           policy: "menuvehicles",
           menuItem: [
@@ -151,7 +151,7 @@ export default {
         },
         {
           index: '3',
-          title: '真值评测',
+          title: '感知评测',
           type: 'elSubmenu',
           policy: "menuoperation",
           menuItem: [
