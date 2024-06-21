@@ -4,7 +4,7 @@
       <div class="project-bread">
         <el-button type="text" @click="back2list">项目列表</el-button>
         <p class="size-box-100"> >> </p>
-        <p>项目名称</p>
+        <p>{{ project.attributes.name }}</p>
       </div>
     </div>
     <div class="project-details">
@@ -485,7 +485,8 @@ export default {
       if (!row) return;
       if (command == '调离'){
         console.log('DEBUG alfredyang 调离开始')
-        // TODO : 创建调离流程
+        this.confirmPop(row)
+        
       } else if (command == '跳转') {
         console.log('DEBUG alfredyang 调离开始')
         // TODO : 跳转到审批详情
@@ -562,7 +563,46 @@ export default {
 
         const res = await func_approve_flow(data)
         console.log(res)
+        // TODO: @wodelu, 可能会出现失败
+        this.$router.go(0)
       }
+    },
+    async confirmPop(row) {
+      console.log('DEBUG alfredyang push resouces')
+      const account = row['user-account']
+      const options = [{
+        typename: "Projectuserlog",
+        data: {
+          account: account
+          // planjoindate: planjoindate.toISOString().substring(0,10), // 前十位
+          // planleavedate: planleavedate.toISOString().substring(0,10),// 前十位
+          // notes: notes
+        }
+      }]
+     
+      const data = {
+        "cat": "create",
+        "name": "flow-project-remove-users",
+        "flowdatawrap": {
+          "typename": "Project",
+          "data": {}
+        },
+        "stepdatawrap": options,
+        "params": {
+          'project': this.project.id
+        },
+        "datadate": new Date().toISOString().substring(0,10) // 前十位 
+      }
+
+      const res = await func_approve_flow(data)
+      console.log(res)
+      
+      this.$message({
+          type: 'success',
+          message: `提交 ${row['user-name']} 的调离申请`
+      })
+      // TODO: @wodelu, 可能会出现失败
+      this.$router.go(0)
     }
   }
 }
