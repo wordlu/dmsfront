@@ -29,7 +29,7 @@
         <el-form :model="ruleForm" :rules="rules" size="mini" clearable ref="ruleForm" label-width="120px" class="demo-ruleForm">
           <el-row>
             <el-col :span="12">
-              <el-form-item label="实际开始日期" prop="actuaDates">
+              <el-form-item label="计划开始日期" prop="actuaDates">
                 <el-date-picker
                   v-model="ruleForm.planjoindate"
                   align="right"
@@ -39,7 +39,7 @@
             </el-col>
               
             <el-col :span="12">
-              <el-form-item label="实际结束时间" prop="actuaDates">
+              <el-form-item label="计划结束时间" prop="actuaDates">
                 <el-date-picker
                   v-model="ruleForm.planleavedate"
                   align="right"
@@ -139,7 +139,7 @@
       },
       confirmPush() {
         const res = this.value
-        this.$emit('confirmPush', res, this.ruleForm.planjoindate, this.ruleForm.planleavedate, this.ruleForm.notes)
+        this.$emit('confirmPush', res, this.ruleForm.planjoindate, this.ruleForm.planleavedate, this.ruleForm.notes, this.data)
         this.handleClose()
       }
     }

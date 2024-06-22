@@ -1,5 +1,5 @@
 <template>
-  <div class="project">
+  <div class="project-details">
     <div class="project-title">
       <div class="project-bread">
         <el-button type="text" @click="back2list">项目列表</el-button>
@@ -169,63 +169,42 @@
               :header-cell-style="{ color:'#000000', 'line-hight':'23px', 'text-align': 'left','background': 'rgba(240, 241, 245, 1)'}"
 
               >
-              <!--   :span-method="objectSpanMethod"
-              :row-class-name="rowClassName"
-              :cell-class-name="cellClassName"
-              :header-cell-class-name="headerCellClassName" -->
-
               <el-table-column
                 prop="user-account"
-                label="用户账号"
-                width="150">
+                label="用户账号">
               </el-table-column>
               <el-table-column
                 prop="user-name"
-                label="用户名"
-                width="180">
+                label="用户名">
               </el-table-column>
               <el-table-column
                 prop="startdate"
                 label="计划调入时间"
-                :formatter="formateDate"
-                width="180">
+                :formatter="formateDate">
               </el-table-column>
               <el-table-column
                 prop="enddate"
                 label="计划调离时间"
-                :formatter="formateDate"
-                width="180">
+                :formatter="formateDate">
               </el-table-column>
               <el-table-column
                 prop="actualstartdate"
                 label="实际开始时间"
-                :formatter="formateDate"
-                width="180">
+                :formatter="formateDate">
               </el-table-column>
               <el-table-column
                 prop="actualenddate"
                 label="实际结束时间"
-                :formatter="formateDate"
-                width="180">
+                :formatter="formateDate">
               </el-table-column>
               <el-table-column
-                prop="actualenddate"
-                label="项目参与状态"
-                :formatter="formateDate"
-                width="180">
+                prop="status"
+                label="项目参与状态">
               </el-table-column>
-
               <el-table-column
                 fixed="right"
                 label="操作"
                 width="60">
-                <!-- <el-button type="text" @click="exportList2(scope.row)" size="small" :disabled="!isVp">人员借调导出</el-button> -->
-                <!-- <template slot-scope="scope">
-                  <el-button type="text" @click="editObject(scope.row)" size="small" :disabled="!isVp">编辑</el-button>
-                  <el-link type="danger" @click="deleteObject(scope.row)" size="small" :disabled="!isVp">删除</el-link>
-                  <el-button type="text" :disabled="scope.row.status =='已关闭'" @click="showPeopleSet(scope.row)" size="small">添加人员</el-button>
-                </template> -->
-
                 <template slot-scope="scope">
                   <el-dropdown @command="(val) => handleCommand(val, scope.row)" class="table-opt">
                     <span class="el-dropdown-link">
@@ -241,12 +220,12 @@
         </div>
       </div>
 
-      <div class="project-tmp-users" >
+      <!-- @wodelu: 审批中人员列表 -->
+      <!-- <div class="project-tmp-users" >
         <div class="project-tmp-users-title">
           <h2>审批中的人员</h2>
         </div>
         <div class="project-tmp-users-table" >
-          <!-- <hot-table :settings="hotSettings"></hot-table> -->
           <el-table
               :data="users"
               border
@@ -255,10 +234,6 @@
               :header-cell-style="{ color:'#000000', 'line-hight':'23px', 'text-align': 'left','background': 'rgba(240, 241, 245, 1)'}"
 
               >
-              <!--   :span-method="objectSpanMethod"
-              :row-class-name="rowClassName"
-              :cell-class-name="cellClassName"
-              :header-cell-class-name="headerCellClassName" -->
 
               <el-table-column
                 prop="user-account"
@@ -305,13 +280,6 @@
                 fixed="right"
                 label="操作"
                 width="60">
-                <!-- <el-button type="text" @click="exportList2(scope.row)" size="small" :disabled="!isVp">人员借调导出</el-button> -->
-                <!-- <template slot-scope="scope">
-                  <el-button type="text" @click="editObject(scope.row)" size="small" :disabled="!isVp">编辑</el-button>
-                  <el-link type="danger" @click="deleteObject(scope.row)" size="small" :disabled="!isVp">删除</el-link>
-                  <el-button type="text" :disabled="scope.row.status =='已关闭'" @click="showPeopleSet(scope.row)" size="small">添加人员</el-button>
-                </template> -->
-
                 <template slot-scope="scope">
                   <el-dropdown @command="(val) => handleCommand(val, scope.row)" class="table-opt">
                     <span class="el-dropdown-link">
@@ -325,7 +293,7 @@
               </el-table-column>
           </el-table>
         </div>
-      </div>
+      </div> -->
     </div>
     <pushProjectResouces :pushProps="pushProps" @confirmPush="confirmPush" v-if="pushProps.dialogVisible" />
     <!-- <addProject :addProjectProps="pushProps" v-if="pushProps.dialogVisible"/> -->
@@ -484,19 +452,11 @@ export default {
       // const row = this.tableTreeData.filter(it => it.id === rowdata.parentId)[0]
       if (!row) return;
       if (command == '调离'){
-        console.log('DEBUG alfredyang 调离开始')
         this.confirmPop(row)
         
       } else if (command == '跳转') {
-        console.log('DEBUG alfredyang 调离开始')
         // TODO : 跳转到审批详情
       }
-
-      // else if (command == '删除'){
-      //   this.deleteObject(row)
-      // } else if (command == '添加人员'){
-      //   this.showPeopleSet(row)
-      // }
     },
     handleClickDropdown(e){
       this.activeRow = e
@@ -508,9 +468,9 @@ export default {
         // return { id: x.id, name: x['user-name']}
       // })
     },
-    async confirmPush(pushUsers, planjoindate, planleavedate, notes) {
-      console.log('DEBUG alfredyang push resouces')
-      console.log(pushUsers)
+    async confirmPush(pushUsers, planjoindate, planleavedate, notes, users) {
+      console.log(users)
+      debugger
 
       const adi = this.users.map((x) => x['user-account'])
       const padi = pushUsers.filter((x) => adi.indexOf(x) !== -1)
@@ -526,17 +486,11 @@ export default {
       } 
       
       if (sadi.length !== 0) {
-        this.$message({
-          type: 'success',
-          message: `选定用户已经提交调入审批`
-        })
-
-        // TODO: @alfred, 与刘哲对 调入
-        console.log('DEBUG: alfredyang project push resource') 
-
+        const userNames = users.filter(it => sadi.includes(it.key)).map(it => it.label).toString()
         const options = sadi.map((x) => {
           return {
             typename: "Projectuserlog",
+            description: `向项目${this.project.attributes.name}中调入人员${userNames}`,
             data: {
               account: x,
               planjoindate: planjoindate.toISOString().substring(0,10), // 前十位
@@ -545,13 +499,12 @@ export default {
             }
           }
         })
-        console.log(options)
-
         const data = {
           "cat": "create",
           "name": "flow-project-add-users",
           "flowdatawrap": {
             "typename": "Project",
+            description: `向项目${this.project.attributes.name}中调入人员${userNames}`,
             "data": {}
           },
           "stepdatawrap": options,
@@ -561,22 +514,30 @@ export default {
           "datadate": new Date().toISOString().substring(0,10) // 前十位 
         }
 
-        const res = await func_approve_flow(data)
-        console.log(res)
+        func_approve_flow(data).then(res => {
+          
+          this.$router.go(0)
+          this.$message({
+            type: 'success',
+            message: `选定用户已经提交调入审批`
+          })
+        }).catch(err => {
+          this.$message({
+            type: 'error',
+            message: `调入审批失败`
+          })
+        })
         // TODO: @wodelu, 可能会出现失败
-        this.$router.go(0)
       }
     },
     async confirmPop(row) {
-      console.log('DEBUG alfredyang push resouces')
       const account = row['user-account']
       const options = [{
-        typename: "Projectuserlog",
-        data: {
-          account: account
-          // planjoindate: planjoindate.toISOString().substring(0,10), // 前十位
-          // planleavedate: planleavedate.toISOString().substring(0,10),// 前十位
-          // notes: notes
+        "typename": "Projectuserlog",
+        "description": `从项目${this.project.attributes.name}中调离人员 ${row['user-name']}`,
+        "data": {
+          "project": this.project.id,
+          "notes": null
         }
       }]
      
@@ -584,25 +545,29 @@ export default {
         "cat": "create",
         "name": "flow-project-remove-users",
         "flowdatawrap": {
-          "typename": "Project",
+          "typename": "User",
+          "description": `从项目${this.project.attributes.name}中调离人员 ${row['user-name']}`,
           "data": {}
         },
         "stepdatawrap": options,
         "params": {
-          'project': this.project.id
+          "account": account
         },
-        "datadate": new Date().toISOString().substring(0,10) // 前十位 
+        "datadate": new Date().toISOString().substring(0,10)
       }
 
-      const res = await func_approve_flow(data)
-      console.log(res)
-      
-      this.$message({
-          type: 'success',
-          message: `提交 ${row['user-name']} 的调离申请`
+      func_approve_flow(data).then(res => {
+        this.$message({
+            type: 'success',
+            message: ` ${row['user-name']} 的调离申请提交成功`
+        })
+        this.$router.go(0)
+      }).catch(err => {
+        this.$message({
+            type: 'error',
+            message: ` ${row['user-name']} 的调离申请提交失败`
+        })
       })
-      // TODO: @wodelu, 可能会出现失败
-      this.$router.go(0)
     }
   }
 }
@@ -612,18 +577,17 @@ export default {
   #addProject .el-form-item__label {
     color:rgba(141, 145, 165, 1) !important; /* 修改为你想要的颜色 */
   }
-
-
   #peopleEditP input.el-input__inner {
       width: 135px !important;
   }
 
-  .project {
+  .project-details {
     display: flex;
     flex-direction: column;
-    height: 1000px;  // @wodelu
+    height: calc(100vh - 60px);  // @wodelu
     // height: 20000px;
-    overflow-y: scroll;
+    overflow: auto;
+    background: #fff;
 
     .project-title {
       display: flex;

@@ -11,7 +11,6 @@
     <el-table
       :data="tableData"
       style="width: 100%;"
-      :span-method="objectSpanMethod"
       :height="tableHeight"
       tooltip-effect="dark"
       border
@@ -20,8 +19,6 @@
       element-loading-text="拼命加载中"
       element-loading-spinner="el-icon-loading"
       :header-cell-style="{ color:'#000000', 'line-hight':'50px', 'text-align': 'center'}"
-      :row-class-name="rowClassName"
-      :cell-class-name="cellClassName"
       :header-cell-class-name="headerCellClassName"
       >
       <el-table-column
@@ -29,7 +26,7 @@
         align="center"
         width="130">
         <template slot-scope="scope">
-          {{ scope.row.flowData ? dateFormat('YYYY-mm-dd',scope.row.flowData.datadate) : '' }}
+          {{ scope.row.datadate ? dateFormat('YYYY-mm-dd',scope.row.datadate) : '' }}
         </template>
       </el-table-column>
       <el-table-column
@@ -38,15 +35,15 @@
         align="center"
         width="140">
         <template slot-scope="scope">
-          <el-link v-if="scope.row.flowData.status">
-            <i class="el-icon-success" v-if="scope.row.flowData.status == '审核通过'" style="color:#13ce66">
-              {{ scope.row.flowData.status  }}
+          <el-link v-if="scope.row.status">
+            <i class="el-icon-success" v-if="scope.row.status == '审核通过'" style="color:#13ce66">
+              {{ scope.row.status  }}
             </i>
-            <i class="el-icon-error" v-else-if="scope.row.flowData.status == '待提交'" style="color:#F56C6C">
-              {{ scope.row.flowData.status  }}
+            <i class="el-icon-error" v-else-if="scope.row.status == '待提交'" style="color:#F56C6C">
+              {{ scope.row.status  }}
             </i>
             <i class="el-icon-edit-outline" v-else style="color:#FF7900">
-              {{ scope.row.flowData.status  }}
+              {{ scope.row.status  }}
             </i>
           </el-link>
         </template>
@@ -57,99 +54,10 @@
         align="left">
         <template slot-scope="scope">
           <div>
-            <el-descriptions title="" :column="3" size="mini">
-                <el-descriptions-item  
-                  v-if="key !== 'flowData' && key !== 'stepData'"
-                  v-for="(value, key) in scope.row" :key="key" :label="key">{{ value }}</el-descriptions-item>
-            </el-descriptions>
-              <!-- <div >
-                <span v-if="key !== 'flowData' && key !== 'stepData'">{{ key }}: ；</span>
-              </div> -->
+            {{ scope.row.datawrap ?  scope.row.datawrap.description : '--'}}
           </div>
         </template>
       </el-table-column>
-      <!-- <el-table-column
-        prop="projectkey"
-        label="项目"
-        align="center"
-        style="padding: 0;"
-        width="260">
-        <template slot-scope="scope">
-          <div class="projectkey">
-            <el-tag v-if="scope.row.projectkey" class="table-tag-cell" style="margin-bottom: 2px;width: 240px;" type="info">
-              {{ scope.row.projectkey === '售前项目' ? scope.row.secprojectname : filterName(scope.row.projectkey) }}
-            </el-tag>
-          </div>
-        </template>
-      </el-table-column>
-      <el-table-column
-        label="审核人"
-        align="center"
-        style="padding: 0;"
-        width="140">
-        <template slot-scope="scope">
-          <div class="reviewer_account">
-            <span v-if="scope.row.stepData">{{ getUserCNName(scope.row.stepData.approver) }}</span>
-            <span v-else></span>
-          </div>
-        </template>
-      </el-table-column>
-      <el-table-column
-        prop="summary"
-        label="任务"
-        show-overflow-tooltip
-        min-width="180">
-        <template slot-scope="scope">
-        <span class="summary-cell">
-          {{ scope.row.summary }}
-        </span>
-      </template>
-      </el-table-column>
-      <el-table-column
-        prop="worktype"
-        align="center"
-        label="工时类型"
-        width="150">
-        <template slot-scope="scope">
-          <div  class="worktype">
-            <el-tag v-if="scope.row.worktype" style="margin-bottom: 2px;width: 106px;" effect="plain" type="warning">{{ scope.row.worktype }}</el-tag>
-          </div>
-        </template>
-      </el-table-column>
-      <el-table-column
-        prop="normaltime"
-        label="正常工时 | 加班工时"
-        align="center"
-        width="132">
-        <template slot-scope="scope">
-          <div  class="normal-time">
-            <span class="normaltime">{{ scope.row.normaltime }}小时</span>
-            <span class="separate">|</span>
-            <span class="overtime">{{ scope.row.overtime }}小时</span>
-          </div>
-        </template>
-      </el-table-column>
-      <el-table-column
-        label="描述"
-        width="50">
-        <template slot-scope="scope">
-          <el-popover
-            placement="right"
-            trigger="click">
-            <el-descriptions class="margin-top" title="详细信息" :column="2" size="mini" border>
-              <el-descriptions-item>
-                <template slot="label">
-                  <i class="el-icon-tickets"></i>
-                  详情描述
-                </template>
-                {{ !scope.row.comments?'未填写':scope.row.comments }}
-              </el-descriptions-item>
-            </el-descriptions>
-            <svg-icon slot="reference" icon-class="详情" style="cursor: pointer;" />
-          </el-popover>
-
-        </template>
-      </el-table-column> -->
       <el-table-column
         fixed="right"
         align="center"
@@ -163,11 +71,8 @@
             </span>
             <el-dropdown-menu slot="dropdown">
                 <el-dropdown-item
-                :disabled="scope.row.flowData.status !== '待提交'"
-                command="编辑">编辑</el-dropdown-item>
-                <el-dropdown-item
-                :disabled="scope.row.flowData.status !== '审核中'"
-                command="撤回">撤回</el-dropdown-item>
+                :disabled="scope.row.status !== '审核中'"
+                command="关闭">关闭</el-dropdown-item>
             </el-dropdown-menu>
           </el-dropdown>
         </template>
@@ -260,7 +165,7 @@ export default {
     matchDate(row) {
       console.log(row)
       const nowdate = new Date()
-      const rowdate = new Date(row.flowData.datadate)
+      const rowdate = new Date(row.datadate)
       // const nowdateYear = nowdate.getFullYear()
       const nowdateMonth = nowdate.getMonth() + 1
       const nowdateDate = nowdate.getDate()
@@ -274,28 +179,14 @@ export default {
       return true;
     },
     handleCommand(command, rowdata) {
-      const row = this.tableTreeData.find(it => it.id === rowdata.flowData.id)
+      const row = this.tableTreeData.find(it => it.id === rowdata.id)
       if (!row) return;
-      if (command == '编辑'){
-        if (!this.matchDate(rowdata)) {
-          this.$message({
-            message: '不能修改本月份之前数据',
-            type: 'warning'
-          });
-          return;
-        }
-        this.editer(row,'update')
-      } else if (command == '撤回'){
+      if (command == '关闭'){
         this.handleClick(row)
       }
     },
     handleClickDropdown(e){
       this.activeRow = e
-    },
-    rowClassName({ row, rowIndex }) {
-      // 在此处根据条件来判断是否需要显示多选框，返回对应的类名
-      // 示例：根据 row 的某个属性来判断是否显示多选框
-      return (row.hasChildren&&row.status!=='审核通过') ? 'show-checkbox-row' : 'hidden-checkbox-row';
     },
     getProjects(){
       this.$api['findAll']('projects',{level:2}).then(res=>{
@@ -315,313 +206,27 @@ export default {
         return false
       }
     },
-    filterName(projectkey){
-      const arr = this.projectReviewers.filter(item=>{
-        return item.project_key === projectkey
-      })
-      if(arr.length>0){
-        return arr[0].project_name
-      }else{
-        let arr2 = this.projects1.filter(item=>{
-          return item.shortname == projectkey
-        })
-        if(arr2.length>0){
-          return arr2[0].name
-        }else{
-          return projectkey
-        }
-        this.$api['findAll']('projects',{shortname:projectkey}).then(res=>{
-          return res.data[0].name
-        })
-      }
-    },
-    isEgo(row){
-      return {
-        isReviewers:false,
-        review:false
-      }
-    },
-    objectSpanMethod:function ({ row, column, rowIndex, columnIndex }) {
-      if (columnIndex === 0 || columnIndex === 1 || column.label === '操作') {
-        if (rowIndex === 0 || row.flowData.datadate != this.tableData[rowIndex-1].flowData.datadate) {
-          let rowspan = 0;
-          this.tableData.forEach( element => {
-            if (element.flowData.datadate === row.flowData.datadate) {
-              rowspan ++;
-            }
-          });
-          return [rowspan, 1];
-        }else {
-          return [0, 0];
-        }
-      }
-    },
     headerCellClassName({row, column, rowIndex, columnIndex}) {
-      if (column.label === '状态' || column.label === '描述') {
-        return "headerCelldefault withBorder"
-      } else if (column.label === '任务' || column.label === '项目') {
-        return "headerCelldefault textLeft"
-      }
       return "headerCelldefault"
     },
-    cellClassName({row,column,rowIndex,columnIndex}){
-      if(columnIndex === 0){
-        return "columnIndex0"
-      }
-      if(columnIndex === 1 || column.label === '操作'){
-        return "columnIndex1"
-      }
-    },
-    setReviewstatus(reviewstatus){
-      if(reviewstatus === "审核不通过"){
-        return {
-          status:"审核不通过",
-          type:'danger'
-        }
-      }else if(reviewstatus === "未审核"){
-        return {
-          status:"未审核",
-          type:'info'
-        }
-      }else if(reviewstatus === "审核通过"){
-        return {
-          status:"审核通过",
-          type:'success'
-        }
-      }else{
-        return {
-          status:"审核中",
-          type:'primary'
-        }
-      }
-    },
-    // pass(row){
-    //   // 新审核
-    //   this.$confirm(`通过账户 ${row.account}的日报(${this.dateFormat('YYYY-mm-dd',row.date)}日)`, '操作提示', {
-    //     confirmButtonText: '确定',
-    //     cancelButtonText: '取消',
-    //     type: 'success'
-    //   }).then(() => {
-    //     let index = null;
-    //     for(let i=0;i<row.reviewers.length;i++){
-    //       if(row.reviewers[i] == Cookies.get('account')){
-    //         index = i;
-    //       }
-    //     }
-    //     if(index !== null){
-    //       let status;
-    //       row.flowData.status[index] = 1;
-    //       let idx = row.flowData.status.filter((item)=>{
-    //         return item == 0
-    //       })
-    //       let noPass = row.flowData.status.filter((item)=>{
-    //         return item == -1
-    //       })
-    //       if(noPass.length > 0){
-    //         status = "审核不通过"
-    //       }else{
-    //         if(idx.length > 0 ){
-    //           status = "审核中"
-    //         }else{
-    //           status = "审核通过"
-    //         }
-    //       }
-    //       this.$api['updateItem']('reports',row.id,{
-    //         account:row.account,
-    //         date:row.date,
-    //         status:status,
-    //         reviewers:row.reviewers,
-    //         reviewstatus:row.flowData.status,
-    //         department:row.department,
-    //         normaltime:row.normaltime,
-    //         overtime:row.overtime,
-    //         projects:row.projects
-    //       }).then(res=>{
-    //         this.getList(this.searchInfo)
-    //       })
-    //     }else{
-    //       this.$message({
-    //         message: '您没有审核权限',
-    //         type: 'warning'
-    //       });
-    //     }
-    //   }).catch(() => {
-
-    //   });
-    // },
-    noPass(row){
-      this.$confirm(`不通过账户 ${row.account}的日报(${this.dateFormat('YYYY-mm-dd',row.date)}日)`, '操作提示', {
-        confirmButtonText: '确定',
-        cancelButtonText: '取消',
-        type: 'error'
-      }).then(() => {
-
-
-        this.$prompt('请输入不通过原因', '输入原因', {
-        confirmButtonText: '确定',
-        cancelButtonText: '取消',
-        inputPattern: /^[^\s]+[\s]*.*$/,
-        inputErrorMessage: '不能为空'
-        }).then(({ value }) => {
-          // 审核
-          let index = null;
-          for(let i=0;i<row.reviewers.length;i++){
-            if(row.reviewers[i] == Cookies.get('account')){
-              index = i;
-            }
-          }
-          if(index !== null){
-            row.flowData.status[index] = -1;
-            this.$api['updateItem']('reports',row.id,{
-              account:row.account,
-              date:row.date,
-              status:"审核不通过",
-              reviewers:row.reviewers,
-              reviewstatus:row.flowData.status,
-              department:row.department,
-              normaltime:row.normaltime,
-              overtime:row.overtime,
-              projects:row.projects,
-              rejectreason:value
-            }).then(res=>{
-              this.getList(this.searchInfo)
-            })
-          }else{
-            this.$message({
-              message: '您没有审核权限',
-              type: 'warning'
-            });
-          }
-          // 审核
-        }).catch(() => {
-          this.$message({
-            type: 'info',
-            message: '取消'
-          });
-        });
-
-
-
-
-      }).catch(() => {
-
-      });
-    },
-    rePass(row){
-      this.$confirm(`重审账户 ${row.account}的日报(${this.dateFormat('YYYY-mm-dd',row.date)}日)`, '操作提示', {
-        confirmButtonText: '通过',
-        cancelButtonText: '不通过',
-        type: 'error'
-      }).then(() => {
-        let index = null;
-        for(let i=0;i<row.reviewers.length;i++){
-          if(row.reviewers[i] == Cookies.get('account')){
-            index = i;
-          }
-        }
-
-        if(index !== null){
-          row.flowData.status[index] = 1;
-          let status = ''
-          let idx = row.flowData.status.filter((item)=>{
-            return item == 0
-          })
-          let noPass = row.flowData.status.filter((item)=>{
-            return item == -1
-          })
-
-          if(noPass.length > 0){
-            status = "审核不通过"
-          }else{
-            if(idx.length > 0){
-              status = "审核中"
-            }else{
-              status = "审核通过"
-            }
-          }
-
-          this.$api['updateItem']('reports',row.id,{
-            account:row.account,
-            date:row.date,
-            status:status,
-            reviewers:row.reviewers,
-            reviewstatus:row.flowData.status,
-            department:row.department,
-            normaltime:row.normaltime,
-            overtime:row.overtime,
-            projects:row.projects
-          }).then(res=>{
-            this.getList(this.searchInfo)
-          })
-        }else{
-          this.$message({
-            message: '您没有审核权限',
-            type: 'warning'
-          });
-        }
-      }).catch(() => {
-        let index = null;
-        for(let i=0;i<row.reviewers.length;i++){
-          if(row.reviewers[i] == Cookies.get('account')){
-            index = i;
-          }
-        }
-        if(index !== null){
-          row.flowData.status[index] = -1;
-          // 审核不通过
-          this.$prompt('请输入不通过原因', '输入原因', {
-          confirmButtonText: '确定',
-          cancelButtonText: '取消',
-          inputPattern: /^[^\s]+[\s]*.*$/,
-          inputErrorMessage: '不能为空'
-          })
-          .then(({ value }) => {
-            this.$api['updateItem']('reports',row.id,{
-              account:row.account,
-              date:row.date,
-              status:"审核不通过",
-              reviewers:row.reviewers,
-              reviewstatus:row.flowData.status,
-              department:row.department,
-              normaltime:row.normaltime,
-              overtime:row.overtime,
-              projects:row.projects,
-              rejectreason:value
-            }).then(res=>{
-              this.getList(this.searchInfo)
-            })
-
-          })
-          // 审核不通过
-
-        }else{
-          this.$message({
-            message: '您没有审核权限',
-            type: 'warning'
-          });
-        }
-      });
-    },
     handleClick(row) {
-      func_approve_flow({
-        "cat": "recall", 
-        "flow": row.id
-      }).then(res => {
-        this.$message({
-          message: '撤回日报成功',
-          type: 'success'
-        });
-        this.getList(this.searchInfo)
-      }).catch(err => {
-        const msg = err.errors[0].detail
-        this.$message({
-          message: msg,
-          type: 'error'
-        });
-      })
-    },
-    editer(row,type){
-      this.$emit('openEditerDaily',true,type,row, this.projects1)
+      //@wodelu:关闭审核逻辑
+      // func_approve_flow({
+      //   "cat": "recall", 
+      //   "flow": row.id
+      // }).then(res => {
+      //   this.$message({
+      //     message: '关闭日报成功',
+      //     type: 'success'
+      //   });
+      //   this.getList(this.searchInfo)
+      // }).catch(err => {
+      //   const msg = err.errors[0].detail
+      //   this.$message({
+      //     message: msg,
+      //     type: 'error'
+      //   });
+      // })
     },
     handleSizeChange(val) {
       this.options.limit = val
@@ -661,106 +266,47 @@ export default {
         let list = res.data
         self.total = res.count
         self.tableTreeData = list
-        const steps = list.map(it => {
-          it.steps.forEach(step => {
-            step.flowData = {
-              "name": it.name,
-              "alias": it.alias,
-              "cat": it.cat,
-              "status": it.status,
-              "submitter": it.submitter,
-              "datadate": it.datadate,
-              "created": it.created,
-              "updated": it.updated,
-              "id": it.id
-            }
-          })
-          const item = it.steps
-          return item
-        }).flat()
-        const stepdatawrap = steps.map(it => {
-          it.datawrap.forEach(datawrapItem => {
-            datawrapItem.flowData = it.flowData
-            datawrapItem.stepData = {
-              approver: it.approver
-            }
-          })
-          const item = it.datawrap
-          return item
-        }).flat()
-        const tasks = stepdatawrap.map(it => {
-          const item = it.data
-          it.data.flowData = it.flowData
-          it.data.stepData = it.stepData
-          return item
-        })
-        const accounts = Array.from(new Set(steps.map(it => it.approver))).filter(it => it).toString()
-        await this.getUserNames(accounts)
-        self.tableData = tasks
-        self.fiftertableData = tasks
+        // const steps = list.map(it => {
+        //   it.steps.forEach(step => {
+        //     step.flowData = {
+        //       "name": it.name,
+        //       "alias": it.alias,
+        //       "cat": it.cat,
+        //       "status": it.status,
+        //       "submitter": it.submitter,
+        //       "datadate": it.datadate,
+        //       "created": it.created,
+        //       "updated": it.updated,
+        //       "id": it.id
+        //     }
+        //   })
+        //   const item = it.steps
+        //   return item
+        // }).flat()
+        // const stepdatawrap = steps.map(it => {
+        //   it.datawrap.forEach(datawrapItem => {
+        //     datawrapItem.flowData = it.flowData
+        //     datawrapItem.stepData = {
+        //       approver: it.approver
+        //     }
+        //   })
+        //   const item = it.datawrap
+        //   return item
+        // }).flat()
+        // const tasks = stepdatawrap.map(it => {
+        //   const item = it.data
+        //   it.data.flowData = it.flowData
+        //   it.data.stepData = it.stepData
+        //   return item
+        // })
+        // const accounts = Array.from(new Set(list.map(it => it.approver))).filter(it => it).toString()
+        // await this.getUserNames(accounts)
+        self.tableData = list
+        self.fiftertableData = list
+        console.log(list)
         self.loading = false;
       })
-      // this.$api['findAll']('reports',options).then(async res=>{
-      //   let list = JSON.parse(JSON.stringify(res.data))
-      //   self.total = res.count;
-      //   for(let i=0;i<list.length;i++){
-      //     list[i].hasChildren = true;
-      //     let relationships = list[i].relationships.tasks.data;
-      //     list[i].children = this.setChildren(relationships,res.included);
-      //   }
-      //   self.tableTreeData = list
-      //   const arr = self.fn(list)
-      //   const accounts = Array.from(new Set(arr.map(it => it.reviewer))).filter(it => it).toString()
-      //   await this.getUserNames(accounts)
-      //   self.tableData = arr
-      //   self.fiftertableData = arr
-      //   console.log(this.fiftertableData,'fiftertableData');
-      //   self.loading = false;
-      // })
     },
-    // fn(source, top){
-    //   let res = []
-    //   source.forEach(el=>{
-    //       if (!el.children) {
-    //         const val = el
-    //         val.date = top.date
-    //         val.reviewstatus = top.reviewstatus
-    //         val.rejectreason = top.rejectreason
-    //         val.reviewers = top.reviewers
-    //         val.parentId = top.id
-    //         res.push(val)
-    //       }
-    //       el.children && res.push(...this.fn(el.children, el))
-    //   })
-    //   return res
-    // },
-    // setChildren(relationships,included){
-    //   let arr = []
-    //   for(let i=0;i<relationships.length;i++){
-    //     for(let j=0;j<included.length;j++){
-    //       if(relationships[i].id == included[j].id){
-    //         arr.push(included[j])
-    //       }
-    //     }
-    //   }
-    //   return arr;
-    // },
-    // load(tree, treeNode, resolve) {
-    //   this.$api['findAll'](`tasks`,{
-    //     report:tree.id
-    //   }).then(res=>{
-    //     resolve(res.data)
-    //   })
-    // },
-    // sum(arr,key) {
-    //   var s = 0;
-    //   for (var i=arr.length-1; i>=0; i--) {
-    //     if(arr[i][key]!== '' && arr[i][key]!== null){
-    //       s += arr[i][key];
-    //     }
-    //   }
-    //   return s;
-    // },
     dateFormat(fmt, date) {
       if (date){
         const dateTimePart = date.substring(0, 10);

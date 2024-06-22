@@ -17,14 +17,11 @@
       :height="tableHeight"
       tooltip-effect="dark"
       border
-      :span-method="objectSpanMethod"
       lazy
       v-loading="loading"
       element-loading-text="拼命加载中"
       element-loading-spinner="el-icon-loading"
       :header-cell-style="{ color:'#000000', 'line-hight':'50px', 'text-align': 'center'}"
-      :row-class-name="rowClassName"
-      :cell-class-name="cellClassName"
       :header-cell-class-name="headerCellClassName"
       @selection-change="handleSelectionChange"
       :selectable="selectableFunc">
@@ -38,7 +35,7 @@
         align="center"
         width="130">
         <template slot-scope="scope">
-          {{ scope.row.flowData ? dateFormat('YYYY-mm-dd',scope.row.flowData.datadate) : '' }}
+          {{ scope.row.flow ? dateFormat('YYYY-mm-dd',scope.row.flow.datadate) : '' }}
         </template>
       </el-table-column>
       <el-table-column
@@ -48,7 +45,7 @@
         width="140">
         <template slot-scope="scope">
             <div  class="reviewer_account">
-              <span style="color: #FF7900;" v-if="scope.row.flowData">{{ getUserCNName(scope.row.flowData.submitter) }}</span>
+              <span style="color: #FF7900;" v-if="scope.row.flow">{{ getUserCNName(scope.row.flow.submitter) }}</span>
               <span v-else></span>
             </div>
           </template>
@@ -59,88 +56,10 @@
         align="left">
         <template slot-scope="scope">
           <div>
-            <el-descriptions title="" :column="3" size="mini">
-                <el-descriptions-item  
-                  v-if="key !== 'flowData' && key !== 'stepData'"
-                  v-for="(value, key) in scope.row" :key="key" :label="key">{{ value }}</el-descriptions-item>
-            </el-descriptions>
-              <!-- <div >
-                <span v-if="key !== 'flowData' && key !== 'stepData'">{{ key }}: ；</span>
-              </div> -->
+            {{ scope.row.datawrap[0] ?  scope.row.datawrap[0].description : '--'}}
           </div>
         </template>
       </el-table-column>
-      <!-- <el-table-column
-        prop="projectkey"
-        label="项目"
-        align="center"
-        style="padding: 0;"
-        width="260">
-        <template slot-scope="scope">
-          <div class="projectkey">
-            <el-tag v-if="scope.row.projectkey" class="table-tag-cell" style="margin-bottom: 2px;width: 240px;" type="info">
-              {{ scope.row.projectkey === '售前项目' ? scope.row.secprojectname : filterName(scope.row.projectkey) }}
-            </el-tag>
-            <span v-else></span>
-          </div>
-        </template>
-      </el-table-column>
-      <el-table-column
-        prop="worktype"
-        label="任务"
-        show-overflow-tooltip
-        min-width="180">
-        <template slot-scope="scope">
-          <span class="summary-cell">
-            {{ scope.row.summary }}
-          </span>
-        </template>
-      </el-table-column>
-      <el-table-column
-        prop="worktype"
-        align="center"
-        label="工时类型"
-        width="150">
-        <template slot-scope="scope">
-          <div  class="worktype">
-            <el-tag v-if="scope.row.worktype" style="margin-bottom: 2px;width: 106px;" effect="plain" type="warning">{{ scope.row.worktype }}</el-tag>
-            <span v-else></span>
-          </div>
-        </template>
-      </el-table-column>
-      <el-table-column
-        prop="normaltime"
-        label="正常工时 | 加班工时"
-        align="center"
-        min-width="132">
-        <template slot-scope="scope">
-          <div  class="normal-time">
-            <span class="normaltime">{{ scope.row.normaltime }}小时</span>
-            <span class="separate">|</span>
-            <span class="overtime">{{ scope.row.overtime }}小时</span>
-          </div>
-        </template>
-      </el-table-column> -->
-      <!-- <el-table-column
-        label="描述"
-        width="50">
-        <template slot-scope="scope">
-          <el-popover
-            placement="right"
-            trigger="click">
-            <el-descriptions class="margin-top" title="详细信息" :column="2" size="mini" border>
-              <el-descriptions-item>
-                <template slot="label">
-                  <i class="el-icon-tickets"></i>
-                  详情描述
-                </template>
-                {{ !scope.row.comments?'未填写':scope.row.comments }}
-              </el-descriptions-item>
-            </el-descriptions>
-            <svg-icon slot="reference" icon-class="详情" style="cursor: pointer;" />
-          </el-popover>
-        </template>
-      </el-table-column> -->
       <el-table-column
         fixed="right"
         align="center"
@@ -153,7 +72,6 @@
               <el-button @click="handleClickDropdown(scope.row)" type="text" size="small" icon="el-icon-more"></el-button>
             </span>
             <el-dropdown-menu slot="dropdown">
-              <!-- 首次审核 -->
               <el-dropdown-item
                 v-if="!isEgo(scope.row).review"
                 :disabled="(isEgo(scope.row).isNoPass&&(isEgo(scope.row).noPassName.toString()!==user_department.self_account))"
@@ -166,21 +84,6 @@
                   <span><i class="el-icon-warning" style="color:#E6A23C"></i></span>
                 </el-tooltip>
               </el-dropdown-item>
-              <!-- 重新审核 -->
-              <el-dropdown-item
-                v-if="isEgo(scope.row).review && ((scope.row.status == '已审核' || scope.row.status == '审核不通过' || scope.row.status == '审核中' || scope.row.status == '审核通过'))"
-                :disabled="((scope.row.status == '审核不通过')&&(isEgo(scope.row).noPassName.toString()!=user_department.self_account))"
-                command="重新审核">
-                重新审核
-                <el-tooltip
-                  v-if="isEgo(scope.row).review && isEgo(scope.row).isNoPass&&(isEgo(scope.row).noPassName.toString()==user_department.self_account)"
-                  class="item" effect="dark"
-                  :content="`已被审核员 ${isEgo(scope.row).noPassName.toString()} 置为不通过 `+(scope.row.rejectreason?scope.row.rejectreason:'')"
-                  placement="left">
-                  <i class="el-icon-warning" style="color:#E6A23C"></i>
-                </el-tooltip>
-              </el-dropdown-item>
-              <!-- <el-dropdown-item command="详情">详情</el-dropdown-item> -->
             </el-dropdown-menu>
           </el-dropdown>
         </template>
@@ -191,11 +94,11 @@
     <el-dialog
       :visible.sync="dialogVisible"
       v-if="dialogVisible"
-      title="审核日报"
+      title="审核"
       width="400px"
       :before-close="handleClose"
       >
-      <span style="margin: 0px;" > {{`审核账户 ${getUserCNName(this.rowReviewRow.flowData.submitter)} 的日报(${this.dateFormat('YYYY-mm-dd',this.rowReviewRow.flowData.datadate)}日)`}}</span>
+      <span style="margin: 0px;" > {{`审核账户 ${getUserCNName(this.rowReviewRow.flow.submitter)} 的申请(${this.dateFormat('YYYY-mm-dd',this.rowReviewRow.flow.datadate)}日)`}}</span>
 
       <br>
       <br>
@@ -216,8 +119,6 @@
 
       <span slot="footer" class="dialog-footer">
         <el-button size="mini" @click="dialogVisible = false">取 消</el-button>
-        <!-- <el-button size="mini" type="primary" v-if="(this.rowReviewRow.status == '已审核' || this.rowReviewRow.status == '审核不通过' || this.rowReviewRow.status == '审核中' || this.rowReviewRow.status == '审核通过')" @click="reSubmitReview">确定</el-button>
-        <el-button size="mini" type="primary" v-else @click="submitReview" >确定</el-button> -->
         <el-button size="mini" type="primary" @click="submitReview" >确定</el-button>
       </span>
 
@@ -316,7 +217,7 @@ export default {
       return data ? data.name.charAt(data.name.length - 1) : val.split('.').pop()
     },
     handleCommand(command, rowdata) {
-      const row = this.tableTreeData.find(it => it.id === rowdata.stepData.id)
+      const row = this.tableTreeData.find(it => it.id === rowdata.id)
       if (!row) return;
       if (command == '审核'){
         this.showReviewDialog(row,'pass')
@@ -353,9 +254,10 @@ export default {
     // 新审核
     submitReview() {
       let row = this.rowReviewRow
+      debugger
       if(this.reviewStatus === '不通过'){
         const params = {
-          "flow": row.flowData['_id'], 
+          "flow": row.flow['_id'], 
           "step": row.id, 
           "status": "审核不通过"
         }
@@ -370,7 +272,7 @@ export default {
 
       }else{
         const params = {
-          "flow": row.flowData['_id'], 
+          "flow": row.flow['_id'], 
           "step": row.id, 
           "status": "审核通过"
         }
@@ -397,8 +299,8 @@ export default {
       self.loading = true
       const params = this.multipleSelection.map((obj) => {
         return {
-          "flow": obj.flowData['_id'], 
-          "step": obj.stepData.id, 
+          "flow": obj.flow['_id'], 
+          "step": obj.id, 
           "status": "审核通过"
         }
       });
@@ -422,11 +324,6 @@ export default {
         this.multipleSelection= []
       }
       self.loading = false
-    },
-    rowClassName({ row, rowIndex }) {
-      // 在此处根据条件来判断是否需要显示多选框，返回对应的类名
-      // 示例：根据 row 的某个属性来判断是否显示多选框
-      return (row.status!=='审核通过') ? 'show-checkbox-row' : 'hidden-checkbox-row';
     },
     handleSelectionChange(val){
       for (const item of val) {
@@ -485,36 +382,8 @@ export default {
         review:false
       }
     },
-    objectSpanMethod:function ({ row, column, rowIndex, columnIndex }) {
-      if (columnIndex === 0 || column.label === '日期' || column.label === '操作' || column.label === '填写人') {
-        if (rowIndex === 0 || row.flowData.datadate != this.tableData[rowIndex-1].flowData.datadate) {
-          let rowspan = 0;
-          this.tableData.forEach( element => {
-            if (element.flowData.datadate === row.flowData.datadate && element.account === row.account) {
-              rowspan ++;
-            }
-          });
-          return [rowspan, 1];
-        }else {
-          return [0, 0];
-        }
-      }
-    },
     headerCellClassName({row, column, rowIndex, columnIndex}) {
-      if (columnIndex === 0 || column.label === '状态' || column.label === '描述') {
-        return "headerCelldefault withBorder"
-      } else if (column.label === '任务' || column.label === '项目') {
-        return "headerCelldefault textLeft"
-      }
       return "headerCelldefault"
-    },
-    cellClassName({row,column,rowIndex,columnIndex}){
-      if(column.label === '日期'){
-        return "columnIndex0"
-      }
-      if(column.label === '填写人' || column.label === '操作'){
-        return "columnIndex1"
-      }
     },
     setReviewstatus(reviewstatus){
       if(reviewstatus === "审核不通过"){
@@ -574,61 +443,15 @@ export default {
       }
       this.$api['findAll']('review-steps', options).then(async res => {
         let list = res.data
+        const accounts = Array.from(new Set(list.map(it => it.flow.submitter))).filter(it => it).toString()
+        await this.getUserNames(accounts)
         self.total = res.count
         self.tableTreeData = list
-        const steps = list.map(it => {
-          it.flowData = it.flow
-          return it
-        }).flat()
-        const stepdatawrap = steps.map(it => {
-          it.datawrap.forEach(datawrapItem => {
-            datawrapItem.flowData = it.flowData
-            datawrapItem.stepData = {
-              approver: it.approver,
-              status: it.status,
-              id: it.id
-            }
-          })
-          const item = it.datawrap
-          return item
-        }).flat()
-        const tasks = stepdatawrap.map(it => {
-          const item = it.data
-          it.data.flowData = it.flowData
-          it.data.stepData = it.stepData
-          return item
-        })
-        const submitter_arr = list.map(it => it.flow.submitter)
-        const approver_arr = list.map(it => it.approver)
-        const accounts = Array.from(new Set([submitter_arr,approver_arr].flat())).filter(it => it).toString()
-        await this.getUserNames(accounts)
-        self.tableData = tasks
-        self.fiftertableData = tasks
+        self.tableData = list
+        console.log(list)
+        self.fiftertableData = list
         self.loading = false;
       })
-      
-      // this.$api['findAll']('reports',options).then(async res=>{
-      //   let list = JSON.parse(JSON.stringify(res.data))
-      //   self.total = res.count;
-      //   for(let i=0;i<list.length;i++){
-      //     list[i].hasChildren = true;
-      //     let relationships = list[i].relationships.tasks.data;
-      //     list[i].children = this.setChildren(relationships,res.included);
-      //   }
-
-      //   self.tableTreeData = list
-      //   const taskList = self.fn(list)
-      //   const arr = taskList
-
-      //   const rev_arr = arr.map(it => it.reviewer)
-      //   const acc_arr = arr.map(it => it.account)
-      //   const accounts = Array.from(new Set([rev_arr,acc_arr].flat())).filter(it => it).toString()
-      //   await this.getUserNames(accounts)
-      //   self.tableData = arr
-      //   self.fiftertableData = arr
-      //   console.log(this.fiftertableData,'fiftertableData');
-      //   self.loading = false;
-      // })
     },
     setChildren(relationships,included){
       let arr = []

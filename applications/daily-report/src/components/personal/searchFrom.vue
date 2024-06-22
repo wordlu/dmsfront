@@ -87,16 +87,16 @@ export default {
           label:"全部"
         },
         {
-          value:"待提交",
-          label:"待提交"
-        },
-        {
           value:"审核中",
           label:"审核中"
         },
         {
           value:"审核通过",
           label:"审核通过"
+        },
+        {
+          value:"已关闭",
+          label:"已关闭"
         },
       ],
       searchs:{
