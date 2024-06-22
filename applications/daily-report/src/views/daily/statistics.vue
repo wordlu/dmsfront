@@ -1,141 +1,71 @@
 <template>
-  <div id="statisticsD3">
-    <el-card class="box-card" style="margin-bottom:5px" shadow="never">
-      <div slot="header" class="date-picker clearfix-card">
-        <div class="statistics-title left-area">
-          <span class="title">项目维度报表</span>
+  <div id="list">
+    <el-card class="box-card" style="margin-bottom: 4px;" shadow="never">
+      <div slot="header" class="clearfix-card">
+        <div class="left-area">
+          <span class="title">项目报表</span>
         </div>
+        <searchFromButton />
       </div>
+      <searchFrom @dateChange="dateChange" @catChange="catChange" />
     </el-card>
-    
-    <div class="form-area" id="liangdao-dailyreport">
-      <hot-table :settings="hotSettings"></hot-table>
-    </div>
-
+    <el-card class="box-card" style="height:72.5vh;display: flex;" shadow="never">
+      <projectReports :date="date" v-if="catIndex === 1"/>
+      <resouceReports :date="date" v-if="catIndex === 2"/>
+    </el-card>
   </div>
 </template>
 
 <script>
-import { HotTable } from '@handsontable/vue';
-import { registerAllModules } from 'handsontable/registry';
-import 'handsontable/dist/handsontable.full.css';
-// import downDataVue from '@/components/daily/downData.vue'
-
-// import projectVue from '@/components/dailyStatisticsD3/project'
-// import department from '@/components/dailyStatisticsD3/department';
-// import RDCenterVue from '@/components/dailyStatisticsD3/RDCenter'
-// import { func_users_bu, func_user_projects } from '@/api/dailyReport'
-
-import Cookies from 'js-cookie'
-
+import searchFrom from '@/components/Reports/searchFrom.vue';
+import searchFromButton from '@/components/Reports/searchFromButton.vue';
+import projectReports from '@/components/Reports/projectReports.vue';
+import resouceReports from '@/components/Reports/resourceReports.vue';
 
 export default {
-  components:{
-    HotTable
-    // projectVue,
-    // department,
-    // RDCenterVue,
-    // downDataVue,
-  },
+  components:{ searchFrom , searchFromButton, projectReports, resouceReports },
   data(){
-    return{
-      tabPosition:"最近一月",
-      pickerOptions: {
-        shortcuts: [{
-          text: '最近一周',
-          onClick(picker) {
-            const end = new Date();
-            const start = new Date();
-            start.setTime(start.getTime() - 3600 * 1000 * 24 * 7);
-            picker.$emit('pick', [start, end]);
-          }
-        }, {
-          text: '最近一个月',
-          onClick(picker) {
-            const end = new Date();
-            const start = new Date();
-            start.setTime(start.getTime() - 3600 * 1000 * 24 * 30);
-            picker.$emit('pick', [start, end]);
-          }
-        }, {
-          text: '最近三个月',
-          onClick(picker) {
-            const end = new Date();
-            const start = new Date();
-            start.setTime(start.getTime() - 3600 * 1000 * 24 * 90);
-            picker.$emit('pick', [start, end]);
-          }
-        }]
-      },
-      hotSettings: {
-        data: [
-          ['', 'Ford', 'Volvo', 'Toyota', 'Honda'],
-          ['2016', 10, 11, 12, 13],
-          ['2017', 20, 11, 14, 13],
-          ['2018', 30, 15, 12, 13]
-        ],
-        colHeaders: true,
-        height: 'auto',
-        autoWrapRow: true,
-        autoWrapCol: true,
-        licenseKey: 'non-commercial-and-evaluation'
-      }
+    return {
+      catIndex: 1,
+      date: new Date()
     }
   },
-  mounted() {
-    registerAllModules()
+  mounted(){
+    
   },
   methods:{
-    
+    catChange(n) {
+      if (n === '工时类型维度') {
+        this.catIndex = 1
+      } else if (n === '项目类型维度') {
+        this.catIndex = 2
+      }
+    },
+    dateChange(n) {
+      this.date = n
+    }
   }
 }
 </script>
+<style>
+ /* 隐藏文字的样式 */
+    .hidden-text {
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
 
+    /* 鼠标移入时显示文字的样式 */
+    .show-text:hover .hidden-text {
+      opacity: 1;
+    }
+</style>
 <style lang="scss">
-.el-dropdown-menu__item:not(.is-disabled):hover, .el-dropdown-menu__item:focus {
-  background-color: #FFF1E5;
-  color: #FF7900;
-}
-#statisticsD3{
+#list {
   padding: 10px;
   width: 100%;
-  height: calc(100vh - 85px);
+  height: 100%;
   font-size: 14px;
   background-color: #fff;
-  display: flex;
-  flex-direction: column;
-
-  #liangdao-dailyreport {
-    flex-grow: 1
-  }
-
-  .el-card__body {
-    padding: 6px;
-  }
-
-  .el-tabs--border-card {
-    border: none;
-    box-shadow: none;
-  }
-
-  .el-tabs--border-card>.el-tabs__header {
-    background-color: #fff;
-    border-bottom: 1px solid #F3F4F7;
-  }
-
-  .el-tabs--border-card>.el-tabs__header .el-tabs__item.is-active {
-    color: #2D2F39;
-    background-color: #fff;
-    border-right-color: #FFF;
-    border-left-color: #FFF;
-    border-bottom: 1PX solid #FF7900;
-    font-weight: bold;
-  }
-
-  .el-tabs--border-card>.el-tabs__header .el-tabs__item:hover {
-    font-weight: bold;
-    color: #2D2F39;
-  }
 
   .el-card {
     width: 100%;
@@ -167,6 +97,10 @@ export default {
           margin-left: 12px;
         }
 
+        .tips {
+
+        }
+
         .icon-title {
           width: 28px;
           height: 28px;
@@ -180,69 +114,17 @@ export default {
         }
       }
     }
-  }
 
-  .date-picker{
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+    .el-card__body {
+      flex: 1;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: 8px 20px;
 
-    .shu{
-      height: 15px;
-      width: 2px;
-      background: #808083;
-      margin: 0 20px 0 25px;
-      border-radius: 1px;
-    }
-    // justify-content: space-between;
-    .el-radio-group{
-      margin-left: 10px;
-      margin-bottom: 0px!important;
-    }
-  }
-  .el-tabs{
-    width: 100%;
-    height: calc(100% - 70px);
-    display: flex;
-    flex-direction: column;
-    .el-tabs__content{
-      height: 100%;
-      overflow: auto;
-      .el-tab-pane{
-        width: 100%;
-        height: 100%;
+      #dailyList {
+        flex: 1;
       }
     }
   }
-
-  .statistics-title{
-    display: flex;
-    align-items: center;
-    // .title{
-    //   font-family: Poppins;
-    //   font-style: normal;
-    //   font-weight: 600;
-    //   font-size: 16px;
-    //   line-height: 40px;
-    //   color: #2d2f39;
-    //   margin-left: 12px;
-    // }
-    .icon-title{
-      width: 28px;
-      height: 28px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      background: #ff7900;
-      color: aliceblue;
-      border-radius: 5px;
-      font-size: 16px;
-    }
-  }
-
-  .form-area {
-
-  }
-}
-</style>
+}</style>
