@@ -12,6 +12,7 @@ import pageerror from '@/views/error-page/401'
 import dailyReview from '@/views/daily/review'
 import dailyList from '@/views/daily/list'
 import dailyStatistics from '@/views/daily/statistics'
+import statisticsBackup from '@/views/daily/statistics-backup.vue'
 import porjectList from '@/views/projectManage/list'
 import porjectDetails from '@/views/projectManage/details'
 import secporjectDetails from '@/views/projectManage/secdetails'
@@ -66,12 +67,6 @@ export const constantRoutes = [
     name: 'dailyReport',
     meta: { title: 'dailyReport', icon: 'el-icon-s-help' },
     children: [
-      // {
-      //   path: 'dailyStatistics',
-      //   name: 'dailyStatistics',
-      //   component: dailyStatistics,
-      //   meta: { title: 'dailyStatistics', icon: 'dailyStatistics' }
-      // },
       {
         path: 'dailyList',
         name: 'dailyList',
@@ -140,8 +135,8 @@ export const constantRoutes = [
       {
         path: 'dailyStatistics',
         name: 'dailyStatistics',
-        component: dailyStatistics,
-        meta: { title: 'dailyStatistics', icon: 'dailyStatistics' }
+        component: statisticsBackup,
+        meta: { title: 'statisticsBackup', icon: 'statisticsBackup' }
       },
       {
         path: 'dailyStatisticsDep',
