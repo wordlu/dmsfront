@@ -4,26 +4,15 @@
       <div class="form-area">
         <span class="from-item">
           <b>工作流类型</b>
-          <el-select v-model="searchs.projects" filterable placeholder="请选择" size="mini" @change="projectsChange();searchList()" >
+          <el-select v-model="searchs.flow" filterable placeholder="请选择" size="mini" @change="projectsChange();searchList()" >
             <el-option
               v-for="item in flowNames"
-              :key="item.key"
-              :label="item.name"
-              :value="item.key">
-            </el-option>
-          </el-select>
-        </span>
-        <!-- <span class="from-item" v-if="this.listType.name == 'dailyReview'">
-          <b>项目成员</b>
-          <el-select v-model="searchs.account" filterable placeholder="请选择" size="mini"  @change="changeAccount" :disabled="this.listType.name !== 'dailyReview'" >
-            <el-option
-              v-for="item in members"
               :key="item.name"
-              :label="item.cn_name"
+              :label="item.cat"
               :value="item.name">
             </el-option>
           </el-select>
-        </span> -->
+        </span>
         <span class="from-item" v-if="this.listType.name == 'dailyList'">
           <b>工作流状态</b>
           <el-select v-model="searchs.status" placeholder="请选择" size="mini" @change="changeStatus">
@@ -58,24 +47,7 @@ export default {
       uploadFileProps:{
         dialogVisible:false
       },
-      flowNames: [
-        {
-          key: '全部',
-          name: '全部'
-        },
-        {
-          key: 'flow-create-project',
-          name: '项目创建'
-        },
-        {
-          key: ' flow-project-add-users',
-          name: '人员调入'
-        },
-        {
-          key: 'flow-project-remove-users',
-          name: '人员调出'
-        },
-      ],
+      flowNames: [],
       pickerOptions: {
         disabledDate(time) {
           return time.getTime() > Date.now();
@@ -131,14 +103,14 @@ export default {
         date:[],
         status:"",
         // account:"",
-        flows:""
+        flow:""
       },
       projects2pre:'',
       searchs_bak:{
         date:[],
         status:"",
         // account:"",
-        flows:""
+        flow:""
       },
       departments:[],
       accounts:[],
@@ -148,30 +120,8 @@ export default {
     }
   },
   computed: {
-    // func_reviewers_info() {
-    //   return this.$store.getters.func_reviewers_info
-    // }
   },
   watch:{
-    'searchs.flowNames': function(newValue, oldValue) {
-      // const foundObject = this.projects.find(obj => obj.projectkey === newValue);
-      // const params2 = {
-      //   'filter[projectkey]': newValue,
-      //   'filter[user-isdeleted]': false,
-      // }
-      // this.$api['findAll']('user-projects', params2).then(res=>{
-      //   this.members = res.data.map(it => {
-      //     const item = {
-      //       name: it['user-account'],
-      //       cn_name: it['user-name']
-      //     }
-      //     return item
-      //   })
-        // this.members.unshift({ "name": "全部", "cn_name": "全部" })
-      //   this.searchs.account = '全部'
-      // })
-      
-    }
   },
   created() {
     this.getNowTime()
@@ -187,36 +137,14 @@ export default {
         // this.searchs.account = Cookies.get("account")
         this.accounts.push(this.searchs.account)
       }
+      this.$api['findAll']('flow-templates').then(res=>{
+        this.flowNames = res.data.filter(it => it.name !== 'flow-report-review')
+        this.flowNames.unshift({name: '全部', cat: '全部'})
+      })
 
-      // const params2 = {
-      //   'filter[level]': 2,
-      //   'filter[status]': '实施',
-      // }
-      // this.$api['findAll']('user-projects', params2).then(res=>{
-      //   this.projects2 = res.data;
-      // })
-
-      // const params1 = {
-      //   'filter[level]': 1,
-      //   'filter[status]': '实施',
-      //   'filter[user-account]': Cookies.get("account")
-      // }
-      // this.$api['findAll']('user-projects', params1).then(res=>{
-      //   this.projects = res.data;
-      //   if(this.listType.name == 'dailyReview'){
-      //     const arr = res.data.map(it => it.users).flat()
-      //     const mergedAndUniqueArray = this.uniqueFunc(arr, 'name')
-      //     this.members = mergedAndUniqueArray
-      //   }
-
-      //   let members = this.members
-
-      //   this.projects.unshift({projectkey: "全部",projectlead: "",'users':members})
-      // })
-
-      // this.searchs.projects = "全部"
-      // this.searchs_bak = JSON.parse(JSON.stringify(this.searchs))
-      // this.$emit('setSearchInfo',JSON.parse(JSON.stringify(this.searchs)))
+      this.searchs.flow = "全部"
+      this.searchs_bak = JSON.parse(JSON.stringify(this.searchs))
+      this.$emit('setSearchInfo',JSON.parse(JSON.stringify(this.searchs)))
     })
   },
   methods:{

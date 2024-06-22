@@ -59,7 +59,6 @@
         width="260">
         <template slot-scope="scope">
           <div class="projectkey">
-            <!-- <el-tag v-if="scope.row.projectkey" style="margin-bottom: 2px;width: 106px;" type="info">{{ scope.row.projectkey }}</el-tag> -->
             <el-tag v-if="scope.row.projectkey" class="table-tag-cell" style="margin-bottom: 2px;width: 240px;" type="info">
               {{ scope.row.projectkey === '售前项目' ? scope.row.secprojectname : filterName(scope.row.projectkey) }}
             </el-tag>
@@ -183,7 +182,7 @@ export default {
       tableTreeData: [],
       aboutMe:true,
       options:{
-        limit:20,
+        limit:10,
         offset:0
       },
       tableData: [],
@@ -621,55 +620,22 @@ export default {
       let options={
         'page[limit]':self.options.limit,
         'page[offset]':self.options.offset,
-        "sort":"-datadate",
-        "filter[cat]": "日报审核",
-        "filter[name]":"flow-report-review",
       }
-      if(this.listType.name == 'dailyReview'){
-        options.reviewers = Cookies.get('account')
-      }else if(this.listType.name == 'dailyList'){
+      if(this.listType.name == 'dailyList'){
         options['submitter'] = Cookies.get('account')
+        if (searchInfo.flow !== "全部") {
+          options['name'] = searchInfo.flow
+        } else {
+          options['name'] = ["flow-create-project","flow-project-add-users","flow-create-presale-chance","flow-project-remove-users"].toString()
+        }
       }
 
       for(let key in searchInfo){
         if(searchInfo[key] != "全部"){
-          if(key == 'date'){
-            options['datadate_min'] = searchInfo[key][0]
-            // 兼容后端问题时间增加一天---
-            if (searchInfo[key][1]) {
-
-              // 输入的日期字符串
-              const inputDateStr = searchInfo[key][1];
-
-              // 创建一个 Date 对象
-              const inputDate = new Date(inputDateStr);
-
-              // 增加一天
-              inputDate.setDate(inputDate.getDate() + 1);
-
-              // 获取增加一天后的日期字符串
-              const nextDayDateStr = inputDate.toISOString().split('T')[0];
-
-              console.log('兼容后端问题时间增加一天'+nextDayDateStr);
-
-
-              options['datadate_max'] = nextDayDateStr
-            }else{
-              options['datadate_max'] = searchInfo[key][0]
-            }
-            // 兼容后端问题时间增加一天 end
-
-          }
           if(key == 'status'){
             options.status = {
               batch:searchInfo[key]
             }
-          }else if(key == 'projects'){
-            options['datawrap.data.projects'] = {
-              batch:searchInfo[key]
-            }
-          }else{
-            options[key] = searchInfo[key]
           }
         }
       }
