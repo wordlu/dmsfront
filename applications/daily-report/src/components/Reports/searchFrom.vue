@@ -5,8 +5,10 @@
           <span class="from-item">
             <b>统计时间</b>
             <el-date-picker
+              size="mini"
               v-model="date"
               type="month"
+              value-format="yyyy-MM"
               placeholder="选择月">
             </el-date-picker>
           </span>

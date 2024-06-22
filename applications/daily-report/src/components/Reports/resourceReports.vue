@@ -1,13 +1,5 @@
 <template>
   <div id="dailyList">
-    <!-- <el-pagination
-      class="pagination-normal"
-      layout="prev, pager, next"
-      @current-change="handleCurrentChange"
-      small
-      :page-size="options.limit"
-      :total="total">
-    </el-pagination> -->
     <el-table
       :data="tableData"
       style="width: 100%;"
@@ -21,53 +13,52 @@
       :header-cell-style="{ color:'#000000', 'line-hight':'50px', 'text-align': 'center'}"
       >
       <el-table-column
-        prop="date"
-        label="项目"
-        align="center"
-        width="150">
-      </el-table-column>
-      <el-table-column
-        prop="date"
+        prop="account"
         label="参与人员"
-        align="center"
-        width="150">
+        align="center">
       </el-table-column>
       <el-table-column
-        prop="status"
+        prop="total"
         label="合计工时(含加班)"
-        align="center"
-        width="150">
+        align="center">
+        <template slot-scope="scope">
+          {{ getTotal(scope.row) }}
+        </template>
       </el-table-column>
       <el-table-column
-        prop="projectkey"
+        prop="totalnormal"
         label="合计工时(不含加班)"
         align="center"
-        style="padding: 0;"
-        width="250">
+        style="padding: 0;">
       </el-table-column>
       <el-table-column
         prop="reviewers"
         label="立项项目工时(不含加班)"
         align="center"
-        style="padding: 0;"
-        width="150">
+        style="padding: 0;">
+        <template slot-scope="scope">
+          {{ getworktypehours(scope.row.worktypehours, '立项项目') }}
+        </template>
       </el-table-column>
       <el-table-column
         prop="summary"
-        label="售前项目工时(不含加班)"
-        width="150">
+        label="售前项目工时(不含加班)">
+        <template slot-scope="scope">
+          {{ getworktypehours(scope.row.worktypehours, '部门售前项目') }}
+        </template>
       </el-table-column>
       <el-table-column
         prop="summary"
-        label="部门管理工时(不含加班)"
-        width="150">
+        label="部门管理工时(不含加班)">
+        <template slot-scope="scope">
+          {{ getworktypehours(scope.row.worktypehours, '部门管理') }}
+        </template>
       </el-table-column>
-      <el-table-column
+      <!-- <el-table-column
         prop="worktype"
         align="center"
-        label="合计"
-        width="150">
-      </el-table-column>
+        label="合计">
+      </el-table-column> -->
     </el-table>
   </div>
 </template>
@@ -76,11 +67,10 @@
 
 export default {
   props:{
-    date: Date
+    date: String
   },
   data() {
     return {
-      // fiftertableData:[],
       tableTreeData: [],
       // options:{
         // limit:20,
@@ -102,15 +92,39 @@ export default {
 
   },
   mounted() {
+    this.getTableData(this.date)
     this.$nextTick(()=>{
       this.tableHeight = $('#dailyList').height() - 32-40;
     })
-
-    // TODO:  加载一个月的数据 
-
+    // this.getTableData(new Date())
+  },
+  watch: {
+    date: function(n, o) {
+      this.getTableData(n)
+    }
   },
   methods: {
-
+    getTotal(row) {
+      return row.totalnormal+row.totalover
+    },
+    getworktypehours(data, type) {
+      if (data) {
+        return data[type] ? data[type].normaltime : '--'
+      }
+      return '--'
+    },
+    async getTableData(n) {
+      this.loading = true
+      this.$api['findAll']('project-type-hours', { 
+        "month": n
+      }).then(res => {
+        this.tableData = res.data
+        this.loading = false
+      }).catch(err => {
+        console.log(err)
+        this.loading = false
+      })
+    },
   },
 }
 </script>

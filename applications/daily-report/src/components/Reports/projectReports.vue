@@ -21,47 +21,43 @@
       :header-cell-style="{ color:'#000000', 'line-hight':'50px', 'text-align': 'center'}"
       >
       <el-table-column
-        prop="date"
+        prop="projectname"
         label="项目"
-        align="center"
-        width="150">
+        align="center">
       </el-table-column>
       <el-table-column
-        prop="date"
-        label="参与人员"
-        align="center"
-        width="150">
+        prop="account"
+        label="人员"
+        align="center">
       </el-table-column>
       <el-table-column
-        prop="status"
+        prop="worktype1"
         label="工时类型(一类)"
-        align="center"
-        width="150">
+        align="center">
       </el-table-column>
       <el-table-column
-        prop="projectkey"
+        prop="worktype2"
         label="工时类型(二类)"
         align="center"
-        style="padding: 0;"
-        width="150">
+        style="padding: 0;">
       </el-table-column>
       <el-table-column
-        prop="reviewers"
+        prop="normaltime"
         label="正常工时"
         align="center"
-        style="padding: 0;"
-        width="150">
+        style="padding: 0;">
       </el-table-column>
       <el-table-column
-        prop="summary"
-        label="加班工时"
-        width="150">
+        prop="overtime"
+        label="加班工时">
       </el-table-column>
       <el-table-column
         prop="worktype"
         align="center"
-        label="合计"
-        width="150">
+        label="合计">
+        <template slot-scope="scope">
+          {{ getAllTime(scope.row) }}
+        </template>
       </el-table-column>
     </el-table>
   </div>
@@ -71,7 +67,7 @@
 
 export default {
   props:{
-    date: Date
+    date: String
   },
   data() {
     return {
@@ -85,19 +81,31 @@ export default {
 
   },
   mounted() {
+    this.getTableData(this.date)
     this.$nextTick(()=>{
       this.tableHeight = $('#dailyList').height() - 32-40;
     })
-
-    // TODO:  加载一个月的数据 
-
   },
   methods: {
-
+    getAllTime(row) {
+      return row.normaltime + row.overtime
+    },
+    async getTableData(n) {
+      this.loading = true
+      this.$api['findAll']('work-type-hours', { 
+        "month": n
+      }).then(res => {
+        this.tableData = res.data
+        this.loading = false
+      }).catch(err => {
+        console.log(err)
+        this.loading = false
+      })
+    },
   },
   watch: {
     date: function(n, o) {
-      console.log(n)
+      this.getTableData(n)
     }
   }
 }

@@ -254,7 +254,6 @@ export default {
     // 新审核
     submitReview() {
       let row = this.rowReviewRow
-      debugger
       if(this.reviewStatus === '不通过'){
         const params = {
           "flow": row.flow['_id'], 

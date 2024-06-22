@@ -10,8 +10,8 @@
       <searchFrom @dateChange="dateChange" @catChange="catChange" />
     </el-card>
     <el-card class="box-card" style="height:72.5vh;display: flex;" shadow="never">
-      <projectReports :date="date" v-if="catIndex === 1"/>
-      <resouceReports :date="date" v-if="catIndex === 2"/>
+      <projectReports :date="dateValue" v-if="catIndex === 1"/>
+      <resouceReports :date="dateValue" v-if="catIndex === 2"/>
     </el-card>
   </div>
 </template>
@@ -27,22 +27,21 @@ export default {
   data(){
     return {
       catIndex: 1,
-      date: new Date()
+      dateValue: null
     }
   },
   mounted(){
-    
   },
   methods:{
     catChange(n) {
-      if (n === '工时类型维度') {
-        this.catIndex = 1
-      } else if (n === '项目类型维度') {
+      if (n === '项目类型维度') {
         this.catIndex = 2
+      } else if (n === '工时类型维度') {
+        this.catIndex = 1
       }
     },
     dateChange(n) {
-      this.date = n
+      this.dateValue = n
     }
   }
 }
