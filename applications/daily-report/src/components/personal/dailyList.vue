@@ -48,15 +48,29 @@
         width="140">
         <template slot-scope="scope">
             <div  class="reviewer_account">
-              <!-- <el-tooltip  v-if="scope.row.account" class="item" effect="dark" :content="getUserCNName(scope.row.account)" placement="top">
-                <el-button type="text" class="cn-acc-name">{{ getUserLastName(scope.row.account) }}</el-button>
-              </el-tooltip> -->
               <span style="color: #FF7900;" v-if="scope.row.flowData">{{ getUserCNName(scope.row.flowData.submitter) }}</span>
               <span v-else></span>
             </div>
           </template>
       </el-table-column>
       <el-table-column
+        label="详情"
+        prop="account"
+        align="left">
+        <template slot-scope="scope">
+          <div>
+            <el-descriptions title="" :column="3" size="mini">
+                <el-descriptions-item  
+                  v-if="key !== 'flowData' && key !== 'stepData'"
+                  v-for="(value, key) in scope.row" :key="key" :label="key">{{ value }}</el-descriptions-item>
+            </el-descriptions>
+              <!-- <div >
+                <span v-if="key !== 'flowData' && key !== 'stepData'">{{ key }}: ；</span>
+              </div> -->
+          </div>
+        </template>
+      </el-table-column>
+      <!-- <el-table-column
         prop="projectkey"
         label="项目"
         align="center"
@@ -67,20 +81,6 @@
             <el-tag v-if="scope.row.projectkey" class="table-tag-cell" style="margin-bottom: 2px;width: 240px;" type="info">
               {{ scope.row.projectkey === '售前项目' ? scope.row.secprojectname : filterName(scope.row.projectkey) }}
             </el-tag>
-            <span v-else></span>
-          </div>
-        </template>
-      </el-table-column>
-      <el-table-column
-      v-if="user_department.department !==''"
-        prop="projectkey"
-        label="审核人"
-        align="center"
-        style="padding: 0;"
-        width="140">
-        <template slot-scope="scope">
-          <div  class="reviewer_account">
-            <span v-if="scope.row.stepData">{{ getUserCNName(scope.row.stepData.approver) }}</span>
             <span v-else></span>
           </div>
         </template>
@@ -120,8 +120,8 @@
             <span class="overtime">{{ scope.row.overtime }}小时</span>
           </div>
         </template>
-      </el-table-column>
-      <el-table-column
+      </el-table-column> -->
+      <!-- <el-table-column
         label="描述"
         width="50">
         <template slot-scope="scope">
@@ -139,9 +139,8 @@
             </el-descriptions>
             <svg-icon slot="reference" icon-class="详情" style="cursor: pointer;" />
           </el-popover>
-
         </template>
-      </el-table-column>
+      </el-table-column> -->
       <el-table-column
         fixed="right"
         align="center"
@@ -695,6 +694,11 @@ export default {
 #dailyList{
   // height:67.5vh;
   height:59.5vh;
+
+  .el-descriptions-item__label:not(.is-bordered-label) {
+    margin-right: 2px;
+    min-width: 120px;
+  }
 
   .el-dialog {
     border-radius: 12px;

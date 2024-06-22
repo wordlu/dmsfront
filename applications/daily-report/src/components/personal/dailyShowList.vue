@@ -52,6 +52,23 @@
         </template>
       </el-table-column>
       <el-table-column
+        label="详情"
+        prop="account"
+        align="left">
+        <template slot-scope="scope">
+          <div>
+            <el-descriptions title="" :column="3" size="mini">
+                <el-descriptions-item  
+                  v-if="key !== 'flowData' && key !== 'stepData'"
+                  v-for="(value, key) in scope.row" :key="key" :label="key">{{ value }}</el-descriptions-item>
+            </el-descriptions>
+              <!-- <div >
+                <span v-if="key !== 'flowData' && key !== 'stepData'">{{ key }}: ；</span>
+              </div> -->
+          </div>
+        </template>
+      </el-table-column>
+      <!-- <el-table-column
         prop="projectkey"
         label="项目"
         align="center"
@@ -132,7 +149,7 @@
           </el-popover>
 
         </template>
-      </el-table-column>
+      </el-table-column> -->
       <el-table-column
         fixed="right"
         align="center"
@@ -785,6 +802,11 @@ export default {
 #dailyList{
   // height:67.5vh;
   height:59.5vh;
+
+  .el-descriptions-item__label:not(.is-bordered-label) {
+    margin-right: 2px;
+    min-width: 120px;
+  }
 
   .summary-cell {
     color: #2D2F39;
