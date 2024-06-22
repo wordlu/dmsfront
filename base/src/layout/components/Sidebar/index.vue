@@ -43,11 +43,11 @@ export default {
         return meta.activeMenu
       }
       //计数器
-      let ruleForm = {
-        pageName:route.name,
-        pageUrl:path
-      }
-      this.$store.dispatch('operation/pageCounter', ruleForm)
+      // let ruleForm = {
+      //   pageName:route.name,
+      //   pageUrl:path
+      // }
+      // this.$store.dispatch('operation/pageCounter', ruleForm)
     },
     showLogo() {
       return this.$store.state.settings.sidebarLogo
