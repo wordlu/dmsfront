@@ -6,8 +6,8 @@
       <span class="title">项目管理</span>
       <!-- 按钮 -->
       <span class="from-item" style="text-align: right;position: relative;bottom: 25px;" >
-        <el-button icon="el-icon-plus" class="button-normal" @click="addProject" size="mini" type="primary" :disabled="isProjectBtnEnabled('buttonporjectListCreateProject')">新建项目</el-button>
-        <el-button icon="el-icon-download" class="button-normal" @click="exportList" size="mini" type="warning" :disabled="isProjectBtnEnabled('buttonporjectListexport')">项目列表导出</el-button>
+        <el-button icon="el-icon-plus" class="button-normal-create" @click="addProject" size="mini" type="primary" :disabled="isProjectBtnEnabled('buttonporjectListCreateProject')">新建项目</el-button>
+        <el-button icon="el-icon-download" class="button-normal-create" @click="exportList" size="mini" type="warning" :disabled="isProjectBtnEnabled('buttonporjectListexport')">项目列表导出</el-button>
       </span>
       <div class="header">
         <!-- 筛选 -->
@@ -763,11 +763,15 @@ export default {
   }
 }
 
-  .button-normal:hover, .button-normal:active, .button-normal:focus {
-    color: #FF7900;
+  .button-normal-create:hover, .button-normal-create:active, .button-normal-create:focus {
+    color: #fff;
     border-radius: 4px;
-    border-color: #FF7900;
-    background: white;
+  }
+
+  .button-normal-create.el-button--warning:active {
+    background: #FFBA00;
+    border-color: #FFBA00;
+    color: #fff;
   }
 
   .complete-btn {

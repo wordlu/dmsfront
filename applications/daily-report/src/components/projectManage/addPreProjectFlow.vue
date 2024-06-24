@@ -63,20 +63,25 @@
             <el-row>
               <!-- todo -->
               <el-col :span="8">
-                <el-form-item label="项目来源部门" prop="source">
+                <el-form-item label="项目来源BU" prop="source">
                   <el-select v-model="ruleForm.source" placeholder="项目执行部门">
                     <el-option v-for="(item,index) in sources" :key="index" :label="item.name" :value="item.name"></el-option>
                   </el-select>
                 </el-form-item>
               </el-col>
               <el-col :span="8">
-                <el-form-item label="指派执行部门" prop="department">
-                  <el-select v-model="ruleForm.department" placeholder="项目执行部门">
+                <el-form-item label="指派执行BU" prop="bu">
+                  <el-select v-model="ruleForm.bu" placeholder="项目执行部门">
                     <el-option v-for="(item,index) in sources" :key="index" :label="item.name" :value="item.name"></el-option>
                   </el-select>
                 </el-form-item>
               </el-col>
               <el-col :span="8">
+                <el-form-item label="指派执行部门" prop="department">
+                  <el-select v-model="ruleForm.department" placeholder="项目组">
+                    <el-option v-for="(item,index) in sources" :key="index" :label="item.name" :value="item.name"></el-option>
+                  </el-select>
+                </el-form-item>
               </el-col>
             </el-row>
 
@@ -212,10 +217,13 @@ import Axios from 'axios';
             { required: true, message: '请输入项目编号', trigger: 'blur' },
           ],
           source: [
-            { required: true, message: '请指派项目执行BU', trigger: 'change' }
+            { required: true, message: '请选择项目来源部门', trigger: 'change' }
           ],
           department: [
-            { required: true, message: '请选择部门', trigger: 'change' }
+            { required: true, message: '请选择执行部门', trigger: 'change' }
+          ],
+          bu: [
+            { required: true, message: '请选择执行bu', trigger: 'change' }
           ],
           projecttype: [
             { required: true, message: '请选择项目类型', trigger: 'change' }
@@ -326,7 +334,7 @@ import Axios from 'axios';
             if (pta.length !== 1) throw Exception
             options.departmentid = pta[0].id
 
-            console.log('DEBUG: alfredyang create pre-project flow debug') 
+            console.log('DEBUG: alfredyang create pre-project flow debug')    
             console.log(options)
 
             const data = {
