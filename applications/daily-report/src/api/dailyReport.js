@@ -1,5 +1,22 @@
 import request from '@/utils/request'
 
+//组织结构树
+export function func_structures_tree(data){
+  let url = '/api/func-structures'
+  let matrix = Object.entries(data)
+  matrix.forEach((item,index)=>{
+    if(index == 0){
+      url+=`?${item[0]}=${item[1]}`
+    }else{
+      url+=`&${item[0]}=${item[1]}`
+    }
+  })
+  return request({
+    url: url,
+    method: 'GET',
+  })
+}
+
 //日报审批
 export function func_approve_flow_review(data) {
   let url = '/api/func-approve-flow'

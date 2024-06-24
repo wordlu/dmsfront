@@ -344,11 +344,7 @@
                 "description": `申请创建一个项目，项目名称为${this.ruleForm.name},项目编号为${this.ruleForm.projectnumber}`,
                 "data": options
               },
-              "stepdatawrap": [{
-                "typename": "Project",
-                "description": `申请创建一个项目，项目名称为${this.ruleForm.name},项目编号为${this.ruleForm.projectnumber}`,
-                "data": options
-              }],
+              "stepdatawrap": [],
               "params": {
                 "departmentid": this.getbudepid(this.ruleForm.bu)
               },
@@ -364,7 +360,7 @@
               this.$emit('reList')
             }).catch(err => {
               this.$message({
-                message:err.detail=="Duplicate key."?'项目缩写重复':err.detail,
+                message: err.errors[0].detail,
                 type: 'error'
               });
             })

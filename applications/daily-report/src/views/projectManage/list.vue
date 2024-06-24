@@ -270,7 +270,7 @@ export default {
       searchs:{
         name:null,
         manager:null,
-        status:'实施',
+        status:'',
         department:null,
         departmentid:null,
         projecttype:null

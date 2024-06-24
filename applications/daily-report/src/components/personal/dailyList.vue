@@ -77,12 +77,6 @@
                 :disabled="(isEgo(scope.row).isNoPass&&(isEgo(scope.row).noPassName.toString()!==user_department.self_account))"
                 command="审核">
                 审核
-                <el-tooltip
-                  v-if="!isEgo(scope.row).review && isEgo(scope.row).isNoPass" class="item" effect="dark"
-                  :content="`已被审核员 ${isEgo(scope.row).noPassName.toString()} 置为不通过`"
-                  placement="left">
-                  <span><i class="el-icon-warning" style="color:#E6A23C"></i></span>
-                </el-tooltip>
               </el-dropdown-item>
             </el-dropdown-menu>
           </el-dropdown>
@@ -114,9 +108,9 @@
         placeholder="请输入不通过原因"
         style="margin-top: 10px;"
       ></el-input>
-
-
-
+      <el-select size="mini" style="margin-top: 20px;width: 360px;" v-if="reviewStatus === '通过' && this.isFlowCreateProject" v-model="projectManager" placeholder="请选择项目经理">
+        <el-option v-for="(item,index) in projectManagers" :key="index" :label="item.name" :value="item.account"></el-option>
+      </el-select>
       <span slot="footer" class="dialog-footer">
         <el-button size="mini" @click="dialogVisible = false">取 消</el-button>
         <el-button size="mini" type="primary" @click="submitReview" >确定</el-button>
@@ -138,6 +132,10 @@ export default {
   },
   data() {
     return {
+      projectManager: '',
+      projectManagers: [],
+      //判断是否新建项目审批
+      isFlowCreateProject: false,
       user_department:{},
       // 新审核相关
       rowReviewRow:{},
@@ -220,12 +218,16 @@ export default {
       const row = this.tableTreeData.find(it => it.id === rowdata.id)
       if (!row) return;
       if (command == '审核'){
+        if (row.flow.name === "flow-create-project") {
+          this.isFlowCreateProject = true
+          this.getUsers(row.flow.datawrap.data.departmentid)
+        }
         this.showReviewDialog(row,'pass')
-      } else if (command == '重新审核'){
-        this.showReviewDialog(row,'rePass')
-      } else if (command == '详情'){
-        this.handleClick(row)
       }
+    },
+    async getUsers(departmentid) {
+      const data = (await this.$api['findAll']('users', { 'departmentid': departmentid, isdeleted: false })).data
+      this.projectManagers = data
     },
     handleClickDropdown(e){
       this.activeRow = e
@@ -273,7 +275,10 @@ export default {
         const params = {
           "flow": row.flow['_id'], 
           "step": row.id, 
-          "status": "审核通过"
+          "status": "审核通过",
+          "params": {
+            "project_manager": this.projectManager
+          },
         }
         func_approve_flow_review(params).then(res => {
           this.$message({
