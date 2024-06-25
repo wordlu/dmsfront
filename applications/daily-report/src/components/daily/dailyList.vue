@@ -48,53 +48,11 @@
         width="140">
         <template slot-scope="scope">
             <div  class="reviewer_account">
-              <!-- <el-tooltip  v-if="scope.row.account" class="item" effect="dark" :content="getUserCNName(scope.row.account)" placement="top">
-                <el-button type="text" class="cn-acc-name">{{ getUserLastName(scope.row.account) }}</el-button>
-              </el-tooltip> -->
               <span style="color: #FF7900;" v-if="scope.row.flowData">{{ getUserCNName(scope.row.flowData.submitter) }}</span>
               <span v-else></span>
             </div>
           </template>
       </el-table-column>
-      <!-- <el-table-column
-        prop="flowstatus"
-        label="日报状态"
-        align="center"
-        width="140">
-        <template slot-scope="scope">
-          <el-link :type="setReviewstatus(scope.row.flowData.status).type" v-if="scope.row.flowData.status">
-            <i class="el-icon-success" v-if="setReviewstatus(scope.row.flowData.status).status == '审核通过'" style="color:#13ce66">
-              {{(setReviewstatus(scope.row.flowData.status).status=='审核中'||setReviewstatus(scope.row.flowData.status).status=='未审核')?'待审核':setReviewstatus(scope.row.flowData.status).status}}
-            </i>
-            <i class="el-icon-error" v-if="setReviewstatus(scope.row.flowData.status).status == '审核不通过'" style="color:#F56C6C">
-              {{(setReviewstatus(scope.row.flowData.status).status=='审核中'||setReviewstatus(scope.row.flowData.status).status=='未审核')?'待审核':setReviewstatus(scope.row.flowData.status).status}}
-            </i>
-            <el-tooltip v-if="isEgo(scope.row).isNoPass" class="item" effect="dark" :content="`已被审核员 ${getUserCNName(isEgo(scope.row).noPassName.toString())} 置为不通过 `+(scope.row.rejectreason?scope.row.rejectreason:'')" placement="top">
-              <i class="el-icon-warning" style="color:#E6A23C"></i>
-            </el-tooltip>
-            <i class="el-icon-edit-outline" v-if="((setReviewstatus(scope.row.flowData.status).status == '未审核')||(setReviewstatus(scope.row.flowData.status).status == '审核中'))" style="color:#409EFF">
-              {{(setReviewstatus(scope.row.flowData.status).status=='审核中'||setReviewstatus(scope.row.flowData.status).status=='未审核')?'待审核':setReviewstatus(scope.row.flowData.status).status}}
-            </i>
-          </el-link>
-        </template>
-      </el-table-column> -->
-      <!-- <el-table-column
-        prop="stepstatus"
-        label="审核状态"
-        align="center"
-        width="140">
-        <template slot-scope="scope">
-          <el-link :type="setReviewstatus(scope.row.stepData.status).type" v-if="scope.row.stepData.status">
-            {{ scope.row.stepData.status }}
-          </el-link>
-        </template>
-      </el-table-column> -->
-
-      <!-- <el-table-column
-        prop="account"
-        label="任务详情"
-        width="120"> -->
-
         <el-table-column
           prop="projectkey"
           label="项目"
@@ -110,7 +68,7 @@
             </div>
           </template>
         </el-table-column>
-        <el-table-column
+        <!-- <el-table-column
         v-if="user_department.department !==''"
           prop="projectkey"
           label="审核人"
@@ -123,7 +81,7 @@
               <span v-else></span>
             </div>
           </template>
-        </el-table-column>
+        </el-table-column> -->
         <el-table-column
           prop="worktype"
           label="任务"
@@ -600,11 +558,11 @@ export default {
       }
     },
     objectSpanMethod:function ({ row, column, rowIndex, columnIndex }) {
-      if (columnIndex === 0 || column.label === '日期' || column.label === '操作' || column.label === '填写人') {
-        if (rowIndex === 0 || row.flowData.datadate != this.tableData[rowIndex-1].flowData.datadate) {
+      if (columnIndex === 0 || columnIndex === 1 || columnIndex === 2 || column.label === '操作') {
+        if ( rowIndex === 0 || row.flowData.submitter != this.tableData[rowIndex-1].flowData.submitter || row.flowData.datadate != this.tableData[rowIndex-1].flowData.datadate) {
           let rowspan = 0;
           this.tableData.forEach( element => {
-            if (element.flowData.datadate === row.flowData.datadate && element.account === row.account) {
+            if (element.flowData.datadate === row.flowData.datadate && element.flowData.submitter === row.flowData.submitter) {
               rowspan ++;
             }
           });
