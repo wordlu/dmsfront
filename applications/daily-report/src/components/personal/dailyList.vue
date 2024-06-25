@@ -220,13 +220,15 @@ export default {
       if (command == '审核'){
         if (row.flow.name === "flow-create-project" || row.flow.name === "flow-create-presale-chance") {
           this.isFlowCreateProject = true
-          this.getUsers(row.flow.datawrap.data.departmentid)
+          this.getUsers(row)
         }
         this.showReviewDialog(row,'pass')
       }
     },
-    async getUsers(departmentid) {
-      const data = (await this.$api['findAll']('users', { 'departmentid': departmentid, isdeleted: false })).data
+    async getUsers(row) {
+      const roletype = row.flow.name === "flow-create-project" ? "manager" : "presalemanager"
+      const departmentid = row.flow.datawrap.data.departmentid
+      const data = (await this.$api['findAll']('users', { 'departmentid': departmentid, isdeleted: false, roles: roletype })).data
       this.projectManagers = data
     },
     handleClickDropdown(e){
@@ -272,6 +274,13 @@ export default {
         })
 
       }else{
+        if (!this.projectManager) {
+          this.$message({
+            message: '请选择项目经理',
+            type: 'error'
+          });
+          return;
+        }
         const params = {
           "flow": row.flow['_id'], 
           "step": row.id, 
