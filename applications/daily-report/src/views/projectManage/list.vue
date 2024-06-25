@@ -314,7 +314,6 @@ export default {
         {"actualenddate":"实际结束时间"},
         {"projectlevel":'项目实施等级'},
         {"remark":"备注"}
-
       ],
       actions:[],//权限
       usernamesArray: [],
@@ -470,7 +469,7 @@ export default {
       return currentDateTime;
     },
     exportList(){
-      this.$api['findAll']('projects',{sort:'-created',level:1,department: this.searchs.department}).then(res=>{
+      this.$api['findAll']('projects',this.options).then(res=>{
         if(res.data.length > 0){
           let headers = []
           let headers_key = []
@@ -480,15 +479,13 @@ export default {
               headers_key.push(key)
             }
           }
-          console.log(headers_key,res.data,'headers_key,res.data');
           res.data.forEach(function(item) {
-              if (item.approve) {
-                item.approve = '公司立项'
-              }else{
-                item.approve = '公司未立项'
-              }
+            if (item.approve) {
+              item.approve = '公司立项'
+            }else{
+              item.approve = '公司未立项'
+            }
           })
-          console.log(headers,this.formatJson(headers_key,res.data),'导出数据合适');
           export_json_to_excel({
             header:headers,
             data:this.formatJson(headers_key,res.data),

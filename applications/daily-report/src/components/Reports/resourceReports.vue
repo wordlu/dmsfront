@@ -42,7 +42,7 @@
         style="padding: 0;">
       </el-table-column>
       <el-table-column
-        prop="reviewers"
+        prop="protime"
         label="立项项目工时(不含加班)"
         align="center"
         style="padding: 0;">
@@ -51,14 +51,14 @@
         </template>
       </el-table-column>
       <el-table-column
-        prop="summary"
+        prop="preprotime"
         label="售前项目工时(不含加班)">
         <template slot-scope="scope">
           {{ getworktypehours(scope.row.worktypehours, '部门售前项目') }}
         </template>
       </el-table-column>
       <el-table-column
-        prop="summary"
+        prop="deptime"
         label="部门管理工时(不含加班)">
         <template slot-scope="scope">
           {{ getworktypehours(scope.row.worktypehours, '部门管理') }}
@@ -74,6 +74,7 @@
 </template>
 
 <script>
+const { export_json_to_excel } = require('@/excel/Export2Excel');
 
 export default {
   props:{
@@ -91,11 +92,16 @@ export default {
       // total:0,
       tableHeight:0,
       loading:false,
-      // projects:[],
-      // multipleSelection:[],
-      // activeRow:{},
-      // projects1:[],
-      // usernamesArray: []
+      headers:[
+        {"bu":"BU"},
+        {"department":"部门"},
+        {"account":"参与人员"},
+        {"total":"合计工时(含加班)"},
+        {"totalnormal":"合计工时(不含加班)"},
+        {"protime":"立项项目工时(不含加班)"},
+        {"preprotime":"售前项目工时(不含加班)"},
+        {"deptime":"部门管理工时(不含加班)"}
+      ],
     }
   },
   computed: {
@@ -114,6 +120,80 @@ export default {
     }
   },
   methods: {
+    exportData() {
+      let n = this.date
+      if (!this.date) {
+        const date = new Date();
+        const year = date.getFullYear();
+        const month = (date.getMonth() + 1).toString().padStart(2, '0');
+        n = `${year}-${month}`;
+      }
+      this.loading = true
+      this.$api['findAll']('project-type-hours', { 
+        "month": n
+      }).then(res => {
+          let headers = []
+          let headers_key = []
+          for(let i=0;i<this.headers.length;i++){
+            for(let key in this.headers[i]){
+              headers.push(this.headers[i][key])
+              headers_key.push(key)
+            }
+          }
+          res.data.forEach(it => {
+            it.protime = this.getworktypehours(it.worktypehours, '立项项目')
+            it.preprotime = this.getworktypehours(it.worktypehours, '部门售前项目')
+            it.deptime = this.getworktypehours(it.worktypehours, '部门管理')
+          });
+          export_json_to_excel({
+            header:headers,
+            data:this.formatJson(headers_key,res.data),
+            filename:`项目类型维度报表`+this.getCurrentTime()
+          })
+          this.loading = false
+      }).catch(err => {
+        console.log(err)
+        this.$notify({
+            title: '警告',
+            message: '项目报表导出失败',
+            type: 'warning'
+          });
+        this.loading = false
+      })
+    },
+    formatJson(filterVal, jsonData) {
+      for(let i=0;i<jsonData.length;i++){
+        if(jsonData[i].startdate){
+          jsonData[i].startdate = this.dateFormat('YYYY-mm-dd',jsonData[i].startdate)
+        }
+        if(jsonData[i].enddate){
+          jsonData[i].enddate = this.dateFormat('YYYY-mm-dd',jsonData[i].enddate)
+        }
+        if(jsonData[i].actualstartdate){
+          jsonData[i].actualstartdate = this.dateFormat('YYYY-mm-dd',jsonData[i].actualstartdate)
+        }
+        if(jsonData[i].actualenddate){
+          jsonData[i].actualenddate = this.dateFormat('YYYY-mm-dd',jsonData[i].actualenddate)
+        }
+      }
+
+      return jsonData.map(v => filterVal.map(j => {
+        return v[j]
+      }))
+    },
+    getCurrentTime() {
+      const currentDate = new Date();
+      const year = currentDate.getFullYear(); // 获取年份
+      const month = (currentDate.getMonth() + 1).toString().padStart(2, '0'); // 获取月份，并确保是两位数
+      const day = currentDate.getDate().toString().padStart(2, '0'); // 获取日期，并确保是两位数
+      const hours = currentDate.getHours().toString().padStart(2, '0'); // 获取小时，并确保是两位数
+      const minutes = currentDate.getMinutes().toString().padStart(2, '0'); // 获取分钟，并确保是两位数
+      const seconds = currentDate.getSeconds().toString().padStart(2, '0'); // 获取秒钟，并确保是两位数
+      const milliseconds = currentDate.getMilliseconds().toString().padStart(3, '0'); // 获取毫秒，并确保是三位数
+
+      const currentDateTime = `${year}-${month}-${day} ${hours}:${minutes}:${seconds}.${milliseconds}`;
+      return currentDateTime;
+    },
     getTotal(row) {
       return row.totalnormal+row.totalover
     },

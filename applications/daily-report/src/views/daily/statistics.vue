@@ -5,13 +5,13 @@
         <div class="left-area">
           <span class="title">项目报表</span>
         </div>
-        <searchFromButton />
+        <searchFromButton @exportData="exportData"/>
       </div>
       <searchFrom @dateChange="dateChange" @catChange="catChange" />
     </el-card>
     <el-card class="box-card" style="height:72.5vh;display: flex;" shadow="never">
-      <projectReports :date="dateValue" v-if="catIndex === 1"/>
-      <resouceReports :date="dateValue" v-if="catIndex === 2"/>
+      <projectReports ref="workingHour" :date="dateValue" v-if="catIndex === 1"/>
+      <resouceReports ref="projectType" :date="dateValue" v-if="catIndex === 2"/>
     </el-card>
   </div>
 </template>
@@ -42,6 +42,13 @@ export default {
     },
     dateChange(n) {
       this.dateValue = n
+    },
+    exportData() {
+      if (this.catIndex === 1) {
+        this.$refs.workingHour.exportData()
+      } else {
+        this.$refs.projectType.exportData()
+      }
     }
   }
 }

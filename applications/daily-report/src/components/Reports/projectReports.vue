@@ -52,7 +52,7 @@
         label="加班工时">
       </el-table-column>
       <el-table-column
-        prop="worktype"
+        prop="alltime"
         align="center"
         label="合计">
         <template slot-scope="scope">
@@ -64,6 +64,7 @@
 </template>
 
 <script>
+const { export_json_to_excel } = require('@/excel/Export2Excel');
 
 export default {
   props:{
@@ -75,6 +76,15 @@ export default {
       tableData: [],
       tableHeight:0,
       loading:false,
+      headers:[
+        {"projectname":"项目"},
+        {"account":"人员"},
+        {"worktype1":"工时类型(一类)"},
+        {"worktype2":"工时类型(一类)"},
+        {"normaltime":"正常工时"},
+        {"overtime":"加班工时"},
+        {"alltime":"合计"}
+      ],
     }
   },
   computed: {
@@ -87,6 +97,78 @@ export default {
     })
   },
   methods: {
+    exportData() {
+      let n = this.date
+      if (!this.date) {
+        const date = new Date();
+        const year = date.getFullYear();
+        const month = (date.getMonth() + 1).toString().padStart(2, '0');
+        n = `${year}-${month}`;
+      }
+      this.loading = true
+      this.$api['findAll']('work-type-hours', { 
+        "month": n
+      }).then(res => {
+          let headers = []
+          let headers_key = []
+          for(let i=0;i<this.headers.length;i++){
+            for(let key in this.headers[i]){
+              headers.push(this.headers[i][key])
+              headers_key.push(key)
+            }
+          }
+          res.data.forEach(it => {
+            it.alltime = this.getAllTime(it)
+          });
+          export_json_to_excel({
+            header:headers,
+            data:this.formatJson(headers_key,res.data),
+            filename:`工时类型维度报表`+this.getCurrentTime()
+          })
+          this.loading = false
+      }).catch(err => {
+        console.log(err)
+        this.$notify({
+            title: '警告',
+            message: '项目报表导出失败',
+            type: 'warning'
+          });
+        this.loading = false
+      })
+    },
+    formatJson(filterVal, jsonData) {
+      for(let i=0;i<jsonData.length;i++){
+        if(jsonData[i].startdate){
+          jsonData[i].startdate = this.dateFormat('YYYY-mm-dd',jsonData[i].startdate)
+        }
+        if(jsonData[i].enddate){
+          jsonData[i].enddate = this.dateFormat('YYYY-mm-dd',jsonData[i].enddate)
+        }
+        if(jsonData[i].actualstartdate){
+          jsonData[i].actualstartdate = this.dateFormat('YYYY-mm-dd',jsonData[i].actualstartdate)
+        }
+        if(jsonData[i].actualenddate){
+          jsonData[i].actualenddate = this.dateFormat('YYYY-mm-dd',jsonData[i].actualenddate)
+        }
+      }
+
+      return jsonData.map(v => filterVal.map(j => {
+        return v[j]
+      }))
+    },
+    getCurrentTime() {
+      const currentDate = new Date();
+      const year = currentDate.getFullYear(); // 获取年份
+      const month = (currentDate.getMonth() + 1).toString().padStart(2, '0'); // 获取月份，并确保是两位数
+      const day = currentDate.getDate().toString().padStart(2, '0'); // 获取日期，并确保是两位数
+      const hours = currentDate.getHours().toString().padStart(2, '0'); // 获取小时，并确保是两位数
+      const minutes = currentDate.getMinutes().toString().padStart(2, '0'); // 获取分钟，并确保是两位数
+      const seconds = currentDate.getSeconds().toString().padStart(2, '0'); // 获取秒钟，并确保是两位数
+      const milliseconds = currentDate.getMilliseconds().toString().padStart(3, '0'); // 获取毫秒，并确保是三位数
+
+      const currentDateTime = `${year}-${month}-${day} ${hours}:${minutes}:${seconds}.${milliseconds}`;
+      return currentDateTime;
+    },
     getAllTime(row) {
       return row.normaltime + row.overtime
     },

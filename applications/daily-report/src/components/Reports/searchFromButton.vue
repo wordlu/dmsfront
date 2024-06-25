@@ -27,7 +27,7 @@ export default {
   },
   methods:{
     exportData() {
-
+      this.$emit('exportData')
     }
   }
 }
