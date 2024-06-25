@@ -439,6 +439,7 @@ export default {
       if(this.listType.name == 'dailyReview'){
         options['approver'] = Cookies.get('account')
         options['status'] = searchInfo.status
+        options['flow.status'] = "审核中"
         if (searchInfo.flow !== "全部") {
           options['flow.name'] = searchInfo.flow
         } else {

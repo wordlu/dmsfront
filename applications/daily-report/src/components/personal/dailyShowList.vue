@@ -39,7 +39,7 @@
             <i class="el-icon-success" v-if="scope.row.status == '审核通过'" style="color:#13ce66">
               {{ scope.row.status  }}
             </i>
-            <i class="el-icon-error" v-else-if="scope.row.status == '待提交'" style="color:#F56C6C">
+            <i class="el-icon-error" v-else-if="scope.row.status == '已取消'" style="color:#F56C6C">
               {{ scope.row.status  }}
             </i>
             <i class="el-icon-edit-outline" v-else style="color:#FF7900">
@@ -210,23 +210,24 @@ export default {
       return "headerCelldefault"
     },
     handleClick(row) {
-      //@wodelu:关闭审核逻辑
-      // func_approve_flow({
-      //   "cat": "recall", 
-      //   "flow": row.id
-      // }).then(res => {
-      //   this.$message({
-      //     message: '关闭日报成功',
-      //     type: 'success'
-      //   });
-      //   this.getList(this.searchInfo)
-      // }).catch(err => {
-      //   const msg = err.errors[0].detail
-      //   this.$message({
-      //     message: msg,
-      //     type: 'error'
-      //   });
-      // })
+      func_approve_flow({
+        "cat": "change", 
+        "flow": row.id,
+        "step": row['self-step'],
+        "status": "取消"
+      }).then(res => {
+        this.$message({
+          message: '关闭审批成功',
+          type: 'success'
+        });
+        this.getList(this.searchInfo)
+      }).catch(err => {
+        const msg = err.errors[0].detail
+        this.$message({
+          message: msg,
+          type: 'error'
+        });
+      })
     },
     handleSizeChange(val) {
       this.options.limit = val
@@ -266,41 +267,6 @@ export default {
         let list = res.data
         self.total = res.count
         self.tableTreeData = list
-        // const steps = list.map(it => {
-        //   it.steps.forEach(step => {
-        //     step.flowData = {
-        //       "name": it.name,
-        //       "alias": it.alias,
-        //       "cat": it.cat,
-        //       "status": it.status,
-        //       "submitter": it.submitter,
-        //       "datadate": it.datadate,
-        //       "created": it.created,
-        //       "updated": it.updated,
-        //       "id": it.id
-        //     }
-        //   })
-        //   const item = it.steps
-        //   return item
-        // }).flat()
-        // const stepdatawrap = steps.map(it => {
-        //   it.datawrap.forEach(datawrapItem => {
-        //     datawrapItem.flowData = it.flowData
-        //     datawrapItem.stepData = {
-        //       approver: it.approver
-        //     }
-        //   })
-        //   const item = it.datawrap
-        //   return item
-        // }).flat()
-        // const tasks = stepdatawrap.map(it => {
-        //   const item = it.data
-        //   it.data.flowData = it.flowData
-        //   it.data.stepData = it.stepData
-        //   return item
-        // })
-        // const accounts = Array.from(new Set(list.map(it => it.approver))).filter(it => it).toString()
-        // await this.getUserNames(accounts)
         self.tableData = list
         self.fiftertableData = list
         console.log(list)
