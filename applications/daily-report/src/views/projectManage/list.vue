@@ -570,8 +570,6 @@ export default {
       this.editProjectProps.dialogVisible = true;
     },
     detailPage(row) {
-      console.log('DEBUG redirect to detail page')
-      console.log(row)
       this.$router.push(`/projectPersonnelManage/porjectDetails/${row.id}`)
     },
     showPeopleSet(row){

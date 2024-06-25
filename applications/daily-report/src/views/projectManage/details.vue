@@ -4,7 +4,7 @@
       <div class="project-bread">
         <el-button type="text" @click="back2list">项目列表</el-button>
         <p class="size-box-100"> >> </p>
-        <p>{{ project.attributes.name }}</p>
+        <p>{{ project ? project.attributes.name : '' }}</p>
       </div>
     </div>
     <div class="project-details">

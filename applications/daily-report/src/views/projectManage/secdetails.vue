@@ -1,10 +1,10 @@
 <template>
-  <div class="project">
+  <div class="project-details" v-loading.fullscreen.lock="fullscreenLoading">
     <div class="project-title">
       <div class="project-bread">
-        <el-button type="text" @click="back2list">机会列表</el-button>
+        <el-button type="text" @click="back2list">售前机会项目列表</el-button>
         <p class="size-box-100"> >> </p>
-        <p>{{ project.attributes.name }}</p>
+        <p>{{ project ? project.attributes.name : '' }}</p>
       </div>
     </div>
     <div class="project-details">
@@ -131,7 +131,6 @@
             </el-date-picker>
           </el-form-item>
             </el-col>
-
           </el-row>
 
           <el-form-item label="项目实施等级" prop="projectlevel">
@@ -160,72 +159,40 @@
           <el-button type="text" @click="pushResources">调入人员</el-button>
         </div>
         <div class="project-users-table" >
-          <!-- <hot-table :settings="hotSettings"></hot-table> -->
           <el-table
               :data="users"
               border
               class="no-border-table"
               tooltip-effect="dark"
               :header-cell-style="{ color:'#000000', 'line-hight':'23px', 'text-align': 'left','background': 'rgba(240, 241, 245, 1)'}"
-
               >
-              <!--   :span-method="objectSpanMethod"
-              :row-class-name="rowClassName"
-              :cell-class-name="cellClassName"
-              :header-cell-class-name="headerCellClassName" -->
-
               <el-table-column
                 prop="user-account"
-                label="用户账号"
-                width="150">
+                label="用户账号">
               </el-table-column>
               <el-table-column
                 prop="user-name"
-                label="用户名"
-                width="180">
+                label="用户名">
               </el-table-column>
               <el-table-column
-                prop="startdate"
+                prop="planjoindate"
                 label="计划调入时间"
-                :formatter="formateDate"
-                width="180">
+                :formatter="formateDate">
               </el-table-column>
               <el-table-column
-                prop="enddate"
+                prop="planleavedate"
                 label="计划调离时间"
-                :formatter="formateDate"
-                width="180">
+                :formatter="formateDate">
               </el-table-column>
               <el-table-column
-                prop="actualstartdate"
+                prop="realjoindate"
                 label="实际开始时间"
-                :formatter="formateDate"
-                width="180">
+                :formatter="formateDate">
               </el-table-column>
-              <el-table-column
-                prop="actualenddate"
-                label="实际结束时间"
-                :formatter="formateDate"
-                width="180">
-              </el-table-column>
-              <el-table-column
-                prop="actualenddate"
-                label="项目参与状态"
-                :formatter="formateDate"
-                width="180">
-              </el-table-column>
-
               <el-table-column
                 fixed="right"
                 label="操作"
                 width="60">
-                <!-- <el-button type="text" @click="exportList2(scope.row)" size="small" :disabled="!isVp">人员借调导出</el-button> -->
-                <!-- <template slot-scope="scope">
-                  <el-button type="text" @click="editObject(scope.row)" size="small" :disabled="!isVp">编辑</el-button>
-                  <el-link type="danger" @click="deleteObject(scope.row)" size="small" :disabled="!isVp">删除</el-link>
-                  <el-button type="text" :disabled="scope.row.status =='已关闭'" @click="showPeopleSet(scope.row)" size="small">添加人员</el-button>
-                </template> -->
-
                 <template slot-scope="scope">
                   <el-dropdown @command="(val) => handleCommand(val, scope.row)" class="table-opt">
                     <span class="el-dropdown-link">
@@ -241,77 +208,50 @@
         </div>
       </div>
 
+      <!-- @wodelu: 审批中人员列表 -->
       <div class="project-tmp-users" >
         <div class="project-tmp-users-title">
           <h2>审批中的人员</h2>
         </div>
         <div class="project-tmp-users-table" >
-          <!-- <hot-table :settings="hotSettings"></hot-table> -->
           <el-table
-              :data="users"
+              :data="tempusers"
               border
               class="no-border-table"
               tooltip-effect="dark"
               :header-cell-style="{ color:'#000000', 'line-hight':'23px', 'text-align': 'left','background': 'rgba(240, 241, 245, 1)'}"
-
               >
-              <!--   :span-method="objectSpanMethod"
-              :row-class-name="rowClassName"
-              :cell-class-name="cellClassName"
-              :header-cell-class-name="headerCellClassName" -->
-
               <el-table-column
-                prop="user-account"
-                label="用户账号"
-                width="150">
+                prop="account"
+                label="用户账号">
               </el-table-column>
               <el-table-column
-                prop="user-name"
-                label="用户名"
-                width="180">
+                prop="_username"
+                label="用户名">
               </el-table-column>
               <el-table-column
-                prop="startdate"
+                prop="_planjoindate"
                 label="计划调入时间"
-                :formatter="formateDate"
-                width="180">
+                :formatter="formateDate">
               </el-table-column>
               <el-table-column
-                prop="enddate"
+                prop="_planleavedate"
                 label="计划调离时间"
-                :formatter="formateDate"
-                width="180">
+                :formatter="formateDate">
               </el-table-column>
               <el-table-column
-                prop="actualstartdate"
+                prop="_realjoindate"
                 label="实际开始时间"
-                :formatter="formateDate"
-                width="180">
+                :formatter="formateDate">
               </el-table-column>
               <el-table-column
-                prop="actualenddate"
-                label="实际结束时间"
-                :formatter="formateDate"
-                width="180">
+                prop="action"
+                label="项目参与状态">
               </el-table-column>
-              <el-table-column
-                prop="actualenddate"
-                label="项目参与状态"
-                :formatter="formateDate"
-                width="180">
-              </el-table-column>
-
-              <el-table-column
+              <!-- <el-table-column
                 fixed="right"
                 label="操作"
                 width="60">
-                <!-- <el-button type="text" @click="exportList2(scope.row)" size="small" :disabled="!isVp">人员借调导出</el-button> -->
-                <!-- <template slot-scope="scope">
-                  <el-button type="text" @click="editObject(scope.row)" size="small" :disabled="!isVp">编辑</el-button>
-                  <el-link type="danger" @click="deleteObject(scope.row)" size="small" :disabled="!isVp">删除</el-link>
-                  <el-button type="text" :disabled="scope.row.status =='已关闭'" @click="showPeopleSet(scope.row)" size="small">添加人员</el-button>
-                </template> -->
-
                 <template slot-scope="scope">
                   <el-dropdown @command="(val) => handleCommand(val, scope.row)" class="table-opt">
                     <span class="el-dropdown-link">
@@ -322,7 +262,7 @@
                     </el-dropdown-menu>
                   </el-dropdown>
                 </template>
-              </el-table-column>
+              </el-table-column> -->
           </el-table>
         </div>
       </div>
@@ -349,6 +289,7 @@ export default {
   },
   data() {
     return {
+      fullscreenLoading: false,
       ruleForm: {
         shortname:null, // 缩写
         projectnumber: null, // 项目编号
@@ -439,24 +380,32 @@ export default {
     }
   },
   async mounted() {
-    console.log('DEBUG alfredyang debug for project details')
-    console.log(this.$route.params.id)
     this.project = await this.$api['findItem']('projects', this.$route.params.id)
     this.resetForm(this.project)
-    console.log(this.project)
-    this.users = (await this.$api['findAll']('user-projects', { "name": this.project.attributes.name })).data
-    console.log(this.users)
+    this.getUsers()
+    this.getTempusers()
+    
   },
   methods: {
+    async getTempusers() {
+      const flows = (await this.$api['findAll']('view-steps', { 
+        "filter[flow.status]": "审核中",
+        "flow.name": "flow-project-add-users,flow-project-remove-users",
+        "filter[datawrap.data.project]": this.$route.params.id
+      })).data
+      this.tempusers = flows.map(it => it.datawrap).flat().map(it => it.data)
+    },
+    async getUsers() {
+      this.users = (await this.$api['findAll']('user-projects', { "name": this.project.attributes.name })).data
+    },
     back2list() {
-      this.$router.push(`/projectPersonnelManage/porjectList`)
+      this.$router.push(`/projectPersonnelManage/secprojectList`)
     },
     formateDate(row, column) {
       const data = row[column.property]
-      if (data === null) {
+      if (!data || data === null) {
         return null
       }
-
       const dt = new Date(data)
       return dt.getFullYear() + '-' + (dt.getMonth() + 1) + '-' + dt.getDate()
     },
@@ -484,19 +433,11 @@ export default {
       // const row = this.tableTreeData.filter(it => it.id === rowdata.parentId)[0]
       if (!row) return;
       if (command == '调离'){
-        console.log('DEBUG alfredyang 调离开始')
         this.confirmPop(row)
         
       } else if (command == '跳转') {
-        console.log('DEBUG alfredyang 调离开始')
         // TODO : 跳转到审批详情
       }
-
-      // else if (command == '删除'){
-      //   this.deleteObject(row)
-      // } else if (command == '添加人员'){
-      //   this.showPeopleSet(row)
-      // }
     },
     handleClickDropdown(e){
       this.activeRow = e
@@ -504,14 +445,8 @@ export default {
     pushResources() {
       this.pushProps.dialogVisible = true
       this.pushProps.project = this.project.attributes.name
-      // this.pushProps.users = this.users.map((x) => {
-        // return { id: x.id, name: x['user-name']}
-      // })
     },
-    async confirmPush(pushUsers, planjoindate, planleavedate, notes) {
-      console.log('DEBUG alfredyang push resouces')
-      console.log(pushUsers)
-
+    async confirmPush(pushUsers, planjoindate, planleavedate, notes, users) {
       const adi = this.users.map((x) => x['user-account'])
       const padi = pushUsers.filter((x) => adi.indexOf(x) !== -1)
       const sadi = pushUsers.filter((x) => adi.indexOf(x) === -1)
@@ -526,32 +461,28 @@ export default {
       } 
       
       if (sadi.length !== 0) {
-        this.$message({
-          type: 'success',
-          message: `选定用户已经提交调入审批`
-        })
-
-        // TODO: @alfred, 与刘哲对 调入
-        console.log('DEBUG: alfredyang project push resource') 
-
+        const userNames = users.filter(it => sadi.includes(it.key)).map(it => it.label).toString()
         const options = sadi.map((x) => {
           return {
             typename: "Projectuserlog",
+            description: `向项目${this.project.attributes.name}中调入人员${userNames}`,
             data: {
               account: x,
+              _username: users.find(it => it.key === x).label,
+              _planleavedate: planleavedate.toISOString().substring(0,10),
+              _planjoindate: planjoindate.toISOString().substring(0,10),
               planjoindate: planjoindate.toISOString().substring(0,10), // 前十位
               planleavedate: planleavedate.toISOString().substring(0,10),// 前十位
               notes: notes
             }
           }
         })
-        console.log(options)
-
         const data = {
           "cat": "create",
           "name": "flow-project-add-users",
           "flowdatawrap": {
             "typename": "Project",
+            description: `向项目${this.project.attributes.name}中调入人员${userNames}`,
             "data": {}
           },
           "stepdatawrap": options,
@@ -561,22 +492,36 @@ export default {
           "datadate": new Date().toISOString().substring(0,10) // 前十位 
         }
 
-        const res = await func_approve_flow(data)
-        console.log(res)
-        // TODO: @wodelu, 可能会出现失败
-        this.$router.go(0)
+        this.fullscreenLoading = true
+        func_approve_flow(data).then(res => {
+          this.fullscreenLoading = false
+          this.$message({
+            type: 'success',
+            message: `选定用户已经提交调入审批`
+          })
+          this.getUsers()
+          this.getTempusers()
+        }).catch(err => {
+          this.fullscreenLoading = false
+          this.$message({
+            type: 'error',
+            message: `调入审批失败`
+          })
+        })
       }
     },
     async confirmPop(row) {
-      console.log('DEBUG alfredyang push resouces')
       const account = row['user-account']
       const options = [{
-        typename: "Projectuserlog",
-        data: {
-          account: account
-          // planjoindate: planjoindate.toISOString().substring(0,10), // 前十位
-          // planleavedate: planleavedate.toISOString().substring(0,10),// 前十位
-          // notes: notes
+        "typename": "Projectuserlog",
+        "description": `从项目${this.project.attributes.name}中调离人员 ${row['user-name']}`,
+        "data": {
+          _username: row['user-name'],
+          _planleavedate: row['planleavedate'],
+          _planjoindate: row['planjoindate'],
+          _realjoindate: row['realjoindate'],
+          "project": this.project.id,
+          "notes": null
         }
       }]
      
@@ -584,25 +529,32 @@ export default {
         "cat": "create",
         "name": "flow-project-remove-users",
         "flowdatawrap": {
-          "typename": "Project",
+          "typename": "User",
+          "description": `从项目${this.project.attributes.name}中调离人员 ${row['user-name']}`,
           "data": {}
         },
         "stepdatawrap": options,
         "params": {
-          'project': this.project.id
+          "account": account
         },
-        "datadate": new Date().toISOString().substring(0,10) // 前十位 
+        "datadate": new Date().toISOString().substring(0,10)
       }
-
-      const res = await func_approve_flow(data)
-      console.log(res)
-      
-      this.$message({
-          type: 'success',
-          message: `提交 ${row['user-name']} 的调离申请`
+      this.fullscreenLoading = true
+      func_approve_flow(data).then(res => {
+        this.fullscreenLoading = false
+        this.$message({
+            type: 'success',
+            message: ` ${row['user-name']} 的调离申请提交成功`
+        })
+        this.getUsers()
+        this.getTempusers()
+      }).catch(err => {
+        this.fullscreenLoading = false
+        this.$message({
+            type: 'error',
+            message: ` ${row['user-name']} 的调离申请提交失败`
+        })
       })
-      // TODO: @wodelu, 可能会出现失败
-      this.$router.go(0)
     }
   }
 }
@@ -612,18 +564,17 @@ export default {
   #addProject .el-form-item__label {
     color:rgba(141, 145, 165, 1) !important; /* 修改为你想要的颜色 */
   }
-
-
   #peopleEditP input.el-input__inner {
       width: 135px !important;
   }
 
-  .project {
+  .project-details {
     display: flex;
     flex-direction: column;
-    height: 1000px;  // @wodelu
+    height: calc(100vh - 60px);  // @wodelu
     // height: 20000px;
-    overflow-y: scroll;
+    overflow: auto;
+    background: #fff;
 
     .project-title {
       display: flex;
