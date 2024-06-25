@@ -379,60 +379,6 @@ export default {
         }
       }
     },
-    // pass(row){
-    //   // 新审核
-    //   this.$confirm(`通过账户 ${row.account}的日报(${this.dateFormat('YYYY-mm-dd',row.date)}日)`, '操作提示', {
-    //     confirmButtonText: '确定',
-    //     cancelButtonText: '取消',
-    //     type: 'success'
-    //   }).then(() => {
-    //     let index = null;
-    //     for(let i=0;i<row.reviewers.length;i++){
-    //       if(row.reviewers[i] == Cookies.get('account')){
-    //         index = i;
-    //       }
-    //     }
-    //     if(index !== null){
-    //       let status;
-    //       row.flowData.status[index] = 1;
-    //       let idx = row.flowData.status.filter((item)=>{
-    //         return item == 0
-    //       })
-    //       let noPass = row.flowData.status.filter((item)=>{
-    //         return item == -1
-    //       })
-    //       if(noPass.length > 0){
-    //         status = "审核不通过"
-    //       }else{
-    //         if(idx.length > 0 ){
-    //           status = "审核中"
-    //         }else{
-    //           status = "审核通过"
-    //         }
-    //       }
-    //       this.$api['updateItem']('reports',row.id,{
-    //         account:row.account,
-    //         date:row.date,
-    //         status:status,
-    //         reviewers:row.reviewers,
-    //         reviewstatus:row.flowData.status,
-    //         department:row.department,
-    //         normaltime:row.normaltime,
-    //         overtime:row.overtime,
-    //         projects:row.projects
-    //       }).then(res=>{
-    //         this.getList(this.searchInfo)
-    //       })
-    //     }else{
-    //       this.$message({
-    //         message: '您没有审核权限',
-    //         type: 'warning'
-    //       });
-    //     }
-    //   }).catch(() => {
-
-    //   });
-    // },
     noPass(row){
       this.$confirm(`不通过账户 ${row.account}的日报(${this.dateFormat('YYYY-mm-dd',row.date)}日)`, '操作提示', {
         confirmButtonText: '确定',

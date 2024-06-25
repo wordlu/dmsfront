@@ -1,7 +1,7 @@
 <template>
     <div id="addProject">
       <el-dialog
-        :title='新建售前机会'
+        title='新建售前机会'
         :visible.sync="addProjectProps.dialogVisible"
         width="850px"
         top="50px"
@@ -25,7 +25,6 @@
                   <el-input v-model="ruleForm.projectnumber"></el-input>
                 </el-form-item>
               </el-col>
-
               <el-col :span="8">
                 <el-form-item label="项目名称" prop="name">
                   <template slot="label">
@@ -61,25 +60,24 @@
             
             <!-- 指定项目BU -->
             <el-row>
-              <!-- todo -->
               <el-col :span="8">
                 <el-form-item label="项目来源BU" prop="source">
-                  <el-select v-model="ruleForm.source" placeholder="项目执行部门">
+                  <el-select v-model="ruleForm.source" placeholder="项目来源部门">
                     <el-option v-for="(item,index) in sources" :key="index" :label="item.name" :value="item.name"></el-option>
                   </el-select>
                 </el-form-item>
               </el-col>
               <el-col :span="8">
                 <el-form-item label="指派执行BU" prop="bu">
-                  <el-select v-model="ruleForm.bu" placeholder="项目执行部门">
-                    <el-option v-for="(item,index) in sources" :key="index" :label="item.name" :value="item.name"></el-option>
+                  <el-select v-model="ruleForm.bu" placeholder="项目执行BU" @change="getDepartments">
+                    <el-option v-for="(item,index) in sources" :key="index" :label="item.name" :value="item.id"></el-option>
                   </el-select>
                 </el-form-item>
               </el-col>
               <el-col :span="8">
                 <el-form-item label="指派执行部门" prop="department">
-                  <el-select v-model="ruleForm.department" placeholder="项目组">
-                    <el-option v-for="(item,index) in sources" :key="index" :label="item.name" :value="item.name"></el-option>
+                  <el-select v-model="ruleForm.department" placeholder="项目执行部门">
+                    <el-option v-for="(item,index) in departments" :key="index" :label="item.name" :value="item.name"></el-option>
                   </el-select>
                 </el-form-item>
               </el-col>
@@ -159,10 +157,8 @@
   </template>
   
   <script>
-import Axios from 'axios';
+  import { func_approve_flow } from '@/api/dailyReport'
 
-  
-  // todo
   export default {
     props:{
       addProjectProps:{
@@ -301,9 +297,20 @@ import Axios from 'axios';
       window.console.log(this.sources)
     },
     methods: {
+      getbudepid(id) {
+        return this.sources.find(it => it.id === id).relationships.department.data.id
+      },
+      getdepid(name) {
+        return this.departments.find(it => it.name === name).relationships.department.data.id
+      },
+      async getDepartments(id) {
+        this.ruleForm.department = ''
+        const data = (await this.$api['findAll']('structures', { 'filter[parent]': id })).data
+        this.departments = data
+      },
       handleClose() {
         this.addProjectProps.dialogVisible = false;
-        this.emit('reList')
+        this.$emit('reList')
       },
       submitForm(formName) {
         this.$refs[formName].validate(async (valid) => {
@@ -329,31 +336,36 @@ import Axios from 'axios';
               // actualenddate:this.ruleForm.actualenddate,
               // departmentid:this.ruleForm.departmentid||this.setdepartments(this.ruleForm.department)
             }
-
-            const pta = (await this.$api['findAll']('departments', { 'filter[name]': options.department })).data
-            if (pta.length !== 1) throw Exception
-            options.departmentid = pta[0].id
-
-            console.log('DEBUG: alfredyang create pre-project flow debug')    
-            console.log(options)
+            options.departmentid = this.getdepid(this.ruleForm.department)
 
             const data = {
               "cat": "create",
               "name": "flow-create-presale-chance",
               "flowdatawrap": {
                 "typename": "Project",
+                "description": `申请创建一个项目，项目名称为${this.ruleForm.name},项目编号为${this.ruleForm.projectnumber}`,
                 "data": options
               },
               "stepdatawrap": [],
               "params": {
-                "departmentid": options.departmentid
+                "departmentid": this.getbudepid(this.ruleForm.bu)
               },
               "datadate": new Date().toISOString().substring(0,10) // 前十位 
             }
 
-            const res = await func_approve_flow(data)
-            console.log(res)
-            this.handleClose()
+            func_approve_flow(data).then(res => {
+              this.handleClose()
+              this.$message({
+                message: `${ options.name } 项目创建成功`,
+                type: 'success'
+              });
+              this.$emit('reList')
+            }).catch(err => {
+              this.$message({
+                message: err.errors[0].detail,
+                type: 'error'
+              });
+            })
           } else {
             console.log('error submit!!');
             return false;

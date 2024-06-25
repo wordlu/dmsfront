@@ -125,10 +125,10 @@
         <span slot="label"><i class="el-icon-tickets"></i> 项目统计</span>
         <projectVue :search="search" :activeProject="project" :projectKey="projectKey" @setProjects="getProjects" v-if="tabPositionPage == 'projectlead'"/>
       </el-tab-pane>
-      <!-- <el-tab-pane name="department_leader" v-if="isDepartment_leader">
+      <el-tab-pane name="department_leader" v-if="isDepartment_leader">
         <span slot="label"><i class="el-icon-help"></i> 部门统计</span>
         <department :search="search" :departmentVal="departmentVal" :activeProject="project" :projectKey="projectKey" :tabPosition="tabPosition" @setProjects="getProjects" v-if="tabPositionPage == 'department_leader'"/>
-      </el-tab-pane> -->
+      </el-tab-pane>
       <el-tab-pane name="rdvp" v-if="rdvp">
         <span slot="label"><i class="el-icon-tickets"></i> BU统计</span>
         <RDCenterVue :search="search" :BUVal="BUVal" :activeProject="project" :projectKey="projectKey" @setProjects="getProjects" v-if="tabPositionPage == 'rdvp'"/>

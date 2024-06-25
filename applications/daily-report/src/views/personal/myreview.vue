@@ -5,11 +5,11 @@
         <div class="left-area">
           <span class="title">我的审批</span>
         </div>
-        <span style="display: flex;">
+        <!-- <span style="display: flex;">
           <el-button style="width: 120px;" @click="func_report_bulk_review()" type="primary" size="mini" icon="el-icon-edit">
             批量审核通过
           </el-button>
-        </span>
+        </span> -->
       </div>
       <searchFrom @setSearchInfo="getSearchInfo"  :searchInfo="searchInfo" :func_report_bulk_review="func_report_bulk_review"  :listType="{name:'dailyReview'}" />
       

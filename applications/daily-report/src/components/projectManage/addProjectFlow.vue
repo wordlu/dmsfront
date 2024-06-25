@@ -62,15 +62,15 @@
             <!-- 指定项目BU -->
             <el-row>
               <el-col :span="8">
-                <el-form-item label="项目来源部门" prop="source">
-                  <el-select v-model="ruleForm.source" placeholder="项目执行部门">
+                <el-form-item label="项目来源BU" prop="source">
+                  <el-select v-model="ruleForm.source" placeholder="项目来源部门">
                     <el-option v-for="(item,index) in sources" :key="index" :label="item.name" :value="item.name"></el-option>
                   </el-select>
                 </el-form-item>
               </el-col>
               <el-col :span="8">
                 <el-form-item label="指派执行BU" prop="bu">
-                  <el-select v-model="ruleForm.bu" placeholder="项目执行部门" @change="getDepartments">
+                  <el-select v-model="ruleForm.bu" placeholder="项目执行BU" @change="getDepartments">
                     <el-option v-for="(item,index) in sources" :key="index" :label="item.name" :value="item.id"></el-option>
                   </el-select>
                 </el-form-item>
@@ -160,7 +160,6 @@
   <script>
   import { func_approve_flow } from '@/api/dailyReport'
   
-  // todo
   export default {
     props:{
       addProjectProps:{

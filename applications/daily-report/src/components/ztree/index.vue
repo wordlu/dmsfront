@@ -94,6 +94,11 @@ export default {
         // 默认展开第一个二级节点
         secondLevelNodes[0].expanded = true;
       }
+      const firstChildNodes = secondLevelNodes[0].childNodes
+      if (firstChildNodes.length > 0) {
+        this.$refs.tree.setCurrentKey(firstChildNodes[0].data.departmentid);
+        this.$emit('child-event', firstChildNodes[0].data);
+      }
     },
     getSecondLevelNodes(nodesMap, num) {
       return Object.values(nodesMap).filter(n => n.level === num);

@@ -218,7 +218,7 @@ export default {
       const row = this.tableTreeData.find(it => it.id === rowdata.id)
       if (!row) return;
       if (command == '审核'){
-        if (row.flow.name === "flow-create-project") {
+        if (row.flow.name === "flow-create-project" || row.flow.name === "flow-create-presale-chance") {
           this.isFlowCreateProject = true
           this.getUsers(row.flow.datawrap.data.departmentid)
         }

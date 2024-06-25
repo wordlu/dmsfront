@@ -1,14 +1,24 @@
 <template>
     <div id="addProject">
       <el-dialog
-        :title='编辑项目'
+        title='编辑项目'
         :visible.sync="addProjectProps.dialogVisible"
         width="850px"
         top="50px"
         v-dialogDrag
         :before-close="handleClose">
         <span>
-          <el-form :model="ruleForm" :rules="rules" size="mini" clearable ref="ruleForm" label-width="120px" class="demo-ruleForm">
+          <el-form 
+            v-loading="loading"
+            element-loading-text="加载中"
+            element-loading-spinner="el-icon-loading"
+            element-loading-background="rgba(0, 0, 0, 0.8)"
+            :model="ruleForm" 
+            :rules="rules" 
+            size="mini" clearable 
+            ref="ruleForm" 
+            label-width="120px" c
+            lass="demo-ruleForm">
             <el-row>
               <el-col :span="8">
                 <el-form-item label="项目编号" prop="projectnumber">
@@ -27,36 +37,26 @@
               </el-col>
             </el-row>
             <el-row>
-              <!-- todo -->
               <el-col :span="8">
-                <el-form-item label="项目来源BU" prop="source">
-                  <el-select v-model="ruleForm.source" placeholder="请选择项目归属部门" disabled>
-                    <el-option v-for="(item,index) in sources" :key="index" :label="item" :value="item"></el-option>
+                <el-form-item label="项目来源部门" prop="source">
+                  <el-select v-model="ruleForm.source" placeholder="项目执行部门">
+                    <el-option v-for="(item,index) in sources" :key="index" :label="item.name" :value="item.name"></el-option>
                   </el-select>
                 </el-form-item>
               </el-col>
-              <el-col :span="8">
-              </el-col>
-              <el-col :span="8">
-              </el-col>
-            </el-row>
-            <el-row>
-              <el-col :span="8">
-                <el-form-item label="项目执行部门" prop="department">
-                  <el-select v-model="ruleForm.department" placeholder="请选择部门" @change="setdepartments" disabled>
-                    <el-option v-for="(item,index) in departments" :key="index" :label="item" :value="item"></el-option>
+              <!-- <el-col :span="8">
+                <el-form-item label="指派执行BU" prop="bu">
+                  <el-select v-model="ruleForm.bu" placeholder="项目执行部门" @change="getDepartments">
+                    <el-option v-for="(item,index) in sources" :key="index" :label="item.name" :value="item.id"></el-option>
                   </el-select>
                 </el-form-item>
-              </el-col>
+              </el-col> -->
               <el-col :span="8">
-                <el-form-item label="项目经理" prop="manager">
-                  <el-select v-model="ruleForm.manager" filterable placeholder="请选择项目经理" disabled>
-                    <!-- .filter((item) => item.account) -->
-                    <el-option v-for="(item,index) in managers" :key="index.account" :label="item.name" :value="item.account"></el-option>
+                <el-form-item label="指派执行部门" prop="department">
+                  <el-select v-model="ruleForm.department" placeholder="项目执行部门">
+                    <el-option v-for="(item,index) in departments" :key="index" :label="item.name" :value="item.name"></el-option>
                   </el-select>
                 </el-form-item>
-              </el-col>
-              <el-col :span="8">
               </el-col>
             </el-row>
   
@@ -75,6 +75,15 @@
             </el-row>
   
             <el-row>
+              <el-col :span="8">
+                <el-form-item label="工时类型(一类)" prop="worktype">
+                  <el-select v-model="ruleForm.worktype" placeholder="请选择工时类型（一类）" disabled >
+                    <el-option label="立项项目" value="立项项目"></el-option>
+                    <el-option label="部门售前项目" value="部门售前项目"></el-option>
+                    <el-option label="部门管理" value="部门管理"></el-option>
+                  </el-select>
+                </el-form-item>
+              </el-col>
               <el-col :span="8">
                 <el-form-item label="项目状态" prop="status">
                   <el-select v-model="ruleForm.status" placeholder="请选择项目状态">
@@ -112,26 +121,25 @@
             <el-row>
               <el-col :span="12">
                 <el-form-item label="实际开始日期" prop="actuaDates">
-              <el-date-picker
-                v-model="ruleForm.actualstartdate"
-                align="right"
-                type="date"
-                placeholder="选择日期"
-                :picker-options="pickerOptions" disabled >
-              </el-date-picker>
-            </el-form-item>
+                  <el-date-picker
+                    v-model="ruleForm.actualstartdate"
+                    align="right"
+                    type="date"
+                    placeholder="选择日期"
+                    :picker-options="pickerOptions" disabled >
+                  </el-date-picker>
+                </el-form-item>
               </el-col>
               <el-col :span="12">
-  
-            <el-form-item label="实际结束时间" prop="actuaDates">
-              <el-date-picker
-                v-model="ruleForm.actualenddate"
-                align="right"
-                type="date"
-                placeholder="选择日期"
-                :picker-options="pickerOptions" disabled >
-              </el-date-picker>
-            </el-form-item>
+                <el-form-item label="实际结束时间" prop="actuaDates">
+                  <el-date-picker
+                    v-model="ruleForm.actualenddate"
+                    align="right"
+                    type="date"
+                    placeholder="选择日期"
+                    :picker-options="pickerOptions" disabled >
+                  </el-date-picker>
+                </el-form-item>
               </el-col>
   
             </el-row>
@@ -144,19 +152,13 @@
                 <el-option label="敏捷" value="敏捷"></el-option>
               </el-select>
             </el-form-item>
-            <el-form-item label="工时类型(一类)" prop="worktype">
-              <el-select v-model="ruleForm.worktype" placeholder="请选择工时类型（一类）" disabled >
-                <el-option label="立项项目" value="立项项目"></el-option>
-                <el-option label="部门售前项目" value="部门售前项目"></el-option>
-                <el-option label="部门管理" value="部门管理"></el-option>
-              </el-select>
-            </el-form-item>
+            
             <el-form-item label="进展描述" prop="remark">
               <el-input type="textarea" v-model="ruleForm.remark"></el-input>
             </el-form-item>
             <el-form-item style="text-align: right;">
-                <el-button size="mini" clearable type="primary" @click="submitForm('ruleForm')">确定修改</el-button>
-                <el-button size="mini" clearable type="primary" @click="addProjectProps.dialogVisible = false">取消修改</el-button>
+              <el-button size="mini" clearable type="primary" @click="submitForm('ruleForm')">确定修改</el-button>
+              <el-button size="mini" clearable type="primary" @click="addProjectProps.dialogVisible = false">取消修改</el-button>
             </el-form-item>
           </el-form>
         </span>
@@ -176,6 +178,7 @@
     },
     data() {
       return {
+        loading: false,
         projectId:'',
         personNum:'',//编辑项目
         ruleForm: {
@@ -297,9 +300,8 @@
       this.ruleForm.dates[1] = this.addProjectProps.row.enddate
       this.ruleForm.source = this.addProjectProps.row.source
       this.ruleForm.department = this.addProjectProps.row.department
-      // this.ruleForm.departmentid = this.addProjectProps.row.departmentid
+      this.ruleForm.departmentid = this.addProjectProps.row.departmentid
       this.ruleForm.projecttype =  this.addProjectProps.row.projecttype
-      this.ruleForm.manager =  this.addProjectProps.row.manager
       this.ruleForm.status =  this.addProjectProps.row.status
       this.ruleForm.level = this.addProjectProps.row.level ? this.addProjectProps.row.level : 1
       this.ruleForm.approve = this.addProjectProps.row.approve
@@ -312,7 +314,6 @@
     methods: {
       handleClose(done) {
         this.addProjectProps.dialogVisible = false;
-        this.emit('reList')
       },
       submitForm(formName) {
         this.$refs[formName].validate((valid) => {
@@ -326,7 +327,6 @@
               source: this.ruleForm.source,
               department: this.ruleForm.department,
               projecttype: this.ruleForm.projecttype,
-              manager: this.ruleForm.manager,
               status: this.ruleForm.status,
               level:1,
               approve:this.ruleForm.approve,
@@ -335,10 +335,24 @@
               worktype: this.ruleForm.worktype,
               actualstartdate:this.ruleForm.actualstartdate,
               actualenddate:this.ruleForm.actualenddate,
-              departmentid:this.ruleForm.departmentid||this.setdepartments(this.ruleForm.department)
+              departmentid:this.ruleForm.departmentid
             }
-
-            // TODO: update project
+            this.loading = true
+            this.$api['updateItem']('projects',this.addProjectProps.row.id,options).then(res=>{
+              this.addProjectProps.dialogVisible = false;
+              this.$emit('reList')
+              this.loading = false
+              this.$message({
+                type: 'success',
+                message: '编辑项目成功!'
+              });
+            }).catch(err => {
+              this.loading = false
+              this.$message({
+                type: 'error',
+                message: '编辑项目失败!'
+              });
+            })
           } else {
             console.log('error submit!!');
             return false;

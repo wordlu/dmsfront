@@ -7,9 +7,9 @@
       <span class="title">售前管理</span>
     <!-- 按钮 -->
     <span class="from-item" style="text-align: right;position: relative;bottom: 25px;" >
-          <!-- <el-button @click="search" type="success" icon="el-icon-search" size="mini">搜索</el-button> -->
-          <el-button icon="el-icon-plus" @click="addProject" size="mini" type="primary">新建售前机会</el-button>
-          <el-button icon="el-icon-download" @click="exportList" size="mini" type="warning">售前项目列表导出</el-button>
+      <!-- <el-button @click="search" type="success" icon="el-icon-search" size="mini">搜索</el-button> -->
+      <el-button icon="el-icon-plus" @click="addProject" size="mini" type="primary">新建售前机会</el-button>
+      <el-button icon="el-icon-download" @click="exportList" size="mini" type="warning">售前项目列表导出</el-button>
     </span>
       <div class="header">
         <span class="from-item">
@@ -99,7 +99,7 @@
           </el-table-column>
           <!-- 所属部门修改了一个字段 -->
           <el-table-column
-            prop="chancedepartment"
+            prop="department"
             label="所属部门"
             width="150">
           </el-table-column>
@@ -164,10 +164,11 @@ import projectApprovalVue from '@/components/projectManage/projectApproval.vue'
 // import { func_user_projects } from '@/api/dailyReport'
 const { export_json_to_excel } = require('@/excel/Export2Excel');
 import zTreeVue from '@/components/ztree/index.vue'
+import editProject from '@/components/projectManage/editsecProject.vue'
 
 export default {
   components:{
-    addProject , projectApprovalVue,zTreeVue
+    addProject , projectApprovalVue, zTreeVue, editProject
   },
   data(){
     return{
@@ -194,7 +195,7 @@ export default {
         status:null,
         // department:"售前部门",
         // departmentid:null,
-        chancedepartment: null,
+        department: null,
         projecttype:null
       },
       managers:[],
@@ -257,6 +258,9 @@ export default {
     })
   },
   methods:{
+    handleClickDropdown(e){
+      this.activeRow = e
+    },
     groupsList(data){},
     reData(){},
     async handleChildEvent(dataFromChild) {
@@ -266,11 +270,12 @@ export default {
         this.searchs.groups = '';
         // this.searchs.departmentid = dataFromChild.departmentid
         const res = await this.$api['findItem']('departments', dataFromChild.departmentid)
-        this.searchs.chancedepartment = res.attributes.name
+        // this.searchs.chancedepartment = res.attributes.name
+        this.searchs.department = res.attributes.name
       }
       if (dataFromChild.groups) {
         // this.searchs.departmentid = '';
-        this.searchs.chancedepartment = '';
+        this.searchs.department = '';
         this.searchs.groups = dataFromChild.groups
       }
     },
@@ -310,12 +315,6 @@ export default {
       return "headerCelldefault"
     },
     cellClassName({row,column,rowIndex,columnIndex}){
-      // if(columnIndex === 0){
-      //   return "columnIndex0"
-      // }
-      // if(columnIndex === 1 || column.label === '操作'){
-      //   return "columnIndex1"
-      // }
       return "columnIndex0"
     },
     getCurrentDateTime() {

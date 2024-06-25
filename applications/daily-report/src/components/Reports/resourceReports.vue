@@ -13,6 +13,16 @@
       :header-cell-style="{ color:'#000000', 'line-hight':'50px', 'text-align': 'center'}"
       >
       <el-table-column
+        prop="bu"
+        label="BU"
+        align="center">
+      </el-table-column>
+      <el-table-column
+        prop="department"
+        label="部门"
+        align="center">
+      </el-table-column>
+      <el-table-column
         prop="account"
         label="参与人员"
         align="center">
