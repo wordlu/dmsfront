@@ -274,21 +274,24 @@ export default {
         })
 
       }else{
-        if (!this.projectManager) {
-          this.$message({
-            message: '请选择项目经理',
-            type: 'error'
-          });
-          return;
-        }
-        const params = {
+        let params = {
           "flow": row.flow['_id'], 
           "step": row.id, 
-          "status": "审核通过",
-          "params": {
-            "project_manager": this.projectManager
-          },
+          "status": "审核通过"
         }
+        if (this.isFlowCreateProject) {
+          if (!this.projectManager) {
+              this.$message({
+                message: '请选择项目经理',
+                type: 'error'
+              });
+              return;
+            }
+            params["params"] = {
+              "project_manager": this.projectManager
+            }
+        }
+        
         func_approve_flow_review(params).then(res => {
           this.$message({
             message: '审核完成',

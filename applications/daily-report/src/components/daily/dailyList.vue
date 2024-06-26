@@ -96,7 +96,19 @@
         <el-table-column
           prop="worktype"
           align="center"
-          label="工时类型"
+          label="工时类型(一类)"
+          width="150">
+          <template slot-scope="scope">
+            <div  class="worktype">
+              <el-tag v-if="scope.row.worktype1" style="margin-bottom: 2px;width: 106px;" effect="plain" type="warning">{{ scope.row.worktype1 }}</el-tag>
+              <span v-else></span>
+            </div>
+          </template>
+        </el-table-column>
+        <el-table-column
+          prop="worktype"
+          align="center"
+          label="工时类型(二类)"
           width="150">
           <template slot-scope="scope">
             <div  class="worktype">

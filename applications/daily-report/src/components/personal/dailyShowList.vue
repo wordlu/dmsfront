@@ -49,6 +49,14 @@
         </template>
       </el-table-column>
       <el-table-column
+        label="审核人"
+        align="center"
+        width="130">
+        <template slot-scope="scope">
+          {{ getApproverName(scope.row) }}
+        </template>
+      </el-table-column>
+      <el-table-column
         label="详情"
         prop="account"
         align="left">
@@ -149,6 +157,9 @@ export default {
 
   },
   methods: {
+    getApproverName(row) {
+      return this.getUserCNName(row.steps.find(step => step.index === row.current).approver)
+    },
     getUserNames(str) {
       if (!str) return;
       const params = {
@@ -266,6 +277,8 @@ export default {
       this.$api['findAll']('view-flows', options).then(async res => {
         let list = res.data
         self.total = res.count
+        const approvers = list.map(it => it.steps.find(step => step.index === it.current).approver)
+        this.getUserNames(approvers.toString())
         self.tableTreeData = list
         self.tableData = list
         self.fiftertableData = list

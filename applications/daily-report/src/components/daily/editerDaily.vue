@@ -46,7 +46,7 @@
                 width="180">
                 <template slot-scope="scope">
                   <span v-if="scope.row.type == 'add-row'"></span>
-                  <span v-else>{{ filterTableValue('name','projectkey',scope.row.projectkey,filterProjectsAll()) }}</span>
+                  <span v-else>{{ filterTableValue('name','projectkey',scope.row.projectkey,projectReviewers) }}</span>
                 </template>
               </el-table-column>
               <el-table-column
@@ -54,7 +54,7 @@
                 width="120">
                 <template slot-scope="scope">
                   <span v-if="scope.row.type == 'add-row'"></span>
-                  <span v-else>{{  filterTableValue('projectkey','projectkey',scope.row.projectkey,filterProjectsAll()) }}</span>
+                  <span v-else>{{  filterTableValue('projectkey','projectkey',scope.row.projectkey,projectReviewers) }}</span>
                 </template>
               </el-table-column>
               <el-table-column
@@ -156,12 +156,12 @@
       <!-- 编辑/新增一条 -->
       <div v-if="editer.dialogVisible" class="change-table-data">
       <span class="to-back" @click="toBack">返回上一级</span>
-        <el-form :model="tableData[editerData.index]"  :disabled="changeDisabled(tableData[editerData.index].projectkey)" ref="ruleForm2" label-width="115px" class="demo-ruleForm" size="mini">
+        <el-form :model="tableData[editerData.index]"  ref="ruleForm2" label-width="115px" class="demo-ruleForm" size="mini">
           <div style="display: flex;">
               <el-form-item  style="flex: 1;" label="项目名称"  prop="projectkey" :rules="[{ required: true, message: '请选择项目', trigger: 'blur' }]">
               <el-select v-model="tableData[editerData.index].projectkey" @change="changeProjectkey(tableData[editerData.index])" placeholder="请选择项目"  size="mini" filterable>
                 <el-option
-                  v-for="item in filterProjects()"
+                  v-for="item in projectReviewers"
                   :key="item.projectkey"
                   :label="item.name"
                   :value="item.projectkey">
@@ -171,7 +171,7 @@
             <el-form-item   style="flex: 1;" label="项目缩写" :rules="[{ required: true, message: '请选择项目', trigger: 'blur' }]">
               <el-select v-model="tableData[editerData.index].projectkey" @change="changeProjectkey(tableData[editerData.index])" placeholder="请选择项目"  size="mini" filterable>
                 <el-option
-                  v-for="item in filterProjects()"
+                  v-for="item in projectReviewers"
                   :key="item.projectkey"
                   :label="item.projectkey"
                   :value="item.projectkey">
@@ -312,7 +312,7 @@ export default {
       currentPage: 1,
       loading: false,
       workTypes:[
-        "项目管理","售前支持","需求分析","架构及详细设计","编码及实现","测试设计及执行","上线部署","验收与售后","请假","其他"
+        "项目管理","售前支持","项目启动","需求分析","详细设计","编码测试","集成部署","上线运行","竣工验收","质保服务", "请假", "调休"
       ],
       taskStatus:[
         "待开始","进行中（正常）","进行中（延期）","已完成"
@@ -368,7 +368,7 @@ export default {
     handleCommand(command, index, rowdata) {
       if (!rowdata) return;
       //判断是否是已关闭或者撤离项目
-      const arr = this.projectReviewers.filter(it => it.level === 1 && it.status !== '已关闭' ).map(it => it.projectkey)
+      const arr = this.projectReviewers.map(it => it.projectkey)
       if (!arr.includes(rowdata.projectkey)) {
         this.$confirm('项目已关闭或已撤离项目,不可修改', '提示', {
           confirmButtonText: '确定',
@@ -425,10 +425,10 @@ export default {
         // this.is_workday = 0
       })
     },
-    changeDisabled(projectkey) {
-      const arr = this.projectReviewers.filter(it => it.status === '已关闭' && it.level === 1 ).map(it => it.projectkey)
-      return arr.includes(projectkey)
-    },
+    // changeDisabled(projectkey) {
+    //   const arr = this.projectReviewers.map(it => it.projectkey)
+    //   return arr.includes(projectkey)
+    // },
     submitFormEdit(formName) {
       this.isSubmitFormEdit = true
       this.$refs[formName].validate((valid) => {
@@ -475,12 +475,12 @@ export default {
       })
       return arr;
     },
-    filterProjects(){
-      return this.projectReviewers.filter(it => it.status !== '已关闭' && it.status !== '暂停' && it.level === 1 )
-    },
-    filterProjectsAll(){
-      return this.projectReviewers.filter(it => it.level === 1 )
-    },
+    // filterProjects(){
+    //   return this.projectReviewers.filter(it => it.status !== '已关闭' && it.status !== '暂停' && it.level === 1 )
+    // },
+    // filterProjectsAll(){
+    //   return this.projectReviewers.filter(it => it.level === 1 )
+    // },
     // filterSecprojectData() {
     //   return this.secprojectList.filter((item)=>{return ((item.status !== '已关闭')&&(item.status !== '暂停')&&(item.level ==2))})
     // },
@@ -497,7 +497,19 @@ export default {
     changeProjectkey(row){
       if(row.projectkey !== '售前项目'){
         delete row.secprojectname
+        const currentproject = this.projectReviewers.find(it => it.projectkey === row.projectkey)
+        row.projectnumber = currentproject.projectnumber
+        row.department = currentproject.department
+        row.worktype1 = currentproject.worktype
+        if (currentproject.worktype === "部门售前项目") {
+          row.worktype = "售前支持"
+        } else if (currentproject.worktype === "部门管理") {
+          row.worktype = "部门管理"
+        }
+      } else {
+        
       }
+      
     },
     dateFormat(fmt, date) {
       let ret="";
@@ -577,14 +589,12 @@ export default {
     },
     async hastodayTask(){
       let options={
-        'page[limit]':10,
-        'page[offset]':0,
-        "sort":"-updated",
-        "include":"tasks",
-        account:Cookies.get('account')
+        "filter[cat]": "日报审核",
+        "filter[name]":"flow-report-review",
+        "filter[submitter]": Cookies.get('account')
       }
 
-      options['date_min'] = this.ruleForm.date1
+      options['datadate_min'] = this.ruleForm.date1
       // options['date_max'] = this.ruleForm.date1
       // 兼容后端+1
       if (this.ruleForm.date1) {
@@ -604,12 +614,12 @@ export default {
       console.log('兼容后端问题时间增加一天'+nextDayDateStr);
 
 
-      options['date_max'] = nextDayDateStr
+      options['datadate_max'] = nextDayDateStr
       }else{
-      options['date_max'] = this.ruleForm.date1
+      options['datadate_max'] = this.ruleForm.date1
       }
 
-      await this.$api['findAll']('reports',options).then(res=>{
+      await this.$api['findAll']('view-flows',options).then(res=>{
         if(res.data.length == 0){
           this.notTodayTask = true
         }else{
