@@ -252,7 +252,6 @@ export default {
     submitForm(formName) {
       this.$refs[formName].validate(valid => {
         if (valid) {
-          this.fullscreenLoading = true;
           const formData = this.ruleForm
           if(formData.mcp_classify.length < 1 || formData.mcp_classify[0].length < 1 || (formData.mcp_classify[1] && formData.mcp_classify[1].length < 1)) {
             this.$message.error('请选择MCP设置');
@@ -267,6 +266,7 @@ export default {
             "time_interval": [formData.timeInterval],
             "execution_id": this.sceneInfo.id
           }
+          this.fullscreenLoading = true;
           func_kpi_pdf_create(this.ip, params).then(res => {
             this.dagRunId = res.data.dag_run_id
             this.fullscreenLoading = false
