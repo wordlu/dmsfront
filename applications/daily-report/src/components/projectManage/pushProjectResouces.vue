@@ -29,7 +29,7 @@
         <el-form :model="ruleForm" :rules="rules" size="mini" clearable ref="ruleForm" label-width="120px" class="demo-ruleForm">
           <el-row>
             <el-col :span="12">
-              <el-form-item label="计划开始日期" prop="actuaDates">
+              <el-form-item label="计划开始日期" prop="planjoindate">
                 <el-date-picker
                   v-model="ruleForm.planjoindate"
                   align="right"
@@ -39,12 +39,12 @@
             </el-col>
               
             <el-col :span="12">
-              <el-form-item label="计划结束时间" prop="actuaDates">
+              <el-form-item label="计划结束时间" prop="planleavedate">
                 <el-date-picker
                   v-model="ruleForm.planleavedate"
                   align="right"
                   type="date"
-                  placeholder="选择日期" />
+                  placeholder="选择日期">
                 </el-date-picker>
               </el-form-item>
             </el-col>
@@ -57,7 +57,7 @@
         
       </span>
       <el-button size="small" @click="handleClose">取消</el-button>
-      <el-button size="small" type="primary" @click="confirmPush" :disabled="value.length === 0">确定</el-button>
+      <el-button size="small" type="primary" @click="confirmPush('ruleForm')" >确定</el-button>
     </el-dialog>
   </div>
 </template>
@@ -88,10 +88,13 @@
         },
         rules: {
           planjoindate: [
-            { required: true, message: '计划加入时间必填', trigger: 'change' }
+            { required: true, message: '计划开始时间必填', trigger: 'change' }
           ],
           planleavedate: [
-            { required: true, message: '计划调离时间必填', trigger: 'change' }
+            { required: true, message: '计划结束时间必填', trigger: 'change' }
+          ],
+          notes: [
+            { required: true, message: '描述必填', trigger: 'change' }
           ],
         }
       };
@@ -102,7 +105,7 @@
     },
     computed: {
       calTitle() {
-        return `向项目添加人员：${this.pushProps.project}`
+        return `向项目${this.pushProps.project}添加人员`
       }
     },
     watch: {
@@ -137,10 +140,21 @@
         this.pushProps.dialogVisible = false
         // this.emit('reList')
       },
-      confirmPush() {
-        const res = this.value
-        this.$emit('confirmPush', res, this.ruleForm.planjoindate, this.ruleForm.planleavedate, this.ruleForm.notes, this.data)
-        this.handleClose()
+      confirmPush(formName) {
+        if (this.value.length === 0) {
+          this.$message({
+            message: '请选择需要调入的人员',
+            type: 'error'
+          });
+          return;
+        }
+        this.$refs[formName].validate(async (valid) => {
+          if (valid) {
+            const res = this.value
+            this.$emit('confirmPush', res, this.ruleForm.planjoindate, this.ruleForm.planleavedate, this.ruleForm.notes, this.data)
+            this.handleClose()
+          }
+        })
       }
     }
   }

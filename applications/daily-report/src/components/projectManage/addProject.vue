@@ -361,7 +361,7 @@ export default {
           { required: true, message: '进展描述必填', trigger: 'change' }
         ],
         worktype: [
-          { required: true, message: '进展描述必填', trigger: 'change' }
+          { required: true, message: '请选择工时类型', trigger: 'change' }
         ],
       },
       sources:[

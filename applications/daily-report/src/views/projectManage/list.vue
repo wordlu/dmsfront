@@ -210,10 +210,6 @@
     </el-card>
     <addProject @reList="reList" :addProjectProps="addProjectProps" v-if="addProjectProps.dialogVisible"/>
     <editProject @reList="reList" :addProjectProps="editProjectProps" v-if="editProjectProps.dialogVisible"/>
-    <!-- <editPerson @reList="reList" :editPersonProps="editPersonProps" v-if="editPersonProps.dialogVisible"/> -->
-
-    <!-- <projectApprovalVue @reList="reList" :projectApprovalProps="projectApprovalProps" v-if="projectApprovalProps.dialogVisible" /> -->
-    <!-- 人员借调 -->
     <downDataPeople :downDataProps="downDataProps" v-if="downDataProps.dialogVisible"/>
   </div>
 </template>
@@ -221,11 +217,8 @@
 <script>
 const { export_json_to_excel } = require('@/excel/Export2Excel');
 import Cookies from 'js-cookie'
-
-// import addProject from '../../components/projectManage/addProject.vue'
 import addProject from '../../components/projectManage/addProjectFlow.vue'
 import editProject from '../../components/projectManage/editProject.vue'
-// import editPerson from '@/components/projectManage/editPerson.vue'
 
 import projectApprovalVue from '@/components/projectManage/projectApproval.vue'
 
@@ -561,7 +554,6 @@ export default {
       }
     },
     editObject(row){
-      console.log(row,'editObject');
       this.editProjectProps.row = row;
       this.editProjectProps.type = 'edit';
       this.editProjectProps.dialogVisible = true;

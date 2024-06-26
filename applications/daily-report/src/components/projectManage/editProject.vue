@@ -63,7 +63,7 @@
             <el-row>
               <el-col :span="8">
                 <el-form-item label="项目类型" prop="projecttype">
-                  <el-select v-model="ruleForm.projecttype" placeholder="请选择项目类型" disabled >
+                  <el-select v-model="ruleForm.projecttype" placeholder="请选择项目类型" >
                     <el-option v-for="(item,index) in projecttypes" :key="index" :label="item" :value="item"></el-option>
                   </el-select>
                 </el-form-item>
@@ -77,7 +77,7 @@
             <el-row>
               <el-col :span="8">
                 <el-form-item label="工时类型(一类)" prop="worktype">
-                  <el-select v-model="ruleForm.worktype" placeholder="请选择工时类型（一类）" disabled >
+                  <el-select v-model="ruleForm.worktype" placeholder="请选择工时类型（一类）" >
                     <el-option label="立项项目" value="立项项目"></el-option>
                     <el-option label="部门售前项目" value="部门售前项目"></el-option>
                     <el-option label="部门管理" value="部门管理"></el-option>
@@ -126,7 +126,7 @@
                     align="right"
                     type="date"
                     placeholder="选择日期"
-                    :picker-options="pickerOptions" disabled >
+                    :picker-options="pickerOptions" >
                   </el-date-picker>
                 </el-form-item>
               </el-col>
@@ -137,7 +137,7 @@
                     align="right"
                     type="date"
                     placeholder="选择日期"
-                    :picker-options="pickerOptions" disabled >
+                    :picker-options="pickerOptions">
                   </el-date-picker>
                 </el-form-item>
               </el-col>
@@ -235,7 +235,7 @@
             { required: true, message: '进展描述必填', trigger: 'change' }
           ],
           worktype: [
-            { required: true, message: '进展描述必填', trigger: 'change' }
+            { required: true, message: '请选择工时类型（一类）', trigger: 'change' }
           ],
         },
         sources:[
