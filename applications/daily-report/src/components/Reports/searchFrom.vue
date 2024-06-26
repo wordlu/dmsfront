@@ -9,6 +9,7 @@
               v-model="date"
               type="month"
               value-format="yyyy-MM"
+              :clearable="false"
               placeholder="选择月">
             </el-date-picker>
           </span>
