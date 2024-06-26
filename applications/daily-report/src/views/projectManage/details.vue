@@ -199,7 +199,7 @@
                       <el-button @click="handleClickDropdown(scope.row)" type="text" size="small" icon="el-icon-more"></el-button>
                     </span>
                     <el-dropdown-menu slot="dropdown">
-                      <el-dropdown-item command="调离" size="small" icon="el-icon-more">调离</el-dropdown-item>
+                      <el-dropdown-item command="调离" size="small" icon="el-icon-more" :disabled="!scope.row['user-account']">调离</el-dropdown-item>
                     </el-dropdown-menu>
                   </el-dropdown>
                 </template>

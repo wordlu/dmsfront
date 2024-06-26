@@ -277,7 +277,8 @@ export default {
       this.$api['findAll']('view-flows', options).then(async res => {
         let list = res.data
         self.total = res.count
-        const approvers = list.map(it => it.steps.find(step => step.index === it.current).approver)
+        const lists = list.map(it => it.steps.find(step => step.index === it.current)?it.steps.find(step => step.index === it.current).approver:'')
+        const approvers = Array.from(new Set(lists.filter(it => it)))
         this.getUserNames(approvers.toString())
         self.tableTreeData = list
         self.tableData = list

@@ -314,6 +314,9 @@ export default {
       workTypes:[
         "项目管理","售前支持","项目启动","需求分析","详细设计","编码测试","集成部署","上线运行","竣工验收","质保服务", "请假", "调休"
       ],
+      workTypesCopy:[
+        "项目管理","售前支持","项目启动","需求分析","详细设计","编码测试","集成部署","上线运行","竣工验收","质保服务", "请假", "调休"
+      ],
       taskStatus:[
         "待开始","进行中（正常）","进行中（延期）","已完成"
       ],
@@ -503,8 +506,12 @@ export default {
         row.worktype1 = currentproject.worktype
         if (currentproject.worktype === "部门售前项目") {
           row.worktype = "售前支持"
+          this.workTypes = ["售前支持"]
         } else if (currentproject.worktype === "部门管理") {
           row.worktype = "部门管理"
+          this.workTypes = ["部门管理"]
+        } else {
+          this.workTypes = this.workTypesCopy
         }
       } else {
         

@@ -95,8 +95,8 @@ export default {
           label:"审核通过"
         },
         {
-          value:"已关闭",
-          label:"已关闭"
+          value:"已取消",
+          label:"已取消"
         },
       ],
       searchs:{

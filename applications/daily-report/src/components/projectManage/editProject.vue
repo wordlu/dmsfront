@@ -412,7 +412,8 @@
         return this.sources.find(it => it.id === id).relationships.department.data.id
       },
       getdepid(name) {
-        return this.departments.find(it => it.name === name).department
+        const val = this.departments.find(it => it.name === name)
+        return val.department ? val.department : val.relationships.department.data.id
       },
       async getDepartments(id) {
         this.ruleForm.department = ''
@@ -420,9 +421,9 @@
         this.departments = (await this.$api['findAll']('structures', { 'filter[parent]': id })).data
       },
       async getManagers(name) {
-        this.ruleForm.manager = ''
+        this.ruleForm.manager = ''  
         this.ruleForm.departmentid = this.getdepid(name)
-        this.managers = (await this.$api['findAll']('users', { 'departmentid': this.ruleForm.departmentid, isdeleted: false, roles: 'manager' })).data
+        this.managers = (await this.$api['findAll']('users', {isdeleted: false, 'departmentid': this.ruleForm.departmentid, roles: 'manager' })).data
       },
       handleClose(done) {
         this.addProjectProps.dialogVisible = false;
