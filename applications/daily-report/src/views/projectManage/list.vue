@@ -323,7 +323,6 @@ export default {
       LDProject: encodeURI('dailyReport')
     }
     fetchComponentsAction(data).then(res=>{
-      console.log(res,'项目管理');
       this.actions = res.frontend
     })
   },

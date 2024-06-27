@@ -81,6 +81,7 @@ export default {
       })
     },
     expandInitialNodes() {
+      if (!this.$refs.tree) return;
       const nodesMap = this.$refs.tree.store.nodesMap;
       const firstLevelNodes = this.getSecondLevelNodes(nodesMap, 1);
       firstLevelNodes[0].expanded = true;
