@@ -498,6 +498,7 @@ export default {
       }
     },
     changeProjectkey(row){
+      row.worktype = ''
       if(row.projectkey !== '售前项目'){
         delete row.secprojectname
         const currentproject = this.projectReviewers.find(it => it.projectkey === row.projectkey)

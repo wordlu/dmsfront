@@ -6,8 +6,8 @@
       <span class="title">项目管理</span>
       <!-- 按钮 -->
       <span class="from-item" style="text-align: right;position: relative;bottom: 25px;" >
-        <el-button icon="el-icon-plus" class="button-normal-create" @click="addProject" size="mini" type="primary" :disabled="isProjectBtnEnabled('buttonporjectListCreateProject')">新建项目</el-button>
-        <el-button icon="el-icon-download" class="button-normal-create" @click="exportList" size="mini" type="warning" :disabled="isProjectBtnEnabled('buttonporjectListexport')">项目列表导出</el-button>
+        <el-button icon="el-icon-plus" class="button-normal-create" @click="addProject" size="mini" type="primary" :disabled="btnEnabled('buttonporjectListCreateProject')">新建项目</el-button>
+        <el-button icon="el-icon-download" class="button-normal-create" @click="exportList" size="mini" type="warning" :disabled="btnEnabled('buttonporjectListexport')">项目列表导出</el-button>
       </span>
       <div class="header">
         <!-- 筛选 -->
@@ -189,7 +189,7 @@
                 </span>
                 <el-dropdown-menu slot="dropdown">
                   <el-dropdown-item command="详情" @click="detailPage(scope.row)" size="small" icon="el-icon-more">详情</el-dropdown-item>
-                  <el-dropdown-item command="编辑" @click="editObject(scope.row)" size="small" :disabled="isProjectBtnEnabled('buttonporjectListEditProject')" icon="el-icon-more">编辑</el-dropdown-item>
+                  <el-dropdown-item command="编辑" @click="editObject(scope.row)" size="small" :disabled="btnEnabled('buttonporjectListEditProject')" icon="el-icon-more">编辑</el-dropdown-item>
                 </el-dropdown-menu>
               </el-dropdown>
             </template>
@@ -373,11 +373,10 @@ export default {
       const data = this.usernamesArray.find(it => it.account === val)
       return data ? data.name.charAt(data.name.length - 1) : val.split('.').pop()
     },
-    isProjectBtnEnabled(btn){
+    btnEnabled(btn){
       // return !this.actions.includes(btn)
       return false
     },
-    //
     handleCommand(command, row) {
       console.log(command, row)
       // const row = this.tableTreeData.filter(it => it.id === rowdata.parentId)[0]

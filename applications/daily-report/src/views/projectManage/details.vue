@@ -197,7 +197,7 @@
       <div class="project-users">
         <div class="project-users-title">
           <h2>参与项目的人员</h2>
-          <el-button type="text" @click="pushResources">调入人员</el-button>
+          <el-button type="text" @click="pushResources" :disabled="btnEnabled('buttonporjectpersonIn')">调入人员</el-button>
         </div>
         <div class="project-users-table" >
           <el-table
@@ -240,7 +240,7 @@
                       <el-button @click="handleClickDropdown(scope.row)" type="text" size="small" icon="el-icon-more"></el-button>
                     </span>
                     <el-dropdown-menu slot="dropdown">
-                      <el-dropdown-item command="调离" size="small" icon="el-icon-more" :disabled="!scope.row['user-account']">调离</el-dropdown-item>
+                      <el-dropdown-item command="调离" size="small" icon="el-icon-more" :disabled="!scope.row['user-account'] || btnEnabled('buttonporjectpersonOut')">调离</el-dropdown-item>
                     </el-dropdown-menu>
                   </el-dropdown>
                 </template>
@@ -318,7 +318,7 @@
 // import { registerAllModules } from 'handsontable/registry';
 // import 'handsontable/dist/handsontable.full.css';
 import pushProjectResouces from '../../components/projectManage/pushProjectResouces.vue'
-import { func_approve_flow } from '@/api/dailyReport'
+import { func_approve_flow, fetchComponentsAction } from '@/api/dailyReport'
 // import addProject from '../../components/projectManage/addProjectFlow.vue'
 
 export default {
@@ -329,6 +329,7 @@ export default {
   },
   data() {
     return {
+      actions:[],//权限
       fullscreenLoading: false,
       ruleForm: {
         shortname:null, // 缩写
@@ -442,9 +443,21 @@ export default {
     this.resetForm(this.project)
     this.getUsers()
     this.getTempusers()
-    
+    this.getActions()
   },
   methods: {
+    getActions() {
+      const data = {
+        LDProject: encodeURI('dailyReport')
+      }
+      fetchComponentsAction(data).then(res=>{
+        this.actions = res.frontend
+      })
+    },
+    btnEnabled(btn){
+      // return !this.actions.includes(btn)
+      return false
+    },
     async getTempusers() {
       const flows = (await this.$api['findAll']('view-steps', { 
         "filter[flow.status]": "审核中",
