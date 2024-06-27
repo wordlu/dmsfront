@@ -272,7 +272,7 @@
           actuaDates:[],
           level:1,
           approve:false,
-          projectlevel:'',
+          projectlevel:'极简',
           worktype: '',
           remark:null,
           actualstartdate:null,

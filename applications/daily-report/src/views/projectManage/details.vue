@@ -208,7 +208,6 @@
         </div>
       </div>
 
-      <!-- @wodelu: 审批中人员列表 -->
       <div class="project-tmp-users" >
         <div class="project-tmp-users-title">
           <h2>审批中的人员</h2>
@@ -504,9 +503,9 @@ export default {
         }).catch(err => {
           this.fullscreenLoading = false
           this.$message({
-            type: 'error',
-            message: `调入审批失败`
-          })
+            message: err.errors[0].detail,
+            type: 'error'
+          });
         })
       }
     },

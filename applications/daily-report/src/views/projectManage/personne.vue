@@ -6,48 +6,15 @@
       <div class="title">人员管理</div>
       <!-- 按钮 -->
       <span class="from-item" style="text-align: right;position: relative;bottom: 25px;" >
-        <!-- <el-button icon="el-icon-plus" class="button-normal" @click="addProject" size="mini" type="primary" :disabled="isProjectBtnEnabled('buttonporjectListCreateProject')">新建项目</el-button> -->
-        <!-- <el-button icon="el-icon-download" class="button-normal" @click="exportList" size="mini" type="warning" :disabled="isProjectBtnEnabled('buttonporjectListexport')">项目列表导出</el-button> -->
-        <!-- <el-button icon="el-icon-plus" class="button-normal" @click="pushProjectResources" size="mini" type="primary" >将人员配置到项目</el-button> -->
-        <!-- <el-button icon="el-icon-download" class="button-normal" @click="pushProjectResources" size="mini" type="warning" >将人员调离项目</el-button> -->
       </span>
       <!-- 按钮 -->
       <div class="from-item" style="text-align: right;position: relative;bottom: 25px;" v-if="!editPersonProps">
-        <!-- <el-button @click="search" type="success" icon="el-icon-search" size="mini">搜索</el-button> -->
-          <!-- <el-button icon="el-icon-edit" @click="addPersonne" size="mini" type="primary">人员录入</el-button> -->
-          <!-- <el-button @click="updateFile" icon="el-icon-document-add" size="mini" type="success">批量导入</el-button> -->
-          <!-- <el-button icon="el-icon-edit" @click="synchronization" size="mini" type="primary">人员同步</el-button> -->
       </div>
-        <!-- <span class="from-item" >
-
-        </span> -->
       <div class="header">
         <span class="from-item">
           <b>人员名称：</b>
           <el-input size="mini" v-model="searchs.name" placeholder="请输入人员名称" clearable></el-input>
         </span>
-        <!-- <span class="from-item">
-          <b>部门：</b>
-          <el-select v-model="searchs.departmentid" filterable placeholder="请选择部门" size="mini" :disabled="btnFrontend('buttonporjectListEditProject')">
-            <el-option
-              v-for="item in departments.filter((item) => item.level =='3' && item.name !== '车端智能感知解决方案' && item.name !== '企划部门')"
-              :key="item.id"
-              :label="item.name"
-              :value="item.id">
-            </el-option>
-          </el-select>
-        </span> -->
-        <!-- <span class="from-item">
-          <b>临时组：</b>
-          <el-select v-model="searchs.groups" filterable placeholder="请选择临时组" size="mini" clearable>
-            <el-option
-              v-for="item in departments.filter((item) => item.cat =='groups')"
-              :key="item.id"
-              :label="item.name"
-              :value="item.groupid">
-            </el-option>
-          </el-select>
-        </span> -->
         <span class="from-item" >
           <b>角色：</b>
           <el-select v-model="searchs.roles" filterable placeholder="请选择角色" size="mini" clearable>
@@ -59,7 +26,6 @@
             </el-option>
           </el-select>
         </span>
-
       </div>
       <el-table
         :data="tableData.filter(obj => obj.isdeleted!==true)"
@@ -79,7 +45,6 @@
           label="名称"
           width="250">
           <template slot-scope="scope">
-
             {{scope.row.name||scope.row.account}}
           </template>
         </el-table-column>
@@ -93,9 +58,7 @@
           label="角色"
           width="250">
           <template slot-scope="scope">
-            <!-- {{ scope.row.role!=''?scope.row.role:scope.row.roles.join(',') }} -->
-            <!-- {{scope.row.roles.join(',')}} -->
-            {{ scope.row.roles.map(role => roles.find(item => item.name === role).cn_name).join(', ') }}
+            {{ scope.row.roles.map(role => roles.find(item => item.name === role) ? roles.find(item => item.name === role).cn_name : '').filter(it => it).join(', ') }}
           </template>
         </el-table-column>
         <el-table-column
@@ -109,28 +72,13 @@
           fixed="right"
           label="操作"
           width="60">
-
-
-          <!-- <template slot-scope="scope">
-            <el-button type="text" size="small" @click="editPersonne(scope.row)">编辑</el-button>
-            <el-button type="text" size="small" @click="updatePassWord(scope.row)">修改密码</el-button>
-            <el-link style="margin-left: 10px;" type="danger" size="small" @click="deletePersonne(scope.row)">删除</el-link>
-          </template> -->
-
-          <!--  -->
           <template slot-scope="scope">
               <el-dropdown @command="(val) => handleCommand(val, scope.row)" class="table-opt">
                 <span class="el-dropdown-link">
                   <el-button @click="handleClickDropdown(scope.row)" type="text" size="small" icon="el-icon-more"></el-button>
                 </span>
                 <el-dropdown-menu slot="dropdown">
-                  <!-- <el-dropdown-item command="编辑"  size="small"  icon="el-icon-more">编辑</el-dropdown-item> -->
-                  <!-- <el-dropdown-item command="修改密码"  size="small" icon="el-icon-more">修改密码</el-dropdown-item> -->
-                  <!-- <el-dropdown-item command="归档"  :disabled="scope.row.isdeleted" size="small" icon="el-icon-more">归档</el-dropdown-item> -->
                   <el-dropdown-item command="归档"  disabled size="small" icon="el-icon-more">归档</el-dropdown-item>
-                  <!-- <el-dropdown-item command="删除"  size="small" icon="el-icon-more">删除</el-dropdown-item> -->
-
-
                 </el-dropdown-menu>
               </el-dropdown>
             </template>
@@ -155,8 +103,6 @@
         :total="total">
       </el-pagination>
     </el-card>
-
-    <!-- <pushPorjectResouces :pushProps="pushProps" v-if="pushProps.dialogVisible"/> -->
     <addPersonneVue :addPersonneProps="addPersonneProps" @reList="reList" v-if="addPersonneProps.dialogVisible"/>
     <uploadFileVue :uploadFileProps="uploadFileProps" @reList="reList" v-if="uploadFileProps.dialogVisible"/>
     <updatePassWordProps :updatePassWordProps="updatePassWordProps" v-if="updatePassWordProps.dialogVisible"/>
@@ -165,9 +111,6 @@
 
 <script>
 import { func_users_synchronous,func_remove_user_roles ,func_user_projects} from '@/api/dailyReport'
-
-// import pushPorjectResouces from '@/components/projectManage/pushProjectResouces.vue'
-// import pushProjectResources from '@/components/projectManage/pushProjectResouces.vue'
 import addPersonneVue from '@/components/projectManage/addPersonne.vue'
 import uploadFileVue from '@/components/projectManage/uploadFile.vue'
 import updatePassWordProps from '@/components/projectManage/updatePassWord.vue'
@@ -179,8 +122,7 @@ export default {
   },
   components:{
     addPersonneVue , uploadFileVue , updatePassWordProps,
-    zTreeVue, 
-    //pushPorjectResouces
+    zTreeVue,
   },
   data(){
     return{
@@ -228,15 +170,11 @@ export default {
     }
   },
   computed: {
-    // func_reviewers_info() {
-    //   return this.$store.getters.func_reviewers_info
-    // }
   },
   watch:{
     searchs:{
       handler(newVal){
         this.search()
-        // console.log(this.departments,'xxx');
       },
       deep: true
     },
@@ -247,49 +185,19 @@ export default {
       LDProject: encodeURI('dailyReport')
     }
     fetchComponentsAction(data).then(res=>{
-      // this.managers = res.data
-      console.log(res,'人员管理');
       this.frontend = res.frontend
     })
-    // 部门 groups
-    this.getDepartments()
-
     this.getList()
   },
   mounted(){
-    // 获取带有 "el-card" 类的元素
-  var cardElement = document.querySelector('.el-card');
-
-    // 移除 "is-always-shadow" 类
+    //页面样式
+    var cardElement = document.querySelector('.el-card');
     if (cardElement) {
       cardElement.classList.remove('is-always-shadow');
     }
   },
   methods:{
-    btnFrontend(btn){
-      return !this.frontend.includes(btn)
-
-    },
-
-
-    synchronization() {
-      // this.$message({
-      //   message: '同步中'
-      // })
-      // 人员同步
-      func_users_synchronous().then((res)=>{
-
-        console.log(res.data.message);
-        this.$message({
-          type: 'success',
-          message: res.data.message
-      })
-        // alert('人员同步')
-      })
-    },
     handleCommand(command, row) {
-      console.log(command, row)
-      // const row = this.tableTreeData.filter(it => it.id === rowdata.parentId)[0]
       if (!row) return;
       if (command == '编辑'){
         this.editPersonne(row)
@@ -326,14 +234,10 @@ export default {
           message: '已取消归档'
         });
       });
-
-
-
     },
     handleClickDropdown(e){
       this.activeRow = e
     },
-    //
     headerCellClassName({row, column, rowIndex, columnIndex}) {
       if (column.label === '状态' || column.label === '描述') {
         return "headerCelldefault withBorder"
@@ -343,12 +247,6 @@ export default {
       return "headerCelldefault"
     },
     cellClassName({row,column,rowIndex,columnIndex}){
-      // if(columnIndex === 0){
-      //   return "columnIndex0"
-      // }
-      // if(columnIndex === 1 || column.label === '操作'){
-      //   return "columnIndex1"
-      // }
       return "columnIndex0"
     },
 
@@ -371,73 +269,34 @@ export default {
         this.searchs.groups = '';
         this.searchs.departmentid = dataFromChild.departmentid
       }
-
-      // // 部门 中文
-      // if (dataFromChild.department) {
-      //   this.searchs.department = dataFromChild.department
-      // }
-      // groups
       if (dataFromChild.groups) {
         this.searchs.departmentid = '';
         this.searchs.groups = dataFromChild.groups
       }
-
-      // return
-
-
-
-      // this.$api['findAll']('users',this.options).then(res=>{
-      //   this.tableData = res.data;
-      //   this.total = res.count;
-      // })
-
-      // this.options ={
-      //   ...this.options,...dataFromChild
-      // }
-
-      // this.dataFromZTREE = dataFromChild;
     },
-    getDepartments(){
+    // getDepartments(){
+    //   this.$api['findAll']('structures',{level:3})
+    //   .then(res=>{
+    //     const departments = res.data.map(item => {
+    //       let departmentid = item.relationships.department.data?item.relationships.department.data.id:undefined
+    //       let groupid = item.relationships.group.data?item.relationships.group.data.id:undefined
 
+    //       item.departmentid = departmentid
+    //       item.groupid = groupid
+    //       return item; // 对于其他对象，保持不变
+    //     });
 
-      this.$api['findAll']('structures',{level:3})
-      .then(res=>{
-        const departments = res.data.map(item => {
-          let departmentid = item.relationships.department.data?item.relationships.department.data.id:undefined
-          let groupid = item.relationships.group.data?item.relationships.group.data.id:undefined
+    //   })
+    //   // 部门
+    //   func_user_projects({'dailytype':'dailyStatistics'}).then( res=>{
+    //       let list=res.data.departments
+    //       this.departments = list
+    //       this.department = list.filter((item) => item.level =='3')
+    //       this.searchs.departmentid = list.filter((item) => item.level =='3')[0].id
+    //   })
 
-          item.departmentid = departmentid
-          item.groupid = groupid
-          return item; // 对于其他对象，保持不变
-        });
-
-      })
-
-
-      // 部门
-      func_user_projects({'dailytype':'dailyStatistics'}).then( res=>{
-          console.log(res.data,'data---');
-          let list=res.data.departments
-          this.departments = list
-          console.log(list,'func_user_projects');
-          this.department = list.filter((item) => item.level =='3')
-          console.log(this.department,'func_user_projects');
-          this.searchs.departmentid = list.filter((item) => item.level =='3')[0].id
-
-          // this.total = res.count
-
-
-      })
-
-    },
+    // },
     updatePassWord(row){
-      // this.$message({
-      //   showClose: true,
-      //   duration:0,
-      //   message: '请联系管理员进行操作,后期开发,请联系管理员张天阳tianyang.zhang@liangdao.ai'
-      // })
-
-      // return
       this.updatePassWordProps.row = row
       this.updatePassWordProps.dialogVisible = true
     },

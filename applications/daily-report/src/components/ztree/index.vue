@@ -116,22 +116,7 @@ export default {
     //   return arr
     // },
     handleNodeClick( node, nodedata, tree ) {
-      // if (node.isLeaf) {
-      //   this.currentNode = data.departmentid;
-      //   this.$refs.tree.setCurrentKey(this.currentNode);
-      //   if (node.level === 3) {
-      //     let departmentid  = node.departmentid
-      //     let data= {
-      //       "departmentid":departmentid
-      //     }
-      //     this.$emit('child-event', data);
-      //   }
-      // }
-      // // 展开或收起非叶子节点
-      // else {
-      //   node.expanded = !node.expanded;
-      // }
-      if (node.level === 3) {
+      if (node.level === 3 || (node.level === 2 && node.children.length === 0)) {
         this.currentNodeKey = node.departmentid
         let departmentid  = node.departmentid
         let data= {

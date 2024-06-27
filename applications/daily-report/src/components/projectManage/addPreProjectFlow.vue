@@ -196,7 +196,7 @@
           actuaDates:[],
           level:1,
           approve:false,
-          projectlevel:'',
+          projectlevel:'极简',
           worktype: '部门售前项目',
           remark:null,
           actualstartdate:null,

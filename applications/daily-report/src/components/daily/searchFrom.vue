@@ -170,26 +170,6 @@ export default {
         this.accounts.push(this.searchs.account)
       }
 
-      //@wodelu
-      // this.getDepartments()
-      // let isSec =  this.isSecDepartments()
-      // this.projects = JSON.parse(JSON.stringify(this.func_reviewers_info.projects));
-      // this.projects2 = this.projects.filter(item => item.level == 2);
-      // func_user_projects({
-      //   'dailytype':  this.listType.name
-      // }).then((res)=>{
-      //   this.projects = res.data;
-      //   if(this.listType.name == 'dailyReview'){
-      //     const arr = res.data.map(it => it.users).flat()
-      //     const mergedAndUniqueArray = this.uniqueFunc(arr, 'name')
-      //     this.members = mergedAndUniqueArray
-      //   }
-
-      //   let members = this.members
-
-      //   this.projects.unshift({projectkey: "全部",projectlead: "",'users':members})
-      // })
-
       const params2 = {
         'filter[level]': 2,
         'filter[status]': '实施',

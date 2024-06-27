@@ -208,7 +208,6 @@
         </div>
       </div>
 
-      <!-- @wodelu: 审批中人员列表 -->
       <div class="project-tmp-users" >
         <div class="project-tmp-users-title">
           <h2>审批中的人员</h2>
@@ -571,7 +570,7 @@ export default {
   .project-details {
     display: flex;
     flex-direction: column;
-    height: calc(100vh - 60px);  // @wodelu
+    height: calc(100vh - 60px);
     // height: 20000px;
     overflow: auto;
     background: #fff;
