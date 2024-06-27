@@ -34,9 +34,9 @@ export default {
   },
   methods:{
     catChange(n) {
-      if (n === '项目类型维度') {
+      if (n === '部门维度') {
         this.catIndex = 2
-      } else if (n === '工时类型维度') {
+      } else if (n === '项目维度') {
         this.catIndex = 1
       }
     },

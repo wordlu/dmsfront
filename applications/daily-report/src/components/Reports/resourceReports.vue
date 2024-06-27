@@ -148,7 +148,7 @@ export default {
           export_json_to_excel({
             header:headers,
             data:this.formatJson(headers_key,res.data),
-            filename:`项目类型维度报表`+this.getCurrentTime()
+            filename:`部门维度报表`+this.getCurrentTime()
           })
           this.loading = false
       }).catch(err => {

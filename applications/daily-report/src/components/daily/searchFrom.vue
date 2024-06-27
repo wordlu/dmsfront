@@ -204,7 +204,7 @@ export default {
   methods:{
     uniqueFunc(arr, uniId) {
       const res = new Map();
-      return arr.filter((item) => !res.has(item[uniId]) && res.set(item[uniId], 1));
+      return arr.filter((item) => item && !res.has(item[uniId]) && res.set(item[uniId], 1));
     },
     projectsChange() {
       this.searchList()
