@@ -315,7 +315,7 @@
         resources: [],
         departments:[],
         projecttypes:[
-        //   'SA-客户交付项目','RD-研发项目','MA-售前支持项目','MNG-内部管理项目', 'GA管理服务'
+        //   'SA-客户交付项目','RD-研发项目','MA-售前支持项目','MNG-内部管理项目', 'GA管理服务', 'WP-在建项目'
           'MA-售前支持项目'
         ],
         status:[
