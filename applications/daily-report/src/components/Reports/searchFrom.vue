@@ -6,6 +6,7 @@
             <b>统计时间</b>
             <el-date-picker
               size="mini"
+              :editable="false"
               v-model="date"
               type="month"
               value-format="yyyy-MM"
