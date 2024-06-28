@@ -4,13 +4,24 @@
       <div class="form-area">
         <span class="from-item">
           <b>项目</b>
-          <el-select v-model="searchs.projects" filterable placeholder="请选择" size="mini" @change="projectsChange();searchList()" >
-            <el-option
-              v-for="item in projects"
-              :key="item.projectkey"
-              :label="item.name"
-              :value="item.projectkey">
-            </el-option>
+          <el-select 
+            v-model="searchs.projects" 
+            placeholder="请选择" 
+            clearable 
+            filterable
+            size="mini" 
+            @change="projectsChange">
+            <el-option-group
+              v-for="group in projects"
+              :key="group.label"
+              :label="group.label">
+              <el-option
+                v-for="item in group.options"
+                :key="item.projectkey"
+                :label="item.name"
+                :value="item.projectkey">
+              </el-option>
+            </el-option-group>
           </el-select>
         </span>
         <span class="from-item" v-if="this.listType.name == 'dailyReview'">
@@ -112,34 +123,28 @@ export default {
       searchs:{
         date:[],
         status:"",
-        // account:"",
         projects:""
       },
       projects2pre:'',
       searchs_bak:{
         date:[],
         status:"",
-        // account:"",
         projects:""
       },
       departments:[],
       accounts:[],
       projects:[],
-      projects2:[],
       members:[]
     }
   },
   computed: {
-    // func_reviewers_info() {
-    //   return this.$store.getters.func_reviewers_info
-    // }
   },
   watch:{
     'searchs.projects': function(newValue, oldValue) {
       const foundObject = this.projects.find(obj => obj.projectkey === newValue);
       const params2 = {
-        'filter[projectkey]': newValue,
         'filter[user-isdeleted]': false,
+        'filter[projectkey]': newValue,
       }
       this.$api['findAll']('user-projects', params2).then(res=>{
         this.members = res.data.map(it => {
@@ -162,41 +167,33 @@ export default {
     this.$nextTick(()=>{
 
       if(this.listType.name == 'dailyReview'){
-        // this.searchs.account = '全部'
         this.searchs.status = "未审核"
       }else{
         this.searchs.status = this.auditStatus[0].value
-        // this.searchs.account = Cookies.get("account")
         this.accounts.push(this.searchs.account)
       }
 
-      const params2 = {
-        'filter[level]': 2,
-        'filter[status]': '实施',
-      }
-      this.$api['findAll']('user-projects', params2).then(res=>{
-        this.projects2 = res.data;
-      })
-
       const params1 = {
-        'filter[level]': 1,
+        // 'filter[level]': 1,
         'filter[status]': '实施',
         'filter[user-account]': Cookies.get("account")
       }
       this.$api['findAll']('user-projects', params1).then(res=>{
-        this.projects = res.data;
+        this.projects = [{
+          label: '售前项目',
+          options: res.data.filter(it => it.level === 2)
+        },{
+          label: '立项项目',
+          options: res.data.filter(it => it.level === 1)
+        }]
         if(this.listType.name == 'dailyReview'){
           const arr = res.data.map(it => it.users).flat()
           const mergedAndUniqueArray = this.uniqueFunc(arr, 'name')
           this.members = mergedAndUniqueArray
         }
-
-        let members = this.members
-
-        this.projects.unshift({projectkey: "全部",projectlead: "",'users':members})
       })
 
-      this.searchs.projects = "全部"
+      this.searchs.projects = ""
       this.searchs_bak = JSON.parse(JSON.stringify(this.searchs))
       this.$emit('setSearchInfo',JSON.parse(JSON.stringify(this.searchs)))
     })
@@ -219,14 +216,10 @@ export default {
       this.searchList()
     },
     func_report_bulk_review(){
-      // alert(1)
       this.$emit('func_report_bulk_review');
     },
     reList(){
-      // this.getList()
-      //
       this.searchList()
-
     },
     updateFile(){
       this.uploadFileProps.dialogVisible = true;
