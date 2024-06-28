@@ -8,76 +8,122 @@
         v-dialogDrag
         :before-close="handleClose">
         <span>
-          <el-form 
-            v-loading="loading"
-            element-loading-text="加载中"
-            element-loading-spinner="el-icon-loading"
-            element-loading-background="rgba(0, 0, 0, 0.8)"
-            :model="ruleForm" 
-            :rules="rules" 
-            size="mini" clearable 
-            ref="ruleForm" 
-            label-width="120px" c
-            lass="demo-ruleForm">
+          <el-form :model="ruleForm" :rules="rules" size="mini" clearable ref="ruleForm" label-width="120px" class="demo-ruleForm">
             <el-row>
               <el-col :span="8">
                 <el-form-item label="项目编号" prop="projectnumber">
-                  <el-input v-model="ruleForm.projectnumber" disabled ></el-input>
+                  <template slot="label">
+                    <span>项目编号
+                      <el-tooltip class="item" effect="dark" placement="right">
+                        <i class="el-icon-question" style="font-size: 16px; vertical-align: middle;"></i>
+                        <div slot="content">
+                          <p>公司内项目的唯一标识</p>
+                        </div>
+                      </el-tooltip>
+                    </span>
+                  </template>
+                  <el-input v-model="ruleForm.projectnumber" disabled></el-input>
                 </el-form-item>
               </el-col>
               <el-col :span="8">
                 <el-form-item label="项目名称" prop="name">
+                  <template slot="label">
+                    <span>项目名称
+                      <el-tooltip class="item" effect="dark" placement="right">
+                        <i class="el-icon-question" style="font-size: 16px; vertical-align: middle;"></i>
+                        <div slot="content">
+                          <p>填写内部使用的项目名称</p>
+                        </div>
+                      </el-tooltip>
+                    </span>
+                  </template>
                   <el-input v-model="ruleForm.name"></el-input>
                 </el-form-item>
               </el-col>
               <el-col :span="8">
                 <el-form-item label="项目缩写" prop="shortname">
-                  <el-input v-model="ruleForm.shortname" disabled ></el-input>
+                  <template slot="label">
+                    <span>项目缩写
+                      <el-tooltip class="item" effect="dark" placement="right">
+                        <i class="el-icon-question" style="font-size: 16px; vertical-align: middle;"></i>
+                        <div slot="content">
+                          <p>日报系统内部的唯一标识，填写后不可更改</p>
+                          <p>建议与项目编号一致</p>
+                        </div>
+                      </el-tooltip>
+                    </span>
+                  </template>
+                  <el-input v-model="ruleForm.shortname" disabled></el-input>
                 </el-form-item>
               </el-col>
             </el-row>
+            <!-- 指定项目BU -->
             <el-row>
               <el-col :span="8">
-                <el-form-item label="项目来源部门" prop="source">
-                  <el-select v-model="ruleForm.source" placeholder="项目执行部门">
+                <el-form-item label="销售来源BU" prop="source">
+                  <!-- <el-select v-model="ruleForm.source" placeholder="项目来源部门">
                     <el-option v-for="(item,index) in sources" :key="index" :label="item.name" :value="item.name"></el-option>
+                  </el-select> -->
+                  <el-select
+                    v-model="ruleForm.source"
+                    filterable
+                    remote
+                    reserve-keyword
+                    placeholder="销售来源部门"
+                    :remote-method="remoteMethod"
+                    :loading="loading">
+                    <el-option v-for="(item,index) in resources" :key="index" :label="item.name" :value="item.name"></el-option>
                   </el-select>
                 </el-form-item>
               </el-col>
-              <!-- <el-col :span="8">
+              <el-col :span="8">
                 <el-form-item label="指派执行BU" prop="bu">
-                  <el-select v-model="ruleForm.bu" placeholder="项目执行部门" @change="getDepartments">
+                  <!-- <el-select v-model="ruleForm.bu" placeholder="项目执行BU" @change="getDepartments">
+                    <el-option v-for="(item,index) in sources" :key="index" :label="item.name" :value="item.id"></el-option>
+                  </el-select> -->
+                  <el-select
+                    v-model="ruleForm.bu"
+                    filterable
+                    remote
+                    reserve-keyword
+                    placeholder="项目执行BU"
+                    :remote-method="remoteMethod"
+                    @change="getDepartments"
+                    :loading="loading">
                     <el-option v-for="(item,index) in sources" :key="index" :label="item.name" :value="item.id"></el-option>
                   </el-select>
                 </el-form-item>
-              </el-col> -->
+              </el-col>
               <el-col :span="8">
                 <el-form-item label="指派执行部门" prop="department">
-                  <el-select v-model="ruleForm.department" placeholder="项目执行部门">
+                  <el-select v-model="ruleForm.department" placeholder="项目执行部门" @change="getManagers">
                     <el-option v-for="(item,index) in departments" :key="index" :label="item.name" :value="item.name"></el-option>
                   </el-select>
                 </el-form-item>
               </el-col>
             </el-row>
-  
             <el-row>
               <el-col :span="8">
                 <el-form-item label="项目类型" prop="projecttype">
-                  <el-select v-model="ruleForm.projecttype" placeholder="请选择项目类型" disabled >
+                  <el-select v-model="ruleForm.projecttype" placeholder="请选择项目类型">
                     <el-option v-for="(item,index) in projecttypes" :key="index" :label="item" :value="item"></el-option>
                   </el-select>
                 </el-form-item>
               </el-col>
               <el-col :span="8">
+                <el-form-item label="项目经理" prop="manager">
+                  <el-select v-model="ruleForm.manager" placeholder="项目经理">
+                    <el-option v-for="(item,index) in managers" :key="index" :label="item.name" :value="item.account"></el-option>
+                  </el-select>
+                </el-form-item>
               </el-col>
               <el-col :span="8">
               </el-col>
             </el-row>
-  
             <el-row>
               <el-col :span="8">
-                <el-form-item label="工时类型(一类)" prop="worktype">
-                  <el-select v-model="ruleForm.worktype" placeholder="请选择工时类型（一类）" disabled >
+                <el-form-item :span='8' label="工时类型(一类)" prop="worktype">
+                  <el-select v-model="ruleForm.worktype" placeholder="请选择工时类型（一类）">
                     <el-option label="立项项目" value="立项项目"></el-option>
                     <el-option label="部门售前项目" value="部门售前项目"></el-option>
                     <el-option label="部门管理" value="部门管理"></el-option>
@@ -92,7 +138,7 @@
                 </el-form-item>
               </el-col>
               <el-col :span="8">
-                <el-form-item label="公司是否已立项" prop="approve" disabled >
+                <el-form-item label="公司是否已立项" prop="approve">
                   <el-select v-model="ruleForm.approve" placeholder="请选择项目状态">
                     <el-option v-for="(item,index) in approves" :label="item.label" :value="item.value" :key="index"></el-option>
                   </el-select>
@@ -101,7 +147,6 @@
               <el-col :span="8">
               </el-col>
             </el-row>
-  
             <el-form-item label="计划起止日期" prop="dates">
               <el-date-picker
                 v-model="ruleForm.dates"
@@ -114,36 +159,34 @@
                 value-format="yyyy-MM-dd"
                 clearable
                 :picker-options="pickerOptions"
-                @input="$forceUpdate()" disabled >
+                @input="$forceUpdate()">
+                >
               </el-date-picker>
             </el-form-item>
-  
             <el-row>
               <el-col :span="12">
-                <el-form-item label="实际开始日期" prop="actuaDates">
+                <el-form-item label="实际开始日期" prop="actualstartdate">
                   <el-date-picker
                     v-model="ruleForm.actualstartdate"
                     align="right"
                     type="date"
                     placeholder="选择日期"
-                    :picker-options="pickerOptions" disabled >
+                    :picker-options="pickerOptions" >
                   </el-date-picker>
                 </el-form-item>
               </el-col>
               <el-col :span="12">
-                <el-form-item label="实际结束时间" prop="actuaDates">
+                <el-form-item label="实际结束时间" prop="actualenddate">
                   <el-date-picker
                     v-model="ruleForm.actualenddate"
                     align="right"
                     type="date"
                     placeholder="选择日期"
-                    :picker-options="pickerOptions" disabled >
+                    :picker-options="pickerOptions">
                   </el-date-picker>
                 </el-form-item>
               </el-col>
-  
             </el-row>
-  
             <el-form-item label="项目实施等级" prop="projectlevel">
               <el-select v-model="ruleForm.projectlevel" placeholder="请选择项目实施等级">
                 <el-option label="标准" value="标准"></el-option>
@@ -152,13 +195,12 @@
                 <el-option label="敏捷" value="敏捷"></el-option>
               </el-select>
             </el-form-item>
-            
-            <el-form-item label="进展描述" prop="remark">
-              <el-input type="textarea" v-model="ruleForm.remark"></el-input>
+            <el-form-item label="补充描述" prop="remark">
+              <el-input type="textarea" v-model="ruleForm.remark" placeholder="可添加销售来源信息，由PMO自行维护"></el-input>
             </el-form-item>
             <el-form-item style="text-align: right;">
-              <el-button size="mini" clearable type="primary" @click="submitForm('ruleForm')">确定修改</el-button>
-              <el-button size="mini" clearable type="primary" @click="addProjectProps.dialogVisible = false">取消修改</el-button>
+              <!-- <el-button v-if="addProjectProps.type == 'add'" type="primary" @click="submitForm('ruleForm')" class="addppp">创建项目</el-button> -->
+              <el-button v-if="addProjectProps.type == 'edit'" size="mini" clearable type="primary" @click="submitForm('ruleForm')">确定修改</el-button>
             </el-form-item>
           </el-form>
         </span>
@@ -195,7 +237,8 @@
           status: null, // 项目状态(进行中、暂停、已关闭）
           dates:[],
           actuaDates:[],
-          level:1,
+          level:2,
+          bu: '',
           approve:false,
           projectlevel:'',
           worktype: '',
@@ -214,16 +257,16 @@
             { required: true, message: '请输入项目编号', trigger: 'blur' },
           ],
           source: [
-            { required: true, message: '请选择项目归属部门', trigger: 'change' }
+            { required: true, message: '请选择项目来源部门', trigger: 'change' }
           ],
           department: [
-            { required: true, message: '请选择部门', trigger: 'change' }
+            { required: true, message: '请指派项目执行部门', trigger: 'change' }
+          ],
+          bu: [
+            { required: true, message: '请指派项目执行BU', trigger: 'change' }
           ],
           projecttype: [
             { required: true, message: '请选择项目类型', trigger: 'change' }
-          ],
-          manager: [
-            { required: true, message: '请选择项目经理', trigger: 'change' }
           ],
           status: [
             { required: true, message: '请选择项目状态', trigger: 'change' }
@@ -235,12 +278,28 @@
             { required: true, message: '进展描述必填', trigger: 'change' }
           ],
           worktype: [
-            { required: true, message: '进展描述必填', trigger: 'change' }
+            { required: true, message: '请选择工时类型（一类）', trigger: 'change' }
+          ],
+          manager: [
+            { required: true, message: '请选择项目经理', trigger: 'change' }
+          ],
+          approve: [
+            { required: true, message: '请选择公司是否已立项', trigger: 'change' }
+          ],
+          projectlevel: [
+            { required: true, message: '请选择项目实施等级', trigger: 'change' }
+          ],
+          actualstartdate: [
+            { required: true, message: '请选择实际开始日期', trigger: 'change' }
+          ],
+          actualenddate: [
+            { required: true, message: '请选择实际结束日期', trigger: 'change' }
           ],
         },
         sources:[
           // '研发中心','新业务部','数据业务部'
         ],
+        resources: [],
         departments:[],
         projecttypes:[
           'SA-客户交付项目','RD-研发项目','MA-售前支持项目','MNG-内部管理项目', 'GA管理服务', 'WP-在建项目'
@@ -300,18 +359,73 @@
       this.ruleForm.dates[1] = this.addProjectProps.row.enddate
       this.ruleForm.source = this.addProjectProps.row.source
       this.ruleForm.department = this.addProjectProps.row.department
-      this.ruleForm.departmentid = this.addProjectProps.row.departmentid
+      this.ruleForm.departmentid = this.addProjectProps.row.relationships.departmentid.data.id
       this.ruleForm.projecttype =  this.addProjectProps.row.projecttype
       this.ruleForm.status =  this.addProjectProps.row.status
-      this.ruleForm.level = this.addProjectProps.row.level ? this.addProjectProps.row.level : 1
+      this.ruleForm.level = this.addProjectProps.row.level ? this.addProjectProps.row.level : 2
       this.ruleForm.approve = this.addProjectProps.row.approve
       this.ruleForm.projectlevel = this.addProjectProps.row.projectlevel
       this.ruleForm.remark = this.addProjectProps.row.remark
+      this.ruleForm.manager = this.addProjectProps.row.manager
       this.ruleForm.worktype = this.addProjectProps.row.worktype
       this.ruleForm.actualstartdate = this.addProjectProps.row.actualstartdate
       this.ruleForm.actualenddate = this.addProjectProps.row.actualenddate
+      this.getInitData()
     },
     methods: {
+      async remoteMethodResource(query) {
+        if (query !== '') {
+          this.loading = true;
+          const params = {
+            level: 2,
+            fuzzyMatch: [
+              'name', query
+            ]
+          }
+          this.resources = (await this.$api['findAll']('structures', params)).data
+          this.loading = false
+        } else {
+          this.options = [];
+        }
+      },
+      async remoteMethod(query) {
+        if (query !== '') {
+          this.loading = true;
+          const params = {
+            level: 2,
+            fuzzyMatch: [
+              'name', query
+            ]
+          }
+          this.sources = (await this.$api['findAll']('structures', params)).data
+          this.loading = false
+        } else {
+          this.options = [];
+        }
+      },
+      async getInitData() {
+        const hierarchies = (await this.$api['findAll']('hierarchies', { 'filter[children.department]': this.ruleForm.departmentid, 'filter[level]': 2 })).data[0]
+        this.ruleForm.bu = hierarchies.name
+        this.departments = hierarchies.children
+        this.managers = (await this.$api['findAll']('users', { 'departmentid': this.ruleForm.departmentid, isdeleted: false, roles: 'manager' })).data
+      },
+      getbudepid(id) {
+        return this.sources.find(it => it.id === id).relationships.department.data.id
+      },
+      getdepid(name) {
+        const val = this.departments.find(it => it.name === name)
+        return val.department ? val.department : val.relationships.department.data.id
+      },
+      async getDepartments(id) {
+        this.ruleForm.department = ''
+        this.ruleForm.manager = ''
+        this.departments = (await this.$api['findAll']('structures', { 'filter[parent]': id })).data
+      },
+      async getManagers(name) {
+        this.ruleForm.manager = ''  
+        this.ruleForm.departmentid = this.getdepid(name)
+        this.managers = (await this.$api['findAll']('users', {isdeleted: false, 'departmentid': this.ruleForm.departmentid, roles: 'manager' })).data
+      },
       handleClose(done) {
         this.addProjectProps.dialogVisible = false;
       },
@@ -327,8 +441,9 @@
               source: this.ruleForm.source,
               department: this.ruleForm.department,
               projecttype: this.ruleForm.projecttype,
+              manager: this.ruleForm.manager,
               status: this.ruleForm.status,
-              level:2,
+              level: 2,
               approve:this.ruleForm.approve,
               projectlevel:this.ruleForm.projectlevel,
               remark:this.ruleForm.remark,

@@ -62,7 +62,7 @@
             <!-- 指定项目BU -->
             <el-row>
               <el-col :span="8">
-                <el-form-item label="项目来源BU" prop="source">
+                <el-form-item label="销售来源BU" prop="source">
                   <!-- <el-select v-model="ruleForm.source" placeholder="项目来源部门">
                     <el-option v-for="(item,index) in sources" :key="index" :label="item.name" :value="item.name"></el-option>
                   </el-select> -->
@@ -71,7 +71,7 @@
                     filterable
                     remote
                     reserve-keyword
-                    placeholder="项目来源部门"
+                    placeholder="销售来源部门"
                     :remote-method="remoteMethodResource"
                     :loading="loading">
                     <el-option v-for="(item,index) in resources" :key="index" :label="item.name" :value="item.name"></el-option>
@@ -200,8 +200,8 @@
                 </el-form-item>
               </el-col>
             </el-row>
-            <el-form-item label="进展描述" prop="remark">
-              <el-input type="textarea" v-model="ruleForm.remark"></el-input>
+            <el-form-item label="补充描述" prop="remark">
+              <el-input type="textarea" v-model="ruleForm.remark" placeholder="可添加销售来源信息，由PMO自行维护"></el-input>
             </el-form-item>
             <el-form-item style="text-align: right;">
               <el-button v-if="addProjectProps.type == 'add'" type="primary" @click="submitForm('ruleForm')" class="addppp">创建项目</el-button>
@@ -251,7 +251,7 @@
           status: null, // 项目状态(进行中、暂停、已关闭）
           dates:[],
           actuaDates:[],
-          level:1,
+          level:2,
           approve:false,
           projectlevel:'极简',
           worktype: '部门售前项目',
