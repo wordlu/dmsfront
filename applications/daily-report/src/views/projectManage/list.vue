@@ -27,10 +27,10 @@
           </el-select>
         </span>
         <span class="from-item">
-          <b>项目状态：</b>
-          <el-select v-model="searchs.status" filterable placeholder="请选择项目状态" size="mini" clearable  @change="search">
+          <b>项目类型：</b>
+          <el-select v-model="searchs.projecttype" filterable placeholder="请选择项目类型" size="mini" clearable  @change="search">
             <el-option
-              v-for="item in status"
+              v-for="item in projecttypes"
               :key="item"
               :label="item"
               :value="item">
@@ -38,10 +38,10 @@
           </el-select>
         </span>
         <span class="from-item">
-          <b>项目类型：</b>
-          <el-select v-model="searchs.projecttype" filterable placeholder="请选择项目类型" size="mini" clearable  @change="search">
+          <b>项目状态：</b>
+          <el-select v-model="searchs.status" multiple filterable placeholder="请选择项目状态" size="mini" clearable  @change="search">
             <el-option
-              v-for="item in projecttypes"
+              v-for="item in status"
               :key="item"
               :label="item"
               :value="item">
@@ -126,7 +126,7 @@
           </el-table-column>
           <el-table-column
             prop="source"
-            label="项目归属部门"
+            label="项目来源BU"
             width="120">
           </el-table-column>
           <el-table-column
@@ -261,7 +261,7 @@ export default {
       searchs:{
         name:null,
         manager:null,
-        status:'',
+        status:['售前', '实施'],
         department:null,
         departmentid:null,
         projecttype:null
@@ -439,7 +439,6 @@ export default {
         return "columnIndex1"
       }
     },
-    //
     downData(type){
       this.downDataProps.dialogVisible = true;
       this.downDataProps.type = type
@@ -453,7 +452,6 @@ export default {
       const minutes = currentDate.getMinutes().toString().padStart(2, '0'); // 获取分钟，并确保是两位数
       const seconds = currentDate.getSeconds().toString().padStart(2, '0'); // 获取秒钟，并确保是两位数
       const milliseconds = currentDate.getMilliseconds().toString().padStart(3, '0'); // 获取毫秒，并确保是三位数
-
       const currentDateTime = `${year}-${month}-${day} ${hours}:${minutes}:${seconds}.${milliseconds}`;
       return currentDateTime;
     },
@@ -514,7 +512,11 @@ export default {
 
       for(let key in this.searchs){
         if(this.searchs[key] !== '' && this.searchs[key] !== null){
-          this.options[key] = this.searchs[key]
+          if (key === 'status') {
+            this.options[key] = this.searchs[key].toString()
+          } else {
+            this.options[key] = this.searchs[key]
+          }
         }else{
           delete this.options[key]
         }
@@ -528,7 +530,6 @@ export default {
       }else{
         delete this.options.fuzzyMatch
       }
-      console.log(this.options,'this.options')
       this.currentPage = 1
       this.options.offset = 0;
 
