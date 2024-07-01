@@ -17,12 +17,12 @@
           element-loading-spinner="el-icon-loading"
           element-loading-background="rgba(0, 0, 0, 0.8)">
 
-          <el-button type="info" size="mini" class="jira-import"
+          <!-- <el-button type="info" size="mini" class="jira-import"
             icon="el-icon-upload2"
             plain
             :disabled="ruleForm.date1 == defaultDate?false:true"
             @click="importJiraTask"
-            v-if="!editerDailyProps.row && editerDailyProps.type !== 'writeUp'">自动导入jira任务</el-button>
+            v-if="!editerDailyProps.row && editerDailyProps.type !== 'writeUp'">自动导入jira任务</el-button> -->
           <br>
           <br>
 
@@ -498,7 +498,7 @@ export default {
       }
     },
     changeProjectkey(row){
-      row.worktype = ''
+      this.$set(row, 'worktype', '')
       if(row.projectkey !== '售前项目'){
         delete row.secprojectname
         const currentproject = this.projectReviewers.find(it => it.projectkey === row.projectkey)

@@ -37,7 +37,6 @@ router.beforeEach(async(to, from, next) => {
           const roles  = await store.dispatch('user/getInfo')
           // 获取用户信息
           // 权限筛选动态添加路由
-          // const reviewers = await store.dispatch('user/get_func_reviewers')
           const accessRoutes = await store.dispatch('permission/generateRoutes', roles)
           router.addRoutes(accessRoutes)
           next({ ...to, replace: true })

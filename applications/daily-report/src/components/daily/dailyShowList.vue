@@ -590,7 +590,7 @@ export default {
       }
 
       for(let key in searchInfo){
-        if(searchInfo[key] != "全部"){
+        if(searchInfo[key] && searchInfo[key] != "全部"){
           if(key == 'date'){
             options['datadate_min'] = searchInfo[key][0]
             // 兼容后端问题时间增加一天---
