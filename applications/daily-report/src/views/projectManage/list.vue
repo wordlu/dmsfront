@@ -7,8 +7,7 @@
       <!-- 按钮 -->
       <span class="from-item" style="text-align: right;position: relative;bottom: 25px;" >
         <el-button icon="el-icon-plus" class="button-normal-create" @click="addProject" size="mini" type="primary" :disabled="btnEnabled('buttonporjectListCreateProject')">新建项目</el-button>
-        <!-- <el-button icon="el-icon-download" class="button-normal-create" @click="exportList" size="mini" type="warning" :disabled="btnEnabled('buttonporjectListexport')">项目列表导出</el-button> -->
-        <el-button icon="el-icon-download" class="button-normal-create" @click="exportList" size="mini" type="warning">项目列表导出</el-button>
+        <el-button icon="el-icon-download" class="button-normal-create" @click="exportList" size="mini" type="warning" :disabled="btnEnabled('buttonporjectListexport')">项目列表导出</el-button>
       </span>
       <div class="header">
         <!-- 筛选 -->
@@ -218,12 +217,9 @@ const { export_json_to_excel } = require('@/excel/Export2Excel');
 import Cookies from 'js-cookie'
 import addProject from '../../components/projectManage/addProjectFlow.vue'
 import editProject from '../../components/projectManage/editProject.vue'
-
 import projectApprovalVue from '@/components/projectManage/projectApproval.vue'
-
-
 import downDataPeople from '@/components/daily/downDataPeople.vue'
-import {fetchComponentsAction, func_user_projects } from '@/api/dailyReport'
+import {fetchComponentsAction } from '@/api/dailyReport'
 import zTreeVue from '@/components/ztree/index.vue'
 
 
@@ -310,11 +306,6 @@ export default {
       actions:[],//权限
       usernamesArray: [],
     }
-  },
-  computed: {
-    // func_reviewers_info() {
-    //   return this.$store.getters.func_reviewers_info
-    // }
   },
   async created(){
     // 日报和标注 获取权限

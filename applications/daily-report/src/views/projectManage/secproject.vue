@@ -8,8 +8,8 @@
     <!-- 按钮 -->
     <span class="from-item" style="text-align: right;position: relative;bottom: 25px;" >
       <!-- <el-button @click="search" type="success" icon="el-icon-search" size="mini">搜索</el-button> -->
-      <el-button icon="el-icon-plus" @click="addProject" size="mini" type="primary">新建售前机会</el-button>
-      <el-button icon="el-icon-download" @click="exportList" size="mini" type="warning">售前项目列表导出</el-button>
+      <el-button icon="el-icon-plus"  class="button-normal-create"  @click="addProject" size="mini" type="primary" :disabled="btnEnabled('buttonpreporjectListCreateProject')">新建售前机会</el-button>
+      <el-button icon="el-icon-download" @click="exportList" size="mini" type="warning"  :disabled="btnEnabled('buttonpreporjectListexport')">售前项目列表导出</el-button>
     </span>
       <div class="header">
         <span class="from-item">
@@ -131,10 +131,11 @@
                   <el-button @click="handleClickDropdown(scope.row)" type="text" size="small" icon="el-icon-more"></el-button>
                 </span>
                 <el-dropdown-menu slot="dropdown">
-                  <el-dropdown-item command="详情"  size="small" icon="el-icon-more">详情</el-dropdown-item>
-                  <el-dropdown-item command="编辑"  size="small" v-if="scope.row.status !== '结项'&&scope.row.status !== '结项'" icon="el-icon-more">编辑</el-dropdown-item>
+                  <el-dropdown-item command="详情" @click="detailPage(scope.row)" size="small" icon="el-icon-more">详情</el-dropdown-item>
+                  <el-dropdown-item command="编辑" @click="editObject(scope.row)" size="small" :disabled="btnEnabled('buttonpreporjectListEditProject')" icon="el-icon-more">编辑</el-dropdown-item>
+                  <!-- <el-dropdown-item command="编辑"  size="small" v-if="scope.row.status !== '结项'&&scope.row.status !== '结项'" icon="el-icon-more">编辑</el-dropdown-item> -->
                   <!-- <el-dropdown-item command="删除"  size="small"  icon="el-icon-more">删除</el-dropdown-item> -->
-                  <el-dropdown-item command="关联"  size="small" v-if="(scope.row.status !== '结项'&&scope.row.status !== '结项')&&!hassecprojectname(scope.row.shortname) && !scope.row.approvaldate" icon="el-icon-more">关联</el-dropdown-item>
+                  <!-- <el-dropdown-item command="关联"  size="small" v-if="(scope.row.status !== '结项'&&scope.row.status !== '结项')&&!hassecprojectname(scope.row.shortname) && !scope.row.approvaldate" icon="el-icon-more">关联</el-dropdown-item> -->
                 </el-dropdown-menu>
               </el-dropdown>
             </template>
@@ -161,9 +162,9 @@
 // import addProject from '../../components/projectManage/addsecproject.vue'
 import addProject from '../../components/projectManage/addPreProjectFlow.vue'
 import projectApprovalVue from '@/components/projectManage/projectApproval.vue'
-// import { func_user_projects } from '@/api/dailyReport'
 const { export_json_to_excel } = require('@/excel/Export2Excel');
 import zTreeVue from '@/components/ztree/index.vue'
+import {fetchComponentsAction } from '@/api/dailyReport'
 import editProject from '@/components/projectManage/editsecProject.vue'
 
 export default {
@@ -172,6 +173,7 @@ export default {
   },
   data(){
     return{
+      actions:[],//权限
       treesOptions:[],
       options:{
         limit:15,
@@ -240,6 +242,15 @@ export default {
       deep: true
     },
   },
+  async created(){
+    // 日报和标注 获取权限
+    const data = {
+      LDProject: encodeURI('dailyReport')
+    }
+    fetchComponentsAction(data).then(res=>{
+      this.actions = res.frontend
+    })
+  },
   mounted(){
     // 获取带有 "el-card" 类的元素
     var cardElement = document.querySelector('.el-card');
@@ -258,6 +269,10 @@ export default {
     })
   },
   methods:{
+    btnEnabled(btn){
+      return !this.actions.includes(btn)
+      // return false
+    },
     handleClickDropdown(e){
       this.activeRow = e
     },
@@ -595,11 +610,18 @@ export default {
   }
 }
 
-.button-normal:hover, .button-normal:active, .button-normal:focus {
+  .button-normal:hover, .button-normal:active, .button-normal:focus {
     color: #FF7900;
     border-radius: 4px;
     border-color: #FF7900;
     background: white;
+  }
+
+  .button-normal-create.is-disabled, .button-normal-create.is-disabled:hover, .button-normal-create.is-disabled:focus {
+    color: #C0C4CC;
+    cursor: not-allowed;
+    background-color: #fff !important;
+    border-color: #e6ebf5 !important;
   }
 
   .complete-btn {
