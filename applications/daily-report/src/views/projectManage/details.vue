@@ -641,15 +641,16 @@ export default {
         this.fullscreenLoading = false
         this.$message({
             type: 'success',
-            message: ` ${row['user-name']} 的调离申请提交成功`
+            message: `${row['user-name']} 的调离申请提交成功`
         })
         this.getUsers()
         this.getTempusers()
       }).catch(err => {
         this.fullscreenLoading = false
+        const msg = err.errors[0] ? err.errors[0].detail : `${row['user-name']} 的调离申请提交失败`
         this.$message({
             type: 'error',
-            message: ` ${row['user-name']} 的调离申请提交失败`
+            message: msg
         })
       })
     }
