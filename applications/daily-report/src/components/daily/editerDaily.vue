@@ -372,7 +372,7 @@ export default {
       if (!rowdata) return;
       //判断是否是已关闭或者撤离项目
       const arr = this.projectReviewers.map(it => it.projectkey)
-      if (!arr.includes(rowdata.projectkey)) {
+      if (rowdata.projectkey && !arr.includes(rowdata.projectkey)) {
         this.$confirm('项目已关闭或已撤离项目,不可修改', '提示', {
           confirmButtonText: '确定',
           showCancelButton:false,
@@ -849,7 +849,19 @@ export default {
         }
       }
     },
+    resetWorktypeOptions(worktype) {
+      if (worktype === "部门售前项目") {
+        this.workTypes = ["售前支持"]
+      } else if (worktype === "部门管理") {
+        this.workTypes = ["部门管理"]
+      } else {
+        this.workTypes = this.workTypesCopy
+      }
+    },
     handleEdit(index,row){
+      if (row.worktype) {
+        this.resetWorktypeOptions(row.worktype)
+      }
       // 获取节假期状态
       this.getWorkday()
       // this.editerData = {}

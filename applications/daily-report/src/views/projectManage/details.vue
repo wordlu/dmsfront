@@ -455,8 +455,8 @@ export default {
       })
     },
     btnEnabled(btn){
-      // return !this.actions.includes(btn)
-      return false
+      return !this.actions.includes(btn)
+      // return false
     },
     async getTempusers() {
       const flows = (await this.$api['findAll']('view-steps', { 

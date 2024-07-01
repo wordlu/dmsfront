@@ -14,7 +14,7 @@
         
         <el-select v-model="sdt" placeholder="人员所在部门">
           <el-option key="---" label="---" value="---"></el-option>
-          <el-option v-for="(item,index) in departments" :key="index" :label="item.name" :value="item.name"></el-option>
+          <el-option v-for="(item,index) in departments" :key="index" :label="item.name" :value="item.relationships.department.data.id"></el-option>
         </el-select>
 
         <el-transfer
@@ -111,17 +111,15 @@
     watch: {
       sbu: async function(n, o) {
         this.departments = (await this.$api['findAll']('structures', { 'filter[level]': 3, 'filter[parent]': n })).data
-        console.log(this.departments)
+        console.log("this.departments",this.departments)
       },
       sdt: async function(n, o) {
-        console.log(n)
-        console.log(o)
         let tmp = n
         if (n === '---') {
           tmp = this.sbu
         }
         
-        const users = (await this.$api['findAll']('users', { 'filter[department]': tmp, 'filter[isdeleted]': false })).data
+        const users = (await this.$api['findAll']('users', { 'filter[departmentid]': tmp, 'filter[isdeleted]': false })).data
         console.log(users)
 
         this.data = []

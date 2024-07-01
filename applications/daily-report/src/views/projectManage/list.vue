@@ -7,7 +7,8 @@
       <!-- 按钮 -->
       <span class="from-item" style="text-align: right;position: relative;bottom: 25px;" >
         <el-button icon="el-icon-plus" class="button-normal-create" @click="addProject" size="mini" type="primary" :disabled="btnEnabled('buttonporjectListCreateProject')">新建项目</el-button>
-        <el-button icon="el-icon-download" class="button-normal-create" @click="exportList" size="mini" type="warning" :disabled="btnEnabled('buttonporjectListexport')">项目列表导出</el-button>
+        <!-- <el-button icon="el-icon-download" class="button-normal-create" @click="exportList" size="mini" type="warning" :disabled="btnEnabled('buttonporjectListexport')">项目列表导出</el-button> -->
+        <el-button icon="el-icon-download" class="button-normal-create" @click="exportList" size="mini" type="warning">项目列表导出</el-button>
       </span>
       <div class="header">
         <!-- 筛选 -->
@@ -374,23 +375,16 @@ export default {
       return data ? data.name.charAt(data.name.length - 1) : val.split('.').pop()
     },
     btnEnabled(btn){
-      // return !this.actions.includes(btn)
-      return false
+      return !this.actions.includes(btn)
+      // return false
     },
     handleCommand(command, row) {
-      console.log(command, row)
-      // const row = this.tableTreeData.filter(it => it.id === rowdata.parentId)[0]
       if (!row) return;
       if (command == '编辑'){
         this.editObject(row)
       } else if (command == '详情') {
         this.detailPage(row)
       }
-      // else if (command == '删除'){
-      //   this.deleteObject(row)
-      // } else if (command == '添加人员'){
-      //   this.showPeopleSet(row)
-      // }
     },
     handleClickDropdown(e){
       this.activeRow = e
@@ -746,7 +740,6 @@ export default {
     text-align: left !important;
   }
 }
-
   .button-normal-create:hover, .button-normal-create:active, .button-normal-create:focus {
     color: #fff;
     border-radius: 4px;
@@ -756,6 +749,13 @@ export default {
     background: #FFBA00;
     border-color: #FFBA00;
     color: #fff;
+  }
+
+  .button-normal-create.is-disabled, .button-normal-create.is-disabled:hover, .button-normal-create.is-disabled:focus {
+    color: #C0C4CC;
+    cursor: not-allowed;
+    background-color: #fff !important;
+    border-color: #e6ebf5 !important;
   }
 
   .complete-btn {
