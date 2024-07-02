@@ -379,8 +379,12 @@
               'name', query
             ]
           }
-          this.resources = (await this.$api['findAll']('structures', params)).data
-          this.loading = false
+          try {
+            this.resources = (await this.$api['findAll']('structures', params)).data
+            this.loading = false
+          } catch (error) {
+            this.loading = false
+          }
         } else {
           this.options = [];
         }
@@ -394,8 +398,12 @@
               'name', query
             ]
           }
-          this.sources = (await this.$api['findAll']('structures', params)).data
-          this.loading = false
+          try {
+            this.sources = (await this.$api['findAll']('structures', params)).data
+            this.loading = false
+          } catch (error) {
+            this.loading = false
+          }
         } else {
           this.options = [];
         }

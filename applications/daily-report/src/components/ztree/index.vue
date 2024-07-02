@@ -154,7 +154,8 @@ export default {
 
 <style lang="scss">
 #group-tree{
-  width: 245px;
+  width: 280px;
+  min-width: 280px;
   height: 100%;
   margin-right: 4px;
   padding: 8px;

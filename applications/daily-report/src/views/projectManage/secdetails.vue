@@ -156,7 +156,7 @@
       <div class="project-users">
         <div class="project-users-title">
           <h2>参与项目的人员</h2>
-          <el-button type="text" @click="pushResources" :disabled="btnEnabled('buttonporjectpersonIn')">调入人员</el-button>
+          <el-button type="text" @click="pushResources" :disabled="btnEnabled('buttonpreporjectpersonIn')">调入人员</el-button>
         </div>
         <div class="project-users-table" >
           <el-table
@@ -199,7 +199,7 @@
                       <el-button @click="handleClickDropdown(scope.row)" type="text" size="small" icon="el-icon-more"></el-button>
                     </span>
                     <el-dropdown-menu slot="dropdown">
-                      <el-dropdown-item command="调离" size="small" icon="el-icon-more" :disabled="!scope.row['user-account'] || btnEnabled('buttonporjectpersonOut')">调离</el-dropdown-item>
+                      <el-dropdown-item command="调离" size="small" icon="el-icon-more" :disabled="!scope.row['user-account'] || btnEnabled('buttonpreporjectpersonOut')">调离</el-dropdown-item>
                     </el-dropdown-menu>
                   </el-dropdown>
                 </template>
@@ -277,7 +277,7 @@
 // import { registerAllModules } from 'handsontable/registry';
 // import 'handsontable/dist/handsontable.full.css';
 import pushProjectResouces from '../../components/projectManage/pushProjectResouces.vue'
-import { func_approve_flow } from '@/api/dailyReport'
+import { func_approve_flow, fetchComponentsAction } from '@/api/dailyReport'
 // import addProject from '../../components/projectManage/addProjectFlow.vue'
 
 export default {
@@ -516,9 +516,9 @@ export default {
         }).catch(err => {
           this.fullscreenLoading = false
           this.$message({
-            type: 'error',
-            message: `调入审批失败`
-          })
+            message: err.errors[0].detail,
+            type: 'error'
+          });
         })
       }
     },
@@ -562,9 +562,10 @@ export default {
         this.getTempusers()
       }).catch(err => {
         this.fullscreenLoading = false
+        const msg = err.errors[0] ? err.errors[0].detail : `${row['user-name']} 的调离申请提交失败`
         this.$message({
             type: 'error',
-            message: ` ${row['user-name']} 的调离申请提交失败`
+            message: msg
         })
       })
     }
