@@ -115,10 +115,10 @@ export default {
       this.$api['findAll']('user-projects', params).then(res=>{
         this.projectReviewers = res.data
         this.projectGroupOptions =  [{
-          label: '售前项目',
+          label: '售前机会',
           options: res.data.filter(it => it.level === 2)
         },{
-          label: '立项项目',
+          label: '项目',
           options: res.data.filter(it => it.level === 1)
         }]
         this.reList++

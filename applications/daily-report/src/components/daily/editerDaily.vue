@@ -57,7 +57,7 @@
                   <span v-else>{{  filterTableValue('projectkey','projectkey',scope.row.projectkey,projectReviewers) }}</span>
                 </template>
               </el-table-column>
-              <el-table-column
+              <!-- <el-table-column
                 label="售前项目名称"
                 show-overflow-tooltip
                 width="180">
@@ -66,7 +66,7 @@
                   <span v-else-if="!hassecprojectname(scope.row.projectkey)"></span>
                   <span v-else>{{ scope.row.secprojectname }}</span>
                 </template>
-              </el-table-column>
+              </el-table-column> -->
               <el-table-column
                 label="任务"
                 width="180">
@@ -158,7 +158,7 @@
       <span class="to-back" @click="toBack">返回上一级</span>
         <el-form :model="tableData[editerData.index]"  ref="ruleForm2" label-width="115px" class="demo-ruleForm" size="mini">
           <div style="display: flex;">
-              <el-form-item  style="flex: 1;" label="项目名称"  prop="projectkey" :rules="[{ required: true, message: '请选择项目', trigger: 'blur' }]">
+            <el-form-item  style="flex: 1;" label="项目名称"  prop="projectkey" :rules="[{ required: true, message: '请选择项目', trigger: 'blur' }]">
               <el-select v-model="tableData[editerData.index].projectkey" @change="changeProjectkey(tableData[editerData.index])" placeholder="请选择项目"  size="mini" filterable>
                 <el-option-group
                   v-for="group in projectGroupOptions"
@@ -189,7 +189,7 @@
                 </el-option>
               </el-select>
             </el-form-item>
-            <el-form-item style="flex: 1;" label="售前项目名称" prop="secprojectname" :rules="[{ required: hassecprojectname(tableData[editerData.index].projectkey), message: '请选择项目', trigger: 'blur' }]">
+            <!-- <el-form-item style="flex: 1;" label="售前项目名称" prop="secprojectname" :rules="[{ required: hassecprojectname(tableData[editerData.index].projectkey), message: '请选择项目', trigger: 'blur' }]">
               <el-select v-model="tableData[editerData.index].secprojectname" :disabled="!hassecprojectname(tableData[editerData.index].projectkey)" placeholder="请选择项目"  size="mini">
                 <el-option
                   v-for="item in secprojectList.filter((item)=>{return ((item.status !== '已关闭')&&(item.status !== '暂停')&&(item.level ==2))})"
@@ -198,6 +198,13 @@
                   :value="item.name">
                 </el-option>
               </el-select>
+            </el-form-item> -->
+            <el-form-item style="flex: 1;" label="">
+              <!-- <el-radio-group v-model="preprojectchecked">
+                <el-radio :label="1">是</el-radio>
+                <el-radio :label="0">否</el-radio>
+              </el-radio-group> -->
+              <el-checkbox v-model="preprojectchecked" disabled>是否为售前机会</el-checkbox>
             </el-form-item>
           </div>
           <div style="display: flex;">
@@ -274,6 +281,7 @@ export default {
   },
   data(){
     return{
+      preprojectchecked: '',
       isSubmitFormEdit:false,
       is_workday:0,
       editer:{
@@ -513,6 +521,7 @@ export default {
     changeProjectkey(row){
       this.$set(row, 'worktype', '')
       const currentproject = this.projectReviewers.find(it => it.projectkey === row.projectkey)
+      this.preprojectchecked = currentproject.level === 2 ? true : false
       row.projectnumber = currentproject.projectnumber
       row.department = currentproject.department
       row.worktype1 = currentproject.worktype
@@ -998,6 +1007,9 @@ export default {
 .complete{
   background: rgba($color: #67C23A, $alpha: 1);
   color: azure!important;;
+}
+.el-checkbox__input.is-disabled+span.el-checkbox__label {
+  color: #606266;
 }
 #editerDaily-content{
 

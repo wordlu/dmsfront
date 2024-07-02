@@ -11,7 +11,7 @@
           </el-button>
         </span>
       </div>
-      <searchFrom @setSearchInfo="getSearchInfo"  :searchInfo="searchInfo" :func_report_bulk_review="func_report_bulk_review"  :listType="{name:'dailyReview'}" />
+      <searchFrom @setSearchInfo="getSearchInfo" :projects="projectGroupOptions"  :searchInfo="searchInfo" :func_report_bulk_review="func_report_bulk_review"  :listType="{name:'dailyReview'}" />
       
     </el-card>
     <el-card class="box-card" style="height:76.5vh;display: flex;" shadow="never">
@@ -35,20 +35,41 @@ export default {
       reViewDailyProps:{
         dialogVisible:false,
         row:null
-      }
+      },
+      projectGroupOptions:[]
     }
   },
   mounted(){
+    this.getProjects()
   },
   methods:{
-    // showAllHandle(val){
-    //   const childInstance = this.$refs.dailyListVue;
-
-    //   childInstance.showAboutMe(val)
-    // },
+    getProjects() {
+      const params = {
+        'filter[status]': '实施',
+        'filter[user-account]': this.getCookie("account")
+      }
+      this.$api['findAll']('user-projects', params).then(res=>{
+        this.projectGroupOptions =  [{
+          label: '售前项目',
+          options: res.data.filter(it => it.level === 2)
+        },{
+          label: '立项项目',
+          options: res.data.filter(it => it.level === 1)
+        }]
+      })
+    },
+    getCookie(cookieName) {
+      const cookies = document.cookie.split("; ");
+      for (const cookie of cookies) {
+        const [name, value] = cookie.split("=");
+        if (name === cookieName) {
+          return decodeURIComponent(value);
+        }
+      }
+      return null;
+    },
     // 批量审核
     func_report_bulk_review(){
-      // alert(2)
       // 获取子组件的实例
       const childInstance = this.$refs.dailyListVue;
 

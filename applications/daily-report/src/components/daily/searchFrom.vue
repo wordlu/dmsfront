@@ -123,6 +123,7 @@ export default {
       ],
       searchs:{
         date:[],
+        account: '',
         status:"",
         projects:""
       },
