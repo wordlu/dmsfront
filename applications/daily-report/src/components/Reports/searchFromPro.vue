@@ -58,7 +58,6 @@ export default {
     //   this.$api['findAll']('projects', { 
     //     "manager": Cookies.get('account')
     //   }).then(res => {
-    //     debugger
     //     this.projects = res.data
     //     this.project = res.data[0] ? res.data[0].name : ''
     //   }).catch(err => {

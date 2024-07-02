@@ -160,12 +160,23 @@
           <div style="display: flex;">
               <el-form-item  style="flex: 1;" label="项目名称"  prop="projectkey" :rules="[{ required: true, message: '请选择项目', trigger: 'blur' }]">
               <el-select v-model="tableData[editerData.index].projectkey" @change="changeProjectkey(tableData[editerData.index])" placeholder="请选择项目"  size="mini" filterable>
-                <el-option
+                <el-option-group
+                  v-for="group in projectGroupOptions"
+                  :key="group.label"
+                  :label="group.label">
+                  <el-option
+                    v-for="item in group.options"
+                    :key="item.projectkey"
+                    :label="item.name"
+                    :value="item.projectkey">
+                  </el-option>
+                </el-option-group>
+                <!-- <el-option
                   v-for="item in projectReviewers"
                   :key="item.projectkey"
                   :label="item.name"
                   :value="item.projectkey">
-                </el-option>
+                </el-option> -->
               </el-select>
             </el-form-item>
             <el-form-item   style="flex: 1;" label="项目缩写" :rules="[{ required: true, message: '请选择项目', trigger: 'blur' }]">
@@ -259,6 +270,7 @@ export default {
     },
     projectReviewers: Array,
     allProjectLevel1: Array,
+    projectGroupOptions: Array
   },
   data(){
     return{
@@ -330,7 +342,8 @@ export default {
       secprojectoptions:{
         sort:'-created',
         level:2
-      }
+      },
+      projectGroupOptions: []
     }
   },
   watch: {
@@ -499,25 +512,19 @@ export default {
     },
     changeProjectkey(row){
       this.$set(row, 'worktype', '')
-      if(row.projectkey !== '售前项目'){
-        delete row.secprojectname
-        const currentproject = this.projectReviewers.find(it => it.projectkey === row.projectkey)
-        row.projectnumber = currentproject.projectnumber
-        row.department = currentproject.department
-        row.worktype1 = currentproject.worktype
-        if (currentproject.worktype === "部门售前项目") {
-          row.worktype = "售前支持"
-          this.workTypes = ["售前支持"]
-        } else if (currentproject.worktype === "部门管理") {
-          row.worktype = "部门管理"
-          this.workTypes = ["部门管理"]
-        } else {
-          this.workTypes = this.workTypesCopy
-        }
+      const currentproject = this.projectReviewers.find(it => it.projectkey === row.projectkey)
+      row.projectnumber = currentproject.projectnumber
+      row.department = currentproject.department
+      row.worktype1 = currentproject.worktype
+      if (currentproject.worktype === "部门售前项目") {
+        row.worktype = "售前支持"
+        this.workTypes = ["售前支持"]
+      } else if (currentproject.worktype === "部门管理") {
+        row.worktype = "部门管理"
+        this.workTypes = ["部门管理"]
       } else {
-        
+        this.workTypes = this.workTypesCopy
       }
-      
     },
     dateFormat(fmt, date) {
       let ret="";

@@ -63,6 +63,7 @@ export default {
   props:{
     listType:Object,
     not_writeList:Array,
+    projects: Array,
   },
   data(){
     return {
@@ -126,14 +127,14 @@ export default {
         projects:""
       },
       projects2pre:'',
-      searchs_bak:{
-        date:[],
-        status:"",
-        projects:""
-      },
+      // searchs_bak:{
+      //   date:[],
+      //   status:"",
+      //   projects:""
+      // },
       departments:[],
       accounts:[],
-      projects:[],
+      // projects:[],
       members:[]
     }
   },
@@ -141,7 +142,9 @@ export default {
   },
   watch:{
     'searchs.projects': function(newValue, oldValue) {
-      const foundObject = this.projects.find(obj => obj.projectkey === newValue);
+      if (this.listType.name == "dailyList") return;
+      //审核列表获取成员
+      // const foundObject = this.projects.find(obj => obj.projectkey === newValue);
       const params2 = {
         'filter[user-isdeleted]': false,
         'filter[projectkey]': newValue,
@@ -172,37 +175,37 @@ export default {
         this.searchs.status = this.auditStatus[0].value
         this.accounts.push(this.searchs.account)
       }
-
-      const params1 = {
-        // 'filter[level]': 1,
-        'filter[status]': '实施',
-        'filter[user-account]': Cookies.get("account")
-      }
-      this.$api['findAll']('user-projects', params1).then(res=>{
-        this.projects = [{
-          label: '售前项目',
-          options: res.data.filter(it => it.level === 2)
-        },{
-          label: '立项项目',
-          options: res.data.filter(it => it.level === 1)
-        }]
-        if(this.listType.name == 'dailyReview'){
-          const arr = res.data.map(it => it.users).flat()
-          const mergedAndUniqueArray = this.uniqueFunc(arr, 'name')
-          this.members = mergedAndUniqueArray
-        }
-      })
-
-      this.searchs.projects = ""
-      this.searchs_bak = JSON.parse(JSON.stringify(this.searchs))
       this.$emit('setSearchInfo',JSON.parse(JSON.stringify(this.searchs)))
+
+      // const params1 = {
+      //   // 'filter[level]': 1,
+      //   'filter[status]': '实施',
+      //   'filter[user-account]': Cookies.get("account")
+      // }
+      // this.$api['findAll']('user-projects', params1).then(res=>{
+      //   this.projects = [{
+      //     label: '售前项目',
+      //     options: res.data.filter(it => it.level === 2)
+      //   },{
+      //     label: '立项项目',
+      //     options: res.data.filter(it => it.level === 1)
+      //   }]
+      //   // if(this.listType.name == 'dailyReview'){
+      //   //   const arr = res.data.map(it => it.users).flat()
+      //   //   const mergedAndUniqueArray = this.uniqueFunc(arr, 'name')
+      //   //   this.members = mergedAndUniqueArray
+      //   // }
+      // })
+
+      // this.searchs.projects = ""
+      // this.searchs_bak = JSON.parse(JSON.stringify(this.searchs))
     })
   },
   methods:{
-    uniqueFunc(arr, uniId) {
-      const res = new Map();
-      return arr.filter((item) => item && !res.has(item[uniId]) && res.set(item[uniId], 1));
-    },
+    // uniqueFunc(arr, uniId) {
+    //   const res = new Map();
+    //   return arr.filter((item) => item && !res.has(item[uniId]) && res.set(item[uniId], 1));
+    // },
     projectsChange() {
       this.searchList()
     },
@@ -235,12 +238,12 @@ export default {
     },
     searchList(){
 
-      let data = JSON.parse(JSON.stringify(this.searchs));
-      if (this.searchs.projects =='售前项目'&&this.projects2pre) {
-        data.projects = [this.searchs.projects,this.projects2pre]
-      }
-
-      this.$emit('setSearchInfo',JSON.parse(JSON.stringify(data)))
+      // let data = JSON.parse(JSON.stringify(this.searchs));
+      // if (this.searchs.projects =='售前项目'&&this.projects2pre) {
+      //   data.projects = [this.searchs.projects,this.projects2pre]
+      // }
+      // this.$emit('setSearchInfo', JSON.parse(JSON.stringify(data)))
+      this.$emit('setSearchInfo', this.searchs)
     },
     //是否售前
     // isSecDepartments(){
@@ -272,9 +275,9 @@ export default {
     //     }
     //   }
     // },
-    searchRefresh(){
-      this.searchs = JSON.parse(JSON.stringify(this.searchs_bak))
-    },
+    // searchRefresh(){
+    //   this.searchs = JSON.parse(JSON.stringify(this.searchs_bak))
+    // },
     openEditerDaily(type){
       this.$emit('openEditerDaily',true,type)
     },
