@@ -12,6 +12,7 @@ import pageerror from '@/views/error-page/401'
 import dailyReview from '@/views/daily/review'
 import dailyList from '@/views/daily/list'
 import dailyStatistics from '@/views/daily/statistics'
+import dailyStatisticsPro from '@/views/daily/statisticspro'
 import statisticsBackup from '@/views/daily/statistics-backup.vue'
 import porjectList from '@/views/projectManage/list'
 import porjectDetails from '@/views/projectManage/details'
@@ -138,11 +139,19 @@ export const constantRoutes = [
         component: statisticsBackup,
         meta: { title: 'statisticsBackup', icon: 'statisticsBackup' }
       },
+      // 工时统计
       {
         path: 'dailyStatisticsDep',
         name: 'dailyStatisticsDep',
         component: dailyStatistics,
-        meta: { title: 'dailyStatistics', icon: 'dailyStatistics' }
+        meta: { title: 'dailyStatisticsDep', icon: 'dailyStatisticsDep' }
+      },
+      // 项目统计
+      {
+        path: 'dailyStatisticsPro',
+        name: 'dailyStatisticsPro',
+        component: dailyStatisticsPro,
+        meta: { title: 'dailyStatisticsPro', icon: 'dailyStatisticsPro' }
       }
     ]
   },
