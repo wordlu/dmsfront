@@ -45,19 +45,14 @@
         date: new Date()
       }
     },
-    mounted() {
-
-    },
     methods:{
      
     },
     watch: {
       date: function(n, o) {
-        console.log(n)
         this.$emit("dateChange", n)
       },
       cat: function(n, o) {
-        console.log(n)
         this.$emit("catChange", n)
       }
     }

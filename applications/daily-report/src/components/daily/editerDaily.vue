@@ -446,13 +446,8 @@ export default {
       func_is_workday({'check_date':this.ruleForm.date1}).then(res=>{
         console.log(res.check_date,'is_workday');
         this.is_workday = res.check_date
-        // this.is_workday = 0
       })
     },
-    // changeDisabled(projectkey) {
-    //   const arr = this.projectReviewers.map(it => it.projectkey)
-    //   return arr.includes(projectkey)
-    // },
     submitFormEdit(formName) {
       this.isSubmitFormEdit = true
       this.$refs[formName].validate((valid) => {

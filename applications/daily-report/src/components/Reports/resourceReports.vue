@@ -52,6 +52,7 @@
       </el-table-column>
       <el-table-column
         prop="preprotime"
+        align="center"
         label="售前项目工时(不含加班)">
         <template slot-scope="scope">
           {{ getworktypehours(scope.row.worktypehours, '部门售前项目') }}
@@ -59,22 +60,27 @@
       </el-table-column>
       <el-table-column
         prop="deptime"
+        align="center"
         label="部门管理工时(不含加班)">
         <template slot-scope="scope">
           {{ getworktypehours(scope.row.worktypehours, '部门管理') }}
         </template>
       </el-table-column>
-      <!-- <el-table-column
-        prop="worktype"
+      <el-table-column
+        prop="idleDays"
         align="center"
-        label="合计">
-      </el-table-column> -->
+        label="闲置人天">
+        <template slot-scope="scope">
+          {{ getIdleDays(scope.row.totalnormal) }}
+        </template>
+      </el-table-column>
     </el-table>
   </div>
 </template>
 
 <script>
 const { export_json_to_excel } = require('@/excel/Export2Excel');
+import { func_is_workday } from '@/api/dailyReport'
 
 export default {
   props:{
@@ -82,6 +88,7 @@ export default {
   },
   data() {
     return {
+      requiredDays: 0,
       tableTreeData: [],
       // options:{
         // limit:20,
@@ -107,12 +114,19 @@ export default {
   computed: {
 
   },
-  mounted() {
+  async mounted() {
+    let dateValue = this.date
+    if (!this.date) {
+      const date = new Date();
+      const year = date.getFullYear();
+      const month = (date.getMonth() + 1).toString().padStart(2, '0');
+      dateValue = `${year}-${month}`;
+    }
+    this.requiredDays = (await func_is_workday({'check_date': dateValue})).check_date
     this.getTableData(this.date)
     this.$nextTick(()=>{
       this.tableHeight = $('#dailyList').height() - 32-40;
     })
-    // this.getTableData(new Date())
   },
   watch: {
     date: function(n, o) {
@@ -196,6 +210,13 @@ export default {
     },
     getTotal(row) {
       return row.totalnormal+row.totalover
+    },
+    getIdleDays(totalnormal) {
+      if (totalnormal) {
+        const days = (totalnormal / 8).toFixed(2)
+        return this.requiredDays - days
+      }
+      return this.requiredDays
     },
     getworktypehours(data, type) {
       if (data) {

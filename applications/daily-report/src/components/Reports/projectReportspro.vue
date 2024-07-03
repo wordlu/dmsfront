@@ -49,6 +49,7 @@
       </el-table-column>
       <el-table-column
         prop="overtime"
+        align="center"
         label="加班工时">
       </el-table-column>
       <el-table-column
