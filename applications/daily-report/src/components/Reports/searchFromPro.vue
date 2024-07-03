@@ -49,7 +49,8 @@ export default {
   },
   async mounted() {
     this.projects = (await this.$api['findAll']('projects', { 
-      "manager": Cookies.get('account')
+      "manager": Cookies.get('account'),
+       "status": '实施,售前'
     })).data
     this.project = this.projects[0] ? this.projects[0].name : ''
   },
