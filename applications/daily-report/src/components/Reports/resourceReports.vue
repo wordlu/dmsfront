@@ -90,13 +90,7 @@ export default {
     return {
       requiredDays: 0,
       tableTreeData: [],
-      // options:{
-        // limit:20,
-        // offset:0
-      // },
       tableData: [],
-      // currentPage: 2,
-      // total:0,
       tableHeight:0,
       loading:false,
       headers:[
@@ -107,7 +101,8 @@ export default {
         {"totalnormal":"合计工时(不含加班)"},
         {"protime":"立项项目工时(不含加班)"},
         {"preprotime":"售前项目工时(不含加班)"},
-        {"deptime":"部门管理工时(不含加班)"}
+        {"deptime":"部门管理工时(不含加班)"},
+        {"idleDays": "闲置人天"}
       ],
     }
   },
@@ -155,10 +150,13 @@ export default {
             }
           }
           res.data.forEach(it => {
+            it.total = this.getTotal(it)
+            it.idleDays = this.getIdleDays(it.totalnormal)
             it.protime = this.getworktypehours(it.worktypehours, '立项项目')
             it.preprotime = this.getworktypehours(it.worktypehours, '部门售前项目')
             it.deptime = this.getworktypehours(it.worktypehours, '部门管理')
           });
+          console.log(res.data)
           export_json_to_excel({
             header:headers,
             data:this.formatJson(headers_key,res.data),

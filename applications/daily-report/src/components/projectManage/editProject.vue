@@ -122,7 +122,7 @@
             </el-row>
             <el-row>
               <el-col :span="8">
-                <el-form-item :span='8' label="工时类型(一类)" prop="worktype">
+                <el-form-item :span="8" label="工时类型(一类)" prop="worktype">
                   <el-select v-model="ruleForm.worktype" placeholder="请选择工时类型（一类）">
                     <el-option label="立项项目" value="立项项目"></el-option>
                     <el-option label="部门售前项目" value="部门售前项目"></el-option>
