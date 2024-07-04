@@ -14,7 +14,7 @@ import dailyList from '@/views/daily/list'
 import dailyStatistics from '@/views/daily/statistics'
 import dailyStatisticsPro from '@/views/daily/statisticspro'
 import dailyStatisticsWork from '@/views/daily/statisticswork'
-import statisticsBackup from '@/views/daily/statistics-backup.vue'
+// import statisticsBackup from '@/views/daily/statistics-backup.vue'
 import porjectList from '@/views/projectManage/list'
 import porjectDetails from '@/views/projectManage/details'
 import secporjectDetails from '@/views/projectManage/secdetails'
@@ -135,12 +135,12 @@ export const constantRoutes = [
     meta: { title: 'dailyReportStats', icon: 'el-icon-s-help' },
     children: [
       // 旧版图表统计
-      {
-        path: 'dailyStatistics',
-        name: 'dailyStatistics',
-        component: statisticsBackup,
-        meta: { title: 'statisticsBackup', icon: 'statisticsBackup' }
-      },
+      // {
+      //   path: 'dailyStatistics',
+      //   name: 'dailyStatistics',
+      //   component: statisticsBackup,
+      //   meta: { title: 'statisticsBackup', icon: 'statisticsBackup' }
+      // },
       // 工时统计
       {
         path: 'dailyStatisticsDep',
