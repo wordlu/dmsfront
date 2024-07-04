@@ -165,7 +165,8 @@ export default {
         { name: 'manager', cn_name: '项目经理' },
         { name: 'depmanager', cn_name: '部门经理' },
         { name: 'presalemanager', cn_name: '售前经理' },
-        { name: 'rdvp', cn_name: 'BU经理' }
+        { name: 'rdvp', cn_name: 'BU经理' },
+        { name: 'pmo', cn_name: 'PMO' },
       ],
     }
   },

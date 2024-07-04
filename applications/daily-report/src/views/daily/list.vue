@@ -108,9 +108,8 @@ export default {
     },
     getProjects() {
       const params = {
-        // 'filter[level]': 1,
-        'filter[status]': '实施',
-        'filter[user-account]': this.getCookie("account")
+        'status': '实施,售前',
+        'user-account': this.getCookie("account")
       }
       this.$api['findAll']('user-projects', params).then(res=>{
         this.projectReviewers = res.data

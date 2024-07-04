@@ -180,7 +180,7 @@
               </el-select>
             </el-form-item>
             <el-form-item   style="flex: 1;" label="项目缩写" :rules="[{ required: true, message: '请选择项目', trigger: 'blur' }]">
-              <el-select v-model="tableData[editerData.index].projectkey" @change="changeProjectkey(tableData[editerData.index])" placeholder="请选择项目"  size="mini" filterable>
+              <el-select disabled v-model="tableData[editerData.index].projectkey" @change="changeProjectkey(tableData[editerData.index])" placeholder="请选择项目"  size="mini" filterable>
                 <el-option
                   v-for="item in projectReviewers"
                   :key="item.projectkey"

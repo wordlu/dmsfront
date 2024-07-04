@@ -169,7 +169,6 @@ export default {
   },
   mounted() {
     this.$nextTick(()=>{
-
       if(this.listType.name == 'dailyReview'){
         this.searchs.status = "未审核"
       }else{
@@ -177,36 +176,9 @@ export default {
         this.accounts.push(this.searchs.account)
       }
       this.$emit('setSearchInfo',JSON.parse(JSON.stringify(this.searchs)))
-
-      // const params1 = {
-      //   // 'filter[level]': 1,
-      //   'filter[status]': '实施',
-      //   'filter[user-account]': Cookies.get("account")
-      // }
-      // this.$api['findAll']('user-projects', params1).then(res=>{
-      //   this.projects = [{
-      //     label: '售前项目',
-      //     options: res.data.filter(it => it.level === 2)
-      //   },{
-      //     label: '立项项目',
-      //     options: res.data.filter(it => it.level === 1)
-      //   }]
-      //   // if(this.listType.name == 'dailyReview'){
-      //   //   const arr = res.data.map(it => it.users).flat()
-      //   //   const mergedAndUniqueArray = this.uniqueFunc(arr, 'name')
-      //   //   this.members = mergedAndUniqueArray
-      //   // }
-      // })
-
-      // this.searchs.projects = ""
-      // this.searchs_bak = JSON.parse(JSON.stringify(this.searchs))
     })
   },
   methods:{
-    // uniqueFunc(arr, uniId) {
-    //   const res = new Map();
-    //   return arr.filter((item) => item && !res.has(item[uniId]) && res.set(item[uniId], 1));
-    // },
     projectsChange() {
       this.searchList()
     },
@@ -238,47 +210,8 @@ export default {
       document.cookie = name + '=' + encodeURIComponent(value) + expires + '; path=/';
     },
     searchList(){
-
-      // let data = JSON.parse(JSON.stringify(this.searchs));
-      // if (this.searchs.projects =='售前项目'&&this.projects2pre) {
-      //   data.projects = [this.searchs.projects,this.projects2pre]
-      // }
-      // this.$emit('setSearchInfo', JSON.parse(JSON.stringify(data)))
       this.$emit('setSearchInfo', this.searchs)
     },
-    //是否售前
-    // isSecDepartments(){
-    //   if(this.$route.path == '/dailyReport/dailyReview'){
-    //     let arr = this.func_reviewers_info.roles.pre_sale_manager.filter((item)=>{
-    //       return item == Cookies.get("account");
-    //     })
-    //     if(arr.length > 0){
-    //       // this.departments = []
-    //       return true
-    //     }else{
-    //       return false
-    //     }
-    //   }else{
-    //     return false
-    //   }
-    // },
-    // getDepartments(){
-    //   if(this.func_reviewers_info.user_department.department == "rdvp"){
-    //     for(let key in this.func_reviewers_info.departments){
-    //       this.departments.push(key)
-    //     }
-    //   }else{
-    //     // 打开限制 不局限于自身部门
-    //     for(let key in this.func_reviewers_info.departments){
-    //       if (key !=='研发中心') {
-    //         this.departments.push(key)
-    //       }
-    //     }
-    //   }
-    // },
-    // searchRefresh(){
-    //   this.searchs = JSON.parse(JSON.stringify(this.searchs_bak))
-    // },
     openEditerDaily(type){
       this.$emit('openEditerDaily',true,type)
     },
