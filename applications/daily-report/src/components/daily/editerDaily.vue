@@ -351,7 +351,7 @@ export default {
         sort:'-created',
         level:2
       },
-      projectGroupOptions: []
+      // projectGroupOptions: []
     }
   },
   watch: {
@@ -418,8 +418,7 @@ export default {
         !this.tableData[this.tableData.length - 2].status &&
         !this.tableData[this.tableData.length - 2].summary &&
         !this.tableData[this.tableData.length - 2].worktype) {
-          console.log(this.tableData[this.tableData.length - 2],'this.tableData[this.tableData.length - 1]');
-        this.tableData.splice(-2, 1);
+          this.tableData.splice(-2, 1);
       }
     },
     filterTableValue(key, keyname, value, arr) {
@@ -444,7 +443,6 @@ export default {
     },
     getWorkday(){
       func_is_workday({'check_date':this.ruleForm.date1}).then(res=>{
-        console.log(res.check_date,'is_workday');
         this.is_workday = res.check_date
       })
     },
@@ -590,8 +588,7 @@ export default {
         // 获取增加一天后的日期字符串
         const nextDayDateStr = inputDate.toISOString().split('T')[0];
 
-        console.log('兼容后端问题时间增加一天'+nextDayDateStr);
-
+        // console.log('兼容后端问题时间增加一天'+nextDayDateStr);
 
         options['date_max'] = nextDayDateStr
         }else{
@@ -630,8 +627,7 @@ export default {
       // 获取增加一天后的日期字符串
       const nextDayDateStr = inputDate.toISOString().split('T')[0];
 
-      console.log('兼容后端问题时间增加一天'+nextDayDateStr);
-
+      // console.log('兼容后端问题时间增加一天'+nextDayDateStr);
 
       options['datadate_max'] = nextDayDateStr
       }else{
@@ -884,7 +880,6 @@ export default {
       this.getWorkday()
       // this.editerData = {}
       this.editerData.index = index
-      console.log(index,11111)
       if(index === 0){
         this.$set(this.tableData[index],"type","add")
         this.tableData.push({type:"add-row",normaltime:0,overtime:0});

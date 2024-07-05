@@ -559,7 +559,7 @@ export default {
         // 获取增加一天后的日期字符串
         const nextDayDateStr = inputDate.toISOString().split('T')[0];
 
-        console.log('兼容后端问题时间增加一天'+nextDayDateStr);
+        // console.log('兼容后端问题时间增加一天'+nextDayDateStr);
 
 
         options['date_max'] = nextDayDateStr
@@ -601,7 +601,7 @@ export default {
       // 获取增加一天后的日期字符串
       const nextDayDateStr = inputDate.toISOString().split('T')[0];
 
-      console.log('兼容后端问题时间增加一天'+nextDayDateStr);
+      // console.log('兼容后端问题时间增加一天'+nextDayDateStr);
 
 
       options['date_max'] = nextDayDateStr

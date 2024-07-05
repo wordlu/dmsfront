@@ -208,9 +208,7 @@
     </div>
   </template>
   
-  <script>
-  
-  // todo
+  <script>  
   export default {
     props:{
       addProjectProps:{
@@ -428,8 +426,8 @@
       handleClose(done) {
         this.addProjectProps.dialogVisible = false;
       },
-      submitForm(formName) {
-        this.$refs[formName].validate((valid) => {
+      async submitForm(formName) {
+        this.$refs[formName].validate(async (valid) => {
           if (valid) {
             let options = {
               shortname: this.ruleForm.shortname,
@@ -452,7 +450,18 @@
               departmentid:this.ruleForm.departmentid
             }
             this.loading = true
-            this.$api['updateItem']('projects',this.addProjectProps.row.id,options).then(res=>{
+            this.$api['updateItem']('projects',this.addProjectProps.row.id,options,(err => {
+              this.loading = false
+              let msg = '编辑项目失败!'
+              const errdetail = err.response.data.errors[0]
+              if (errdetail) {
+                msg = errdetail.detail.indexOf('duplicate') > -1 ? '项目名称重复，编辑项目失败！' : msg
+              }
+              this.$message({
+                type: 'error',
+                message: msg
+              });
+            })).then(res=>{
               this.addProjectProps.dialogVisible = false;
               this.$emit('reList')
               this.loading = false
