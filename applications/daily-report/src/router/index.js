@@ -3,7 +3,7 @@ import Router from 'vue-router'
 
 Vue.use(Router)
 import mainApp from '@/App.vue'
-import layout from '@/layout'
+// import layout from '@/layout'
 import redirect from '@/views/redirect/index'
 import login from '@/views/login/index'
 import authredirect from '@/views/login/auth-redirect'
@@ -28,7 +28,7 @@ import mysubmitreview from '@/views/personal/mysubmitreview'
 export const constantRoutes = [
   {
     path: '/redirect',
-    component: window.__POWERED_BY_QIANKUN__ ? mainApp : layout,
+    // component: window.__POWERED_BY_QIANKUN__ ? mainApp : layout,
     hidden: true,
     children: [
       {
