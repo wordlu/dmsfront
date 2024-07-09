@@ -11,7 +11,7 @@
       <span class="fileManager-container">
         <div class="file-top">
           <div class="file-path">
-            <span class="el-icon-share" style="margin-right: 4px;font-size: 12px;margin-right: 8px;"></span>
+            <span class="el-icon-share" style="margin-right: 4px;font-size: 12px;margin-right: 8px;" @click="backPath('',0)"></span>
             <el-input 
               v-model="filePath" 
               style="width: 100%;" 
@@ -19,12 +19,12 @@
               @focus="getCursor"
               @blur="inputBlur"
               size="small"></el-input>
-            <span class="file-path-prefix" v-if="!inputfocus">
-              <span class="file-path-prefix-item" v-for="(item,index) in filePath.split('/')" :key="index" @click="backPath(item,index)">
-                {{ item !== ''?item:index==0?'/':'' }}
-                <svg-icon icon-class="dataSetlistRight" class="dataSetlistRight" style="width:10px;height:10px;margin-left:8px;" v-if="index !== filePath.split('/').length-1"/>
+              <span class="file-path-prefix" v-if="!inputfocus">
+                <span class="file-path-prefix-item" v-for="(item,index) in filePath.split('/')" :key="index" @click="backPath(item,index)">
+                  {{ item !== ''?item:index==0?'/':'' }}
+                  <svg-icon icon-class="dataSetlistRight" class="dataSetlistRight" style="width:10px;height:10px;margin-left:8px;" v-if="index !== filePath.split('/').length-1"/>
+                </span>
               </span>
-            </span>
           </div>
           <div class="file-search">
             <el-input
@@ -192,6 +192,10 @@ export default {
       if(clcikPath !== this.filePath){
         this.fileList = []
         this.input2 = ''
+        const pathPrefix = this.filePath.split(clcikPath)[0]
+        if (path && pathPrefix) {
+          clcikPath = `${pathPrefix}/${clcikPath}`
+        }
         let options = {
           dir_path:clcikPath,
           connector:this.fileManagerProps.connector
