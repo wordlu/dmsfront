@@ -92,7 +92,7 @@
                   <span v-else>{{ scope.row.normaltime }}</span>
                 </template>
               </el-table-column>
-              <el-table-column
+              <!-- <el-table-column
                 prop="overtime"
                 label="加班工时(小时)"
                 width="180">
@@ -100,7 +100,7 @@
                   <span v-if="scope.row.type == 'add-row'"></span>
                   <span v-else>{{ scope.row.overtime }}</span>
                 </template>
-              </el-table-column>
+              </el-table-column> -->
               <el-table-column
                 label="状态"
                 width="120">
@@ -234,9 +234,10 @@
               </el-select>
             </el-form-item>
             <el-form-item  style="flex: 1;" label="正常工时(小时)" prop="normaltime" :rules="[{ required: this.is_workday, message: '正常工时工作日必填', trigger: 'blur' }]">
-              <el-input-number style="width: 180px;" :disabled="this.is_workday==0"  v-model="tableData[editerData.index].normaltime" size="mini" :precision="1" :min="0.0" :step="0.5" :max="8"></el-input-number>
+              <el-input-number style="width: 180px;" :disabled="this.is_workday==0"  v-model="tableData[editerData.index].normaltime" size="mini" :precision="1" :min="0.0" :step="0.5" ></el-input-number>
             </el-form-item>
-            <el-form-item  style="flex: 1;" label="加班工时(小时)" min="0"  prop="overtime" :rules="[{ required: !this.is_workday, message: '加班工时节假日必填', trigger: 'blur' }]">
+            <!-- <el-form-item  style="flex: 1;visibility: hidden;" label="加班工时(小时)" min="0"  prop="overtime" :rules="[{ required: !this.is_workday, message: '加班工时节假日必填', trigger: 'blur' }]"> -->
+              <el-form-item  style="flex: 1;visibility: hidden;" label="加班工时(小时)" min="0"  prop="overtime" :rules="[{ required: false, message: '加班工时节假日必填', trigger: 'blur' }]">
               <el-input-number style="width: 180px;" v-model="tableData[editerData.index].overtime" size="mini" :precision="1" :min="0.0" :step="0.5" :max="24"></el-input-number>
             </el-form-item>
           </div>
@@ -766,15 +767,15 @@ export default {
           return;
         }
 
-        if(normaltime > 8){
-          this.$confirm('正常工时不得超过八小时', '提示', {
-            confirmButtonText: '确定',
-            showCancelButton:false,
-            type: 'warning'
-          })
-          this.btnloading = false
-          return;
-        }
+        // if(normaltime > 8){
+        //   this.$confirm('正常工时不得超过八小时', '提示', {
+        //     confirmButtonText: '确定',
+        //     showCancelButton:false,
+        //     type: 'warning'
+        //   })
+        //   this.btnloading = false
+        //   return;
+        // }
 
         if(overtime > 16 ){
           this.$confirm('加班工时不得超过十六小时', '提示', {
@@ -790,9 +791,9 @@ export default {
           reviewstatus.push(0)
         }
 
-        if(normaltime <= 8){
+        if(normaltime){
 
-          let let8=(normaltime==8) ?`正常工时为 ${normaltime} 小时，加班工时为 ${overtime} 小时 是否提交?`:'正常工时未满8小时是否提交?'
+          let let8=(normaltime>=8) ?`正常工时为 ${normaltime} 小时，加班工时为 ${overtime} 小时 是否提交?`:'正常工时未满8小时是否提交?'
 
 
           this.$confirm(`${let8}`, '提示', {
