@@ -9,8 +9,9 @@ export function getJiraTasks(data){
 
 export function func_report_user(data){
   return request({
-    url: `/api/func-users`,
-    method: 'POST',
+    // url: `/api/func-users`,
+    url: `http://${window.server.ssoPrefix}/api/access-policy/password/reset`,
+    method: 'PUT',
     data
   })
 }

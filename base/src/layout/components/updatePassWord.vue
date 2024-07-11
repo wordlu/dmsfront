@@ -77,7 +77,7 @@ export default {
         if (valid) {
           this.loading = true
           let options = {
-            account:this.updatePassWordProps.account,
+            // account:this.updatePassWordProps.account,
             password:this.ruleForm.pass
           }
 
