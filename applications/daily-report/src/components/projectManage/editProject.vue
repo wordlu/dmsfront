@@ -70,7 +70,7 @@
                     remote
                     reserve-keyword
                     placeholder="项目来源部门"
-                    :remote-method="remoteMethod"
+                    :remote-method="remoteMethodResource"
                     :loading="loading">
                     <el-option v-for="(item,index) in resources" :key="index" :label="item.name" :value="item.name"></el-option>
                   </el-select>
