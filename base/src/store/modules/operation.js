@@ -710,17 +710,17 @@ const actions = {
           )
         }
         // 登录真值系统
-        else if (window.server.client_name === 'yz-gt') {
-          accessRoutes.push(
-            {
-              path: '/',
-              component: layout,
-              redirect: `/truthValueDataset/dataSetList/ORIGIN`,
-              hidden:true,
-              name:'Dashboard'
-            }
-          )
-        }
+        // else if (window.server.client_name === 'yz-gt') {
+        //   accessRoutes.push(
+        //     {
+        //       path: '/',
+        //       component: layout,
+        //       redirect: `/truthValueDataset/dataSetList/ORIGIN`,
+        //       hidden:true,
+        //       name:'Dashboard'
+        //     }
+        //   )
+        // }
         // 登录space项目，直接跳转详情页
         else if (window.server.category === 'workspace') {
           accessRoutes.push(
@@ -734,11 +734,15 @@ const actions = {
           )
         }
         else{
+          let redirectPath = accessRoutes[0].children[0].path
+          if (redirectPath.indexOf('/truthValueDataset/dataSetList') > -1) {
+            redirectPath = `/truthValueDataset/dataSetList/ORIGIN`
+          }
           accessRoutes.push(
             {
               path: '/',
               component: layout,
-              redirect: accessRoutes[0].children[0].path, //@wodelu: 此处跳转默认页面
+              redirect: redirectPath, //@wodelu: 此处跳转默认页面
               hidden:true,
               name:'Dashboard'
             }
