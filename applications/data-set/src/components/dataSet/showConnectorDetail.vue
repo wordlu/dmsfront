@@ -162,8 +162,8 @@ export default {
                 params:res.data[i].params,
                 connectors:this.filterConnectors(res.data[i].category)
               })
-              this.ruleForm.connector = this.connectorconfigs[0].connectors[0].id
-              this.ruleForm.prefix = this.connectorconfigs[0].connectors[0].params.path
+              this.ruleForm.connector = this.connectorconfigs[0].connectors[0] ? this.connectorconfigs[0].connectors[0].id : ''
+              this.ruleForm.prefix = this.connectorconfigs[0].connectors[0] ? this.connectorconfigs[0].connectors[0].params.path : ''
             }else{
               let hasItem = false
               for(let j=0;j<this.connectorconfigs.length;j++){
