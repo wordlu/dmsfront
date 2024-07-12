@@ -1,5 +1,5 @@
 window.server = {
-  category: 'workspace',
+  category: 'project',
   client_name: 'yz-gt',
   keycloakInfoIp: 'http://keycloak.10.86.14.200.nip.io',
   ssoPrefix: 'sso.10.86.14.200.nip.io',

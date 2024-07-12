@@ -32,65 +32,81 @@ const state = {
   communication:'',
   microApp:[],
   registerMicroApps:[ //修改子框架
+    // {
+    //   name: "dm",
+    //   entry: "http://localhost:9527/DataCollection_FrontEnd/",
+    //   container: "#Appmicro",
+    //   activeRule: "/DataCollection_FrontEnd",
+    //   props:{}
+    // },
+    // {
+    //   name: "ps",
+    //   entry: "http://localhost:9533",
+    //   container: "#Appmicro",
+    //   activeRule: [],
+    //   props:{}
+    // },
+    // {
+    //   name: "sm",
+    //   entry: "/Scene_FrontEnd/",
+    //   container: "#Appmicro",
+    //   activeRule: [],
+    //   props:{}
+    // },
+    // {
+    //   name: "kpi",
+    //   entry: "http://localhost:9566/Kpi_FrontEnd/",
+    //   container: "#Appmicro",
+    //   activeRule: ["/kpi"],
+    //   props:{}
+    // },
+    // {
+    //   name: "pt",
+    //   entry: "/Perception_training_management/",
+    //   container: "#Appmicro",
+    //   activeRule: ["/pt"],
+    //   props:{}
+    // },
+    // {
+    //   name: "pm_cexun",
+    //   entry: "/cexun_pipeline_front_end/",
+    //   container: "#Appmicro",
+    //   activeRule: [],
+    //   props:{}
+    // },
+    // {
+    //   name: "pm_common",
+    //   entry: "/common_pipeline_frontend/",
+    //   container: "#Appmicro",
+    //   type:'pipeline',
+    //   defaultRule:'/sm/pipelineManage',
+    //   activeRule: [],
+    //   props:{}
+    // },
+    // {
+    //   name: "version",
+    //   entry: "/Version_FrontEnd/",
+    //   container: "#Appmicro",
+    //   activeRule: ["/project/versionManage"],
+    //   props:{}
+    // },
+    // {
+    //   // 算法感知评测
+    //   name: "scriptPerceptualEvaluation",
+    //   entry: "http://localhost:8087/apps/scriptPerceptualEvaluation",
+    //   container: "#Appmicro",
+    //   activeRule: [],
+    //   props:{}
+    // },
+    // {
+    //   name: "lable",//标注
+    //   entry: "http://localhost:9985/Labeling_Platform/",
+    //   container: "#Appmicro",
+    //   activeRule: [],
+    //   props:{}
+    // },
     {
-      name: "dm",
-      entry: "http://localhost:9527/DataCollection_FrontEnd/",
-      container: "#Appmicro",
-      activeRule: "/DataCollection_FrontEnd",
-      props:{}
-    },
-    {
-      name: "ps",
-      entry: "http://localhost:9533",
-      container: "#Appmicro",
-      activeRule: [],
-      props:{}
-    },
-    {
-      name: "sm",
-      entry: "/Scene_FrontEnd/",
-      container: "#Appmicro",
-      activeRule: [],
-      props:{}
-    },
-    {
-      name: "kpi",
-      entry: "http://localhost:9566/Kpi_FrontEnd/",
-      container: "#Appmicro",
-      activeRule: ["/kpi"],
-      props:{}
-    },
-    {
-      name: "pt",
-      entry: "/Perception_training_management/",
-      container: "#Appmicro",
-      activeRule: ["/pt"],
-      props:{}
-    },
-    {
-      name: "pm_cexun",
-      entry: "/cexun_pipeline_front_end/",
-      container: "#Appmicro",
-      activeRule: [],
-      props:{}
-    },
-    {
-      name: "pm_common",
-      entry: "/common_pipeline_frontend/",
-      container: "#Appmicro",
-      type:'pipeline',
-      defaultRule:'/sm/pipelineManage',
-      activeRule: [],
-      props:{}
-    },
-    {
-      name: "version",
-      entry: "/Version_FrontEnd/",
-      container: "#Appmicro",
-      activeRule: ["/project/versionManage"],
-      props:{}
-    },
-    {
+      // 日报
       name: "dailyReport",
       entry: "http://localhost:9333/DailyReport_FrontEnd/",
       container: "#Appmicro",
@@ -98,13 +114,7 @@ const state = {
       props:{}
     },
     {
-      name: "lable",//标注
-      entry: "http://localhost:9985/Labeling_Platform/",
-      container: "#Appmicro",
-      activeRule: [],
-      props:{}
-    },
-    {
+      // 项目
       name: "project",
       entry: "http://localhost:9081/apps/project",
       container: "#Appmicro",
@@ -112,6 +122,7 @@ const state = {
       props:{}
     },
     {
+      // 数据集
       name: "dataSet",
       entry: "http://localhost:9080/apps/dataSet",
       container: "#Appmicro",
@@ -119,20 +130,22 @@ const state = {
       props:{}
     },
     {
+      // 算法
       name: "script",
       entry: "http://localhost:9082/apps/script",
       container: "#Appmicro",
       activeRule: [],
       props:{}
     },
+    // {
+    //   name: "dataShow",
+    //   entry: "http://localhost:8083/apps/dataShow",
+    //   container: "#Appmicro",
+    //   activeRule: [],
+    //   props:{}
+    // },
     {
-      name: "dataShow",
-      entry: "http://localhost:8083/apps/dataShow",
-      container: "#Appmicro",
-      activeRule: [],
-      props:{}
-    },
-    {
+      // 场景库
       name: "sceneLibrary",
       entry: "http://localhost:8085/apps/sceneLibrary",
       container: "#Appmicro",
@@ -140,6 +153,7 @@ const state = {
       props:{}
     },
     {
+      // KPI
       name: "kpiManage",
       entry: "http://localhost:8084/apps/kpiManage/",
       container: "#Appmicro",
@@ -147,6 +161,7 @@ const state = {
       props:{}
     },
     {
+      // 真值库
       name: "preprocessed",
       entry: "http://localhost:9085/apps/preprocessed/",
       container: "#Appmicro",
@@ -154,21 +169,17 @@ const state = {
       props:{}
     },
     {
+      // 连接器
       name: "connector",
       entry: "http://localhost:8085/apps/connector",
       container: "#Appmicro",
       activeRule: [],
       props:{}
-    },{
+    },
+    {
+      // 标签库
       name: "tagLibrary",
       entry: "http://localhost:8086/apps/tagLibrary",
-      container: "#Appmicro",
-      activeRule: [],
-      props:{}
-    },{
-      // 算法感知评测
-      name: "scriptPerceptualEvaluation",
-      entry: "http://localhost:8087/apps/scriptPerceptualEvaluation",
       container: "#Appmicro",
       activeRule: [],
       props:{}
@@ -288,7 +299,7 @@ const mutations = {
 }
 
 const actions = {
-  // 用户登录
+  // localhost用户登录
   login({ commit }, params) {
     let { account , password , department , systemId } = params
     return new Promise((resolve, reject) => {
@@ -300,7 +311,6 @@ const actions = {
         username: account,
         password: password
       }).then(response => {
-        console.log(response,'denglu1');
         const data = response
         const options = {
           domain: window.server.domain,
@@ -339,6 +349,7 @@ const actions = {
       })
     })
   },
+  // 线上登录
   ssrlogin({ commit }, params) {
     let { code , redirect_uri , systemId } = params
     return new Promise((resolve, reject) => {
