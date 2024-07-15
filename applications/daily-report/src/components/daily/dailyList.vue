@@ -619,7 +619,7 @@ export default {
               batch:searchInfo[key]
             }
           }else if(key == 'projects'){
-            options['flow.datawrap.data.projects'] = {
+            options['datawrap.data.projectkey'] = {
               batch:searchInfo[key]
             }
           }else if(key == 'account'){
