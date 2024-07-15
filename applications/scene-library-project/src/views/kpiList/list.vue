@@ -1,0 +1,184 @@
+<template>
+  <div id="scriptList">
+    <!-- 列表-->
+    <div class="table_list">
+      <scriptTable ref="scriptTable" :iconsall="iconsall"  :search="search" @contactDialog="addScript"/>
+    </div>
+  </div>
+</template>
+
+<script>
+import tagsVue from '@/components/tags/tags.vue'
+import filterTagsVue from '@/components/tags/filterTags.vue'
+import scriptTable from '@/components/kpiList/table.vue'
+import { contactMessageBox } from "@/utils/messageBox"
+
+export default {
+  components:{
+    tagsVue , filterTagsVue , scriptTable
+  },
+  mounted() {
+  },
+  data(){
+    return{
+      iconsall:[],
+      showFilterContent:false,
+      oneClearTag:{},
+      search: {}
+    }
+  },
+  methods:{
+    setAllTags(tags){
+      this.iconsall = tags
+    },
+    setShowFilterContent(bool){
+      this.showFilterContent = bool
+    },
+    clearTag(item){
+      this.oneClearTag = {}
+      this.oneClearTag = item
+    },
+    reFilter(){
+      this.search.icons = []
+    },
+    addScript(){
+
+      const h = this.$createElement;
+      contactMessageBox(h, (err) => console.log(err))
+    },
+  }
+}
+</script>
+
+<style lang="scss">
+.el-message-box{
+  width: 480px;
+  // height: 192px;
+  font-size: 14px;
+  box-shadow: 0px 0px 1px rgba(0, 0, 0, 0.04), 0px 4px 8px rgba(0, 0, 0, 0.08);
+  border-radius: 12px!important;
+  .el-message-box__title{
+    font-family: 'Noto Sans SC';
+    font-style: normal;
+    font-weight: 600;
+    font-size: 18px;
+    line-height: 28px;
+    color: #313235;
+  }
+  .el-message-box__btns{
+    padding-top: 16px;
+    .el-button--primary{
+      background-color: #FF7900!important;
+      border-color: #FF7900!important;
+      color: #ffffff!important;
+    }
+    .el-button{
+      background: #F3F4F7;
+      color: #2D2F39;
+    }
+    .el-button:hover{
+      color: #2D2F39;
+      border-color: #DCDFE6;
+    }
+    .el-button--primary:hover{
+      color: #ffffff;
+    }
+  }
+}
+#scriptList{
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  padding: 0 24px;
+  // 头部
+  .header{
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    .btn-add{
+      .el-button--primary{
+        background: #FF7900;
+        border-color: #FF7900;
+        border-radius: 8px;
+      }
+    }
+    .title{
+      display: flex;
+      align-items: center;
+      .Grey-Background-box{
+        width: 40px;
+        height: 40px;
+        background: #F3F4F7;
+        border-radius: 8px;
+      }
+      span{
+        /* Header/text-3xl/I-EL-Medium */
+        font-family: 'Poppins';
+        font-style: normal;
+        font-weight: 600;
+        font-size: 28px;
+        line-height: 40px;
+        /* identical to box height, or 143% */
+        /* 01 Netural/N700 */
+        color: #2D2F39;
+        margin-left: 12px;
+      }
+    }
+  }
+  // 搜索
+  .search{
+    width: 100%;
+    padding: 12px;
+    // margin-top: 40px;
+    background: #F9F9FB;
+    border-radius: 12px;
+    display: flex;
+    .search-input, .el-select {
+      width: 332px;
+      padding-right: 12px;
+      position: relative;
+      .vertical{
+        width: 2px;
+        height: 28px;
+        background: #E1E3EB;
+        border-radius: 99px;
+        position: absolute;
+        top: 50%;
+        margin-top: -14px;
+        right: -1px;
+      }
+    }
+  }
+  .tags{
+    margin-left: 8px;
+  }
+  .table_list{
+    // height: calc(100% - 144px);
+    height: calc(100% - 80px);
+
+    .el-table::before {
+      background-color: transparent;
+    }
+  }
+}
+.el-message-box__btns{
+    padding-top: 16px;
+    .el-button--primary{
+      background-color: #FF7900!important;
+      border-color: #FF7900!important;
+      color: #ffffff!important;
+    }
+    .el-button{
+      background: #F3F4F7;
+      color: #2D2F39;
+    }
+    .el-button:hover{
+      color: #2D2F39;
+      border-color: #DCDFE6;
+    }
+    .el-button--primary:hover{
+      color: #ffffff;
+    }
+  }
+</style>

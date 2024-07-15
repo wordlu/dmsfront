@@ -107,36 +107,8 @@ export default {
     this.account = Cookies.get("account")
   },
   methods: {
-    clickMenu (url) {
-      window.history.pushState(null, "", url);
-    },
-    checkRoutePath (activeUrl, moduleName) {
-      const conditions = [
-        // { url: ["homepage"], module: "首页" },
-        {
-          url: ["personnel", "vehicles", "operation", "map"],
-          module: "资源管理",
-        },
-        { url: ["monitoring"], module: "运营监控" },
-        { url: ["histories"], module: "数据服务" },
-        { url: ["warning"], module: "风险预警" },
-      ];
-      const urltype = activeUrl.split("/")[1];
-      const condition = conditions.find(
-        (it) => moduleName === it.module && it.url.includes(urltype)
-      );
-      return !!condition;
-    },
     clickAccount () {
       this.showDropdown = !this.showDropdown;
-    },
-    clickLangs () {
-      this.showLangsDropdown = !this.showLangsDropdown;
-    },
-    Language (val) {
-      this.$i18n.locale = val;
-      Cookies.set("language", val);
-      actions.setGlobalState({ lang: val });
     },
     logout () {
       location.href = this.$keycloak.logout;

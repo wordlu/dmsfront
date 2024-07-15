@@ -13,6 +13,7 @@ import Layout1 from '@/layout'
 import Layout2 from '@/layouts/layout2'
 import Layout3 from '@/layouts/layout3'
 import Layout5 from '@/layouts/layout5'
+import Layout6 from '@/layouts/layout6'
 import i18n from '@/lang'
 import Vue from 'vue'
 import { error } from 'jquery';
@@ -147,7 +148,7 @@ const state = {
     {
       // 场景库
       name: "sceneLibrary",
-      entry: "http://localhost:8085/apps/sceneLibrary",
+      entry: "http://localhost:8084/apps/sceneLibrary",
       container: "#Appmicro",
       activeRule: [],
       props:{}
@@ -240,6 +241,38 @@ const state = {
       activeRule: [],
       props:{}
     },
+    {
+      // 场景库产品
+      name: "sceneLibraryProject",
+      entry: "http://localhost:8101/apps/sceneLibraryProject",
+      container: "#Appmicro",
+      activeRule: [],
+      props:{}
+    },
+    {
+      // 场景库产品-存储管理
+      name: "datastore",
+      entry: "http://localhost:8094/apps/datastore",
+      container: "#Appmicro",
+      activeRule: [],
+      props:{}
+    },
+    {
+      // 场景库产品-数据资产
+      name: "dataasset",
+      entry: "http://localhost:8095/apps/dataasset",
+      container: "#Appmicro",
+      activeRule: [],
+      props:{}
+    },
+    {
+      // 场景库产品-数据治理
+      name: "governance",
+      entry: "http://localhost:8083/apps/governance",
+      container: "#Appmicro",
+      activeRule: [],
+      props:{}
+    },
   ],
   localeData_route_zh:{
     route:{}
@@ -252,7 +285,8 @@ const state = {
     layout1:Layout1,
     layout2:Layout2,
     layout3:Layout3,
-    layout5: Layout5
+    layout5: Layout5,
+    layout6: Layout6,
   }
 }
 
@@ -748,6 +782,8 @@ const actions = {
           let redirectPath = accessRoutes[0].children[0].path
           if (redirectPath.indexOf('/truthValueDataset/dataSetList') > -1) {
             redirectPath = `/truthValueDataset/dataSetList/ORIGIN`
+          } else if (redirectPath.indexOf('/sceneLibraryProject/overview') > -1) {
+            redirectPath = `/sceneLibraryProject/overview`
           }
           accessRoutes.push(
             {
