@@ -548,33 +548,6 @@ export default {
           type:'primary'
         }
       }
-      // if(reviewstatus.filter((item)=>{
-      //   return item == -1
-      // }).length > 0){
-      //   return {
-      //     status:"审核不通过",
-      //     type:'danger'
-      //   }
-      // }else if(reviewstatus.filter((item)=>{
-      //   return item == 0
-      // }).length == reviewstatus.length){
-      //   return {
-      //     status:"未审核",
-      //     type:'info'
-      //   }
-      // }else if(reviewstatus.filter((item)=>{
-      //   return item == 1
-      // }).length == reviewstatus.length){
-      //   return {
-      //     status:"审核通过",
-      //     type:'success'
-      //   }
-      // }else{
-      //   return {
-      //     status:"审核中",
-      //     type:'primary'
-      //   }
-      // }
     },
     getParentData(rowdata) {
       return this.tableTreeData.filter(it => it.id === rowdata.parentId || it.id === rowdata.id)[0]
@@ -646,7 +619,7 @@ export default {
               batch:searchInfo[key]
             }
           }else if(key == 'projects'){
-            options['datawrap.data.projects'] = {
+            options['flow.datawrap.data.projects'] = {
               batch:searchInfo[key]
             }
           }else if(key == 'account'){
