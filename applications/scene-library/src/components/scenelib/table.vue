@@ -237,6 +237,7 @@ export default {
       }
 
       func_scenes(params).then(res=>{
+        if (!res.data) return;
         this.total = res.count
         this.findAll_result.data = []
         for(let i=0;i<res.data.length;i++){

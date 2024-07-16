@@ -42,7 +42,6 @@
           v-if="subMenuItem.type === 'elMenuItem'"
           :key="sub_index"
           :index="subMenuItem.index"
-          @click="setPath(subMenuItem)"
         >
           <template slot="title">
             <img
@@ -54,7 +53,7 @@
               slot="title"
               class="submenuTitle"
               :title="subMenuItem.title"
-            >{{ $t(`common["${subMenuItem.title}"]`) }}</span>
+            >{{ subMenuItem.title }}</span>
           </template>
         </el-menu-item>
       </template>
@@ -103,36 +102,35 @@ export default {
       this.isCollapse = !this.isCollapse;
     },
     setPath (item) {
-      // console.log(this.defaultActive,'this.defaultActive')
     },
     async getAllMenu () {
       // @wodelu: TODO-菜单权限
       if (window.location.pathname.indexOf("project") > -1 || window.location.pathname.indexOf("governance") > -1 || window.location.pathname.indexOf("dataasset") > -1 || window.location.pathname.indexOf("datastore") > -1 || window.location.pathname.indexOf("sceneLibraryProject") > -1) {
         this.subMenu = [{
-          index: '1',
+          index: '/sceneLibraryProject/overview',
           title: '概览',
-          type: 'elSubmenu',
+          type: 'elMenuItem',
           policy: "menusceneLibraryProject",
-          menuItem: [
-            {
-              index: '/sceneLibraryProject/overview',
-              title: '概览',
-              policy: "pagedsceneLibraryProjectoverview",
-            }
-          ]
+          // menuItem: [
+          //   {
+          //     index: '/sceneLibraryProject/overview',
+          //     title: '概览',
+          //     policy: "pagedsceneLibraryProjectoverview",
+          //   }
+          // ]
         },
         {
-          index: '2',
+          index: '/datastore/storage',
           title: '存储管理',
-          type: 'elSubmenu',
+          type: 'elMenuItem',
           policy: "menusceneLibraryProjectdatastore",
-          menuItem: [
-            {
-              index: '/datastore/storage',
-              title: '存储管理',
-              policy: "pagesceneLibraryProjectdatastore",
-            }
-          ]
+          // menuItem: [
+          //   {
+          //     index: '/datastore/storage',
+          //     title: '存储管理',
+          //     policy: "pagesceneLibraryProjectdatastore",
+          //   }
+          // ]
         },
         {
           index: '3',
@@ -159,7 +157,7 @@ export default {
           policy: "menuoperation",
           menuItem: [
             {
-              index: '/project/sceneLibList/scene-template',
+              index: '/project/sceneLibList/:id',
               title: '场景',
               policy: "pageoperationlines",
             },
