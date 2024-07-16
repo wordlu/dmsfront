@@ -754,18 +754,6 @@ const actions = {
             }
           )
         }
-        // 登录真值系统
-        // else if (window.server.client_name === 'yz-gt') {
-        //   accessRoutes.push(
-        //     {
-        //       path: '/',
-        //       component: layout,
-        //       redirect: `/truthValueDataset/dataSetList/ORIGIN`,
-        //       hidden:true,
-        //       name:'Dashboard'
-        //     }
-        //   )
-        // }
         // 登录space项目，直接跳转详情页
         else if (window.server.category === 'workspace') {
           accessRoutes.push(
@@ -782,7 +770,7 @@ const actions = {
           let redirectPath = accessRoutes[0].children[0].path
           if (redirectPath.indexOf('/truthValueDataset/dataSetList') > -1) {
             redirectPath = `/truthValueDataset/dataSetList/ORIGIN`
-          } else if (redirectPath.indexOf('/sceneLibraryProject/overview') > -1) {
+          } else if (accessRoutes.find(it => it.path === '/sceneLibraryProject')) {
             redirectPath = `/sceneLibraryProject/overview`
           }
           accessRoutes.push(
