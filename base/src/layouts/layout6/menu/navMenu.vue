@@ -106,11 +106,12 @@ export default {
     setPath (item) {
     },
     async getAllMenu () {
-      this.ingress = await func_gts_ingress()
-      this.ingress = "http://scene-template.dms.10.86.14.200.nip.io"
+      const data = await func_gts_ingress()
+      this.ingress = data.data[0] ? data.data[0]['attributes']['ingress'] : ''
       if (this.ingress) {
         this.ingressValue = this.ingress.split('://')[1].split('.')[0]
       }
+
       // @wodelu: TODO-菜单权限
       if (window.location.pathname.indexOf("project") > -1 || window.location.pathname.indexOf("governance") > -1 || window.location.pathname.indexOf("dataasset") > -1 || window.location.pathname.indexOf("datastore") > -1 || window.location.pathname.indexOf("sceneLibraryProject") > -1) {
         this.subMenu = [{
@@ -136,8 +137,13 @@ export default {
               title: '数据治理',
               policy: "pagesceneLibraryProjectGovernancetasks",
             },
+            // {
+            //   index: '/dataasset/search',
+            //   title: '数据资产',
+            //   policy: "pagesceneLibraryProjectDataassetsearch",
+            // }
             {
-              index: '/dataasset/search',
+              index: `/project/dataSetList/${this.ingressValue}?reqip=${this.ingress}`,
               title: '数据资产',
               policy: "pagesceneLibraryProjectDataassetsearch",
             }

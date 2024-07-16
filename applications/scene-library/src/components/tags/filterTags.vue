@@ -74,8 +74,9 @@ export default {
   },
   methods:{
     getIcons(){
-      // project:this.$route.params.id, 
-      this.$api['findAll']('tags',{category: '行为交互,环境,道路,车辆,trip,项目,批次,自定义场景'}).then(res=>{
+      const urlParams = new URLSearchParams(window.location.search);
+      const reqip= urlParams.get('reqip');
+      this.$api['findAll']('tags',{category: '行为交互,环境,道路,车辆,trip,项目,批次,自定义场景'},reqip).then(res=>{
         this.icons_all = res.data
         this.$emit('setAllTags',this.icons_all)
         this.setIconsAllStatus()

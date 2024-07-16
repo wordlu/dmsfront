@@ -158,7 +158,9 @@ export default {
       return tagsArr;
     },
     getList(){
-      this.$api['findAll']('datasets',this.params).then(res=>{
+      const urlParams = new URLSearchParams(window.location.search);
+      const reqip= urlParams.get('reqip');
+      this.$api['findAll']('datasets',this.params, reqip).then(res=>{
         this.total = res.count
         this.tableData = res.data
       })

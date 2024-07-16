@@ -4,7 +4,7 @@ import layout from '../layout'
 import overviewVue from '@/views/overview.vue'
 // import dataSetList from '../views/dataSet/list'
 // import stepList from '../views/script/list'
-import kpiList from '@/views/kpiList/list'
+import stepList from '@/views/kpiList/list'
 Vue.use(VueRouter)
 
 const routes = [
@@ -20,7 +20,7 @@ const routes = [
       {
         path: 'tasklists',
         name: 'tasklists',
-        component: kpiList
+        component: stepList
       },
     ]
   }

@@ -29,9 +29,12 @@ class api extends ResultModel{
     })
 	}
   //查询列表
-  async findAll(module,params){
+  async findAll(module,params,ip){
     return new Promise(async (resolve,rejecet)=>{
       module = setQuery(module,params)
+      if(ip && this.alias == 'dms') {
+        module = ip +'/api/ca_dms/models/'+ module
+      }
       await store.dispatch(`${this.alias}/get`,module)
       .then(res=>{
         let result = this.setFindAllResult(res);

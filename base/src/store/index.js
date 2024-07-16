@@ -26,7 +26,6 @@ const config = {
 for(let i=0;i<apis.requests.length;i++){
   modules[apis.requests[i].alias] = jsonapiModule(apis.requests[i].request,config) 
 }
-
 const store = new Vuex.Store({
   modules,
   getters

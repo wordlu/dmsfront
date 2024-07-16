@@ -119,12 +119,14 @@ const router = useRouter()
 
 const handleCommand = (command) => {
   if(command.label == '场景详情'){
-    // window.history.pushState(null,'',`/project/sceneLibInfo/${command.id}`)
+    const urlParams = new URLSearchParams(window.location.search);
+    const reqip= urlParams.get('reqip');
     router.push({path:`/project/sceneLibInfo/${command.id}`,query:{
       dataset:command.dataset,
       app_name:'scene',
       endtime:command.endtime,
-      starttime:command.starttime
+      starttime:command.starttime,
+      reqip
     }})
   }else if(command.label == '数据可视化'){
     router.push({name:'visualization',params:{

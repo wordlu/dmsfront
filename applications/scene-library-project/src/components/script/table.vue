@@ -7,7 +7,7 @@
     <div class="head">
       <div class="title">
         <i class="el-icon-s-order"></i>
-        <span>{{ $route.params.id == 'OBU' ? "车端" : "场端" }}({{ total }})</span>
+        <span>场景库({{ total }})({{ total }})</span>
       </div>
       <div class="btn-area">
         <el-button size="mini" icon="el-icon-caret-right" class="create-task" @click="createTask">创建任务</el-button>

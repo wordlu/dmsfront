@@ -7,7 +7,7 @@
     <div class="head">
       <div class="title">
         <i class="el-icon-s-order"></i>
-        <span>{{ $route.params.id == 'OBU' ? "车端" : "场端" }}({{ total }})</span>
+        <span>场景库({{ total }})</span>
       </div>
       <div class="btn-area">
         <el-button size="mini" icon="el-icon-caret-right" class="create-task" @click="createTask">创建任务</el-button>
@@ -37,101 +37,58 @@
         @setShowFilterContent="setShowFilterContent" />
       <tagsVue style="height: 32px;margin-top: 4px;" :icons="searchForm.icons" @clearTag="clearTag" :hasClear="true"/>
     </div>
-    <el-table 
-      ref="multipleTable"
-      :key="subStep"
-      :data="tableData"
-      stripe
+    <el-table ref="multipleTable" :key="subStep" :data="tableData" stripe
       style="width: 100%;height: calc(100vh - 340px);overflow: auto;">
-      <el-table-column
-        prop="id"
-        label="ID"
-        show-overflow-tooltip
-        width="240px">
+      <el-table-column prop="id" label="ID" show-overflow-tooltip width="240px">
         <template slot-scope="scope">
-        {{scope.row.id}}
+          {{ scope.row.id }}
         </template>
       </el-table-column>
-      <el-table-column
-        prop="status"
-        align="left"
-        label="状态"
-        width="120px">
+      <el-table-column prop="status" align="left" label="状态" width="120px">
         <template slot-scope="scope">
-          <div class="status-tag" :class="'status-tag-'+getStatusTag(scope.row.status)">
-            {{getStatusName(scope.row.status)}}
+          <div class="status-tag" :class="'status-tag-' + getStatusTag(scope.row.status)">
+            {{ getStatusName(scope.row.status) }}
           </div>
         </template>
       </el-table-column>
-      <el-table-column label="待测数据集" width="150px" show-overflow-tooltip>
+      <el-table-column label="原始数据集" width="200px" show-overflow-tooltip>
         <template slot-scope="scope">
-          {{scope.row.dut_dataset}}
+          {{ scope.row.dut_dataset }}
         </template>
       </el-table-column>
-      <el-table-column label="真值数据集" width="150px" show-overflow-tooltip>
+      <!-- dut_dataset_tags -->
+      <el-table-column label="原始tag" align="center" width="100px">
         <template slot-scope="scope">
-          {{scope.row.gt_dataset}}
+          <tags v-if="iconsall.length > 0" :icons="filterTags(scope.row.dut_dataset_tags)" :hasClear="false" />
         </template>
       </el-table-column>
-      <el-table-column 
-        label="任务起始时间" width="250" align="center">
+      <!-- 任务起始时间 -->
+      <el-table-column label="任务起始时间" width="250" align="center">
         <template slot-scope="scope">
           <div style="display:flex; flex-direction:column; align-items: center;">
             <div>{{ formatter(scope.row.startdate, "yyyy-MM-dd hh:mm:ss") }}</div>
             <div> - </div>
-            <div>{{ formatter(scope.row.enddate,"yyyy-MM-dd hh:mm:ss") }}</div>
+            <div>{{ formatter(scope.row.enddate, "yyyy-MM-dd hh:mm:ss") }}</div>
           </div>
         </template>
       </el-table-column>
-      <el-table-column
-        width="300"
-        prop="overview"
-        align="center"
-        label="overview">
-        <template v-slot:header='scope'>
-          <span>
-            overview
-            <el-tooltip
-              :aa="scope"
-              class="item"
-              effect="dark"
-              placement="top-start"
-            >
-            <i class="el-icon-question"> </i>
-          
-            <div style="width: 160px" slot="content">
-              大于60%为优, 50%-60%为中, 小于50%为低
-            </div>
-            </el-tooltip>
-          </span>
-        </template>
+      <el-table-column label="真值数据集" width="200px" show-overflow-tooltip>
         <template slot-scope="scope">
-          <div v-if="scope.row.status === 'success'">
-            <div :style="{color: getoverviewstatus(scope.row.over_view, 'mAP')}">
-              mAP: {{getoverview(scope.row.over_view, "mAP")}}
-            </div>
-            <div :style="{color: getoverviewstatus(scope.row.over_view, 'mAP')}">
-              Nds: {{getoverview(scope.row.over_view, "Nds")}}
-            </div>
-          </div>
-          <div v-else>
-            --
-          </div>
+          {{ scope.row.gt_dataset }}
         </template>
       </el-table-column>
-      <el-table-column
-        prop="description"
-        show-overflow-tooltip
-        align="left"
-        label="描述">
+      <!-- gt_dataset_tags -->
+      <el-table-column label="真值tag" align="center" width="100px">
         <template slot-scope="scope">
-        {{scope.row.description}}
+          <tags v-if="iconsall.length > 0" :icons="filterTags(scope.row.gt_dataset_tags)" :hasClear="false" />
         </template>
       </el-table-column>
-      <el-table-column
-        prop="name"
-        label="操作"
-        width="50">
+      <el-table-column prop="description" show-overflow-tooltip align="center" label="描述">
+        <template slot-scope="scope">
+          {{ scope.row.description }}
+        </template>
+      </el-table-column>
+      <el-table-column prop="name" label="操作" width="50">
         <template slot-scope="scope">
           <el-dropdown @command="(val) => handleCommand(val, scope.row)">
             <span class="el-dropdown-link">
@@ -139,8 +96,6 @@
             </span>
             <el-dropdown-menu slot="dropdown">
               <el-dropdown-item command="数据详情" icon="el-icon-more">数据详情</el-dropdown-item>
-              <el-dropdown-item v-show="scope.row.status === 'success'" command="成果" icon="el-icon-more">成果</el-dropdown-item>
-              <el-dropdown-item v-show="scope.row.status === 'success'" command="创建报告" icon="el-icon-more">创建报告</el-dropdown-item>
             </el-dropdown-menu>
           </el-dropdown>
         </template>
@@ -491,28 +446,11 @@ export default {
       })
     },
     getIp() {
-      let ip = ''
-      const cat = this.$route.params.id
-      if (cat === "OBU") {
-        ip = this.ingress.find(it => it.description === '车端评测').ingress
-      } else if (cat === "RSU") {
-        ip = this.ingress.find(it => it.description === '场端评测').ingress
-      } else {
-        ip = this.ingress.find(it => it.description === '场真车dut').ingress
-      }
+      let ip = this.ingress[0].ingress
       return ip
     },
     getFlowId() {
-      let flowid = ''
-      const cat = this.$route.params.id
-      if (cat === "OBU") {
-        flowid = this.ingress.find(it => it.description === '车端评测').flow_id
-      } else if (cat === "RSU") {
-        flowid = this.ingress.find(it => it.description === '场端评测').flow_id
-      } else {
-        flowid = this.ingress.find(it => it.description === '场真车dut').flow_id
-      }
-      return flowid
+      let flowid = this.ingress[0].flowid
     },
     getTagId(type) {
       let id = ''
