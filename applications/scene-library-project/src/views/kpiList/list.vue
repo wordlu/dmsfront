@@ -2,7 +2,7 @@
   <div id="scriptList">
     <!-- 列表-->
     <div class="table_list">
-      <!-- <scriptTable ref="scriptTable" :iconsall="iconsall"  :search="search" @contactDialog="addScript"/> -->
+      <scriptTable ref="scriptTable" :iconsall="iconsall"  :search="search" @contactDialog="addScript"/>
     </div>
   </div>
 </template>
@@ -10,22 +10,21 @@
 <script>
 // import tagsVue from '@/components/tags/tags.vue'
 // import filterTagsVue from '@/components/tags/filterTags.vue'
-// import scriptTable from '@/components/kpiList/table.vue'
-// import { contactMessageBox } from "@/utils/messageBox"
+import scriptTable from '@/components/kpiList/table.vue'
+import { contactMessageBox } from "@/utils/messageBox"
 
 export default {
   components:{
+    scriptTable
   },
   created() {
-    console.log("跳转")
-    this.$router.replace(`/project/sceneLibList/scene-template`)
   },
   data(){
     return{
-      // iconsall:[],
-      // showFilterContent:false,
-      // oneClearTag:{},
-      // search: {}
+      iconsall:[],
+      showFilterContent:false,
+      oneClearTag:{},
+      search: {}
     }
   },
   methods:{

@@ -67,12 +67,13 @@ import { mapGetters } from "vuex";
 import { generateTitle } from "@/utils/i18n";
 import Cookies from "js-cookie";
 import axios from 'axios';
+import { func_gts_ingress } from "@/api/ingress"
 
 export default {
   props: {
     activeRouter: {
       type: String,
-    },
+    }
   },
   data () {
     return {
@@ -80,6 +81,7 @@ export default {
       // defaultActive:'',
       subMenu: [],
       opends: ["1"],
+      ingressValue: ""
     };
   },
   computed: {
@@ -104,6 +106,11 @@ export default {
     setPath (item) {
     },
     async getAllMenu () {
+      this.ingress = await func_gts_ingress()
+      this.ingress = "http://scene-template.dms.10.86.14.200.nip.io"
+      if (this.ingress) {
+        this.ingressValue = this.ingress.split('://')[1].split('.')[0]
+      }
       // @wodelu: TODO-菜单权限
       if (window.location.pathname.indexOf("project") > -1 || window.location.pathname.indexOf("governance") > -1 || window.location.pathname.indexOf("dataasset") > -1 || window.location.pathname.indexOf("datastore") > -1 || window.location.pathname.indexOf("sceneLibraryProject") > -1) {
         this.subMenu = [{
@@ -111,26 +118,12 @@ export default {
           title: '概览',
           type: 'elMenuItem',
           policy: "menusceneLibraryProject",
-          // menuItem: [
-          //   {
-          //     index: '/sceneLibraryProject/overview',
-          //     title: '概览',
-          //     policy: "pagedsceneLibraryProjectoverview",
-          //   }
-          // ]
         },
         {
           index: '/datastore/storage',
           title: '存储管理',
           type: 'elMenuItem',
           policy: "menusceneLibraryProjectdatastore",
-          // menuItem: [
-          //   {
-          //     index: '/datastore/storage',
-          //     title: '存储管理',
-          //     policy: "pagesceneLibraryProjectdatastore",
-          //   }
-          // ]
         },
         {
           index: '3',
@@ -157,7 +150,7 @@ export default {
           policy: "menuoperation",
           menuItem: [
             {
-              index: '/project/sceneLibList/:id',
+              index: `/project/sceneLibList/${this.ingressValue}?reqip=${this.ingress}`,
               title: '场景',
               policy: "pageoperationlines",
             },

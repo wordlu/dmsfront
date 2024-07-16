@@ -84,7 +84,8 @@ export default {
       direction: "ltr",
       showNavMenu: true,
       pathnameArr: ["dmsshell"],
-      window: window
+      window: window,
+      ingress: ""
     };
   },
   watch: {
