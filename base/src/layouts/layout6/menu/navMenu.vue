@@ -138,7 +138,7 @@ export default {
             },
             {
               index: '/dataasset/search',
-              title: '数据搜索',
+              title: '数据资产',
               policy: "pagesceneLibraryProjectDataassetsearch",
             }
           ]
