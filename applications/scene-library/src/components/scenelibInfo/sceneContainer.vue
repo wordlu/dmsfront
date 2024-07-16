@@ -20,13 +20,17 @@
       <source 
         :src="get_od_video()">
     </video> -->
-
-    <iframe :src="iframeUrl" frameborder="0" style="width: 100%;height: 100%;"></iframe>
-
+    <div class="iframe-area">
+      <iframe :src="iframeUrl" frameborder="0" style="width: 100%;height: 100%"></iframe>
+    </div>
+    <div class="timeline">
+      <d3MosaicChart :sceneInfo="sceneInfo"/>
+    </div>
   </div>
 </template>
 
 <script setup>
+import d3MosaicChart from "@/components/d3MosaicChart/timeline.vue"
 import { useRoute } from 'vue-router'
 // import pointCloud from '@/views/scene/visualization.vue'
 const { query, params } = useRoute()
@@ -38,7 +42,7 @@ const props = defineProps({
   }
 })
 
-const iframeUrl = `/bevfront/visualization?dataset=${query.dataset}&app_name=${query.app_name}&endtime=${query.endtime}&starttime=${query.starttime}&client_name=${window.server.client_name}`
+const iframeUrl = `http://localhost:5173/bevfront/visualization?dataset=${query.dataset}&app_name=${query.app_name}&endtime=${query.endtime}&starttime=${query.starttime}&client_name=${window.server.client_name}`
 
 const getTitle = (item) => {
   return item.title ? item.title : item.type
@@ -66,14 +70,25 @@ const get_camera_video = () => {
 #sceneContainer{
   width: 100%;
   height: calc(100% - 24px);
-  background: #000000;
   padding: 15px;
   display: flex;
+  flex-direction: column;
+  justify-content: center;
   align-items: center;
   border-radius: 15px;
   position: relative;
   overflow: hidden;
   box-sizing: border-box;
+  background: #000000;
+  .iframe-area {
+    width: 100%;
+    height: calc(100% - 224px);
+  }
+
+  .timeline {
+    flex: 1;
+    height: 200px;
+  }
 
   .camera-area {
     height: auto;

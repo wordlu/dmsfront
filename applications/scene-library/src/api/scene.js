@@ -3,7 +3,7 @@ import request from '@/utils/request'
 export function func_scenes(data) {
   const urlParams = new URLSearchParams(window.location.search);
   const reqip= urlParams.get('reqip');
-  let url = `${reqip}/api/func_scenes`
+  let url = reqip ? `${reqip}/api/func_scenes` : `/api/func_scenes`
   let matrix = Object.entries(data)
   matrix.forEach((item,index)=>{
     if(index == 0){

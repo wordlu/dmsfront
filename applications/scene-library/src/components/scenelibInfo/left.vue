@@ -177,7 +177,7 @@ const filterTags = (tag) => {
     if(iconsall[j].id == tag){  
       return iconsall[j]
     }else{
-      console.log(iconsall[j].name,tag,'对比');
+      // console.log(iconsall[j].name,tag,'对比');
     }
 
   }

@@ -52,7 +52,7 @@ const y = ref(document.documentElement.clientHeight - 620)
           style="z-index: 9999;border: 1px solid rgba(235, 233, 233, 0.2);"
         >
           <div class="draggable-container" id="draggable-container" style="color: #ffffff;width: 100%;height: 100%;">
-            <img id="activeCamImg" :src="activeCam.value">
+            <img id="activeCamImg" :src="activeCam.value" />
           </div>
         </Vue3DraggableResizable>
 
