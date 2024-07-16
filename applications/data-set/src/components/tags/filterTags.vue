@@ -119,8 +119,9 @@ export default {
       }
     },
     getIcons(){
-      //project:this.$route.params.id, 
-      this.$api['findAll']('tags',{"sort": "-priority", "category": this.categoryStr, "name": this.iconName}).then(res=>{
+      const urlParams = new URLSearchParams(window.location.search);
+      const reqip= urlParams.get('reqip');
+      this.$api['findAll']('tags',{"sort": "-priority", "category": this.categoryStr, "name": this.iconName},reqip).then(res=>{
         this.icons_all = res.data
         this.$emit('setAllTags',this.icons_all)
         this.setIconsAllStatus()
