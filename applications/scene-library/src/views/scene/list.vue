@@ -127,7 +127,6 @@ const querySearch = (queryString, cb) => {
   };
 
   proxy.$api['findAll']('datasets',params).then(res=>{
-    // alert(111)
     console.log(params,'11');
     let data = []
     for(let i=0;i<res.data.length;i++){
