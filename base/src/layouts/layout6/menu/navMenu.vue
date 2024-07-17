@@ -138,10 +138,10 @@ export default {
               policy: "pagesceneLibraryProjectGovernancetasks",
             },
             // {
-            //   index: '/dataasset/search',
-            //   title: '数据资产',
-            //   policy: "pagesceneLibraryProjectDataassetsearch",
-            // }
+            //   index: '/sceneLibraryProject/governancetasks',
+            //   title: '数据治理',
+            //   policy: "pagesceneLibraryProjectGovernancetasks",
+            // },
             {
               index: `/project/dataSetList/${this.ingressValue}?reqip=${this.ingress}`,
               title: '数据资产',
