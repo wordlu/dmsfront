@@ -26,6 +26,7 @@
       </div>
       <!-- 筛选按钮 -->
       <filterTagsVue 
+        :reqip="reqip"
         :reAllTags="reAllTags"
         :showFilterContent="showFilterContent" 
         :oneClearTag="oneClearTag" 
@@ -39,12 +40,13 @@
 
     <!-- 列表 -->
     <div class="table_list">
-      <dataSetTable :reList="reList" :iconsall="iconsall" :search="search" @openEditDataDom="openEditDataDom" @showDetailClick="showDetailClick" />
+      <dataSetTable :reqip="reqip" :reList="reList" :iconsall="iconsall" :search="search" @openEditDataDom="openEditDataDom" @showDetailClick="showDetailClick" />
     </div>
     
-    <addDataVue @closeAddDataDom="closeAddDataDom" :addDataProps="addDataProps" v-if="addDataProps.dialogVisible"/>
-    <editData @closeEditDataDom="closeEditDataDom" :editDataProps="editDataProps" v-if="editDataProps.dialogVisible"/>
+    <addDataVue :reqip="reqip" @closeAddDataDom="closeAddDataDom" :addDataProps="addDataProps" v-if="addDataProps.dialogVisible"/>
+    <editData :reqip="reqip" @closeEditDataDom="closeEditDataDom" :editDataProps="editDataProps" v-if="editDataProps.dialogVisible"/>
     <showConnectorDetail 
+      :reqip="reqip"
       @closeShowDetailDialog="closeShowDetailDialog" 
       :showDetailVisible="showDetailVisible"
       :activeRow="activeRow" 
@@ -84,12 +86,17 @@ export default {
       reList:0,
       reAllTags: 0,
       showDetailVisible: false,
-      activeRow: null
+      activeRow: null,
+      reqip: ''
     }
+  },
+  created(){
+    const urlParams = new URLSearchParams(window.location.search);
+    this.reqip= urlParams.get('reqip');
   },
   mounted(){
     // 数据可视化页面因为设置了domain导致跨域问题，暂时先注释掉这一行
-    document.domain = window.server.domain.substr(1)
+    // document.domain = window.server.domain.substr(1)
   },
   methods:{
     openEditDataDom(row){

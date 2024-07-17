@@ -130,7 +130,8 @@ export default {
     filterTags , tags , addTagsVue , addConnector , fileManager, addTripTags
   },
   props:{
-    addDataProps:Object
+    addDataProps:Object,
+    reqip:String
   },
   data() {
     var validatePrefix = (rule, value, callback) => {
@@ -375,10 +376,10 @@ export default {
       
     },
     getConnectorConfig(){
-      this.$api['findAll']('connectors', {project:this.$route.params.id}).then(res=>{
+      this.$api['findAll']('connectors', {project:this.$route.params.id},this.reqip).then(res=>{
         this.connectors = res.data
         this.connectorconfigs = []
-        this.$api['findAll']('connectorconfigs').then(res=>{
+        this.$api['findAll']('connectorconfigs',{},this.reqip).then(res=>{
           for(let i=0;i<res.data.length;i++){
             if(this.connectorconfigs.length == 0){
               this.connectorconfigs.push({
@@ -468,7 +469,7 @@ export default {
               this.ruleForm.prefix = this.ruleForm.prefix.charAt(0) == "/" ? this.ruleForm.prefix.substring(1) : this.ruleForm.prefix;  // 兼容s3不需要/开头
             }
             this.ruleForm.tags = this.ruleForm.tags.concat(this.ruleForm.tagsTrip)  // 把trip相关标签与环境标签合并
-            this.$api['addItem']('datasets',this.ruleForm).then(res=>{
+            this.$api['addItem']('datasets',this.ruleForm,this.reqip).then(res=>{
               this.$message({
                 message: `${this.ruleForm.name} ${this.$t(`common['创建成功']`)}`,
                 type: 'success'

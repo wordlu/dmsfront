@@ -1,7 +1,9 @@
 import request from '@/utils/request'
 
 export function func_file_tree(data) {
-  let url = '/api/func_file_tree'
+  const urlParams = new URLSearchParams(window.location.search);
+  const reqip= urlParams.get('reqip');
+  let url = reqip ? `${reqip}/api/func_file_tree` : `/api/func_file_tree`
   let matrix = Object.entries(data)
   matrix.forEach((item,index)=>{
     if(index == 0){

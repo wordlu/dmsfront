@@ -2,6 +2,7 @@ import store from '@/store'
 import { errors } from './error'
 import { setQuery } from './lib'
 import ResultModel from './ResultModel'
+import jsonApiStore from '@/jsonapi/lib/store'
 
 class api extends ResultModel{
   constructor(props){
@@ -32,8 +33,9 @@ class api extends ResultModel{
   async findAll(module,params,ip){
     return new Promise(async (resolve,rejecet)=>{
       module = setQuery(module,params)
-      if(ip && this.alias == 'dms') {
-        module = ip +'/api/ca_dms/models/'+ module
+      if(ip) {
+        const prefix = jsonApiStore.prefixs.find(it => it.alias === this.alias)
+        module = `${ip}/api/${prefix.prefix}/${module}`
       }
       await store.dispatch(`${this.alias}/get`,module)
       .then(res=>{

@@ -73,7 +73,8 @@ export default {
     filterTags , tags , addTagsVue , addConnector , fileManager
   },
   props:{
-    editDataProps:Object
+    editDataProps:Object,
+    reqip:String
   },
   data() {
     return {
@@ -211,10 +212,10 @@ export default {
       
     },
     getConnectorConfig(){
-      this.$api['findAll']('connectors').then(res=>{
+      this.$api['findAll']('connectors',{},this.reqip).then(res=>{
         this.connectors = res.data
         this.connectorconfigs = []
-        this.$api['findAll']('connectorconfigs').then(res=>{
+        this.$api['findAll']('connectorconfigs',{},this.reqip).then(res=>{
           for(let i=0;i<res.data.length;i++){
             if(this.connectorconfigs.length == 0){
               this.connectorconfigs.push({

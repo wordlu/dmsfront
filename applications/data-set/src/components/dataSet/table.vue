@@ -74,7 +74,8 @@ export default {
   props:{
     search:Object,
     iconsall:Array,
-    reList:Number
+    reList:Number,
+    reqip:String
   },
   data(){
     return{
@@ -114,7 +115,7 @@ export default {
         sort:'-created',
         "filter[created][min]":'2000-01-01 00:00:00'
       },
-      customflow:false
+      customflow:false,
     }
   },
   watch:{
@@ -158,9 +159,7 @@ export default {
       return tagsArr;
     },
     getList(){
-      const urlParams = new URLSearchParams(window.location.search);
-      const reqip= urlParams.get('reqip');
-      this.$api['findAll']('datasets',this.params, reqip).then(res=>{
+      this.$api['findAll']('datasets', this.params, this.reqip).then(res=>{
         this.total = res.count
         this.tableData = res.data
       })
