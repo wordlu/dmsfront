@@ -191,6 +191,7 @@ export default {
       params: {
         offset:0,
         limit:10,
+        sort: '-startdate'
       },
       showDetailsDialog: false,
       DetailsDialogData: {},
@@ -386,7 +387,7 @@ export default {
             "parameters": {},
             "input_node_datasets": [
                 {
-                    "connector": this.ruleForm.connector,  // 连接器
+                    "connector": currentConnector.params.connector,  // 连接器
                     "path": this.ruleForm.prefix// 数据位置
                 }
             ]
