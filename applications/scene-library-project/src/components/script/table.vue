@@ -7,7 +7,7 @@
     <div class="head">
       <div class="title">
         <i class="el-icon-s-order"></i>
-        <span>场景库({{ total }})({{ total }})</span>
+        <span>治理任务({{ total }})</span>
       </div>
       <div class="btn-area">
         <el-button size="mini" icon="el-icon-caret-right" class="create-task" @click="createTask">创建任务</el-button>
@@ -16,65 +16,42 @@
     <!-- 筛选 -->
     <div class="search">
       <div class="search-input">
-        <el-input placeholder="搜索数据集名称" prefix-icon="el-icon-search" clearable v-model="searchForm.input">
+        <el-input placeholder="搜索ID" prefix-icon="el-icon-search" clearable v-model="searchForm.input">
         </el-input>
-        <div class="vertical"></div>
       </div>
-      <!-- 筛选按钮 -->
-      <filterTagsVue v-if="showTags" categoryStr="真值系统" :showFilterContent="showFilterContent"
-        :oneClearTag="oneClearTag" :ip="filterTagsVueIP" :icons="searchForm.icons" @setAllTags="setAllTags"
-        @reFilter="reFilter" @setShowFilterContent="setShowFilterContent" />
-      <tagsVue style="height: 32px;margin-top: 4px;" :icons="searchForm.icons" @clearTag="clearTag" :hasClear="true" />
     </div>
     <el-table ref="multipleTable" :key="subStep" :data="tableData" stripe
       style="width: 100%;height: calc(100vh - 340px);overflow: auto;">
-      <el-table-column prop="id" label="ID" show-overflow-tooltip width="240px">
+      <el-table-column prop="id" label="ID" show-overflow-tooltip>
         <template slot-scope="scope">
           {{ scope.row.id }}
         </template>
       </el-table-column>
-      <el-table-column prop="status" align="left" label="状态" width="120px">
+      <el-table-column prop="status" align="left" label="状态" >
         <template slot-scope="scope">
           <div class="status-tag" :class="'status-tag-' + getStatusTag(scope.row.status)">
             {{ getStatusName(scope.row.status) }}
           </div>
         </template>
       </el-table-column>
-      <el-table-column label="原始数据集" width="200px" show-overflow-tooltip>
+      <el-table-column label="存储名称" show-overflow-tooltip>
         <template slot-scope="scope">
-          {{ scope.row.dut_dataset }}
+          {{ scope.row.storename }}
         </template>
       </el-table-column>
-      <!-- dut_dataset_tags -->
-      <el-table-column label="原始tag" align="center" width="100px">
+      <el-table-column label="输入路径"  show-overflow-tooltip>
         <template slot-scope="scope">
-          <tags v-if="iconsall.length > 0" :icons="filterTags(scope.row.dut_dataset_tags)" :hasClear="false" />
+          {{ scope.row.inputpath }}
         </template>
       </el-table-column>
       <!-- 任务起始时间 -->
-      <el-table-column label="任务起始时间" width="250" align="center">
+      <el-table-column label="任务起始时间" align="center">
         <template slot-scope="scope">
           <div style="display:flex; flex-direction:column; align-items: center;">
             <div>{{ formatter(scope.row.startdate, "yyyy-MM-dd hh:mm:ss") }}</div>
             <div> - </div>
             <div>{{ formatter(scope.row.enddate, "yyyy-MM-dd hh:mm:ss") }}</div>
           </div>
-        </template>
-      </el-table-column>
-      <el-table-column label="真值数据集" width="200px" show-overflow-tooltip>
-        <template slot-scope="scope">
-          {{ scope.row.gt_dataset }}
-        </template>
-      </el-table-column>
-      <!-- gt_dataset_tags -->
-      <el-table-column label="真值tag" align="center" width="100px">
-        <template slot-scope="scope">
-          <tags v-if="iconsall.length > 0" :icons="filterTags(scope.row.gt_dataset_tags)" :hasClear="false" />
-        </template>
-      </el-table-column>
-      <el-table-column prop="description" show-overflow-tooltip align="center" label="描述">
-        <template slot-scope="scope">
-          {{ scope.row.description }}
         </template>
       </el-table-column>
       <el-table-column prop="name" label="操作" width="50">
@@ -100,65 +77,27 @@
         :total="total">
       </el-pagination>
     </div>
-    <el-dialog v-if="dialogVisible" :title="$t(`common['创建任务']`)" :visible.sync="dialogVisible"
+    <el-dialog v-if="dialogVisible" title="创建任务" :visible.sync="dialogVisible"
       width="30%" :before-close="handleClose">
       <span>
         <el-form :model="ruleForm" :rules="rules" ref="ruleForm" size="mini" label-width="100px" class="create-task">
-          <el-form-item label="数据集:" prop="datasetValue">
-            <div class="dataset-select">
-              <el-radio-group v-model="datasetcat" style="margin-bottom: 20px;" disabled>
-                <el-radio-button label="OBU">车端</el-radio-button>
-                <el-radio-button label="RSU">场端</el-radio-button>
-              </el-radio-group>
-
-              <el-select v-model="ruleForm.datasetValue" placeholder="请选择">
-                <el-option v-for="item in datasets" :key="item.id" :label="item.name" :value="item.id">
-                </el-option>
-              </el-select>
-            </div>
+          <el-form-item label="存储位置:" prop="connector">
+            <el-select v-model="ruleForm.connector" placeholder="请选择">
+              <el-option v-for="item in connectors" :key="item.id" :label="item.name" :value="item.id">
+              </el-option>
+            </el-select>
           </el-form-item>
-          <!-- 参数配置 -->
-          <el-form-item label="" prop="script" v-if="showDetail" class="params-setup">
-            <div class="title">参数配置:</div>
-            <div class="params">
-              <div class="params-list" v-show="!isEmptyObject(execParams)">
-                <!-- 参数列表 -->
-                <div class="params-item" v-for="(val, key, index) in execParams" :key="key">
-                  <!-- 分割线 -->
-                  <p class="split-line" :class="{ 'hide': index === 0 }"></p>
-                  <!--参数下子标题  -->
-                  <p class="params-item-name">{{ val.title }}</p>
-                  <!-- 输入参数区域 -->
-                  <div v-for="(p_val, p_key, p_index) in val.params" :key="p_key" :class="{ 'pt-4': p_index !== 0 }">
-                    <p class="params-item-key">{{ p_val.title }}</p>
-                    <!-- 开关 -->
-                    <el-switch v-if="p_val.controltype == 'switch'" v-model="p_val.value" :active-value="'true'"
-                      :inactive-value="'false'"></el-switch>
-                    <!-- 多选 -->
-                    <el-select v-else-if="p_val.controltype == 'select'" class="params-item-key-val"
-                      v-model="p_val.value" @change="(value) => changeOptions(p_val, p_val.key, value)">
-                      <el-option :key="item_selete.label" v-if="p_val.options" v-for="item_selete in p_val.options"
-                        :label="item_selete.label" :value="item_selete.value"></el-option>
-                    </el-select>
-                    <!-- 原始input -->
-                    <el-input v-else class="params-item-key-val" v-model="p_val.value" />
-                  </div>
-                </div>
-              </div>
-              <div class="empty-params" v-show="isEmptyObject(execParams)">暂无参数</div>
-            </div>
+          <el-form-item label="数据位置:" prop="prefix">
+            <el-input ref="input" v-model="ruleForm.prefix" @focus="getPrefix"></el-input>
           </el-form-item>
         </el-form>
       </span>
       <span slot="footer" class="dialog-footer">
-        <el-button @click="showDetail = !showDetail">详细信息
-          <i class="el-icon-d-arrow-right el-icon--right" style="transform:rotate(90deg)" v-show="!showDetail"></i>
-          <i class="el-icon-d-arrow-left el-icon--right" style="transform:rotate(90deg)" v-show="showDetail"></i>
-        </el-button>
         <el-button @click="handleClose">{{ $t(`common['取消']`) }}</el-button>
         <el-button type="primary" @click="createTaskSubmit">{{ $t(`common['确认']`) }}</el-button>
       </span>
     </el-dialog>
+    <fileManager :reqip="reqip" @setPath="getPath" :fileManagerProps="fileManagerProps" v-if="fileManagerProps.dialogVisible" />
   </div>
 </template>
 <script>
@@ -177,20 +116,26 @@ import tagsVue from '@/components/tags/tags.vue'
 import filterTagsVue from '@/components/tags/filterTagsVue.vue'
 import { func_gts_task_list, fetchFlowExecute, func_gts_ingress } from '@/api/stepList'
 import { findAll } from '@/api/jsonApi'
-
+import fileManager from '@/components/script/fileManager/fileManager.vue';
 export default {
   components: {
     tags,
     // insightpage,
     // reassignTaskVue,
     tagsVue,
-    filterTagsVue
+    filterTagsVue,
+    fileManager
   },
   props: {
     search: Object,
   },
   data() {
     return {
+      fileManagerProps:{
+        dialogVisible:false,
+        path:''
+      },
+      connectors: [],
       fullscreenLoading: false,
       showDetail: false,
       statusMap: {
@@ -202,7 +147,7 @@ export default {
       execParams: [],
       resetExecParams: [],
       showTags: false,
-      filterTagsVueIP: '',
+      reqip: '',
       ingress: [],
       datasetCollapse: ['dataset'],
       scriptCollapse: ['script'],
@@ -218,26 +163,19 @@ export default {
         operator: [],
       },
       ruleForm: {
-        name: '',
-        datasetValue: '',
-        connector: 'label-data-connector',
-        tag_id: '',
-        tagsTrip: [],
+        connector:'',
         prefix: '',
-        description: '',
       },
       resetRuleForm: {
-        name: '',
-        datasetValue: '',
-        connector: 'label-data-connector',
-        tag_id: '',
-        tagsTrip: [],
+        connector:'',
         prefix: '',
-        description: '',
       },
       rules: {
-        datasetValue: [
-          { required: true, message: '请选择数据集', trigger: 'change' }
+        connector: [
+          { required: true, message: '请选择存储位置', trigger: 'change' }
+        ],
+        prefix: [
+          { required: true, message: '请选择位置', trigger: 'change' }
         ],
       },
       iconsall: [],
@@ -263,20 +201,6 @@ export default {
       skipSubStep: '',
       chartStepName: '任务统计',
       cardArray: {},
-      allData1: {
-        data: [],
-        activeContent: {
-          policyName: 'stack',
-          index: 1,
-          x: 'x',
-          y: 'y',
-          z: 'z'
-        },
-        initHeight: 280,
-        initWidth: 0,
-        initTitle: '按步骤统计任务个数',
-        needTitle: true,
-      },
       is_owner: false,
       is_admin: jsCookie.get('roles').includes('manager'),
       reassignTaskProps: {
@@ -317,18 +241,35 @@ export default {
       },
       deep: true
     },
-    datasetcat(newV, oldV) {
-      this.getDatasetList()
-    }
+    // datasetcat(newV, oldV) {
+    //   this.getDatasetList()
+    // }
   },
   async mounted() {
     await this.gtsIngress()
     this.datasetcat = this.$route.params.id
   },
   methods: {
-    isEmptyObject(obj) {
-      return Object.keys(obj).length === 0 && obj.constructor === Object;
+    getPath(path){
+      this.ruleForm.prefix = path;
+      this.$refs.input.blur();
     },
+    getPrefix(){
+      const currentConnector = this.connectors.find(it => it.id === this.ruleForm.connector)
+      if (!currentConnector) {
+        this.$message({
+          message: `请先选择存储位置`,
+          type: 'error'
+        });
+        return;
+      }
+      this.fileManagerProps.dialogVisible = true;
+      this.fileManagerProps.path = currentConnector.params.mountPath;
+      this.fileManagerProps.connector = currentConnector.params.connector;
+    },
+    // isEmptyObject(obj) {
+    //   return Object.keys(obj).length === 0 && obj.constructor === Object;
+    // },
     getStatusTag(status) {
       if (!status) return 'queued'
       return status
@@ -358,33 +299,23 @@ export default {
       func_gts_ingress().then(res => {
         const data = res.data.map(it => it.attributes)
         this.ingress = data
-        this.filterTagsVueIP = this.getIp()
+        this.reqip = this.getIp()
         this.getTaskList()
         this.showTags = true
       })
     },
     getParams() {
       const flowId = this.getFlowId()
-      fetchFlowExecute(this.filterTagsVueIP, { flow: flowId, get_parameters: 1 }).then(res => {
+      fetchFlowExecute(this.reqip, { flow: flowId, get_parameters: 1 }).then(res => {
         this.execParams = res.data
       })
     },
     getIp() {
-      let ip = ''
-      if (this.datasetcat === "OBU") {
-        ip = this.ingress.find(it => it.description === '车端真值').ingress
-      } else if (this.datasetcat === "RSU") {
-        ip = this.ingress.find(it => it.description === '场端真值').ingress
-      }
+      let ip = this.ingress.find(it => it.description === '数据治理').ingress
       return ip
     },
     getFlowId() {
-      let flowid = ''
-      if (this.datasetcat === "OBU") {
-        flowid = this.ingress.find(it => it.description === '车端真值').flow_id
-      } else if (this.datasetcat === "RSU") {
-        flowid = this.ingress.find(it => it.description === '场端真值').flow_id
-      }
+      let flowid = this.ingress.find(it => it.description === '数据治理').flow_id
       return flowid
     },
     getTagId() {
@@ -396,44 +327,71 @@ export default {
       }
       return id
     },
-    getDatasetList() {
-      if (!this.showTags) return;
-      const ip = this.filterTagsVueIP
-      const tagid = this.getTagId()
-      findAll(`${ip}/api/ca_dms/models/datasets`, { "tags": tagid }).then(res => {
+    // getDatasetList() {
+    //   if (!this.showTags) return;
+    //   const ip = this.reqip
+    //   const tagid = this.getTagId()
+    //   findAll(`${ip}/api/ca_dms/models/datasets`, { "tags": tagid }).then(res => {
+    //     const data = res.data.map(it => {
+    //       const item = it.attributes
+    //       item.id = it.id
+    //       return item
+    //     })
+
+    //     this.datasets = data
+    //   })
+    // },
+    getConnectors() {
+      const ip = this.reqip
+      findAll(`http://dms${window.server.domain}/api/storage/models/endpoints`, {}).then(res => {
         const data = res.data.map(it => {
           const item = it.attributes
           item.id = it.id
           return item
         })
 
-        this.datasets = data
+        this.connectors = data
       })
     },
     createTask() {
-      this.getDatasetList()
-      this.getParams()
+      // this.getDatasetList()
+      // this.getParams()
+      this.getConnectors()
       this.dialogVisible = true
     },
     createTaskSubmit() {
       this.fullscreenLoading = true
       this.$refs['ruleForm'].validate((valid) => {
         if (valid) {
-          const input_node_datasets_array =  [
-            {
-                "tag_ids": [
-                  this.getTagId('gtdatasets')
-                ],
-                "dataset": this.ruleForm.datasetValue
-            }
-          ]
+          // {
+          //   "flow": "ld_data_governance",
+          //   "owner": "zhiguo.pan",
+          //   "system_type": "data_governance",
+          //   "store_name": "wj"
+          //   "parameters": {},
+          //   "input_node_datasets": [
+          //       {
+          //           "connector": "default-oss-connector",  // 连接器
+          //           "path": "datasets/rawdata/scene_20221019105301"。// 数据位置
+          //       }
+          //   ],
+          //   "description": "test-task"
+          // }
+          const currentConnector = this.connectors.find(it => it.id === this.ruleForm.connector)
           const postData = {
-            flow:  this.getFlowId(),
-            owner: jsCookie.get('account'),
-            parameters: this.execParams,
-            input_node_datasets: input_node_datasets_array
+            "flow":  this.getFlowId(),
+            "owner": jsCookie.get('account'),
+            "system_type": "data_governance",
+            "store_name": currentConnector.name,
+            "parameters": {},
+            "input_node_datasets": [
+                {
+                    "connector": this.ruleForm.connector,  // 连接器
+                    "path": this.ruleForm.prefix// 数据位置
+                }
+            ]
           }
-          updateFlowExecute(this.filterTagsVueIP, postData).then(res => {
+          updateFlowExecute(this.reqip, postData).then(res => {
             this.resetDialog()
             this.dialogVisible = false
             this.fullscreenLoading = false
@@ -458,7 +416,8 @@ export default {
       });
     },
     getTaskList() {
-        func_gts_task_list(this.filterTagsVueIP, { ...this.params }).then(res => {
+      const ip = this.reqip
+      findAll(`${ip}/api/ca_dms/models/executions`, { ...this.params}).then(res => {
         this.total = res.meta.count
         this.tableData = res.data.map(it => {
           const item = it.attributes
@@ -529,7 +488,7 @@ export default {
     handleCommand(command, row) {
       const flowId = this.getFlowId()
       if (command == '数据详情') {
-        this.$router.push(`/project/projectTruthValueFlowHistory/${flowId}?executionId=${row.id}&reqip=${this.filterTagsVueIP}&redirect=truthValueDataset/task/${this.$route.params.id}`)
+        this.$router.push(`/project/projectTruthValueFlowHistory/${flowId}?executionId=${row.id}&reqip=${this.reqip}&redirect=truthValueDataset/task/${this.$route.params.id}`)
       }
     }
   },
@@ -548,27 +507,6 @@ export default {
 
         .create-task {
 
-          .el-form-item__error {
-            top: 6px;
-            left: 330px;
-          }
-
-          .el-form-item--mini.el-form-item, .el-form-item--small.el-form-item {
-            margin-bottom: 0;
-          }
-
-          .params-setup {
-
-            .title {
-              font-size: 14px;
-              color: #606266;
-              font-weight: bold;
-            }
-            .el-form-item__content {
-              margin-left: 32px !important;
-            }
-          }
-
         }
       }
     }
@@ -582,99 +520,6 @@ export default {
     display: flex;
     justify-content: center;
   }
-
-  .params {
-    display: flex;
-    flex-direction: column;
-    max-height: 400px;
-
-    &-content {
-      flex: 1;
-      overflow: hidden;
-    }
-
-    &-title {
-      padding: 0 16px;
-      font-weight: 600;
-      font-size: 24px;
-      line-height: 32px;
-      color: #2D2F39;
-    }
-
-    &-list {
-      padding: 0 16px;
-    }
-
-    &-item {
-      padding-top: 24px 0;
-
-      &-name {
-        margin-top: 10px;
-        font-weight: 600;
-        font-size: 12px;
-        line-height: 20px;
-        color: #2D2F39;
-      }
-
-      &-key {
-        font-size: 14px;
-        line-height: 22px;
-        color: #5A5E72;
-        margin: 12px 0 4px;
-
-        &-val {
-          box-sizing: border-box;
-          height: 40px;
-          border-radius: 4px;
-          font-size: 14px;
-          color: #C2C5D6;
-        }
-      }
-    }
-
-    .run-btn {
-      margin: 0 16px;
-      border-radius: 8px;
-    }
-  }
-
-  .dataset-select {
-    display: flex;
-
-    .el-radio-button__orig-radio:checked+.el-radio-button__inner {
-      background-color: #ff7900;
-      border-color: #ff7900;
-      box-shadow: -1px 0 0 0 #ff7900;
-    }
-
-    .el-radio-button__orig-radio:disabled+.el-radio-button__inner {
-      color: #2D2F39;
-    }
-
-    .el-radio-button__inner:hover {
-      color: #ff7900;
-    }
-
-    .is-active {
-      .el-radio-button__inner:hover {
-        color: #fff;
-      }
-
-      .el-radio-button__orig-radio:disabled+.el-radio-button__inner {
-        color: #fff;
-      }
-    }
-
-    .el-select .el-input.is-focus .el-input__inner,
-    .el-select .el-input__inner:focus {
-      border-color: #ff7900;
-    }
-
-    .el-radio-group {
-      margin-right: 30px;
-    }
-  }
-
   .el-collapse {
     border-top: none !important;
   }

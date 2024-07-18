@@ -446,11 +446,12 @@ export default {
       })
     },
     getIp() {
-      let ip = this.ingress[0].ingress
+      let ip = this.ingress.find(it => it.description === '场景挖掘').ingress
       return ip
     },
     getFlowId() {
-      let flowid = this.ingress[0].flowid
+      let flowid = this.ingress.find(it => it.description === '场景挖掘').flow_id
+      return flowid 
     },
     getTagId(type) {
       let id = ''

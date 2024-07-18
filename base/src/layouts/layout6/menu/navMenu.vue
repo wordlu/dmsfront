@@ -132,16 +132,16 @@ export default {
           type: 'elSubmenu',
           policy: "menusceneLibraryProjectdataasset",
           menuItem: [
-            {
-              index: '/governance/tasks',
-              title: '数据治理',
-              policy: "pagesceneLibraryProjectGovernancetasks",
-            },
             // {
-            //   index: '/sceneLibraryProject/governancetasks',
+            //   index: '/governance/tasks',
             //   title: '数据治理',
             //   policy: "pagesceneLibraryProjectGovernancetasks",
             // },
+            {
+              index: '/sceneLibraryProject/governancetasks',
+              title: '数据治理',
+              policy: "pagesceneLibraryProjectGovernancetasks",
+            },
             {
               index: `/project/dataSetList/${this.ingressValue}?reqip=${this.ingress}`,
               title: '数据资产',
