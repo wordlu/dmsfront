@@ -15,6 +15,7 @@ watch(()=>dataSet.activeCam,(newVal)=>{
 },{deep:true})
 
 createHub();
+console.log("1:createHub")
 
 function print(val) {
   document.getElementById('activeCamImg').style.width= document.getElementById('draggable-container').offsetWidth+'px'

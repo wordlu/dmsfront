@@ -49,6 +49,7 @@ export const createHub = async ()=>{
   }).then(res=>{
     // hub 通道创建成功后才会初始化socket
     if(res.data.data.status == "Succeeded"){
+      console.log("2:hub通道创建成功,获取pod_url")
       podUrl.value = res.data.data.pod_url;
       initSocket()
     }
@@ -58,14 +59,15 @@ export const createHub = async ()=>{
 // 执行点云压缩命令
 export const pcdencode = ()=>{
   encodeWs = new WebSocket(`${podUrl.value}pcdencode`);
+  console.log("6:启动点云压缩通道")
 }
 
 // 初始化socket
 export const initSocket = ()=>{
   ws = new WebSocket(`${podUrl.value}check`);
   dataSet = dataSetStore();
-
   ws.onopen = function() {
+    console.log("3:连接websocket")
     // 发送数据集id
     // ws.send(JSON.stringify({dataset: 'LD28df9ba7',"app_name": "dataset"}));
     let options = {
@@ -82,10 +84,12 @@ export const initSocket = ()=>{
       options.start_ts = parseTimestamp(getQueryString('starttime'))
     }
     ws.send(JSON.stringify(options))
+    console.log("4:websocket发送消息"+JSON.stringify(options))
   };
 
   ws.onmessage = function(evt) {
     try{
+      console.log("5:websocket接收到消息"+evt.data)
       // 初始化数据
       dataSet.info = JSON.parse(evt.data);
       dataSet.activePcdInfo.meta_key = Object.keys(dataSet.info.meta_json.pcd)[0];
@@ -101,6 +105,10 @@ export const initSocket = ()=>{
     }catch(err){
       console.error('Init socket error:'+err);
     }
+  };
+
+  ws.onerror = (event) => {
+    console.error('连接出错: ', event);
   };
 
   ws.onclose = function() {
@@ -193,6 +201,7 @@ export const initAllSocket = ()=>{
   allWs = new WebSocket(`${podUrl.value}all`);
 
   allWs.onopen = function() {
+    console.log("7:开启点云数据通道all")
     // 发送数据集id
     allWsSend(0);
   };
@@ -232,19 +241,23 @@ export const allWsSend = (frame,play)=>{
     }
 
     allWs.send(JSON.stringify(options));
+    console.log("8:all websocket发送消息"+JSON.stringify(options))
 
     allWs.onmessage = async function(evt) {
+      console.log("9:all websocket接收消息"+evt.data)
       // console.log("env.data",evt.data)
       // 根据后端返回数据格式区分 数据类型
       if(typeof evt.data == 'string'){
+        console.log("10:all websocket接收到string格式数据")
         splitInfo = JSON.parse(evt.data);
         /**
-         * od 真知数据
+         * od 真值数据
          * kpi 包含ref&dut ref是待测数据 dut是真值数据
          */
         dataSet.odInfo = splitInfo.od?splitInfo.od:[];
         dataSet.kpiInfo = splitInfo.kpi?splitInfo.kpi:[];
       }else{
+        console.log("10:all websocket接收到ArrayBuffer格式数据")
         reader.readAs('ArrayBuffer',evt.data,function(result){
           for(let key in splitInfo){
             // activeCamInfo 当前帧的摄像头数据

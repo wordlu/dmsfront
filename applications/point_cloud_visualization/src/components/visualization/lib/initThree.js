@@ -222,7 +222,7 @@ export const setPointCloud = () => {
     let points = new THREE.Points(geometry, material)//将上述对象配置到点模型对象上
     scene.add(points)
   }
-  initpoint()
+  initpoint() //  创建点云并添加到场景中
 }
 
 // 原始点云创建

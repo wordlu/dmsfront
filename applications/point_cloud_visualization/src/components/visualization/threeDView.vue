@@ -18,16 +18,16 @@ const initThree = async () =>{
   let width = document.getElementById('threeDView').offsetWidth;
   let height = document.getElementById('threeDView').offsetHeight;
   let threeDom = document.getElementById('three');
-  let camera = setCamera(width,height);
-  const group = new THREE.Group();
-  scene.add(group);
+  let camera = setCamera(width,height);  // 创建相机
+  const group = new THREE.Group(); // 创建对象组
+  scene.add(group); // 将组添加到场景中
   
   renderer.setSize(width,height);
-  renderer.render(scene,camera);
-  setControls(camera);
-  document.getElementById('three')?.appendChild(renderer.domElement);
+  renderer.render(scene,camera); // 创建渲染器
+  setControls(camera); // 创建轨道控制器
+  document.getElementById('three')?.appendChild(renderer.domElement); // 将渲染器的 DOM 元素添加到指定的 div 中
 
-  setPointCloud();
+  setPointCloud(); //  创建点云并添加到场景中
 
   var animate = function () {
     renderer.render(scene, camera);
