@@ -1,7 +1,7 @@
 <template>
   <div id="sceneLibInfo">
     <topVue :sceneInfo="sceneInfo" v-if="isRender" :iconsall="iconsallData"/>
-    <sceneContainerVue v-if="isRender" :sceneInfo="sceneInfo" />
+    <sceneContainerVue v-if="isRender" :sceneInfo="sceneInfo" :client_name="client_name" />
   </div>
 </template>
 
@@ -18,8 +18,8 @@ const { proxy } = getCurrentInstance()
 
 const sceneInfo = ref()
 const urlParams = new URLSearchParams(window.location.search);
-
 const reqip = ref(urlParams.get('reqip'))
+const client_name = ref(urlParams.get('client_name'))
 const isRender = ref(false)
 let iconsallData = []
 

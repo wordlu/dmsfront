@@ -39,10 +39,13 @@ const props = defineProps({
   sceneInfo: {
     type: Object,
     required: true
+  },
+  client_name: {
+    type: String
   }
 })
 
-const iframeUrl = `http://localhost:5173/bevfront/visualization?dataset=${query.dataset}&app_name=${query.app_name}&endtime=${query.endtime}&starttime=${query.starttime}&client_name=${window.server.client_name}`
+const iframeUrl = `http://localhost:5173/bevfront/visualization?dataset=${query.dataset}&app_name=${query.app_name}&endtime=${query.endtime}&starttime=${query.starttime}&client_name=${props.client_name}`
 
 const getTitle = (item) => {
   return item.title ? item.title : item.type

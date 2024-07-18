@@ -116,6 +116,7 @@ import { getCurrentInstance } from 'vue';
 const { proxy } = getCurrentInstance()
 const $filter = proxy.$filter
 const router = useRouter()
+const route = useRoute()
 
 const handleCommand = (command) => {
   if(command.label == '场景详情'){
@@ -126,7 +127,8 @@ const handleCommand = (command) => {
       app_name:'scene',
       endtime:command.endtime,
       starttime:command.starttime,
-      reqip
+      reqip,
+      client_name: route.params.id
     }})
   }else if(command.label == '数据可视化'){
     router.push({name:'visualization',params:{
