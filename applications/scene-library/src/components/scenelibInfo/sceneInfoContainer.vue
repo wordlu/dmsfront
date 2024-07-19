@@ -42,10 +42,14 @@ const props = defineProps({
   },
   client_name: {
     type: String
+  },
+  reqip: {
+    type: String
   }
 })
 
-const iframeUrl = `http://localhost:5173/bevfront/visualization?dataset=${query.dataset}&app_name=${query.app_name}&endtime=${query.endtime}&starttime=${query.starttime}&client_name=${props.client_name}`
+// const iframeUrl = `http://localhost:5173/bevfront/thumbnailsvisualization?dataset=${query.dataset}&app_name=${query.app_name}&endtime=${query.endtime}&starttime=${query.starttime}&client_name=${props.client_name}&reqip=${props.reqip}`
+const iframeUrl = `${props.reqip}/bevfront/thumbnailsvisualization?dataset=${query.dataset}&app_name=${query.app_name}&endtime=${query.endtime}&starttime=${query.starttime}&client_name=${props.client_name}&reqip=${props.reqip}`
 
 const getTitle = (item) => {
   return item.title ? item.title : item.type

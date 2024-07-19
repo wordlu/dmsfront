@@ -258,6 +258,7 @@ export const allWsSend = (frame,play)=>{
         dataSet.kpiInfo = splitInfo.kpi?splitInfo.kpi:[];
       }else{
         console.log("10:all websocket接收到ArrayBuffer格式数据")
+        // 点云数据
         reader.readAs('ArrayBuffer',evt.data,function(result){
           for(let key in splitInfo){
             // activeCamInfo 当前帧的摄像头数据
