@@ -1,13 +1,114 @@
+
+
+<template>
+  <div id="videoBar">
+    <div class="control">
+      <div class="control-prev control-item" @click="prev" style="margin-right: 10px;">
+        <img src="../../../assets/prev.svg" alt="" style="margin-right: 3px;" />
+      </div>
+      <div class="control-stop" @click="start">
+        <img src="../../../assets/pause.svg" alt="" v-if="isStart" />
+        <img src="../../../assets/stop.svg" alt="" class="marginLeft3" v-else />
+      </div>
+      <div class="control-next control-item" @click="next" style="margin-left: 10px;">
+        <img src="../../../assets/next.svg" alt="" style="margin-left: 3px;" />
+      </div>
+    </div>
+    <div class="Progress-thumbnails">
+      <div class="Progress_back"
+        @mouseleave="progressMouseleave"
+        @mousedown="setProgressPosDown"
+        @mouseup="setProgressPosUp"
+        @mousemove="progressMove">
+        <div class="Progress_line"></div>
+      </div>
+    </div>
+    <div id="thumbnails" ref="thumbnailsContainer">
+    </div>
+    <div class="vertical-line"></div>
+  </div>
+</template>
+
 <script setup>
 import { dataSetStore } from '../../../pinia/dataSet'
-import { ref , watch , computed } from 'vue'
+import { ref , watch , computed, onMounted } from 'vue'
 import { allWsSend } from '../../../components/socket/thumbnailsocket'
+import {dataval} from './dataval'
+import * as THREE from 'three';
+
+const data = dataval
+const thumbnailsContainer = ref(null);
+
+const createBox = (obj) => {
+  const geometry = new THREE.BoxGeometry(obj.dimension_x, obj.dimension_y, obj.dimension_z);
+  const material = new THREE.MeshBasicMaterial({ color: 0xFF7900, wireframe: true });
+  const box = new THREE.Mesh(geometry, material);
+  box.position.set(obj.position_x, obj.position_y, obj.position_z);
+  box.rotation.z = obj.yaw;
+  return box;
+};
+
+const createThumbnail = (pointCloud) => {
+  const boundingBox = new THREE.Box3().setFromObject(pointCloud);
+  const center = boundingBox.getCenter(new THREE.Vector3());
+  const size = boundingBox.getSize(new THREE.Vector3());
+
+  const maxDim = Math.max(size.x, size.y, size.z);
+  const fov = 50;
+  const aspectRatio = 1; // square thumbnails
+  const distance = maxDim / (2 * Math.tan((Math.PI * fov) / 360));
+
+  const thumbRenderer = new THREE.WebGLRenderer({ antialias: true });
+  const thumbCamera = new THREE.PerspectiveCamera(fov, aspectRatio, 0.1, 1000);
+  const thumbScene = new THREE.Scene();
+
+  thumbCamera.position.set(center.x, center.y, center.z + distance);
+  thumbCamera.lookAt(center);
+  thumbRenderer.setSize(160, 160);
+  thumbRenderer.setClearColor(0x000000, 0);
+  thumbRenderer.clear();
+
+  thumbScene.add(pointCloud);
+  thumbRenderer.render(thumbScene, thumbCamera);
+
+  thumbScene.remove(pointCloud);
+  return thumbRenderer.domElement.toDataURL();
+};
+
+const loadThumbnails = () => {
+  if (thumbnailsContainer.value) {
+    const thumbnailsContainerElem = thumbnailsContainer.value;
+    thumbnailsContainerElem.innerHTML = '';
+
+    data.forEach((frameData, index) => {
+      const frame = new THREE.Group();
+      frameData.od.forEach((obj) => {
+        if (obj) {
+          const box = createBox(obj);
+          frame.add(box);
+        }
+      });
+
+      const thumbnailDiv = document.createElement('div');
+      thumbnailDiv.classList.add('thumbnail');
+      // if (index === 1) { 
+        // thumbnailDiv.classList.add('highlight');
+      // }
+      thumbnailDiv.style.backgroundImage = `url(${createThumbnail(frame)})`;
+      thumbnailsContainerElem.appendChild(thumbnailDiv);
+    });
+  }
+};
+
+onMounted(() => {
+  loadThumbnails();
+});
+
 const dataSet = dataSetStore()
 
 const info = computed(()=>{
   return dataSet.info;
 })
-
 const offsetX = ref(0)
 
 const isShow = ref(false)
@@ -122,61 +223,60 @@ const next=()=>{
 
 </script>
 
-<template>
-  <div id="videoBar">
-    <div class="control">
-      <div class="control-prev control-item" @click="prev" style="margin-right: 10px;">
-        <img src="../../../assets/prev.svg" alt="" style="margin-right: 3px;" />
-      </div>
-      <div class="control-stop" @click="start">
-        <img src="../../../assets/pause.svg" alt="" v-if="isStart" />
-        <img src="../../../assets/stop.svg" alt="" class="marginLeft3" v-else />
-      </div>
-      <div class="control-next control-item" @click="next" style="margin-left: 10px;">
-        <img src="../../../assets/next.svg" alt="" style="margin-left: 3px;" />
-      </div>
-    </div>
-    <div class="Progress">
-      <div class="Progress_back"
-        @mouseleave="progressMouseleave"
-        @mousedown="setProgressPosDown"
-        @mouseup="setProgressPosUp"
-        @mousemove="progressMove">
-        <div class="Progress_line"></div>
-        <div class="vertical-line" style="left: 200px;"></div>
-      </div>
-    </div>
-  </div>
-</template>
 
 <style lang="scss">
+
+.thumbnail {
+  flex-grow: 1;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  position: relative;
+  width: 160px; /* Example size */
+  height: 160px; /* Example size */
+  // border: 1px solid #ccc;
+  margin: 2px;
+}
+
+.highlight {
+  border: 2px solid black;
+}
+
+
+
 .vertical-line {
   position: absolute;
-  top: 0;
+  bottom: 0;
   width: 2px;
-  height: 100%;
+  height: 160px;
+  top: 60px;
   background-color: red;
 }
+
+
 #videoBar{
-  position: absolute;
-  left: 8px;
-  bottom: 8px;
+  // position: absolute;
+  // left: 8px;
+  // bottom: 8px;
   z-index: 999;
   color: #ffffff;
   width: calc(100% - 16px);
-  height: 50px;
-  background: #191919;
+  height: 50%;
+  background: transparent;
   border-radius: 8px;
   display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
   .marginLeft3{
     margin-left: 3px;
   }
   .control{
     display: flex;
     width: 130px;
-    height: 100%;
+    height: 40px;
     align-items: center;
-    margin-left: 30px;
+    margin-bottom: 10px;
     .control-item{
       border: 1px solid #FFFFFF1F;
       width: 30px;
@@ -198,8 +298,17 @@ const next=()=>{
       cursor: pointer;
     }
   }
-  .Progress{
+  #thumbnails {
     flex: 1;
+    width: 100%;
+    display: flex;
+    // padding: 10px;
+    // background: red;
+  }
+  .Progress-thumbnails{
+    width: 100%;
+    // flex: 1;
+    height: 10px;
     padding: 0 20px;
     display: flex;
     align-items: center;

@@ -1,31 +1,11 @@
 <template>
   <div id="sceneContainer">
-    <!-- <div class="camera-area">
-      <div  
-        class="camera-video-item"
-        v-for="(item, index) in get_camera_video()"
-        :key="item.type + index">
-        <div class="video-title">{{ getTitle(item) }}</div>
-        <video 
-          style="width: 100%; top: -28px; position: relative;"
-          controls autoplay>
-          <source 
-            :src="item.url">
-        </video>
-      </div>
-    </div>
-    <video 
-      style="width: 100%;"
-      controls autoplay>
-      <source 
-        :src="get_od_video()">
-    </video> -->
-    <div class="iframe-area">
+    <!-- <div class="iframe-area"> -->
       <iframe :src="iframeUrl" frameborder="0" style="width: 100%;height: 100%"></iframe>
-    </div>
-    <div class="timeline">
+    <!-- </div> -->
+    <!-- <div class="timeline">
       <d3MosaicChart :sceneInfo="sceneInfo"/>
-    </div>
+    </div> -->
   </div>
 </template>
 
@@ -48,8 +28,8 @@ const props = defineProps({
   }
 })
 
-// const iframeUrl = `http://localhost:5173/bevfront/thumbnailsvisualization?dataset=${query.dataset}&app_name=${query.app_name}&endtime=${query.endtime}&starttime=${query.starttime}&client_name=${props.client_name}&reqip=${props.reqip}`
-const iframeUrl = `${props.reqip}/bevfront/thumbnailsvisualization?dataset=${query.dataset}&app_name=${query.app_name}&endtime=${query.endtime}&starttime=${query.starttime}&client_name=${props.client_name}&reqip=${props.reqip}`
+const iframeUrl = `http://localhost:5173/bevfront/thumbnailsvisualization?dataset=${query.dataset}&app_name=${query.app_name}&client_name=${props.client_name}&reqip=${props.reqip}`
+// const iframeUrl = `${props.reqip}/bevfront/thumbnailsvisualization?dataset=${query.dataset}&app_name=${query.app_name}&endtime=${query.endtime}&starttime=${query.starttime}&client_name=${props.client_name}&reqip=${props.reqip}`
 
 const getTitle = (item) => {
   return item.title ? item.title : item.type
