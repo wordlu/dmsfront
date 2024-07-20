@@ -1,47 +1,30 @@
 <template>
   <div id="scenelibInfo-left">
     <div class="dataInfo">
-      <div>
         <div class="dataName">
-          <!-- <el-tooltip class="item"  :key="index" effect="dark" :content="filterTags(sceneInfo.tag) ? filterTags(sceneInfo.tag).name : '--'" placement="top">
-            <span v-if="filterTags(sceneInfo.tag)?.sub =='custom'">
-                <div class="tagclass" :style="{background:filterTags(sceneInfo.tag)?.color }">{{ filterTags(sceneInfo.tag).name }}</div>
-            </span>
-              <img v-else
-                class="tag-icon scene-name-tag-icon"
-                :src="`/${filterTags(sceneInfo.tag)?.pattern}`" 
-                alt="">
-          </el-tooltip> -->
           <span>{{ sceneInfo.datasetname}}</span>
+          <!-- <div class="sceneTime-container">
+            <div class="sceneTime">
+              <div class="start sceneTime-item">
+                <svg-icon icon-class="start" class="start" style="width:16px;height: 16px;"/>
+                {{ format(sceneInfo.scene_play_starttime) }}
+              </div>
+              <div class="end sceneTime-item">
+                <svg-icon icon-class="end" class="end" style="width:16px;height: 16px;"/>
+                {{ format(sceneInfo.scene_play_endtime) }}
+              </div>
+            </div>
+          </div> -->
           <tagsVue :icons="filterTagsArray(sceneInfo.datasettags)" style="margin-bottom:10px"/>
         </div>
-
-        <div class="sceneTime-container">
-          <div class="sceneTime">
-            <div class="start sceneTime-item">
-              <svg-icon icon-class="start" class="start" style="width:16px;height: 16px;"/>
-              {{ format(sceneInfo.scene_play_starttime) }}
-            </div>
-            <div class="end sceneTime-item">
-              <svg-icon icon-class="end" class="end" style="width:16px;height: 16px;"/>
-              {{ format(sceneInfo.scene_play_endtime) }}
-            </div>
-          </div>
-
-        </div>
-      </div>
-
-
     </div>
-    <div>
-      <div class="btns">
-        <el-button @click="visible = !visible">导出
-          <el-icon style="width: 24px; height: 24px;"><Download /></el-icon>
-        </el-button>
-        <el-button @click="visible = !visible">新增场景
-          <el-icon style="width: 24px; height: 24px;"><Plus /></el-icon>
-        </el-button>
-      </div>
+    <div class="btns">
+      <el-button @click="visible = !visible">导出
+        <el-icon style="width: 24px; height: 24px;"><Download /></el-icon>
+      </el-button>
+      <el-button @click="visible = !visible">新增场景
+        <el-icon style="width: 24px; height: 24px;"><Plus /></el-icon>
+      </el-button>
     </div>
   </div>
 </template>
@@ -466,7 +449,7 @@ function clearTime(){
       font-weight: 400;
       display: flex;
       justify-content: space-between;
-      margin-right: 20px;
+      margin-right: 10px;
       margin-top: 10px;
       .sceneTime{
         display: flex;

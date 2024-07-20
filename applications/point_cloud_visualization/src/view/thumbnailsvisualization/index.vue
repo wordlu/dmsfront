@@ -1,13 +1,13 @@
 <template>
   <div id="visualization">
-    <topBarVue />
+    <topBarVue  @currentSceneClick="currentSceneClick" />
     <div class="view">
-      <toolBarVue />
+      <toolBarVue/>
       <div class="main">
         <div class="container">
           <threeDView />
         </div>
-        <videoBarVue />
+        <videoBarVue :currentScene="currentScene"/>
       </div>
     </div>
   </div>
@@ -24,6 +24,10 @@ import { ref , watch } from 'vue';
 import { dataSetStore } from '../../pinia/dataSet';
 const dataSet = dataSetStore();
 const activeCam = ref(dataSet.activeCam);
+const currentScene = ref({})
+const currentSceneClick = (data) => {
+  currentScene.value = data
+}
 
 watch(()=>dataSet.activeCam,(newVal)=>{
   dataSet.value = newVal
@@ -48,7 +52,7 @@ const y = ref(document.documentElement.clientHeight - 620)
   height: 100%;
   .view{
     width: 100%;
-    height: 100%;
+    height: calc(100vh - 115px);
     display: flex;
     #toolBar{
       height: 100%;

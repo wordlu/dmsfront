@@ -259,28 +259,32 @@ export const allWsSend = (frame,play)=>{
       }else{
         console.log("10:all websocket接收到ArrayBuffer格式数据")
         // 点云数据
-        // reader.readAs('ArrayBuffer',evt.data,function(result){
-        //   for(let key in splitInfo){
-        //     // activeCamInfo 当前帧的摄像头数据
-        //     if(dataSet.activeCamInfo.hasOwnProperty(key)){
-        //       // 摄像头数据生成 base64的url
-        //       let url = arrayBufferToBase64(result.slice(splitInfo[key][0],splitInfo[key][1]))
-        //       dataSet.activeCamInfo[key] = url
-        //       if(dataSet.activeCam.cam == key){
-        //         dataSet.activeCam.value = url
-        //       }
-        //     }
-        //     if(dataSet.activePcdInfo.meta_key == key){
-        //       DracoPoint(result)
-        //     }
-        //   }
-        // });
+        reader.readAs('ArrayBuffer',evt.data,function(result){
+          for(let key in splitInfo){
+            // activeCamInfo 当前帧的摄像头数据
+            if(dataSet.activeCamInfo.hasOwnProperty(key)){
+              // 摄像头数据生成 base64的url
+              let url = arrayBufferToBase64(result.slice(splitInfo[key][0],splitInfo[key][1]))
+              dataSet.activeCamInfo[key] = url
+              if(dataSet.activeCam.cam == key){
+                dataSet.activeCam.value = url
+              }
+            }
+            if(dataSet.activePcdInfo.meta_key == key){
+              DracoPoint(result)
+            }
+          }
+        });
 
         // 生成车辆的框
         odAllGroup = renderODBox(dataSet.odInfo,odAllGroup,dataSet.activefame-1);
         if(odAllGroup.list.length > 0){
+          console.log("生成车辆的框od")
+          console.log(odAllGroup, dataSet.activefame-1)
           for(let i=0;i<odAllGroup.list.length;i++){
+            
             if(i == dataSet.activefame-1){
+              console.log("生成车辆的框od--if")
               odAllGroup.list[i].forEach((item,index)=>{
                 odAllGroup[`allGroup_${i}_${index}`] = new THREE.Group();
                 odAllGroup[`allGroup_${i}_${index}`].add(item.mesh);
@@ -288,6 +292,7 @@ export const allWsSend = (frame,play)=>{
                 group.add(odAllGroup[`allGroup_${i}_${index}`]);
               })
             }else{
+              console.log("生成车辆的框od--else")
               odAllGroup.list[i].forEach((item,index)=>{
                 group.remove(odAllGroup[`allGroup_${i}_${index}`]);
                 delete odAllGroup[`allGroup_${i}_${index}`];

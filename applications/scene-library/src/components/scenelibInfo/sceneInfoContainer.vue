@@ -14,6 +14,7 @@ import d3MosaicChart from "@/components/d3MosaicChart/timeline.vue"
 import { useRoute } from 'vue-router'
 // import pointCloud from '@/views/scene/visualization.vue'
 const { query, params } = useRoute()
+const route = useRoute()
 
 const props = defineProps({
   sceneInfo: {
@@ -28,7 +29,7 @@ const props = defineProps({
   }
 })
 
-const iframeUrl = `http://localhost:5173/bevfront/thumbnailsvisualization?dataset=${query.dataset}&app_name=${query.app_name}&client_name=${props.client_name}&reqip=${props.reqip}`
+const iframeUrl = `http://localhost:5173/bevfront/thumbnailsvisualization?dataset=${query.dataset}&app_name=${query.app_name}&client_name=${props.client_name}&reqip=${props.reqip}&sceneid=${route.params.id}`
 // const iframeUrl = `${props.reqip}/bevfront/thumbnailsvisualization?dataset=${query.dataset}&app_name=${query.app_name}&endtime=${query.endtime}&starttime=${query.starttime}&client_name=${props.client_name}&reqip=${props.reqip}`
 
 const getTitle = (item) => {
@@ -66,10 +67,10 @@ const get_camera_video = () => {
   position: relative;
   overflow: hidden;
   box-sizing: border-box;
-  background: #000000;
+  // background: #000000;
   .iframe-area {
     width: 100%;
-    height: calc(100% - 224px);
+    height: calc(100% - 40px);
   }
 
   .timeline {
