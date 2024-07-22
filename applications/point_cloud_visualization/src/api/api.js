@@ -83,3 +83,14 @@ export function func_scenes(data) {
   })
 }
 
+export function func_create_scenes(data) {
+  const urlParams = new URLSearchParams(window.location.search);
+  const reqip= urlParams.get('reqip');
+  let url = reqip ? `${reqip}/api/func_scenes` : `/api/func_scenes`
+  return request({
+    url: url,
+    method:'POST',
+    data
+  })
+}
+

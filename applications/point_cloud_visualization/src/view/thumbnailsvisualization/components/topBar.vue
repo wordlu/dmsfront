@@ -11,7 +11,7 @@
         <el-button @click="visible = !visible">导出
           <el-icon style="width: 24px; height: 24px;"><Download /></el-icon>
         </el-button>
-        <el-button @click="visible = !visible">新增场景
+        <el-button @click="addSceneClick">新增场景
           <el-icon style="width: 24px; height: 24px;"><Plus /></el-icon>
         </el-button>
       </div>
@@ -46,14 +46,163 @@
         <!-- </div> -->
       </div>
     </div>
+    <!-- 添加场景 -->
+    <el-dialog 
+      v-model="addSceneDialogVisible" 
+      title="添加场景" 
+      :before-close="handleClose" 
+      width="50%" 
+      height="100%" modal-class="add-scene-modal">
+      <template #footer>
+        <div class="add-scene-container">
+          <el-form
+            ref="ruleFormRef"
+            style="max-width: 600px"
+            :model="ruleForm"
+            :rules="rules"
+            label-width="auto"
+            class="demo-ruleForm"
+            :size="formSize"
+            status-icon
+          >
+            <el-form-item label="数据集" prop="datasetname">
+              <el-input v-model="ruleForm.datasetname" disabled/>
+            </el-form-item>
+            <el-form-item label="时间" required>
+              <el-date-picker
+                v-model="value1"
+                type="datetimerange"
+                :disabled-date="disableDatetime"
+                range-separator="至"
+                start-placeholder="开始时间"
+                end-placeholder="结束时间"
+              />
+            </el-form-item>
+            <el-form-item label="标签" prop="tag_id">
+              <el-select
+                @change="selectTag"
+                v-model="ruleForm.tag_id"
+                filterable
+                clearable
+                remote
+                reserve-keyword
+                placeholder="请选择标签"
+                :remote-method="remoteMethod"
+                :loading="loading"
+                style="width: 240px"
+              >
+                <el-option
+                  v-for="item in options"
+                  :key="item.id"
+                  :label="item.name"
+                  :value="item.id"
+                />
+              </el-select>
+            </el-form-item>
+            <el-form-item label="标签类型" prop="tag_type">
+              <el-select v-model="ruleForm.tag_type" placeholder="标签类型" disabled>
+              </el-select>
+            </el-form-item>
+            
+          </el-form>
+        </div>
+        <span class="dialog-footer">
+            <el-button @click="addSceneDialogVisible = false">取消</el-button>
+            <el-button class="styleOrange" @click="submitAddTag(ruleFormRef)"  type="primary">确认</el-button>
+        </span>
+      </template>
+    </el-dialog>
   </div>
 </template>
 <script setup>
 import tagsVue from './tags/tagsNew.vue'
 import { Download, Plus, ArrowDown  } from '@element-plus/icons-vue'
-import { func_scenes } from '../../../api/api'
-import { ref, defineEmits } from 'vue'
+import { func_scenes, func_create_scenes } from '../../../api/api'
+import { ref, defineEmits, reactive } from 'vue'
 import { findAll } from '../../../api/jsonApi'
+import { ElMessage } from 'element-plus'
+
+const ruleForm = reactive({
+  "datasetname": "",
+  "dataset": "",
+  "start_time_tamp": null,
+  "end_time_tamp": null,
+  "tag_id": "",
+  "tag_type": ""       
+})
+const options = ref([])
+const value1 = ref([
+  null, null
+])
+
+const disableDatetime = (time) => {
+  if (value1.value[1] && value1.value[0]) {
+    return time.getTime() < value1.value[1].getTime() || time.getTime() > value1.value[0].getTime();
+  }
+  return false;
+};
+const loading = ref(false)
+const remoteMethod = (query) => {
+  if (query) {
+    loading.value = true
+    getTags(query)
+  } else {
+    options.value = []
+  }
+}
+
+const selectTag = (val) => {
+  const type = options.value.find(it => it.id === val).category
+  ruleForm.tag_type = type
+  if (!["道路","行为交互","环境","车辆"].includes(type)) {
+    ruleForm.tag_type = "其他"
+  }
+}
+
+const rules = reactive({
+  datasetname: [
+    { required: true, message: '当前数据集', trigger: 'blur' },
+  ],
+  start_time_tamp: [
+    { required: true, message: '开始时间', trigger: 'change' },
+  ],
+  end_time_tamp: [
+    { required: true, message: '结束时间', trigger: 'change' },
+  ],
+  tag_id:[
+    { required: true, message: '请选择标签', trigger: 'change' },
+  ],
+})
+
+const addSceneClick = () => {
+  addSceneDialogVisible.value = true
+  ruleForm.dataset = sceneInfo.value.dataset
+  ruleForm.datasetname = sceneInfo.value.datasetname
+}
+const addSceneDialogVisible = ref(false)
+const ruleFormRef = ref()
+const submitAddTag = async(formEl) => {
+  if (!formEl) return
+  await formEl.validate((valid, fields) => {
+    if (valid) {
+      func_create_scenes({
+        "dataset": ruleForm.dataset,  //数据集id
+        "start_time_tamp": value1.value[0] ? Math.floor(value1.value[0].getTime() / 1000) : null,        // 开始时间戳
+        "end_time_tamp": value1.value[1] ? Math.floor(value1.value[1].getTime() / 1000) : null,          //结束时间戳
+        "tag_id": ruleForm.tag_id                  // 标签id
+      }).then(res=>{
+        ElMessage({
+          message: '创建场景成功',
+          type: 'success',
+        })
+        addSceneDialogVisible.value = false
+        getSceneInfo()
+      })
+    } else {
+      console.log('error submit!', fields)
+    }
+  })
+}
 
 const urlParams = new URLSearchParams(window.location.search);
 const sceneid = urlParams.get('sceneid')
@@ -106,11 +255,27 @@ const getIcons = () => {
   })
 }
 
+const getTags = (name) => {
+  findAll(`${reqip}/api/ca_dms/models/tags`, {
+    'category': '行为交互,环境,道路,车辆,trip,项目,批次,自定义场景',
+    'filter[name][fuzzy-match]': name
+  }).then((res) => {
+    options.value = res.data.data.map(it => {
+      it.attributes.id = it.id
+      return it.attributes
+    })
+    loading.value = false
+  }).catch((err) => {
+    console.log(err, 'err')
+  })
+}
+
 function getSceneInfo(){
   func_scenes({id:sceneid,version:'v2'}).then(res=>{
     let data = res.data.data.attributes
     data.id = res.data.data.id
     sceneInfo.value = data
+    value1.value = [new Date(data.startdate), new Date(data.enddate)]
     const arr = scenetype.map(it => {
       let sceneGroup = null
       if (it !== "其他") {
@@ -136,8 +301,11 @@ getSceneInfo()
 </script>
 
 <style lang="scss">
+.add-scene-modal {
+  background: rgba(0, 0, 0, 0.25) !important;
+}
 .scene-top-container {
-  padding-right: 24px;
+  padding: 0 10px;
   margin-bottom: 10px;
   width: 100%;
 
