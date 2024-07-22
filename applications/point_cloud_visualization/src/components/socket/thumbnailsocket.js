@@ -220,7 +220,7 @@ export const initAllSocket = ()=>{
 }
 
 //获取视觉数据并渲染
-export const allWsSend = (frame,play)=>{
+export const allWsSend = (frame,play,endframe)=>{
   try{
     let options = {
       frame_index:frame,
@@ -338,8 +338,8 @@ export const allWsSend = (frame,play)=>{
             }
           }
         }
-
-        if(play){
+        console.log("判断结束：",endframe, dataSet.activefame, play)
+        if (play && dataSet.activefame <= endframe) {
           dataSet.activefame++
         }
       }

@@ -29,7 +29,6 @@
       <div id="thumbnails" ref="thumbnailsContainer">
       </div>
     </div>
-    <!-- <div class="vertical-line"></div> -->
   </div>
 </template>
 
@@ -56,7 +55,8 @@ const getDataval = async () => {
   
   return arr.data.data
 }
-
+const endframe = ref(Infinity)
+const startframe = ref(0)
 const createBox = (obj) => {
   const geometry = new THREE.BoxGeometry(obj.dimension_x, obj.dimension_y, obj.dimension_z);
   const material = new THREE.MeshBasicMaterial({ color: 0xFF7900, wireframe: true });
@@ -127,20 +127,25 @@ onMounted(async () => {
 // 遮挡
 const currentScene = ref(null)
 const getMasks = () => {
-  if (currentScene.value && currentScene.value.currentFrame) {
-    maskStart.value = currentScene.value.currentFrame.start * step.value
-    maskWidth.value = (currentScene.value.currentFrame.end - currentScene.value.currentFrame.start) * step.value
-    activeFrame.value = currentScene.value.currentFrame.start
-    dataSet.activefame = currentScene.value.currentFrame.start
-  } else if (currentScene.value && currentScene.value.frame_line) {
-    maskStart.value = currentScene.value.frame_line[0].start * step.value
-    maskWidth.value = (currentScene.value.frame_line[0].end - currentScene.value.frame_line[0].start) * step.value
-    activeFrame.value = currentScene.value.frame_line[0].start
-    dataSet.activefame = currentScene.value.frame_line[0].start
+  const currentFrame = currentScene.value ? (currentScene.value.currentFrame || currentScene.value.frame_line[0]) : null
+  if (currentFrame) {
+    maskStart.value = currentFrame.start * step.value
+    maskWidth.value = (currentFrame.end - currentFrame.start) * step.value
+    activeFrame.value = currentFrame.start
+    dataSet.activefame = currentFrame.start
+    endframe.value = currentFrame.end
+    startframe.value = currentFrame.start
   } else {
     maskStart.value = 0
     maskWidth.value = 0
+    activeFrame.value = 0
+    dataSet.activefame = 0
+    endframe.value = Infinity
+    startframe.value = 0
   }
+  //重置所有状态
+  isStart.value = false;
+  document.querySelector('.Progress_line').style.width = 0
 }
 
 
@@ -190,8 +195,8 @@ watch(info,(newVal)=>{
 watch(()=>dataSet.activefame,(newVal,oldVal)=>{
   if(isStart.value){
     activeFrame.value = dataSet.activefame
-    if(activeFrame.value <= frames_num.value){
-      allWsSend(activeFrame.value,true)
+    if(activeFrame.value <= frames_num.value && activeFrame.value <= endframe.value){
+      allWsSend(activeFrame.value, true, endframe.value)
       document.querySelector('.Progress_line').style.width = step.value * activeFrame.value + 'px'
     }else{
       isStart.value = false;
@@ -222,25 +227,44 @@ const setProgressPosUp = ()=>{
 }
 
 const getData = ()=>{
-  allWsSend(activeFrame.value,false);
+  allWsSend(activeFrame.value, false, endframe.value);
 }
 
 const start=()=>{
   if(!loading.value){
     if(!isStart.value){
-      if(activeFrame.value < frames_num.value){
-        dataSet.activefame ++
-        activeFrame.value = dataSet.activefame
-        allWsSend(activeFrame.value, false)
-        document.querySelector('.Progress_line').style.width = step.value * activeFrame.value + 'px'
-        isStart.value = true
-      }else if(activeFrame.value >= frames_num.value){
-        isStart.value = true
-        dataSet.activefame = 0
-      }else{
-        isStart.value = false;
+      // 置为开启
+      if (endframe.value && endframe.value !== Infinity) {
+        // 单场景
+        if(activeFrame.value < endframe.value){
+          //未到最后一帧
+          dataSet.activefame ++
+          activeFrame.value = dataSet.activefame
+          allWsSend(activeFrame.value, false, endframe.value)
+          document.querySelector('.Progress_line').style.width = step.value * activeFrame.value + 'px'
+          isStart.value = true
+        }else{
+          //到最后一帧之后重新开始
+          dataSet.activefame = startframe.value
+          isStart.value = true
+        }
+      } else {
+        // 全场景
+        if(activeFrame.value < frames_num.value){
+          //未到最后一帧
+          dataSet.activefame ++
+          activeFrame.value = dataSet.activefame
+          allWsSend(activeFrame.value, false, endframe.value)
+          document.querySelector('.Progress_line').style.width = step.value * activeFrame.value + 'px'
+          isStart.value = true
+        }else{
+          //到最后一帧之后重新开始
+          dataSet.activefame = 0
+          isStart.value = true
+        }
       }
     }else{
+      // 置为暂停
       isStart.value = false
     }
   }
@@ -249,10 +273,10 @@ const start=()=>{
 const prev=()=>{
   isStart.value = false
   dataSet.activefame = activeFrame.value
-  if(activeFrame.value > 0){
+  if(activeFrame.value > 0 && activeFrame.value > startframe.value){
     dataSet.activefame --
     activeFrame.value = dataSet.activefame
-    allWsSend(activeFrame.value,false)
+    allWsSend(activeFrame.value, false, endframe.value)
     document.querySelector('.Progress_line').style.width = step.value * activeFrame.value + 'px'
   }
 }
@@ -260,10 +284,10 @@ const prev=()=>{
 const next=()=>{
   isStart.value = false
   dataSet.activefame = activeFrame.value
-  if(activeFrame.value < frames_num.value){
+  if(activeFrame.value < frames_num.value && activeFrame.value < endframe.value){
     dataSet.activefame ++
     activeFrame.value = dataSet.activefame
-    allWsSend(activeFrame.value,false)
+    allWsSend(activeFrame.value, false, endframe.value)
     document.querySelector('.Progress_line').style.width = step.value * activeFrame.value + 'px'
   }
 }
