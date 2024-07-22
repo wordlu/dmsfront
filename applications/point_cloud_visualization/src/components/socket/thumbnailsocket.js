@@ -293,10 +293,12 @@ export const allWsSend = (frame,play,endframe)=>{
               })
             }else{
               console.log("生成车辆的框od--else")
-              odAllGroup.list[i].forEach((item,index)=>{
-                group.remove(odAllGroup[`allGroup_${i}_${index}`]);
-                delete odAllGroup[`allGroup_${i}_${index}`];
-              })
+              if (odAllGroup.list[i]) {
+                odAllGroup.list[i].forEach((item,index)=>{
+                  group.remove(odAllGroup[`allGroup_${i}_${index}`]);
+                  delete odAllGroup[`allGroup_${i}_${index}`];
+                })
+              }
             }
           }
         }

@@ -207,7 +207,8 @@ export const renderODBox = (data,odAllGroup,frame) => {
       // scene.add(mesh,line);
       group.push({mesh:mesh,line:line})
     })
-    odAllGroup.list.push(group)
+    // odAllGroup.list.push(group)
+    odAllGroup.list[frame] = group
   }
   
   return odAllGroup;
