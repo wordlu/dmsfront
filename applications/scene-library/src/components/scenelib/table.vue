@@ -72,13 +72,13 @@
                     endtime:scope.row.endtime,
                     starttime:scope.row.starttime
                   }" :icon="MoreFilled">{{$t(`sceneLib['场景详情']`)}}</el-dropdown-item>
-                  <el-dropdown-item :command="{
+                  <!-- <el-dropdown-item :command="{
                     label:'数据可视化',
                     id:scope.row.id,
                     dataset:scope.row.dataset,
                     endtime:scope.row.endtime,
                     starttime:scope.row.starttime
-                  }" :icon="MoreFilled">{{$t(`sceneLib['数据可视化']`)}}</el-dropdown-item>
+                  }" :icon="MoreFilled">{{$t(`sceneLib['数据可视化']`)}}</el-dropdown-item> -->
                   <!-- <el-dropdown-item :icon="MoreFilled">场景详情</el-dropdown-item> -->
                   <!-- <el-dropdown-item command="编辑" :icon="MoreFilled">编辑</el-dropdown-item>
                   <el-dropdown-item command="删除" :icon="MoreFilled">删除</el-dropdown-item> -->

@@ -335,6 +335,7 @@ const maskStyle = computed(() => {
   width: 160px; /* Example size */
   height: 160px; /* Example size */
   border-right: 1px dashed rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
 }
 
 .highlight {

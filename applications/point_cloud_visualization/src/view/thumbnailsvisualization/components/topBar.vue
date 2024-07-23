@@ -358,6 +358,7 @@ getSceneInfo()
     justify-content: space-between;
     width: 100%;
     align-items: center;
+    margin-bottom: 10px;
 
     .dataInfo{
       display: flex;

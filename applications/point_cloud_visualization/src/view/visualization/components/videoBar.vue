@@ -143,20 +143,12 @@ const next=()=>{
         @mouseup="setProgressPosUp"
         @mousemove="progressMove">
         <div class="Progress_line"></div>
-        <div class="vertical-line" style="left: 200px;"></div>
       </div>
     </div>
   </div>
 </template>
 
 <style lang="scss">
-.vertical-line {
-  position: absolute;
-  top: 0;
-  width: 2px;
-  height: 100%;
-  background-color: red;
-}
 #videoBar{
   position: absolute;
   left: 8px;

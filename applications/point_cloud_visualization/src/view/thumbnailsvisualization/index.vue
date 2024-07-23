@@ -52,7 +52,7 @@ const y = ref(document.documentElement.clientHeight - 620)
   height: 100%;
   .view{
     width: 100%;
-    height: calc(100vh - 115px);
+    height: calc(100vh - 125px);
     display: flex;
     #toolBar{
       height: 100%;
