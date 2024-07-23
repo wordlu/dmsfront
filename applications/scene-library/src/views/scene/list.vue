@@ -66,6 +66,7 @@ import importTagging from '@/components/importTaggingTool/dialog.vue'
 
 import jsCookie from 'js-cookie'
 const route = useRoute();
+const dialogVisible = ref(false)
 
 onMounted(() => {
   // 默认搜索跳转过来的场景

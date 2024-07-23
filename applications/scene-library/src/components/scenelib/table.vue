@@ -9,7 +9,7 @@
         label="场景库名称">
         <template #default="scope">
           <div class="scene-name">
-            <el-tooltip class="item"  :key="index" effect="dark" :content="filterTags(scope.row.tag) ? filterTags(scope.row.tag).name : '--'" placement="top">
+            <el-tooltip class="item" effect="dark" :content="filterTags(scope.row.tag) ? filterTags(scope.row.tag).name : '--'" placement="top">
               <!-- {{filterTags(scope.row.tag)}} -->
               <span v-if="filterTags(scope.row.tag)?.sub =='custom'">
                 <!-- {{filterTags(scope.row.tag)?.sub =='custom'}} -->
