@@ -65,7 +65,8 @@ const y = ref(document.documentElement.clientHeight - 620)
       position: relative;
       .container{
         width: 100%;
-        height: 50%;
+        // height: 50%;
+        height: calc(100% - 230px);
       }
     }
     .vdr-container.active{

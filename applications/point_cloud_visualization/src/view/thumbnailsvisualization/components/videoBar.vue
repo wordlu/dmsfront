@@ -317,8 +317,10 @@ const maskStyle = computed(() => {
   bottom: 0;
   // left: 20px;
   // right: 20px;
-  width: 100%;
-  height: calc(50% - 50px);
+  // width: 100%;
+  width: calc(100% - 12px);
+  margin: 0 6px;
+  height: 180px;
   background: rgba(255, 255, 255, 0.35);
   z-index: 2;
   transition: clip-path 0.3s ease;
@@ -332,8 +334,7 @@ const maskStyle = computed(() => {
   position: relative;
   width: 160px; /* Example size */
   height: 160px; /* Example size */
-  // border: 1px solid #ccc;
-  // margin: 2px 0;
+  border-right: 1px dashed rgba(255, 255, 255, 0.2);
 }
 
 .highlight {
@@ -359,13 +360,14 @@ const maskStyle = computed(() => {
   z-index: 999;
   color: #ffffff;
   width: calc(100% - 16px);
-  height: 50%;
+  height: 230px;
   background: transparent;
   border-radius: 8px;
   display: flex;
   flex-direction: column;
   align-items: center;
   width: 100%;
+
   .marginLeft3{
     margin-left: 3px;
   }
@@ -384,6 +386,7 @@ const maskStyle = computed(() => {
     height: 40px;
     align-items: center;
     margin-bottom: 10px;
+
     .control-item{
       border: 1px solid #FFFFFF1F;
       width: 30px;
@@ -394,6 +397,7 @@ const maskStyle = computed(() => {
       border-radius: 50%;
       cursor: pointer;
     }
+
     .control-stop{
       border: 1px solid #FFFFFF1F;
       width: 40px;
@@ -407,19 +411,21 @@ const maskStyle = computed(() => {
   }
   #thumbnails {
     flex: 1;
-    width: 100%;
-    // padding: 0 20px;
+    /* width: 100%; */
     display: flex;
-    // padding: 10px;
-    // background: red;
+    border-top: 1px solid #fff;
+    margin-top: 4px;
+    border-bottom: 1px solid #fff;
+    border-left: 4px solid #fff;
+    border-right: 4px solid #fff;
+    margin: 4px 6px;
   }
   .Progress-thumbnails{
     width: 100%;
-    // flex: 1;
     height: 10px;
-    // padding: 0 20px;
     display: flex;
     align-items: center;
+    padding: 0 6px;
     .Progress_back{
       width: 100%;
       height: 8px;
