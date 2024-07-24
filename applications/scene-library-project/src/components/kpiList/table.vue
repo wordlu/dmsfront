@@ -39,7 +39,7 @@
     </div>
     <el-table ref="multipleTable" :key="subStep" :data="tableData" stripe
       style="width: 100%;height: calc(100vh - 340px);overflow: auto;">
-      <el-table-column prop="id" label="ID" show-overflow-tooltip width="240px">
+      <el-table-column prop="id" label="ID" show-overflow-tooltip >
         <template slot-scope="scope">
           {{ scope.row.id }}
         </template>
@@ -51,19 +51,19 @@
           </div>
         </template>
       </el-table-column>
-      <el-table-column label="原始数据集" width="200px" show-overflow-tooltip>
+      <el-table-column label="原始数据集" show-overflow-tooltip>
         <template slot-scope="scope">
           {{ scope.row.dut_dataset }}
         </template>
       </el-table-column>
       <!-- dut_dataset_tags -->
-      <el-table-column label="原始tag" align="center" width="100px">
+      <el-table-column label="原始tag" align="center">
         <template slot-scope="scope">
           <tags v-if="iconsall.length > 0" :icons="filterTags(scope.row.dut_dataset_tags)" :hasClear="false" />
         </template>
       </el-table-column>
       <!-- 任务起始时间 -->
-      <el-table-column label="任务起始时间" width="250" align="center">
+      <el-table-column label="任务起始时间" align="center">
         <template slot-scope="scope">
           <div style="display:flex; flex-direction:column; align-items: center;">
             <div>{{ formatter(scope.row.startdate, "yyyy-MM-dd hh:mm:ss") }}</div>
@@ -72,22 +72,21 @@
           </div>
         </template>
       </el-table-column>
-      <el-table-column label="真值数据集" width="200px" show-overflow-tooltip>
+      <!-- <el-table-column label="真值数据集" width="200px" show-overflow-tooltip>
         <template slot-scope="scope">
           {{ scope.row.gt_dataset }}
         </template>
       </el-table-column>
-      <!-- gt_dataset_tags -->
       <el-table-column label="真值tag" align="center" width="100px">
         <template slot-scope="scope">
           <tags v-if="iconsall.length > 0" :icons="filterTags(scope.row.gt_dataset_tags)" :hasClear="false" />
         </template>
-      </el-table-column>
-      <el-table-column prop="description" show-overflow-tooltip align="center" label="描述">
+      </el-table-column> -->
+      <!-- <el-table-column prop="description" show-overflow-tooltip align="center" label="描述">
         <template slot-scope="scope">
           {{ scope.row.description }}
         </template>
-      </el-table-column>
+      </el-table-column> -->
       <el-table-column prop="name" label="操作" width="50">
         <template slot-scope="scope">
           <el-dropdown @command="(val) => handleCommand(val, scope.row)">
@@ -118,13 +117,8 @@
       :before-close="handleClose">
       <span>
         <el-form :model="ruleForm" :rules="rules" ref="ruleForm" size="mini" label-width="100px" class="create-task-gt-dut">
-          <el-form-item label="DUT数据集" prop="dutdatasetValue">
-            <div class="dataset-select">
-              <el-radio-group v-model="datasetcat_dut" style="margin-bottom: 20px;" disabled>
-                <el-radio-button label="OBU">车端</el-radio-button>
-                <el-radio-button label="RSU">场端</el-radio-button>
-              </el-radio-group>
-              <el-select v-model="ruleForm.dutdatasetValue" placeholder="请选择">
+          <el-form-item label="数据集" prop="datasetValue">
+              <el-select v-model="ruleForm.datasetValue" placeholder="请选择">
                 <el-option
                   v-for="item in dutdatasets"
                   :key="item.id"
@@ -132,23 +126,6 @@
                   :value="item.id">
                 </el-option>
               </el-select>
-            </div>
-          </el-form-item>
-          <el-form-item label="GT数据集" prop="gtdatasetValue">
-            <div class="dataset-select">
-              <el-radio-group v-model="datasetcat_gt" style="margin-bottom: 20px;" disabled>
-                <el-radio-button label="OBU">车端</el-radio-button>
-                <el-radio-button label="RSU">场端</el-radio-button>
-              </el-radio-group>
-              <el-select v-model="ruleForm.gtdatasetValue" placeholder="请选择">
-                <el-option
-                  v-for="item in gtdatasets"
-                  :key="item.id"
-                  :label="item.name"
-                  :value="item.id">
-                </el-option>
-              </el-select>
-            </div>
           </el-form-item>
           <!-- 参数配置 -->
           <el-form-item label="" prop="script" v-if="showDetail" class="params-setup">
@@ -258,11 +235,8 @@ export default {
       dialogVisible: false,
       count: 0,
       rules: {
-        dutdatasetValue: [
+        datasetValue: [
           { required: true, message: '请选择DUT数据集', trigger: 'change' }
-        ],
-        gtdatasetValue: [
-          { required: true, message: '请选择GT数据集', trigger: 'change' }
         ],
       },
       searchForm:{
@@ -273,8 +247,7 @@ export default {
         operator: [],
       },
       ruleForm: {
-        gtdatasetValue: '',
-        dutdatasetValue: '',
+        datasetValue: '',
         datasetValue: '',
         connector: 'label-data-connector',
         tag_id: '',
@@ -283,8 +256,7 @@ export default {
         description:'',
       },
       resetRuleForm: {
-        gtdatasetValue: '',
-        dutdatasetValue: '',
+        datasetValue: '',
         datasetValue: '',
         connector: 'label-data-connector',
         tag_id: '',
@@ -311,7 +283,6 @@ export default {
       DetailsDialogDataHeader: [],
       DetailsDialogComments: [],
       DetailsDialogCommentsHeader: [],
-      // tableHead: [],
       skipSubStep: '',
       chartStepName: '任务统计',
       cardArray: {},
@@ -471,8 +442,12 @@ export default {
     getDatasetList(type) {
       if (!this.showTags) return;
       const ip = this.filterTagsVueIP
-      const tagid = this.getTagId(type)
-      findAll(`${ip}/api/ca_dms/models/datasets`, {"tags": tagid}).then(res => {
+      const ingressValue = ip.split('://')[1].split('.')[0]
+      findAll(`${ip}/api/ca_dms/models/datasets`, {
+        "project": ingressValue,
+        "sort": "-created",
+        "filter[created][min]":'2000-01-01 00:00:00'
+      }).then(res => {
         const data = res.data.map(it => {
           const item = it.attributes
           item.id = it.id
@@ -483,7 +458,7 @@ export default {
       })
     },
     createTask() {
-      this.getDatasetList('gtdatasets')
+      // this.getDatasetList('gtdatasets')
       this.getDatasetList('dutdatasets')
       this.getParams()
       this.dialogVisible = true
@@ -494,24 +469,14 @@ export default {
         if (valid) {
           const input_node_datasets_array =  [
             {
-                "tag_ids": [
-                  this.getTagId('gtdatasets')
-                ],
-                "dataset": this.ruleForm.gtdatasetValue
+                "dataset": this.ruleForm.datasetValue
             },
-            {
-                "tag_ids": [
-                  this.getTagId('dutdatasets')
-                ],
-                "dataset": this.ruleForm.dutdatasetValue
-            }
           ]
           const postData = {
             flow:  this.getFlowId(),
             owner: jsCookie.get('account'),
             parameters: this.execParams,
-            input_node_datasets: input_node_datasets_array,
-            description: this.ruleForm.description
+            input_node_datasets: input_node_datasets_array
           }
           updateFlowExecute(this.filterTagsVueIP, postData).then(res => {
             this.dialogVisible = false
@@ -609,12 +574,7 @@ export default {
     handleCommand(command, row) {
       const flowId = this.getFlowId()
       if(command == '数据详情'){
-        this.$router.push(`/project/projectTruthValueFlowHistory/${flowId}?executionId=${row.id}&reqip=${this.filterTagsVueIP}&redirect=truthValueDataset/kpi/${this.$route.params.id}`)
-      } else if(command == '成果'){
-        this.$router.push(`/project/kpiManageInfoTruthValue/${row.id}?reqip=${this.filterTagsVueIP}`)
-      } else if(command == '创建报告'){
-        this.sceneInfo = row
-        this.createKpiVisible = true
+        this.$router.push(`/project/projectTruthValueFlowHistory/${flowId}?executionId=${row.id}&reqip=${this.filterTagsVueIP}&redirect=sceneLibraryProject/tasklists`)
       }
     }
   },

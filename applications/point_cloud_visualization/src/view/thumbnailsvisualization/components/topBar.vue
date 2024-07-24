@@ -275,7 +275,7 @@ function getSceneInfo(){
     let data = res.data.data.attributes
     data.id = res.data.data.id
     sceneInfo.value = data
-    value1.value = [new Date(data.startdate), new Date(data.enddate)]
+    value1.value = [new Date(parseInt(data.dataset_starttime/1000000)), new Date(parseInt(data.dataset_endtime/1000000))]
     const arr = scenetype.map(it => {
       let sceneGroup = null
       if (it !== "其他") {
