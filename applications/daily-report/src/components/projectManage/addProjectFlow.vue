@@ -382,7 +382,8 @@
               'name', query
             ]
           }
-          this.resources = (await this.$api['findAll']('structures', params)).data
+          const resources = (await this.$api['findAll']('structures', params)).data
+          this.resources = resources
           this.loading = false
         } else {
           this.options = [];
@@ -397,7 +398,9 @@
               'name', query
             ]
           }
-          this.sources = (await this.$api['findAll']('structures', params)).data
+          // this.sources = (await this.$api['findAll']('structures', params)).data
+          const sources = (await this.$api['findAll']('structures', params)).data
+          this.sources = sources.filter(it => it.name !== 'PMO' && it.name !== '总经办')
           this.loading = false
         } else {
           this.options = [];
