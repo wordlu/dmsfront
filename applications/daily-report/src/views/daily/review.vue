@@ -14,7 +14,7 @@
       <searchFrom @setSearchInfo="getSearchInfo" :projects="projectGroupOptions"  :searchInfo="searchInfo" :func_report_bulk_review="func_report_bulk_review"  :listType="{name:'dailyReview'}" />
       
     </el-card>
-    <el-card class="box-card" style="height:76.5vh;display: flex;" shadow="never">
+    <el-card class="box-card" style="height:calc(100vh - 260px);display: flex;" shadow="never">
       <dailyListVue ref="dailyListVue" :searchInfo="searchInfo" :listType="{name:'dailyReview'}" @openReViewDaily="openReViewDaily" />
       <reViewDaily :reViewDailyProps="reViewDailyProps" v-if="reViewDailyProps.dialogVisible"/>
     </el-card>

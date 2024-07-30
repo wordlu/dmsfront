@@ -177,6 +177,7 @@ export default {
       return row.normaltime + row.overtime
     },
     async getTableData(n) {
+      if(!this.project) return;
       this.loading = true
       if (!n) {
         const date = new Date();

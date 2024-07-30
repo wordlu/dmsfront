@@ -16,7 +16,7 @@
       </div>
       <searchFrom  ref="childRef" @setSearchInfo="getSearchInfo" @openEditerDaily="openEditerDaily" :listType="{ name: 'dailyList' }" :not_writeList="not_write" :projects="projectGroupOptions"/>
     </el-card>
-    <el-card class="box-card" style="height:72.5vh;display: flex;" shadow="never">
+    <el-card class="box-card" style="height:calc(100vh - 260px);display: flex;" shadow="never">
       <dailyListVue :searchInfo="searchInfo" :reList="reList" :projectReviewers="projectReviewers" :listType="{ name: 'dailyList' }" @openEditerDaily="openEditerDaily"  @openReViewDaily="openReViewDaily"/>
       <editerDailyVue :projectReviewers="projectReviewers" :projectGroupOptions="projectGroupOptions" :user_department="user_department" :allProjectLevel1="allProjectLevel1" :editerDailyProps="editerDailyProps" @closeEditer="closeEditer"  @writeUprefresh="writeUprefresh" v-if="editerDailyProps.dialogVisible" />
       <reViewDaily :reViewDailyProps="reViewDailyProps" v-if="reViewDailyProps.dialogVisible"/>
