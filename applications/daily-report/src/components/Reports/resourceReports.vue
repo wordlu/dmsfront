@@ -212,7 +212,7 @@ export default {
     getIdleDays(totalnormal) {
       if (totalnormal) {
         const days = (totalnormal / 8).toFixed(2)
-        return this.requiredDays - days
+        return (this.requiredDays - days).toFixed(2)
       }
       return this.requiredDays
     },

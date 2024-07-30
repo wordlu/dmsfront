@@ -47,19 +47,19 @@
         align="center"
         style="padding: 0;">
       </el-table-column>
-      <el-table-column
+      <!-- <el-table-column
         prop="overtime"
         align="center"
-        label="加班工时">
-      </el-table-column>
-      <el-table-column
+        label="加班工时"> -->
+      <!-- </el-table-column> -->
+      <!-- <el-table-column
         prop="alltime"
         align="center"
         label="合计">
         <template slot-scope="scope">
           {{ getAllTime(scope.row) }}
         </template>
-      </el-table-column>
+      </el-table-column> -->
     </el-table>
   </div>
 </template>
@@ -82,10 +82,10 @@ export default {
         {"projectname":"项目"},
         {"account":"人员"},
         {"worktype1":"工时类型(一类)"},
-        {"worktype2":"工时类型(一类)"},
+        {"worktype2":"工时类型(二类)"},
         {"normaltime":"正常工时"},
-        {"overtime":"加班工时"},
-        {"alltime":"合计"}
+        // {"overtime":"加班工时"},
+        // {"alltime":"合计"}
       ],
     }
   },
