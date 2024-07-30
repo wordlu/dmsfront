@@ -18,7 +18,7 @@
           </div>
         </el-dropdown-menu>
       </el-dropdown>
-      <el-button size="mini" class="button-normal" icon="el-icon-upload2" @click="updateFile()" plain v-if="accountValue =='alfredyang'">日 报 导 入</el-button>
+      <el-button size="mini" class="button-normal" :disabled="btnEnabled('buttonReportImport')" icon="el-icon-upload2" @click="updateFile()" plain v-if="!btnEnabled('buttonReportImport')">日 报 导 入</el-button>
       <el-button type="primary" size="mini" icon="el-icon-plus" @click="openEditerDaily('write')">填 写 日 报</el-button>
     </div>
     <uploadFileVue :uploadFileProps="uploadFileProps" @reList="reList" v-if="uploadFileProps.dialogVisible"/>
@@ -28,6 +28,7 @@
 <script>
 import Cookies from 'js-cookie'
 import uploadFileVue from '@/components/projectManage/uploadFile2.vue'
+import {fetchComponentsAction } from '@/api/dailyReport'
 export default {
   components:{
     uploadFileVue
@@ -112,7 +113,8 @@ export default {
       accounts:[],
       projects:[],
       projects2:[],
-      members:[]
+      members:[],
+      actions:[],//权限
     }
   },
   computed: {
@@ -127,6 +129,13 @@ export default {
   },
   created() {
     this.getNowTime()
+    // 日报获取权限
+    const data = {
+      LDProject: encodeURI('dailyReport')
+    }
+    fetchComponentsAction(data).then(res=>{
+      this.actions = res.frontend
+    })
   },
   mounted() {
     this.accountValue = this.getCookieValue('account');
@@ -152,6 +161,10 @@ export default {
     })
   },
   methods:{
+    btnEnabled(btn){
+      return !this.actions.includes(btn)
+      // return false
+    },
     getCookieValue(cookieName) {
       const cookies = document.cookie.split('; ');
 
