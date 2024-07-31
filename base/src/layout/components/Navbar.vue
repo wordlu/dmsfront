@@ -1,12 +1,15 @@
 <template>
   <div class="layout1-navbar">
     <div class="right-menu" id="topBar">
-      <template v-if="device!=='mobile' && $keycloak.client_name !== 'daily-report'">
+      <!-- <template v-if="device!=='mobile' && $keycloak.client_name !== 'daily-report'"> -->
         <!-- <search id="header-search" class="right-menu-item" />
         <screenfull id="screenfull" class="right-menu-item hover-effect" />
         <lang-select class="right-menu-item hover-effect" /> -->
-        <img class="login" :src="require('@/assets/images/Union.png')" alt="">
-      </template>
+        <div class="logos">
+          <img class="login" :src="require('@/assets/images/Union.png')" alt="">
+        </div>
+      <!-- </template> -->
+      <h4 class="tips" title="员工上报的工时仅作为项目管理参考，员工的实际出勤时长及加班情况均以北森考勤管理系统的数据为准。">员工上报的工时仅作为项目管理参考，员工的实际出勤时长及加班情况均以北森考勤管理系统的数据为准。</h4>
       <el-dropdown class="avatar-container right-menu-item hover-effect" trigger="click">
         <div class="avatar-wrapper userSet">
           <img class="userImg" :src="require('@/assets/images/Ellipse 1.png')" alt="">
@@ -291,6 +294,23 @@ export default {
     float: right;
     height: 100%;
     line-height: 50px;
+
+    .logos {
+      display: flex;
+      align-items: center;
+      margin-right: 20px;
+      
+    }
+
+    .tips {
+        color: red;
+        width: 800px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        text-wrap: nowrap;
+        height: 48px;
+        padding-bottom: 6px;
+      }
 
     &:focus {
       outline: none;

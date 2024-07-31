@@ -400,7 +400,7 @@
           }
           // this.sources = (await this.$api['findAll']('structures', params)).data
           const sources = (await this.$api['findAll']('structures', params)).data
-          this.sources = sources.filter(it => it.name !== 'PMO' && it.name !== '总经办')
+          this.sources = sources.filter(it => it.name !== 'PMO')
           this.loading = false
         } else {
           this.options = [];
