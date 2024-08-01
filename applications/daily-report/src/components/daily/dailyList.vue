@@ -412,7 +412,20 @@ export default {
           "status": "审核通过"
         }
       });
-      const requests = params.map(param => func_approve_flow_review(param));
+      console.log("params----------",params)
+      //去除重复数据
+      const uniqueData = [];
+      const uniqueKeys = new Set();
+
+      for (const item of params) {
+          const key = `${item.flow}-${item.step}`;
+          if (!uniqueKeys.has(key)) {
+              uniqueKeys.add(key);
+              uniqueData.push(item);
+          }
+      }
+      console.log("uniqueData----------",uniqueData)
+      const requests = uniqueData.map(param => func_approve_flow_review(param));
       const responses = await Promise.allSettled(requests);
       const errorArr = responses
         .filter(result => result.status === 'rejected')
