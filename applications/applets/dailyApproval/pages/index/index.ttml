@@ -1,0 +1,59 @@
+<view class="intro">
+  <view class="search-area">
+    <view class="search-container">
+      <view class="search-item">
+        <!-- <label for="dropdown" class="option-name">
+         项目：{{selectedOption.name}}
+        </label> -->
+        <picker mode="selector" range="{{options}}" range-key="name" bindchange="onDropdownChange">
+          <view class="option-item">
+            <label for="dropdown" class="option-name">
+              {{selectedOption.name}}
+             </label>
+            <view class="icon">
+            </view>
+          </view>
+        </picker>
+      </view>
+      <view class="search-item">
+        <!-- <label for="dropdown" class="">
+          人员：{{selectedPeopleOption}}
+        </label> -->
+        <picker mode="selector" range="{{peopleoptions}}" range-key="name" bindchange="onpeopleDropdownChange">
+          <view class="option-item">
+            <label for="dropdown" class="option-name">
+              {{selectedPeopleOption.name}}
+             </label>
+            <view class="icon">
+            </view>
+          </view>
+        </picker>
+      </view>
+    </view>
+    <view class="reviews-btn-area">
+      <!-- <text class="cancel-check-btn" bindtap="cancelCheckBtn">取消</text> -->
+      <button class="reviews-btn" bindtap="bulkReview">批量审批</button>
+    </view>
+  </view>
+  <view class="lists" tt:if="{{reportList.length > 0}}">
+    <view class="card-area" tt:for="{{reportList}}" tt:key="id" tt:for-index="idx" tt:for-item="report">
+      <!-- <checkbox value="cb" hidden="{{showCheckBtnBool}}" checked="{{item.checked}}" class="check-item" /> -->
+     
+      <view class="card" data-id="{{report.id}}" bindtap="gotopage" >
+        <view class="show-detail">
+          <view class="top">
+            <view class="status">{{report.submitterValue}}</view>
+            <view class="time">{{report.datadateValue}}</view>
+          </view>
+          <view class="detail">查看详情</view>
+        </view>
+        <!-- <view class="title">{{report.projectkeyValue1}}</view>
+        <view class="desc">{{report.datawrap[0].data.summary}}</view> -->
+        <view class="title-sum"  tt:for="{{report.datawrapValue}}" tt:for-index="idx" tt:for-item="task">
+          {{task.projectkeyValue}}: {{task.arr.length}} 条
+        </view>
+      </view>
+    </view>
+  </view>
+  <view class="empty" tt:else>暂无数据</view>
+</view>
