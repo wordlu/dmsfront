@@ -330,20 +330,15 @@ Page({
 
     const requests = uniqueData.map(param => this.pass(param));
     const responses = await Promise.allSettled(requests);
-    const errorArr = responses.filter(result => result.status === 'rejected')
-    if(errorArr.length > 0) {
-      msg=`批量审核通过${multipleSelection.length - errorArr.length}条,${errorArr.length}条审批失败`
-    } else {
-      msg = `批量审核通过${multipleSelection.length}条`
-    }
-    tt.hideLoading({ 
-      success(res) {
-        console.log(JSON.stringify(res));
-      },
-      fail(res) {
-        console.log(`hideLoading fail: ${JSON.stringify(res)}`);
-      }
-    });
+    // const errorArr = responses.filter(result => result.status === 'rejected')
+    // console.log("errorArr===", errorArr)
+    // if(errorArr.length > 0) {
+    //   msg=`批量审核通过${multipleSelection.length - errorArr.length}条,${errorArr.length}条审批失败`
+    // } else {
+    //   msg = `批量审核通过${multipleSelection.length}条`
+    // }
+    msg = `批量审核通过${multipleSelection.length}条`
+    tt.hideLoading();
     const _this = this
     tt.showToast({
       title: msg,
