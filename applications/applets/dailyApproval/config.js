@@ -1,6 +1,6 @@
 // config.js
 const config = {
-  appid: 'cli_a62b7b0e7af9900b',
+  appid: 'cli_a62b7a8b305d100c',
   // appSecret: 'your_app_secret_here'
 };
 
