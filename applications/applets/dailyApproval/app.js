@@ -1,3 +1,5 @@
+import config from './config';
+
 App({
   onLaunch: async function () {
     tt.showLoading({
@@ -73,12 +75,13 @@ App({
     });
   },
   getToken(code) {
+    const app_id = config.appid;
     return new Promise((resolve, reject) => {
       const url = 'http://daily-report.118.194.240.189.nip.io:38394/api/func-exchange-token';
       tt.request({
         url: url,
         method: 'POST',
-        data: { code },
+        data: { code, app_id, "oidc": "feishu" },
         success: (res) => {
           if (res.data) {
             // 判断权限

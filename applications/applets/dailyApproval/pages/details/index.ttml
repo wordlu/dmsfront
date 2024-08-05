@@ -29,7 +29,7 @@
   </view>
   <view class="footer">
     <view class="footer-btn">
-      <button class="reviews-btn-refuse" type="default" size="mini" bindtap="refuse">× 拒绝</button>
+      <button class="reviews-btn-refuse" type="default" size="mini" bindtap="refuse">X 拒绝</button>
     </view>
     <view class="footer-btn">
       <button class="reviews-btn-approve" type="default" size="mini" bindtap="pass">√ 同意</button>
