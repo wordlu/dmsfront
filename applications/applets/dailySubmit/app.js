@@ -8,19 +8,20 @@ App({
     });
     this.ensureToken()
   },
-  ensureToken() {
+  async ensureToken() {
     const token = tt.getStorageSync('authToken');
+    console.log("====token", token)
     if (token) {
       return Promise.resolve(token);
     }
 
     if (!this.globalData.tokenPromise) {
-      this.refreshToken()
+      await this.refreshToken()
     }
 
     return this.globalData.tokenPromise;
   },
-  refreshToken() {
+  async refreshToken() {
     this.globalData.tokenPromise = this.requestAccess()
       .then(this.getToken)
       .then(tokendata => {
@@ -66,6 +67,7 @@ App({
           if (res.data) {
             // 判断权限
             if (res.data.auth_info.resource_access['dailyReport']) {
+              console.log(res,"=========res.token")
               resolve(res.data);
             } else {
               tt.showModal({

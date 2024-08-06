@@ -20,7 +20,7 @@ const request = (options) => {
           resolve(res.data);
         } else {
           handleError(res, options);
-          reject(res.data);
+          // reject(res.data);
         }
       },
       fail: (err) => {
@@ -43,12 +43,15 @@ const handleError = (response, options) => {
       title: '登录已过期，正在重新登录',
       icon: 'none',
       complete: () => {
-        handleTokenExpired().then(()=>{
-          // 重新获取 token 后重试请求
-          request(options, true).then(resolve).catch(reject);
-        }).catch(err => {
-          reject(err);
+        tt.clearStorage({ 
+          success(res) {
+            console.log(JSON.stringify(res));
+          },
+          fail(res) {
+            console.log(`clearStorage fail: ${JSON.stringify(res)}`);
+          }
         });
+        handleTokenExpired(options)
       }
     });
   } else {
@@ -59,9 +62,16 @@ const handleError = (response, options) => {
   }
 };
 
-const handleTokenExpired = () => {
+const handleTokenExpired = (options) => {
   const app = getApp();
-  app.refreshToken()
+  app.ensureToken().then((res)=>{
+    console.log(res)
+    tt.redirectTo({
+      url: '/pages/index/index',
+    });
+  }).catch(err => {
+    reject(err);
+  });
 }
 
 module.exports = {

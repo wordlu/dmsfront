@@ -19,21 +19,110 @@
         </view>
         <view class="details">
           <picker mode="selector" range="{{projectList}}" bindchange="handleProjectChange" data-index="{{index}}">
-            <view class="picker">
-              项目: {{tasks[index].project || '请选择项目'}}
+            <view class="picker picker-border">
+              <view class="left">
+                项目名称 <view class="required-icon">*</view>
+              </view>
+              <view class="right" tt:if="{{!tasks[index].project}}">请选择 ›</view>
+              <view tt:else>{{tasks[index].project}} <text style="color: #8D91A5;">›</text></view>
             </view>
           </picker>
-          <picker mode="selector" range="{{typeList}}" bindchange="handleTypeChange" data-index="{{index}}">
-            <view class="picker">
-              公示类型: {{tasks[index].type || '请选择公示类型'}}
+          <picker mode="selector" range="{{projectList}}" bindchange="handleProjectChange" data-index="{{index}}" disabled>
+            <view class="picker picker-border">
+              <view class="left">
+                项目缩写
+              </view>
+              <view class="right" tt:if="{{!tasks[index].project}}">›</view>
+              <view tt:else>{{tasks[index].projectkey}} <text style="color: #8D91A5;">›</text></view>
             </view>
           </picker>
-          <input placeholder="工时" bindinput="handleHourChange" data-index="{{index}}" value="{{tasks[index].hour}}" />
-          <textarea placeholder="任务描述" bindinput="handleDescriptionChange" data-index="{{index}}" value="{{tasks[index].description}}" />
+          <!-- <view class="checkbox">
+            <checkbox value="cb" checked="{{selected}}" disabled />是否为售前机会
+          </view> -->
+          <picker mode="selector" range="{{projectList}}" bindchange="handleProjectChange" data-index="{{index}}" disabled>
+            <view class="picker picker-border">
+              <view class="left">
+                是否为售前机会
+              </view>
+              <view class="right" tt:if="{{!tasks[index].project}}">›</view>
+              <view tt:else>{{tasks[index].project}} <text style="color: #8D91A5;">›</text></view>
+            </view>
+          </picker>
+          <picker mode="selector" range="{{projectList}}" bindchange="handleProjectChange" data-index="{{index}}" disabled>
+            <view class="picker picker-border">
+              <view class="left">
+                项目编号
+              </view>
+              <view class="right" tt:if="{{!tasks[index].project}}">›</view>
+              <view tt:else>{{tasks[index].project}} <text style="color: #8D91A5;">›</text></view>
+            </view>
+          </picker>
+          <picker mode="selector" range="{{projectList}}" bindchange="handleProjectChange" data-index="{{index}}" disabled>
+            <view class="picker picker-border">
+              <view class="left">
+                部门名称
+              </view>
+              <view class="right" tt:if="{{!tasks[index].project}}">›</view>
+              <view tt:else>{{tasks[index].project}} <text style="color: #8D91A5;">›</text></view>
+            </view>
+          </picker>
+          <picker mode="selector" range="{{projectList}}" bindchange="handleProjectChange" data-index="{{index}}" disabled>
+            <view class="picker picker-border">
+              <view class="left">
+                工时类型（一类）
+              </view>
+              <view class="right" tt:if="{{!tasks[index].project}}">›</view>
+              <view tt:else>{{tasks[index].project}} <text style="color: #8D91A5;">›</text></view>
+            </view>
+          </picker>
+          <!-- <textarea placeholder="任务" bindinput="handleDescriptionChange" data-index="{{index}}" value="{{tasks[index].description}}" /> -->
+          <view class="hour-input picker-border">
+            <text class="hour-label">任务<view class="required-icon">*</view></text>
+            <input class="hour-input-field" type="number" placeholder="请输入" bindinput="handleHourChange" data-index="{{index}}" value="{{tasks[index].hour}}" />
+          </view>  
+          <picker mode="selector" range="{{projectList}}" bindchange="handleProjectChange" data-index="{{index}}">
+            <view class="picker picker-border">
+              <view class="left">
+                工时类型（二类）<view class="required-icon">*</view>
+              </view>
+              <view class="right" tt:if="{{!tasks[index].project}}">请选择 ›</view>
+              <view tt:else>{{tasks[index].project}} <text style="color: #8D91A5;">›</text></view>
+            </view>
+          </picker>
+          <view class="hour-input picker-border">
+            <text class="hour-label">工时(小时)<view class="required-icon">*</view></text>
+            <input class="hour-input-field" type="number" placeholder="请输入" bindinput="handleHourChange" data-index="{{index}}" value="{{tasks[index].hour}}" />
+          </view>          
+          <picker mode="selector" range="{{projectList}}" bindchange="handleProjectChange" data-index="{{index}}">
+            <view class="picker picker-border">
+              <view class="left">
+                状态<view class="required-icon">*</view>
+              </view>
+              <view class="right" tt:if="{{!tasks[index].project}}">请选择 ›</view>
+              <view tt:else>{{tasks[index].project}} <text style="color: #8D91A5;">›</text></view>
+            </view>
+          </picker>
+          <view class="hour-input">
+            <text class="hour-label">进展描述<view class="required-icon">*</view></text>
+            <input class="hour-input-field" placeholder="请输入" bindinput="handleHourChange" data-index="{{index}}" value="{{tasks[index].hour}}" />
+          </view> 
+          <!-- <picker mode="selector" range="{{typeList}}" bindchange="handleTypeChange" data-index="{{index}}">
+            <view class="picker">
+              公示类型: {{tasks[index].type || '请选择 ›'}}
+            </view>
+          </picker> -->
         </view>
         
       </view>
     </view>
-    <button bindtap="addTask">新增任务</button>
+    <button bindtap="addTask" class="add-task" type="text">+ 新增任务</button>
   </view>  
+  <view class="footer">
+    <view class="footer-btn">
+      <button class="reviews-btn-refuse" type="default" size="mini" bindtap="refuse">取消</button>
+    </view>
+    <view class="footer-btn">
+      <button class="reviews-btn-approve" type="default" size="mini" bindtap="pass">提交</button>
+    </view>
+  </view>
 </view>

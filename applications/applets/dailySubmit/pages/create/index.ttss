@@ -1,9 +1,10 @@
 .create-content {
   width: 100%;
+  padding-bottom: 100px;
 }
 
 .date {
-  margin: 10px 0;
+  margin: 10px 0 0;
 }
 
 .picker {
@@ -11,7 +12,7 @@
   display: flex;
   height: 44px;
   align-items: center;
-  padding: 0 10px;
+  margin: 0 10px;
   justify-content: space-between;
 }
 
@@ -32,6 +33,8 @@
 .task-header {
   display: flex;
   justify-content: space-between;
+  margin-top: 10px;
+  font-weight: 600;
 }
 
 .container {
@@ -44,8 +47,12 @@
   flex-direction: column;
 }
 
+.picker-border {
+  border-bottom: 1px solid #E1E3EB;
+}
+
 .task-header {
-  padding: 0 10px;
+  padding: 4px 10px;
   font-size: 14px;
 }
 
@@ -63,4 +70,77 @@
 .task .details {
   background-color: #fff;
   /* padding: 0 10px; */
+}
+
+.checkbox {
+  display: flex;
+  font-size: 14px;
+  align-items: center;
+  margin: 10px;
+}
+
+.hour-input {
+  display: flex;
+  align-items: center;
+  margin-top: 8px;
+  font-size: 14px;
+  margin: 10px;
+}
+
+.hour-label {
+  margin-right: 8px;
+  white-space: nowrap;
+}
+
+.hour-input-field {
+  flex: 1;
+  text-align: right;
+  padding: 8px;
+}
+
+input,
+textarea {
+  width: 100%;
+  margin-top: 8px;
+  padding: 8px;
+}
+
+.add-task {
+  width: 100%;
+  background-color: #fff;
+  color: #ff7900;
+  font-size: 16px;
+}
+
+.footer {
+  position: fixed;
+  background: #fff;
+  box-shadow: 10px 10px 10px 10px #3f3e3e46;
+  display: flex;
+  width: 100vw;
+  padding: 20px 0 30px;
+  bottom: 0;
+  justify-content: space-between;
+}
+.footer-btn {
+  width: 50%;
+  display: flex;
+  justify-content: center;
+}
+
+.footer .reviews-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.reviews-btn-approve {
+  /* background-color: #FF7900; */
+  color: #FF7900;
+  border: 1px solid #FF7900;
+
+}
+.reviews-btn-refuse {
+  color: #2D2F39;
+  border: 1px solid #E1E3EB;
 }

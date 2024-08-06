@@ -6,6 +6,7 @@ Page({
     projectList: ['项目A', '项目B', '项目C'],
     typeList: ['类型1', '类型2', '类型3'],
     dayDate: '',
+    selected: false,
   },
   onLoad: function () {
     this.addTask();
