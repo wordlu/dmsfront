@@ -2,9 +2,6 @@
   <view class="search-area">
     <view class="search-container">
       <view class="search-item">
-        <!-- <label for="dropdown" class="option-name">
-         项目：{{selectedOption.name}}
-        </label> -->
         <picker mode="selector" range="{{options}}" range-key="name" bindchange="onDropdownChange">
           <view class="option-item">
             <label for="dropdown" class="option-name">
@@ -16,13 +13,10 @@
         </picker>
       </view>
       <view class="search-item">
-        <!-- <label for="dropdown" class="">
-          人员：{{selectedPeopleOption}}
-        </label> -->
-        <picker mode="selector" range="{{peopleoptions}}" range-key="name" bindchange="onpeopleDropdownChange">
+        <picker mode="selector" range="{{statusoptions}}" range-key="name" bindchange="onstatusDropdownChange">
           <view class="option-item">
             <label for="dropdown" class="option-name">
-              {{selectedPeopleOption.name}}
+              {{selectedStatusOption.name}}
              </label>
             <view class="icon">
             </view>
@@ -31,24 +25,28 @@
       </view>
     </view>
     <view class="reviews-btn-area">
-      <!-- <text class="cancel-check-btn" bindtap="cancelCheckBtn">取消</text> -->
-      <button class="reviews-btn" bindtap="bulkReview">批量审批</button>
+      <button class="reviews-btn" bindtap="gotoCreatePage">+ 填写日报</button>
     </view>
   </view>
   <view class="lists" tt:if="{{reportList.length > 0}}">
     <view class="card-area" tt:for="{{reportList}}" tt:key="id" tt:for-index="idx" tt:for-item="report">
-      <!-- <checkbox value="cb" hidden="{{showCheckBtnBool}}" checked="{{item.checked}}" class="check-item" /> -->
-     
       <view class="card" data-id="{{report.id}}" bindtap="gotopage" >
         <view class="show-detail">
           <view class="top">
-            <view class="status">{{report.submitterValue}}</view>
             <view class="time">{{report.datadateValue}}</view>
           </view>
-          <view class="detail">查看详情</view>
+          <view class="status">
+            <i class="el-icon-success" tt:if="{{report.status == '审核通过'}}" style="color:#13ce66">
+              {{ report.status  }}
+            </i>
+            <i class="el-icon-error" tt:elif="{{report.status == '待提交'}}" style="color:#F56C6C">
+              {{ report.status  }}
+            </i>
+            <i class="el-icon-edit-outline" tt:else style="color:#FF7900">
+              {{ report.status  }}
+            </i>
+          </view>
         </view>
-        <!-- <view class="title">{{report.projectkeyValue1}}</view>
-        <view class="desc">{{report.datawrap[0].data.summary}}</view> -->
         <view class="title-sum"  tt:for="{{report.datawrapValue}}" tt:for-index="idx" tt:for-item="task">
           {{task.projectkeyValue}}: {{task.arr.length}} 条
         </view>

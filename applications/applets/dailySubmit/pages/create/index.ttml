@@ -1,0 +1,39 @@
+<view class="create-content">
+  <view class="date">
+    <picker mode="date" value="{{date}}" start="2024-07-01" end="2024-08-06" bindchange="bindDayDateChange" fields="day" style="background-color:#fff;">
+      <view class="picker">
+        <view class="left">
+          填报日期 <view class="required-icon">*</view>
+        </view>
+        <view class="right" tt:if="{{!dayDate}}">请选择 ›</view>
+        <view tt:else>{{dayDate}} <text style="color: #8D91A5;">›</text></view>
+      </view>
+    </picker>
+  </view>
+  <view class="container">
+    <view class="task-list">
+      <view wx:for="{{tasks}}" wx:key="index" class="task">
+        <view class="task-header">
+          <text class="task-title">任务{{index + 1}}</text>
+          <button type="text" bindtap="removeTask" data-index="{{index}}" class="del-btn">删除</button>
+        </view>
+        <view class="details">
+          <picker mode="selector" range="{{projectList}}" bindchange="handleProjectChange" data-index="{{index}}">
+            <view class="picker">
+              项目: {{tasks[index].project || '请选择项目'}}
+            </view>
+          </picker>
+          <picker mode="selector" range="{{typeList}}" bindchange="handleTypeChange" data-index="{{index}}">
+            <view class="picker">
+              公示类型: {{tasks[index].type || '请选择公示类型'}}
+            </view>
+          </picker>
+          <input placeholder="工时" bindinput="handleHourChange" data-index="{{index}}" value="{{tasks[index].hour}}" />
+          <textarea placeholder="任务描述" bindinput="handleDescriptionChange" data-index="{{index}}" value="{{tasks[index].description}}" />
+        </view>
+        
+      </view>
+    </view>
+    <button bindtap="addTask">新增任务</button>
+  </view>  
+</view>

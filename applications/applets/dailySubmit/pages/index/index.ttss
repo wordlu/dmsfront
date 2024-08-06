@@ -4,9 +4,17 @@
 .empty {
   text-align: center;
   margin-top: 160px;
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 400;
   color: #8D91A5;
+}
+
+.fill-in {
+  text-align: center;
+  margin-top: 10px;
+  font-size: 14px;
+  font-weight: 400;
+  color: #04A3FF;
 }
 .lists {
   display: flex;
@@ -64,13 +72,26 @@
   margin-top: 4px;
 }
 
-.time {
+.el-icon-success {
   font-size: 14px;
-  font-weight: 400;
+  color: #50BBAE !important;
+}
+.el-icon-error {
+  font-size: 14px;
+  color: #EB4747 !important;
+}
+.el-icon-edit-outline {
+  font-size: 14px;
+  color: #FF7900 !important;
+}
+
+.time {
+  font-size: 16px;
+  font-weight: 600;
   line-height: 22px;
   text-align: left;
   color: #000;
-  margin-left: 8px;
+  /* margin-left: 8px; */
   margin-top: 1px;
 }
 
@@ -172,7 +193,7 @@
 }
 
 .reviews-btn {
-  width: 80px;
+  width: 90px;
   height: 28px;
   border-radius: 4px;
   display: flex;
@@ -185,5 +206,22 @@
   line-height: 22px;
   text-align: center;
   color: #fff;
+  margin-left: 10px;
+}
+
+.complete-btn {
+  width: 80px;
+  height: 28px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border: 1px solid #dcdfe6;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 22px;
+  text-align: center;
+  color: #606266;
   margin-left: 10px;
 }

@@ -3,9 +3,9 @@ const { request } = require('../../utils/request.js');
 Page({
   data: {
     options: [{ name: '全部项目' }],
-    peopleoptions: [{ name: '全部人员' }],
+    statusoptions: [{ name: '全部状态' }, { name: '待提交' }, { name: '审核中' }, { name: '审核通过' }],
     selectedOption: { name: '全部项目' },
-    selectedPeopleOption: { name: '全部人员' },
+    selectedStatusOption: { name: '全部状态' },
     showCheckBtnBool: false,
     userInfo: null,
     isLogged: false,
@@ -32,7 +32,7 @@ Page({
           console.error('获取 token 失败:', err);
         });
     }
-    
+    this.getProjectList()
   },
   onReachBottom: function () {
     if (this.data.hasMore) {
@@ -69,20 +69,20 @@ Page({
       'page[limit]':this.data.limit,
       'page[offset]':this.data.offset,
       'sort': '-datadate',
-      "filter[name]":"step-report-review",
-      "filter[approver]": tt.getStorageSync('account'),
+      "filter[name]":"flow-report-review",
+      "filter[submitter]": tt.getStorageSync('account'),
       "filter[datadate][min]": this.data.searchDate[0],
       "filter[datadate][max]": this.data.searchDate[1],
-      "filter[status]": "未审核"
+      // "filter[status]": "未审核"
     }
     if (this.data.selectedOption.name !== "全部项目") {
-      params['filter[datawrap.data.projectkey]'] = this.data.selectedOption['projectkey']
+      params['filter[datawrap.data.projects]'] = this.data.selectedOption['projectkey']
     }
-    if (this.data.selectedPeopleOption.name !== "全部人员") {
-      params['filter[flow.submitter]'] = this.data.selectedPeopleOption['account']
+    if (this.data.selectedStatusOption.name !== "全部状态") {
+      params['filter[status]'] = this.data.selectedStatusOption['name']
     }
     request({
-      url: '/ld_man_hour/models/review-steps',
+      url: '/ld_man_hour/models/view-flows',
       method: 'GET',
       data: params
     }).then(async data => {
@@ -92,15 +92,14 @@ Page({
         return attr
       })
       // 人名format
-      const submitter_arr = list.map(it => it.flow.submitter)
-      const approver_arr = list.map(it => it.approver)
-      const accounts = Array.from(new Set([submitter_arr,approver_arr].flat())).filter(it => it).toString()
+      // const submitter_arr = list.map(it => it.datawrap.account)
+      const approver_arr = list.map(it => it.steps.map(val => val.approver)).flat()
+      const accounts = Array.from(new Set(approver_arr)).filter(it => it).toString()
       await this.getUserNames(accounts)
-      this.getProjectList()
       list.forEach(item => {
-        item.submitterValue = this.getUserCNName(item.flow.submitter)
-        item.datadateValue = item.flow.datadate ? this.dateFormat('YYYY-mm-dd',item.flow.datadate) : ''
-        const datawrapValue = item.datawrap.map(it => it.data)
+        // item.submitterValue = this.getUserCNName(item.flow.submitter)
+        item.datadateValue = item.datadate ? this.dateFormat('YYYY-mm-dd',item.datadate) : ''
+        const datawrapValue = item.steps.map(item => item.datawrap.map(it => it.data)).flat()
         const datawrapValueObj = this.groupBy(datawrapValue, 'projectkey')
         item.datawrapValue = Object.keys(datawrapValueObj).map(key => ({
           projectkey: key,
@@ -262,35 +261,16 @@ Page({
   async bulkReview(){
     tt.showLoading({
       "title": "加载数据中...",
-      "mask": true,
-      success(res) {
-        console.log(JSON.stringify(res));
-      },
-      fail(res) {
-        console.log(`showLoading fail: ${JSON.stringify(res)}`);
-      }
+      "mask": true
     });
     let msg = ''
     let multipleSelection = []
     if (this.data.reportList.length === 0) {
-      tt.hideLoading({ 
-        success(res) {
-          console.log(JSON.stringify(res));
-        },
-        fail(res) {
-          console.log(`hideLoading fail: ${JSON.stringify(res)}`);
-        }
-      });
+      tt.hideLoading();
       tt.showToast({
         title: '没有需要审批的数据',
         icon: 'none',
         duration: 3000,
-        success(res) {
-          console.log(JSON.stringify(res));
-        },
-        fail(res) {
-          console.log(`showToast fail: ${JSON.stringify(res)}`);
-        }
       });
       return;
       
@@ -353,44 +333,13 @@ Page({
     });
   },
   onDropdownChange(e) {
-    const index = e.detail.value;
-    this.setData({
-      selectedOption: this.data.options[index],
-      selectedPeopleOption: { name: '全部人员' },
-      
-    });
-    this.getPeoples(this.data.options[index])
     this.resetData()
     this.fetchData()
   },
-  getPeoples(val) {
-    const params = {
-      'filter[user-isdeleted]': false,
-      'filter[projectkey]': val.projectkey,
-    }
-    request({
-      url: '/ld_man_hour/models/user-projects',
-      method: 'GET',
-      data: params
-    }).then(res=>{
-      const arr = res.data.map(it => {
-        const item = {
-          account: it.attributes['user-account'],
-          name: it.attributes['user-name'],
-          id: it.id
-        }
-        return item
-      })
-      arr.unshift( { name: '全部人员' })
-      this.setData({
-        peopleoptions: arr
-      })
-    })
-  },
-  onpeopleDropdownChange(e) {
+  onstatusDropdownChange(e) {
     const index = e.detail.value;
     this.setData({
-      selectedPeopleOption: this.data.peopleoptions[index]
+      selectedStatusOption: this.data.statusoptions[index]
     });
     this.resetData()
     this.fetchData()
@@ -409,6 +358,17 @@ Page({
       showCheckBtnBool: true
     });
   },
+  gotoCreatePage() {
+    tt.navigateTo({
+      "url": `../create/index`,
+      success(res) {
+        console.log(JSON.stringify(res));
+      },
+      fail(res) {
+        console.log(`navigateTo fail: ${JSON.stringify(res)}`);
+      }
+    })
+  },
   gotopage(e) {
     const id = e.currentTarget.dataset.id
     tt.navigateTo({
@@ -421,42 +381,4 @@ Page({
       }
     })
   },
-  
-  // handleLogin() {
-  //   tt.login({
-  //     success: (res) => {
-  //       console.log('登录成功', res);
-  //       // 获取到登录信息后，重新获取用户信息
-  //       this.fetchUserInfo();
-  //     },
-  //     fail: (err) => {
-  //       console.error('登录失败', err);
-  //       tt.showToast({
-  //         title: '登录失败，请重试',
-  //         icon: 'none'
-  //       });
-  //     }
-  //   });
-  // },
-
-  // fetchUserInfo() {
-  //   tt.getUserInfo({
-  //     success: (res) => {
-  //       console.log('获取用户信息成功', res);
-  //       this.setData({
-  //         userInfo: res.userInfo,
-  //         isLogged: true,
-  //       });
-  //       getApp().globalData.userInfo = res.userInfo;
-  //       getApp().globalData.isLogged = true;
-  //     },
-  //     fail: (err) => {
-  //       console.error('获取用户信息失败', err);
-  //       tt.showToast({
-  //         title: '获取用户信息失败',
-  //         icon: 'none'
-  //       });
-  //     }
-  //   });
-  // },
 })

@@ -19,7 +19,7 @@ const request = (options) => {
         if (res.statusCode === 200 || res.statusCode === 204) {
           resolve(res.data);
         } else {
-          handleError(res);
+          handleError(res, options);
           reject(res.data);
         }
       },
@@ -36,14 +36,19 @@ const request = (options) => {
 };
 
 // 错误处理
-const handleError = (response) => {
-  if (response.statusCode === 401) {
+const handleError = (response, options) => {
+  if (response.statusCode === 401 || response.statusCode === 403) {
     // 未授权，需要重新登录
     tt.showToast({
-      title: '登录已过期，请重新登录',
+      title: '登录已过期，正在重新登录',
       icon: 'none',
       complete: () => {
-        handleTokenExpired()
+        handleTokenExpired().then(()=>{
+          // 重新获取 token 后重试请求
+          request(options, true).then(resolve).catch(reject);
+        }).catch(err => {
+          reject(err);
+        });
       }
     });
   } else {
@@ -57,17 +62,6 @@ const handleError = (response) => {
 const handleTokenExpired = () => {
   const app = getApp();
   app.refreshToken()
-  // app.globalData.tokenPromise = app.requestAccess()
-  //   .then(app.getToken)
-  //   .then(tokendata => {
-  //     // 存储 token 到本地
-  //     tt.setStorageSync('authToken', tokendata.access_token);
-  //     tt.setStorageSync('account', tokendata.auth_info.preferred_username);
-  //     app.globalData.token = tokendata.access_token;
-  //   })
-  //   .catch(err => {
-  //     console.error('获取 token 失败:', err);
-  //   });
 }
 
 module.exports = {

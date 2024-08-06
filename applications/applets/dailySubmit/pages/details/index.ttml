@@ -1,0 +1,58 @@
+<view class="details">
+  <view class="header">
+    <view class="title">
+      <view class="person">{{detailsData.submitterValue}}的日报</view>
+      <view class="status">
+        <i class="el-icon-success" tt:if="{{detailsData.status == '审核通过'}}" style="color:#13ce66">
+          {{detailsData.status}}
+        </i>
+        <i class="el-icon-error" tt:elif="{{detailsData.status == '待提交'}}" style="color:#F56C6C">
+          {{detailsData.status}}
+        </i>
+        <i class="el-icon-edit-outline" tt:else style="color:#FF7900">
+          {{detailsData.status}}
+        </i>
+      </view>
+    </view>
+    <view class="date">
+      <view class="status">
+        {{detailsData.datadateValue}}
+      </view>
+    </view>
+  </view>
+  <view class="content-container">
+    <view tt:for="{{detailsData.steps}}" tt:for-index="idx" tt:for-item="step">
+      <view class="review-content" tt:for="{{step.datawrap}}" tt:for-index="idx" tt:for-item="task">
+        <view class="project">审批人：{{step.approverValue}}</view>
+        <view class="content-item">
+          <view class="content-title">项目</view>
+          <view class="content">{{task.data.projectkeyValue}}</view>
+        </view>
+        <view class="content-item">
+          <view class="content-title">工时</view>
+          <view class="content">{{task.data.normaltime}}小时</view>
+        </view>
+        <view class="content-item">
+          <view class="content-title">工时类型（一类）</view>
+          <view class="content">{{task.data.worktype1}}</view>
+        </view>
+        <view class="content-item">
+          <view class="content-title">工时类型（二类）</view>
+          <view class="content">{{task.data.worktype}}</view>
+        </view>
+        <view class="content-item">
+          <view class="content-title">任务</view>
+          <view class="content-area">{{task.data.summary}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+  <view class="footer">
+    <view class="footer-btn">
+      <button class="reviews-btn-refuse" type="default" size="mini" bindtap="refuse">撤回</button>
+    </view>
+    <view class="footer-btn">
+      <button class="reviews-btn-approve" type="default" size="mini" bindtap="pass">编辑</button>
+    </view>
+  </view>
+</view>
