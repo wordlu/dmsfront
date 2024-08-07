@@ -1,6 +1,6 @@
 <view class="create-content">
   <view class="date">
-    <picker mode="date" value="{{date}}" start="2024-07-01" end="2024-08-07" bindchange="bindDayDateChange" fields="day" style="background-color:#fff;">
+    <picker mode="date" value="{{date}}" start="{{searchDate[0]}}" end="{{searchDate[1]}}" bindchange="bindDayDateChange" fields="day" style="background-color:#fff;">
       <view class="picker">
         <view class="left">
           填报日期 <view class="required-icon">*</view>
@@ -9,6 +9,7 @@
         <view tt:else>{{dayDate}} <text style="color: #8D91A5;">›</text></view>
       </view>
     </picker>
+    
   </view>
   <view class="container">
     <view class="task-list">

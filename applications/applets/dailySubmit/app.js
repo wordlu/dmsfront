@@ -66,7 +66,7 @@ App({
         success: (res) => {
           if (res.data) {
             // 判断权限
-            if (res.data.auth_info.resource_access['dailyReport']) {
+            if (res.data.auth_info && res.data.auth_info.resource_access['dailyReport']) {
               console.log(res,"=========res.token")
               resolve(res.data);
             } else {

@@ -17,11 +17,50 @@ Page({
       "待开始","进行中（正常）","进行中（延期）","已完成"
     ],
     userdepartment:'',
+    searchDate: []
   },
   onLoad: function () {
     this.addTask()
     this.getProjectList()
     this.getUser_department()
+    this.getNowTime()
+  },
+  getNowTime() {
+    // 当前日期后一天结束
+    let current = new Date();
+    // let nextDate = new Date();
+    // nextDate.setDate(current.getDate() + 1);
+    let defaultDate = current.toISOString().split('T')[0];
+    // 上月一号开始
+    let currentDate = new Date();
+    currentDate.setMonth(currentDate.getMonth() - 1);
+    currentDate.setDate(1);
+    let endDate = current.setTime(currentDate);
+    this.setData({
+      searchDate:  [this.dateFormat('YYYY-mm-dd',endDate),defaultDate]
+    });
+  },
+  dateFormat(fmt, date) {
+    let ret="";
+    date = new Date(date);
+    const opt = {
+      'Y+': date.getFullYear().toString(),
+      'm+': (date.getMonth() + 1).toString(),
+      'd+': date.getDate().toString(),
+      'H+': date.getHours().toString(),
+      'M+': date.getMinutes().toString(),
+      'S+': date.getSeconds().toString()
+    }
+    for (let k in opt) {
+      ret = new RegExp('(' + k + ')').exec(fmt)
+      if (ret) {
+        fmt = fmt.replace(
+          ret[1],
+          ret[1].length == 1 ? opt[k] : opt[k].padStart(ret[1].length, '0')
+        )
+      }
+    }
+    return fmt
   },
   getUser_department() {
     const params = {
@@ -103,6 +142,16 @@ Page({
     tasks[index].projectnumber = projectList[event.detail.value].projectnumber;
     tasks[index].department = projectList[event.detail.value].department;
     tasks[index].worktype1 = projectList[event.detail.value].worktype;
+    if (tasks[index].worktype1 === "部门售前项目") {
+      tasks[index].worktype = "售前支持"
+      this.setData({ workTypes: ["售前支持"] })
+    } else if (tasks[index].worktype1 === "部门管理") {
+      tasks[index].worktype = "部门管理"
+      this.setData({ workTypes: ["部门管理"] })
+    } else {
+      tasks[index].worktype = ""
+      this.setData({ workTypes: this.data.workTypesCopy })
+    }
     this.setData({ tasks });
   },
 

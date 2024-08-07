@@ -55,6 +55,15 @@ const handleError = (response, options) => {
       }
     });
   } else {
+    const { errors } = response.data
+    if (errors && errors[0] && errors[0]['detail'].indexOf('Duplicate key') > -1) {
+      tt.showToast({
+        title: `当前日期已经提交过日报，请勿重复提交`,
+        icon: 'error',
+        duration: 5000,
+      });
+      return;
+    }
     tt.showToast({
       title: `请求错误: ${response.statusCode}`,
       icon: 'none'
