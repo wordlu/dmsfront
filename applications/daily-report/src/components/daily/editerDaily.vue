@@ -347,12 +347,11 @@ export default {
       secprojectnames:[
         '售前项目'
       ],
-      secprojectList:[],
+      // secprojectList:[],
       secprojectoptions:{
         sort:'-created',
         level:2
       },
-      // projectGroupOptions: []
     }
   },
   watch: {
@@ -379,7 +378,7 @@ export default {
     this.ruleForm.region = Cookies.get('account')
     this.ruleForm.department = this.user_department.department
     this.$nextTick(()=>{
-      this.getSecprojectList()
+      // this.getSecprojectList()
       this.hastodayTask()
     })
   },
@@ -482,11 +481,11 @@ export default {
       return null;
     },
 
-    getSecprojectList(){
-      this.$api['findAll']('projects',this.secprojectoptions).then(res=>{
-        this.secprojectList = this.filterSecproject(res.data,'已关闭');
-      })
-    },
+    // getSecprojectList(){
+    //   this.$api['findAll']('projects',this.secprojectoptions).then(res=>{
+    //     this.secprojectList = this.filterSecproject(res.data,'已关闭');
+    //   })
+    // },
     filterSecproject(data,arg){
       let arr = data.filter((item)=>{
         return item.status !== arg
@@ -693,8 +692,8 @@ export default {
         })
       }else{
         this.btnloading = true
-        let reviewers = []
-        let reviewstatus = []
+        // let reviewers = []
+        // let reviewstatus = []
         let projects = []
 
         let normaltime = 0;
@@ -743,13 +742,13 @@ export default {
             }
 
             //根据项目确定审核人
-            if (this.tableData[i].projectkey) {
-              const data = this.projectReviewers.find(it => it.projectkey === this.tableData[i].projectkey)
-              if (data) {
-                this.tableData[i].reviewer = data.reviewer
-                reviewers.push(data.reviewer)
-              }
-            }
+            // if (this.tableData[i].projectkey) {
+            //   const data = this.projectReviewers.find(it => it.projectkey === this.tableData[i].projectkey)
+            //   if (data) {
+            //     this.tableData[i].reviewer = data.reviewer
+            //     reviewers.push(data.reviewer)
+            //   }
+            // }
             //获取所有的项目
             projects.push(this.tableData[i].projectkey)
 
@@ -787,9 +786,9 @@ export default {
           return;
         }
 
-        for(let i=0;i<Array.from(new Set(reviewers)).length;i++){
-          reviewstatus.push(0)
-        }
+        // for(let i=0;i<Array.from(new Set(reviewers)).length;i++){
+        //   reviewstatus.push(0)
+        // }
 
         if(normaltime){
 
