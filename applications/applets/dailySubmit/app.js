@@ -96,7 +96,7 @@ App({
                     }
                   });
                 }
-            });
+              });
             }
           } else {
             reject(new Error('获取 token 失败'));

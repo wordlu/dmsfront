@@ -1,6 +1,6 @@
 <view class="create-content">
   <view class="date">
-    <picker mode="date" value="{{date}}" start="2024-07-01" end="2024-08-06" bindchange="bindDayDateChange" fields="day" style="background-color:#fff;">
+    <picker mode="date" value="{{date}}" start="2024-07-01" end="2024-08-07" bindchange="bindDayDateChange" fields="day" style="background-color:#fff;">
       <view class="picker">
         <view class="left">
           填报日期 <view class="required-icon">*</view>
@@ -18,13 +18,13 @@
           <button type="text" bindtap="removeTask" data-index="{{index}}" class="del-btn">删除</button>
         </view>
         <view class="details">
-          <picker mode="selector" range="{{projectList}}" bindchange="handleProjectChange" data-index="{{index}}">
+          <picker mode="selector" range="{{projectList}}" bindchange="handleProjectChange" range-key="name"  data-index="{{index}}">
             <view class="picker picker-border">
               <view class="left">
                 项目名称 <view class="required-icon">*</view>
               </view>
-              <view class="right" tt:if="{{!tasks[index].project}}">请选择 ›</view>
-              <view tt:else>{{tasks[index].project}} <text style="color: #8D91A5;">›</text></view>
+              <view class="right" tt:if="{{!tasks[index].projectname}}">请选择 ›</view>
+              <view tt:else>{{tasks[index].projectname}} <text style="color: #8D91A5;">›</text></view>
             </view>
           </picker>
           <picker mode="selector" range="{{projectList}}" bindchange="handleProjectChange" data-index="{{index}}" disabled>
@@ -32,7 +32,7 @@
               <view class="left">
                 项目缩写
               </view>
-              <view class="right" tt:if="{{!tasks[index].project}}">›</view>
+              <view class="right" tt:if="{{!tasks[index].projectkey}}">›</view>
               <view tt:else>{{tasks[index].projectkey}} <text style="color: #8D91A5;">›</text></view>
             </view>
           </picker>
@@ -44,8 +44,8 @@
               <view class="left">
                 是否为售前机会
               </view>
-              <view class="right" tt:if="{{!tasks[index].project}}">›</view>
-              <view tt:else>{{tasks[index].project}} <text style="color: #8D91A5;">›</text></view>
+              <view class="right" tt:if="{{!tasks[index].preprojectchecked}}">›</view>
+              <view tt:else>{{tasks[index].preprojectchecked}} <text style="color: #8D91A5;">›</text></view>
             </view>
           </picker>
           <picker mode="selector" range="{{projectList}}" bindchange="handleProjectChange" data-index="{{index}}" disabled>
@@ -53,8 +53,8 @@
               <view class="left">
                 项目编号
               </view>
-              <view class="right" tt:if="{{!tasks[index].project}}">›</view>
-              <view tt:else>{{tasks[index].project}} <text style="color: #8D91A5;">›</text></view>
+              <view class="right" tt:if="{{!tasks[index].projectnumber}}">›</view>
+              <view tt:else>{{tasks[index].projectnumber}} <text style="color: #8D91A5;">›</text></view>
             </view>
           </picker>
           <picker mode="selector" range="{{projectList}}" bindchange="handleProjectChange" data-index="{{index}}" disabled>
@@ -62,8 +62,8 @@
               <view class="left">
                 部门名称
               </view>
-              <view class="right" tt:if="{{!tasks[index].project}}">›</view>
-              <view tt:else>{{tasks[index].project}} <text style="color: #8D91A5;">›</text></view>
+              <view class="right" tt:if="{{!tasks[index].department}}">›</view>
+              <view tt:else>{{tasks[index].department}} <text style="color: #8D91A5;">›</text></view>
             </view>
           </picker>
           <picker mode="selector" range="{{projectList}}" bindchange="handleProjectChange" data-index="{{index}}" disabled>
@@ -71,46 +71,45 @@
               <view class="left">
                 工时类型（一类）
               </view>
-              <view class="right" tt:if="{{!tasks[index].project}}">›</view>
-              <view tt:else>{{tasks[index].project}} <text style="color: #8D91A5;">›</text></view>
+              <view class="right" tt:if="{{!tasks[index].worktype1}}">›</view>
+              <view tt:else>{{tasks[index].worktype1}} <text style="color: #8D91A5;">›</text></view>
             </view>
           </picker>
           <!-- <textarea placeholder="任务" bindinput="handleDescriptionChange" data-index="{{index}}" value="{{tasks[index].description}}" /> -->
-          <view class="hour-input picker-border">
-            <text class="hour-label">任务<view class="required-icon">*</view></text>
-            <input class="hour-input-field" type="number" placeholder="请输入" bindinput="handleHourChange" data-index="{{index}}" value="{{tasks[index].hour}}" />
+          <view class="hour-input-textarea picker-border">
+            <view class="left">
+              任务<view class="required-icon">*</view>
+            </view>
+            <textarea class="hour-input-field-textarea" placeholder="请输入" bindinput="handleSummaryChange" data-index="{{index}}" value="{{tasks[index].summary}}" />
           </view>  
-          <picker mode="selector" range="{{projectList}}" bindchange="handleProjectChange" data-index="{{index}}">
+          <picker mode="selector" range="{{workTypes}}" bindchange="handleWorktypeChange" data-index="{{index}}">
             <view class="picker picker-border">
               <view class="left">
-                工时类型（二类）<view class="required-icon">*</view>
+                工时类型(二类)<view class="required-icon">*</view>
               </view>
-              <view class="right" tt:if="{{!tasks[index].project}}">请选择 ›</view>
-              <view tt:else>{{tasks[index].project}} <text style="color: #8D91A5;">›</text></view>
+              <view class="right" tt:if="{{!tasks[index].worktype}}">请选择 ›</view>
+              <view tt:else>{{tasks[index].worktype}} <text style="color: #8D91A5;">›</text></view>
             </view>
           </picker>
           <view class="hour-input picker-border">
-            <text class="hour-label">工时(小时)<view class="required-icon">*</view></text>
-            <input class="hour-input-field" type="number" placeholder="请输入" bindinput="handleHourChange" data-index="{{index}}" value="{{tasks[index].hour}}" />
+            工时(小时)<view class="required-icon">*</view>
+            <input class="hour-input-field" type="number" placeholder="请输入" bindinput="handleHourChange" data-index="{{index}}" value="{{tasks[index].normaltime}}" />
           </view>          
-          <picker mode="selector" range="{{projectList}}" bindchange="handleProjectChange" data-index="{{index}}">
+          <picker mode="selector" range="{{taskStatus}}" bindchange="handleStatusChange" data-index="{{index}}">
             <view class="picker picker-border">
               <view class="left">
                 状态<view class="required-icon">*</view>
               </view>
-              <view class="right" tt:if="{{!tasks[index].project}}">请选择 ›</view>
-              <view tt:else>{{tasks[index].project}} <text style="color: #8D91A5;">›</text></view>
+              <view class="right" tt:if="{{!tasks[index].status}}">请选择 ›</view>
+              <view tt:else>{{tasks[index].status}} <text style="color: #8D91A5;">›</text></view>
             </view>
           </picker>
-          <view class="hour-input">
-            <text class="hour-label">进展描述<view class="required-icon">*</view></text>
-            <input class="hour-input-field" placeholder="请输入" bindinput="handleHourChange" data-index="{{index}}" value="{{tasks[index].hour}}" />
-          </view> 
-          <!-- <picker mode="selector" range="{{typeList}}" bindchange="handleTypeChange" data-index="{{index}}">
-            <view class="picker">
-              公示类型: {{tasks[index].type || '请选择 ›'}}
+          <view class="hour-input-textarea picker-border">
+            <view class="left">
+              进展描述
             </view>
-          </picker> -->
+            <textarea class="hour-input-field-textarea" placeholder="请输入" bindinput="handleCommentsChange" data-index="{{index}}" value="{{tasks[index].comments}}" />
+          </view>
         </view>
         
       </view>
@@ -119,10 +118,10 @@
   </view>  
   <view class="footer">
     <view class="footer-btn">
-      <button class="reviews-btn-refuse" type="default" size="mini" bindtap="refuse">取消</button>
+      <button class="reviews-btn-refuse" type="default" size="mini" bindtap="gotoListPage">取消</button>
     </view>
     <view class="footer-btn">
-      <button class="reviews-btn-approve" type="default" size="mini" bindtap="pass">提交</button>
+      <button class="reviews-btn-approve" type="default" size="mini" bindtap="submit">提交</button>
     </view>
   </view>
 </view>

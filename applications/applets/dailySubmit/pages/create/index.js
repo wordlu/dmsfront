@@ -3,13 +3,59 @@ const { request } = require('../../utils/request.js');
 Page({
   data: {
     tasks: [],
-    projectList: ['项目A', '项目B', '项目C'],
+    projectList: [],
     typeList: ['类型1', '类型2', '类型3'],
     dayDate: '',
     selected: false,
+    workTypes:[
+      "项目管理","售前支持","项目启动","需求分析","详细设计","编码测试","集成部署","上线运行","竣工验收","质保服务", "请假", "调休"
+    ],
+    workTypesCopy:[
+      "项目管理","售前支持","项目启动","需求分析","详细设计","编码测试","集成部署","上线运行","竣工验收","质保服务", "请假", "调休"
+    ],
+    taskStatus:[
+      "待开始","进行中（正常）","进行中（延期）","已完成"
+    ],
+    userdepartment:'',
   },
   onLoad: function () {
-    this.addTask();
+    this.addTask()
+    this.getProjectList()
+    this.getUser_department()
+  },
+  getUser_department() {
+    const params = {
+      'filter[self-account]': tt.getStorageSync('account')
+    }
+    request({
+      url: '/ld_man_hour/models/UserDepartment',
+      method: 'GET',
+      data: params
+    }).then(res=>{
+      this.setData({
+        userdepartment: res.data[0].attributes.department
+      })
+    })
+  },
+  getProjectList() {
+    const params = {
+      'filter[status]': '实施,售前',
+      'filter[user-account]': tt.getStorageSync('account'),
+    }
+    request({
+      url: '/ld_man_hour/models/user-projects',
+      method: 'GET',
+      data: params
+    }).then(res=>{
+      const arr = res.data.map(it => {
+        let val = it.attributes
+        val.id = it.id
+        return val
+      })
+      this.setData({
+        projectList: arr
+      })
+    })
   },
   bindDayDateChange: function (e) {
 		this.setData({
@@ -19,15 +65,29 @@ Page({
   addTask() {
     const { tasks } = this.data;
     tasks.push({
-      project: '',
-      type: '',
-      hour: '',
-      description: ''
+      projectkey: '',
+      projectname: '',
+      preprojectchecked: '',
+      projectnumber: '',
+      department: '',
+      worktype1: '',
+      status: '',
+      summary: '',
+      normaltime: undefined,
+      comments: ''
     });
     this.setData({ tasks });
   },
 
   removeTask(event) {
+    if (this.data.tasks.length <= 1) {
+      tt.showToast({
+        title: '至少填写一条任务',
+        icon: 'none',
+        duration: 3000,
+      });
+      return;
+    }
     const { index } = event.currentTarget.dataset;
     const { tasks } = this.data;
     tasks.splice(index, 1);
@@ -37,28 +97,160 @@ Page({
   handleProjectChange(event) {
     const { index } = event.currentTarget.dataset;
     const { projectList, tasks } = this.data;
-    tasks[index].project = projectList[event.detail.value];
+    tasks[index].projectname = projectList[event.detail.value].name;
+    tasks[index].projectkey = projectList[event.detail.value].projectkey;
+    tasks[index].preprojectchecked = projectList[event.detail.value].level === 2 ? '是' : '否';
+    tasks[index].projectnumber = projectList[event.detail.value].projectnumber;
+    tasks[index].department = projectList[event.detail.value].department;
+    tasks[index].worktype1 = projectList[event.detail.value].worktype;
     this.setData({ tasks });
   },
 
-  handleTypeChange(event) {
+  handleWorktypeChange(event) {
     const { index } = event.currentTarget.dataset;
-    const { typeList, tasks } = this.data;
-    tasks[index].type = typeList[event.detail.value];
+    const { workTypes, tasks } = this.data;
+    tasks[index].worktype = workTypes[event.detail.value];
     this.setData({ tasks });
   },
 
+  handleStatusChange(event) {
+    const { index } = event.currentTarget.dataset;
+    const { taskStatus, tasks } = this.data;
+    tasks[index].status = taskStatus[event.detail.value];
+    this.setData({ tasks });
+  },
+
+  handleCommentsChange(event) {
+    const { index } = event.currentTarget.dataset;
+    const { tasks } = this.data;
+    tasks[index].comments = event.detail.value;
+    this.setData({ tasks });
+  },
+  handleSummaryChange(event) {
+    const { index } = event.currentTarget.dataset;
+    const { tasks } = this.data;
+    tasks[index].summary = event.detail.value;
+    this.setData({ tasks });
+  },
   handleHourChange(event) {
     const { index } = event.currentTarget.dataset;
     const { tasks } = this.data;
-    tasks[index].hour = event.detail.value;
+    tasks[index].normaltime = event.detail.value;
     this.setData({ tasks });
   },
+  gotoListPage() {
+    tt.navigateTo({
+      "url": `../index/index`,
+      success(res) {
+        console.log(JSON.stringify(res));
+      },
+      fail(res) {
+        console.log(`navigateTo fail: ${JSON.stringify(res)}`);
+      }
+    })
+  },
+  submit() {
+    if (!this.data.dayDate) {
+      tt.showToast({
+        title: `请选择填报日期`,
+        icon: 'warning',
+        duration: 3000,
+      });
+      return;
+    }
+    const taskLists = this.data.tasks
+    let normaltime = 0
+    let projects = []
+    taskLists.forEach((task, i) => {
+      if (task.normaltime == 0) {
+        tt.showToast({
+          title: `任务 ${i + 1}  的工时不得为 0`,
+          icon: 'warning',
+          duration: 3000,
+        });
+        return;
+      }
+      if(!task.summary || !task.worktype || !task.status || !task.normaltime || !task.projectkey){
+        tt.showToast({
+          title: `请完善任务 ${i + 1}  的必填项内容`,
+          icon: 'warning',
+          duration: 3000,
+        });
+        return;
+      }
 
-  handleDescriptionChange(event) {
-    const { index } = event.currentTarget.dataset;
-    const { tasks } = this.data;
-    tasks[index].description = event.detail.value;
-    this.setData({ tasks });
+      normaltime += parseFloat(task.normaltime)
+      projects.push(task.projectkey)
+    })
+    const _this = this
+    if (normaltime) {
+      const msg = (normaltime >= 8) ? `工时为 ${normaltime} 小时, 是否提交?`:'工时未满8小时是否提交?'
+      tt.showModal({
+        "content": msg,
+        "confirmText": "确认",
+        "cancelText": "取消",
+        "showCancel": true,
+        success(res) {
+          if (!res.confirm) return;
+          const flowdatawrap = {
+            "typename": "Report",
+            "data": {
+                "account": tt.getStorageSync('account'),
+                "date": _this.data.dayDate,
+                "department": _this.data.userdepartment,
+                normaltime: normaltime,
+                overtime: 0,
+                projects: Array.from(new Set(projects))
+            }
+          }
+          const stepdatawrap = taskLists.map(item => {
+            const taskItem = {
+              "typename": "Task",
+              "data": item,
+            }
+            return taskItem
+          })
+
+          const data = {
+            "name": "flow-report-review",
+            "flowdatawrap": flowdatawrap,
+            "stepdatawrap": stepdatawrap,
+            "submitter": tt.getStorageSync('account'),
+            "datadate": _this.data.dayDate
+          }
+          console.log("data======",data)
+          request({
+            url: '/func-approve-flow',
+            method: 'POST',
+            data: data
+          }).then(res=>{
+            tt.showToast({
+              title: `提交成功`,
+              icon: 'success',
+              duration: 3000,
+            });
+            tt.navigateTo({
+              "url": `../index/index`,
+              success(res) {
+                console.log(JSON.stringify(res));
+              },
+              fail(res) {
+                console.log(`navigateTo fail: ${JSON.stringify(res)}`);
+              }
+            })
+          })
+        },
+        fail(res) {
+          console.log(res)
+        }
+      });
+    } else {
+      tt.showToast({
+        title: `请填写工时`,
+        icon: 'warning',
+        duration: 3000,
+      });
+    }
+
   }
 })

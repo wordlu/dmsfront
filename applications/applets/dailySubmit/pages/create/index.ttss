@@ -25,7 +25,8 @@
   color: #8D91A5;
 }
 
-.left .required-icon {
+.required-icon {
+  display: inline-block;
   margin: 4px 3px 0;
   color: red;
 }
@@ -87,6 +88,12 @@
   margin: 10px;
 }
 
+.hour-input-textarea {
+  margin-top: 8px;
+  font-size: 14px;
+  margin: 10px;
+}
+
 .hour-label {
   margin-right: 8px;
   white-space: nowrap;
@@ -96,6 +103,11 @@
   flex: 1;
   text-align: right;
   padding: 8px;
+}
+
+.hour-input-field-textarea {
+  padding: 1px;
+  height: 4em;
 }
 
 input,

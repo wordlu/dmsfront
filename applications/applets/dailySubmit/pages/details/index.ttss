@@ -140,7 +140,8 @@
   width: 100vw;
   padding: 20px 0 30px;
   bottom: 0;
-  justify-content: space-between;
+  /* justify-content: space-between; */
+  justify-content: center;
 }
 .footer-btn {
   width: 50%;
