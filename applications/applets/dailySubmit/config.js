@@ -1,5 +1,5 @@
 const config = {
-  appid: 'cli_a621912cc2b2d00c',
+  appid: 'cli_a62190cf179e500c',
 };
 
 export default config;

@@ -49,10 +49,10 @@
   </view>
   <view class="footer" tt:if="{{detailsData.status !== '审核通过'}}">
     <view class="footer-btn" tt:if="{{detailsData.status == '审核中'}}">
-      <button class="reviews-btn-refuse"  type="default" size="mini" bindtap="refuse">撤回</button>
+      <button class="reviews-btn-refuse"  type="default" size="mini" bindtap="recall">撤回</button>
     </view>
     <view class="footer-btn" tt:if="{{detailsData.status == '待提交'}}">
-      <button class="reviews-btn-approve"  type="default" size="mini" bindtap="pass">编辑</button>
+      <button class="reviews-btn-approve"  type="default" size="mini" bindtap="edit">编辑</button>
     </view>
   </view>
 </view>

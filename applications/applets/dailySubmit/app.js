@@ -71,8 +71,8 @@ App({
               resolve(res.data);
             } else {
               tt.showModal({
-                "title": "该账号暂无该系统的权限",
-                "content": "请先申请账号权限",
+                "title": "该账号暂无日报系统权限",
+                "content": "请先申请日报系统权限",
                 "confirmText": "确认",
                 "cancelText": "取消",
                 "showCancel": true,

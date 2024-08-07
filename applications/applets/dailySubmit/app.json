@@ -2,6 +2,7 @@
   "pages":[
     "pages/index/index",
     "pages/create/index",
+    "pages/edit/index",
     "pages/details/index"
   ],
   "window":{

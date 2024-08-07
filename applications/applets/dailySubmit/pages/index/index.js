@@ -333,6 +333,10 @@ Page({
     });
   },
   onDropdownChange(e) {
+    const index = e.detail.value;
+    this.setData({
+      selectedOption: this.data.options[index]
+    });
     this.resetData()
     this.fetchData()
   },

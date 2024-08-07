@@ -278,15 +278,18 @@ Page({
               icon: 'success',
               duration: 3000,
             });
-            tt.navigateTo({
-              "url": `../index/index`,
-              success(res) {
-                console.log(JSON.stringify(res));
-              },
-              fail(res) {
-                console.log(`navigateTo fail: ${JSON.stringify(res)}`);
-              }
-            })
+            setTimeout(() => {
+              tt.navigateTo({
+                "url": `../index/index`,
+                success(res) {
+                  console.log(JSON.stringify(res));
+                },
+                fail(res) {
+                  console.log(`navigateTo fail: ${JSON.stringify(res)}`);
+                }
+              })
+            }, 2000)
+            
           })
         },
         fail(res) {

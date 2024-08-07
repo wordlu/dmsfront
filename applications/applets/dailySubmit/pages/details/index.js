@@ -8,12 +8,67 @@ Page({
     selectedOption: '项目',
     selectedPeopleOption: '人员',
     showCheckBtnBool: false,
-    detailsData: null
+    detailsData: null,
+    detailId:''
   },
   onLoad: function (options) {
     const id = options.id
+    this.setData({
+      detailId: id
+    })
     this.fetchDetailData(id);
-
+  },
+  edit() {
+    tt.navigateTo({
+      url: `../edit/index?id=${this.data.detailId}`,
+      success(res) {
+        console.log('页面导航成功:', JSON.stringify(res));
+      },
+      fail(res) {
+        console.log('页面导航失败:', JSON.stringify(res));
+      }
+    });
+  },
+  recall() {
+    const param = {
+      "cat": "recall", 
+      "flow": this.data.detailId
+    }
+    request({
+      url: '/func-approve-flow',
+      method: 'POST',
+      data: param
+    }).then(res=>{
+      tt.showToast({
+        title: `撤回日报成功`,
+        icon: 'success',
+        duration: 3000,
+      });
+      setTimeout(() => {
+        tt.navigateTo({
+          url: '../index/index',
+          success(res) {
+            console.log('页面导航成功:', JSON.stringify(res));
+          },
+          fail(res) {
+            console.log('页面导航失败:', JSON.stringify(res));
+          }
+        });
+      }, 2000);
+    })
+    func_approve_flow().then(res => {
+      this.$message({
+        message: '撤回日报成功',
+        type: 'success'
+      });
+      this.getList(this.searchInfo)
+    }).catch(err => {
+      const msg = err.errors[0].detail
+      this.$message({
+        message: msg,
+        type: 'error'
+      });
+    })
   },
   fetchDetailData(id) {
     tt.showLoading({
