@@ -523,7 +523,7 @@ export default {
         this.workTypes = ["售前支持"]
       } else if (currentproject.worktype === "部门管理") {
         row.worktype = "部门管理"
-        this.workTypes = ["部门管理"]
+        this.workTypes = ["部门管理", "休假", "调休"]
       } else {
         this.workTypes = this.workTypesCopy
       }
