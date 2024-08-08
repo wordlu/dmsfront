@@ -25,6 +25,10 @@ Page({
     this.getUser_department()
     this.getNowTime()
   },
+  onPullDownRefresh() {
+   // 请求完成后停止刷新动画
+   tt.stopPullDownRefresh();
+  },
   getNowTime() {
     // 当前日期后一天结束
     let current = new Date();
@@ -147,7 +151,7 @@ Page({
       this.setData({ workTypes: ["售前支持"] })
     } else if (tasks[index].worktype1 === "部门管理") {
       tasks[index].worktype = "部门管理"
-      this.setData({ workTypes: ["部门管理"] })
+      this.setData({ workTypes: ["部门管理", "休假", "调休"] })
     } else {
       tasks[index].worktype = ""
       this.setData({ workTypes: this.data.workTypesCopy })

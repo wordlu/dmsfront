@@ -18,6 +18,10 @@ Page({
     })
     this.fetchDetailData(id);
   },
+  onPullDownRefresh() {
+    // 下拉刷新时重新加载数据
+    this.fetchDetailData(this.data.detailId);
+  },
   edit() {
     tt.navigateTo({
       url: `../edit/index?id=${this.data.detailId}`,

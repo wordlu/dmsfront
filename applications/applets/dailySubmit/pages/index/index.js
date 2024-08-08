@@ -34,6 +34,10 @@ Page({
     }
     this.getProjectList()
   },
+  onPullDownRefresh() {
+    // 下拉刷新时重新加载数据
+    this.fetchData();
+  },
   onReachBottom: function () {
     if (this.data.hasMore) {
       this.fetchData();

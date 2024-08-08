@@ -33,6 +33,10 @@ Page({
       this.fetchDetailData(id);
     }
   },
+  onPullDownRefresh() {
+    // 下拉刷新时重新加载数据
+    this.fetchDetailData(this.data.detailId);
+  },
   fetchDetailData(id) {
     tt.showLoading({
       "title": "加载数据中...",
@@ -199,7 +203,7 @@ Page({
       this.setData({ workTypes: ["售前支持"] })
     } else if (tasks[index].worktype1 === "部门管理") {
       tasks[index].worktype = "部门管理"
-      this.setData({ workTypes: ["部门管理"] })
+      this.setData({ workTypes: ["部门管理",  "休假", "调休"] })
     } else {
       tasks[index].worktype = ""
       this.setData({ workTypes: this.data.workTypesCopy })
