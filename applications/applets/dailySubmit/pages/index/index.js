@@ -23,6 +23,13 @@ Page({
     if (token) {
       this.fetchData();
     } else {
+      if(!app.tokenReady) {
+        tt.showToast({
+          title: '无法加载数据，请稍后重试',
+          icon: 'none'
+        });
+        return;
+      }
       // 如果token不存在，等待tokenPromise完成
       app.ensureToken()
         .then(token => {

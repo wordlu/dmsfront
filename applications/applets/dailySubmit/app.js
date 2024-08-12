@@ -25,6 +25,7 @@ App({
     this.globalData.tokenPromise = this.requestAccess()
       .then(this.getToken)
       .then(tokendata => {
+        this.globalData.tokenReady = true;
         // 存储 token 到本地
         tt.setStorageSync('authToken', tokendata.access_token);
         tt.setStorageSync('account', tokendata.auth_info.preferred_username);
@@ -32,8 +33,10 @@ App({
         tt.hideLoading();
       })
       .catch(err => {
+        this.globalData.tokenReady = false;
         tt.hideLoading();
         console.error('获取 token 失败:', err);
+
       });
   },
   requestAccess() {
@@ -110,6 +113,7 @@ App({
   },
   globalData: {
     token: null,
-    tokenPromise: null
+    tokenPromise: null,
+    tokenReady: true, //标志token请求流程是否成功请求
   }
 })
