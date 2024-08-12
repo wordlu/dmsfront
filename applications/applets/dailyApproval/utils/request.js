@@ -32,6 +32,10 @@ const request = (options) => {
           icon: 'none'
         });
         reject(err);
+      },
+      complete: () => {
+        // 请求完成后停止刷新动画
+        tt.stopPullDownRefresh();
       }
     });
   });

@@ -8,12 +8,17 @@ Page({
     selectedOption: '项目',
     selectedPeopleOption: '人员',
     showCheckBtnBool: false,
-    detailsData: null
+    detailsData: null,
+    detailId: ''
   },
   onLoad: function (options) {
     const id = options.id
-    this.fetchDetailData(id);
-
+    this.data.detailId = id
+    this.fetchDetailData(this.data.detailId);
+  },
+  onPullDownRefresh() {
+    // 下拉刷新时重新加载数据
+    this.fetchDetailData(this.data.detailId);
   },
   fetchDetailData(id) {
     tt.showLoading({

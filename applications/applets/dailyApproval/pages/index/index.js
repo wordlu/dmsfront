@@ -37,6 +37,11 @@ Page({
     }
     
   },
+  onPullDownRefresh() {
+    this.resetData()
+    // 下拉刷新时重新加载数据
+    this.fetchData();
+  },
   onReachBottom: function () {
     if (this.data.hasMore) {
       this.fetchData();
@@ -261,13 +266,15 @@ Page({
     }
     return fmt
   },
-  pass(param) {
-    request({
-      url: `/func-approve-flow`,
-      method: 'POST',
-      data: param
-    })
-  },
+  // pass(param) {
+  //   request({
+  //     url: `/func-approve-flow`,
+  //     method: 'POST',
+  //     data: param
+  //   }).then(res => {
+  //     console.log("res", res)
+  //   })
+  // },
   async bulkReview(){
     tt.showLoading({
       "title": "加载数据中...",
@@ -304,6 +311,7 @@ Page({
       return;
       
     }
+
     if (this.data.reportList.length <= 10) {
       multipleSelection = this.data.reportList
     } else {
@@ -316,45 +324,72 @@ Page({
         "status": "审核通过"
       }
     });
-    //去除重复数据
-    const uniqueData = [];
-    const uniqueKeys = new Set();
 
-    for (const item of params) {
-        const key = `${item.flow}-${item.step}`;
-        if (!uniqueKeys.has(key)) {
-            uniqueKeys.add(key);
-            uniqueData.push(item);
+    const requests = params.map(param => {
+      return request({
+        url: `/func-approve-flow`,
+        method: 'POST',
+        data: param
+      }).then(res => {
+        console.log("res", res);
+        return { status: 'fulfilled', value: res };
+      }).catch(err => {
+        return { status: 'rejected', reason: err };
+      });
+    });
+
+    try {
+      const responses = await Promise.all(requests);
+      const successfulResponses = [];
+      const errorArr = [];
+
+      responses.forEach(result => {
+        if (result.status === 'fulfilled') {
+          successfulResponses.push(result.value);
+        } else {
+          errorArr.push(result.reason);
         }
+      });
+
+      // 处理成功的请求
+      successfulResponses.forEach(response => {
+        console.log('成功响应:', response);
+        // 在此处理每个成功的响应
+      });
+
+      // 处理失败的请求
+      errorArr.forEach(error => {
+        console.error('请求失败:', error);
+        // 在此处理每个失败的请求，例如记录日志或重试
+      });
+
+      if(errorArr.length > 0) {
+        msg=`批量审核通过${successfulResponses.length}条,${errorArr.length}条审批失败`
+      } else {
+        msg = `批量审核通过${successfulResponses.length}条`
+      }
+      tt.hideLoading();
+      const _this = this
+      tt.showToast({
+        title: msg,
+        icon: 'none',
+        duration: 3000,
+        success(res) {
+          console.log(JSON.stringify(res));
+          setTimeout(() => {
+            _this.resetData()
+            _this.fetchData()
+          }, 1000);
+        },
+        fail(res) {
+          console.log(`showToast fail: ${JSON.stringify(res)}`);
+        }
+      });
+      
+    } catch (err) {
+      console.error('处理请求时出错:', err);
     }
 
-    const requests = uniqueData.map(param => this.pass(param));
-    const responses = await Promise.allSettled(requests);
-    // const errorArr = responses.filter(result => result.status === 'rejected')
-    // console.log("errorArr===", errorArr)
-    // if(errorArr.length > 0) {
-    //   msg=`批量审核通过${multipleSelection.length - errorArr.length}条,${errorArr.length}条审批失败`
-    // } else {
-    //   msg = `批量审核通过${multipleSelection.length}条`
-    // }
-    msg = `批量审核通过${multipleSelection.length}条`
-    tt.hideLoading();
-    const _this = this
-    tt.showToast({
-      title: msg,
-      icon: 'none',
-      duration: 3000,
-      success(res) {
-        console.log(JSON.stringify(res));
-        setTimeout(() => {
-          _this.resetData()
-          _this.fetchData()
-        }, 1000);
-      },
-      fail(res) {
-        console.log(`showToast fail: ${JSON.stringify(res)}`);
-      }
-    });
   },
   onDropdownChange(e) {
     const index = e.detail.value;

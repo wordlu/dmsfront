@@ -35,6 +35,7 @@ Page({
     this.getProjectList()
   },
   onPullDownRefresh() {
+    this.resetData()
     // 下拉刷新时重新加载数据
     this.fetchData();
   },
