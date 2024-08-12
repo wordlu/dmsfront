@@ -176,7 +176,7 @@ Page({
         success(res) {
           console.log(JSON.stringify(res));
           setTimeout(() => {
-            tt.navigateTo({
+            tt.redirectTo({
               url: '../index/index',
               success(res) {
                 console.log('页面导航成功:', JSON.stringify(res));
@@ -212,7 +212,7 @@ Page({
         success(res) {
           console.log(JSON.stringify(res));
           setTimeout(() => {
-            tt.navigateTo({
+            tt.redirectTo({
               url: '../index/index',
               success(res) {
                 console.log('页面导航成功:', JSON.stringify(res));
@@ -244,6 +244,6 @@ Page({
     });
   },
   gotopage(e) {
-    tt.navigateTo('pages/details/index')
+    tt.redirectTo('pages/details/index')
   }
 })

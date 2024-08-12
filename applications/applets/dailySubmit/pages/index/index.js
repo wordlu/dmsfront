@@ -23,11 +23,11 @@ Page({
     if (token) {
       this.fetchData();
     } else {
-      if(!app.tokenReady) {
-        tt.showToast({
-          title: '无法加载数据，请稍后重试',
-          icon: 'none'
-        });
+      if(!app.globalData.tokenReady) {
+        // tt.showToast({
+        //   title: '无法加载数据，请稍后重试',
+        //   icon: 'none'
+        // });
         return;
       }
       // 如果token不存在，等待tokenPromise完成
@@ -375,7 +375,7 @@ Page({
     });
   },
   gotoCreatePage() {
-    tt.navigateTo({
+    tt.redirectTo({
       "url": `../create/index`,
       success(res) {
         console.log(JSON.stringify(res));
@@ -387,7 +387,7 @@ Page({
   },
   gotopage(e) {
     const id = e.currentTarget.dataset.id
-    tt.navigateTo({
+    tt.redirectTo({
       "url": `../details/index?id=${id}`,
       success(res) {
         console.log(JSON.stringify(res));

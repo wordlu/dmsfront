@@ -23,7 +23,7 @@ Page({
     this.fetchDetailData(this.data.detailId);
   },
   edit() {
-    tt.navigateTo({
+    tt.redirectTo({
       url: `../edit/index?id=${this.data.detailId}`,
       success(res) {
         console.log('页面导航成功:', JSON.stringify(res));
@@ -49,7 +49,7 @@ Page({
         duration: 3000,
       });
       setTimeout(() => {
-        tt.navigateTo({
+        tt.redirectTo({
           url: '../index/index',
           success(res) {
             console.log('页面导航成功:', JSON.stringify(res));
@@ -59,19 +59,6 @@ Page({
           }
         });
       }, 2000);
-    })
-    func_approve_flow().then(res => {
-      this.$message({
-        message: '撤回日报成功',
-        type: 'success'
-      });
-      this.getList(this.searchInfo)
-    }).catch(err => {
-      const msg = err.errors[0].detail
-      this.$message({
-        message: msg,
-        type: 'error'
-      });
     })
   },
   fetchDetailData(id) {
@@ -233,7 +220,7 @@ Page({
         success(res) {
           console.log(JSON.stringify(res));
           setTimeout(() => {
-            tt.navigateTo({
+            tt.redirectTo({
               url: '../index/index',
               success(res) {
                 console.log('页面导航成功:', JSON.stringify(res));
@@ -269,7 +256,7 @@ Page({
         success(res) {
           console.log(JSON.stringify(res));
           setTimeout(() => {
-            tt.navigateTo({
+            tt.redirectTo({
               url: '../index/index',
               success(res) {
                 console.log('页面导航成功:', JSON.stringify(res));
@@ -301,6 +288,6 @@ Page({
     });
   },
   gotopage(e) {
-    tt.navigateTo('pages/details/index')
+    tt.redirectTo('pages/details/index')
   }
 })

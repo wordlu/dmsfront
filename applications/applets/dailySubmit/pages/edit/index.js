@@ -20,11 +20,11 @@ Page({
     searchDate: [],
     detailId: ''
   },
-  onLoad: function (options) {
+  onLoad: async function (options) {
     this.addTask()
-    this.getProjectList()
     this.getUser_department()
     this.getNowTime()
+    await this.getProjectList()
     const id = options.id
     if (id) {
       this.setData({
@@ -57,6 +57,10 @@ Page({
       const tasksarr = datavalue.steps.map(it => {
        return it.datawrap.map(item => item.data)
       }).flat()
+      tasksarr.forEach(it => {
+        const val = this.data.projectList.find(pro => pro.projectkey === it.projectkey)
+        it.projectname = val ? val.name : ''
+      })
       this.setData({
         dayDate: this.dateFormat('YYYY-mm-dd',datavalue.datadate),
         tasks: tasksarr
@@ -132,12 +136,12 @@ Page({
       })
     })
   },
-  getProjectList() {
+  async getProjectList() {
     const params = {
       'filter[status]': '实施,售前',
       'filter[user-account]': tt.getStorageSync('account'),
     }
-    request({
+    await request({
       url: '/ld_man_hour/models/user-projects',
       method: 'GET',
       data: params
@@ -244,7 +248,7 @@ Page({
     this.setData({ tasks });
   },
   gotoListPage() {
-    tt.navigateTo({
+    tt.redirectTo({
       "url": `../index/index`,
       success(res) {
         console.log(JSON.stringify(res));
@@ -334,7 +338,7 @@ Page({
               duration: 3000,
             });
             setTimeout(() => {
-              tt.navigateTo({
+              tt.redirectTo({
                 "url": `../index/index`,
                 success(res) {
                   console.log(JSON.stringify(res));

@@ -450,7 +450,7 @@ Page({
   },
   gotopage(e) {
     const id = e.currentTarget.dataset.id
-    tt.navigateTo({
+    tt.redirectTo({
       "url": `../details/index?id=${id}`,
       success(res) {
         console.log(JSON.stringify(res));

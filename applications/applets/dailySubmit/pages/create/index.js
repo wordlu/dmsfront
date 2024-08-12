@@ -192,7 +192,7 @@ Page({
     this.setData({ tasks });
   },
   gotoListPage() {
-    tt.navigateTo({
+    tt.redirectTo({
       "url": `../index/index`,
       success(res) {
         console.log(JSON.stringify(res));
@@ -283,7 +283,7 @@ Page({
               duration: 3000,
             });
             setTimeout(() => {
-              tt.navigateTo({
+              tt.redirectTo({
                 "url": `../index/index`,
                 success(res) {
                   console.log(JSON.stringify(res));
