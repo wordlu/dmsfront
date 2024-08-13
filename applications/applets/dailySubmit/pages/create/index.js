@@ -117,7 +117,8 @@ Page({
       status: '',
       summary: '',
       normaltime: undefined,
-      comments: ''
+      comments: '',
+      workTypes: []
     });
     this.setData({ tasks });
   },
@@ -148,13 +149,13 @@ Page({
     tasks[index].worktype1 = projectList[event.detail.value].worktype;
     if (tasks[index].worktype1 === "部门售前项目") {
       tasks[index].worktype = "售前支持"
-      this.setData({ workTypes: ["售前支持"] })
+      tasks[index].worktypes = ["售前支持"]
     } else if (tasks[index].worktype1 === "部门管理") {
       tasks[index].worktype = "部门管理"
-      this.setData({ workTypes: ["部门管理", "休假", "调休"] })
+      tasks[index].worktypes = ["部门管理",  "休假", "调休"]
     } else {
       tasks[index].worktype = ""
-      this.setData({ workTypes: this.data.workTypesCopy })
+      tasks[index].worktypes = this.data.workTypesCopy 
     }
     this.setData({ tasks });
   },
@@ -214,13 +215,16 @@ Page({
     const taskLists = this.data.tasks
     let normaltime = 0
     let projects = []
+    let boolval = true
     taskLists.forEach((task, i) => {
-      if (task.normaltime == 0) {
+
+      if (!task.normaltime || task.normaltime == 0) {
         tt.showToast({
           title: `任务 ${i + 1}  的工时不得为 0`,
           icon: 'warning',
           duration: 3000,
         });
+        boolval = false;
         return;
       }
       if(!task.summary || !task.worktype || !task.status || !task.normaltime || !task.projectkey){
@@ -229,12 +233,15 @@ Page({
           icon: 'warning',
           duration: 3000,
         });
+        boolval = false;
         return;
       }
 
       normaltime += parseFloat(task.normaltime)
       projects.push(task.projectkey)
+      boolval = true;
     })
+    if (!boolval) return;
     const _this = this
     if (normaltime) {
       const msg = (normaltime >= 8) ? `工时为 ${normaltime} 小时, 是否提交?`:'工时未满8小时是否提交?'

@@ -13,7 +13,7 @@
   </view>
   <view class="container">
     <view class="task-list">
-      <view wx:for="{{tasks}}" wx:key="index" class="task">
+      <view tt:for="{{tasks}}" tt:key="index" class="task">
         <view class="task-header">
           <text class="task-title">任务{{index + 1}}</text>
           <button type="text" bindtap="removeTask" data-index="{{index}}" class="del-btn">删除</button>
@@ -83,7 +83,7 @@
             </view>
             <textarea class="hour-input-field-textarea" placeholder="请输入" bindinput="handleSummaryChange" data-index="{{index}}" value="{{tasks[index].summary}}" />
           </view>  
-          <picker mode="selector" range="{{workTypes}}" bindchange="handleWorktypeChange" data-index="{{index}}">
+          <picker mode="selector" range="{{tasks[index].worktypes}}" bindchange="handleWorktypeChange" data-index="{{index}}">
             <view class="picker picker-border">
               <view class="left">
                 工时类型(二类)<view class="required-icon">*</view>

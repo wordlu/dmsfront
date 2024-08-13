@@ -60,6 +60,13 @@ Page({
       tasksarr.forEach(it => {
         const val = this.data.projectList.find(pro => pro.projectkey === it.projectkey)
         it.projectname = val ? val.name : ''
+        if (it.worktype1 === "部门售前项目") {
+          it.worktypes = ["售前支持"] 
+        } else if (it.worktype1 === "部门管理") {
+          it.worktypes = ["部门管理",  "休假", "调休"]
+        } else {
+          it.worktypes = this.data.workTypesCopy 
+        }
       })
       this.setData({
         dayDate: this.dateFormat('YYYY-mm-dd',datavalue.datadate),
@@ -173,7 +180,8 @@ Page({
       status: '',
       summary: '',
       normaltime: undefined,
-      comments: ''
+      comments: '',
+      workTypes: []
     });
     this.setData({ tasks });
   },
@@ -204,13 +212,16 @@ Page({
     tasks[index].worktype1 = projectList[event.detail.value].worktype;
     if (tasks[index].worktype1 === "部门售前项目") {
       tasks[index].worktype = "售前支持"
-      this.setData({ workTypes: ["售前支持"] })
+      tasks[index].worktypes = ["售前支持"] 
+      // this.setData({ workTypes: ["售前支持"] })
     } else if (tasks[index].worktype1 === "部门管理") {
       tasks[index].worktype = "部门管理"
-      this.setData({ workTypes: ["部门管理",  "休假", "调休"] })
+      tasks[index].worktypes = ["部门管理",  "休假", "调休"]
+      // this.setData({ workTypes: ["部门管理",  "休假", "调休"] })
     } else {
       tasks[index].worktype = ""
-      this.setData({ workTypes: this.data.workTypesCopy })
+      tasks[index].worktypes = this.data.workTypesCopy 
+      // this.setData({ workTypes: this.data.workTypesCopy })
     }
     this.setData({ tasks });
   },
@@ -326,7 +337,6 @@ Page({
             "flow": _this.data.detailId,
             "datadate": _this.data.dayDate
           }
-          console.log("data======",data)
           request({
             url: '/func-approve-flow',
             method: 'POST',

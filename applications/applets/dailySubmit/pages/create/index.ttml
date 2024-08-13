@@ -83,7 +83,7 @@
             </view>
             <textarea class="hour-input-field-textarea" placeholder="请输入" bindinput="handleSummaryChange" data-index="{{index}}" value="{{tasks[index].summary}}" />
           </view>  
-          <picker mode="selector" range="{{workTypes}}" bindchange="handleWorktypeChange" data-index="{{index}}">
+          <picker mode="selector" range="{{tasks[index].worktypes}}" bindchange="handleWorktypeChange" data-index="{{index}}">
             <view class="picker picker-border">
               <view class="left">
                 工时类型(二类)<view class="required-icon">*</view>

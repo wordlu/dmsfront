@@ -43,7 +43,7 @@ const request = (options) => {
 
 // 错误处理
 const handleError = (response) => {
-  if (response.statusCode === 401) {
+  if (response.statusCode === 401 || response.statusCode === 403) {
     // 未授权，需要重新登录
     tt.showToast({
       title: '登录已过期，请重新登录',
