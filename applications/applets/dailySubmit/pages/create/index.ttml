@@ -94,7 +94,7 @@
           </picker>
           <view class="hour-input picker-border">
             工时(小时)<view class="required-icon">*</view>
-            <input class="hour-input-field" type="number" placeholder="请输入" bindinput="handleHourChange" data-index="{{index}}" value="{{tasks[index].normaltime}}" />
+            <input class="hour-input-field" type="digit" placeholder="请输入" bindinput="handleHourChange" data-index="{{index}}" value="{{tasks[index].normaltime}}" />
           </view>          
           <picker mode="selector" range="{{taskStatus}}" bindchange="handleStatusChange" data-index="{{index}}">
             <view class="picker picker-border">

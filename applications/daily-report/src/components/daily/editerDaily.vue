@@ -860,14 +860,14 @@ export default {
       if (worktype === "部门售前项目") {
         this.workTypes = ["售前支持"]
       } else if (worktype === "部门管理") {
-        this.workTypes = ["部门管理"]
+        this.workTypes = ["部门管理", "休假", "调休"]
       } else {
         this.workTypes = this.workTypesCopy
       }
     },
     handleEdit(index,row){
-      if (row.worktype) {
-        this.resetWorktypeOptions(row.worktype)
+      if (row.worktype1) {
+        this.resetWorktypeOptions(row.worktype1)
       }
       // 获取节假期状态
       this.getWorkday()

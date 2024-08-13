@@ -281,6 +281,7 @@ Page({
     const taskLists = this.data.tasks
     let normaltime = 0
     let projects = []
+    let boolval = true
     taskLists.forEach((task, i) => {
       if (task.normaltime == 0) {
         tt.showToast({
@@ -288,7 +289,8 @@ Page({
           icon: 'warning',
           duration: 3000,
         });
-        return;
+        boolval = false;
+        throw new Error('必填');
       }
       if(!task.summary || !task.worktype || !task.status || !task.normaltime || !task.projectkey){
         tt.showToast({
@@ -296,15 +298,18 @@ Page({
           icon: 'warning',
           duration: 3000,
         });
-        return;
+        boolval = false;
+        throw new Error('必填');
       }
-
       normaltime += parseFloat(task.normaltime)
       projects.push(task.projectkey)
+      boolval = true;
     })
+    if (!boolval) return;
     const _this = this
     if (normaltime) {
-      const msg = (normaltime >= 8) ? `工时为 ${normaltime} 小时, 是否提交?`:'工时未满8小时是否提交?'
+      const normaltimeval = Number(normaltime.toFixed(2))
+      const msg = (normaltimeval >= 8) ? `工时为 ${normaltimeval} 小时, 是否提交?`:'工时未满8小时是否提交?'
       tt.showModal({
         "content": msg,
         "confirmText": "确认",
@@ -318,7 +323,7 @@ Page({
                 "account": tt.getStorageSync('account'),
                 "date": _this.data.dayDate,
                 "department": _this.data.userdepartment,
-                normaltime: normaltime,
+                normaltime: normaltimeval,
                 overtime: 0,
                 projects: Array.from(new Set(projects))
             }
