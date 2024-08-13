@@ -725,8 +725,8 @@ export default {
 
             //计算正常工时及加班工时
             if(this.tableData[i].normaltime !== null){
-              if(this.tableData[i].normaltime == 0 && this.tableData[i].overtime == 0){
-                this.$confirm(`序号 ${i + 1} 正常工时及加班工时不得同时为0小时(必须其中一个不为0小时)`, '提示', {
+              if(this.tableData[i].normaltime == 0){
+                this.$confirm(`序号 ${i + 1} 正常工时不得为0小时`, '提示', {
                   confirmButtonText: '确定',
                   showCancelButton:false,
                   type: 'warning'
@@ -737,9 +737,9 @@ export default {
               normaltime += parseFloat(this.tableData[i].normaltime)
             }
 
-            if(this.tableData[i].overtime !== null){
-              overtime += parseFloat(this.tableData[i].overtime)
-            }
+            // if(this.tableData[i].overtime !== null){
+            //   overtime += parseFloat(this.tableData[i].overtime)
+            // }
 
             //根据项目确定审核人
             // if (this.tableData[i].projectkey) {
@@ -776,15 +776,15 @@ export default {
         //   return;
         // }
 
-        if(overtime > 16 ){
-          this.$confirm('加班工时不得超过十六小时', '提示', {
-            confirmButtonText: '确定',
-            showCancelButton:false,
-            type: 'warning'
-          })
-          this.btnloading = false
-          return;
-        }
+        // if(overtime > 16 ){
+        //   this.$confirm('加班工时不得超过十六小时', '提示', {
+        //     confirmButtonText: '确定',
+        //     showCancelButton:false,
+        //     type: 'warning'
+        //   })
+        //   this.btnloading = false
+        //   return;
+        // }
 
         // for(let i=0;i<Array.from(new Set(reviewers)).length;i++){
         //   reviewstatus.push(0)
@@ -792,7 +792,7 @@ export default {
 
         if(normaltime){
 
-          let let8=(normaltime>=8) ?`正常工时为 ${normaltime} 小时，加班工时为 ${overtime} 小时 是否提交?`:'正常工时未满8小时是否提交?'
+          let let8=(normaltime>=8) ?`正常工时为 ${normaltime} 小时，是否提交?`:'正常工时未满8小时是否提交?'
 
 
           this.$confirm(`${let8}`, '提示', {
@@ -807,7 +807,7 @@ export default {
                   "date": this.ruleForm.date1,
                   "department": this.ruleForm.department||user_department.department,
                   normaltime:normaltime,
-                  overtime:overtime,
+                  overtime:0,
                   projects:Array.from(new Set(projects))
               }
             }
@@ -895,9 +895,9 @@ export default {
             type: 'warning'
           })
 
-        }else if(!this.tableData[index-1].normaltime && !this.tableData[index-1].overtime){
+        }else if(!this.tableData[index-1].normaltime){
           //检测时长规则
-          this.$confirm('正常工时及加班工时不能同时为0小时(必须有一种工时不为0小时)', '提示', {
+          this.$confirm('正常工时不能为0小时)', '提示', {
             confirmButtonText: '确定',
             showCancelButton:true,
             type: 'warning'
