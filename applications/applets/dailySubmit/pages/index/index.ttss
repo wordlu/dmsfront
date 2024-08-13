@@ -30,7 +30,7 @@
 }
 
 .option-name {
-  width: 90px;
+  width: 60px;
   overflow: hidden;
   text-overflow: ellipsis;
   word-break: break-all;
