@@ -1,6 +1,5 @@
-// utils/request.js
-
-const baseUrl = 'http://daily-report.118.194.240.189.nip.io:38394/api';
+// const baseUrl = 'http://daily-report.118.194.240.189.nip.io:38394/api'; // 外网线上
+const baseUrl = 'http://daily-report-dev.10.86.14.200.nip.io/api' // 测试环境地址
 
 const request = (options) => {
   // 从本地存储获取 token
@@ -21,8 +20,8 @@ const request = (options) => {
         if (res.statusCode === 200 || res.statusCode === 204) {
           resolve(res.data);
         } else {
-          handleError(res);
-          reject(res.data);
+          handleError(res, options);
+          // reject(res.data);
         }
       },
       fail: (err) => {
@@ -42,17 +41,34 @@ const request = (options) => {
 };
 
 // 错误处理
-const handleError = (response) => {
+const handleError = (response, options) => {
   if (response.statusCode === 401 || response.statusCode === 403) {
     // 未授权，需要重新登录
     tt.showToast({
-      title: '登录已过期，请重新登录',
+      title: '登录已过期，正在重新登录',
       icon: 'none',
       complete: () => {
-        handleTokenExpired()
+        tt.clearStorage({ 
+          success(res) {
+            console.log(JSON.stringify(res));
+          },
+          fail(res) {
+            console.log(`clearStorage fail: ${JSON.stringify(res)}`);
+          }
+        });
+        handleTokenExpired(options)
       }
     });
   } else {
+    const { errors } = response.data
+    if (errors && errors[0] && errors[0]['detail'].indexOf('Duplicate key') > -1) {
+      tt.showToast({
+        title: `当前日期已经审批过日报，请勿重复审批`,
+        icon: 'error',
+        duration: 5000,
+      });
+      return;
+    }
     tt.showToast({
       title: `请求错误: ${response.statusCode}`,
       icon: 'none'
@@ -60,21 +76,19 @@ const handleError = (response) => {
   }
 };
 
-const handleTokenExpired = () => {
+const handleTokenExpired = (options) => {
   const app = getApp();
-  app.globalData.tokenPromise = app.requestAccess()
-    .then(app.getToken)
-    .then(tokendata => {
-      // 存储 token 到本地
-      tt.setStorageSync('authToken', tokendata.access_token);
-      tt.setStorageSync('account', tokendata.auth_info.preferred_username);
-      app.globalData.token = tokendata.access_token;
-    })
-    .catch(err => {
-      console.error('获取 token 失败:', err);
+  app.ensureToken().then((res)=>{
+    console.log(res)
+    tt.redirectTo({
+      url: '/pages/index/index',
     });
+  }).catch(err => {
+    reject(err);
+  });
 }
 
 module.exports = {
-  request
+  request,
+  baseUrl
 };

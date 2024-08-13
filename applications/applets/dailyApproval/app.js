@@ -4,41 +4,39 @@ App({
   onLaunch: async function () {
     tt.showLoading({
       "title": "加载授权数据中...",
-      "mask": true,
-      success(res) {
-        console.log(JSON.stringify(res));
-      },
-      fail(res) {
-        console.log(`showLoading fail: ${JSON.stringify(res)}`);
-      }
+      "mask": true
     });
+    this.ensureToken()
+  },
+  async ensureToken() {
+    const token = tt.getStorageSync('authToken');
+    console.log("====token", token)
+    if (token) {
+      return Promise.resolve(token);
+    }
+
+    if (!this.globalData.tokenPromise) {
+      await this.refreshToken()
+    }
+
+    return this.globalData.tokenPromise;
+  },
+  async refreshToken() {
     this.globalData.tokenPromise = this.requestAccess()
       .then(this.getToken)
       .then(tokendata => {
+        this.globalData.tokenReady = true;
         // 存储 token 到本地
-        // tt.setStorageSync('token', token);
         tt.setStorageSync('authToken', tokendata.access_token);
         tt.setStorageSync('account', tokendata.auth_info.preferred_username);
         this.globalData.token = tokendata.access_token;
-        tt.hideLoading({ 
-          success(res) {
-            console.log(JSON.stringify(res));
-          },
-          fail(res) {
-            console.log(`hideLoading fail: ${JSON.stringify(res)}`);
-          }
-        });
+        tt.hideLoading();
       })
       .catch(err => {
-        tt.hideLoading({ 
-          success(res) {
-            console.log(JSON.stringify(res));
-          },
-          fail(res) {
-            console.log(`hideLoading fail: ${JSON.stringify(res)}`);
-          }
-        });
+        this.globalData.tokenReady = false;
+        tt.hideLoading();
         console.error('获取 token 失败:', err);
+
       });
   },
   requestAccess() {
@@ -46,14 +44,7 @@ App({
       tt.requestAccess({
         scopeList: [],
         success(res) {
-          tt.hideLoading({ 
-            success(res) {
-              console.log(JSON.stringify(res));
-            },
-            fail(res) {
-              console.log(`hideLoading fail: ${JSON.stringify(res)}`);
-            }
-          });
+          tt.hideLoading();
           if (res.code) {
             resolve(res.code);
           } else {
@@ -61,14 +52,7 @@ App({
           }
         },
         fail(err) {
-          tt.hideLoading({ 
-            success(res) {
-              console.log(JSON.stringify(res));
-            },
-            fail(res) {
-              console.log(`hideLoading fail: ${JSON.stringify(res)}`);
-            }
-          });
+          tt.hideLoading();
           reject(new Error(`获取 access code 接口调用失败: ${JSON.stringify(err)}`));
         }
       });
@@ -77,7 +61,7 @@ App({
   getToken(code) {
     const app_id = config.appid;
     return new Promise((resolve, reject) => {
-      const url = 'http://daily-report.118.194.240.189.nip.io:38394/api/func-exchange-token';
+      const url =  config.baseUrl + '/func-exchange-token';
       tt.request({
         url: url,
         method: 'POST',
@@ -85,12 +69,13 @@ App({
         success: (res) => {
           if (res.data) {
             // 判断权限
-            if (res.data.auth_info.resource_access['dailyReport']) {
+            if (res.data.auth_info && res.data.auth_info.resource_access['dailyReport']) {
+              console.log(res,"=========res.token")
               resolve(res.data);
             } else {
               tt.showModal({
-                "title": "该账号暂无该系统的权限",
-                "content": "请先申请账号权限",
+                "title": "该账号暂无日报系统权限",
+                "content": "请先申请日报系统权限",
                 "confirmText": "确认",
                 "cancelText": "取消",
                 "showCancel": true,
@@ -114,7 +99,7 @@ App({
                     }
                   });
                 }
-            });
+              });
             }
           } else {
             reject(new Error('获取 token 失败'));
@@ -126,69 +111,9 @@ App({
       });
     });
   },
-  // async autoLogin() {
-  //   // 请求用户授权
-  //   await tt.requestAccess({
-  //     scopes: [],
-  //     success: async (res) => {
-  //       // _this.setData({
-  //       //   userAccessToken: res.accessToken,
-  //       // });
-  //       this.globalData.userAccessToken = res.code;
-
-  //       console.log("res.code===============", res.code)
-  //       await this.getAccessToken(res.code);
-  //     },
-  //     fail: (err) => {
-  //       console.error('用户授权失败', err);
-  //       tt.showToast({
-  //         title: '授权失败，请重试',
-  //         icon: 'none'
-  //       });
-  //     }
-  //   });
-  // },
-  // getAccessToken(userAccessToken) {
-  //   tt.request({
-  //     url: 'http://daily-report.118.194.240.189.nip.io:38394/api/func-exchange-token',
-  //     method: 'POST',
-  //     data: {
-  //       code: userAccessToken, 
-  //     },
-  //     success: (res) => {
-  //       if (res.data && res.data.access_token) {
-  //         // 存储 token
-  //         tt.setStorageSync('authToken', res.data.access_token);
-  //         tt.setStorageSync('account', res.data.preferred_username);
-  //         console.log('获取 token 成功:', res.data.access_token);
-  //       } else {
-  //         console.error('获取 token 失败:', res.data);
-  //       }
-  //     },
-  //     fail: (err) => {
-  //       console.error('======================================================获取服务器 cookie 失败', err);
-  //     }
-  //   });
-  // },
-  // checkLoginStatus() {
-  //   tt.getUserInfo({
-  //     success: (res) => {
-  //       console.log('用户已登录', res);
-  //       this.globalData.userInfo = res.userInfo;
-  //       this.globalData.isLogged = true;
-  //     },
-  //     fail: (err) => {
-  //       console.error('获取用户信息失败', err);
-  //       this.globalData.isLogged = false;
-  //     }
-  //   });
-  // },
-
   globalData: {
-    // userInfo: null,
-    // isLogged: false,
-    // userAccessToken: null,
     token: null,
-    tokenPromise: null
+    tokenPromise: null,
+    tokenReady: true, //标志token请求流程是否成功请求
   }
 })

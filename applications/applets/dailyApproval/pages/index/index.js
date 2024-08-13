@@ -20,14 +20,15 @@ Page({
   onLoad: function () {
     const app = getApp();
     // 读取存储的 token
-    const token = tt.getStorageSync('token');
+    const token = tt.getStorageSync('authToken');
 
     if (token) {
       // 如果 token 存在，直接使用
       this.fetchData();
     } else {
-      // 如果 token 不存在，等待 tokenPromise 完成
-      app.globalData.tokenPromise
+      if(!app.globalData.tokenReady) return;
+      // 如果token不存在，等待tokenPromise完成
+      app.ensureToken()
         .then(token => {
           this.fetchData();
         })
@@ -362,6 +363,8 @@ Page({
         console.error('请求失败:', error);
         // 在此处理每个失败的请求，例如记录日志或重试
       });
+
+      console.log("========", errorArr, successfulResponses)
 
       if(errorArr.length > 0) {
         msg=`批量审核通过${successfulResponses.length}条,${errorArr.length}条审批失败`
