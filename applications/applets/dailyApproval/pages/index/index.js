@@ -364,7 +364,6 @@ Page({
         // 在此处理每个失败的请求，例如记录日志或重试
       });
 
-      console.log("========", errorArr, successfulResponses)
 
       if(errorArr.length > 0) {
         msg=`批量审核通过${successfulResponses.length}条,${errorArr.length}条审批失败`

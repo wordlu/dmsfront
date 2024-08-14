@@ -279,7 +279,6 @@ Page({
             "submitter": tt.getStorageSync('account'),
             "datadate": _this.data.dayDate
           }
-          console.log("data======",data)
           request({
             url: '/func-approve-flow',
             method: 'POST',

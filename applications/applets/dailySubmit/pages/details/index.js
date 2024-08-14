@@ -88,6 +88,7 @@ Page({
       datavalue.datadateValue = datavalue.datadate ? this.dateFormat('YYYY-mm-dd',datavalue.datadate) : ''
       datavalue.steps.forEach(step => {
         step.approverValue = this.getUserCNName(step.approver)
+        step.rejectcomments = step.status === "审核不通过" ? (step.comments || '审核人未填写原因') : ''
         step.datawrap.forEach(item => {
           item.data.projectkeyValue = this.filterProjecctName(item.data.projectkey)
         })

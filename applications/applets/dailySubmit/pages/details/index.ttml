@@ -24,6 +24,7 @@
     <view tt:for="{{detailsData.steps}}" tt:for-index="idx" tt:for-item="step">
       <view class="review-content" tt:for="{{step.datawrap}}" tt:for-index="idx" tt:for-item="task">
         <view class="project">审批人：{{step.approverValue}}</view>
+        <view class="reason" tt:if={{step.rejectcomments}}>审批不通过原因：{{step.rejectcomments}}</view>
         <view class="content-item">
           <view class="content-title">项目</view>
           <view class="content">{{task.data.projectkeyValue}}</view>
