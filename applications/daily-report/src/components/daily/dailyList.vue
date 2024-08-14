@@ -367,7 +367,8 @@ export default {
         const params = {
           "flow": row.flowData['_id'], 
           "step": row.id, 
-          "status": "审核不通过"
+          "status": "审核不通过",
+          "comments": this.rejectReason
         }
         func_approve_flow_review(params).then(res => {
           this.$message({

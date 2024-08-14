@@ -44,6 +44,13 @@
             </i>
             <i class="el-icon-error" v-else-if="scope.row.flowData.status == '待提交'" style="color:#F56C6C">
               {{ scope.row.flowData.status  }}
+              <el-tooltip
+                v-if="scope.row.flowData.rejectapprover"
+                class="item" effect="dark"
+                :content="`已被审核员 ${getUserCNName(scope.row.flowData.rejectapprover)} 置为不通过 ${scope.row.flowData.rejectcomments} `"
+                placement="left">
+                <i class="el-icon-warning" style="color:#E6A23C"></i>
+              </el-tooltip>
             </i>
             <i class="el-icon-edit-outline" v-else style="color:#FF7900">
               {{ scope.row.flowData.status  }}
@@ -637,6 +644,7 @@ export default {
         self.total = res.count
         self.tableTreeData = list
         const steps = list.map(it => {
+          const rejectstep = it.steps.find(it => it.status === "审核不通过")
           it.steps.forEach(step => {
             step.flowData = {
               "name": it.name,
@@ -649,9 +657,12 @@ export default {
               "updated": it.updated,
               "id": it.id
             }
+            if (rejectstep) {
+              step.flowData.rejectapprover = rejectstep.approver
+              step.flowData.rejectcomments = rejectstep.comments ? ': '+rejectstep.comments : ': '+'审核人未填写原因'
+            }
           })
-          const item = it.steps
-          return item
+          return it.steps
         }).flat()
         const stepdatawrap = steps.map(it => {
           it.datawrap.forEach(datawrapItem => {
@@ -660,13 +671,12 @@ export default {
               approver: it.approver
             }
           })
-          const item = it.datawrap
-          return item
+          return it.datawrap
         }).flat()
         const tasks = stepdatawrap.map(it => {
           const item = it.data
-          it.data.flowData = it.flowData
-          it.data.stepData = it.stepData
+          item.flowData = it.flowData
+          item.stepData = it.stepData
           return item
         })
         const accounts = Array.from(new Set(steps.map(it => it.approver))).filter(it => it).toString()
@@ -675,67 +685,7 @@ export default {
         self.fiftertableData = tasks
         self.loading = false;
       })
-      // this.$api['findAll']('reports',options).then(async res=>{
-      //   let list = JSON.parse(JSON.stringify(res.data))
-      //   self.total = res.count;
-      //   for(let i=0;i<list.length;i++){
-      //     list[i].hasChildren = true;
-      //     let relationships = list[i].relationships.tasks.data;
-      //     list[i].children = this.setChildren(relationships,res.included);
-      //   }
-      //   self.tableTreeData = list
-      //   const arr = self.fn(list)
-      //   const accounts = Array.from(new Set(arr.map(it => it.reviewer))).filter(it => it).toString()
-      //   await this.getUserNames(accounts)
-      //   self.tableData = arr
-      //   self.fiftertableData = arr
-      //   console.log(this.fiftertableData,'fiftertableData');
-      //   self.loading = false;
-      // })
     },
-    // fn(source, top){
-    //   let res = []
-    //   source.forEach(el=>{
-    //       if (!el.children) {
-    //         const val = el
-    //         val.date = top.date
-    //         val.reviewstatus = top.reviewstatus
-    //         val.rejectreason = top.rejectreason
-    //         val.reviewers = top.reviewers
-    //         val.parentId = top.id
-    //         res.push(val)
-    //       }
-    //       el.children && res.push(...this.fn(el.children, el))
-    //   })
-    //   return res
-    // },
-    // setChildren(relationships,included){
-    //   let arr = []
-    //   for(let i=0;i<relationships.length;i++){
-    //     for(let j=0;j<included.length;j++){
-    //       if(relationships[i].id == included[j].id){
-    //         arr.push(included[j])
-    //       }
-    //     }
-    //   }
-    //   return arr;
-    // },
-    // load(tree, treeNode, resolve) {
-    //   this.$api['findAll'](`tasks`,{
-    //     report:tree.id
-    //   }).then(res=>{
-    //     resolve(res.data)
-    //   })
-    // },
-    // sum(arr,key) {
-    //   var s = 0;
-    //   for (var i=arr.length-1; i>=0; i--) {
-    //     if(arr[i][key]!== '' && arr[i][key]!== null){
-    //       s += arr[i][key];
-    //     }
-    //   }
-    //   return s;
-    // },
     dateFormat(fmt, date) {
       if (date){
         const dateTimePart = date.substring(0, 10);
