@@ -159,40 +159,49 @@ Page({
     });
   },
   refuse() {
-    const params = {
+    const params = JSON.stringify({
       "flow": this.data.detailsData.flow['_id'], 
       "step": this.data.detailsData.id, 
       "status": "审核不通过"
-    }
-    request({
-      url: `/func-approve-flow`,
-      method: 'POST',
-      data: params
-    }).then(res => {
-      tt.showToast({
-        title: '审核完成',
-        icon: 'success',
-        "duration": 3000,
-        success(res) {
-          console.log(JSON.stringify(res));
-          setTimeout(() => {
-            tt.redirectTo({
-              url: '../index/index',
-              success(res) {
-                console.log('页面导航成功:', JSON.stringify(res));
-              },
-              fail(res) {
-                console.log('页面导航失败:', JSON.stringify(res));
-              }
-            });
-          }, 2000);
-        },
-        fail(res) {
-          console.log(`showToast fail: ${JSON.stringify(res)}`);
-        }
-      });
-      
     })
+    tt.navigateTo({
+      url: `../refuse/index?params=${params}`,
+      success(res) {
+        console.log('页面导航成功:', JSON.stringify(res));
+      },
+      fail(res) {
+        console.log('页面导航失败:', JSON.stringify(res));
+      }
+    });
+    // request({
+    //   url: `/func-approve-flow`,
+    //   method: 'POST',
+    //   data: params
+    // }).then(res => {
+    //   tt.showToast({
+    //     title: '审核完成',
+    //     icon: 'success',
+    //     "duration": 3000,
+    //     success(res) {
+    //       console.log(JSON.stringify(res));
+    //       setTimeout(() => {
+    //         tt.redirectTo({
+    //           url: '../index/index',
+    //           success(res) {
+    //             console.log('页面导航成功:', JSON.stringify(res));
+    //           },
+    //           fail(res) {
+    //             console.log('页面导航失败:', JSON.stringify(res));
+    //           }
+    //         });
+    //       }, 2000);
+    //     },
+    //     fail(res) {
+    //       console.log(`showToast fail: ${JSON.stringify(res)}`);
+    //     }
+    //   });
+      
+    // })
   },
   pass() {
     const params = {
