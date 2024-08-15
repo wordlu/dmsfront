@@ -42,17 +42,10 @@ export default {
   },
   methods: {
     uploadFileSuccess(res){
-      console.log(res,'上传成功-日报上次等待接口');
-      // alert('日报上次等待接口')
-      // return
+      console.log(res)
       func_report_import({
         excel:res.files[0]
       }).then(res=>{
-        // console.log(res,'导入成功返回值');
-        // this.$message({
-        //   message: '录入成功',
-        //   type: 'success'
-        // });
         this.$message({
           message:`扫描到`+res.data.scan_count+`条，导入`+res.data.add_count+`条`,
           type: 'success'
@@ -61,19 +54,15 @@ export default {
         this.$emit('reList')
         this.uploadFileProps.dialogVisible = false;
       }).catch((err)=>{
+        const {detail} = err.errors[0];
         this.$message({
-          message: err,
+          message: detail,
           type: 'warning'
-        });
+        })
       })
     },
     handleClose(done) {
       done();
-      // this.$confirm('确认关闭？')
-      //   .then(_ => {
-      //     done();
-      //   })
-      //   .catch(_ => {});
     },
     upError(){
       this.$message({

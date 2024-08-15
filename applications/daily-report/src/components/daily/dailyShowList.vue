@@ -271,7 +271,7 @@ export default {
 
       const rowdateMonth = rowdate.getMonth() + 1
       const rowdateDate = rowdate.getDate()
-      if(nowdateDate > 3 && nowdateMonth != rowdateMonth) {
+      if(nowdateDate > 5 && nowdateMonth != rowdateMonth) {
         return false;
       }
       return true;
@@ -282,7 +282,7 @@ export default {
       if (command == '编辑'){
         if (!this.matchDate(rowdata)) {
           this.$message({
-            message: '不能修改本月份之前数据',
+            message: '5号之后不能修改本月份之前数据',
             type: 'warning'
           });
           return;
@@ -375,29 +375,6 @@ export default {
         return "columnIndex1"
       }
     },
-    setReviewstatus(reviewstatus){
-      if(reviewstatus === "审核不通过"){
-        return {
-          status:"审核不通过",
-          type:'danger'
-        }
-      }else if(reviewstatus === "未审核"){
-        return {
-          status:"未审核",
-          type:'info'
-        }
-      }else if(reviewstatus === "审核通过"){
-        return {
-          status:"审核通过",
-          type:'success'
-        }
-      }else{
-        return {
-          status:"审核中",
-          type:'primary'
-        }
-      }
-    },
     noPass(row){
       this.$confirm(`不通过账户 ${row.account}的日报(${this.dateFormat('YYYY-mm-dd',row.date)}日)`, '操作提示', {
         confirmButtonText: '确定',
@@ -448,9 +425,6 @@ export default {
             message: '取消'
           });
         });
-
-
-
 
       }).catch(() => {
 

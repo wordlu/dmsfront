@@ -286,8 +286,6 @@ export default {
         this.currentPage = 1
 
         this.getList(val)
-
-
       },
       deep: true
     }
@@ -538,29 +536,6 @@ export default {
       }
       if(column.label === '填写人' || column.label === '操作'){
         return "columnIndex1"
-      }
-    },
-    setReviewstatus(reviewstatus){
-      if(reviewstatus === "审核不通过"){
-        return {
-          status:"审核不通过",
-          type:'danger'
-        }
-      }else if(reviewstatus === "未审核"){
-        return {
-          status:"未审核",
-          type:'info'
-        }
-      }else if(reviewstatus === "审核通过"){
-        return {
-          status:"审核通过",
-          type:'success'
-        }
-      }else{
-        return {
-          status:"审核中",
-          type:'primary'
-        }
       }
     },
     getParentData(rowdata) {
