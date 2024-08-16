@@ -124,7 +124,8 @@ export default {
     })
   },
   watch: {
-    date: function(n, o) {
+    date: async function(n, o) {
+      this.requiredDays = (await func_is_workday({'check_date': n})).check_date
       this.getTableData(n)
     }
   },
