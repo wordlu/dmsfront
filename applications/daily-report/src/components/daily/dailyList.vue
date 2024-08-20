@@ -666,29 +666,6 @@ export default {
         self.fiftertableData = tasks
         self.loading = false;
       })
-      
-      // this.$api['findAll']('reports',options).then(async res=>{
-      //   let list = JSON.parse(JSON.stringify(res.data))
-      //   self.total = res.count;
-      //   for(let i=0;i<list.length;i++){
-      //     list[i].hasChildren = true;
-      //     let relationships = list[i].relationships.tasks.data;
-      //     list[i].children = this.setChildren(relationships,res.included);
-      //   }
-
-      //   self.tableTreeData = list
-      //   const taskList = self.fn(list)
-      //   const arr = taskList
-
-      //   const rev_arr = arr.map(it => it.reviewer)
-      //   const acc_arr = arr.map(it => it.account)
-      //   const accounts = Array.from(new Set([rev_arr,acc_arr].flat())).filter(it => it).toString()
-      //   await this.getUserNames(accounts)
-      //   self.tableData = arr
-      //   self.fiftertableData = arr
-      //   console.log(this.fiftertableData,'fiftertableData');
-      //   self.loading = false;
-      // })
     },
     setChildren(relationships,included){
       let arr = []

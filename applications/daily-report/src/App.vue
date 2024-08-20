@@ -18,34 +18,17 @@ export default {
     }
   },
   created(){
-    if(this.$i18n.locale == 'ja'){
-      $('.html').css('font-family','msgothic')
-      $('body').css('font-family','msgothic')
-    }else if(this.$i18n.locale == 'en'){
-      $('.html').css('font-family','calibrii')
-      $('body').css('font-family','calibrii')
-    }else if(this.$i18n.locale == 'zh'){
-      $('.html').css('font-family','Deng')
-      $('body').css('font-family','Deng')
-    }
-
+    const account_cn = jsCookie.get('account_cn')
+    if (account_cn) return;
     const account = jsCookie.get('account')
     const params = {
         'account': account
       }
     this.$api['findAll']('users',params).then(res=>{
-        // console.log(res.data[0].name,'acc');
-        let  account_cn = res.data[0].name
-        // this.usernamesArray = res.data
-
-        // 设置一个名为 'account' 的 Cookie，值为 'exampleValue'
-        document.cookie = `account_cn=${account_cn};`
-
-        // 你也可以包含其他选项，比如过期时间和路径
-
-        // alert('accname')
-        // Cookies.set('account_cn', account_cn, { expires: 7, path: '/' });
-      })
+      let  account_cn = res.data[0].name
+      // 设置一个名为 'account' 的 Cookie，值为 'exampleValue'
+      document.cookie = `account_cn=${account_cn};`
+    })
   },
   mounted(){
     actions.onGlobalStateChange((state,prevState)=>{

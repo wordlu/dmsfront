@@ -740,10 +740,12 @@ const actions = {
         Cookies.remove('refresh_token',options)
         Cookies.remove('systemId',options)
         Cookies.remove('roles',options)
+        Cookies.remove('account_cn', options)
 
         Cookies.remove('Token')
         Cookies.remove('refresh_token')
         Cookies.remove('systemId')
+        Cookies.remove('account_cn')
         Cookies.remove('roles')
         // location.href = this.$keycloak.logout
       })

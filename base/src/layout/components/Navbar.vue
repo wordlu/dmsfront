@@ -76,28 +76,6 @@ export default {
     ])
   },
   created(){
-    // 获取当前地址
-    // const currentUrl = window.location.href;
-
-    // 判断地址是否包含特定子串
-    // const containsSubstring1 = currentUrl.includes("http://daily-report.dms.liangdao.ai.10.86.14.200.nip.io/");
-    // const containsSubstring2 = currentUrl.includes("http://localhost:1024/");
-
-    // // 输出结果
-    // console.log("Contains substring 1:", containsSubstring1);
-    // console.log("Contains substring 2:", containsSubstring2);
-
-    // // 如果你需要在代码中根据结果执行不同的操作，可以使用条件语句
-    // if (containsSubstring1) {
-    //   // 处理第一个地址的逻辑
-    //   this.showname =true
-    // } else if (containsSubstring2) {
-    //   // 处理第二个地址的逻辑
-    //   this.showname =true
-    // } else {
-    //   // 处理其他情况的逻辑
-    //   this.showname =false
-    // }
     Cookies.remove('account_cn');
     document.cookie = 'account_cn=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
 
@@ -115,20 +93,6 @@ export default {
 
   methods: {
     getCookieValue() {
-
-      // const allCookies = document.cookie;
-      // const cookiesArray = allCookies.split(';');
-      // const cookies = {};
-
-      // for (let i = 0; i < cookiesArray.length; i++) {
-      //   const cookie = cookiesArray[i].trim();
-      //   const [name, value] = cookie.split('=');
-      //   cookies[name] = value;
-      // }
-
-      // // 获取你需要的cookie的值
-      // const account = cookies['account'];
-      // this.cookieValue = account;
       this.cookieValue = Cookies.get('account_cn')
       if (this.cookieValue) {
         return
@@ -138,20 +102,6 @@ export default {
         // 在这里可以执行你想要的操作
       }, 50);
       }
-
-
-
-      // const params = {
-      //   'account': this.cookieValue
-      // }
-      // alert(2)
-      // this.$api['findAll']('users',params).then(res=>{
-      //   console.log(res.data,'acc');
-      //   // this.usernamesArray = res.data
-      //   alert(1)
-      // })
-      // alert(3)
-
 
     },
     toggleSideBar() {
