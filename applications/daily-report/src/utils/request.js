@@ -7,7 +7,7 @@
   // create an axios instance
   const service = axios.create({
     // baseurl: process.env.VUE_APP_BASE_API, // url = base url + request url
-    withCredentials: true, // send cookies when cross-domain requests
+    // withCredentials: true, // send cookies when cross-domain requests
     timeout: 5000000 // request timeout
   })
   service.interceptors.request.use( config => {
@@ -78,19 +78,6 @@
             }
           });
         }
-        // store.dispatch('user/resetToken',Cookies.get('refresh_token')).then((res) => {
-        //   location.reload()
-        // }).catch(error=>{
-        //   MessageBox.alert('登录过期请退出重新登录', '登录过期', {
-        //     confirmButtonText: '确定',
-        //     callback: action => {
-        //       store.dispatch('user/logout').then(() => {
-        //         // location.reload()
-        //         resetTokenExpire = 0
-        //       })
-        //     }
-        //   });
-        // })
       }else{
         ++messageOpen
         MessageBox.alert('登录过期请重新登录', '登录过期', {

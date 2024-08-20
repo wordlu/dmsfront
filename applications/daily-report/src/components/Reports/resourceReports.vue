@@ -27,23 +27,23 @@
         label="参与人员"
         align="center">
       </el-table-column>
-      <el-table-column
+      <!-- <el-table-column
         prop="total"
         label="合计工时(含加班)"
         align="center">
         <template slot-scope="scope">
           {{ getTotal(scope.row) }}
         </template>
-      </el-table-column>
+      </el-table-column> -->
       <el-table-column
         prop="totalnormal"
-        label="合计工时(不含加班)"
+        label="合计工时"
         align="center"
         style="padding: 0;">
       </el-table-column>
       <el-table-column
         prop="protime"
-        label="立项项目工时(不含加班)"
+        label="立项项目工时"
         align="center"
         style="padding: 0;">
         <template slot-scope="scope">
@@ -53,7 +53,7 @@
       <el-table-column
         prop="preprotime"
         align="center"
-        label="售前项目工时(不含加班)">
+        label="售前项目工时">
         <template slot-scope="scope">
           {{ getworktypehours(scope.row.worktypehours, '部门售前项目') }}
         </template>
@@ -61,7 +61,7 @@
       <el-table-column
         prop="deptime"
         align="center"
-        label="部门管理工时(不含加班)">
+        label="部门管理工时">
         <template slot-scope="scope">
           {{ getworktypehours(scope.row.worktypehours, '部门管理') }}
         </template>
@@ -97,11 +97,11 @@ export default {
         {"bu":"BU"},
         {"department":"部门"},
         {"account":"参与人员"},
-        {"total":"合计工时(含加班)"},
-        {"totalnormal":"合计工时(不含加班)"},
-        {"protime":"立项项目工时(不含加班)"},
-        {"preprotime":"售前项目工时(不含加班)"},
-        {"deptime":"部门管理工时(不含加班)"},
+        // {"total":"合计工时(含加班)"},
+        {"totalnormal":"合计工时"},
+        {"protime":"立项项目工时"},
+        {"preprotime":"售前项目工时"},
+        {"deptime":"部门管理工时"},
         {"idleDays": "闲置人天"}
       ],
     }

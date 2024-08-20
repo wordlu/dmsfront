@@ -375,6 +375,12 @@ export default {
           });
           this.getList(this.searchInfo)
           this.dialogVisible = false;
+        }).catch(err => {
+          const { detail } = err.errors[0]
+          this.$message({
+            message: detail,
+            type: 'error'
+          })
         })
 
       }else{
@@ -390,6 +396,12 @@ export default {
           });
           this.getList(this.searchInfo)
           this.dialogVisible = false;
+        }).catch(err => {
+          const { detail } = err.errors[0]
+          this.$message({
+            message: detail,
+            type: 'error'
+          })
         })
       }
       this.dialogVisible = false;
@@ -423,7 +435,6 @@ export default {
               uniqueData.push(item);
           }
       }
-      console.log("uniqueData----------",uniqueData)
       const requests = uniqueData.map(param => func_approve_flow_review(param));
       const responses = await Promise.allSettled(requests);
       const errorArr = responses
