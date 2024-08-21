@@ -3,7 +3,7 @@
     <el-card class="box-card" style="margin-bottom: 4px;" shadow="never">
       <div slot="header" class="clearfix-card">
         <div class="left-area">
-          <span class="title">项目报表</span>
+          <span class="title">工时统计</span>
         </div>
         <searchFromButton @exportData="exportData"/>
       </div>

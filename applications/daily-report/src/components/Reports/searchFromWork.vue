@@ -48,27 +48,15 @@ export default {
     }
   },
   async mounted() {
-    const params = {
-      'filter[self-account]': Cookies.get('account')
-    }
-    const userdepartment = (await this.$api['findAll']('UserDepartment', params)).data[0]
-    this.projects = (await this.$api['findAll']('projects', { 
-      "departmentid": userdepartment ? userdepartment['department-id'] : '',
+    const params = { 
+      "filter[leaders]": Cookies.get('account'),
       "status": '实施,售前'
-    })).data
+    }
+    this.projects = (await this.$api['findAll']('manager-projects', params)).data
+    console.log(this.projects)
     this.project = this.projects[0] ? this.projects[0].name : ''
   },
   methods:{
-    // getProjects() {
-    //   this.$api['findAll']('projects', { 
-    //     "manager": Cookies.get('account')
-    //   }).then(res => {
-    //     this.projects = res.data
-    //     this.project = res.data[0] ? res.data[0].name : ''
-    //   }).catch(err => {
-    //     console.log(err)
-    //   })
-    // }
   },
   watch: {
     date: function(n, o) {

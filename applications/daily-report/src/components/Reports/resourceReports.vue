@@ -84,7 +84,9 @@ import { func_is_workday } from '@/api/dailyReport'
 
 export default {
   props:{
-    date: String
+    date: String,
+    depValue: String,
+    buValue: String,
   },
   data() {
     return {
@@ -127,6 +129,9 @@ export default {
     date: async function(n, o) {
       this.requiredDays = (await func_is_workday({'check_date': n})).check_date
       this.getTableData(n)
+    },
+    depValue: function(n, o) {
+      this.getTableData(this.date)
     }
   },
   methods: {
@@ -140,7 +145,8 @@ export default {
       }
       this.loading = true
       this.$api['findAll']('project-type-hours', { 
-        "month": n
+        "month": n,
+        'filter[department]': this.depValue
       }).then(res => {
           let headers = []
           let headers_key = []
@@ -231,8 +237,11 @@ export default {
         const month = (date.getMonth() + 1).toString().padStart(2, '0');
         n = `${year}-${month}`;
       }
+      if (!this.buValue) return;
       this.$api['findAll']('project-type-hours', { 
-        "month": n
+        "month": n,
+        'filter[bu]': this.buValue,
+        'filter[department]': this.depValue
       }).then(res => {
         this.tableData = res.data
         this.loading = false

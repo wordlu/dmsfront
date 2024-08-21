@@ -57,7 +57,7 @@ module.exports = {
     proxy: {
       '/api': {
         //日报管理系统
-        target: 'http://daily-report.dms.liangdao.ai.10.86.14.200.nip.io',
+        target: 'http://daily-report-dev.10.86.14.200.nip.io',
         //数据解决方案
         // target: 'http://cx.dms.ld.10.86.14.200.nip.io',
         //数据解决方案 script flow plus

@@ -14,6 +14,7 @@ import dailyList from '@/views/daily/list'
 import dailyStatistics from '@/views/daily/statistics'
 import dailyStatisticsPro from '@/views/daily/statisticspro'
 import dailyStatisticsWork from '@/views/daily/statisticswork'
+import dailyStatisticsDeperson from '@/views/daily/statisticsdepartmentperson.vue'
 // import statisticsBackup from '@/views/daily/statistics-backup.vue'
 import porjectList from '@/views/projectManage/list'
 import porjectDetails from '@/views/projectManage/details'
@@ -161,6 +162,13 @@ export const constantRoutes = [
         name: 'dailyStatisticsWork',
         component: dailyStatisticsWork,
         meta: { title: 'dailyStatisticsWork', icon: 'dailyStatisticsWork' }
+      },
+      //部门人员统计
+      {
+        path: 'dailyStatisticsDeperson',
+        name: 'dailyStatisticsDeperson',
+        component: dailyStatisticsDeperson,
+        meta: { title: 'dailyStatisticsDeperson', icon: 'dailyStatisticsDeperson' }
       }
     ]
   },
