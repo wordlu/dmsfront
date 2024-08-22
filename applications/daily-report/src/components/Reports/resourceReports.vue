@@ -146,6 +146,7 @@ export default {
       this.loading = true
       this.$api['findAll']('project-type-hours', { 
         "month": n,
+        'filter[bu]': this.buValue,
         'filter[department]': this.depValue
       }).then(res => {
           let headers = []
