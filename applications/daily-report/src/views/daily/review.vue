@@ -22,7 +22,7 @@
 </template>
 
 <script>
-import searchFrom from '@/components/daily/searchFrom.vue';
+import searchFrom from '@/components/daily/searchFromReview.vue';
 import dailyListVue from '@/components/daily/dailyList.vue';
 import reViewDaily from '@/components/daily/reViewDaily.vue';
 
