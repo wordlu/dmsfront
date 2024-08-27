@@ -10,7 +10,7 @@
       <searchFrom @dateChange="dateChange" @projectChange="projectChange" />
     </el-card>
     <el-card class="box-card" style="height:72.5vh;display: flex;" shadow="never">
-      <projectReports ref="workingHour" :date="dateValue" :project="projectValue"/>
+      <projectReports ref="workingHour" :date="dateValue" :project="projectValue" :depValue="depValue" :buValue="buValue"/>
     </el-card>
   </div>
 </template>
@@ -24,6 +24,8 @@ export default {
   components:{ searchFrom , searchFromButton, projectReports },
   data(){
     return {
+      depValue: "",
+      buValue: "",
       dateValue: '',
       projectValue: ''
     }
@@ -31,8 +33,10 @@ export default {
   mounted(){
   },
   methods:{
-    projectChange(n) {
+    projectChange(n, bu, dep) {
       this.projectValue = n
+      this.buValue = bu
+      this.depValue = dep
     },
     dateChange(n) {
       this.dateValue = n

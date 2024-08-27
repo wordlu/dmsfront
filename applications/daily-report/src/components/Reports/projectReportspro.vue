@@ -70,7 +70,9 @@ const { export_json_to_excel } = require('@/excel/Export2Excel');
 export default {
   props:{
     date: String,
-    project: String
+    project: String,
+    depValue: String,
+    buValue: String,
   },
   data() {
     return {
@@ -110,7 +112,9 @@ export default {
       this.loading = true
       let params = { 
         "month": n,
-        "projectname": this.project
+        "projectname": this.project,
+        'filter[bu]': this.buValue,
+        'filter[department]': this.depValue
       }
       this.$api['findAll']('work-type-hours', params).then(res => {
           let headers = []
@@ -177,7 +181,7 @@ export default {
       return row.normaltime + row.overtime
     },
     async getTableData(n) {
-      if(!this.project) return;
+      // if(!this.project) return;
       this.loading = true
       if (!n) {
         const date = new Date();
@@ -187,7 +191,9 @@ export default {
       }
       let params = { 
         "month": n,
-        "projectname": this.project
+        "projectname": this.project,
+        'filter[bu]': this.buValue,
+        'filter[department]': this.depValue
       }
       this.$api['findAll']('work-type-hours', params).then(res => {
         this.tableData = res.data
@@ -203,6 +209,7 @@ export default {
       this.getTableData(n)
     },
     project: function(n, o) {
+      console.log("=====", n, o)
       this.getTableData(this.date)
     }
   }
