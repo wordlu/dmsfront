@@ -81,18 +81,14 @@ export default {
     };
   },
   computed: {
-    func_reviewers_info() {
-      return this.$store.getters.func_reviewers_info
-    }
+    // func_reviewers_info() {
+    //   return this.$store.getters.func_reviewers_info
+    // }
   },
   created(){
     this.getUserList()
     this.getProjectList()
 
-
-    // for(let key in this.func_reviewers_info.departments){
-    //   this.departments.push(key)
-    // }
     if(this.addPTempGroupProps.type == 'edit'){
       console.log();
 
@@ -133,13 +129,16 @@ export default {
     },
 
     handleClose(done) {
-      this.$confirm('确认关闭？')
-        .then(_ => {
-          this.addPTempGroupProps.dialogVisible = false
+      this.addPTempGroupProps.dialogVisible = false
           delete this.addPTempGroupProps.row
           delete this.addPTempGroupProps.type
-        })
-        .catch(_ => {});
+      // this.$confirm('确认关闭？')
+      //   .then(_ => {
+      //     this.addPTempGroupProps.dialogVisible = false
+      //     delete this.addPTempGroupProps.row
+      //     delete this.addPTempGroupProps.type
+      //   })
+      //   .catch(_ => {});
     },
     // 提交
     submitForm(formName) {

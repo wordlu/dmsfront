@@ -1,0 +1,18 @@
+<view class="details">
+  <view class="content-container">
+    <view class="review-content">
+      <view class="project">审批意见</view>
+      <view class="content-item">
+        <textarea class="text-area" bindblur="bindTextAreaBlur" placeholder="请输入不通过的原因" maxlength=-1 auto-height />
+      </view>
+    </view>
+  </view>
+  <view class="footer">
+    <view class="footer-btn">
+      <button class="reviews-btn-back" type="default" size="mini" bindtap="gotopage">取消</button>
+    </view>
+    <view class="footer-btn">
+      <button class="reviews-btn-approve" type="default" size="mini" bindtap="refuse">拒绝</button>
+    </view>
+  </view>
+</view>

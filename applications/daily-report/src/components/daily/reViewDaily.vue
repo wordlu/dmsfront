@@ -80,7 +80,7 @@
               </el-table-column>
             </el-table>
           </div>
-            
+
           <div class="submitForm">
             <el-button size="mini" type="primary" @click="backList">返回</el-button>
           </div>
@@ -170,19 +170,23 @@ export default {
       ],
       taskStatus:[
         "待开始","进行中（正常）","进行中（延期）","已完成"
-      ]
+      ],
+      projects1:[],
     }
   },
   computed: {
-    func_reviewers_info() {
-      return this.$store.getters.func_reviewers_info
-    }
+    // func_reviewers_info() {
+    //   return this.$store.getters.func_reviewers_info
+    // }
   },
   created(){
     this.getNowTime()
     this.getList()
     this.ruleForm.region = Cookies.get('account')
     this.ruleForm.department = this.func_reviewers_info.user_department.department
+    this.$api['findAll']('projects',{level:1}).then(res=>{
+        this.projects1 = res.data;
+      })
   },
   methods:{
     filterName(projectkey){
@@ -193,7 +197,16 @@ export default {
       if(arr.length>0){
         return arr[0].name
       }else{
-        returnprojectkey
+
+        let arr2 = this.projects1.filter(item=>{
+          return item.shortname == projectkey
+        })
+        if(arr2.length>0){
+          return arr2[0].name
+        }else{
+          return projectkey
+        }
+
       }
     },
     dateFormat(fmt, date) {
@@ -239,6 +252,7 @@ export default {
       }).then(res=>{
         this.tableData = res.data;
       })
+
     },
     handleClose(){
       this.reViewDailyProps.dialogVisible = false;

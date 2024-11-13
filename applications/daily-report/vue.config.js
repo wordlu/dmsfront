@@ -89,6 +89,7 @@ module.exports = {
       function() {
         // 修改package.json中的版本号
         this.plugin('done', function() {
+          return
           const pkgPath = path.join(__dirname, './package.json');
           let pkg = fs.readFileSync(pkgPath);
           pkg = JSON.parse(pkg);

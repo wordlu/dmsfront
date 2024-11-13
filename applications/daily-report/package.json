@@ -1,12 +1,14 @@
 {
   "name": "dailyReport",
-  "version": "2023.1204.1701672925697",
+  "version": "2023.1218.1702876568451",
   "description": "A magical vue admin. An out-of-box UI solution for enterprise applications. Newest development stack of vue. Lots of awesome features",
   "author": " <xin.he@liangdao.ai>",
   "license": "MIT",
   "scripts": {
     "dev": "vue-cli-service serve --mode development",
+    "serve": "vue-cli-service serve --mode development",
     "build:app": "vue-cli-service build --mode applications",
+    "build": "vue-cli-service build --mode applications",
     "build:CarEnd": "vue-cli-service build --mode CarEnd",
     "build:FieldEnd": "vue-cli-service build --mode FieldEnd",
     "build:prod": "vue-cli-service build",
@@ -46,6 +48,7 @@
     "url": "https://github.com/PanJiaChen/vue-element-admin/issues"
   },
   "dependencies": {
+    "@handsontable/vue": "^14.4.0",
     "axios": "0.18.1",
     "clipboard": "2.0.4",
     "codemirror": "5.45.0",
@@ -58,6 +61,7 @@
     "file-saver": "2.0.1",
     "flv.js": "^1.5.0",
     "fuse.js": "3.4.4",
+    "handsontable": "^14.4.0",
     "jquery": "^3.5.1",
     "js-cookie": "2.2.0",
     "js-md5": "^0.7.3",
@@ -110,7 +114,7 @@
     "chalk": "2.4.2",
     "chokidar": "2.1.5",
     "connect": "3.6.6",
-    "d3": "^7.8.4",
+    "d3": "^7.8.5",
     "eslint": "5.15.3",
     "eslint-plugin-vue": "5.2.2",
     "html-webpack-plugin": "3.2.0",

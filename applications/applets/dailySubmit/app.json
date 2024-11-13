@@ -1,0 +1,15 @@
+{
+  "pages":[
+    "pages/index/index",
+    "pages/create/index",
+    "pages/edit/index",
+    "pages/details/index"
+  ],
+  "window":{
+    "backgroundTextStyle":"light",
+    "navigationBarBackgroundColor": "#fff",
+    "navigationBarTitleText": "日报填报",
+    "navigationBarTextStyle":"black",
+    "enablePullDownRefresh": true
+  }
+}

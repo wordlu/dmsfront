@@ -10,16 +10,16 @@
         <!-- 项目 -->
         <div style="margin-bottom: 10px;" v-if="downDataProps.type == 'project'">
           <label style="width: 80px;display: inline-block;text-align: right;">项目：</label>
-          <el-select v-model="project" size="mini" filterable placeholder="请选择">
+          <el-select v-model="project" size="mini" filterable placeholder="请选择" multiple>
             <el-option
-              v-for="item in func_reviewers_info.projects.filter((item)=>{return item.level == 1})"
+              v-for="item in projects.filter((item)=>{return item.level === 1})"
               :key="item.projectkey"
               :label="item.name"
               :value="item.projectkey">
             </el-option>
           </el-select>
         </div>
-        <!-- 售前项目  projects.filter((item)=>{return item.level == 2}-->
+        <!-- 售前项目 -->
         <div style="margin-bottom: 10px;" v-if="downDataProps.type == 'pre'">
           <label style="width: 80px;display: inline-block;text-align: right;">项目：</label>
           <el-select v-model="project" size="mini" filterable placeholder="请选择">
@@ -28,7 +28,7 @@
               value="">
             </el-option>
             <el-option
-              v-for="item in func_reviewers_info.projects.filter((item)=>{return item.level == 2})"
+              v-for="item in projects.filter((item)=>{return item.level === 2})"
               :key="item.projectkey"
               :label="item.name"
               :value="item.projectkey">
@@ -38,11 +38,16 @@
         <div style="margin-bottom: 10px;" v-if="downDataProps.type == 'department'">
           <label style="width: 80px;display: inline-block;text-align: right;">部门：</label>
           <el-select v-model="department" size="mini" filterable placeholder="请选择">
-            <el-option v-for="(value,key) in this.$store.getters.func_reviewers_info.departments" :key="key" :value="key">{{key}}</el-option>
+            <el-option
+              v-for="item in projects"
+              :key="item.id"
+              :label="item.name"
+              :value="item.id">
+            </el-option>
           </el-select>
         </div>
         <div style="margin-bottom: 10px;">
-          <label style="width: 80px;display: inline-block;text-align: right;">起止日期：</label>
+          <label style="width: 80px;display: inline-block;text-align: right;">起止日期1：</label>
           <el-date-picker
             v-model="value2"
             type="daterange"
@@ -55,11 +60,12 @@
             end-placeholder="结束日期"
             value-format="yyyy-MM-dd"
             :picker-options="pickerOptions"
-            :clearable="downDataProps.type == 'project'"
+            :clearable="false"
             >
+            <!-- :clearable="downDataProps.type == 'project'" -->
           </el-date-picker>
         </div>
-        <span style="font-size: 12px;color: red;margin-left: 80px;" v-if="downDataProps.type == 'project'">* 不选择起止时间: 默认导出全部数据</span>
+        <!-- <span style="font-size: 12px;color: red;margin-left: 80px;" v-if="downDataProps.type == 'project'">* 不选择起止时间: 默认导出全部数据</span> -->
       </span>
       <span slot="footer" class="dialog-footer">
         <el-button size="mini" @click="downDataProps.dialogVisible = false">取 消</el-button>
@@ -76,7 +82,10 @@ export default {
   props:{
     downDataProps:{
       type:Object
-    }
+    },
+    BUVal: String,
+    currentProjectKey: String,
+    projects: Array
   },
   data() {
     return {
@@ -121,22 +130,26 @@ export default {
     };
   },
   computed: {
-    func_reviewers_info() {
-      console.log(this.$store.getters.func_reviewers_info,'this.$store.getters.func_reviewers_info');
-      return this.$store.getters.func_reviewers_info
-    }
   },
   created(){
     if (this.downDataProps.type == 'project') {
-      this.project = this.func_reviewers_info.projects[0].projectkey
+      this.defaultDate(30)
+      if (this.downDataProps.project) {
+        this.project = [this.downDataProps.project]
+
+      }
+    } else if (this.downDataProps.type == 'department') {
+      this.defaultDate(30)
+      this.department = this.downDataProps.project
+    } else {
+      this.defaultDate(30)
+
     }
 
-    if(this.downDataProps.type !== 'project'){
-      this.defaultDate(30)
-    }
 
   },
   mounted () {
+
   },
   methods: {
     getCookie(name) {
@@ -175,11 +188,13 @@ export default {
       }
 
       if(this.downDataProps.type == 'project'){
-        options.projectkey = this.project
+        // options.projectkey = this.currentProjectKey
+        options.projectkey = this.project.toString()
       }
 
       if (this.downDataProps.type =='department') {
-        options.department = this.department
+        const data = this.projects.find(it => it.id === this.department)
+        options.department = data ? data.name : ''
 
         // 新导出
         func_report_department_export(options).then(res=>{
@@ -207,7 +222,8 @@ export default {
         })
 
         return
-      }else if (this.downDataProps.type =='pre') {
+      }
+      else if (this.downDataProps.type =='pre') {
 
         options.project_name = this.project
 
@@ -241,6 +257,11 @@ export default {
         return
       }
 
+      // BU统计
+      else if (this.downDataProps.type =='all') {
+        options.structure_id = this.BUVal
+      }
+
 
 
       func_report_export(options).then(res=>{
@@ -270,11 +291,12 @@ export default {
       }))
     },
     handleClose(done) {
-      this.$confirm('确认关闭？')
-        .then(_ => {
-          done();
-        })
-        .catch(_ => {});
+      // this.$confirm('确认关闭？')
+      //   .then(_ => {
+      //     done();
+      //   })
+      //   .catch(_ => {});
+      done();
     },
     getChangeValue(val){
       this.down.start_date = [val[0]]
@@ -317,5 +339,7 @@ export default {
 </script>
 
 <style>
-
+ .el-dialog{
+  border-radius: 12px;
+ }
 </style>

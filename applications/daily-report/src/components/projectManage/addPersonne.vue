@@ -8,8 +8,11 @@
       :before-close="handleClose">
       <span>
         <el-form :model="ruleForm" :rules="rules" size="mini" ref="ruleForm" label-width="100px" class="demo-ruleForm">
-          <el-form-item label="人员名称" prop="account">
+          <el-form-item label="人员账号" prop="account">
             <el-input v-model="ruleForm.account" :disabled="addPersonneProps.type == 'edit'" @input="ruleForm.account = ruleForm.account.replace(/[\u4E00-\u9FA5]/g,'')"></el-input>
+          </el-form-item>
+          <el-form-item label="人员名称" prop="cn_name">
+            <el-input v-model="ruleForm.cn_name"  ></el-input>
           </el-form-item>
           <el-form-item label="部门" prop="department">
             <el-select v-model="ruleForm.department" placeholder="请选择部门" @change="setdepartments">
@@ -17,7 +20,7 @@
             </el-select>
           </el-form-item>
           <el-form-item label="角色" prop="role">
-            <el-select v-model="ruleForm.role" placeholder="请选择角色">
+            <el-select v-model="ruleForm.roles" placeholder="请选择角色" multiple >
               <el-option v-for="(item,index) in roles" :key="index" :label="item" :value="item"></el-option>
             </el-select>
           </el-form-item>
@@ -42,23 +45,34 @@ export default {
   data() {
     return {
       departments:[],
+      // ruleForm: {
+      //   account: '',
+      //   department: '',
+      //   departmentid:'',//新增
+      //   role: ''
+      // },
       ruleForm: {
-        account: '',
-        department: '',
-        departmentid:'',//新增
-        role: ''
+      account: "",
+      cn_name:"",
+      password:"12345678",
+      department:"",
+      roles:['部门成员'],
+      // roles:["项目经理","部门负责人"]
       },
       roles:[
         '部门成员','项目经理','部门负责人'
       ],
       rules: {
-        name: [
+        account: [
+          { required: true, message: '请输入人员账号', trigger: 'blur' }
+        ],
+        cn_name: [
           { required: true, message: '请输入人员名称', trigger: 'blur' }
         ],
         department: [
           { required: true, message: '请选择部门', trigger: 'change' }
         ],
-        role: [
+        roles: [
           { required: true, message: '请选择角色', trigger: 'change' }
         ]
       },
@@ -66,9 +80,9 @@ export default {
     };
   },
   computed: {
-    func_reviewers_info() {
-      return this.$store.getters.func_reviewers_info
-    }
+    // func_reviewers_info() {
+    //   return this.$store.getters.func_reviewers_info
+    // }
   },
   created(){
     for(let key in this.func_reviewers_info.departments){
@@ -78,10 +92,15 @@ export default {
       this.ruleForm = {
         account: this.addPersonneProps.row.account,
         department: this.addPersonneProps.row.department,
-        departmentid: this.addPersonneProps.row.departmentid?this.addPersonneProps.row.departmentid:undefined, //增加departmentid
-        role: this.addPersonneProps.row.role
+        cn_name:this.addPersonneProps.row.name,
+        //departmentid: this.addPersonneProps.row.departmentid?this.addPersonneProps.row.departmentid:undefined, //增加departmentid
+        role: (this.addPersonneProps.row.roles&&this.addPersonneProps.row.roles.length>0)?this.addPersonneProps.row.roles:[this.addPersonneProps.row.role]
       }
+    }else{
+      this.ruleForm.roles = ['部门成员']
     }
+
+
   },
   methods: {
     // 设置部门id
@@ -98,19 +117,38 @@ export default {
       }
     },
     handleClose(done) {
-      this.$confirm('确认关闭？')
-        .then(_ => {
-          this.addPersonneProps.dialogVisible = false
+      this.addPersonneProps.dialogVisible = false
           delete this.addPersonneProps.row
           delete this.addPersonneProps.type
-        })
-        .catch(_ => {});
+      // this.$confirm('确认关闭？')
+      //   .then(_ => {
+      //     this.addPersonneProps.dialogVisible = false
+      //     delete this.addPersonneProps.row
+      //     delete this.addPersonneProps.type
+      //   })
+      //   .catch(_ => {});
     },
     submitForm(formName) {
       this.$refs[formName].validate((valid) => {
         if (valid) {
           this.loading=true
           if(this.addPersonneProps.type == 'edit'){
+            func_report_user(this.ruleForm).then(res=>{
+              this.addPersonneProps.dialogVisible = false;
+              this.$message({
+                message: `人员 ${ this.ruleForm.account } 编辑成功`,
+                type: 'success'
+              });
+              this.$emit('reList')
+              this.loading=false
+            }).catch((err)=>{
+              this.loading=false
+              this.$message.error(err.errors[0].detail);
+            }).finally(() => {
+              this.loading=false
+            });
+            return
+
             this.$api['updateItem']('users',this.addPersonneProps.row.id,this.ruleForm).then(res=>{
               this.addPersonneProps.dialogVisible = false;
               this.$message({

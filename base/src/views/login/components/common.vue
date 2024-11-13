@@ -36,7 +36,7 @@
           </el-form-item>
         </el-form>
 
-        <el-button class="changePasswordPage" v-if="NODE_ENV !== 'development'" type="text" @click="openChangePasswordPage" style="font-size:12px;float:right">{{ $t('login.forgot') }}</el-button>
+        <el-button class="changePasswordPage" v-if="(NODE_ENV !== 'development')&&($keycloak.client_name !=='dailyReport')" type="text" @click="openChangePasswordPage" style="font-size:12px;float:right">{{ $t('login.forgot') }}</el-button>
       </div>
     </div>
   </div>
@@ -314,4 +314,5 @@ export default {
   }
 
 }
+
 </style>

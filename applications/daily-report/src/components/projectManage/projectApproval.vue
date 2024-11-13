@@ -8,7 +8,7 @@
       <span>
         <el-form :model="ruleForm" :rules="rules" size="mini" ref="ruleForm" label-width="100px" class="demo-ruleForm">
           <el-form-item label="项目名称" prop="target_project_id">
-            <el-select v-model="ruleForm.target_project_id" placeholder="请选择项目">
+            <el-select v-model="ruleForm.target_project_id" placeholder="请选择项目" filterable>
               <el-option v-for="(item,index) in projects" :key="index" :label="item.name" :value="item.id"></el-option>
             </el-select>
           </el-form-item>
@@ -48,23 +48,23 @@ export default {
       projects:[]
     };
   },
-  created(){
-    this.getAllManager()
+  mounted(){
+    // this.getAllManager()
     this.getList()
   },
   methods: {
     getList(){
-      this.$api['findAll']('projects',{level:1}).then(res=>{
+      this.$api['findAll']('projects',{level:1, status: "实施"}).then(res=>{
         this.projects = res.data
       })
     },
-    getAllManager(){
-      this.$api['findAll']('users',{
-        role:'项目经理'
-      }).then(res=>{
-        this.managers = res.data
-      })
-    },
+    // getAllManager(){
+    //   this.$api['findAll']('users',{
+    //     role:'项目经理'
+    //   }).then(res=>{
+    //     this.managers = res.data
+    //   })
+    // },
     submitForm(formName) {
       this.$refs[formName].validate((valid) => {
         if (valid) {
@@ -92,11 +92,12 @@ export default {
       });
     },
     handleClose(done) {
-      this.$confirm('确认关闭？')
-        .then(_ => {
-          this.projectApprovalProps.dialogVisible = false
-        })
-        .catch(_ => {});
+      this.projectApprovalProps.dialogVisible = false
+      // this.$confirm('确认关闭？')
+      //   .then(_ => {
+      //     this.projectApprovalProps.dialogVisible = false
+      //   })
+      //   .catch(_ => {});
     }
   }
 }

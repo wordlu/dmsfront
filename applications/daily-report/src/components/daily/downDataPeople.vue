@@ -1,14 +1,15 @@
 <template>
   <div id="downData">
     <el-dialog
-      title="请选择人员借调导出数据的时间范围"
+      title="项目人员借调导出"
       :visible.sync="downDataProps.dialogVisible"
       width="500px"
       v-dialogDrag
       :before-close="handleClose">
       <span>
+        <span class="prange">导出数据时间范围</span>
 
-        <div style="margin-bottom: 10px;">
+        <div style="margin-bottom: 10px;margin-top: 10px;">
           <label style="width: 80px;display: inline-block;text-align: right;">起止日期：</label>
           <el-date-picker
             v-model="value2"
@@ -25,7 +26,8 @@
             :clearable="false">
           </el-date-picker>
         </div>
-        <div style="margin-top: 10px; margin-left: 20px;">
+        <span class="prange">请导出数据人员范围</span>
+        <div style="margin-top: 20px; margin-left: 20px;">
           <el-radio v-model="issecond" :label="true">借调人员导出</el-radio>
           <el-radio v-model="issecond" :label="false">全部人员导出</el-radio>
         </div>
@@ -43,6 +45,7 @@
 // import { func_report_export,func_report_department_export,func_report_presale_export,func_reviewers} from '@/api/dailyReport'
 import { func_projectuserlog_export  } from '@/api/dailyReport'
 const { export_json_to_excel } = require('@/excel/Export2Excel');
+import jsCookie from 'js-cookie'
 export default {
   props:{
     downDataProps:{
@@ -93,10 +96,9 @@ export default {
     };
   },
   computed: {
-    func_reviewers_info() {
-      console.log(this.$store.getters.func_reviewers_info,'this.$store.getters.func_reviewers_info');
-      return this.$store.getters.func_reviewers_info
-    }
+    // func_reviewers_info() {
+    //   return this.$store.getters.func_reviewers_info
+    // }
   },
   created(){
     if (this.downDataProps.type == 'project') {
@@ -158,6 +160,8 @@ export default {
       // }
 
       this.loading = true
+      const account = jsCookie.get('account')
+      options.account = account
       func_projectuserlog_export(options)
       .then(res=>{
         this.loading = false
@@ -191,11 +195,12 @@ export default {
       }))
     },
     handleClose(done) {
-      this.$confirm('确认关闭？')
-        .then(_ => {
-          done();
-        })
-        .catch(_ => {});
+      done();
+      // this.$confirm('确认关闭？')
+      //   .then(_ => {
+      //     done();
+      //   })
+      //   .catch(_ => {});
     },
     getChangeValue(val){
       console.log(val,'时间');
@@ -239,6 +244,63 @@ export default {
 }
 </script>
 
-<style>
+<style lang="scss" scoped>
+  .el-dialog{
+    border-radius: 12px;
+  }
+.prange{
+font-family: PingFang SC;
+font-size: 14px;
+font-weight: 400;
+line-height: 22px;
+letter-spacing: 0em;
+text-align: left;
+margin-bottom: 10px;
 
+color: rgba(90, 94, 114, 1);
+}
+
+</style>
+<style lang="scss" scoped>
+//修改单选的颜色
+/deep/ {
+  .el-radio {
+    //添加边框
+    // border: 1px solid rgb(207, 204, 204);
+    //选中时边框的颜色
+    &.is-checked {
+      // border: 1px solid rgba(255, 121, 0, 1) !important;
+    }
+    //鼠标滑过改变字体和小圆圈边框的样式
+    &:hover {
+      border-color: rgba(255, 121, 0, 1) !important;
+      color: rgba(255, 121, 0, 1) !important;
+      //鼠标滑过时小圆点边框显示
+      .el-radio__inner {
+        border-color: rgba(255, 121, 0, 1);
+      }
+    }
+    .el-radio__input {
+      margin-bottom: px(5);
+      //选中时的样式
+      &.is-checked {
+        .el-radio__inner {
+          //选中时小圆圈的的颜色
+          background-color: rgba(255, 121, 0, 1);
+          border-color: rgba(255, 121, 0, 1);
+        }
+        + .el-radio__label {
+          //选中时字体的颜色
+          color: rgba(255, 121, 0, 1) !important;
+        }
+      }
+      .el-radio__inner {
+        // 鼠标滑过小圆点时的样式
+        &:hover {
+          border-color: rgba(255, 121, 0, 1);
+        }
+      }
+    }
+  }
+}
 </style>

@@ -46,7 +46,8 @@
               start-placeholder="开始日期"
               end-placeholder="结束日期"
               value-format="yyyy-MM-dd"
-              :picker-options="pickerOptions">
+              :picker-options="pickerOptions"
+              @input="$forceUpdate()">
             </el-date-picker>
           </el-form-item>
           <el-form-item>
@@ -116,10 +117,12 @@ export default {
         '售前'
       ],
       status:[
-        '进行中',
+        '售前',
+        '实施',
         '暂停',
-        '已关闭',
-        '延期'
+        '定点失败',
+        '结项',
+        '中止'
       ],
       pickerOptions: {
         shortcuts: [{
@@ -152,9 +155,9 @@ export default {
     };
   },
   computed: {
-    func_reviewers_info() {
-      return this.$store.getters.func_reviewers_info
-    }
+    // func_reviewers_info() {
+    //   return this.$store.getters.func_reviewers_info
+    // }
   },
   created(){
     if(this.addProjectProps.type == 'edit'){
@@ -185,11 +188,7 @@ export default {
       this.ruleForm.manager = this.managers[0]
     },
     handleClose(done) {
-      this.$confirm('确认关闭？')
-        .then(_ => {
-          this.addProjectProps.dialogVisible = false;
-        })
-        .catch(_ => {});
+      this.addProjectProps.dialogVisible = false;
     },
     submitForm(formName) {
       this.$refs[formName].validate((valid) => {

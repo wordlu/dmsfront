@@ -42,11 +42,11 @@ export default {
       // window.history.pushState({}, route.name, path);
 
       //计数器
-      let ruleForm = {
-        pageName:route.name,
-        pageUrl:path
-      }
-      this.$store.dispatch('operation/pageCounter', ruleForm)
+      // let ruleForm = {
+      //   pageName:route.name,
+      //   pageUrl:path
+      // }
+      // this.$store.dispatch('operation/pageCounter', ruleForm)
       // .then((res) => {
       //   console.log('计数成功')
       // })

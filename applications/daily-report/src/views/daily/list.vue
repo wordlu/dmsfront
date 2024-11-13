@@ -1,25 +1,24 @@
 <template>
   <div id="list">
-    <el-card class="box-card" style="margin-bottom: 4px;">
-      <div slot="header" class="clearfix">
-        <span class="icon-title">
-          <i class="el-icon-timer"></i>
-        </span>
-        <span class="title">日报列表</span>
-        <br>
-        <span v-if="not_write.length<1" style="margin-left: 10px;">您有{{not_write.length}}条日报需要补填</span>
-        <el-tooltip  v-if="not_write.length" :content="not_write.slice(0,5).join(',')+(not_write.length&&not_write.length>6?'...':'')" effect="dark">
-        <!-- 鼠标悬浮时显示 tooltip 的触发元素 -->
-        <span  style="margin-left: 10px;">您有{{not_write.length}}条日报需要补填</span>
-      </el-tooltip>
-        <span>
-        </span>
+    <el-card class="box-card" style="margin-bottom: 4px;" shadow="never">
+      <div slot="header" class="clearfix-card">
+        <div class="left-area">
+          <span class="title">日报填写</span>
+          <div class="tips">
+            <span v-if="not_write.length < 1" style="margin-left: 10px;">您有{{ not_write.length }}条日报需要补填</span>
+            <el-tooltip  v-if="not_write.length" :content="not_write.slice(0, 5).join(',') + (not_write.length && not_write.length > 6 ? '...' : '')" effect="dark">
+              <!-- 鼠标悬浮时显示 tooltip 的触发元素 -->
+              <span  style="margin-left: 10px;">您有{{ not_write.length }}条日报需要补填</span>
+            </el-tooltip>
+          </div>
+        </div>
+        <searchFromButton  ref="childRef" @setSearchInfo="getSearchInfo" @openEditerDaily="openEditerDaily" :listType="{ name: 'dailyList' }" :not_writeList="not_write"/>
       </div>
-      <searchFrom  ref="childRef" @setSearchInfo="getSearchInfo" @openEditerDaily="openEditerDaily" :listType="{name:'dailyList'}" :not_writeList="not_write"/>
+      <searchFrom  ref="childRef" @setSearchInfo="getSearchInfo" @openEditerDaily="openEditerDaily" :listType="{ name: 'dailyList' }" :not_writeList="not_write" :projects="projectGroupOptions"/>
     </el-card>
-    <el-card class="box-card" style="height:72.5vh;display: flex;">
-      <dailyListVue :searchInfo="searchInfo" :reList="reList" :listType="{name:'dailyList'}" @openEditerDaily="openEditerDaily"  @openReViewDaily="openReViewDaily"/>
-      <editerDailyVue :editerDailyProps="editerDailyProps" @closeEditer="closeEditer"  @writeUprefresh="writeUprefresh" v-if="editerDailyProps.dialogVisible" />
+    <el-card class="box-card" style="height:calc(100vh - 260px);display: flex;" shadow="never">
+      <dailyListVue :searchInfo="searchInfo" :reList="reList" :projectReviewers="projectReviewers" :listType="{ name: 'dailyList' }" @openEditerDaily="openEditerDaily"  @openReViewDaily="openReViewDaily"/>
+      <editerDailyVue :projectReviewers="projectReviewers" :projectGroupOptions="projectGroupOptions" :user_department="user_department" :allProjectLevel1="allProjectLevel1" :editerDailyProps="editerDailyProps" @closeEditer="closeEditer"  @writeUprefresh="writeUprefresh" v-if="editerDailyProps.dialogVisible" />
       <reViewDaily :reViewDailyProps="reViewDailyProps" v-if="reViewDailyProps.dialogVisible"/>
     </el-card>
   </div>
@@ -27,12 +26,14 @@
 
 <script>
 import searchFrom from '@/components/daily/searchFrom.vue';
-import dailyListVue from '@/components/daily/dailyList.vue';
+import searchFromButton from '@/components/daily/searchFromButton.vue';
+import dailyListVue from '@/components/daily/dailyShowList.vue';
 import editerDailyVue from '@/components/daily/editerDaily.vue';
 import reViewDaily from '@/components/daily/reViewDaily.vue';
-import { func_report_unwrite } from '@/api/dailyReport'
+import { func_report_unwrite, func_reviewers_v2 } from '@/api/dailyReport';
+
 export default {
-  components:{ searchFrom , dailyListVue , editerDailyVue , reViewDaily },
+  components:{ searchFrom , dailyListVue , editerDailyVue , reViewDaily, searchFromButton },
   data(){
     return {
       loading:true,
@@ -46,16 +47,31 @@ export default {
       searchInfo:{},
       reList:0,
       not_write:[],
+      projectReviewers: [],
+      allProjectLevel1: [],
+      user_department: {},
+      projectGroupOptions:[]
     }
   },
   created(){
 
   },
   mounted(){
+    this.getProjects()
     const account = this.getCookie("account");
     this.getFunc_report_unwrite(account)
+    this.getUser_department()
   },
   methods:{
+    getUser_department() {
+      const params1 = {
+        'filter[self-account]': this.getCookie("account")
+      }
+      this.$api['findAll']('UserDepartment', params1).then(res=>{
+        this.user_department = res.data[0]
+        this.user_department.self_account = this.user_department['self-account']
+      })
+    },
     writeUprefresh(){
       const account = this.getCookie("account");
       this.getFunc_report_unwrite(account)
@@ -84,20 +100,33 @@ export default {
       }
       document.cookie = name + '=' + encodeURIComponent(value) + expires + '; path=/';
     },
-    //
     getFunc_report_unwrite(account){
       func_report_unwrite({'account':account}).then(res=>{
-        // console.log(res,'节假日');
         this.not_write =(res.not_write&&res.not_write.length>0)? res.not_write.reverse():[];
-        // alert(res)
       }).catch(err=>{
+      })
+    },
+    getProjects() {
+      const params = {
+        'status': '实施,售前',
+        'user-account': this.getCookie("account")
+      }
+      this.$api['findAll']('user-projects', params).then(res=>{
+        this.projectReviewers = res.data
+        this.projectGroupOptions =  [{
+          label: '售前机会',
+          options: res.data.filter(it => it.level === 2)
+        },{
+          label: '项目',
+          options: res.data.filter(it => it.level === 1)
+        }]
+        this.reList++
       })
     },
     getSearchInfo(e){
       this.searchInfo = e;
     },
-    openEditerDaily(e,type,row){
-
+    openEditerDaily(e,type,row, allProjectLevel1){
       if(e){
         this.editerDailyProps.dialogVisible = true;
         this.editerDailyProps.type = type;
@@ -109,6 +138,7 @@ export default {
           this.editerDailyProps.title = '编辑日报';
         }
         this.editerDailyProps.row = row
+        this.allProjectLevel1 = allProjectLevel1
       }
     },
     openReViewDaily(e){
@@ -136,28 +166,48 @@ export default {
     }
 </style>
 <style lang="scss">
-#list{
+#list {
   padding: 10px;
   width: 100%;
   height: 100%;
   font-size: 14px;
-  .el-card{
+  background-color: #fff;
+
+  .el-card {
     width: 100%;
-    .el-card__header{
+    border: none;
+
+    .el-card__header {
       padding: 8px 20px;
-      .clearfix{
+      border: none;
+
+      .clearfix-card {
         display: flex;
+        justify-content: space-between;
+        // flex-direction: column;
         align-items: center;
-        .title{
+
+        .left-area {
+          display: flex;
+          align-items: center;
+        }
+
+        .title {
           font-family: Poppins;
           font-style: normal;
           font-weight: 600;
-          font-size: 16px;
+          // font-size: 16px;
+          font-size: 28px;
           line-height: 40px;
           color: #2d2f39;
           margin-left: 12px;
         }
-        .icon-title{
+
+        .tips {
+
+        }
+
+        .icon-title {
           width: 28px;
           height: 28px;
           display: flex;
@@ -170,16 +220,17 @@ export default {
         }
       }
     }
-    .el-card__body{
+
+    .el-card__body {
       flex: 1;
       width: 100%;
       display: flex;
       flex-direction: column;
       padding: 8px 20px;
-      #dailyList{
+
+      #dailyList {
         flex: 1;
       }
     }
   }
-}
-</style>
+}</style>

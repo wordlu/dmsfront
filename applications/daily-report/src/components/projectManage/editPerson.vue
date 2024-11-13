@@ -8,7 +8,7 @@
             label="名称"
             >
             <template slot-scope="scope">
-              {{ scope.row.account }}
+              {{ scope.row.name }}
               <span v-if="editPersonProps.row.department !== scope.row.userdepartment" style="color: red;">(借调)</span>
               <!-- {{editPersonProps.row.department}}-{{scope.row.userdepartment}} -->
             </template>
@@ -73,21 +73,29 @@
             </template>
           </el-table-column>
           <el-table-column    label="实际加入时间">
-              <template #default="scope">
-                  <span>
-                      <el-date-picker
-                          v-model="scope.row.realjoindate"
-                          type="date"
-                          value-format="yyyy-MM-dd"
-                          placeholder="实际加入时间"
+            <template #header>
+              <div style="display: flex; align-items: center;">
+                实际加入时间
+                <span style="color: red; margin-left: 4px;">*</span>
+              </div>
+            </template>
+            <template #default="scope">
+              <div>
+                <el-date-picker
+                      v-model="scope.row.realjoindate"
+                      type="date"
+                      value-format="yyyy-MM-dd"
+                      placeholder="实际加入时间"
 
-                          size="mini"
-                          :clearable="true">
-                    </el-date-picker>
-                  </span>
-              </template>
+                      size="mini"
+                      clearable
+                  >
+                </el-date-picker>
+                <span v-if="isCellRequired(scope.row.realjoindate)" style="color: red;">*</span>
+              </div>
+            </template>
           </el-table-column>
-          <el-table-column    label="实际撤离时间">
+          <!-- <el-table-column    label="实际撤离时间">
               <template #default="scope">
                   <span>
                       <el-date-picker
@@ -101,7 +109,7 @@
                     </el-date-picker>
                   </span>
               </template>
-          </el-table-column>
+          </el-table-column> -->
           <el-table-column    label="备注">
               <template #default="scope">
                   <span>
@@ -199,9 +207,9 @@ export default {
     };
   },
   computed: {
-    func_reviewers_info() {
-      return this.$store.getters.func_reviewers_info
-    }
+    // func_reviewers_info() {
+    //   return this.$store.getters.func_reviewers_info
+    // }
   },
   created(){
 
@@ -264,7 +272,7 @@ export default {
           return {
               'account':item.attributes.account,
               'userdepartment':item.attributes.userdepartment,
-
+              'name': item.attributes.name,
               'user':item.attributes.user,
               "notes":item.attributes.notes,
               "planjoindate": item.attributes.planjoindate,
@@ -285,7 +293,7 @@ export default {
     deletePersonne(row){
       let usrId = row.user
 
-      this.$confirm('确定要在项目中移出'+row.account+'吗？'+(row.realleavedate?'':'无撤离时间，当前时间将作为人员实际撤离时间') , '提示', {
+      this.$confirm('确定要在项目中移出'+row.name+'吗？'+(row.realleavedate?'':'无撤离时间，当前时间将作为人员实际撤离时间') , '提示', {
           confirmButtonText: '确定',
           cancelButtonText: '取消',
           type: 'warning'
@@ -352,11 +360,12 @@ export default {
         .catch(_ => {});
     },
     handleClose2(done) {
-      this.$confirm('确认关闭？')
-        .then(_ => {
-          this.editUserProps.dialogVisible = false;
-        })
-        .catch(_ => {});
+      this.editUserProps.dialogVisible = false;
+      // this.$confirm('确认关闭？')
+      //   .then(_ => {
+      //     this.editUserProps.dialogVisible = false;
+      //   })
+      //   .catch(_ => {});
     },
     handleClose3(done) {
       this.$confirm('确认关闭？')

@@ -1,11 +1,15 @@
 <template>
   <div :class="{'has-logo':showLogo}">
-    <logo v-if="showLogo" :collapse="isCollapse" />
+    <!-- <logo v-if="showLogo" :collapse="isCollapse" /> -->
     <el-scrollbar wrap-class="scrollbar-wrapper">
       <el-menu
+        class="layout1-menu"
         :router="false"
+        ref="menus"
+        @close="handleClose"
+        :default-openeds="defaultOpeneds"
         :default-active="activeMenu"
-        :collapse="isCollapse"
+        :collapse="false"
         :background-color="variables.menuBg"
         :text-color="variables.menuText"
         :unique-opened="false"
@@ -39,11 +43,11 @@ export default {
         return meta.activeMenu
       }
       //计数器
-      let ruleForm = {
-        pageName:route.name,
-        pageUrl:path
-      }
-      this.$store.dispatch('operation/pageCounter', ruleForm)
+      // let ruleForm = {
+      //   pageName:route.name,
+      //   pageUrl:path
+      // }
+      // this.$store.dispatch('operation/pageCounter', ruleForm)
     },
     showLogo() {
       return this.$store.state.settings.sidebarLogo
@@ -53,7 +57,31 @@ export default {
     },
     isCollapse() {
       return !this.sidebar.opened
+    },
+    defaultOpeneds() {
+      return this.permission_routes.map(it => it.path)
     }
+  },
+  methods: {
+    handleClose(key, keyPath) {
+      this.$refs.menus.open(keyPath);
+    },
   }
 }
 </script>
+
+<style lang="scss" scoped>
+  .layout1-menu {
+    background-color: #fff;
+    min-width: 100px;
+    /deep/.el-submenu__title {
+      background-color: #fff;
+      color: #2D2F39;
+      font-weight: bold;
+    }
+
+    /deep/.el-submenu__title i {
+      color: transparent !important;
+    }
+  }
+</style>

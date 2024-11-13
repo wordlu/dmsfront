@@ -30,13 +30,13 @@
 
 <script>
 import { Loading } from 'element-ui'
-import LangSelect from '@/components/LangSelect'
-import SocialSign from './components/SocialSignin'
+// import LangSelect from '@/components/LangSelect'
+// import SocialSign from './components/SocialSignin'
 import md5 from 'js-md5';
 
 export default {
   name: 'Login',
-  components: { LangSelect, SocialSign },
+  // components: { LangSelect, SocialSign },
   data() {
     var validateUser = (rule, value, callback) => {
       if (value === '') {

@@ -459,15 +459,19 @@ const actions = {
       Cookies.remove('refresh_token',options)
       Cookies.remove('systemId',options)
       Cookies.remove('roles',options)
-      Cookies.remove('frontendArray',options)
       Cookies.remove('account',options)
+      Cookies.remove('frontendArray',options)
+      Cookies.remove('projectId',options)
+      Cookies.remove('account_cn',options)
 
       Cookies.remove('Token')
       Cookies.remove('refresh_token')
       Cookies.remove('systemId')
       Cookies.remove('roles')
-      Cookies.remove('frontendArray')
       Cookies.remove('account')
+      Cookies.remove('frontendArray')
+      Cookies.remove('projectId')
+      Cookies.remove('account_cn')
     resolve('logout')
     })
   },
@@ -559,7 +563,8 @@ const actions = {
     // 获取action 权限
     return new Promise(async (resolve,reject) => {
       // const cookie_name = Cookies.get('roles') ? Cookies.get('roles') : ''
-      const cookie_name = 'manager,general'
+      const cookie_name = 'manager,general,rdvp,presalemanager,depmanager'
+      // $systemApi['findConfig']('client',systemId,['micro_frontend_conf'],cookie_name).then(async res=>{
       $systemApi['findSSOConfig']('client',systemId,['micro_frontend_conf'],cookie_name,keycloakInfo.client_name).then(async res=>{
         // 日报和标注 获取权限
         const data = {
@@ -796,12 +801,12 @@ const actions = {
         Cookies.remove('refresh_token',options)
         Cookies.remove('systemId',options)
         Cookies.remove('roles',options)
-        Cookies.remove('frontendArray',options)
-        Cookies.remove('account',options)
+        Cookies.remove('account_cn', options)
 
         Cookies.remove('Token')
         Cookies.remove('refresh_token')
         Cookies.remove('systemId')
+        Cookies.remove('account_cn')
         Cookies.remove('roles')
         Cookies.remove('frontendArray')
         Cookies.remove('account')

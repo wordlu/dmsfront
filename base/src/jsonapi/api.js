@@ -123,7 +123,7 @@ class api extends ResultModel{
     })
   }
   //更新数据
-  async updateItem(module,id,params){
+  async updateItem(module,id,params,func){
     return new Promise(async (resolve,rejecet)=>{
       const url = {
         _jv: {
@@ -138,7 +138,11 @@ class api extends ResultModel{
       .then(res=>{
         resolve(res)
       }).catch(error=>{
-        errors(error)
+        if (func) {
+          func(error)
+        } else {
+          errors(error)
+        }
       })
     })
   }

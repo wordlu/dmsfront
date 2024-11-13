@@ -1,16 +1,18 @@
 <template>
   <div :class="classObj" class="app-wrapper">
-    <div v-if="device==='mobile'&&sidebar.opened" class="drawer-bg" @click="handleClickOutside" />
-    <sidebar class="sidebar-container" />
-    <div :class="{hasTagsView:needTagsView}" class="main-container">
-      <div :class="{'fixed-header':fixedHeader}">
-        <navbar />
-        <tags-view v-if="needTagsView" />
+    <navbar />
+    <div v-if="device==='mobile'&&sidebar.opened" class="drawer-bg" @click="handleClickOutside" ></div>
+    <div class="content">
+      <sidebar class="layout1-sidebar-container sidebar-container" />
+      <div :class="{hasTagsView:needTagsView}" class="main-container">
+        <!-- <div :class="{'fixed-header':fixedHeader}">
+          <tags-view v-if="needTagsView" />
+        </div> -->
+        <app-main />
+        <right-panel v-if="showSettings">
+          <settings />
+        </right-panel>
       </div>
-      <app-main />
-      <right-panel v-if="showSettings">
-        <settings />
-      </right-panel>
     </div>
   </div>
 </template>
@@ -43,8 +45,10 @@ export default {
     }),
     classObj() {
       return {
-        hideSidebar: !this.sidebar.opened,
-        openSidebar: this.sidebar.opened,
+        // hideSidebar: !this.sidebar.opened,
+        hideSidebar: false,
+        // openSidebar: this.sidebar.opened,
+        openSidebar: true,
         withoutAnimation: this.sidebar.withoutAnimation,
         mobile: this.device === 'mobile'
       }
@@ -53,10 +57,18 @@ export default {
   created(){
     actions.setGlobalState({msg:null});
   },
+  data(){
+    return{
+      showDropdown:false,
+    }
+  },
   methods: {
     handleClickOutside() {
       this.$store.dispatch('app/closeSideBar', { withoutAnimation: false })
-    }
+    },
+    clickAccount(){
+      this.showDropdown = !this.showDropdown
+    },
   }
 }
 </script>
@@ -70,9 +82,22 @@ export default {
     position: relative;
     height: 100%;
     width: 100%;
+    display: flex;
+    flex-direction: column;
+
     &.mobile.openSidebar {
       position: fixed;
       top: 0;
+    }
+
+    .layout1-sidebar-container {
+      height: calc(100vh - 80px);
+    }
+
+    .content {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
     }
   }
 

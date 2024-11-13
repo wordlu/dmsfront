@@ -26,7 +26,7 @@
 </template>
 
 <script>
-import { updatePassword } from '@/api/dailyReport'
+import { func_report_user } from '@/api/dailyReport'
 export default {
   props:{
     updatePassWordProps:{
@@ -71,15 +71,17 @@ export default {
   },
   methods: {
     submitForm(formName) {
+
+      console.log(this.updatePassWordProps,'updatePassWordProps');
       this.$refs[formName].validate((valid) => {
         if (valid) {
           this.loading = true
           let options = {
-            user_id:this.updatePassWordProps.row.userid,
+            account:this.updatePassWordProps.row.account,
             password:this.ruleForm.pass
           }
-          
-          updatePassword(options).then(res=>{
+
+          func_report_user(options).then(res=>{
             this.updatePassWordProps.dialogVisible = false
             this.$message({
               message: '修改成功',
@@ -100,11 +102,12 @@ export default {
       this.$refs[formName].resetFields();
     },
     handleClose(done) {
-      this.$confirm('确认关闭？')
-        .then(_ => {
-          done();
-        })
-        .catch(_ => {});
+      done();
+      // this.$confirm('确认关闭？')
+      //   .then(_ => {
+      //     done();
+      //   })
+      //   .catch(_ => {});
     },
   }
 }

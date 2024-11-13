@@ -3,7 +3,7 @@ import Router from 'vue-router'
 
 Vue.use(Router)
 import mainApp from '@/App.vue'
-import layout from '@/layout'
+// import layout from '@/layout'
 import redirect from '@/views/redirect/index'
 import login from '@/views/login/index'
 import authredirect from '@/views/login/auth-redirect'
@@ -12,14 +12,24 @@ import pageerror from '@/views/error-page/401'
 import dailyReview from '@/views/daily/review'
 import dailyList from '@/views/daily/list'
 import dailyStatistics from '@/views/daily/statistics'
+import dailyStatisticsPro from '@/views/daily/statisticspro'
+import dailyStatisticsWork from '@/views/daily/statisticswork'
+import dailyStatisticsDeperson from '@/views/daily/statisticsdepartmentperson.vue'
+// import statisticsBackup from '@/views/daily/statistics-backup.vue'
 import porjectList from '@/views/projectManage/list'
+import porjectDetails from '@/views/projectManage/details'
+import secporjectDetails from '@/views/projectManage/secdetails'
 import personneList from '@/views/projectManage/personne'
 import secprojectList from '@/views/projectManage/secproject'
+import personal from '@/views/personal/personal'
+import myreview from '@/views/personal/myreview'
+import mysubmitreview from '@/views/personal/mysubmitreview'
+
 
 export const constantRoutes = [
   {
     path: '/redirect',
-    component: window.__POWERED_BY_QIANKUN__ ? mainApp : layout,
+    // component: window.__POWERED_BY_QIANKUN__ ? mainApp : layout,
     hidden: true,
     children: [
       {
@@ -61,12 +71,6 @@ export const constantRoutes = [
     meta: { title: 'dailyReport', icon: 'el-icon-s-help' },
     children: [
       {
-        path: 'dailyStatistics',
-        name: 'dailyStatistics',
-        component: dailyStatistics,
-        meta: { title: 'dailyStatistics', icon: 'dailyStatistics' }
-      },
-      {
         path: 'dailyList',
         name: 'dailyList',
         component: dailyList,
@@ -94,6 +98,12 @@ export const constantRoutes = [
         meta: { title: 'porjectList', icon: 'porjectList' }
       },
       {
+        path: 'porjectDetails/:id',
+        name: 'porjectDetails',
+        component: porjectDetails,
+        meta: { title: 'porjectDetails', icon: 'porjectDetails' }
+      },
+      {
         path: 'personneList',
         name: 'personneList',
         component: personneList,
@@ -104,9 +114,90 @@ export const constantRoutes = [
         name: 'secprojectList',
         component: secprojectList,
         meta: { title: 'secprojectList', icon: 'secprojectList' }
+      },
+      {
+        path: 'secporjectDetails/:id',
+        name: 'secporjectDetails',
+        component: secporjectDetails,
+        meta: { title: 'secporjectDetails', icon: 'secporjectDetails' }
+      },
+      {
+        path: 'flowManage',
+        name: 'flowManage',
+        component: secprojectList,
+        meta: { title: 'secprojectList', icon: 'secprojectList' }
       }
     ]
-  }
+  },
+  {
+    path: '/dailyReportStats',
+    component: window.__POWERED_BY_QIANKUN__ ? mainApp : layout,
+    name: 'dailyReportStats',
+    meta: { title: 'dailyReportStats', icon: 'el-icon-s-help' },
+    children: [
+      // 旧版图表统计
+      // {
+      //   path: 'dailyStatistics',
+      //   name: 'dailyStatistics',
+      //   component: statisticsBackup,
+      //   meta: { title: 'statisticsBackup', icon: 'statisticsBackup' }
+      // },
+      // 工时统计
+      {
+        path: 'dailyStatisticsDep',
+        name: 'dailyStatisticsDep',
+        component: dailyStatistics,
+        meta: { title: 'dailyStatisticsDep', icon: 'dailyStatisticsDep' }
+      },
+      // 项目统计
+      {
+        path: 'dailyStatisticsPro',
+        name: 'dailyStatisticsPro',
+        component: dailyStatisticsPro,
+        meta: { title: 'dailyStatisticsPro', icon: 'dailyStatisticsPro' }
+      },
+      // 部门统计
+      {
+        path: 'dailyStatisticsWork',
+        name: 'dailyStatisticsWork',
+        component: dailyStatisticsWork,
+        meta: { title: 'dailyStatisticsWork', icon: 'dailyStatisticsWork' }
+      },
+      //部门人员统计
+      {
+        path: 'dailyStatisticsDeperson',
+        name: 'dailyStatisticsDeperson',
+        component: dailyStatisticsDeperson,
+        meta: { title: 'dailyStatisticsDeperson', icon: 'dailyStatisticsDeperson' }
+      }
+    ]
+  },
+  {
+    path: '/dailyReportMine',
+    component: window.__POWERED_BY_QIANKUN__ ? mainApp : layout,
+    name: 'dailyReportMine',
+    meta: { title: 'dailyReportMine', icon: 'el-icon-s-help' },
+    children: [
+      {
+        path: 'myreview',
+        name: 'myreview',
+        component: myreview,
+        meta: { title: 'myreview', icon: 'myreview' }
+      },
+      {
+        path: 'mysubmitreview',
+        name: 'mysubmitreview',
+        component: mysubmitreview,
+        meta: { title: 'mysubmitreview', icon: 'mysubmitreview' }
+      },
+      {
+        path: 'personal',
+        name: 'personal',
+        component: personal,
+        meta: { title: 'personal', icon: 'personal' }
+      },
+    ]
+  },
 ]
 
 /**

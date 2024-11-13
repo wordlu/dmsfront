@@ -1,25 +1,35 @@
 <template>
   <div id="secproject">
+    <!-- 组织架构树 -->
+    <zTreeVue  @child-event="handleChildEvent" @reData="reData" :treesOptions="treesOptions" @groupsList="groupsList" />
+        
     <el-card class="box-card">
+      <span class="title">售前管理</span>
+    <!-- 按钮 -->
+    <span class="from-item" style="text-align: right;position: relative;bottom: 25px;" >
+      <!-- <el-button @click="search" type="success" icon="el-icon-search" size="mini">搜索</el-button> -->
+      <el-button icon="el-icon-plus"  class="button-normal-create"  @click="addProject" size="mini" type="primary" :disabled="btnEnabled('buttonpreporjectListCreateProject')">新建售前机会</el-button>
+      <el-button icon="el-icon-download" @click="exportList" size="mini" type="warning"  :disabled="btnEnabled('buttonpreporjectListexport')">售前项目列表导出</el-button>
+    </span>
       <div class="header">
         <span class="from-item">
           <b>项目名称：</b>
-          <el-input size="mini" v-model="searchs.name" placeholder="请输入项目名称" clearable></el-input>
+          <el-input size="mini" v-model="searchs.name" placeholder="请输入项目名称" clearable @input ="search"></el-input>
         </span>
         <span class="from-item">
           <b>项目经理：</b>
-          <el-select v-model="searchs.manager" filterable placeholder="请选择项目经理" size="mini" clearable>
+          <el-select v-model="searchs.manager" filterable placeholder="请选择项目经理" size="mini" clearable @change ="search" disabled >
             <el-option
               v-for="item in managers"
-              :key="item"
-              :label="item"
-              :value="item">
+              :key="item.name"
+              :label="item.cn_name"
+              :value="item.name">
             </el-option>
           </el-select>
         </span>
-        <span class="from-item">
+        <!-- <span class="from-item">
           <b>部门：</b>
-          <el-select v-model="searchs.department" filterable placeholder="请选择部门" size="mini" clearable>
+          <el-select v-model="searchs.department" filterable placeholder="请选择部门" size="mini" clearable @change ="search">
             <el-option
               v-for="item in departments"
               :key="item"
@@ -27,11 +37,17 @@
               :value="item">
             </el-option>
           </el-select>
-        </span>
+        </span> -->
         <span class="from-item">
-          <el-button @click="search" type="success" icon="el-icon-search" size="mini">搜索</el-button>
-          <el-button icon="el-icon-plus" @click="addProject" size="mini" type="primary">新建售前机会</el-button>
-          <el-button icon="el-icon-download" @click="exportList" size="mini" type="warning">售前项目列表导出</el-button>
+          <b>项目状态：</b>
+          <el-select v-model="searchs.status" filterable placeholder="请选择项目状态" size="mini" clearable  @change="search">
+            <el-option
+              v-for="item in status"
+              :key="item"
+              :label="item"
+              :value="item">
+            </el-option>
+          </el-select>
         </span>
       </div>
       <div class="projectList">
@@ -39,17 +55,27 @@
           :data="tableData"
           border
           height="100%"
-          style="width: 100%;">
+          style="width: 100%;"
+          :header-cell-style="{ color:'#000000', 'line-hight':'23px', 'text-align': 'left','background': 'rgba(240, 241, 245, 1)'}"
+          :header-cell-class-name="headerCellClassName"
+          :cell-class-name="cellClassName">
           <el-table-column
             fixed
             prop="name"
             label="项目名称"
-            width="180">
+            min-width="180">
           </el-table-column>
           <el-table-column
             prop="manager"
             label="项目经理"
-            width="150">
+            width="100">
+            <template slot-scope="scope">
+              <div  class="reviewer_account">
+                <!-- <el-tag v-if="scope.row.manager" style="margin-bottom: 2px;" type="info">{{ scope.row.manager }}</el-tag> -->
+                <span v-if="scope.row.manager">{{ getUserCNName(scope.row.manager) }}</span>
+                <span v-else></span>
+              </div>
+            </template>
           </el-table-column>
           <el-table-column
             prop="projecttype"
@@ -73,7 +99,7 @@
           </el-table-column>
           <!-- 所属部门修改了一个字段 -->
           <el-table-column
-            prop="chancedepartment"
+            prop="department"
             label="所属部门"
             width="150">
           </el-table-column>
@@ -96,42 +122,59 @@
           <el-table-column
             fixed="right"
             label="操作"
-            width="140">
+            width="60">
+
+
             <template slot-scope="scope">
-              <el-button type="text" v-if="scope.row.status !== '已关闭'&&scope.row.status !== '已关闭'" @click="editObject(scope.row)" size="small">编辑</el-button>
-              <el-link type="danger" @click="deleteObject(scope.row)" size="small">删除</el-link>
-              <!-- 如果不属于售前的项目 and 没有approvaldate的字段 就会显示 立项按钮 -->
-              <el-button type="text" v-if="(scope.row.status !== '关闭'&&scope.row.status !== '已关闭')&&!hassecprojectname(scope.row.shortname) && !scope.row.approvaldate" @click="projectApproval(scope.row)" size="small">关联</el-button>
+              <el-dropdown @command="(val) => handleCommand(val, scope.row)" class="table-opt">
+                <span class="el-dropdown-link">
+                  <el-button @click="handleClickDropdown(scope.row)" type="text" size="small" icon="el-icon-more"></el-button>
+                </span>
+                <el-dropdown-menu slot="dropdown">
+                  <el-dropdown-item command="详情" @click="detailPage(scope.row)" size="small" icon="el-icon-more">详情</el-dropdown-item>
+                  <el-dropdown-item command="编辑" @click="editObject(scope.row)" size="small" :disabled="btnEnabled('buttonpreporjectListEditProject')" icon="el-icon-more">编辑</el-dropdown-item>
+                  <!-- <el-dropdown-item command="编辑"  size="small" v-if="scope.row.status !== '结项'&&scope.row.status !== '结项'" icon="el-icon-more">编辑</el-dropdown-item> -->
+                  <!-- <el-dropdown-item command="删除"  size="small"  icon="el-icon-more">删除</el-dropdown-item> -->
+                  <!-- <el-dropdown-item command="关联"  size="small" v-if="(scope.row.status !== '结项'&&scope.row.status !== '结项')&&!hassecprojectname(scope.row.shortname) && !scope.row.approvaldate" icon="el-icon-more">关联</el-dropdown-item> -->
+                </el-dropdown-menu>
+              </el-dropdown>
             </template>
           </el-table-column>
         </el-table>
       </div>
-      <el-pagination
+      <el-pagination class="jjj"
         @size-change="handleSizeChange"
         @current-change="handleCurrentChange"
         :current-page="currentPage"
         :page-sizes="[15, 20, 30, 40]"
         :page-size="options.limit"
-        layout="total, sizes, prev, pager, next, jumper"
+        layout="prev, pager, next"
         :total="total">
       </el-pagination>
     </el-card>
     <addProject @reList="reList" :addProjectProps="addProjectProps" v-if="addProjectProps.dialogVisible"/>
+    <editProject @reList="reList" :addProjectProps="editProjectProps" v-if="editProjectProps.dialogVisible"/>
     <projectApprovalVue @reList="reList" :projectApprovalProps="projectApprovalProps" v-if="projectApprovalProps.dialogVisible" />
   </div>
 </template>
 
 <script>
-import addProject from '../../components/projectManage/addsecproject.vue'
+// import addProject from '../../components/projectManage/addsecproject.vue'
+import addProject from '../../components/projectManage/addPreProjectFlow.vue'
 import projectApprovalVue from '@/components/projectManage/projectApproval.vue'
 const { export_json_to_excel } = require('@/excel/Export2Excel');
+import zTreeVue from '@/components/ztree/index.vue'
+import {fetchComponentsAction } from '@/api/dailyReport'
+import editProject from '@/components/projectManage/editsecProject.vue'
 
 export default {
   components:{
-    addProject , projectApprovalVue
+    addProject , projectApprovalVue, zTreeVue, editProject
   },
   data(){
     return{
+      actions:[],//权限
+      treesOptions:[],
       options:{
         limit:15,
         offset:0,
@@ -145,20 +188,27 @@ export default {
       addProjectProps:{
         dialogVisible:false
       },
+      editProjectProps: {
+        dialogVisible:false
+      },
       searchs:{
         name:null,
         manager:null,
         status:null,
-        department:"售前部门",
+        // department:"售前部门",
+        // departmentid:null,
+        department: null,
         projecttype:null
       },
       managers:[],
       departments:["售前部门"],
       status:[
-        '进行中',
+        '售前',
+        '实施',
         '暂停',
-        '已关闭',
-        '延期'
+        '定点失败',
+        '结项',
+        '中止'
       ],
       projecttypes:[
         '售前'
@@ -179,19 +229,109 @@ export default {
         {"source":"项目来源"},
         {"startdate":"开始时间"},
         {"enddate":"结束时间"}
-      ]
+      ],
+      usernamesArray: [],
     }
   },
-  computed: {
-    func_reviewers_info() {
-      return this.$store.getters.func_reviewers_info
-    }
+  watch:{
+    searchs:{
+      handler(newVal){
+        this.search()
+        // console.log(this.departments,'xxx');
+      },
+      deep: true
+    },
   },
-  created(){
-    this.getList()
-    this.getManager()
+  async created(){
+    // 日报和标注 获取权限
+    const data = {
+      LDProject: encodeURI('dailyReport')
+    }
+    fetchComponentsAction(data).then(res=>{
+      this.actions = res.frontend
+    })
+  },
+  mounted(){
+    // 获取带有 "el-card" 类的元素
+    var cardElement = document.querySelector('.el-card');
+
+    // 移除 "is-always-shadow" 类
+    if (cardElement) {
+      cardElement.classList.remove('is-always-shadow');
+    }
+
+    // this.managers = await this.$api.
+    const params = {
+      'filter[roles]': 'manager',
+    }
+    this.$api['findAll']('users', params).then(res=>{
+      this.managers = res.data
+    })
   },
   methods:{
+    btnEnabled(btn){
+      return !this.actions.includes(btn)
+      // return false
+    },
+    handleClickDropdown(e){
+      this.activeRow = e
+    },
+    groupsList(data){},
+    reData(){},
+    async handleChildEvent(dataFromChild) {
+      this.options.offset = 0
+
+      if (dataFromChild.departmentid) {
+        this.searchs.groups = '';
+        // this.searchs.departmentid = dataFromChild.departmentid
+        const res = await this.$api['findItem']('departments', dataFromChild.departmentid)
+        // this.searchs.chancedepartment = res.attributes.name
+        this.searchs.department = res.attributes.name
+      }
+      if (dataFromChild.groups) {
+        // this.searchs.departmentid = '';
+        this.searchs.department = '';
+        this.searchs.groups = dataFromChild.groups
+      }
+    },
+    getUserNames(str) {
+      if (!str) return;
+      const params = {
+        'account': str
+      }
+      this.$api['findAll']('users',params).then(res=>{
+        this.usernamesArray = res.data
+      })
+    },
+    getUserCNName(val) {
+      const data = this.usernamesArray.find(it => it.account === val)
+      return data ? data.name : val
+    },
+    handleCommand(command, row) {
+      console.log(command, row)
+      // const row = this.tableTreeData.filter(it => it.id === rowdata.parentId)[0]
+      if (!row) return;
+      if (command == '编辑'){
+        this.editObject(row)
+      // } else if (command == '删除'){
+        // this.deleteObject(row)
+      } else if (command == '关联'){
+        this.projectApproval(row)
+      } else if (command == '详情'){
+        this.detailPage(row)
+      }
+    },
+    headerCellClassName({row, column, rowIndex, columnIndex}) {
+      if (column.label === '状态' || column.label === '描述') {
+        return "headerCelldefault withBorder"
+      } else if (column.label === '任务' || column.label === '项目') {
+        return "headerCelldefault textLeft"
+      }
+      return "headerCelldefault"
+    },
+    cellClassName({row,column,rowIndex,columnIndex}){
+      return "columnIndex0"
+    },
     getCurrentDateTime() {
       const currentDate = new Date();
       const year = currentDate.getFullYear(); // 获取年份
@@ -267,6 +407,8 @@ export default {
       }else{
         delete this.options.fuzzyMatch
       }
+      this.currentPage = 1
+      this.options.offset = 0;
 
       this.getList()
     },
@@ -285,43 +427,51 @@ export default {
         return false
       }
     },
-    getManager(){
-      this.managers = this.func_reviewers_info.roles.pre_sale_manager
+    getManager(data){
+      this.managers = data
     },
     editObject(row){
-      this.addProjectProps.row = row;
-      this.addProjectProps.type = 'edit';
-      this.addProjectProps.dialogVisible = true;
+      this.editProjectProps.row = row;
+      this.editProjectProps.level = 2;
+      this.editProjectProps.dialogVisible = true;
     },
-    deleteObject(row){
-      this.$confirm('此操作将永久删除该项目, 是否继续?', '提示', {
-        confirmButtonText: '确定',
-        cancelButtonText: '取消',
-        type: 'warning'
-      }).then(() => {
-        this.$api['removeitem']('projects',row.id).then(res=>{
-          this.$message({
-            type: 'success',
-            message: '删除成功!'
-          });
-          this.getList()
-        })
-      }).catch(() => {
-        this.$message({
-          type: 'info',
-          message: '已取消删除'
-        });
-      });
+    detailPage(row) {
+      console.log('DEBUG redirect to detail page')
+      console.log(row)
+      this.$router.push(`/projectPersonnelManage/secporjectDetails/${row.id}`)
     },
+    // deleteObject(row){
+    //   this.$confirm('此操作将永久删除该项目, 是否继续?', '提示', {
+    //     confirmButtonText: '确定',
+    //     cancelButtonText: '取消',
+    //     type: 'warning'
+    //   }).then(() => {
+    //     this.$api['removeitem']('projects',row.id).then(res=>{
+    //       this.$message({
+    //         type: 'success',
+    //         message: '删除成功!'
+    //       });
+    //       this.getList()
+    //     })
+    //   }).catch(() => {
+    //     this.$message({
+    //       type: 'info',
+    //       message: '已取消删除'
+    //     });
+    //   });
+    // },
     reList(){
       this.getList()
     },
     addProject(){
       this.addProjectProps.type = 'add'
+      this.addProjectProps.level = 2
       this.addProjectProps.dialogVisible = true
     },
     getList(){
-      this.$api['findAll']('projects',this.options).then(res=>{
+      this.$api['findAll']('projects',this.options).then(async res=>{
+        const accounts = Array.from(new Set(res.data.map(it => it.manager))).filter(it => it).toString()
+        await this.getUserNames(accounts)
         this.tableData = res.data;
         this.total = res.count
       })
@@ -331,6 +481,7 @@ export default {
       this.getList(this.searchInfo)
     },
     handleCurrentChange(val) {
+      this.currentPage = val
       this.options.offset = (val - 1) * this.options.limit;
       this.getList(this.searchInfo)
     },
@@ -366,9 +517,33 @@ export default {
   width: 100%;
   height: 100%;
   font-size: 14px;
+  display: flex;
+  background: #ffffff;
+  .el-icon-more {
+      color: #5a5e72;
+  }
+  .jjj{
+    display: flex;
+  justify-content: center;
+  // margin-top: 20px; /* 根据需要调整上边距 */
+  }
+  .el-table {
+    border-radius: 12px;
+  }
+  .title{
+    font-family: Poppins;
+          font-style: normal;
+          font-weight: 600;
+          // font-size: 16px;
+          font-size: 28px;
+          line-height: 40px;
+          color: #2d2f39;
+          margin-left: 12px;
+  }
   .el-card{
     width: 100%;
     height: calc(100vh - 105px);
+    border: none;
     .el-card__body{
       height: 100%;
       display: flex;
@@ -378,20 +553,90 @@ export default {
         height: 100%;
       }
       .header{
+        // margin-top: 8px;
         display: flex;
         flex-wrap: wrap;
+        border-radius: 12px;
+        background: #F9F9FB;
+        padding: 12px;
+        position: relative;
+        top: -15px;
+        // .from-item{
+        //   display: inline-block;
+        //   margin-right: 15px;
+        //   padding: 5px 0;
+        //   display: flex;
+        //   align-items: center;
+        //   .el-input{
+        //     width: 180px;
+        //   }
+        // }
+        //
         .from-item{
-          display: inline-block;
+          // display: inline-block;
+          display: flex;
+          flex-direction: column;
           margin-right: 15px;
           padding: 5px 0;
-          display: flex;
-          align-items: center;
-          .el-input{
-            width: 180px;
+
+          b {
+            color: #8D91A5;
+            font-size: 12px;
+            margin-bottom: 4px;
           }
         }
+        //
       }
     }
   }
+  .custom-table .el-table__header th {
+    font-size: 12px;  /* 设置表头文字大小为16像素 */
+    // 其他样式...
+  }
+  //
+  .headerCelldefault {
+    color: #8D91A5 !important;
+    background: #f3f4f7 !important;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 500;
+    border-right: none !important;
+  }
+  .withBorder {
+    border-right: 1px solid #dfe6ec !important;
+  }
+  .textLeft {
+    text-align: left !important;
+  }
 }
+
+  .button-normal:hover, .button-normal:active, .button-normal:focus {
+    color: #FF7900;
+    border-radius: 4px;
+    border-color: #FF7900;
+    background: white;
+  }
+
+  .button-normal-create.is-disabled, .button-normal-create.is-disabled:hover, .button-normal-create.is-disabled:focus {
+    color: #C0C4CC;
+    cursor: not-allowed;
+    background-color: #fff !important;
+    border-color: #e6ebf5 !important;
+  }
+
+  .complete-btn {
+    width: 100px;
+    padding: 7px 30px 7px 15px;
+    margin-right: -14px;
+  }
+  .columnIndex0 {
+    // background-color: red;
+    border-right: none !important;
+    vertical-align: top !important;
+  }
+  .columnIndex1 {
+    // background-color: red;
+    // border-left: none !important;
+    vertical-align: top !important;
+  }
 </style>
