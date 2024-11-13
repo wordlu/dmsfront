@@ -76,12 +76,21 @@ export default {
         offset:0,
         limit:10,
         sort:'-created',
-      },
+      }
     }
   },
   watch:{
     reList(newVal){
       this.getList()
+    },
+    iconsall: {
+      handler(newVal){
+        if (newVal.length > 0) {
+          this.getList()
+        }
+      },
+      deep: true,
+      immediate: true
     },
     search:{
       handler(newVal){
@@ -102,7 +111,7 @@ export default {
     }
   },
   created(){
-    this.getList()
+    // this.getList()
   },
   methods: {
     filterTags(tags){
@@ -118,8 +127,10 @@ export default {
       return tagsArr;
     },
     getList(){
+      const tag_id = this.iconsall[0].id
       func_gts_dataset({
-        category:this.$route.params.id,
+        category:this.$route.params.id === 'ORIGIN' ? 'ORIGIN' : 'RSU',
+        tag_id,
         ...this.params
       }).then(res => {
         this.total = res.meta.count

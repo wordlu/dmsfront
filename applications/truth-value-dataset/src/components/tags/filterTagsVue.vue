@@ -50,7 +50,8 @@ export default {
     oneClearTag:Object,
     categoryStr:String,
     reAllTags:Number,
-    ip: String
+    ip: String,
+    tagname: String
   },
   data(){
     return{
@@ -97,7 +98,7 @@ export default {
       }
     },
     getIcons(){
-      findAll(`${this.ip}/api/ca_dms/models/tags`, {"category": this.categoryStr}).then(res => {
+      findAll(`${this.ip}/api/ca_dms/models/tags`, {"category": this.categoryStr,"name":this.tagname}).then(res => {
         const data = res.data.map(it => {
           const item = it.attributes
           item.id = it.id

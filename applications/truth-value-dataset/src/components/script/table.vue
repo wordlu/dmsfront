@@ -21,7 +21,7 @@
         <div class="vertical"></div>
       </div>
       <!-- 筛选按钮 -->
-      <filterTagsVue v-if="showTags" categoryStr="真值系统" :showFilterContent="showFilterContent"
+      <filterTagsVue v-if="showTags" categoryStr="真值系统" tagname="场端真值" :showFilterContent="showFilterContent"
         :oneClearTag="oneClearTag" :ip="filterTagsVueIP" :icons="searchForm.icons" @setAllTags="setAllTags"
         @reFilter="reFilter" @setShowFilterContent="setShowFilterContent" />
       <tagsVue style="height: 32px;margin-top: 4px;" :icons="searchForm.icons" @clearTag="clearTag" :hasClear="true" />

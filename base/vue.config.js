@@ -57,7 +57,7 @@ module.exports = {
     proxy: {
       '/api': {
         //日报管理系统
-        target: 'http://daily-report-dev.10.86.14.200.nip.io',
+        // target: 'http://daily-report-dev.10.86.14.200.nip.io',
         //数据解决方案
         // target: 'http://cx.dms.ld.10.86.14.200.nip.io',
         //数据解决方案 script flow plus
@@ -80,7 +80,7 @@ module.exports = {
         //zhulu.dms
         // target: "http://zhulu.dms.liangdao.ai.10.86.14.200.nip.io",
 
-        target: "http://scene-library.dms.10.86.14.200.nip.io/",
+        target: "http://leike-gt.dms.10.10.10.1.nip.io/",
         changeOrigin: true,
         ws: true,
         pathRewrite:{
@@ -88,7 +88,7 @@ module.exports = {
         }
       },
       '/langs': {
-        target: "http://scene-library.dms.10.86.14.200.nip.io/",
+        target: "http://leike-gt.dms.10.10.10.1.nip.io/",
         changeOrigin: true,
         ws: true,
         pathRewrite:{
@@ -96,7 +96,7 @@ module.exports = {
         }
       },
       '/icon': {
-        target: 'http://scene-library.dms.10.86.14.200.nip.io',
+        target: 'http://leike-gt.dms.10.10.10.1.nip.io',
         // target: 'http://ca.dms.ld.10.86.14.200.sslip.io',
         changeOrigin: true,
         ws: true,
@@ -106,23 +106,13 @@ module.exports = {
       },
       '/oss': {
         // target: 'http://ca.dms.ld.10.86.14.200.sslip.io',
-        target: 'http://cx.dms.ld-jf.10.86.14.200.nip.io',
+        target: 'http://leike-gt.dms.10.10.10.1.nip.io',
         changeOrigin: true,
         ws: true,
         pathRewrite:{
           '^/oss':'/oss'
         }
       },
-      // // ldp错误详情图片上传接口
-      // '/upload/': {
-      //   // 接口
-      //   target: "http://zhulu.dms.liangdao.ai.10.86.14.200.nip.io",
-      //   changeOrigin: true,
-      //   ws: true,
-      //   pathRewrite:{
-      //     '^/upload':'/upload'
-      //   }
-      // },
       '/upload':{
         target: 'http://daily-report.dms.liangdao.ai.10.86.14.200.nip.io',
         changeOrigin: true,

@@ -28,6 +28,7 @@
       <filterTagsVue
         v-if="showTags"
         categoryStr="真值系统"
+        tagname="场端待测"
         :showFilterContent="showFilterContent" 
         :oneClearTag="oneClearTag" 
         :ip="filterTagsVueIP"

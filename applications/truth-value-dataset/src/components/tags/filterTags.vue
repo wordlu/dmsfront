@@ -55,13 +55,18 @@ export default {
       default: () =>  ''
     },
     reAllTags:Number,
-    ip: String
+    ip: String,
   },
   data(){
     return{
       input:'',
       restaurants: [],
       icons_all:[],
+      tagNames:{
+        ORIGIN: '场端原始',
+        OBU: '场端待测',
+        RSU: '场端真值'
+      }
     }
   }, 
   watch:{
@@ -122,19 +127,15 @@ export default {
       }
     },
     getIcons(){
-      findAll(`${this.ip}/api/ca_dms/models/tags`, {"category": this.categoryStr}).then(res => {
+      findAll(`${this.ip}/api/ca_dms/models/tags`, {
+        "category": this.categoryStr, 
+        "name": this.tagNames[this.$route.params.id]
+      }).then(res => {
         let data = res.data.map(it => {
           const item = it.attributes
           item.id = it.id
           return item
         })
-        if (this.$route.params.id === "ORIGIN") {
-          data = data.filter(it => it.name.indexOf('原始') > -1)
-        } else if (this.$route.params.id === "OBU") {
-          data = data.filter(it => it.name.indexOf('车端') > -1 && it.name.indexOf('原始') < 0)
-        } else if (this.$route.params.id === "RSU") {
-          data = data.filter(it => it.name.indexOf('场端') > -1 && it.name.indexOf('原始') < 0)
-        }
         this.icons_all = data
         this.$emit('setAllTags',this.icons_all)
         this.setIconsAllStatus()

@@ -121,14 +121,24 @@ export default {
             },
             {
               index: '/truthValueDataset/dataSetList/OBU',
-              title: '车端',
+              title: '待测数据',
               policy: "pagedataSetListOBU",
             },
             {
               index: '/truthValueDataset/dataSetList/RSU',
-              title: '场端',
+              title: '真值数据',
               policy: "pagedataSetListRSU",
             }
+            // {
+            //   index: '/truthValueDataset/dataSetList/OBU',
+            //   title: '车端',
+            //   policy: "pagedataSetListOBU",
+            // },
+            // {
+            //   index: '/truthValueDataset/dataSetList/RSU',
+            //   title: '场端',
+            //   policy: "pagedataSetListRSU",
+            // }
           ]
         },
         {
@@ -137,14 +147,14 @@ export default {
           type: 'elSubmenu',
           policy: "menuvehicles",
           menuItem: [
-            {
-              index: '/truthValueDataset/task/OBU',
-              title: '车端',
-              policy: "pagevehicleslists",
-            },
+            // {
+            //   index: '/truthValueDataset/task/OBU',
+            //   title: '车端',
+            //   policy: "pagevehicleslists",
+            // },
             {
               index: '/truthValueDataset/task/RSU',
-              title: '场端',
+              title: '雷科真值',
               policy: "pagevehicleslists",
             }
           ]
@@ -155,14 +165,14 @@ export default {
           type: 'elSubmenu',
           policy: "menuoperation",
           menuItem: [
-            {
-              index: '/truthValueDataset/kpi/OBU',
-              title: '车端',
-              policy: "pageoperationlines",
-            },
+            // {
+            //   index: '/truthValueDataset/kpi/OBU',
+            //   title: '车端',
+            //   policy: "pageoperationlines",
+            // },
             {
               index: '/truthValueDataset/kpi/RSU',
-              title: '场端',
+              title: '雷科评测',
               policy: "pageoperationdispatchs",
             },
             // {
