@@ -21,10 +21,10 @@
         <div class="vertical"></div>
       </div>
       <!-- 筛选按钮 -->
-      <filterTagsVue v-if="showTags" categoryStr="真值系统" tagname="场端真值" :showFilterContent="showFilterContent"
+      <filterTagsVue v-if="showTags" categoryStr="真值系统" tagname="场端原始,场端真值" :showFilterContent="showFilterContent"
         :oneClearTag="oneClearTag" :ip="filterTagsVueIP" :icons="searchForm.icons" @setAllTags="setAllTags"
-        @reFilter="reFilter" @setShowFilterContent="setShowFilterContent" />
-      <tagsVue style="height: 32px;margin-top: 4px;" :icons="searchForm.icons" @clearTag="clearTag" :hasClear="true" />
+        @reFilter="reFilter" @setShowFilterContent="setShowFilterContent" style="visibility: hidden;" />
+      <tagsVue style="height: 32px;margin-top: 4px;visibility: hidden;" :icons="searchForm.icons" @clearTag="clearTag" :hasClear="true"  />
     </div>
     <el-table ref="multipleTable" :key="subStep" :data="tableData" stripe
       style="width: 100%;height: calc(100vh - 340px);overflow: auto;">
@@ -106,10 +106,10 @@
         <el-form :model="ruleForm" :rules="rules" ref="ruleForm" size="mini" label-width="100px" class="create-task">
           <el-form-item label="数据集:" prop="datasetValue">
             <div class="dataset-select">
-              <el-radio-group v-model="datasetcat" style="margin-bottom: 20px;" disabled>
+              <!-- <el-radio-group v-model="datasetcat" style="margin-bottom: 20px;" disabled>
                 <el-radio-button label="OBU">车端</el-radio-button>
                 <el-radio-button label="RSU">场端</el-radio-button>
-              </el-radio-group>
+              </el-radio-group> -->
 
               <el-select v-model="ruleForm.datasetValue" placeholder="请选择">
                 <el-option v-for="item in datasets" :key="item.id" :label="item.name" :value="item.id">
@@ -390,10 +390,11 @@ export default {
     getTagId() {
       let id = ''
       if (this.datasetcat === "OBU") {
-        id = this.iconsall.find(it => it.name === '车端原始').id
+        id = this.iconsall.find(it => it.name === '车端原始')?.id
       } else if (this.datasetcat === "RSU") {
-        id = this.iconsall.find(it => it.name === '场端原始').id
+        id = this.iconsall.find(it => it.name === '场端原始')?.id
       }
+      console.log(id)
       return id
     },
     getDatasetList() {

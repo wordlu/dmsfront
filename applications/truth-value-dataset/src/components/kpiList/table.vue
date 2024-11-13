@@ -28,15 +28,16 @@
       <filterTagsVue
         v-if="showTags"
         categoryStr="真值系统"
-        tagname="场端待测"
+        tagname="场端原始,场端待测,场端真值"
         :showFilterContent="showFilterContent" 
         :oneClearTag="oneClearTag" 
         :ip="filterTagsVueIP"
         :icons="searchForm.icons"
         @setAllTags="setAllTags"
         @reFilter="reFilter"
+        style="visibility: hidden;"
         @setShowFilterContent="setShowFilterContent" />
-      <tagsVue style="height: 32px;margin-top: 4px;" :icons="searchForm.icons" @clearTag="clearTag" :hasClear="true"/>
+      <tagsVue style="height: 32px;margin-top: 4px;visibility: hidden;" :icons="searchForm.icons" @clearTag="clearTag" :hasClear="true"/>
     </div>
     <el-table 
       ref="multipleTable"
@@ -164,12 +165,12 @@
       :before-close="handleClose">
       <span>
         <el-form :model="ruleForm" :rules="rules" ref="ruleForm" size="mini" label-width="100px" class="create-task-gt-dut">
-          <el-form-item label="DUT数据集" prop="dutdatasetValue">
+          <el-form-item label="DUT数据集" prop="dutdatasetValue" style="margin-bottom: 20px;">
             <div class="dataset-select">
-              <el-radio-group v-model="datasetcat_dut" style="margin-bottom: 20px;" disabled>
+              <!-- <el-radio-group v-model="datasetcat_dut" style="margin-bottom: 20px;" disabled>
                 <el-radio-button label="OBU">车端</el-radio-button>
                 <el-radio-button label="RSU">场端</el-radio-button>
-              </el-radio-group>
+              </el-radio-group> -->
               <el-select v-model="ruleForm.dutdatasetValue" placeholder="请选择">
                 <el-option
                   v-for="item in dutdatasets"
@@ -182,10 +183,10 @@
           </el-form-item>
           <el-form-item label="GT数据集" prop="gtdatasetValue">
             <div class="dataset-select">
-              <el-radio-group v-model="datasetcat_gt" style="margin-bottom: 20px;" disabled>
+              <!-- <el-radio-group v-model="datasetcat_gt" style="margin-bottom: 20px;" disabled>
                 <el-radio-button label="OBU">车端</el-radio-button>
                 <el-radio-button label="RSU">场端</el-radio-button>
-              </el-radio-group>
+              </el-radio-group> -->
               <el-select v-model="ruleForm.gtdatasetValue" placeholder="请选择">
                 <el-option
                   v-for="item in gtdatasets"
@@ -520,13 +521,13 @@ export default {
       const datasetcat = type === "gtdatasets" ? 'datasetcat_gt' : 'datasetcat_dut'
       if (this[datasetcat] === "OBU") {
         const name = type === "gtdatasets" ? '车端真值' : '车端待测'
-        id = this.iconsall.find(it => it.name === name).id
+        id = this.iconsall.find(it => it.name === name)?.id
       } else if (this[datasetcat] === "RSU") {
         const name = type === "gtdatasets" ? '场端真值' : '场端待测'
-        id = this.iconsall.find(it => it.name === name).id
+        id = this.iconsall.find(it => it.name === name)?.id
       } else {
         const name = type === "gtdatasets" ? '场端真值' : '车端待测'
-        id = this.iconsall.find(it => it.name === name).id
+        id = this.iconsall.find(it => it.name === name)?.id
       }
       return id
     },
