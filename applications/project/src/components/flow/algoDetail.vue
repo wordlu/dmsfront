@@ -1,8 +1,8 @@
 <template>
   <div class="algo">
     <div class="algo-name">
-      <span>{{ data.name }}</span>
-      <span class="run-status" :class="data.status">{{ statusMap[data.status] }}</span>
+      <span class="algo-name-text" :title="data.name">{{ data.name }}</span>
+      <span class="run-status" :class="data.status" v-show="data.status" >{{ statusMap[data.status] }}</span>
     </div>
     <div class="params">
       <p class="params-label">{{ $t(`flow['参数值']`) }}</p>
@@ -53,6 +53,14 @@ export default {
     line-height: 28px;
     display: flex;
     align-items: center;
+
+    &-text {
+      display: block;
+      max-width: 240px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
   }
   &-info {
     flex: 1;
@@ -87,5 +95,6 @@ export default {
   transform-origin: left bottom;
   margin-top: -18px;
   margin-left: 8px;
+  min-width: 104px;
 }
 </style>
