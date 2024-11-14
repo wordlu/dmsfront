@@ -4,7 +4,7 @@ import request from '@/utils/request'
 export function func_kpi_executions(data) {
   const urlParams = new URLSearchParams(window.location.search);
   const reqip= urlParams.get('reqip');
-  let url = `${reqip}/api/func_kpi_executions`
+  let url = reqip ? `${reqip}/api/func_kpi_executions` : '/api/func_kpi_executions'
   let matrix = Object.entries(data)
   matrix.forEach((item,index)=>{
     if(index == 0){
@@ -60,7 +60,7 @@ export function fetchFlowLog(query) {
   const urlParams = new URLSearchParams(window.location.search);
   const reqip= urlParams.get('reqip');
   return request({
-    url: `${reqip}/api/func_dag_logs`,
+    url: reqip ? `${reqip}/api/func_dag_logs` : '/api/func_dag_logs',
     method: 'get',
     params: query
   })
@@ -93,8 +93,9 @@ export function stopFlowExecute(data) {
 export function fetchFlowstatus(data) {
   const urlParams = new URLSearchParams(window.location.search);
   const reqip= urlParams.get('reqip');
+  const url = (reqip ? reqip : '') + `/api/func_task_status?dagname=${data.dagname}&runid=${data.runid}&taskname=${data.taskname}`
   return request({
-    url: `${reqip}/api/func_task_status?dagname=${data.dagname}&runid=${data.runid}&taskname=${data.taskname}`,
+    url: url,
     method: 'get'
   })
 }
@@ -103,7 +104,7 @@ export function fetchFlowstatus(data) {
 export function func_flow_adapter(data) {
   const urlParams = new URLSearchParams(window.location.search);
   const reqip= urlParams.get('reqip');
-  let url = `${reqip}/api/func_flow_adapter`
+  let url = reqip ? `${reqip}/api/func_flow_adapter` : '/api/func_flow_adapter'
   let matrix = Object.entries(data)
   matrix.forEach((item,index)=>{
     if(index == 0){

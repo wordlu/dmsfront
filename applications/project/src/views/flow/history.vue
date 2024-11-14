@@ -155,6 +155,9 @@ export default {
               info.execution_params = {}
             }
             info.execution_params.status = res.data[i].attributes.status;
+            if (!info.execution_params.name) {
+              info.execution_params.name = info.taskname
+            }
           }
         }
       })
