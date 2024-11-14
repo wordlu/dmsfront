@@ -103,7 +103,7 @@ export function fetchFlowstatus(data) {
 export function func_flow_adapter(data) {
   const urlParams = new URLSearchParams(window.location.search);
   const reqip= urlParams.get('reqip');
-  let url = `${reqip}/api/func_flow_adapter`
+  let url = reqip ? `${reqip}/api/func_flow_adapter` : '/api/func_flow_adapter'
   let matrix = Object.entries(data)
   matrix.forEach((item,index)=>{
     if(index == 0){

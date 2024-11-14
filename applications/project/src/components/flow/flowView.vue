@@ -358,13 +358,15 @@ function setLineStroke(id,info){
       z-index: 999;
       text-align: center;
       margin-left: -60px;
-
       font-family: 'Noto Sans SC';
       font-style: normal;
       font-weight: 500;
       font-size: 12px;
       line-height: 28px;
       color: #FF7900;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
   }
 
