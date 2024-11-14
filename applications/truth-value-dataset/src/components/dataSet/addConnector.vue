@@ -4,7 +4,6 @@
       id="addConnector"
       width="30%"
       :title="$t(`dataSet['新增连接器']`)"
-      v-dialogDrag
       :visible.sync="innerVisible"
       :before-close="handleClose"
       append-to-body>

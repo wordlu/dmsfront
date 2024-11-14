@@ -1,7 +1,6 @@
 <template>
   <div id="addData">
     <el-dialog
-      v-dialogDrag
       :title="$t(`common['编辑数据集']`)"
       :visible.sync="editDataProps.dialogVisible"
       width="480px"

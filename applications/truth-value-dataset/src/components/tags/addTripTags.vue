@@ -4,7 +4,6 @@
       id="addTags"
       width="30%"
       :title="$t(`dataSet['新增标签']`)"
-      v-dialogDrag
       :visible.sync="innerVisible"
       :before-close="handleClose"
       append-to-body>
