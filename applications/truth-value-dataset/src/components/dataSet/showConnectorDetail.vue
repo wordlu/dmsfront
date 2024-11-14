@@ -1,7 +1,6 @@
 <template>
   <div id="addData">
     <el-dialog
-      v-dialogDrag
       :title="$t(`dataSet['数据详情']`)"
       :visible.sync="showDetailVisible"
       width="480px"

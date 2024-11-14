@@ -1,7 +1,6 @@
 <template>
   <div id="addData">
     <el-dialog
-      v-dialogDrag
       :title="$t(`dataSet['新增数据集']`)"
       v-loading="loading"
       :visible.sync="addDataProps.dialogVisible"
