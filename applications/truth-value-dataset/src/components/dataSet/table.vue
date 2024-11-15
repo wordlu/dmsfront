@@ -94,16 +94,16 @@ export default {
     },
     search:{
       handler(newVal){
-        let tags = []
-        newVal.icons.forEach(item => {
-          tags.push(item.id)
-        });
+        // let tags = []
+        // newVal.icons.forEach(item => {
+        //   tags.push(item.id)
+        // });
         if(newVal.input !== '' || newVal.input){
           this.params.name = newVal.input
         }else{
           delete this.params.name
         }
-        this.params.tag_id = tags.toString()
+        // this.params.tag_id = tags.toString()
         this.params.offset = 0
         this.getList()
       },
