@@ -1,11 +1,13 @@
 <template>
   <div class="tags">
-    <el-tooltip class="item" v-for="(item,index) in icons" :key="index" effect="dark" :content="item.name" placement="top">
+    <el-tooltip class="item" v-for="(item,index) in icons" :key="index" effect="dark" :content="item.notes" placement="top">
       <span :class="`icon-item ${item.show?'icon-item-show':''}`" :style="{'background':item.color}">
         <span class="icon-item-Clearday" @click="clickTag(item,index)" >
           <img v-if="item.sub != 'custom'" :src="'/'+item.pattern" alt="" style="width:32px;height:32px">
           <span class="icon-item-Clearday-custom" v-if="item.sub == 'custom'">
-            {{ item.name }}
+            <!-- {{ item.name }} -->
+            {{ item.notes }}
+
           </span>
         </span>
         <div class="clearTag" v-if="item.show && hasClear" @click="clearTag(index,item)">

@@ -26,12 +26,13 @@
       </div>
 
       <div class="filter-icons">
-        <el-tooltip class="item" v-for="(item,index) in restaurants" :key="index" effect="dark" :content="item.name" placement="bottom">
+        <el-tooltip class="item" v-for="(item,index) in restaurants" :key="index" effect="dark" :content="item.notes" placement="bottom">
           <el-badge :value="item.hasItem?'已选':''" class="item" type="primary">
             <span @click="seticons(item)" :key="index" class="icon-item"  :style="{'background':item.color}">
               <img v-if="item.sub != 'custom'" :src="'/'+item.pattern" alt="" style="width:32px;height:32px">
               <span class="icon-item-custom" v-if="item.sub == 'custom'">
-                {{ item.name }}
+                <!-- {{ item.name }} -->
+                  {{ item.notes }}
               </span>
             </span>
           </el-badge>
@@ -63,7 +64,7 @@ export default {
       restaurants: [],
       icons_all:[],
       tagNames:{
-        ORIGIN: '场端原始',
+        ORIGIN: '场端原始,车端原始,多杆标定',
         OBU: '场端待测',
         RSU: '场端真值'
       }

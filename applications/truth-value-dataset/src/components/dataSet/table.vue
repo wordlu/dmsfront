@@ -94,16 +94,16 @@ export default {
     },
     search:{
       handler(newVal){
-        // let tags = []
-        // newVal.icons.forEach(item => {
-        //   tags.push(item.id)
-        // });
+        let tags = []
+        newVal.icons.forEach(item => {
+          tags.push(item.id)
+        });
         if(newVal.input !== '' || newVal.input){
           this.params.name = newVal.input
         }else{
           delete this.params.name
         }
-        // this.params.tag_id = tags.toString()
+        this.params.tag_id = tags.toString()
         this.params.offset = 0
         this.getList()
       },
@@ -127,10 +127,10 @@ export default {
       return tagsArr;
     },
     getList(){
-      const tag_id = this.iconsall[0].id
+      // const tag_id = this.iconsall[0].id
       func_gts_dataset({
         category:this.$route.params.id === 'ORIGIN' ? 'ORIGIN' : 'RSU',
-        tag_id,
+        // tag_id,
         ...this.params
       }).then(res => {
         this.total = res.meta.count
