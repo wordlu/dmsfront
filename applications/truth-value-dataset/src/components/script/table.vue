@@ -46,11 +46,11 @@
         </template>
       </el-table-column>
       <!-- dut_dataset_tags -->
-      <el-table-column label="原始tag" align="center" width="100px">
+      <!-- <el-table-column label="原始tag" align="center" width="100px">
         <template slot-scope="scope">
           <tags v-if="iconsall.length > 0" :icons="filterTags(scope.row.dut_dataset_tags)" :hasClear="false" />
         </template>
-      </el-table-column>
+      </el-table-column> -->
       <!-- 任务起始时间 -->
       <el-table-column label="任务起始时间" width="250" align="center">
         <template slot-scope="scope">
@@ -67,11 +67,11 @@
         </template>
       </el-table-column>
       <!-- gt_dataset_tags -->
-      <el-table-column label="真值tag" align="center" width="100px">
+      <!-- <el-table-column label="真值tag" align="center" width="100px">
         <template slot-scope="scope">
           <tags v-if="iconsall.length > 0" :icons="filterTags(scope.row.gt_dataset_tags)" :hasClear="false" />
         </template>
-      </el-table-column>
+      </el-table-column> -->
       <el-table-column prop="description" show-overflow-tooltip align="center" label="描述">
         <template slot-scope="scope">
           {{ scope.row.description }}
@@ -103,15 +103,62 @@
     <el-dialog v-if="dialogVisible" :title="$t(`common['创建任务']`)" :visible.sync="dialogVisible"
       width="30%" :before-close="handleClose">
       <span>
-        <el-form :model="ruleForm" :rules="rules" ref="ruleForm" size="mini" label-width="100px" class="create-task">
-          <el-form-item label="数据集:" prop="datasetValue">
+        <el-form :model="ruleForm" :rules="rules" ref="ruleForm" size="mini" label-width="130px" class="create-task">
+          <el-form-item label="杆1数据集:" prop="datasetValue1">
             <div class="dataset-select">
               <!-- <el-radio-group v-model="datasetcat" style="margin-bottom: 20px;" disabled>
                 <el-radio-button label="OBU">车端</el-radio-button>
                 <el-radio-button label="RSU">场端</el-radio-button>
               </el-radio-group> -->
-
-              <el-select v-model="ruleForm.datasetValue" placeholder="请选择">
+              <el-select v-model="ruleForm.datasetValue1" placeholder="请选择">
+                <el-option v-for="item in datasets" :key="item.id" :label="item.name" :value="item.id">
+                </el-option>
+              </el-select>
+            </div>
+          </el-form-item>
+          <el-form-item label="杆2数据集:" prop="datasetValue2">
+            <div class="dataset-select">
+              <!-- <el-radio-group v-model="datasetcat" style="margin-bottom: 20px;" disabled>
+                <el-radio-button label="OBU">车端</el-radio-button>
+                <el-radio-button label="RSU">场端</el-radio-button>
+              </el-radio-group> -->
+              <el-select v-model="ruleForm.datasetValue2" placeholder="请选择">
+                <el-option v-for="item in datasets" :key="item.id" :label="item.name" :value="item.id">
+                </el-option>
+              </el-select>
+            </div>
+          </el-form-item>
+          <el-form-item label="杆3数据集:" prop="datasetValue3">
+            <div class="dataset-select">
+              <!-- <el-radio-group v-model="datasetcat" style="margin-bottom: 20px;" disabled>
+                <el-radio-button label="OBU">车端</el-radio-button>
+                <el-radio-button label="RSU">场端</el-radio-button>
+              </el-radio-group> -->
+              <el-select v-model="ruleForm.datasetValue3" placeholder="请选择">
+                <el-option v-for="item in datasets" :key="item.id" :label="item.name" :value="item.id">
+                </el-option>
+              </el-select>
+            </div>
+          </el-form-item>
+          <el-form-item label="车端数据集:" prop="datasetValue4">
+            <div class="dataset-select">
+              <!-- <el-radio-group v-model="datasetcat" style="margin-bottom: 20px;" disabled>
+                <el-radio-button label="OBU">车端</el-radio-button>
+                <el-radio-button label="RSU">场端</el-radio-button>
+              </el-radio-group> -->
+              <el-select v-model="ruleForm.datasetValue4" placeholder="请选择">
+                <el-option v-for="item in datasets" :key="item.id" :label="item.name" :value="item.id">
+                </el-option>
+              </el-select>
+            </div>
+          </el-form-item>
+          <el-form-item label="多杆标定数据集:" prop="datasetValue5">
+            <div class="dataset-select">
+              <!-- <el-radio-group v-model="datasetcat" style="margin-bottom: 20px;" disabled>
+                <el-radio-button label="OBU">车端</el-radio-button>
+                <el-radio-button label="RSU">场端</el-radio-button>
+              </el-radio-group> -->
+              <el-select v-model="ruleForm.datasetValue5" placeholder="请选择">
                 <el-option v-for="item in datasets" :key="item.id" :label="item.name" :value="item.id">
                 </el-option>
               </el-select>
@@ -219,7 +266,11 @@ export default {
       },
       ruleForm: {
         name: '',
-        datasetValue: '',
+        datasetValue1: '',
+        datasetValue2: '',
+        datasetValue3: '',
+        datasetValue4: '',
+        datasetValue5: '',
         connector: 'label-data-connector',
         tag_id: '',
         tagsTrip: [],
@@ -228,7 +279,11 @@ export default {
       },
       resetRuleForm: {
         name: '',
-        datasetValue: '',
+        datasetValue1: '',
+        datasetValue2: '',
+        datasetValue3: '',
+        datasetValue4: '',
+        datasetValue5: '',
         connector: 'label-data-connector',
         tag_id: '',
         tagsTrip: [],
@@ -236,8 +291,20 @@ export default {
         description: '',
       },
       rules: {
-        datasetValue: [
-          { required: true, message: '请选择数据集', trigger: 'change' }
+        datasetValue1: [
+          { required: true, message: '请选择杆1数据集', trigger: 'change' }
+        ],
+        datasetValue2: [
+          { required: true, message: '请选择杆2数据集', trigger: 'change' }
+        ],
+        datasetValue3: [
+          { required: true, message: '请选择杆3数据集', trigger: 'change' }
+        ],
+        datasetValue4: [
+          { required: true, message: '请选择车端数据集', trigger: 'change' }
+        ],
+        datasetValue5: [
+          { required: true, message: '请选择多杆标定数据集', trigger: 'change' }
         ],
       },
       iconsall: [],
@@ -420,14 +487,23 @@ export default {
       this.fullscreenLoading = true
       this.$refs['ruleForm'].validate((valid) => {
         if (valid) {
-          const input_node_datasets_array =  [
-            {
-                "tag_ids": [
-                  this.getTagId('gtdatasets')
-                ],
-                "dataset": this.ruleForm.datasetValue
+          // const input_node_datasets_array =  [
+          //   {
+          //       "tag_ids": [
+          //         this.getTagId('gtdatasets')
+          //       ],
+          //       "dataset": this.ruleForm.datasetValue
+          //   }
+          // ]
+          const arr = ['datasetValue1', 'datasetValue2', 'datasetValue3', 'datasetValue4', 'datasetValue5']
+          const input_node_datasets_array = arr.map(it => {
+            return {
+              "tag_ids": [
+                this.getTagId('gtdatasets')
+              ],
+              "dataset": this.ruleForm[it]
             }
-          ]
+          })
           const postData = {
             flow:  this.getFlowId(),
             owner: jsCookie.get('account'),
@@ -555,7 +631,7 @@ export default {
           }
 
           .el-form-item--mini.el-form-item, .el-form-item--small.el-form-item {
-            margin-bottom: 0;
+            margin-bottom: 10px;
           }
 
           .params-setup {
@@ -566,7 +642,7 @@ export default {
               font-weight: bold;
             }
             .el-form-item__content {
-              margin-left: 32px !important;
+              margin-left: 56px !important;
             }
           }
 
