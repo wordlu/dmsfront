@@ -18,31 +18,56 @@
       <div class="search-input">
         <el-input placeholder="搜索数据集名称" prefix-icon="el-icon-search" clearable v-model="searchForm.input">
         </el-input>
-        <div class="vertical"></div>
+        <!-- <div class="vertical"></div> -->
       </div>
       <!-- 筛选按钮 -->
-      <filterTagsVue v-if="showTags" categoryStr="真值系统" tagname="场端原始,场端真值" :showFilterContent="showFilterContent"
+      <!-- <filterTagsVue v-if="showTags" categoryStr="真值系统" tagname="场端原始,场端真值" :showFilterContent="showFilterContent"
         :oneClearTag="oneClearTag" :ip="filterTagsVueIP" :icons="searchForm.icons" @setAllTags="setAllTags"
         @reFilter="reFilter" @setShowFilterContent="setShowFilterContent" style="visibility: hidden;" />
-      <tagsVue style="height: 32px;margin-top: 4px;visibility: hidden;" :icons="searchForm.icons" @clearTag="clearTag" :hasClear="true"  />
+      <tagsVue style="height: 32px;margin-top: 4px;visibility: hidden;" :icons="searchForm.icons" @clearTag="clearTag" :hasClear="true"  /> -->
     </div>
     <el-table ref="multipleTable" :key="subStep" :data="tableData" stripe
       style="width: 100%;height: calc(100vh - 340px);overflow: auto;">
-      <el-table-column prop="id" label="ID" show-overflow-tooltip width="240px">
+      <el-table-column prop="id" label="ID" show-overflow-tooltip width="220px">
         <template slot-scope="scope">
           {{ scope.row.id }}
         </template>
       </el-table-column>
-      <el-table-column prop="status" align="left" label="状态" width="120px">
+      <el-table-column prop="status" align="left" label="状态" width="80px">
         <template slot-scope="scope">
           <div class="status-tag" :class="'status-tag-' + getStatusTag(scope.row.status)">
             {{ getStatusName(scope.row.status) }}
           </div>
         </template>
       </el-table-column>
-      <el-table-column label="原始数据集" width="200px" show-overflow-tooltip>
+      <el-table-column label="原始数据集" show-overflow-tooltip>
         <template slot-scope="scope">
           {{ scope.row.dut_dataset }}
+        </template>
+      </el-table-column>
+      <el-table-column label="杆1数据集" show-overflow-tooltip>
+        <template slot-scope="scope">
+          {{ scope.row.poles1_dataset }}
+        </template>
+      </el-table-column>
+      <el-table-column label="杆2数据集" show-overflow-tooltip>
+        <template slot-scope="scope">
+          {{ scope.row.poles2_dataset }}
+        </template>
+      </el-table-column>
+      <el-table-column label="杆3数据集"  show-overflow-tooltip>
+        <template slot-scope="scope">
+          {{ scope.row.poles3_dataset }}
+        </template>
+      </el-table-column>
+      <el-table-column label="车端数据集" show-overflow-tooltip>
+        <template slot-scope="scope">
+          {{ scope.row.vehicle_dataset }}
+        </template>
+      </el-table-column>
+      <el-table-column label="多杆标定数据集"  show-overflow-tooltip>
+        <template slot-scope="scope">
+          {{ scope.row.calibration_dataset }}
         </template>
       </el-table-column>
       <!-- dut_dataset_tags -->
@@ -106,60 +131,40 @@
         <el-form :model="ruleForm" :rules="rules" ref="ruleForm" size="mini" label-width="130px" class="create-task">
           <el-form-item label="杆1数据集:" prop="datasetValue1">
             <div class="dataset-select">
-              <!-- <el-radio-group v-model="datasetcat" style="margin-bottom: 20px;" disabled>
-                <el-radio-button label="OBU">车端</el-radio-button>
-                <el-radio-button label="RSU">场端</el-radio-button>
-              </el-radio-group> -->
               <el-select v-model="ruleForm.datasetValue1" placeholder="请选择">
-                <el-option v-for="item in datasets" :key="item.id" :label="item.name" :value="item.id">
+                <el-option v-for="item in cdysDatasets" :key="item.id" :label="item.name" :value="item.id">
                 </el-option>
               </el-select>
             </div>
           </el-form-item>
           <el-form-item label="杆2数据集:" prop="datasetValue2">
             <div class="dataset-select">
-              <!-- <el-radio-group v-model="datasetcat" style="margin-bottom: 20px;" disabled>
-                <el-radio-button label="OBU">车端</el-radio-button>
-                <el-radio-button label="RSU">场端</el-radio-button>
-              </el-radio-group> -->
               <el-select v-model="ruleForm.datasetValue2" placeholder="请选择">
-                <el-option v-for="item in datasets" :key="item.id" :label="item.name" :value="item.id">
+                <el-option v-for="item in cdysDatasets" :key="item.id" :label="item.name" :value="item.id">
                 </el-option>
               </el-select>
             </div>
           </el-form-item>
           <el-form-item label="杆3数据集:" prop="datasetValue3">
             <div class="dataset-select">
-              <!-- <el-radio-group v-model="datasetcat" style="margin-bottom: 20px;" disabled>
-                <el-radio-button label="OBU">车端</el-radio-button>
-                <el-radio-button label="RSU">场端</el-radio-button>
-              </el-radio-group> -->
               <el-select v-model="ruleForm.datasetValue3" placeholder="请选择">
-                <el-option v-for="item in datasets" :key="item.id" :label="item.name" :value="item.id">
+                <el-option v-for="item in cdysDatasets" :key="item.id" :label="item.name" :value="item.id">
                 </el-option>
               </el-select>
             </div>
           </el-form-item>
           <el-form-item label="车端数据集:" prop="datasetValue4">
             <div class="dataset-select">
-              <!-- <el-radio-group v-model="datasetcat" style="margin-bottom: 20px;" disabled>
-                <el-radio-button label="OBU">车端</el-radio-button>
-                <el-radio-button label="RSU">场端</el-radio-button>
-              </el-radio-group> -->
               <el-select v-model="ruleForm.datasetValue4" placeholder="请选择">
-                <el-option v-for="item in datasets" :key="item.id" :label="item.name" :value="item.id">
+                <el-option v-for="item in vdysDatasets" :key="item.id" :label="item.name" :value="item.id">
                 </el-option>
               </el-select>
             </div>
           </el-form-item>
           <el-form-item label="多杆标定数据集:" prop="datasetValue5">
             <div class="dataset-select">
-              <!-- <el-radio-group v-model="datasetcat" style="margin-bottom: 20px;" disabled>
-                <el-radio-button label="OBU">车端</el-radio-button>
-                <el-radio-button label="RSU">场端</el-radio-button>
-              </el-radio-group> -->
               <el-select v-model="ruleForm.datasetValue5" placeholder="请选择">
-                <el-option v-for="item in datasets" :key="item.id" :label="item.name" :value="item.id">
+                <el-option v-for="item in dgbdDatasets" :key="item.id" :label="item.name" :value="item.id">
                 </el-option>
               </el-select>
             </div>
@@ -253,7 +258,9 @@ export default {
       ingress: [],
       datasetCollapse: ['dataset'],
       scriptCollapse: ['script'],
-      datasets: [],
+      cdysDatasets: [],
+      vdysDatasets: [],
+      dgbdDatasets: [],
       datasetcat: '',
       dialogVisible: false,
       count: 0,
@@ -464,18 +471,23 @@ export default {
       console.log(id)
       return id
     },
-    getDatasetList() {
+    getTagName(tagArr, name) {
+      return tagArr.find(it => it.attributes.name === name)?.id
+    },
+    async getDatasetList() {
       if (!this.showTags) return;
       const ip = this.filterTagsVueIP
-      const tagid = this.getTagId()
-      findAll(`${ip}/api/ca_dms/models/datasets`, { "tags": tagid }).then(res => {
+      const tagData= await findAll(`${ip}/api/ca_dms/models/tags`, {"category": '真值系统',"name":"场端原始,车端原始,多杆标定"})
+      const tagArr = tagData.data ? tagData.data : []
+      findAll(`${ip}/api/ca_dms/models/datasets`, { "tags": tagArr.map(it => it.id)?.toString() }).then(res => {
         const data = res.data.map(it => {
           const item = it.attributes
           item.id = it.id
           return item
         })
-
-        this.datasets = data
+        this.cdysDatasets = data.filter(it => it.tags.includes(this.getTagName(tagArr,'场端原始')))
+        this.vdysDatasets = data.filter(it => it.tags.includes(this.getTagName(tagArr,'车端原始')))
+        this.dgbdDatasets = data.filter(it => it.tags.includes(this.getTagName(tagArr,'多杆标定')))
       })
     },
     createTask() {
@@ -495,20 +507,32 @@ export default {
           //       "dataset": this.ruleForm.datasetValue
           //   }
           // ]
-          const arr = ['datasetValue1', 'datasetValue2', 'datasetValue3', 'datasetValue4', 'datasetValue5']
-          const input_node_datasets_array = arr.map(it => {
-            return {
-              "tag_ids": [
-                this.getTagId('gtdatasets')
-              ],
-              "dataset": this.ruleForm[it]
-            }
-          })
+          const input_node_datasets_array = [ {
+            "data_type": "poles1", 
+            "dataset": this.ruleForm.datasetValue1
+          },
+          {
+            "data_type": "poles2",
+            "dataset": this.ruleForm.datasetValue2
+          },
+          {
+            "data_type": "poles3",
+            "dataset": this.ruleForm.datasetValue3
+          },
+          {
+            "data_type": "vehicle",
+            "dataset": this.ruleForm.datasetValue4
+          },
+          {
+            "data_type": "calibration",
+            "dataset": this.ruleForm.datasetValue5
+          }]
           const postData = {
-            flow:  this.getFlowId(),
-            owner: jsCookie.get('account'),
-            parameters: this.execParams,
-            input_node_datasets: input_node_datasets_array
+            "flow":  this.getFlowId(),
+            "owner": jsCookie.get('account'),
+            "parameters": this.execParams,
+            "system_type": "leike_gt",
+            "input_node_datasets": input_node_datasets_array
           }
           updateFlowExecute(this.filterTagsVueIP, postData).then(res => {
             this.resetDialog()
@@ -535,7 +559,7 @@ export default {
       });
     },
     getTaskList() {
-        func_gts_task_list(this.filterTagsVueIP, { ...this.params }).then(res => {
+        func_gts_task_list(this.filterTagsVueIP, { ...this.params, "system_type": "leike_gt" }).then(res => {
         this.total = res.meta.count
         this.tableData = res.data.map(it => {
           const item = it.attributes
