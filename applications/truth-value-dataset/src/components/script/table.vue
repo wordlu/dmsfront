@@ -40,11 +40,11 @@
           </div>
         </template>
       </el-table-column>
-      <el-table-column label="原始数据集" show-overflow-tooltip>
+      <!-- <el-table-column label="原始数据集" show-overflow-tooltip>
         <template slot-scope="scope">
           {{ scope.row.dut_dataset }}
         </template>
-      </el-table-column>
+      </el-table-column> -->
       <el-table-column label="杆1数据集" show-overflow-tooltip>
         <template slot-scope="scope">
           {{ scope.row.poles1_dataset }}
