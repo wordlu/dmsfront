@@ -57,7 +57,8 @@
 
 <script>
 import tagsVue from '@/components/tags/tags.vue'
-import filterTagsVue from '@/components/tags/filterTags.vue'
+// import filterTagsVue from '@/components/tags/filterTags.vue'
+import filterTagsVue from '@/components/tags/filterAllTags.vue'
 import dataSetTable from '@/components/dataSet/table.vue'
 import addDataVue from '@/components/dataSet/addData.vue'
 import showConnectorDetail from '@/components/dataSet/showConnectorDetail.vue'
