@@ -47,43 +47,43 @@ let viewportData = null;
 export const loadCSVData = async()=>{
   updateGeometry()
 }
-const ddd = {"objects":[{"dimensions_x":4.7,"dimensions_y":1.8,"dimensions_z":1.5,"id":"4ed5b151e94f3e39f760d64c1708cc0e","orientation_w":1.0,"orientation_x":0.0,"orientation_y":0.0,"orientation_z":0.0,"position_x":5.0,"position_y":-2.0,"position_z":0.75,"type":"CAR"},{"dimensions_x":0.6,"dimensions_y":0.6,"dimensions_z":1.7,"id":"196b264de594fead031ce699419e954b","orientation_w":1.0,"orientation_x":0.0,"orientation_y":0.0,"orientation_z":0.0,"position_x":1.0,"position_y":2.0,"position_z":0.8500000238418579,"type":"PEDESTRIAN"}],"stamp":1420540950}
+// const ddd = {"objects":[{"dimensions_x":4.7,"dimensions_y":1.8,"dimensions_z":1.5,"id":"4ed5b151e94f3e39f760d64c1708cc0e","orientation_w":1.0,"orientation_x":0.0,"orientation_y":0.0,"orientation_z":0.0,"position_x":5.0,"position_y":-2.0,"position_z":0.75,"type":"CAR"},{"dimensions_x":0.6,"dimensions_y":0.6,"dimensions_z":1.7,"id":"196b264de594fead031ce699419e954b","orientation_w":1.0,"orientation_x":0.0,"orientation_y":0.0,"orientation_z":0.0,"position_x":1.0,"position_y":2.0,"position_z":0.8500000238418579,"type":"PEDESTRIAN"}],"stamp":1420540950}
 export const loadODSData = ()=>{
   dataSet = dataSetStore();
 
-  setInterval(() => {
-    if (odAllGroup.list[0]) {
-      odAllGroup.list[0].forEach((item,index)=>{
-        group.remove(odAllGroup[`allGroup_${0}_${index}`]);
-        // 释放资源
-        item.mesh?.geometry.dispose();
-        item.mesh?.material.dispose();
-        item.line?.geometry.dispose();
-        item.line?.material.dispose();
-        item.text?.material.map.dispose(); // 释放纹理资源
-        item.text?.material.dispose();
-        item.arrowHelper?.dispose();
-        delete odAllGroup[`allGroup_${0}_${index}`];
-      })
-    }
-    const obj = ddd.objects
-    const data = obj || []
-    if (data && data.length > 0) {
-      odAllGroup = renderODBox(data,odAllGroup,0);
-      // 检查是否有框生成
-      if(odAllGroup.list[0]){
-        odAllGroup.list[0].forEach((item,index)=>{
-          odAllGroup[`allGroup_${0}_${index}`] = new THREE.Group();
-          odAllGroup[`allGroup_${0}_${index}`].add(item.mesh);
-          odAllGroup[`allGroup_${0}_${index}`].add(item.line);
-          item.textSprite && odAllGroup[`allGroup_${0}_${index}`].add(item.textSprite);
-          item.arrowHelper && odAllGroup[`allGroup_${0}_${index}`].add(item.arrowHelper);
-          item.arrowTextMesh && odAllGroup[`allGroup_${0}_${index}`].add(item.arrowTextMesh);
-          group.add(odAllGroup[`allGroup_${0}_${index}`]);
-        })
-      }
-    }
-  }, 1000)
+  // setInterval(() => {
+  //   if (odAllGroup.list[0]) {
+  //     odAllGroup.list[0].forEach((item,index)=>{
+  //       group.remove(odAllGroup[`allGroup_${0}_${index}`]);
+  //       // 释放资源
+  //       item.mesh?.geometry.dispose();
+  //       item.mesh?.material.dispose();
+  //       item.line?.geometry.dispose();
+  //       item.line?.material.dispose();
+  //       item.text?.material.map.dispose(); // 释放纹理资源
+  //       item.text?.material.dispose();
+  //       item.arrowHelper?.dispose();
+  //       delete odAllGroup[`allGroup_${0}_${index}`];
+  //     })
+  //   }
+  //   const obj = ddd.objects
+  //   const data = obj || []
+  //   if (data && data.length > 0) {
+  //     odAllGroup = renderODBox(data,odAllGroup,0);
+  //     // 检查是否有框生成
+  //     if(odAllGroup.list[0]){
+  //       odAllGroup.list[0].forEach((item,index)=>{
+  //         odAllGroup[`allGroup_${0}_${index}`] = new THREE.Group();
+  //         odAllGroup[`allGroup_${0}_${index}`].add(item.mesh);
+  //         odAllGroup[`allGroup_${0}_${index}`].add(item.line);
+  //         item.textSprite && odAllGroup[`allGroup_${0}_${index}`].add(item.textSprite);
+  //         item.arrowHelper && odAllGroup[`allGroup_${0}_${index}`].add(item.arrowHelper);
+  //         item.arrowTextMesh && odAllGroup[`allGroup_${0}_${index}`].add(item.arrowTextMesh);
+  //         group.add(odAllGroup[`allGroup_${0}_${index}`]);
+  //       })
+  //     }
+  //   }
+  // }, 1000)
 
   const url = 'ws://dms.10.86.14.200.nip.io/api/od-streaming/frames'
   ws = new WebSocket(url);

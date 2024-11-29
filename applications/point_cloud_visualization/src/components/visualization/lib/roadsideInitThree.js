@@ -267,7 +267,7 @@ export const updateGeometry = (arrayBuffer, type) => {
   loader.load(
     './src/components/visualization/lib/zjjy.pcd',
     function ( points ) {
-      points.material.color.set(0xff0000);
+      points.material.color.set(0x00ff00);
       scene.add(points)
     },
     function ( xhr ) {
