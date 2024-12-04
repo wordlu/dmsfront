@@ -43,7 +43,7 @@
         @reFilter="reFilter"
         @setShowFilterContent="setShowFilterContent" />
       <tagsVue :icons="searchIcons" @clear-tag="clearTag"/>
-      <importTagging  ref="dialogRef" :taggingshow="dialogVisible"></importTagging>
+      <!-- <importTagging  ref="dialogRef" :taggingshow="dialogVisible"></importTagging> -->
       <!-- <importTool  ref="dialogRef" :taggingshow="dialogVisible"></importTool> -->
     </div>
 
