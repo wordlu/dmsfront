@@ -1,8 +1,8 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import layout from '@/layout/index.vue'
 import scenelist from '@/views/scene/list.vue'
-// import sceneLibInfo from '@/views/scene/Info.vue'
-import sceneLibInfo from '@/views/scene/sceneInfo.vue'
+import sceneLibInfo from '@/views/scene/Info.vue'
+// import sceneLibInfo from '@/views/scene/sceneInfo.vue'
 import visualization from '@/views/scene/visualization.vue'
 const routerHistory = createWebHistory()
 

@@ -14,13 +14,13 @@
         <!-- <span v-if="item.meta.title !== '首页' ||item.redirect==='noRedirect'||index==levelList.length-1" class="no-redirect"> -->
 
         <!-- @wodelu: TODO -->
-        <!-- <span class="no-redirect">
-          {{ generateTitle(item.meta.title) }}
-        </span> -->
-        <span v-if="item.redirect === 'noRedirect' || index === levelList.length-1" class="no-redirect">
+        <span class="no-redirect">
           {{ generateTitle(item.meta.title) }}
         </span>
-        <a v-else @click.prevent="handleLink(item)">{{ generateTitle(item.meta.title) }}</a>
+        <!-- <span v-if="item.redirect === 'noRedirect' || index === levelList.length-1" class="no-redirect">
+          {{ generateTitle(item.meta.title) }}
+        </span>
+        <a v-else @click.prevent="handleLink(item)">{{ generateTitle(item.meta.title) }}</a> -->
       </el-breadcrumb-item>
     </transition-group>
   </el-breadcrumb>
