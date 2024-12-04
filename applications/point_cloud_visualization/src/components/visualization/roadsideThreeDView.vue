@@ -9,7 +9,7 @@ import { onMounted , ref , computed , watch , onBeforeUnmount, defineProps } fro
 import * as THREE from 'three';
 import {camera, scene, renderer, setCamera, setControls, setPointCloud } from './lib/roadsideInitThree';
 import elementResizeDetectorMaker from 'element-resize-detector';
-import { allWsSend } from '../socket/roadsideSocket';
+// import { allWsSend } from '../socket/roadsideSocket';
 import { dataSetStore } from '@/pinia/dataSet.js';
 const dataSet = dataSetStore();
 
@@ -109,7 +109,7 @@ onMounted(()=>{
 })
 
 onBeforeUnmount(()=>{
-  allWsSend.close();
+  // allWsSend.close();
 })
 
 </script>
