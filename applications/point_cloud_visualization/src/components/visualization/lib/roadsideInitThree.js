@@ -262,8 +262,10 @@ const loader = new PCDLoader();
 export const updateGeometry = (arrayBuffer, type) => {
   let name = 'position'
   let itemSize = 3
+  const url = `http://dms${parent.window.server.domain}/pointcloud/zjjy.pcd`
+  console.log("zjjy.pcd:"+url)
   loader.load(
-    './src/components/visualization/lib/zjjy.pcd',
+    url,
     function ( points ) {
       points.material.color.set(0x00ff00);
       scene.add(points)

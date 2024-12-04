@@ -49,7 +49,9 @@ export const loadCSVData = async()=>{
 }
 export const loadODSData = ()=>{
   dataSet = dataSetStore();
-  const url = 'ws://dms.10.86.14.200.nip.io/api/od-streaming/frames'
+  // const url = 'ws://dms.10.86.14.200.nip.io/api/od-streaming/frames'
+  // await Post(`http://dms${parent.window.server.domain}/api/func_pods_hub/`,{
+  const url = `ws://dms${parent.window.server.domain}/api/od-streaming/frames`
   ws = new WebSocket(url);
   ws.onopen = function() {
     console.log("3:连接websocket")
