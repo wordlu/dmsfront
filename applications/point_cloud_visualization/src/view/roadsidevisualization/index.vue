@@ -17,7 +17,7 @@ import { onMounted } from 'vue';
 
 onMounted(async () => {
   loadCSVData()
-  loadODSData()
+  // loadODSData()
 })
 
 </script>
