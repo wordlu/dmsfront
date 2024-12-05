@@ -262,7 +262,10 @@ const loader = new PCDLoader();
 export const updateGeometry = (arrayBuffer, type) => {
   let name = 'position'
   let itemSize = 3
-  const url = `http://dms${parent.window.server.domain}/pointcloud/zjjy.pcd`
+  const ip = location.origin.split('dms.')[1]
+
+  // const url = `http://dms${parent.window.server.domain}/pointcloud/zjjy.pcd`
+  const url = `http://dms.${ip}/pointcloud/zjjy.pcd`
   console.log("zjjy.pcd:"+url)
   loader.load(
     url,
