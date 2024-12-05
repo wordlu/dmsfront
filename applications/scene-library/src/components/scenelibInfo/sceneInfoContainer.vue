@@ -30,7 +30,7 @@ const props = defineProps({
 })
 
 // const iframeUrl = `http://localhost:5173/bevfront/thumbnailsvisualization?dataset=${query.dataset}&app_name=${query.app_name}&client_name=${props.client_name}&reqip=${props.reqip}&sceneid=${route.params.id}`
-const iframeUrl = `${props.reqip}/bevfront/thumbnailsvisualization?dataset=${query.dataset}&app_name=${query.app_name}&client_name=${props.client_name}&reqip=${props.reqip}&sceneid=${route.params.id}`
+const iframeUrl = `${props.reqip}/pointcloud/thumbnailsvisualization?dataset=${query.dataset}&app_name=${query.app_name}&client_name=${props.client_name}&reqip=${props.reqip}&sceneid=${route.params.id}`
 
 const getTitle = (item) => {
   return item.title ? item.title : item.type

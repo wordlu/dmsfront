@@ -10,6 +10,7 @@ let geometry = new THREE.BufferGeometry()//创建图形对象
 let geometry_draco; // draco 图形对象
 let vertices = new Float32Array()//创建图形的顶点对象
 let attribue = new THREE.BufferAttribute(vertices, 3)//创建属性对象
+let renderObject = {}
 
 //创建一个三维场景
 const scene = new THREE.Scene()
@@ -234,7 +235,7 @@ export const DrawPoint = (arr) => {
 }
 
 // Draco 解压pcd数据创建数据
-export const DracoPoint = async (arr) =>{
+export const DracoPoint = async (arr, type) =>{
   const decoderModule = await DracoDecoderModule();
 
   const buffer = new decoderModule.DecoderBuffer();
@@ -287,20 +288,45 @@ export const DracoPoint = async (arr) =>{
     }
   }
 
-  createGeometry(geometry_draco)
+  createGeometry(geometry_draco, type)
 
   decoderModule.destroy(outputGeometry);
   decoderModule.destroy(decoder);
   decoderModule.destroy(buffer);
 }
 
-function createGeometry(geometryData) {
+function getRandomHexColor() {
+  const randomColor = Math.floor(Math.random() * 16777215).toString(16); // 16777215 是 #ffffff 的十进制表示
+  return `#${randomColor.padStart(6, '0')}`; // 确保颜色代码为6位
+}
+
+function renderObjectInitpoint(obj) {
+  const points = new THREE.Points(obj.geometry, obj.material); // 创建 Points 对象
+  scene.add(points); // 确保添加到 Three.js 场景中
+}
+
+function createGeometry(geometryData, type) {
   let attribute = geometryData
   let name = attribute.name
   let array = attribute.array
   let itemSize = attribute.itemSize
-
-  geometry.setAttribute(name, new THREE.BufferAttribute(array, itemSize))
+  if (type) {
+    if (!renderObject[type]) {
+      const colorvalue = getRandomHexColor()
+      const size = '0.2'
+        renderObject[type] = {
+          geometry: new THREE.BufferGeometry(),
+          material: new THREE.PointsMaterial({
+            color: colorvalue,//模型颜色
+            size: size//模型大小
+          })//配置模型的材质对象        
+        }
+        renderObjectInitpoint(renderObject[type])
+    }
+    renderObject[type]['geometry'].setAttribute(name, new THREE.BufferAttribute(array, itemSize))
+  } else {
+    geometry.setAttribute(name, new THREE.BufferAttribute(array, itemSize))
+  }
 }
 
 function decodeAttribute(draco, decoder, dracoGeometry, attributeName, attributeType, attribute) {
