@@ -20,7 +20,7 @@
 
 <script setup lang="ts">
 import toolBarVue from "./components/toolBar.vue";
-import videoBarVue from "./components/videoBar.vue";
+// import videoBarVue from "./components/videoBar.vue";
 import threeDView from "../../components/visualization/realthreeDView.vue";
 import cameras from "../../components/camera/realcameras.vue";
 import { connectWebSocketArray } from "../../components/socket/realsocket";

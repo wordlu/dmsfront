@@ -41,9 +41,8 @@ let isData = false;
 
 // 创建 hub
 export const createHub = async ()=>{
-  // console.log("parent.window.server.domain", parent.window.server.domain)
-  const ip = ".172.24.21.15.nip.io";
-  await Post(`http://dms${ip}/api/func_pods_hub/`,{
+  await Post(`/func_pods_hub/`,{
+  // await Post(`http://dms${ip}/api/func_pods_hub/`,{
   // await Post(`http://dms.10.86.14.200.nip.io/api/func_pods_hub/`,{
     service_name: "func-visualization",
     client_name: getQueryString('client_name')
