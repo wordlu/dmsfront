@@ -22,8 +22,9 @@ export default {
   },
   created(){
     const urlParams = new URLSearchParams(window.location.search);
-    this.reqip= urlParams.get('reqip');
-    this.iframeUrl = `${this.reqip}/bevfront/visualization?dataset=${this.sceneInfo.dut_dataset}&app_name=kpi&client_name=${window.server.client_name}&kpi=${this.runid}`
+    this.reqip= urlParams.get('reqip') || '';
+    this.iframeUrl = `${this.reqip}/pointcloud/visualization?dataset=${this.sceneInfo.dut_dataset}&app_name=kpi&client_name=${window.server.client_name}&kpi=${this.runid}`
+    // this.iframeUrl = `${this.reqip}/bevfront/visualization?dataset=${this.sceneInfo.dut_dataset}&app_name=kpi&client_name=${window.server.client_name}&kpi=${this.runid}`
   }
 }
 </script>

@@ -22,7 +22,7 @@ export function func_kpi_executions(data) {
 
 //真值系统成果页
 export function func_kpi_executions_truthvalue(ip, data) {
-  let url = `${ip}/api/func_kpi_executions`
+  let url = ip ? `${ip}/api/func_kpi_executions` : `/api/func_kpi_executions`
   let matrix = Object.entries(data)
   matrix.forEach((item,index)=>{
     if(index == 0){
@@ -44,7 +44,7 @@ export function func_kpi_executions_truthvalue(ip, data) {
 export function func_kpi_detail_target_stat(data) {
   const urlParams = new URLSearchParams(window.location.search);
   const reqip= urlParams.get('reqip');
-  let url = `${reqip}/api/func_kpi_detail_target_stat`
+  let url = reqip ? `${reqip}/api/func_kpi_detail_target_stat` : `/api/func_kpi_detail_target_stat`
   let matrix = Object.entries(data)
   matrix.forEach((item,index)=>{
     if(index == 0){
@@ -66,7 +66,7 @@ export function func_kpi_detail_target_stat(data) {
 export function func_kpi_error_cases(data) {
   const urlParams = new URLSearchParams(window.location.search);
   const reqip= urlParams.get('reqip');
-  let url = `${reqip}/api/func_kpi_error_cases`
+  let url = reqip ? `${reqip}/api/func_kpi_error_cases` : `/api/func_kpi_error_cases`
   let matrix = Object.entries(data)
   matrix.forEach((item,index)=>{
     if(index == 0){
@@ -88,7 +88,7 @@ export function func_kpi_error_cases(data) {
 export function func_charts_adapter(data) {
   const urlParams = new URLSearchParams(window.location.search);
   const reqip= urlParams.get('reqip');
-  let url = `${reqip}/api/func_charts_adapter`
+  let url = reqip ? `${reqip}/api/func_charts_adapter` : `/api/func_charts_adapter`
   return request({
     url: url,
     method:'POST',
