@@ -1,3 +1,4 @@
+<!-- 路侧实时检视版本 -->
 <template>
   <div id="roadsidevisualization">
     <div class="view">
