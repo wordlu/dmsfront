@@ -16,6 +16,8 @@
     "element-resize-detector": "^1.2.4",
     "jquery": "^3.7.1",
     "js-cookie": "^3.0.5",
+    "jsonapi-datastore": "^0.4.0-beta",
+    "papaparse": "^5.4.1",
     "pinia": "^2.1.7",
     "splitpanes": "^3.1.5",
     "three": "^0.157.0",

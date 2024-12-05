@@ -1,3 +1,4 @@
+<!-- 带缩略图场景库版本 -->
 <template>
   <div id="visualization">
     <topBarVue  @currentSceneClick="currentSceneClick" />
