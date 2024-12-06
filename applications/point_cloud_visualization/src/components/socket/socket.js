@@ -267,14 +267,16 @@ export const allWsSend = (frame,play)=>{
             // activeCamInfo 当前帧的摄像头数据
             if(dataSet.activeCamInfo.hasOwnProperty(key)){
               // 摄像头数据生成 base64的url
-              let url = arrayBufferToBase64(result.slice(splitInfo[key][0],splitInfo[key][1]))
+              // let url = arrayBufferToBase64(result.slice(splitInfo[key][0],splitInfo[key][1]))
+              let url = result.slice(splitInfo[key][0],splitInfo[key][1])
               dataSet.activeCamInfo[key] = url
               if(dataSet.activeCam.cam == key){
                 dataSet.activeCam.value = url
               }
             }
             if(dataSet.lidarDevices && dataSet.lidarDevices.includes(key)){
-              DracoPoint(result, key)
+              const res = result.slice(splitInfo[key][0],splitInfo[key][1])
+              DracoPoint(res, key)
             }
           }
         });

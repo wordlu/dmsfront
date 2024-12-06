@@ -323,6 +323,7 @@ function createGeometry(geometryData, type) {
         }
         renderObjectInitpoint(renderObject[type])
     }
+    console.log(type)
     renderObject[type]['geometry'].setAttribute(name, new THREE.BufferAttribute(array, itemSize))
   } else {
     geometry.setAttribute(name, new THREE.BufferAttribute(array, itemSize))

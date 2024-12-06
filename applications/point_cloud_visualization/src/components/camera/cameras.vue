@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from 'vue';
+import { ref, watch } from 'vue';
 import { dataSetStore } from '../../pinia/dataSet';
 const dataSet = dataSetStore();
 const activeCamInfo = ref(dataSet.activeCamInfo);
@@ -8,12 +8,48 @@ const cutActiveCam = (value)=>{
   dataSet.activeCam.cam = value
   dataSet.activeCam.value = dataSet.activeCamInfo[value]
 }
+// 监听 activeCamInfo 的变化并更新 canvas
+watch(
+  () => dataSet.activeCamInfo,
+  (newVal) => {
+    for (const camKey in newVal) {
+      const buffer = newVal[camKey];
+      const myBlob = new Blob([buffer], { type: 'image' })
+
+      // 2. arrayBuffer 转 image
+      const canvas = document.getElementById(`canvas-${camKey}`);
+      const ctx = canvas?.getContext("2d")
+      const img = new Image()
+      img.src = URL.createObjectURL(myBlob)
+      img.onload = () => {
+        ctx?.drawImage(img, 0, 0, 300, 300)
+      }
+      // const canvas = document.getElementById(`canvas-${camKey}`);
+      // if (canvas) {
+      //   canvas.width = width;
+      //   canvas.height = height;
+      //   const ctx = canvas.getContext('2d');
+      //   const imageData = new ImageData(buffer, width, height);
+      //   ctx.putImageData(imageData, 0, 0);
+      // }
+    }
+  },
+  { deep: true }
+);
 </script>
 
 <template>
   <div id="cameras">
-    <div class="cameras-item" v-for="(key,value) in activeCamInfo" :key="value" @click="cutActiveCam(value)">
+    <!-- <div class="cameras-item" v-for="(key,value) in activeCamInfo" :key="value" @click="cutActiveCam(value)">
       <img :src="key" style="width: 100%;">
+    </div> -->
+    <div 
+      class="cameras-item" 
+      v-for="(camData, camKey) in activeCamInfo" 
+      :key="camKey" 
+      @click="cutActiveCam(camKey)">
+      
+      <canvas :id="`canvas-${camKey}`"></canvas>
     </div>
   </div>
 </template>
