@@ -236,16 +236,17 @@ export const DrawPoint = (arr) => {
 
 // Draco 解压pcd数据创建数据
 export const DracoPoint = async (arr, type) =>{
+  // 加载Draco解码器模块
   const decoderModule = await DracoDecoderModule();
-
+  // 初始化解码缓冲区:将输入的数组arr转换为Uint8Array，并初始化解码缓冲区
   const buffer = new decoderModule.DecoderBuffer();
-
   buffer.Init(new Uint8Array(arr), arr.byteLength);
-  
+  // 创建一个Draco解码器实例
   const decoder = new decoderModule.Decoder();
+  // 获取编码数据的几何类型（三角形网格或点云
   const geometryType = decoder.GetEncodedGeometryType(buffer);
 
-  // Decode the encoded geometry.
+  // 根据几何类型，创建相应的输出几何对象，并调用相应的解码函数。
   let outputGeometry;
   let status;
   if (geometryType == decoderModule.TRIANGULAR_MESH) {
@@ -256,6 +257,7 @@ export const DracoPoint = async (arr, type) =>{
     status = decoder.DecodeBufferToPointCloud(buffer, outputGeometry);
   }
 
+  // 遍历预定义的属性ID和类型，获取并解析几何属性
   const attributeIDs = {
     position: 'POSITION',
     intensity: 'GENERIC'
@@ -288,8 +290,9 @@ export const DracoPoint = async (arr, type) =>{
     }
   }
 
+  // 调用createGeometry函数，将解码后的几何数据转换为可用的几何对象
   createGeometry(geometry_draco, type)
-
+  // 释放解码器、几何对象和缓冲区的资源
   decoderModule.destroy(outputGeometry);
   decoderModule.destroy(decoder);
   decoderModule.destroy(buffer);
@@ -302,6 +305,7 @@ function getRandomHexColor() {
 
 function renderObjectInitpoint(obj) {
   const points = new THREE.Points(obj.geometry, obj.material); // 创建 Points 对象
+  points.frustumCulled = false;
   scene.add(points); // 确保添加到 Three.js 场景中
 }
 
@@ -313,15 +317,15 @@ function createGeometry(geometryData, type) {
   if (type) {
     if (!renderObject[type]) {
       const colorvalue = getRandomHexColor()
-      const size = '0.2'
-        renderObject[type] = {
-          geometry: new THREE.BufferGeometry(),
-          material: new THREE.PointsMaterial({
-            color: colorvalue,//模型颜色
-            size: size//模型大小
-          })//配置模型的材质对象        
-        }
-        renderObjectInitpoint(renderObject[type])
+      const sizevalue = '0.2'
+      renderObject[type] = {
+        geometry: new THREE.BufferGeometry(),
+        material: new THREE.PointsMaterial({
+          color: colorvalue,//模型颜色
+          size: sizevalue//模型大小
+        })//配置模型的材质对象        
+      }
+      renderObjectInitpoint(renderObject[type])
     }
     console.log(type)
     renderObject[type]['geometry'].setAttribute(name, new THREE.BufferAttribute(array, itemSize))

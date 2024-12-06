@@ -19,9 +19,13 @@ watch(
       // 2. arrayBuffer 转 image
       const canvas = document.getElementById(`canvas-${camKey}`);
       const ctx = canvas?.getContext("2d")
+      let objectURL = '';
       const img = new Image()
-      img.src = URL.createObjectURL(myBlob)
+      objectURL && URL.revokeObjectURL(objectURL);
+      objectURL = URL.createObjectURL(myBlob); 
+      img.src = objectURL
       img.onload = () => {
+        console.log('img loaded')
         ctx?.drawImage(img, 0, 0, 300, 300)
       }
       // const canvas = document.getElementById(`canvas-${camKey}`);

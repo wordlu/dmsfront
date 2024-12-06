@@ -263,6 +263,13 @@ export const allWsSend = (frame,play)=>{
         console.log("10:all websocket接收到ArrayBuffer格式数据")
         // 点云数据
         reader.readAs('ArrayBuffer',evt.data,function(result){
+          dataSet.lidarDevices.forEach((key,index)=>{
+            if (key === "frame_index") return;
+            const res = result.slice(splitInfo[key][0],splitInfo[key][1])
+            if (res) {
+              DracoPoint(res, key)
+            }
+          })
           for(let key in splitInfo){
             // activeCamInfo 当前帧的摄像头数据
             if(dataSet.activeCamInfo.hasOwnProperty(key)){
@@ -274,10 +281,10 @@ export const allWsSend = (frame,play)=>{
                 dataSet.activeCam.value = url
               }
             }
-            if(dataSet.lidarDevices && dataSet.lidarDevices.includes(key)){
-              const res = result.slice(splitInfo[key][0],splitInfo[key][1])
-              DracoPoint(res, key)
-            }
+            // if(dataSet.lidarDevices && dataSet.lidarDevices.includes(key)){
+            //   const res = result.slice(splitInfo[key][0],splitInfo[key][1])
+            //   DracoPoint(res, key)
+            // }
           }
         });
 
