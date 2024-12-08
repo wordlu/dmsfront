@@ -1,5 +1,8 @@
 module.exports = {
   title: 'LiangDao Data Management System',
+  // title: '路侧真值处理软件',
+  // title: '场景挖掘软件',
+  // title: '测评工具',
 
   /**
    * @type {boolean} true | false
