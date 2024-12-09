@@ -1,6 +1,6 @@
 <!-- 带缩略图场景库版本 -->
 <template>
-  <div id="visualization">
+  <div id="thumbnailsvisualization">
     <topBarVue  @currentSceneClick="currentSceneClick" />
     <div class="view">
       <toolBarVue/>
@@ -48,7 +48,7 @@ const y = ref(document.documentElement.clientHeight - 620)
 
 
 <style lang="scss">
-#visualization{
+#thumbnailsvisualization{
   width: 100%;
   height: 100%;
   .view{

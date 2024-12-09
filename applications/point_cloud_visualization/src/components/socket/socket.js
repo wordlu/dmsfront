@@ -41,10 +41,10 @@ let isData = false;
 
 // 创建 hub
 export const createHub = async ()=>{
-  // console.log("parent.window.server.domain", parent.window.server.domain)
-  const ip = ".172.24.21.15.nip.io";
-  await Post(`http://dms${ip}/api/func_pods_hub/`,{
-  // await Post(`http://dms.10.86.14.200.nip.io/api/func_pods_hub/`,{
+  const ip = location.origin.split('dms.')[1]
+  // const ip = '10.86.14.200.nip.io'
+  console.log("ip:"+ip)
+  await Post(`http://dms.${ip}/api/func_pods_hub/`,{
     service_name: "func-visualization",
     client_name: getQueryString('client_name')
   }).then(res=>{
@@ -93,8 +93,10 @@ export const initSocket = ()=>{
       console.log("5:websocket接收到消息"+evt.data)
       // 初始化数据
       dataSet.info = JSON.parse(evt.data);
+      //兼容原有逻辑
       dataSet.activePcdInfo.meta_key = Object.keys(dataSet.info.meta_json.pcd)[0];
       dataSet.activePcdInfo.meta_val = Object.values(dataSet.info.meta_json.pcd)[0];
+      dataSet.lidarDevices = Object.keys(dataSet.info.meta_json.pcd)
       // 启动pcd压缩通道
       pcdencode()
       // // 启动点云通道
@@ -245,7 +247,7 @@ export const allWsSend = (frame,play)=>{
     console.log("8:all websocket发送消息"+JSON.stringify(options))
 
     allWs.onmessage = async function(evt) {
-      console.log("9:all websocket接收消息"+evt.data)
+      console.log("9:all websocket接收消息")
       // console.log("env.data",evt.data)
       // 根据后端返回数据格式区分 数据类型
       if(typeof evt.data == 'string'){
@@ -261,19 +263,28 @@ export const allWsSend = (frame,play)=>{
         console.log("10:all websocket接收到ArrayBuffer格式数据")
         // 点云数据
         reader.readAs('ArrayBuffer',evt.data,function(result){
+          dataSet.lidarDevices.forEach((key,index)=>{
+            if (key === "frame_index") return;
+            const res = result.slice(splitInfo[key][0],splitInfo[key][1])
+            if (res) {
+              DracoPoint(res, key)
+            }
+          })
           for(let key in splitInfo){
             // activeCamInfo 当前帧的摄像头数据
             if(dataSet.activeCamInfo.hasOwnProperty(key)){
               // 摄像头数据生成 base64的url
-              let url = arrayBufferToBase64(result.slice(splitInfo[key][0],splitInfo[key][1]))
+              // let url = arrayBufferToBase64(result.slice(splitInfo[key][0],splitInfo[key][1]))
+              let url = result.slice(splitInfo[key][0],splitInfo[key][1])
               dataSet.activeCamInfo[key] = url
               if(dataSet.activeCam.cam == key){
                 dataSet.activeCam.value = url
               }
             }
-            if(dataSet.activePcdInfo.meta_key == key){
-              DracoPoint(result)
-            }
+            // if(dataSet.lidarDevices && dataSet.lidarDevices.includes(key)){
+            //   const res = result.slice(splitInfo[key][0],splitInfo[key][1])
+            //   DracoPoint(res, key)
+            // }
           }
         });
 

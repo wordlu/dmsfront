@@ -22,7 +22,7 @@ const props = defineProps({
   }
 })
 
-const iframeUrl = `/bevfront/visualization?dataset=${query.dataset}&app_name=${query.app_name}&endtime=${query.endtime}&starttime=${query.starttime}&client_name=${window.server.client_name}`
+const iframeUrl = `/pointcloud/visualization?dataset=${query.dataset}&app_name=${query.app_name}&endtime=${query.endtime}&starttime=${query.starttime}&client_name=${window.server.client_name}`
 
 const getTitle = (item) => {
   return item.title ? item.title : item.type

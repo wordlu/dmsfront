@@ -20,7 +20,13 @@ export const dataSetStore = defineStore('dataSet', {
       },
       odInfo:[],
       kpiInfo:[],
-      loading:true
+      loading:true,
+      /**logger */
+      lidarDevices:[],
+      cameraDevices:[],
+      currentCamera:null,
+      pageLoading: false,
+      pointSizeInit: 0
     }
   },
   getters: { 

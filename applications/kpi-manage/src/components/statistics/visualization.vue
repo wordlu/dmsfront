@@ -16,7 +16,8 @@ export default {
   },
   data(){
     return{
-      iframeUrl:'/bevfront/visualization'
+      // iframeUrl:'/bevfront/visualization'
+      iframeUrl:'/pointcloud/visualization'
     }
   },
   created(){

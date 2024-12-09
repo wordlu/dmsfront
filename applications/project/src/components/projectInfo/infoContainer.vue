@@ -37,7 +37,7 @@
       </div>
     </div>
 
-    <div v-if="projectInfo.name === 'KPI' || projectInfo.name === '测迅自动化真值处理'">
+    <div v-if="projectInfo.name === '测评工具' || projectInfo.name === '路侧真值处理软件'">
       <!-- <div class="md-content" v-html="descriptionMData"></div> -->
       <div class="md-content" v-html="descriptionMData"></div> 
     </div>
@@ -364,9 +364,9 @@ export default {
       } else if (item.label == "算法") {
         this.$router.push(`/project/scriptList/${this.$route.params.id}`)
       } else if (item.label == "连接器") {
-        this.$router.push(`/project/connectorList/${this.$route.params.id}`)
-      // } else if (item.label == "算法感知评测") {
-      //   this.$router.push(`/project/scriptPEList/${this.$route.params.id}`)
+        window.history.pushState(null,'',`/project/connectorList/${this.$route.params.id}`)
+        location.reload()
+        // this.$router.push(`/project/connectorList/${this.$route.params.id}`)
       }
     },
     async getAllChart() {
@@ -392,11 +392,11 @@ export default {
         jsCookie.set('customflow', res.attributes.customflow)
         jsCookie.set('projectName', res.attributes.name);
         jsCookie.set('projectId', this.$route.params.id);
-        if (this.projectInfo.name === 'KPI') {
+        if (this.projectInfo.name === '测评工具') {
           getMdData({ path: 'icon/default/kpi.md'}).then(data => {
             this.descriptionMData = this.mdToHtml(data)
           })
-        } else if (this.projectInfo.name === '测迅自动化真值处理') {
+        } else if (this.projectInfo.name === '路侧真值处理软件') {
           getMdData({ path: 'icon/default/alt.md'}).then(data => {
             this.descriptionMData = this.mdToHtml(data)
           })
