@@ -65,16 +65,16 @@
       <div class="btns">
         <el-popover :visible="envvisible" placement="top" :width="224">
           <div class="btns-popover">
-            <div class="popover-export-btn" @click="env_click('esmini-app_mac_catalina')">
+            <!-- <div class="popover-export-btn" @click="env_click('esmini-app_mac_catalina')">
               <div>mac</div>
               <svg-icon v-if="isExportOpenxIng" icon-class="loading_1" class="loading_1" style="width: 18px; height: 18px;margin-right:4px"/>
               <el-icon v-else style="width: 24px; height: 24px;" ><Download /></el-icon>
-            </div>
-            <div class="popover-export-btn" @click="env_click('esmini-app_ubuntu')">
+            </div> -->
+            <!-- <div class="popover-export-btn" @click="env_click('esmini-app_ubuntu')">
               <div>ubuntu</div>
               <svg-icon v-if="isExportOpenxIng" icon-class="loading_1" class="loading_1" style="width: 18px; height: 18px;margin-right:4px"/>
               <el-icon v-else style="width: 24px; height: 24px;" ><Download /></el-icon>
-            </div>
+            </div> -->
             <div class="popover-export-btn" @click="env_click('esmini-app_win')">
               <div>windows</div>
               <svg-icon v-if="isExportOpenxIng" icon-class="loading_1" class="loading_1" style="width: 18px; height: 18px;margin-right:4px"/>
@@ -90,11 +90,11 @@
 
         <el-popover :visible="visible" placement="top" :width="224">
           <div class="btns-popover">
-            <div class="popover-export-btn" @click="ExportScene_click">
+            <!-- <div class="popover-export-btn" @click="ExportScene_click">
               <div>{{$t(`sceneLib['场景数据']`)}}</div>
               <svg-icon v-if="exportStatus=='running'" icon-class="loading_1" class="loading_1" style="width: 18px; height: 18px;margin-right:4px"/>
               <el-icon v-else style="width: 24px; height: 24px;"><Download /></el-icon>
-            </div>
+            </div> -->
             <div class="popover-export-btn" @click="Openx_click">
               <div>Openx</div>
               <svg-icon v-if="isExportOpenxIng" icon-class="loading_1" class="loading_1" style="width: 18px; height: 18px;margin-right:4px"/>
