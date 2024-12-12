@@ -33,7 +33,7 @@ watch(()=>dataSet.activeCamInfo,(newVal)=>{
 </script>
 
 <template>
-  <div id="realCameras" v-loading="loading" element-loading-background="rgba(122, 122, 122, 0.8)">
+  <div id="realCameras">
     <div class="cameras-item" v-for="(key,value) in activeCamInfo" :key="value">
       <img :src="key" alt="暂无图片" :onerror="imgOnError" style="width: 100%;" v-show="showPic">
     </div>

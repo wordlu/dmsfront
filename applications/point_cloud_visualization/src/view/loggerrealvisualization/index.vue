@@ -8,11 +8,11 @@
   >
     <div class="view">
       <div class="main">
-        <div class="container">
+        <div class="container" v-show="!routeQuery.showCameras">
           <threeDView  v-if="viewportData" />
         </div>
-        <cameras :timeoutLoading="timeoutLoading" />
-        <toolBarVue />
+        <cameras v-show="routeQuery.showCameras" :timeoutLoading="timeoutLoading" />
+        <toolBarVue v-show="!routeQuery.showCameras" />
       </div>
     </div>
   </div>
