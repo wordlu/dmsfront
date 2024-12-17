@@ -24,12 +24,27 @@ const createLabelSprite = (text, position, rotation = new THREE.Vector3(0, 0, 0)
   const context = canvas.getContext('2d');
 
   // 设置 canvas 尺寸和样式
-  canvas.width = 400;  // 调整宽度以适应文字内容
-  canvas.height = 80;  // 高度较小即可
-  context.font = '80px Arial';  // 设置字体样式
+  const fontSize = 40;  // 动态调整文字大小
+  context.font = `${fontSize}px Arial`;
+  // context.font = '80px Arial';  // 设置字体样式
   context.fillStyle = 'white';   // 文字颜色
   context.textAlign = 'center';  // 水平居中对齐
   context.textBaseline = 'middle';  // 垂直居中对齐
+  context.clearRect(0, 0, canvas.width, canvas.height);  // 清空画布
+
+  // 测量文字宽度
+  const textWidth = context.measureText(text).width;
+  const padding = 20;  // 增加一定的边距避免文字被裁剪
+
+  // 动态设置 canvas 尺寸
+  canvas.width = textWidth + padding;
+  canvas.height = fontSize + padding;
+
+  // 重新设置字体样式，确保文字绘制不会失效
+  context.font = `${fontSize}px Arial`;
+  context.fillStyle = 'white';
+  context.textAlign = 'center';
+  context.textBaseline = 'middle';
   context.clearRect(0, 0, canvas.width, canvas.height);  // 清空画布
 
   // 在 canvas 上绘制文字
@@ -43,8 +58,8 @@ const createLabelSprite = (text, position, rotation = new THREE.Vector3(0, 0, 0)
   const material = new THREE.SpriteMaterial({ map: texture, transparent: true });
   const sprite = new THREE.Sprite(material);
 
-  // 调整精灵大小
-  sprite.scale.set(2, 0.5, 1);  // 根据需要调整比例
+  const scaleFactor = 0.01;  // 调整比例因子来控制精灵大小
+  sprite.scale.set(canvas.width * scaleFactor, canvas.height * scaleFactor, 1);
 
   // 设置精灵的位置和旋转
   sprite.position.copy(position);
