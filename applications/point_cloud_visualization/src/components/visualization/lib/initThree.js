@@ -11,6 +11,31 @@ let geometry_draco; // draco 图形对象
 let vertices = new Float32Array()//创建图形的顶点对象
 let attribue = new THREE.BufferAttribute(vertices, 3)//创建属性对象
 let renderObject = {}
+const raycaster = new THREE.Raycaster();
+const mouse = new THREE.Vector2();
+let boxes = []; // 存储所有交互对象
+// 鼠标点击事件监听
+// window.addEventListener('click', (event) => {
+//   // 将鼠标坐标转换为归一化设备坐标 (NDC)
+//   mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
+//   mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
+
+//   // 使用 Raycaster 检测交互
+//   raycaster.setFromCamera(mouse, camera);
+
+//   // 检测与哪些对象相交
+//   const intersects = raycaster.intersectObjects(boxes);
+
+//   if (intersects.length > 0) {
+//     // 获取最近的相交对象并改变颜色
+//     const intersectedBox = intersects[0].object;
+//     boxes.forEach((box) => box.material.color.set(0xF47A20)); 
+//     intersectedBox.material.color.set(0xff0000); // 设置为红色
+
+//     console.log('Clicked on:', intersectedBox);
+//   }
+// });
+
 
 //创建一个三维场景
 const scene = new THREE.Scene()
@@ -164,6 +189,7 @@ export const renderDUTBox = (data,dutAllGroup) => {
 
 //设置od box框对象方法
 export const renderODBox = (data,odAllGroup,frame) => {
+  boxes = []
   if(!odAllGroup.list[frame]){
     let group = new Array()
     data.forEach((item,index)=>{
@@ -206,6 +232,8 @@ export const renderODBox = (data,odAllGroup,frame) => {
       line.rotation.set(0, 0, item.yaw, "XZY");
       // 把网格模型添加到场景中
       // scene.add(mesh,line);
+      
+      boxes.push(mesh)
       group.push({mesh:mesh,line:line})
     })
     // odAllGroup.list.push(group)
