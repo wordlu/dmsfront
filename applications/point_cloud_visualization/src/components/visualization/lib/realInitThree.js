@@ -17,6 +17,43 @@ const scene = new THREE.Scene()
 //创建辅助坐标轴
 const axesHelper = new THREE.AxesHelper(5)
 scene.add(axesHelper)
+// 根据顶点数组绘制多个矩形
+export const drawRectangles = (rectangles) => {
+  const colors = ['#898a85', '#f6c18b', '#b8c9e5']
+  rectangles.forEach((rect, index) => {
+    // 确保传入的矩形有 8 个坐标点
+    if (rect.length !== 8) {
+      console.error('矩形顶点数组格式错误:', rect);
+      return;
+    }
+
+    // 提取四个顶点
+    const points = [
+      new THREE.Vector2(rect[0], rect[1]),
+      new THREE.Vector2(rect[2], rect[3]),
+      new THREE.Vector2(rect[4], rect[5]),
+      new THREE.Vector2(rect[6], rect[7]),
+    ];
+
+    // 创建 Shape
+    const shape = new THREE.Shape();
+    shape.moveTo(points[0].x, points[0].y);
+    points.forEach((point) => shape.lineTo(point.x, point.y));
+    shape.lineTo(points[0].x, points[0].y); // 闭合矩形
+
+    // 创建 ShapeGeometry
+    const geometry = new THREE.ShapeGeometry(shape);
+
+    // 自动分配颜色（循环选择）
+    const color = colors[index];
+    const material = new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide });
+
+    // 创建 Mesh
+    const mesh = new THREE.Mesh(geometry, material);
+    scene.add(mesh);
+  });
+}
+
 //添加坐标轴文字
 const createLabelSprite = (text, position, rotation = new THREE.Vector3(0, 0, 0), group) => {
   // 创建 canvas 并获取其上下文
@@ -26,7 +63,6 @@ const createLabelSprite = (text, position, rotation = new THREE.Vector3(0, 0, 0)
   // 设置 canvas 尺寸和样式
   const fontSize = 40;  // 动态调整文字大小
   context.font = `${fontSize}px Arial`;
-  // context.font = '80px Arial';  // 设置字体样式
   context.fillStyle = 'white';   // 文字颜色
   context.textAlign = 'center';  // 水平居中对齐
   context.textBaseline = 'middle';  // 垂直居中对齐
@@ -85,7 +121,7 @@ const animate = () => {
 animate()
 
 //创建一个WebGL渲染器
-const renderer = new THREE.WebGLRenderer()
+const renderer = new THREE.WebGLRenderer({ antialias: true })
 
 export { scene , renderer , controls , camera}
 
@@ -169,20 +205,6 @@ export const renderODBox = (data,odAllGroup,frame) => {
     mesh.quaternion.copy(quaternion);
     line.quaternion.copy(quaternion);
 
-     // 创建 3D 文字
-    //  const textGeometry = new TextGeometry(item.type || 'Label', {
-    //   font: loadedFont,
-    //   size: 0.5,
-    //   height: 0.01,
-    //   curveSegments: 12,
-    //   bevelEnabled: false,
-    // });
-    // const textMaterial = new THREE.MeshBasicMaterial({ color: 0xffffff });
-    // const textMesh = new THREE.Mesh(textGeometry, textMaterial);
-
-    // textMesh.position.set(item.position_x, item.position_y + item.dimensions_y / 2 + 0.1, item.position_z);
-    // textMesh.quaternion.copy(quaternion); // 让文字跟随旋转
-
     const textSprite = createLabelSprite(
       item.type || 'box',
       new THREE.Vector3(item.position_x, item.position_y + item.dimensions_y / 2 + 0.2, item.position_z),
@@ -198,21 +220,6 @@ export const renderODBox = (data,odAllGroup,frame) => {
     const arrowLength = 3;
     const direction = new THREE.Vector3(Math.cos(euler.y), 0, Math.sin(euler.y));
     const arrowHelper = new THREE.ArrowHelper(direction, mesh.position, arrowLength, 0xffffff);
-    // scene.add(arrowHelper);
-
-     // 创建航向角文字标签
-    //  const textGeometry1 = new TextGeometry(`Heading: ${headingAngle.toFixed(2)}°`, {
-    //   font: loadedFont,
-    //   size: 0.5,
-    //   height: 0.01,
-    //   curveSegments: 12,
-    //   bevelEnabled: false,
-    // });
-    // const textMaterial1 = new THREE.MeshBasicMaterial({ color: 0xffffff });
-    // const arrowTextMesh = new THREE.Mesh(textGeometry1, textMaterial1);
-
-    // arrowTextMesh.position.set(item.position_x, item.position_y + item.dimensions_y / 2 + 0.8, item.position_z);
-    // arrowTextMesh.quaternion.copy(mesh.quaternion);
 
     // 把网格模型添加到场景中
     group.push({mesh: mesh,line: line,textSprite: textSprite, arrowHelper:arrowHelper })

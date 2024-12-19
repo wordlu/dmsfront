@@ -16,7 +16,42 @@ const scene = new THREE.Scene()
 //创建辅助坐标轴，X 轴为红色，Y 轴为绿色，Z 轴为蓝色。
 const axesHelper = new THREE.AxesHelper(5)
 scene.add(axesHelper)
+// 根据顶点数组绘制多个矩形
+export const drawRectangles = (rectangles) => {
+  const colors = ['#898a85', '#f6c18b', '#b8c9e5']
+  rectangles.forEach((rect, index) => {
+    // 确保传入的矩形有 8 个坐标点
+    if (rect.length !== 8) {
+      console.error('矩形顶点数组格式错误:', rect);
+      return;
+    }
 
+    // 提取四个顶点
+    const points = [
+      new THREE.Vector2(rect[0], rect[1]),
+      new THREE.Vector2(rect[2], rect[3]),
+      new THREE.Vector2(rect[4], rect[5]),
+      new THREE.Vector2(rect[6], rect[7]),
+    ];
+
+    // 创建 Shape
+    const shape = new THREE.Shape();
+    shape.moveTo(points[0].x, points[0].y);
+    points.forEach((point) => shape.lineTo(point.x, point.y));
+    shape.lineTo(points[0].x, points[0].y); // 闭合矩形
+
+    // 创建 ShapeGeometry
+    const geometry = new THREE.ShapeGeometry(shape);
+
+    // 自动分配颜色（循环选择）
+    const color = colors[index];
+    const material = new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide });
+
+    // 创建 Mesh
+    const mesh = new THREE.Mesh(geometry, material);
+    scene.add(mesh);
+  });
+}
 //添加坐标轴文字
 const createLabelSprite = (text, position, rotation = new THREE.Vector3(0, 0, 0), group) => {
   // 创建 canvas 并获取其上下文
@@ -97,7 +132,7 @@ const animate = () => {
 animate()
 
 // //创建一个WebGL渲染器
-const renderer = new THREE.WebGLRenderer()
+const renderer = new THREE.WebGLRenderer({ antialias: true })
 
 export { scene , renderer , controls , camera}
 

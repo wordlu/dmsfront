@@ -19,22 +19,33 @@ import videoBarVue from "./components/videoBar.vue";
 import toolBarVue from "./components/toolBar.vue";
 import threeDView from "../../components/visualization/replayThreeDView.vue";
 import cameras from "../../components/camera/replaycameras.vue";
-import { createHub } from '../../components/socket/replaysocket';
+import { createHub, drawRectanglesAction } from '../../components/socket/replaysocket';
 import { ref , watch, onMounted } from 'vue';
 import { dataSetStore } from '../../pinia/dataSet';
 import { findAll } from '@/api/jsonApi'
 import gostore from '@/services/governance-store'
+import { useRoute } from "vue-router";
 
 const dataSet = dataSetStore();
 const viewportData = ref<any>(null);
+const route = useRoute();
+
+const getParking = async () => {
+  findAll(`logger/models/datasets/${route.query.datasetid}/parking`).then(res => {
+    const data = res.data
+    drawRectanglesAction(data)
+  })
+}
 
 onMounted(async () => {
   const usingViewport = await findAll('logger/models/viewports', {include: 'devices', 'filter[using]': true})
   gostore.reset()
   gostore.sync(usingViewport.data)
   viewportData.value = gostore.findAll('viewports')[0]
+  getParking()
   createHub(viewportData.value);
 })
+
 </script>
 
 <style lang="scss">

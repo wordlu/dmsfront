@@ -38,7 +38,12 @@ const pageLoading = ref(dataSet.pageLoading);
 const timer = ref(null); 
 const viewportData = ref<any>(null);
 const timeoutLoading = ref(false);
-
+const getParking = async () => {
+  findAll(`logger/models/datasets/${route.query.datasetid}/parking`).then(res => {
+    const data = res.data
+    drawRectanglesAction(data)
+  })
+}
 function print(val) {
   document.getElementById("activeCamImg").style.width =
     document.getElementById("draggable-container").offsetWidth + "px";
@@ -81,6 +86,7 @@ onMounted(async () => {
   gostore.reset()
   gostore.sync(usingViewport.data)
   viewportData.value = gostore.findAll('viewports')[0]
+  getParking()
   connectWebSocketArray(routeQuery.value.portarray, routeQuery.value.allports, viewportData.value);
   if (dataSet.pageLoading && !timer.value) {
     startTimeout();

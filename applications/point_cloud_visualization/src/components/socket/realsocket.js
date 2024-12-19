@@ -5,7 +5,7 @@ import { Post } from "../../api/api";
 import jsCookie from "js-cookie";
 import { ref , onMounted } from 'vue';
 import { dataSetStore } from '../../pinia/dataSet.js';
-import { DracoPoint, renderODBox, scene, clearGeometry } from '../visualization/lib/realInitThree';
+import { DracoPoint, renderODBox, scene, clearGeometry, drawRectangles } from '../visualization/lib/realInitThree';
 import * as THREE from 'three'
 
 function getQueryString(name) {
@@ -62,6 +62,9 @@ let viewportData = null;
 let ipvalue = `ws://loggertrash`
 let reconnectInterval = null;  
 
+export const drawRectanglesAction = (data) => {
+  drawRectangles(data)
+}
 
 export const connectWebSocketArray = (portarray, allports, data) => {
   viewportData = data;

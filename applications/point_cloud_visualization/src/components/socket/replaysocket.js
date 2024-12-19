@@ -5,7 +5,7 @@ import { Post } from "../../api/api";
 import jsCookie from "js-cookie";
 import { ref , onMounted } from 'vue';
 import { dataSetStore } from '../../pinia/dataSet.js';
-import { DracoPoint, scene, clearGeometry, updateGeometry, renderODBox  } from '../visualization/lib/replayInitThree';
+import { DracoPoint, scene, clearGeometry, updateGeometry, renderODBox, drawRectangles  } from '../visualization/lib/replayInitThree';
 import * as THREE from 'three'
 
 function getQueryString(name) {
@@ -43,6 +43,10 @@ let refAllGroup = { //当前帧目标物组合
 
 let isData = false;
 let viewportData = null;
+
+export const drawRectanglesAction = (data) => {
+  drawRectangles(data)
+}
 
 // 初始化socket,原initSocket
 export const createHub = (data)=>{
