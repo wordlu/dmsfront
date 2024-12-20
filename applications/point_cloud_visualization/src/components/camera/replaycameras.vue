@@ -22,7 +22,7 @@ watch(()=>dataSet.activeCamInfo,(newVal)=>{
 </script>
 
 <template>
-  <div id="cameras">
+  <div id="replaycameras">
     <div class="cameras-item" v-for="(key,value) in activeCamInfo" :key="value">
       <img v-show="showPic && value === dataSet.currentCamera" :src="key" alt="暂无图片" :onerror="imgOnError" style="width: 100%;">
     </div>
@@ -31,7 +31,7 @@ watch(()=>dataSet.activeCamInfo,(newVal)=>{
 </template>
 
 <style lang="scss">
-#cameras{
+#replaycameras{
   width: 300px;
   min-height: 150px;
   // background: #191919;
