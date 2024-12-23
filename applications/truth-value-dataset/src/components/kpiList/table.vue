@@ -119,13 +119,16 @@
           </div>
         </template>
       </el-table-column>
-      <el-table-column
-        prop="description"
-        show-overflow-tooltip
-        align="left"
-        label="描述">
+      <el-table-column prop="description" show-overflow-tooltip align="center" label="描述">
         <template slot-scope="scope">
-        {{scope.row.description}}
+          <span v-show="scope.$index !== editIndex" @click="handleEdit(scope.row, scope.$index)">{{ scope.row.description }}</span>
+          <el-input
+            :ref="`input-${scope.$index}`"
+            v-show="scope.$index === editIndex"
+            v-model="scope.row.description"
+            @blur="handleSave(scope.row)"
+            @keyup.enter.native="handleSave(scope.row)"
+          ></el-input>
         </template>
       </el-table-column>
       <el-table-column
@@ -259,7 +262,7 @@ import jsCookie from 'js-cookie'
 import tagsVue from '@/components/tags/tags.vue'
 import filterTagsVue from '@/components/tags/filterTagsVue.vue'
 import { func_gts_task_list, fetchFlowExecute, func_gts_ingress, updateFlowExecute } from '@/api/stepList'
-import { findAll } from '@/api/jsonApi'
+import { findAll, updateItem } from '@/api/jsonApi'
 import createKpiVue from "@/components/kpiList/createKpi.vue";
 
 export default {
@@ -385,6 +388,7 @@ export default {
         "on_working_time": "09:00",
         "off_working_time": "18:00"
       },
+      editIndex: -1,
       accuracyData: {},
       hasPermissions:false //拥有权限  允许获取list
     }
@@ -423,6 +427,40 @@ export default {
     this.getdatasetcat()
   },
   methods: {
+    handleEdit(row, index) {
+      this.editIndex = index
+      // 延迟聚焦，确保 DOM 已经更新
+      this.$nextTick(() => {
+        const inputRef = this.$refs[`input-${index}`];
+        if (inputRef) {
+          inputRef?.focus();
+        }
+      });
+    },
+    handleSave(row) {
+      this.editIndex = -1
+      const desc = row.description || '--'
+      const params = {
+        data: {
+          type: 'executions',
+          id: row.id,
+          attributes: {
+            "description": desc,
+          }
+        }
+      }
+      updateItem(`${this.filterTagsVueIP}/api/ca_dms/models/executions`, params).then((res) => {
+        console.log(res)
+        this.getTaskList()
+      }).catch(err => {
+        console.error(err)
+        this.$message({
+          message: `修改描述失败`,
+          type: 'error'
+        });
+        this.getTaskList()
+      })
+    },
     getdatasetcat() {
       const cat = this.$route.params.id
       if (cat === 'OBU' || cat === 'RSU') {
@@ -601,6 +639,7 @@ export default {
         this.tableData = res.data.map(it => {
           const item = it.attributes
           item.id = it.id
+          item.description = item.description ? item.description : '--'
           return item
         })
       })
