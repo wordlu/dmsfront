@@ -154,6 +154,18 @@ export const setCameraPosition = (view) => {
   }
 }
 
+export const setPointSize = (size) => {
+  // 遍历所有点云对象，调整它们的材质大小
+  for (let key in renderObject) {
+    if (renderObject[key].material) {
+      renderObject[key].material.size = size; // 修改点大小
+      renderObject[key].material.needsUpdate = true; // 确保材质更新
+    }
+  }
+  // 重新渲染场景
+  renderer.render(scene, camera);
+}
+
 export const setControls = (camera) => {
   controls = new OrbitControls(camera, renderer.domElement)
   // setControlsEnable(false)
