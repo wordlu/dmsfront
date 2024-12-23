@@ -93,34 +93,6 @@ const createLabelSprite = (text, position, rotation = new THREE.Vector3(0, 0, 0)
 createLabelSprite('X', new THREE.Vector3(5, 0, 0));  // X轴标识
 createLabelSprite('Y', new THREE.Vector3(0, 5, 0));  // Y轴标识
 createLabelSprite('Z', new THREE.Vector3(0, 0, 5));  // Z轴标识
-// //添加坐标轴文字
-// const loader = new FontLoader();
-// const createLabel = (text, position, rotation = new THREE.Vector3(0, 0, 0)) => {
-//   // ./src/components/visualization/lib/helvetiker_regular.typeface.json
-//   loader.load('http://loggertrash/pointcloud/helvetiker_regular.typeface.json', function (font) {
-//       const geometry = new TextGeometry(text, {
-//           font: font,
-//           size: 0.5,
-//           height: 0.01,
-//           curveSegments: 12,
-//           bevelEnabled: false,
-//       });
-
-//       const material = new THREE.MeshBasicMaterial({ color: 0xffffff });
-//       const mesh = new THREE.Mesh(geometry, material);
-//       mesh.position.copy(position);
-//       // 应用旋转
-//       mesh.rotation.set(rotation.x, rotation.y, rotation.z);
-//       scene.add(mesh);
-//   });
-// };
-
-// // 添加 XYZ 文字标识
-// createLabel('X', new THREE.Vector3(5, 0, 0));  // X轴标识
-// createLabel('Y', new THREE.Vector3(0, 5, 0));  // Y轴标识
-// createLabel('Z', new THREE.Vector3(-0.3, -0.3, 5), new THREE.Vector3(Math.PI / 2, 0, 0));  // Z轴标识
-
-
 // 渲染动画
 const animate = () => {
   requestAnimationFrame(animate)
@@ -131,7 +103,7 @@ const animate = () => {
 
 animate()
 
-// //创建一个WebGL渲染器
+//创建一个WebGL渲染器
 const renderer = new THREE.WebGLRenderer({ antialias: true })
 
 export { scene , renderer , controls , camera}
@@ -340,9 +312,6 @@ export const renderODBox = (data,odAllGroup,frame) => {
       mesh.position.set(item.position_x, item.position_y, item.position_z)
       line.position.set(item.position_x, item.position_y, item.position_z)
 
-      // mesh.rotation.set(0, 0, item.yaw, "XZY");
-      // line.rotation.set(0, 0, item.yaw, "XZY");
-
       // 使用四元数旋转
       const quaternion = new THREE.Quaternion(
         item.orientation_x,
@@ -353,10 +322,36 @@ export const renderODBox = (data,odAllGroup,frame) => {
       // 应用四元数到 Mesh 和 LineSegments
       mesh.quaternion.copy(quaternion);
       line.quaternion.copy(quaternion);
+
+      // 文字展示类型+速度
+      function calculateSpeed() {
+        if (item.velocity_x !== 0 || item.velocity_y !== 0) {
+          const vx = item.velocity_x
+          const vy = item.velocity_y
+          return Math.sqrt(vx * vx + vy * vy) 
+        } 
+        return 0;
+      }
+      const speed = calculateSpeed()
+      const text = `${item.type}: ${speed ? speed.toFixed(2) : '0' }m/s`
+      const textSprite = createLabelSprite(
+        text,
+        new THREE.Vector3(item.position_x, item.position_y + item.dimensions_y / 2 + 0.2, item.position_z),
+        quaternion,
+        true
+      );
+  
+      // 创建航向角箭头:调整后未测试版本航向角
+      const arrowLength = item.dimensions_y * 0.5 + 1;
+      const arrowDirection = new THREE.Vector3(1, 0, 0);
+      const arrowHelper = new THREE.ArrowHelper(arrowDirection, mesh.position.clone(), arrowLength, 0xffffff);
+      arrowHelper.setDirection(new THREE.Vector3(1, 0, 0).applyQuaternion(quaternion));
+      // 调整箭头的长度
+      arrowHelper.setLength(arrowLength, 0.2 * arrowLength, 0.1 * arrowLength);
+
       // 把网格模型添加到场景中
-      group.push({mesh:mesh,line:line})
+      group.push({mesh:mesh,line:line,textSprite: textSprite, arrowHelper:arrowHelper})
     })
-    // odAllGroup.list.push(group)
     odAllGroup.list[frame] = group
   }
   

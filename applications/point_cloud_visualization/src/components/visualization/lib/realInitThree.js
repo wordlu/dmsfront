@@ -205,21 +205,31 @@ export const renderODBox = (data,odAllGroup,frame) => {
     mesh.quaternion.copy(quaternion);
     line.quaternion.copy(quaternion);
 
+    // 文字展示类型+速度
+    function calculateSpeed() {
+      if (item.velocity_x !== 0 || item.velocity_y !== 0) {
+        const vx = item.velocity_x
+        const vy = item.velocity_y
+        return Math.sqrt(vx * vx + vy * vy) 
+      } 
+      return 0;
+    }
+    const speed = calculateSpeed()
+    const text = `${item.type}: ${speed ? speed.toFixed(2) : '0' }m/s`
     const textSprite = createLabelSprite(
-      item.type || 'box',
+      text,
       new THREE.Vector3(item.position_x, item.position_y + item.dimensions_y / 2 + 0.2, item.position_z),
       quaternion,
       true
     );
 
-    const euler = new THREE.Euler();
-    euler.setFromQuaternion(new THREE.Quaternion(item.orientation_x, item.orientation_y, item.orientation_z, item.orientation_w));
-    const headingAngle = euler.y * (180 / Math.PI);  
-
-    // 创建航向角箭头
-    const arrowLength = 3;
-    const direction = new THREE.Vector3(Math.cos(euler.y), 0, Math.sin(euler.y));
-    const arrowHelper = new THREE.ArrowHelper(direction, mesh.position, arrowLength, 0xffffff);
+    // 创建航向角箭头:调整后未测试版本航向角
+    const arrowLength = item.dimensions_y * 0.5 + 1;
+    const arrowDirection = new THREE.Vector3(1, 0, 0);
+    const arrowHelper = new THREE.ArrowHelper(arrowDirection, mesh.position.clone(), arrowLength, 0xffffff);
+    arrowHelper.setDirection(new THREE.Vector3(1, 0, 0).applyQuaternion(quaternion));
+    // 调整箭头的长度
+    arrowHelper.setLength(arrowLength, 0.2 * arrowLength, 0.1 * arrowLength);
 
     // 把网格模型添加到场景中
     group.push({mesh: mesh,line: line,textSprite: textSprite, arrowHelper:arrowHelper })
