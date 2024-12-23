@@ -35,10 +35,13 @@ export function addItem(module,params) {
 }
 
 export function updateItem(module,data){
-  let url = `/${module}/${data.data.id}`
+  let url = `${module}/${data.data.id}`
   return request({
     url: url,
     method: 'patch',
+    headers: {
+      'Content-Type':'application/vnd.api+json'
+    },
     data
   })
 }

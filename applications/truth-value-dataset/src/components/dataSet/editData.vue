@@ -212,13 +212,6 @@ export default {
     submitForm(formName) {
       this.$refs[formName].validate((valid) => {
         if (valid) {
-          // this.$api['updateItem']('datasets',this.editDataProps.row.id,this.ruleForm).then(res=>{
-          //   this.$message({
-          //     message: `${this.ruleForm.name} ${this.$t(`common['编辑成功']`)}`,
-          //     type: 'success'
-          //   });
-          //   this.$emit('closeEditDataDom');
-          // })
           func_gts_dataset_put({   
             "id": this.ruleForm.id,
             "name": this.ruleForm.name,

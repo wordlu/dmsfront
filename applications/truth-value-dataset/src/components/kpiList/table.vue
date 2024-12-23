@@ -256,8 +256,6 @@ import {
 } from '@/api/stepList'
 import tags from '@/components/tags/tags.vue'
 import jsCookie from 'js-cookie'
-// import insightpage from '@/components/d3BaseChartFilter/insightpage.vue'
-// import reassignTaskVue from './reassignTask.vue'
 import tagsVue from '@/components/tags/tags.vue'
 import filterTagsVue from '@/components/tags/filterTagsVue.vue'
 import { func_gts_task_list, fetchFlowExecute, func_gts_ingress, updateFlowExecute } from '@/api/stepList'
@@ -267,7 +265,6 @@ import createKpiVue from "@/components/kpiList/createKpi.vue";
 export default {
   components:{
     tags,
-    // insightpage,
     createKpiVue,
     tagsVue,
     filterTagsVue
