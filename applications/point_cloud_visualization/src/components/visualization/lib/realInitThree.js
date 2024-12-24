@@ -236,12 +236,12 @@ export const renderODBox = (data,odAllGroup,frame) => {
     );
 
     // 创建航向角箭头:泊车项目去掉此功能
-    // const arrowLength = item.dimensions_y * 0.5 + 1;
-    // const arrowDirection = new THREE.Vector3(1, 0, 0);
-    // const arrowHelper = new THREE.ArrowHelper(arrowDirection, mesh.position.clone(), arrowLength, 0xffffff);
-    // arrowHelper.setDirection(new THREE.Vector3(1, 0, 0).applyQuaternion(quaternion));
-    // // 调整箭头的长度
-    // arrowHelper.setLength(arrowLength, 0.2 * arrowLength, 0.1 * arrowLength);
+    const arrowLength = item.dimensions_y * 0.5 + 1;
+    const arrowDirection = new THREE.Vector3(1, 0, 0);
+    const arrowHelper = new THREE.ArrowHelper(arrowDirection, mesh.position.clone(), arrowLength, 0xffffff);
+    arrowHelper.setDirection(new THREE.Vector3(1, 0, 0).applyQuaternion(quaternion));
+    // 调整箭头的长度
+    arrowHelper.setLength(arrowLength, 0.2 * arrowLength, 0.1 * arrowLength);
 
     // 把网格模型添加到场景中
     group.push({mesh: mesh,line: line,textSprite: textSprite })
