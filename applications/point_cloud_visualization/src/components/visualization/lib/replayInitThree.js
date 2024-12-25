@@ -333,7 +333,8 @@ export const renderODBox = (data,odAllGroup,frame) => {
         return 0;
       }
       const speed = calculateSpeed()
-      const text = `${item.type}: ${speed ? speed.toFixed(2) : '0' }m/s`
+      // const text = `${item.type}: ${speed ? speed.toFixed(2) : '0' }m/s`
+      const text = `${item.type}`
       const textSprite = createLabelSprite(
         text,
         new THREE.Vector3(item.position_x, item.position_y + item.dimensions_y / 2 + 0.2, item.position_z),
@@ -341,7 +342,7 @@ export const renderODBox = (data,odAllGroup,frame) => {
         true
       );
   
-      // 创建航向角箭头:调整后未测试版本航向角
+      // 创建航向角箭头:泊车项目去掉回放显示
       const arrowLength = item.dimensions_y * 0.5 + 1;
       const arrowDirection = new THREE.Vector3(1, 0, 0);
       const arrowHelper = new THREE.ArrowHelper(arrowDirection, mesh.position.clone(), arrowLength, 0xffffff);
@@ -350,7 +351,7 @@ export const renderODBox = (data,odAllGroup,frame) => {
       arrowHelper.setLength(arrowLength, 0.2 * arrowLength, 0.1 * arrowLength);
 
       // 把网格模型添加到场景中
-      group.push({mesh:mesh,line:line,textSprite: textSprite, arrowHelper:arrowHelper})
+      group.push({mesh:mesh,line:line,textSprite: textSprite})
     })
     odAllGroup.list[frame] = group
   }
