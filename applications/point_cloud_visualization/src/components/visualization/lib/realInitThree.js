@@ -227,7 +227,8 @@ export const renderODBox = (data,odAllGroup,frame) => {
       return 0;
     }
     const speed = calculateSpeed()
-    const text = `${item.type}: ${speed ? speed.toFixed(2) : '0' }m/s`
+    // const text = `${item.type}: ${speed ? speed.toFixed(2) : '0' }m/s`
+    const text = `${item.type}` // 泊车项目去掉速度展示
     const textSprite = createLabelSprite(
       text,
       new THREE.Vector3(item.position_x, item.position_y + item.dimensions_y / 2 + 0.2, item.position_z),
