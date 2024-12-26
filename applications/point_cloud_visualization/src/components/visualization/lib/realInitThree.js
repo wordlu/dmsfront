@@ -178,8 +178,14 @@ export const renderODBox = (data,odAllGroup,frame) => {
       } 
       return 0;
     }
+    // 距离标签
+    function calculateDistance() {
+      const distense =  item.position_x * item.position_x + item.position_z * item.position_z + item.position_y * item.position_y
+      return Math.sqrt(distense)
+    }
     const speed = calculateSpeed()
-    const text = `${item.type}: ${speed ? speed.toFixed(2) : '0' }m/s`
+    const distance = calculateDistance()
+    const text = `类型：${item.type} 速度：${speed ? speed.toFixed(2) : '0' }m/s 距离：${distance ? distance.toFixed(2) : '0' }m`
     const textSprite = createLabelSprite(
       text,
       new THREE.Vector3(item.position_x, item.position_y + item.dimensions_y / 2 + 0.2, item.position_z),
