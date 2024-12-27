@@ -112,7 +112,7 @@ export const connectWebSocket = (ip, type) => {
     console.log(`socket.onopen: Connected to ${ip}`);
   };
 
-  let lastMessage = null;
+  // let lastMessage = null;
   socket.onmessage = (event) => {
     dataSet.pageLoading = false;
     // 需求：一秒没接到数据清空上一帧
@@ -122,15 +122,16 @@ export const connectWebSocket = (ip, type) => {
     }, 1000);
     reader.readAs('ArrayBuffer',event.data,function(result){
       if (type == 'lidar') {
-        if (lastMessage === null) {
-          lastMessage = result;
-          // console.log('需要处理的帧:'+ip+'时间：'+Date.now())
-          DracoPoint(result, ip, () => {
-            lastMessage = null;
-          });
-        } else {
-          console.log('被丢弃的帧:'+ip+'时间：'+Date())
-        }
+        DracoPoint(result, ip)
+        // if (lastMessage === null) {
+        //   lastMessage = result;
+        //   // console.log('需要处理的帧:'+ip+'时间：'+Date.now())
+        //   DracoPoint(result, ip, () => {
+        //     lastMessage = null;
+        //   });
+        // } else {
+        //   console.log('被丢弃的帧:'+ip+'时间：'+Date())
+        // }
       } else if (type == 'camera') {
         if (dataSet.currentCamera.port == ip) {
           let url = arrayBufferToBase64(result)
