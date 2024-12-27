@@ -211,7 +211,7 @@ export const renderODBox = (data,odAllGroup,frame) => {
     arrowHelper.setLength(arrowLength, 0.2 * arrowLength, 0.1 * arrowLength);
 
     // 把网格模型添加到场景中
-    group.push({mesh: mesh,line: line,textSprite: textSprite, arrowHelper:arrowHelper })
+    group.push({mesh: mesh,line: line,textSprite: textSprite })
   })
   odAllGroup.list[frame] = group
   return odAllGroup;
@@ -261,7 +261,7 @@ export const setPointCloud = (lidarDevices, initDisplays) => {
 }
 
 // Draco 解压pcd数据创建数据
-export const DracoPoint = async (arr, type) =>{
+export const DracoPoint = async (arr, type, callback) =>{
   // 加载Draco解码器模块
   const decoderModule = await DracoDecoderModule();
   // 初始化解码缓冲区:将输入的数组arr转换为Uint8Array，并初始化解码缓冲区
@@ -316,14 +316,14 @@ export const DracoPoint = async (arr, type) =>{
     }
   }
   // 调用createGeometry函数，将解码后的几何数据转换为可用的几何对象
-  createGeometry(geometry_draco, type)
+  createGeometry(geometry_draco, type, callback)
   // 释放解码器、几何对象和缓冲区的资源
   decoderModule.destroy(outputGeometry);
   decoderModule.destroy(decoder);
   decoderModule.destroy(buffer);
 }
 
-function createGeometry(geometryData, type) {
+function createGeometry(geometryData, type, callback) {
   let attribute = geometryData
   if(!attribute) return;
   let name = attribute.name
@@ -332,8 +332,15 @@ function createGeometry(geometryData, type) {
 
   if (type && renderObject[type]) {
     renderObject[type]['geometry'].setAttribute(name, new THREE.BufferAttribute(array, itemSize))
+    if (callback) {
+      console.log('处理完成的帧:'+type+' 时间：'+Date()+' byteLength:'+array.byteLength)
+      callback();
+    }
   } else {
     geometry.setAttribute(name, new THREE.BufferAttribute(array, itemSize))
+    if (callback) {
+      callback();
+    }
   }
 
   // 计算点云的包围盒
