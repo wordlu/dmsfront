@@ -6,7 +6,7 @@
       style="width: 100%;height: calc(100% - 70px);overflow: auto;">
       <el-table-column
         prop="name"
-        label="数据集名称">
+        label="名称">
       </el-table-column>
       <el-table-column
         label="标签">
@@ -35,14 +35,14 @@
         label="操作"
         width="50">
         <template slot-scope="scope">
-          <el-dropdown @command="(val) => handleCommand(val, scope.row)">
+          <el-dropdown @command="(val) => handleCommand(val, scope.row)" v-if="scope.row.name !== '双杆标定'">
             <span class="el-dropdown-link">
               <el-button @click="handleClick(scope.row)" type="text" size="small" icon="el-icon-more"></el-button>
             </span>
             <el-dropdown-menu slot="dropdown">
               <!-- <el-dropdown-item command="数据详情" icon="el-icon-more">{{ $t(`dataSet['数据详情']`) }}</el-dropdown-item> -->
               <!-- <el-dropdown-item command="数据可视化" icon="el-icon-more" v-if="customflow">{{ $t(`dataSet['数据可视化']`) }}</el-dropdown-item> -->
-              <el-dropdown-item command="数据可视化" icon="el-icon-more" v-if="customflow">{{ $t(`dataSet['数据可视化']`) }}</el-dropdown-item>
+              <el-dropdown-item command="数据可视化" icon="el-icon-more" v-if="customflow">数据可视化</el-dropdown-item>
               <!-- <el-dropdown-item command="编辑" icon="el-icon-more">{{ $t(`common['编辑']`) }}</el-dropdown-item> -->
               <!-- <el-dropdown-item command="删除" icon="el-icon-more">{{ $t(`common['删除']`) }}</el-dropdown-item> -->
             </el-dropdown-menu>
@@ -181,6 +181,8 @@ export default {
           dataset:row.id,
           app_name:'dataset'
         }})
+        console.log(row,'row')
+        location.reload()
       }else if(command == '删除'){  
         this.$confirm(this.$t(`common['确认删除']`)+'？','',{
         confirmButtonText:this.$t(`common['确认']`),
@@ -265,9 +267,9 @@ export default {
 .dataSet_table{
   height: 100%;
   padding-top: 15px;
-  .el-table__header-wrapper{
-    display: none;
-  }
+  // .el-table__header-wrapper{
+  //   display: none;
+  // }
   .paging{
     display: flex;
     justify-content: center;
