@@ -92,11 +92,8 @@ export { scene , renderer , controls , camera}
 //创建相机
 export const setCamera = (width, height) => {
   camera = new THREE.PerspectiveCamera(80, width / height, 0.1, 3000)
-  // camera.position.set(0, 10, 20)
-  // camera.lookAt(0, 0, 0)
   setCameraPosition('xy')
-  camera.up.set(0, 0, 1)
-  // 在大多数属性发生改变之后，你将需要调用.updateProjectionMatrix来使得这些改变生效
+  camera.up.set(1, 0, 0)
   camera.updateProjectionMatrix()
   return camera;
 }
@@ -185,33 +182,16 @@ export const renderODBox = (data,odAllGroup,frame) => {
     }
     const speed = calculateSpeed()
     const distance = calculateDistance()
-    const text = `类型：${item.type} 速度：${speed ? speed.toFixed(2) : '0' }m/s 距离：${distance ? distance.toFixed(2) : '0' }m`
+    const text = `ID:${item.id}, ${item.type}, ${speed ? speed.toFixed(2) : '0' }m/s, ${distance ? distance.toFixed(2) : '0' }m`
     const textSprite = createLabelSprite(
       text,
-      new THREE.Vector3(item.position_x, item.position_y + item.dimensions_y / 2 + 0.2, item.position_z),
+      new THREE.Vector3(item.position_x, item.position_y + item.dimensions_y / 2, item.position_z+1),
       quaternion,
       true
     );
 
-    const euler = new THREE.Euler();
-    euler.setFromQuaternion(new THREE.Quaternion(item.orientation_x, item.orientation_y, item.orientation_z, item.orientation_w));
-    const headingAngle = euler.y * (180 / Math.PI);  
-
-    // 创建航向角箭头
-    // const arrowLength = 3;
-    // const direction = new THREE.Vector3(Math.cos(euler.y), 0, Math.sin(euler.y));
-    // const arrowHelper = new THREE.ArrowHelper(direction, mesh.position, arrowLength, 0xffffff);
-
-    // 创建航向角箭头:调整后未测试版本航向角
-    const arrowLength = item.dimensions_y * 0.5 + 1;
-    const arrowDirection = new THREE.Vector3(1, 0, 0);
-    const arrowHelper = new THREE.ArrowHelper(arrowDirection, mesh.position.clone(), arrowLength, 0xffffff);
-    arrowHelper.setDirection(new THREE.Vector3(1, 0, 0).applyQuaternion(quaternion));
-    // 调整箭头的长度
-    arrowHelper.setLength(arrowLength, 0.2 * arrowLength, 0.1 * arrowLength);
-
     // 把网格模型添加到场景中
-    group.push({mesh: mesh,line: line,textSprite: textSprite })
+    group.push({mesh: mesh,line: line,textSprite })
   })
   odAllGroup.list[frame] = group
   return odAllGroup;
@@ -332,29 +312,9 @@ function createGeometry(geometryData, type) {
 
   if (type && renderObject[type]) {
     renderObject[type]['geometry'].setAttribute(name, new THREE.BufferAttribute(array, itemSize))
-    // if (callback) {
-    //   console.log('处理完成的帧:'+type+' 时间：'+Date()+' byteLength:'+array.byteLength)
-    //   callback();
-    // }
   } else {
     geometry.setAttribute(name, new THREE.BufferAttribute(array, itemSize))
-    // if (callback) {
-    //   callback();
-    // }
   }
-
-  // 计算点云的包围盒
-  // const boundingBox = new THREE.Box3().setFromObject(renderObject[type]['points']);
-
-  // // 获取包围盒的尺寸
-  // const size = boundingBox.getSize(new THREE.Vector3());
-  // const width = size.x;  // X 轴上的长度
-  // const height = size.y; // Y 轴上的高度
-  // const length = size.z; // Z 轴上的长度
-
-  // console.log(`点云${type}的宽度（X 轴）为: ${width} 米`);
-  // console.log(`点云${type}的高度（Y 轴）为: ${height} 米`);
-  // console.log(`点云${type}的长度（Z 轴）为: ${length} 米`);
 }
 
 export const clearGeometry = (type) => {
