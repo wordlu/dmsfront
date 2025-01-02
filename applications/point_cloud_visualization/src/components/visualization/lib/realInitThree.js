@@ -185,22 +185,14 @@ export const renderODBox = (data,odAllGroup,frame) => {
     }
     const speed = calculateSpeed()
     const distance = calculateDistance()
-    const text = `类型：${item.type} 速度：${speed ? speed.toFixed(2) : '0' }m/s 距离：${distance ? distance.toFixed(2) : '0' }m`
+    // ID:${item.id}, 
+    const text = `${item.type}, ${speed ? speed.toFixed(2) : '0' }m/s, ${distance ? distance.toFixed(2) : '0' }m`
     const textSprite = createLabelSprite(
       text,
       new THREE.Vector3(item.position_x, item.position_y + item.dimensions_y / 2 + 0.2, item.position_z),
       quaternion,
       true
     );
-
-    const euler = new THREE.Euler();
-    euler.setFromQuaternion(new THREE.Quaternion(item.orientation_x, item.orientation_y, item.orientation_z, item.orientation_w));
-    const headingAngle = euler.y * (180 / Math.PI);  
-
-    // 创建航向角箭头
-    // const arrowLength = 3;
-    // const direction = new THREE.Vector3(Math.cos(euler.y), 0, Math.sin(euler.y));
-    // const arrowHelper = new THREE.ArrowHelper(direction, mesh.position, arrowLength, 0xffffff);
 
     // 创建航向角箭头:调整后未测试版本航向角
     const arrowLength = item.dimensions_y * 0.5 + 1;
@@ -332,29 +324,9 @@ function createGeometry(geometryData, type) {
 
   if (type && renderObject[type]) {
     renderObject[type]['geometry'].setAttribute(name, new THREE.BufferAttribute(array, itemSize))
-    // if (callback) {
-    //   console.log('处理完成的帧:'+type+' 时间：'+Date()+' byteLength:'+array.byteLength)
-    //   callback();
-    // }
   } else {
     geometry.setAttribute(name, new THREE.BufferAttribute(array, itemSize))
-    // if (callback) {
-    //   callback();
-    // }
   }
-
-  // 计算点云的包围盒
-  // const boundingBox = new THREE.Box3().setFromObject(renderObject[type]['points']);
-
-  // // 获取包围盒的尺寸
-  // const size = boundingBox.getSize(new THREE.Vector3());
-  // const width = size.x;  // X 轴上的长度
-  // const height = size.y; // Y 轴上的高度
-  // const length = size.z; // Z 轴上的长度
-
-  // console.log(`点云${type}的宽度（X 轴）为: ${width} 米`);
-  // console.log(`点云${type}的高度（Y 轴）为: ${height} 米`);
-  // console.log(`点云${type}的长度（Z 轴）为: ${length} 米`);
 }
 
 export const clearGeometry = (type) => {
