@@ -167,6 +167,7 @@ export const stopPlaying = () => {
 function renderFrame(frameData) {
   if (!frameData) return;
   const splitInfo = frameData.splitInfo;
+  dataSet.activeTimestamp = splitInfo.timestamp
   dataSet.activefame = splitInfo.frame_index
   const ArrayBufferData = frameData.ArrayBufferData;
   if (!ArrayBufferData) return;

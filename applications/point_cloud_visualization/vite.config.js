@@ -12,11 +12,23 @@ export default defineConfig({
     host: '0.0.0.0',
     port: 5173, // 端口
     proxy: {
+      '/api/tagging': {
+        target: 'http://loggertrash',
+        changeOrigin: true,
+        secure: true,
+        rewrite: (path) => path,
+      },
       '/api': {
         target: 'http://loggertrash', 
         changeOrigin: true,
         secure: true,
         rewrite: (path) => path.replace(/^\/api/, '')
+      },
+      '/icon': {
+        target: 'http://loggertrash', 
+        changeOrigin: true,
+        secure: true,
+        rewrite: (path) => path
       }
     }
   },
