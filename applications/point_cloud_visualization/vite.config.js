@@ -13,7 +13,7 @@ export default defineConfig({
     port: 5173, // 端口
     proxy: {
       '/api': {
-        target: 'http://ca.dms.ld.10.86.14.200.sslip.io', 
+        target: 'http://loggertrash', 
         changeOrigin: true,
         secure: true,
         rewrite: (path) => path.replace(/^\/api/, '')

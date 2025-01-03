@@ -327,6 +327,7 @@ const next=()=>{
     .control-stop{
       border: 1px solid #FFFFFF1F;
       width: 40px;
+      min-width: 40px;
       height: 40px;
       display: flex;
       align-items: center;
