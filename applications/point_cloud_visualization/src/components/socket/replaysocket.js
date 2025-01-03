@@ -203,8 +203,10 @@ function renderFrame(frameData) {
     })
     
     // 渲染OD数据
-    if (!splitInfo['perception']) return;
-    const perception = result.slice(splitInfo['perception'][0],splitInfo['perception'][1])
+    const odkey = Object.keys(splitInfo).find(it => it.indexOf('od') > -1)
+    if (!splitInfo['perception'] && !odkey) return;
+    const name = odkey || 'perception'
+    const perception = result.slice(splitInfo[name][0],splitInfo[name][1])
     const str = arrayBufferToString(perception)
     const obj = str && JSON.parse(str)
     const data = obj || []
