@@ -69,7 +69,7 @@ const props = defineProps({
   height: auto;
   overflow: hidden;
   display: grid;
-  grid-template-columns: repeat(2, 0.5fr);
+  grid-template-columns: repeat(2, 1fr);
   grid-gap: 4px;
   // padding: 0 6px;
 

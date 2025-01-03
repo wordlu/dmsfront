@@ -74,7 +74,7 @@ const handleSelectTag = (tagData: any) => {
     "endtime": currentTime,
     "triggertime": currentTime
   }
-  addItem(`/api/tagging/${datasetId}`, params).then((res: any) => {
+  addItem(`/tagging/${datasetId}`, params).then((res: any) => {
     ElMessage({
       message: "打标签成功",
       type: 'success',
