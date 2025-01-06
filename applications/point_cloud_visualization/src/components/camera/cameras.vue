@@ -25,17 +25,16 @@ watch(
       objectURL = URL.createObjectURL(myBlob); 
       img.src = objectURL
       img.onload = () => {
-        console.log('img loaded')
-        ctx?.drawImage(img, 0, 0, 300, 300)
+        //设置高度自动
+        const fixedWidth = 300; // 固定宽度
+        const aspectRatio = img.height / img.width;
+        const autoHeight = fixedWidth * aspectRatio;
+
+        canvas.width = fixedWidth;
+        canvas.height = autoHeight;
+
+        ctx?.drawImage(img, 0, 0, fixedWidth, autoHeight);
       }
-      // const canvas = document.getElementById(`canvas-${camKey}`);
-      // if (canvas) {
-      //   canvas.width = width;
-      //   canvas.height = height;
-      //   const ctx = canvas.getContext('2d');
-      //   const imageData = new ImageData(buffer, width, height);
-      //   ctx.putImageData(imageData, 0, 0);
-      // }
     }
   },
   { deep: true }
@@ -70,7 +69,7 @@ watch(
   // display: flex;
   // flex-wrap: wrap;
   width: 300px;
-  min-height: 150px;
+  min-height: 300px;
   // background: #191919;
   background: #000;
   position: absolute;
