@@ -9,16 +9,6 @@ import $ from 'jquery'
 export default {
   name: 'App',
   created(){
-    // if(this.$i18n.locale == 'ja'){
-    //   $('.html').css('font-family','msgothic')
-    //   $('body').css('font-family','msgothic')
-    // }else if(this.$i18n.locale == 'en'){
-    //   $('.html').css('font-family','calibrii')
-    //   $('body').css('font-family','calibrii')
-    // }else if(this.$i18n.locale == 'zh'){
-    //   $('.html').css('font-family','Deng')
-    //   $('body').css('font-family','Deng')
-    // }
   }
 }
 </script>

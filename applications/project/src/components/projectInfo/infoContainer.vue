@@ -359,15 +359,17 @@ export default {
       })
     },
     toPath(item) {
+      let url = ''
       if (item.label == "数据集") {
-        this.$router.push(`/project/dataSetList/${this.$route.params.id}`)
+        url = `/project/dataSetList/${this.$route.params.id}`
       } else if (item.label == "算法") {
-        this.$router.push(`/project/scriptList/${this.$route.params.id}`)
+        url = `/project/scriptList/${this.$route.params.id}`
       } else if (item.label == "连接器") {
-        window.history.pushState(null,'',`/project/connectorList/${this.$route.params.id}`)
-        location.reload()
+       url = `/project/connectorList/${this.$route.params.id}`
         // this.$router.push(`/project/connectorList/${this.$route.params.id}`)
       }
+      window.history.pushState(null,'',url)
+      location.reload()
     },
     async getAllChart() {
       const pieData = await fetchProjectSceneStatistics({ project: this.$route.params.id, statistics_name: 'scene_durations' })
