@@ -95,7 +95,7 @@ const transferDataValue = ref([])
 const tagData = ref([])
 const getTags = (lidarname: string) => {
   try {
-    findAll('http://loggertrash/api/logger/models/tags', {}).then((res: any) => {
+    findAll(`http://${window.parent.location.hostname}/api/logger/models/tags`, {}).then((res: any) => {
       gostore.reset()
       gostore.sync(res.data)
       const datavalue = gostore.findAll('tags')
@@ -142,7 +142,7 @@ onMounted(()=>{
       <el-input-number size="small" v-model="num" :step="0.01" :min="0.01" :max="10" @change="handleChange" />
     </div>
     <div class="view-btns">
-      <div class="camreas" v-for="camera in cameraDevices" :key="camera">
+      <div class="camreas">
         <el-button size="small" class="camera-btn" @click="addTaskTags" >添加作业标签
         </el-button>
       </div>
