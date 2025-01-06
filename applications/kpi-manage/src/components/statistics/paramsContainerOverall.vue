@@ -7,10 +7,10 @@
       <!-- <span class="Time-Line">整体指标</span> -->
     </div>
     <el-collapse class="collapse-area" v-model="activeNames" @change="handleChange">
-      <el-collapse-item :title="$t(`kpi['整体指标']`)" name="1">
+      <el-collapse-item title="整体指标" name="1">
         <div v-for="(item,index) in overallParamsInfo" :key="item.title+index">
-          <span>{{ item.title }}</span>:
-          <span> {{ item.value }}</span>
+          <span v-show="item.title !== '平均速度误差' && item.title !== '速度误差标准差'">{{ item.title }}:</span>
+          <span v-show="item.title !== '平均速度误差' && item.title !== '速度误差标准差'"> {{ item.value }}</span>
         </div>
       </el-collapse-item>
     </el-collapse>

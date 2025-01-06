@@ -37,7 +37,7 @@
       </div>
     </div>
 
-    <div v-if="projectInfo.name === '测评工具' || projectInfo.name === '路侧真值处理软件'">
+    <div v-if="projectInfo.name === '测评工具' || projectInfo.name === '路侧真值处理软件' || this.projectInfo.tempprefix === 'gt-vehicle'">
       <!-- <div class="md-content" v-html="descriptionMData"></div> -->
       <div class="md-content" v-html="descriptionMData"></div> 
     </div>
@@ -398,7 +398,7 @@ export default {
           getMdData({ path: 'icon/default/kpi.md'}).then(data => {
             this.descriptionMData = this.mdToHtml(data)
           })
-        } else if (this.projectInfo.name === '路侧真值处理软件') {
+        } else if (this.projectInfo.name === '路侧真值处理软件' || this.projectInfo.tempprefix === 'gt-vehicle') {
           getMdData({ path: 'icon/default/alt.md'}).then(data => {
             this.descriptionMData = this.mdToHtml(data)
           })
