@@ -374,7 +374,17 @@ export default {
     align-items: center;
   }
   .el-table__header-wrapper{
-    display: none;
+    // display: none;
+    .el-table__header{
+      .el-table__cell .cell{
+        color: #909399;
+        font-family: 'Noto Sans SC';
+        font-style: normal;
+        font-weight: 400;
+        font-size: 14px;
+        line-height: 22px;
+      }
+    }
   }
   .paging{
     display: flex;
