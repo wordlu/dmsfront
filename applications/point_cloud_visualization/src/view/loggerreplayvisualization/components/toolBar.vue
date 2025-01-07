@@ -95,7 +95,7 @@ const transferDataValue = ref([])
 const tagData = ref([])
 const getTags = (lidarname: string) => {
   try {
-    findAll(`http://${window.parent.location.hostname}/api/logger/models/tags`, {}).then((res: any) => {
+    findAll(`http://${window.location.hostname}/api/logger/models/tags`, {}).then((res: any) => {
       gostore.reset()
       gostore.sync(res.data)
       const datavalue = gostore.findAll('tags')

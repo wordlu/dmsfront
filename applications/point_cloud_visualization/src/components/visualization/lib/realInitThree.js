@@ -95,8 +95,8 @@ export const setCamera = (width, height) => {
   // camera.position.set(0, 10, 20)
   // camera.lookAt(0, 0, 0)
   setCameraPosition('xy')
-  camera.up.set(1, 0, 0)
-  // camera.up.set(0, 0, 1)
+  // camera.up.set(1, 0, 0)
+  camera.up.set(0, 0, 1)
   // 在大多数属性发生改变之后，你将需要调用.updateProjectionMatrix来使得这些改变生效
   camera.updateProjectionMatrix()
   return camera;
