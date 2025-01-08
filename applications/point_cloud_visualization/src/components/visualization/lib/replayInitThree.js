@@ -58,34 +58,6 @@ const createLabelSprite = (text, position, rotation = new THREE.Vector3(0, 0, 0)
 createLabelSprite('X', new THREE.Vector3(5, 0, 0));  // X轴标识
 createLabelSprite('Y', new THREE.Vector3(0, 5, 0));  // Y轴标识
 createLabelSprite('Z', new THREE.Vector3(0, 0, 5));  // Z轴标识
-// //添加坐标轴文字
-// const loader = new FontLoader();
-// const createLabel = (text, position, rotation = new THREE.Vector3(0, 0, 0)) => {
-//   // ./src/components/visualization/lib/helvetiker_regular.typeface.json
-//   loader.load('http://loggertrash/pointcloud/helvetiker_regular.typeface.json', function (font) {
-//       const geometry = new TextGeometry(text, {
-//           font: font,
-//           size: 0.5,
-//           height: 0.01,
-//           curveSegments: 12,
-//           bevelEnabled: false,
-//       });
-
-//       const material = new THREE.MeshBasicMaterial({ color: 0xffffff });
-//       const mesh = new THREE.Mesh(geometry, material);
-//       mesh.position.copy(position);
-//       // 应用旋转
-//       mesh.rotation.set(rotation.x, rotation.y, rotation.z);
-//       scene.add(mesh);
-//   });
-// };
-
-// // 添加 XYZ 文字标识
-// createLabel('X', new THREE.Vector3(5, 0, 0));  // X轴标识
-// createLabel('Y', new THREE.Vector3(0, 5, 0));  // Y轴标识
-// createLabel('Z', new THREE.Vector3(-0.3, -0.3, 5), new THREE.Vector3(Math.PI / 2, 0, 0));  // Z轴标识
-
-
 // 渲染动画
 const animate = () => {
   requestAnimationFrame(animate)
@@ -96,8 +68,8 @@ const animate = () => {
 
 animate()
 
-// //创建一个WebGL渲染器
-const renderer = new THREE.WebGLRenderer()
+//创建一个WebGL渲染器
+const renderer = new THREE.WebGLRenderer({ antialias: true })
 
 export { scene , renderer , controls , camera}
 
@@ -304,9 +276,6 @@ export const renderODBox = (data,odAllGroup,frame) => {
       // 网格模型和网格模型对应的轮廓线框插入到场景中
       mesh.position.set(item.position_x, item.position_y, item.position_z)
       line.position.set(item.position_x, item.position_y, item.position_z)
-
-      // mesh.rotation.set(0, 0, item.yaw, "XZY");
-      // line.rotation.set(0, 0, item.yaw, "XZY");
 
       // 使用四元数旋转
       const quaternion = new THREE.Quaternion(

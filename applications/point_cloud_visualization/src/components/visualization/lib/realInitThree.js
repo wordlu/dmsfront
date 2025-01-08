@@ -85,7 +85,7 @@ const animate = () => {
 animate()
 
 //创建一个WebGL渲染器
-const renderer = new THREE.WebGLRenderer()
+const renderer = new THREE.WebGLRenderer({ antialias: true })
 
 export { scene , renderer , controls , camera}
 
@@ -116,6 +116,18 @@ export const setCameraPosition = (view) => {
     camera.position.set(0, 30, 0);
     camera.lookAt(new THREE.Vector3(0, 0, 0));
   }
+}
+
+export const setPointSize = (size) => {
+  // 遍历所有点云对象，调整它们的材质大小
+  for (let key in renderObject) {
+    if (renderObject[key].material) {
+      renderObject[key].material.size = size; // 修改点大小
+      renderObject[key].material.needsUpdate = true; // 确保材质更新
+    }
+  }
+  // 重新渲染场景
+  renderer.render(scene, camera);
 }
 
 export const setControls = (camera) => {
