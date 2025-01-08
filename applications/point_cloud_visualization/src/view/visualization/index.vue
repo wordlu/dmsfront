@@ -1,7 +1,20 @@
-<!-- 第一版原始版本 -->
+<template>
+  <div id="visualization">
+    <div class="view">
+      <toolBarVue />
+      <div class="main">
+        <div class="container">
+          <threeDView />
+        </div>
+        <cameras />
+        <videoBarVue />
+      </div>
+    </div>
+  </div>
+</template>
+
 <script setup>
 import toolBarVue from "./components/toolBar.vue";
-import topBarVue from "./components/topBar.vue";
 import videoBarVue from "./components/videoBar.vue";
 import threeDView from "../../components/visualization/threeDView.vue";
 import cameras from "../../components/camera/cameras.vue";
@@ -18,55 +31,7 @@ watch(()=>dataSet.activeCam,(newVal)=>{
 createHub();
 console.log("1:createHub")
 
-function print(val) {
-  document.getElementById('activeCamImg').style.width= document.getElementById('draggable-container').offsetWidth+'px'
-}
-
-const x = ref(document.documentElement.clientWidth - 408)
-const y = ref(document.documentElement.clientHeight - 620)
-
-// <Vue3DraggableResizable
-//   :initW="400"
-//   :initH="300"
-//   :x="x"
-//   :y="y"
-//   v-model:w="w"
-//   v-model:h="h"
-//   v-model:active="active"
-//   :draggable="true"
-//   :resizable="true"
-//   :parent="true"
-//   @activated="print('activated')"
-//   @deactivated="print('deactivated')"
-//   @drag-start="print('drag-start')"
-//   @resize-start="print('resize-start')"
-//   @dragging="print('dragging')"
-//   @resizing="print('resizing')"
-//   @drag-end="print('drag-end')"
-//   @resize-end="print('resize-end')"
-//   style="z-index: 9999;border: 1px solid rgba(235, 233, 233, 0.2);"
-// >
-//   <div class="draggable-container" id="draggable-container" style="color: #ffffff;width: 100%;height: 100%;">
-//     <img id="activeCamImg" :src="activeCam.value" />
-//   </div>
-// </Vue3DraggableResizable>
 </script>
-
-<template>
-  <div id="visualization">
-    <topBarVue />
-    <div class="view">
-      <toolBarVue />
-      <div class="main">
-        <div class="container">
-          <threeDView />
-        </div>
-        <cameras />
-        <videoBarVue />
-      </div>
-    </div>
-  </div>
-</template>
 
 <style lang="scss">
 #visualization{

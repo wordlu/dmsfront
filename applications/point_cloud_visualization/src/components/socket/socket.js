@@ -41,8 +41,8 @@ let isData = false;
 
 // 创建 hub
 export const createHub = async ()=>{
-  const ip = location.origin.split('dms.')[1]
-  // const ip = '10.86.14.200.nip.io'
+  // const ip = location.origin.split('dms.')[1]
+  const ip = '10.86.14.180.nip.io'
   console.log("ip:"+ip)
   await Post(`http://dms.${ip}/api/func_pods_hub/`,{
     service_name: "func-visualization",
@@ -58,10 +58,10 @@ export const createHub = async ()=>{
 }
 
 // 执行点云压缩命令
-export const pcdencode = ()=>{
-  encodeWs = new WebSocket(`${podUrl.value}pcdencode`);
-  console.log("6:启动点云压缩通道")
-}
+// export const pcdencode = ()=>{
+//   encodeWs = new WebSocket(`${podUrl.value}pcdencode`);
+//   console.log("6:启动点云压缩通道")
+// }
 
 // 初始化socket
 export const initSocket = ()=>{
@@ -98,7 +98,7 @@ export const initSocket = ()=>{
       dataSet.activePcdInfo.meta_val = Object.values(dataSet.info.meta_json.pcd)[0];
       dataSet.lidarDevices = Object.keys(dataSet.info.meta_json.pcd)
       // 启动pcd压缩通道
-      pcdencode()
+      // pcdencode()
       // // 启动点云通道
       // initPcdSocket()
       // // 启动视觉通道
@@ -120,13 +120,13 @@ export const initSocket = ()=>{
 }
 
 // 初始化点云文件通道
-export const initPcdSocket = ()=>{
-  pcdWs = new WebSocket(`${podUrl.value}pcd`);
+// export const initPcdSocket = ()=>{
+//   pcdWs = new WebSocket(`${podUrl.value}pcd`);
 
-  pcdWs.onclose = function() {
-    console.log("连接已关闭...");
-  };
-}
+//   pcdWs.onclose = function() {
+//     console.log("连接已关闭...");
+//   };
+// }
 
 // 获取pcd压缩数据并渲染
 export const pcdWsSend = (frame)=>{
@@ -149,23 +149,23 @@ export const pcdWsSend = (frame)=>{
 }
 
 // 初始化视觉数据
-export const initCamSocket = ()=>{
-  camWs = new WebSocket(`${podUrl.value}cam`);
+// export const initCamSocket = ()=>{
+//   camWs = new WebSocket(`${podUrl.value}cam`);
 
-  camWs.onclose = function() {
-    console.log("连接已关闭...");
-  };
+//   camWs.onclose = function() {
+//     console.log("连接已关闭...");
+//   };
 
-  const cams = dataSet.info.meta_json.cam;
+//   const cams = dataSet.info.meta_json.cam;
 
-  //生成摄像头数据的结构
-  //cam 摄像头的名称
-  for(let cam in cams){
-    dataSet.activeCamInfo[cam] = null;
-  }
+//   //生成摄像头数据的结构
+//   //cam 摄像头的名称
+//   for(let cam in cams){
+//     dataSet.activeCamInfo[cam] = null;
+//   }
 
-  dataSet.activeCam.cam = Object.keys(dataSet.activeCamInfo)[0];
-}
+//   dataSet.activeCam.cam = Object.keys(dataSet.activeCamInfo)[0];
+// }
 
 //获取视觉数据并渲染
 export const camWsSend = (frame)=>{
