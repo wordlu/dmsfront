@@ -119,13 +119,16 @@
           </div>
         </template>
       </el-table-column>
-      <el-table-column
-        prop="description"
-        show-overflow-tooltip
-        align="left"
-        label="描述">
+      <el-table-column prop="description" show-overflow-tooltip align="center" label="描述">
         <template slot-scope="scope">
-        {{scope.row.description}}
+          <span v-show="scope.$index !== editIndex" @click="handleEdit(scope.row, scope.$index)">{{ scope.row.description }}</span>
+          <el-input
+            :ref="`input-${scope.$index}`"
+            v-show="scope.$index === editIndex"
+            v-model="scope.row.description"
+            @blur="handleSave(scope.row)"
+            @keyup.enter.native="handleSave(scope.row)"
+          ></el-input>
         </template>
       </el-table-column>
       <el-table-column
@@ -218,6 +221,16 @@
                       <el-option :key="item_selete.label" v-if="p_val.options" v-for="item_selete in p_val.options" :label="item_selete.label"
                         :value="item_selete.value"></el-option>
                     </el-select>
+                    <div v-else-if="val.name+p_val.key==='roi_synchronizationpos'">
+                      <el-input
+                        placeholder="请输入坐标点,例如[[10, 10],[20, 10],[20, 20]]"
+                        class="params-item-key-val" 
+                        @blur="drawPolygon(p_val.value)"
+                        v-model="p_val.value" />
+                      <div class="roi_synchronizationpoint_list">
+                        <canvas ref="canvas" :width="canvasWidth" :height="canvasHeight"></canvas>
+                      </div>
+                    </div>
                     <!-- 原始input -->
                     <el-input v-else class="params-item-key-val" v-model="p_val.value" />
                   </div>
@@ -256,18 +269,15 @@ import {
 } from '@/api/stepList'
 import tags from '@/components/tags/tags.vue'
 import jsCookie from 'js-cookie'
-// import insightpage from '@/components/d3BaseChartFilter/insightpage.vue'
-// import reassignTaskVue from './reassignTask.vue'
 import tagsVue from '@/components/tags/tags.vue'
 import filterTagsVue from '@/components/tags/filterTagsVue.vue'
 import { func_gts_task_list, fetchFlowExecute, func_gts_ingress, updateFlowExecute } from '@/api/stepList'
-import { findAll } from '@/api/jsonApi'
+import { findAll, updateItem } from '@/api/jsonApi'
 import createKpiVue from "@/components/kpiList/createKpi.vue";
 
 export default {
   components:{
     tags,
-    // insightpage,
     createKpiVue,
     tagsVue,
     filterTagsVue
@@ -279,6 +289,9 @@ export default {
     return{
       fullscreenLoading: false,
       showDetail: false,
+      canvasWidth: 286,
+      canvasHeight: 286,
+      canvasMargin: 5,
       statusMap: {
         'failed': '失败',
         'running': '进行中',
@@ -388,6 +401,7 @@ export default {
         "on_working_time": "09:00",
         "off_working_time": "18:00"
       },
+      editIndex: -1,
       accuracyData: {},
       hasPermissions:false //拥有权限  允许获取list
     }
@@ -426,6 +440,100 @@ export default {
     this.getdatasetcat()
   },
   methods: {
+    drawPolygon(value) {
+      const canvas = this.$refs.canvas[0];
+      const context = canvas.getContext('2d');
+      
+     // 清空画布
+      context.clearRect(0, 0, this.canvasWidth + this.canvasMargin * 2, this.canvasHeight + this.canvasMargin * 2);
+      // 解析输入的点坐标
+      const points = this.parsePoints(value);
+
+      if (points.length < 2) {
+        return; // 至少需要两个点来绘制多边形
+      }
+
+      // 计算图形的范围
+      const minX = Math.min(...points.map(point => point[0]));
+      const minY = Math.min(...points.map(point => point[1]));
+      const maxX = Math.max(...points.map(point => point[0]));
+      const maxY = Math.max(...points.map(point => point[1]));
+
+      // 计算图形的宽度和高度
+      const width = maxX - minX;
+      const height = maxY - minY;
+
+      // 计算缩放比例，以适应Canvas的大小
+      const scaleX = (this.canvasWidth - this.canvasMargin * 2) / width;
+      const scaleY = (this.canvasHeight - this.canvasMargin * 2) / height;
+      const scale = Math.min(scaleX, scaleY);
+
+      // 计算偏移量，以确保图形在Canvas中居中显示
+      const offsetX = this.canvasMargin + (this.canvasWidth - width * scale) / 2 - minX * scale;
+      const offsetY = this.canvasMargin + (this.canvasHeight - height * scale) / 2 - minY * scale;
+      // 开始绘制多边形
+      context.beginPath();
+      
+      console.log((points[0][0] * scale + offsetX).toFixed(4), (points[0][1] * scale + offsetY).toFixed(4))
+      context.moveTo((points[0][0] * scale + offsetX).toFixed(4), (points[0][1] * scale + offsetY).toFixed(4));
+      for (let i = 1; i < points.length; i++) {
+        console.log((points[i][0] * scale + offsetX).toFixed(4), (points[i][1] * scale + offsetY).toFixed(4))
+        context.lineTo((points[i][0] * scale + offsetX).toFixed(4), (points[i][1] * scale + offsetY).toFixed(4));
+      }
+      context.closePath();
+      // 设置样式并绘制
+      context.strokeStyle = '#c0c4cc';
+      context.fillStyle = '#FF7900';
+      context.lineWidth = 2;
+      context.fill();
+      context.stroke();
+    },
+    parsePoints(input) {
+      // 通过正则表达式解析输入的点坐标
+      const regex = /\[(-?\d+\.?\d*),\s*(-?\d+\.?\d*)\]/g;
+      const points = [];
+      let match;
+
+      while ((match = regex.exec(input)) !== null) {
+        points.push([parseFloat(match[1]), parseFloat(match[2])]);
+      }
+
+      return points;
+    },
+    handleEdit(row, index) {
+      this.editIndex = index
+      // 延迟聚焦，确保 DOM 已经更新
+      this.$nextTick(() => {
+        const inputRef = this.$refs[`input-${index}`];
+        if (inputRef) {
+          inputRef?.focus();
+        }
+      });
+    },
+    handleSave(row) {
+      this.editIndex = -1
+      const desc = row.description || '--'
+      const params = {
+        data: {
+          type: 'executions',
+          id: row.id,
+          attributes: {
+            "description": desc,
+          }
+        }
+      }
+      updateItem(`${this.filterTagsVueIP}/api/ca_dms/models/executions`, params).then((res) => {
+        console.log(res)
+        this.getTaskList()
+      }).catch(err => {
+        console.error(err)
+        this.$message({
+          message: `修改描述失败`,
+          type: 'error'
+        });
+        this.getTaskList()
+      })
+    },
     getdatasetcat() {
       const cat = this.$route.params.id
       if (cat === 'OBU' || cat === 'RSU') {
@@ -604,6 +712,7 @@ export default {
         this.tableData = res.data.map(it => {
           const item = it.attributes
           item.id = it.id
+          item.description = item.description ? item.description : '--'
           return item
         })
       })
@@ -682,6 +791,12 @@ export default {
 }
 </script>
 <style lang="scss">
+.roi_synchronizationpoint_list {
+  canvas {
+    border: 1px solid #c0c4cc;
+    margin-top: 20px;
+  }
+}
 
 .script_table{
   height: 100%;

@@ -68,8 +68,8 @@ const animate = () => {
 
 animate()
 
-// //创建一个WebGL渲染器
-const renderer = new THREE.WebGLRenderer()
+//创建一个WebGL渲染器
+const renderer = new THREE.WebGLRenderer({ antialias: true })
 
 export { scene , renderer , controls , camera}
 
@@ -276,9 +276,6 @@ export const renderODBox = (data,odAllGroup,frame) => {
       // 网格模型和网格模型对应的轮廓线框插入到场景中
       mesh.position.set(item.position_x, item.position_y, item.position_z)
       line.position.set(item.position_x, item.position_y, item.position_z)
-
-      // mesh.rotation.set(0, 0, item.yaw, "XZY");
-      // line.rotation.set(0, 0, item.yaw, "XZY");
 
       // 使用四元数旋转
       const quaternion = new THREE.Quaternion(

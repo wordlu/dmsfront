@@ -26,7 +26,7 @@ export const dataSetStore = defineStore('dataSet', {
       cameraDevices:[],
       currentCamera:null,
       pageLoading: false,
-      pointSizeInit: 0,
+      pointSizeInit: 0.04
       activeTimestamp: 0, //当前帧时间戳
     }
   },

@@ -222,6 +222,9 @@ function renderFrame(frameData) {
             odAllGroup[`allGroup_${dataSet.activefame}_${index}`] = new THREE.Group();
             odAllGroup[`allGroup_${dataSet.activefame}_${index}`].add(item.mesh);
             odAllGroup[`allGroup_${dataSet.activefame}_${index}`].add(item.line);
+            item.textSprite && odAllGroup[`allGroup_${dataSet.activefame}_${index}`].add(item.textSprite);
+            item.arrowHelper && odAllGroup[`allGroup_${dataSet.activefame}_${index}`].add(item.arrowHelper);
+            item.arrowTextMesh && odAllGroup[`allGroup_${dataSet.activefame}_${index}`].add(item.arrowTextMesh);
             group.add(odAllGroup[`allGroup_${dataSet.activefame}_${index}`]);
           })
         }
