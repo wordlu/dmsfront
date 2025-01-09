@@ -5,7 +5,7 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted , ref , computed , watch , onBeforeUnmount, defineProps } from 'vue';
+import { onMounted , ref , computed , watch , onBeforeUnmount } from 'vue';
 import * as THREE from 'three';
 import {camera, scene, renderer, setCamera, setControls, setPointCloud } from './lib/replayInitThree';
 import elementResizeDetectorMaker from 'element-resize-detector';

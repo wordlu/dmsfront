@@ -1,69 +1,37 @@
-<script setup>
+<script setup lang="ts">
 import { ref, watch } from 'vue';
 import { dataSetStore } from '../../pinia/dataSet';
 const dataSet = dataSetStore();
 const activeCamInfo = ref(dataSet.activeCamInfo);
-
-const cutActiveCam = (value)=>{
-  dataSet.activeCam.cam = value
-  dataSet.activeCam.value = dataSet.activeCamInfo[value]
+const showPic = ref(true);
+// const loading = ref(false);
+const imgOnError = (e) => {
+  showPic.value = false
 }
-// 监听 activeCamInfo 的变化并更新 canvas
-watch(
-  () => dataSet.activeCamInfo,
-  (newVal) => {
-    for (const camKey in newVal) {
-      const buffer = newVal[camKey];
-      const myBlob = new Blob([buffer], { type: 'image' })
 
-      // 2. arrayBuffer 转 image
-      const canvas = document.getElementById(`canvas-${camKey}`);
-      const ctx = canvas?.getContext("2d")
-      let objectURL = '';
-      const img = new Image()
-      objectURL && URL.revokeObjectURL(objectURL);
-      objectURL = URL.createObjectURL(myBlob); 
-      img.src = objectURL
-      img.onload = () => {
-        //设置高度自动
-        const fixedWidth = 300; // 固定宽度
-        const aspectRatio = img.height / img.width;
-        const autoHeight = fixedWidth * aspectRatio;
+watch(()=>dataSet.currentCamera,(newVal)=>{
+  // loading.value = true
+  showPic.value = true
+},{deep:true})
 
-        canvas.width = fixedWidth;
-        canvas.height = autoHeight;
+watch(()=>dataSet.activeCamInfo,(newVal)=>{
+  // loading.value = false
+  showPic.value = true
+},{deep:true})
 
-        ctx?.drawImage(img, 0, 0, fixedWidth, autoHeight);
-      }
-    }
-  },
-  { deep: true }
-);
 </script>
 
 <template>
-  <div id="cameras">
-    <div 
-      class="cameras-item" 
-      v-for="(camData, camKey) in activeCamInfo" 
-      :key="camKey" 
-      @click="cutActiveCam(camKey)">
-      <canvas :id="`canvas-${camKey}`"></canvas>
+  <div id="replayCameras">
+    <div class="cameras-item" v-for="(key,value) in activeCamInfo" :key="value">
+      <img v-show="showPic && value === dataSet.currentCamera" :src="key" alt="暂无图片" :onerror="imgOnError" style="width: 100%;">
     </div>
+    <div  v-show="showPic" class="text">{{ dataSet.currentCamera }}</div>
   </div>
 </template>
 
 <style lang="scss">
-#cameras{
-  // width: 400px;
-  // height: 250px;
-  // background: #191919;
-  // position: absolute;
-  // right: 8px;
-  // bottom: 65px;
-  // z-index: 999;
-  // display: flex;
-  // flex-wrap: wrap;
+#replayCameras{
   width: 300px;
   min-height: 150px;
   // background: #191919;
@@ -75,14 +43,18 @@ watch(
   display: flex;
   flex-wrap: wrap;
   color: #fff;
+
   .cameras-item{
-    // width: 200px;
-    // height: 125px;
     width: 100%;
     height: 100%;
     color: aliceblue;
     // box-shadow: 0px 0px 2px 0px rgba(235, 233, 233, 0.2);
     cursor: pointer;
+  }
+
+  .text {
+    width: 100%;
+    text-align: center;
   }
 }
 </style>

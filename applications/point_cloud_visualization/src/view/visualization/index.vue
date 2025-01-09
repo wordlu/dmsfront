@@ -1,42 +1,46 @@
+<!-- 重构版本 -->
 <template>
-  <div id="visualization">
-    <topBarVue />
+  <div id="thumbvisualization">
     <div class="view">
-      <toolBarVue />
       <div class="main">
         <div class="container">
-          <threeDView />
+          <threeDView v-if="!dataSet.loading" />
         </div>
         <cameras />
+        <toolBarVue />
         <videoBarVue />
       </div>
     </div>
   </div>
 </template>
 
-<script setup>
-import toolBarVue from "./components/toolBar.vue";
-import topBarVue from "./components/topBar.vue";
+<script setup lang="ts">
 import videoBarVue from "./components/videoBar.vue";
+import toolBarVue from "./components/toolBar.vue";
 import threeDView from "../../components/visualization/threeDView.vue";
 import cameras from "../../components/camera/cameras.vue";
-import { createHub } from '../../components/socket/socket';
-import { ref , watch } from 'vue';
+import { initAllSocket } from '../../components/socket/socket';
+import { ref , watch, onMounted } from 'vue';
 import { dataSetStore } from '../../pinia/dataSet';
+import { findAll } from '@/api/jsonApi'
+import gostore from '@/services/governance-store'
+
 const dataSet = dataSetStore();
-const activeCam = ref(dataSet.activeCam);
+// const viewportData = ref<any>(null);
 
-watch(()=>dataSet.activeCam,(newVal)=>{
-  dataSet.value = newVal
-},{deep:true})
+// onMounted(async () => {
+//   const usingViewport = await findAll('logger/models/viewports', {include: 'devices', 'filter[using]': true})
+//   gostore.reset()
+//   gostore.sync(usingViewport.data)
+//   viewportData.value = gostore.findAll('viewports')[0]
+//   createHub(viewportData.value);
+// })
 
-createHub();
-console.log("1:createHub")
-
+initAllSocket()
 </script>
 
 <style lang="scss">
-#visualization{
+#thumbvisualization{
   width: 100%;
   height: 100%;
   .view{
@@ -44,7 +48,7 @@ console.log("1:createHub")
     height: 100%;
     display: flex;
     #toolBar{
-      height: 100%;
+      height: 80%;
     }
     .main{
       flex: 1;
@@ -54,7 +58,8 @@ console.log("1:createHub")
       position: relative;
       .container{
         width: 100%;
-        height: 100%;
+        // height: 50%;
+        height: calc(100% - 80px);
       }
     }
     .vdr-container.active{
