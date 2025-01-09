@@ -55,8 +55,18 @@ watch(
 
 <style lang="scss">
 #cameras{
+  // width: 400px;
+  // height: 250px;
+  // background: #191919;
+  // position: absolute;
+  // right: 8px;
+  // bottom: 65px;
+  // z-index: 999;
+  // display: flex;
+  // flex-wrap: wrap;
   width: 300px;
-  min-height: 300px; 
+  min-height: 150px;
+  // background: #191919;
   background: #000;
   position: absolute;
   left: 8px;
@@ -66,9 +76,12 @@ watch(
   flex-wrap: wrap;
   color: #fff;
   .cameras-item{
+    // width: 200px;
+    // height: 125px;
     width: 100%;
     height: 100%;
     color: aliceblue;
+    // box-shadow: 0px 0px 2px 0px rgba(235, 233, 233, 0.2);
     cursor: pointer;
   }
 }
