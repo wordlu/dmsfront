@@ -128,11 +128,17 @@ export default {
     },
     getList(){
       // const tag_id = this.iconsall[0].id
-      func_gts_dataset({
+      const val = {
         category:this.$route.params.id === 'ORIGIN' ? 'ORIGIN' : 'RSU',
         // tag_id,
         ...this.params
-      }).then(res => {
+      }
+      if (this.$route.params.id === 'OBU') {
+        val.default_tag = '665fd575d232cb002faead00'
+      } else if (this.$route.params.id === 'RSU') {
+        val.default_tag = '665fd59fd232cb002faead04'
+      }
+      func_gts_dataset(val).then(res => {
         this.total = res.meta.count
         this.tableData = res.data.map(it => {
           const item = it.attributes
