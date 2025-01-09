@@ -3,7 +3,7 @@ import { onMounted , ref , computed , watch , onBeforeUnmount } from 'vue';
 import * as THREE from 'three';
 import { scene , renderer , setCamera , setControls , renderObjBox , setPointCloud , renderDUTBox } from './lib/initThree';
 import elementResizeDetectorMaker from 'element-resize-detector';
-import { pcdWsSend , camWsSend , encodeWs , allWsSend , ws } from '../socket/socket';
+import {allWsSend , ws } from '../socket/socket';
 import { dataSetStore } from '../../pinia/dataSet.js';
 
 const dataSet = dataSetStore();
@@ -110,9 +110,6 @@ onMounted(()=>{
 
 onBeforeUnmount(()=>{
   dataSet.loading = true;
-  pcdWsSend.close()
-  camWsSend.close()
-  encodeWs.close()
   allWsSend.close()
   ws.close()
 })

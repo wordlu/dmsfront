@@ -1,5 +1,6 @@
 <template>
   <div id="visualization">
+    <topBarVue />
     <div class="view">
       <toolBarVue />
       <div class="main">
@@ -15,6 +16,7 @@
 
 <script setup>
 import toolBarVue from "./components/toolBar.vue";
+import topBarVue from "./components/topBar.vue";
 import videoBarVue from "./components/videoBar.vue";
 import threeDView from "../../components/visualization/threeDView.vue";
 import cameras from "../../components/camera/cameras.vue";
