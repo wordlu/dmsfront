@@ -283,11 +283,47 @@ export const renderODBox = (data,odAllGroup,frame) => {
   return odAllGroup;
 }
 
-export const setPointCloud = (lidarDevices, initDisplays) => {
-  function getRandomHexColor() {
-    const randomColor = Math.floor(Math.random() * 16777215).toString(16); // 16777215 是 #ffffff 的十进制表示
-    return `#${randomColor.padStart(6, '0')}`; // 确保颜色代码为6位
+const generateColors = (startColor='#FF0000', steps=10) => {
+  // HEX -> RGB
+  function hexToRgb(hex) {
+    const bigint = parseInt(hex.slice(1), 16);
+    return {
+      r: (bigint >> 16) & 255,
+      g: (bigint >> 8) & 255,
+      b: bigint & 255,
+    };
   }
+
+  // RGB -> HEX
+  function rgbToHex(r, g, b) {
+    return (
+      '#' +
+      [r, g, b]
+        .map((x) => x.toString(16).padStart(2, '0'))
+        .join('')
+        .toUpperCase()
+    );
+  }
+
+  const colors = [];
+  let currentColor = hexToRgb(startColor);
+
+  for (let i = 0; i < steps; i++) {
+    colors.push(rgbToHex(currentColor.r, currentColor.g, currentColor.b));
+    // 每次递增更大的步长
+    currentColor.r = (currentColor.r + 100) % 256;
+    currentColor.g = (currentColor.g + 100) % 256;
+    currentColor.b = (currentColor.b + 100) % 256;
+  }
+
+  return colors;
+}
+
+export const setPointCloud = (lidarDevices, initDisplays) => {
+  // function getRandomHexColor() {
+  //   const randomColor = Math.floor(Math.random() * 16777215).toString(16); // 16777215 是 #ffffff 的十进制表示
+  //   return `#${randomColor.padStart(6, '0')}`; // 确保颜色代码为6位
+  // }
   
   function initpoint(obj) {
     for (let key in obj) {
@@ -297,13 +333,13 @@ export const setPointCloud = (lidarDevices, initDisplays) => {
     }
   }
   lidarDevices.forEach((item,index)=>{
-    const colorvalue = getRandomHexColor()
+    const colorsArray = generateColors()
     const sizevalue = 0.01
     dataSetStore.pointSizeInit = sizevalue
     renderObject[item] = {
       geometry: new THREE.BufferGeometry(),
       material:  new THREE.PointsMaterial({
-        color: colorvalue,
+        color: colorsArray[index],
         size: sizevalue,
       })
     }

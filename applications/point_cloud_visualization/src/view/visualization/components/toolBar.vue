@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { dataSetStore } from '@/pinia/dataSet.js';
-import { setCameraPosition, setPointSize } from '../../../components/visualization/lib/replayInitThree'
-import { changeCamera } from '../../../components/socket/replaysocket';
+import { setCameraPosition, setPointSize } from '@/components/visualization/lib/initThree'
+import { changeCamera } from '@/components/socket/socket';
 import { watch, ref } from 'vue';
 
 const dataSet = dataSetStore();

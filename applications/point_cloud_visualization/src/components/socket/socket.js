@@ -163,11 +163,9 @@ function parseTimestamp(timetamp) {
 }
 
 export function downloadFrame(frame_index) {
-  const deviceHub = viewportData['device-hub']
-  const lidarOrCameraDevice = deviceHub?.filter(it => it.type === 'lidar' || it.type === 'camera')?.map(it => it.id)
-  const devices = currentSelectedSensor.filter(it => lidarOrCameraDevice.includes(it))?.toString()
   const dataset = getQueryString('dataset')
-  const url = `http://loggertrash/replay/download_frames?dataset=${dataset}&devices=${devices}&frame_index=${frame_index}`
+  const devices = Object.values(dataSet.info.devices).flat().toString()
+  const url = `http://10.86.24.100:5000/download_frames?dataset=${dataset}&devices=${devices}&frame_index=${frame_index}`
   window.open(url, '_blank')
 }
 
@@ -246,11 +244,8 @@ function renderFrame(frameData) {
     // 渲染摄像头数据
     dataSet.cameraDevices.forEach((key, index) => {
       const res = result.slice(splitInfo[key][0], splitInfo[key][1])
-      debugger
       if (dataSet.currentCamera == key) {
-        let url = arrayBufferToBase64(res)
-        dataSet.activeCamInfo[key] = url
-
+        dataSet.activeCamInfo[key] = res
       }
     })
 
