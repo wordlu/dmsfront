@@ -17,11 +17,11 @@
 <script setup lang="ts">
 import videoBarVue from "./components/videoBar.vue";
 import toolBarVue from "./components/toolBar.vue";
-import threeDView from "../../components/visualization/threeDView.vue";
-import cameras from "../../components/camera/cameras.vue";
-import { initAllSocket } from '../../components/socket/socket';
+import threeDView from "@/components/visualization/threeDView.vue";
+import cameras from "@/components/camera/cameras.vue";
+import { initAllSocket } from '@/components/socket/socket';
 import { ref , watch, onMounted } from 'vue';
-import { dataSetStore } from '../../pinia/dataSet';
+import { dataSetStore } from '@/pinia/dataSet';
 import { findAll } from '@/api/jsonApi'
 import gostore from '@/services/governance-store'
 

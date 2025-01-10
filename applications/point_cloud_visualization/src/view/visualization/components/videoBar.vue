@@ -40,9 +40,9 @@
 </template>
 
 <script setup>
-import { dataSetStore } from '../../../pinia/dataSet'
+import { dataSetStore } from '@/pinia/dataSet'
 import { ref , watch , computed } from 'vue'
-import { allWsSend, startPlaying, stopPlaying, downloadFrame } from '../../../components/socket/socket'
+import { allWsSend, startPlaying, stopPlaying, downloadFrame } from '@/components/socket/socket'
 import * as THREE from 'three';
 
 const startframe = ref(0)

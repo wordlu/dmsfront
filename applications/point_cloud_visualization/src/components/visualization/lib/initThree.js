@@ -13,7 +13,7 @@ let renderObject = {}
 //创建一个三维场景
 const scene = new THREE.Scene()
 //创建辅助坐标轴
-const axesHelper = new THREE.AxesHelper(10)
+const axesHelper = new THREE.AxesHelper(5)
 scene.add(axesHelper)
 const createLabelSprite = (text, position, rotation = new THREE.Vector3(0, 0, 0), group) => {
   // 创建 canvas 并获取其上下文

@@ -1,7 +1,7 @@
-import { Post } from "../../api/api";
+import { Post } from "@/api/api";
 import jsCookie from "js-cookie";
 import { ref , onMounted } from 'vue';
-import { dataSetStore } from '../../pinia/dataSet.js';
+import { dataSetStore } from '@/pinia/dataSet.js';
 import { DracoPoint, scene, clearGeometry, updateGeometry, renderODBox, renderObjBox, renderDUTBox } from '../visualization/lib/initThree';
 import * as THREE from 'three'
 
@@ -41,8 +41,10 @@ let refAllGroup = { //当前帧目标物组合
 export const initAllSocket = () => {
   dataSet = dataSetStore();
   dataSet.loading = true;
-  // allWs = new WebSocket(`${podUrl.value}all`);
-  allWs = new WebSocket("ws://10.86.24.100:5000/frames?dataset=20250104161837_1ff43abb04c690baebf593916d082948");
+  const dataset = getQueryString('dataset')
+  const ip = location.origin.split('dms.')[1]
+  const url = `ws://dms.${ip}/api/func-replay/frames?dataset=${dataset}`
+  allWs = new WebSocket(url);
 
   allWs.onopen = function () {
     console.log("开启点云数据通道all")
@@ -164,8 +166,8 @@ function parseTimestamp(timetamp) {
 
 export function downloadFrame(frame_index) {
   const dataset = getQueryString('dataset')
-  const devices = Object.values(dataSet.info.devices).flat().toString()
-  const url = `http://10.86.24.100:5000/download_frames?dataset=${dataset}&devices=${devices}&frame_index=${frame_index}`
+  const devices = Object.values(dataSet.info.devices)?.flat()?.toString()
+  const url = `/api/func-replay/download_frames?dataset=${dataset}&devices=${devices}&frame_index=${frame_index}`
   window.open(url, '_blank')
 }
 
@@ -182,17 +184,15 @@ let playInterval;
 
 export const changeCamera = (camera) => {
   const frameData = bufferedFrames.find(it => it.splitInfo.frame_index === dataSet.activefame);
+  if (!frameData) return;
   const ArrayBufferData = frameData.ArrayBufferData;
   const splitInfo = frameData.splitInfo;
   reader.readAs('ArrayBuffer', ArrayBufferData, function (result) {
     // 渲染摄像头数据
     dataSet.cameraDevices.forEach((key, index) => {
       const res = result.slice(splitInfo[key][0], splitInfo[key][1])
-      if (camera == key) {
-        let url = arrayBufferToBase64(res)
-        if (url) {
-          dataSet.activeCamInfo[key] = url
-        }
+      if (camera == key && res) {
+        dataSet.activeCamInfo[key] = res
       }
     })
   })

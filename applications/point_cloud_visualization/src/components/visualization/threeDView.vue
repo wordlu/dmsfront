@@ -21,7 +21,7 @@ import * as THREE from 'three';
 import { scene , renderer , setCamera , setControls , renderObjBox , setPointCloud , renderDUTBox } from './lib/initThree';
 import elementResizeDetectorMaker from 'element-resize-detector';
 import {allWsSend , ws } from '../socket/socket';
-import { dataSetStore } from '../../pinia/dataSet.js';
+import { dataSetStore } from '@/pinia/dataSet.js';
 
 const dataSet = dataSetStore();
 const loading = ref(dataSet.loading)
