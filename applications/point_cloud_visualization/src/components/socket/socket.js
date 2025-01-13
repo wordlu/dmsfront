@@ -43,7 +43,8 @@ export const initAllSocket = () => {
   dataSet.loading = true;
   const dataset = getQueryString('dataset')
   const ip = location.origin.split('dms.')[1]
-  const url = `ws://dms.${ip}/api/func-replay/frames?dataset=${dataset}`
+  // const url = `ws://dms.${ip}/api/func-replay/frames?dataset=${dataset}`
+  const url = `ws://${location.hostname}/api/func-replay/frames?dataset=${dataset}`
   allWs = new WebSocket(url);
 
   allWs.onopen = function () {
@@ -83,6 +84,14 @@ export const allWsSend = (frame, playvalue, request_count_val) => {
       "request_index": frame,
       "request_count": request_count_val || request_count,
       "skip": 1
+    }
+
+    if(getQueryString('endtime')){
+      options.end_ts = parseTimestamp(getQueryString('endtime'));
+    }
+
+    if(getQueryString('starttime')){
+      options.start_ts = parseTimestamp(getQueryString('starttime'));
     }
 
     allWs.send(JSON.stringify(options));
