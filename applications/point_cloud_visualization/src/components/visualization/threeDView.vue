@@ -1,13 +1,29 @@
+<template>
+  <div id="threeDView">
+    <div class="loading-3d" v-if="loading">
+      <div class="preload-2">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <div class="loadingText">
+        {{ $t('数据解压中请耐心等待') }}...
+      </div>
+    </div>
+    <div id="three"></div>
+  </div>
+</template>
+
 <script setup>
 import { onMounted , ref , computed , watch , onBeforeUnmount } from 'vue';
 import * as THREE from 'three';
 import { scene , renderer , setCamera , setControls , renderObjBox , setPointCloud , renderDUTBox } from './lib/initThree';
 import elementResizeDetectorMaker from 'element-resize-detector';
-import { pcdWsSend , camWsSend , encodeWs , allWsSend , ws } from '../socket/socket';
-import { dataSetStore } from '../../pinia/dataSet.js';
+import {allWsSend , ws } from '../socket/socket';
+import { dataSetStore } from '@/pinia/dataSet.js';
 
 const dataSet = dataSetStore();
-
 const loading = ref(dataSet.loading)
 
 watch(()=>dataSet.loading,(newVal)=>{
@@ -26,8 +42,7 @@ const initThree = async () =>{
   renderer.render(scene,camera); // 创建渲染器
   setControls(camera); // 创建轨道控制器
   document.getElementById('three')?.appendChild(renderer.domElement); // 将渲染器的 DOM 元素添加到指定的 div 中
-
-  setPointCloud(); //  创建点云并添加到场景中
+  setPointCloud(dataSet.lidarDevices, dataSet.initDisplays); //  创建点云并添加到场景中
 
   var animate = function () {
     renderer.render(scene, camera);
@@ -110,31 +125,13 @@ onMounted(()=>{
 
 onBeforeUnmount(()=>{
   dataSet.loading = true;
-  pcdWsSend.close()
-  camWsSend.close()
-  encodeWs.close()
   allWsSend.close()
   ws.close()
 })
 
 </script>
 
-<template>
-  <div id="threeDView">
-    <div class="loading-3d" v-if="loading">
-      <div class="preload-2">
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-      </div>
-      <div class="loadingText">
-        {{ $t('数据解压中请耐心等待') }}...
-      </div>
-    </div>
-    <div id="three"></div>
-  </div>
-</template>
+
 
 <style lang="scss">
 #threeDView{

@@ -1,10 +1,9 @@
-
 <script setup>
 
 </script>
 
 <template>
-  <div id="topBar">
+  <div id="toolBar">
     
   </div>
 </template>

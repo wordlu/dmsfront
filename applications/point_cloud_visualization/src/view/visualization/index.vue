@@ -1,75 +1,46 @@
-<!-- 第一版原始版本 -->
-<script setup>
-import toolBarVue from "./components/toolBar.vue";
-import topBarVue from "./components/topBar.vue";
-import videoBarVue from "./components/videoBar.vue";
-import threeDView from "../../components/visualization/threeDView.vue";
-import cameras from "../../components/camera/cameras.vue";
-import { createHub } from '../../components/socket/socket';
-import { ref , watch } from 'vue';
-import { dataSetStore } from '../../pinia/dataSet';
-const dataSet = dataSetStore();
-const activeCam = ref(dataSet.activeCam);
-
-watch(()=>dataSet.activeCam,(newVal)=>{
-  dataSet.value = newVal
-},{deep:true})
-
-createHub();
-console.log("1:createHub")
-
-function print(val) {
-  document.getElementById('activeCamImg').style.width= document.getElementById('draggable-container').offsetWidth+'px'
-}
-
-const x = ref(document.documentElement.clientWidth - 408)
-const y = ref(document.documentElement.clientHeight - 620)
-
-// <Vue3DraggableResizable
-//   :initW="400"
-//   :initH="300"
-//   :x="x"
-//   :y="y"
-//   v-model:w="w"
-//   v-model:h="h"
-//   v-model:active="active"
-//   :draggable="true"
-//   :resizable="true"
-//   :parent="true"
-//   @activated="print('activated')"
-//   @deactivated="print('deactivated')"
-//   @drag-start="print('drag-start')"
-//   @resize-start="print('resize-start')"
-//   @dragging="print('dragging')"
-//   @resizing="print('resizing')"
-//   @drag-end="print('drag-end')"
-//   @resize-end="print('resize-end')"
-//   style="z-index: 9999;border: 1px solid rgba(235, 233, 233, 0.2);"
-// >
-//   <div class="draggable-container" id="draggable-container" style="color: #ffffff;width: 100%;height: 100%;">
-//     <img id="activeCamImg" :src="activeCam.value" />
-//   </div>
-// </Vue3DraggableResizable>
-</script>
-
+<!-- 重构版本 -->
 <template>
-  <div id="visualization">
-    <topBarVue />
+  <div id="thumbvisualization">
     <div class="view">
-      <toolBarVue />
       <div class="main">
         <div class="container">
-          <threeDView />
+          <threeDView v-if="!dataSet.loading" />
         </div>
         <cameras />
+        <toolBarVue />
         <videoBarVue />
       </div>
     </div>
   </div>
 </template>
 
+<script setup lang="ts">
+import videoBarVue from "./components/videoBar.vue";
+import toolBarVue from "./components/toolBar.vue";
+import threeDView from "@/components/visualization/threeDView.vue";
+import cameras from "@/components/camera/cameras.vue";
+import { initAllSocket } from '@/components/socket/socket';
+import { ref , watch, onMounted } from 'vue';
+import { dataSetStore } from '@/pinia/dataSet';
+import { findAll } from '@/api/jsonApi'
+import gostore from '@/services/governance-store'
+
+const dataSet = dataSetStore();
+// const viewportData = ref<any>(null);
+
+// onMounted(async () => {
+//   const usingViewport = await findAll('logger/models/viewports', {include: 'devices', 'filter[using]': true})
+//   gostore.reset()
+//   gostore.sync(usingViewport.data)
+//   viewportData.value = gostore.findAll('viewports')[0]
+//   createHub(viewportData.value);
+// })
+
+initAllSocket()
+</script>
+
 <style lang="scss">
-#visualization{
+#thumbvisualization{
   width: 100%;
   height: 100%;
   .view{
@@ -77,7 +48,7 @@ const y = ref(document.documentElement.clientHeight - 620)
     height: 100%;
     display: flex;
     #toolBar{
-      height: 100%;
+      height: 80%;
     }
     .main{
       flex: 1;
@@ -87,7 +58,8 @@ const y = ref(document.documentElement.clientHeight - 620)
       position: relative;
       .container{
         width: 100%;
-        height: 100%;
+        // height: 50%;
+        height: calc(100% - 80px);
       }
     }
     .vdr-container.active{

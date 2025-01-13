@@ -11,7 +11,7 @@ export default {
     }
   },
   created(){
-    this.iframeUrl += `?dataset=${this.$route.params.dataset}&app_name=${this.$route.params.app_name}&client_name=${window.server.client_name}`
+    this.iframeUrl += `?dataset=datasets${this.$route.query.datasetprefix}&app_name=${this.$route.params.app_name}&client_name=${window.server.client_name}`
   }
 }
 </script>
