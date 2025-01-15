@@ -18,7 +18,7 @@
 <script setup>
 import { onMounted , ref , computed , watch , onBeforeUnmount } from 'vue';
 import * as THREE from 'three';
-import { scene , renderer , setCamera , setControls , renderObjBox , setPointCloud , renderDUTBox } from './lib/initThree';
+import { scene, renderer, setCamera, setControls, setPointCloud } from './lib/initThree';
 import elementResizeDetectorMaker from 'element-resize-detector';
 import {allWsSend , ws } from '../socket/socket';
 import { dataSetStore } from '@/pinia/dataSet.js';

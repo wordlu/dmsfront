@@ -123,114 +123,20 @@ export const setControlsEnable = (val) => {
   controls.enablePan = val; // 禁用平移 
 }
 
-//设置obj box框对象的方法
-export const renderObjBox = (data,allGroup) => {
-  let group = new Array()
-  data.forEach((item,index)=>{
-    // 创建一个立方体几何体
-    const geometry = new THREE.BoxGeometry(item.obj_dimension_x_dut, item.obj_dimension_y_dut, item.obj_dimension_z_dut);
-    // 创建一个材质
-    const material = new THREE.MeshBasicMaterial({
-      color: 0x67C23A,
-      transparent:true,
-      opacity:0.6
-    })
-
-    // 利用几何体和材质生成网格模型
-    const mesh = new THREE.Mesh(geometry, material);
-
-    // 立方体几何体box作为EdgesGeometry参数创建一个新的几何体
-    const edges = new THREE.EdgesGeometry(geometry);
-
-    // 立方体线框，不显示中间的斜线
-    const edgesMaterial = new THREE.LineBasicMaterial({
-      color: 0x67C23A
-    })
-
-    const line = new THREE.LineSegments(edges,edgesMaterial);
-
-    // 网格模型和网格模型对应的轮廓线框插入到场景中
-
-    mesh.position.x = item.obj_x_ref
-    mesh.position.y = item.obj_y_ref
-    mesh.position.z = item.obj_z_ref
-
-    line.position.x = item.obj_x_ref
-    line.position.y = item.obj_y_ref
-    line.position.z = item.obj_z_ref
-
-    //角度 = 弧度 * 180 / Math.PI
-    let angle = item.obj_yaw_ref * 180 / Math.PI
-
-    mesh.rotation.set(0, 0, item.obj_yaw_ref, "XZY");
-    line.rotation.set(0, 0, item.obj_yaw_ref, "XZY");
-    // 把网格模型添加到场景中
-    scene.add(mesh,line);
-    group.push({mesh:mesh,line:line})
-  })
-  allGroup.list.push(group)
-  return allGroup;
-}
-
-//设置obj box框对象的方法
-export const renderDUTBox = (data,dutAllGroup) => {
-  let group = new Array()
-  data.forEach((item,index)=>{
-    // 创建一个立方体几何体
-    const geometry = new THREE.BoxGeometry(item.obj_dimension_x_dut, item.obj_dimension_y_dut, item.obj_dimension_z_dut);
-    // 创建一个材质
-    const material = new THREE.MeshBasicMaterial({
-      color: 0x409EFF,
-      transparent:true,
-      opacity:0.6
-    })
-
-    // 利用几何体和材质生成网格模型
-    const mesh = new THREE.Mesh(geometry, material);
-
-    // 立方体几何体box作为EdgesGeometry参数创建一个新的几何体
-    const edges = new THREE.EdgesGeometry(geometry);
-
-    // 立方体线框，不显示中间的斜线
-    const edgesMaterial = new THREE.LineBasicMaterial({
-      color: 0x409EFF
-    })
-
-    const line = new THREE.LineSegments(edges,edgesMaterial);
-
-    // 网格模型和网格模型对应的轮廓线框插入到场景中
-
-    mesh.position.x = item.obj_x_dut
-    mesh.position.y = item.obj_y_dut
-    mesh.position.z = item.obj_z_dut
-
-    line.position.x = item.obj_x_dut
-    line.position.y = item.obj_y_dut
-    line.position.z = item.obj_z_dut
-
-    //角度 = 弧度 * 180 / Math.PI
-    let angle = item.obj_yaw_dut * 180 / Math.PI
-
-    mesh.rotation.set(0, 0, item.obj_yaw_dut, "XZY");
-    line.rotation.set(0, 0, item.obj_yaw_dut, "XZY");
-    // 把网格模型添加到场景中
-    scene.add(mesh,line);
-    group.push({mesh:mesh,line:line})
-  })
-  dutAllGroup.list.push(group)
-  return dutAllGroup;
-}
-
 //设置od box框对象方法
-export const renderODBox = (data,odAllGroup,frame) => {
+export const renderODBox = (data,odAllGroup,frame,name) => {
   if(!odAllGroup.list[frame]){
+    let colorvalue = 0xF47A20
+    if (name === 'dut' || name === 'ref') {
+      colorvalue = name === 'ref' ? 0x409EFF : 0x00ff73
+    }
     let group = new Array()
     data.forEach((item,index)=>{
       // 创建一个立方体几何体
       const geometry = new THREE.BoxGeometry(item.dimensions_x, item.dimensions_y, item.dimensions_z);
       // 创建一个材质
       const material = new THREE.MeshBasicMaterial({
-        color: 0xF47A20,
+        color: colorvalue,
         transparent:true,
         opacity:0.6
       })
@@ -243,7 +149,7 @@ export const renderODBox = (data,odAllGroup,frame) => {
 
       // 立方体线框，不显示中间的斜线
       const edgesMaterial = new THREE.LineBasicMaterial({
-        color: 0xF47A20
+        color: colorvalue
       })
 
       const line = new THREE.LineSegments(edges,edgesMaterial);
@@ -283,47 +189,9 @@ export const renderODBox = (data,odAllGroup,frame) => {
   return odAllGroup;
 }
 
-const generateColors = (startColor='#FF0000', steps=10) => {
-  // HEX -> RGB
-  function hexToRgb(hex) {
-    const bigint = parseInt(hex.slice(1), 16);
-    return {
-      r: (bigint >> 16) & 255,
-      g: (bigint >> 8) & 255,
-      b: bigint & 255,
-    };
-  }
-
-  // RGB -> HEX
-  function rgbToHex(r, g, b) {
-    return (
-      '#' +
-      [r, g, b]
-        .map((x) => x.toString(16).padStart(2, '0'))
-        .join('')
-        .toUpperCase()
-    );
-  }
-
-  const colors = [];
-  let currentColor = hexToRgb(startColor);
-
-  for (let i = 0; i < steps; i++) {
-    colors.push(rgbToHex(currentColor.r, currentColor.g, currentColor.b));
-    // 每次递增更大的步长
-    currentColor.r = (currentColor.r + 100) % 256;
-    currentColor.g = (currentColor.g + 100) % 256;
-    currentColor.b = (currentColor.b + 100) % 256;
-  }
-
-  return colors;
-}
 
 export const setPointCloud = (lidarDevices, initDisplays) => {
-  // function getRandomHexColor() {
-  //   const randomColor = Math.floor(Math.random() * 16777215).toString(16); // 16777215 是 #ffffff 的十进制表示
-  //   return `#${randomColor.padStart(6, '0')}`; // 确保颜色代码为6位
-  // }
+  const colorsArray = ["#FF0000", "#00FF00", "#0000FF", "#7D4B8A", "#FFD321", "#ed09f5",   "#10f5e9", "#A9E15F", "#8B35F5",  "#039ef8", "#AFAADA", ]
   
   function initpoint(obj) {
     for (let key in obj) {
@@ -333,8 +201,7 @@ export const setPointCloud = (lidarDevices, initDisplays) => {
     }
   }
   lidarDevices.forEach((item,index)=>{
-    const colorsArray = generateColors()
-    const sizevalue = 0.01
+    const sizevalue = 0.05
     dataSetStore.pointSizeInit = sizevalue
     renderObject[item] = {
       geometry: new THREE.BufferGeometry(),
