@@ -2,7 +2,7 @@ import { Post } from "@/api/api";
 import jsCookie from "js-cookie";
 import { ref , onMounted } from 'vue';
 import { dataSetStore } from '@/pinia/dataSet.js';
-import { DracoPoint, scene, clearGeometry, updateGeometry, renderODBox, renderObjBox, renderDUTBox } from '../visualization/lib/initThree';
+import { DracoPoint, scene, clearGeometry, updateGeometry, renderODBox, } from '../visualization/lib/initThree';
 import * as THREE from 'three'
 
 
@@ -43,14 +43,11 @@ export const initAllSocket = () => {
   dataSet.loading = true;
   const dataset = getQueryString('dataset')
   const kpi = getQueryString('kpi')
-  // const ip = location.origin.split('dms.')[1]
-  // const url = `ws://dms.${ip}/api/func-replay/frames?dataset=${dataset}`
-  let url = `ws://10.86.24.100:5000/api/frames?dataset=${dataset}`
+  let url = `ws://${location.hostname}/api/func-replay/frames?dataset=${dataset}`
   if (kpi) {
     url += `&kpi=${kpi}`
   }
-  url = "ws://10.86.24.100:5000/frames?dataset=datasets/liangdao/20250104161837_1ff43abb04c690baebf593916d082948&kpi=flow_jy_kpi_20250113_101359_360425"
-  // const url = `ws://${location.hostname}/api/func-replay/frames?dataset=${dataset}`
+  // url = "ws://10.86.24.100:5000/frames?dataset=datasets/liangdao/20250104161837_1ff43abb04c690baebf593916d082948&kpi=flow_jy_kpi_20250113_101359_360425"
   allWs = new WebSocket(url);
 
   allWs.onopen = function () {
@@ -229,7 +226,7 @@ export const startPlaying = () => {
         dataSet.activefame = dataSet.info.frame_count
       }
     }
-  }, 100); //每秒 10 帧
+  }, request_count*10);// 每秒 10 帧
 }
 
 // 结束播放
@@ -265,65 +262,34 @@ function renderFrame(frameData) {
     })
 
     // 渲染OD数据
-    const odkey = Object.keys(splitInfo).find(it => it.indexOf('od') > -1)
-    if (!splitInfo['perception'] && !odkey) return;
-    const name = odkey || 'perception'
-    const perception = result.slice(splitInfo[name][0],splitInfo[name][1])
-    const str = arrayBufferToString(perception)
-    const obj = str && JSON.parse(str)
-    const data = obj || []
-    group.clear();
-    if (data && data.length > 0) {
-      // 生成车辆的框
-      odAllGroup = renderODBox(data, odAllGroup, dataSet.activefame);
-      // 检查是否有框生成
-      if (odAllGroup.list.length > 0) {
-        odAllGroup = removeOdData(odAllGroup, dataSet.activefame);
-        if (odAllGroup.list[dataSet.activefame]) {
-          odAllGroup.list[dataSet.activefame].forEach((item, index) => {
-            odAllGroup[`allGroup_${dataSet.activefame}_${index}`] = new THREE.Group();
-            odAllGroup[`allGroup_${dataSet.activefame}_${index}`].add(item.mesh);
-            odAllGroup[`allGroup_${dataSet.activefame}_${index}`].add(item.line);
-            item.textSprite && odAllGroup[`allGroup_${dataSet.activefame}_${index}`].add(item.textSprite);
-            item.arrowHelper && odAllGroup[`allGroup_${dataSet.activefame}_${index}`].add(item.arrowHelper);
-            item.arrowTextMesh && odAllGroup[`allGroup_${dataSet.activefame}_${index}`].add(item.arrowTextMesh);
-            group.add(odAllGroup[`allGroup_${dataSet.activefame}_${index}`]);
-          })
+    dataSet.info?.devices?.od.forEach(odkey => {
+      const name = odkey
+      const perception = result.slice(splitInfo[name][0],splitInfo[name][1])
+      const str = arrayBufferToString(perception)
+      const obj = str && JSON.parse(str)
+      const data = obj || []
+      group.clear();
+      if (data && data.length > 0) {
+        // 生成车辆的框
+        odAllGroup = renderODBox(data, odAllGroup, dataSet.activefame, name);
+        // 检查是否有框生成
+        if (odAllGroup.list.length > 0) {
+          odAllGroup = removeOdData(odAllGroup, dataSet.activefame);
+          if (odAllGroup.list[dataSet.activefame]) {
+            odAllGroup.list[dataSet.activefame].forEach((item, index) => {
+              odAllGroup[`allGroup_${dataSet.activefame}_${index}`] = new THREE.Group();
+              odAllGroup[`allGroup_${dataSet.activefame}_${index}`].add(item.mesh);
+              odAllGroup[`allGroup_${dataSet.activefame}_${index}`].add(item.line);
+              item.textSprite && odAllGroup[`allGroup_${dataSet.activefame}_${index}`].add(item.textSprite);
+              item.arrowHelper && odAllGroup[`allGroup_${dataSet.activefame}_${index}`].add(item.arrowHelper);
+              item.arrowTextMesh && odAllGroup[`allGroup_${dataSet.activefame}_${index}`].add(item.arrowTextMesh);
+              group.add(odAllGroup[`allGroup_${dataSet.activefame}_${index}`]);
+            })
+          }
         }
       }
-    }
-
-
-    // 渲染DUT数据
-    const odkeydut = Object.keys(splitInfo).find(it => it.indexOf('dut') > -1)
-    if (!splitInfo['perception'] && !odkeydut) return;
-    const namedut = odkeydut || 'perception'
-    const perceptiondut = result.slice(splitInfo[namedut][0],splitInfo[namedut][1])
-    const strdut = arrayBufferToString(perceptiondut)
-    const objdut = strdut && JSON.parse(strdut)
-    const datadut = objdut || []
-    group.clear();
-    if (objdut && objdut.length > 0) {
-      odAllGroup = renderDUTBox(objdut, odAllGroup, dataSet.activefame);
-      // 检查是否有框生成
-      if (odAllGroup.list.length > 0) {
-        odAllGroup = removeOdData(odAllGroup, dataSet.activefame);
-        if (odAllGroup.list[dataSet.activefame]) {
-          odAllGroup.list[dataSet.activefame].forEach((item, index) => {
-            odAllGroup[`allGroup_${dataSet.activefame}_${index}`] = new THREE.Group();
-            odAllGroup[`allGroup_${dataSet.activefame}_${index}`].add(item.mesh);
-            odAllGroup[`allGroup_${dataSet.activefame}_${index}`].add(item.line);
-            item.textSprite && odAllGroup[`allGroup_${dataSet.activefame}_${index}`].add(item.textSprite);
-            item.arrowHelper && odAllGroup[`allGroup_${dataSet.activefame}_${index}`].add(item.arrowHelper);
-            item.arrowTextMesh && odAllGroup[`allGroup_${dataSet.activefame}_${index}`].add(item.arrowTextMesh);
-            group.add(odAllGroup[`allGroup_${dataSet.activefame}_${index}`]);
-          })
-        }
-      }
-    }
+    })
   });
-
-  
 }
 
 //去除已经渲染过的od数据
