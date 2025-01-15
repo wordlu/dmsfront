@@ -182,7 +182,8 @@ export const renderODBox = (data,odAllGroup,frame) => {
     }
     const speed = calculateSpeed()
     const distance = calculateDistance()
-    const text = `ID:${item.id}, ${item.type}, ${speed ? speed.toFixed(2) : '0' }m/s, ${distance ? distance.toFixed(2) : '0' }m`
+    const dimensionsPoints = Math.floor(item.dimensions_points)
+    const text = `ID:${item.id}, ${item.type}, ${speed ? speed.toFixed(2) : '0' }m/s, ${distance ? distance.toFixed(2) : '0' }m, ${dimensionsPoints ? dimensionsPoints : 0 }`
     const textSprite = createLabelSprite(
       text,
       new THREE.Vector3(item.position_x, item.position_y + item.dimensions_y / 2, item.position_z+1),
