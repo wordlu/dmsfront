@@ -42,9 +42,15 @@ export const initAllSocket = () => {
   dataSet = dataSetStore();
   dataSet.loading = true;
   const dataset = getQueryString('dataset')
-  const ip = location.origin.split('dms.')[1]
+  const kpi = getQueryString('kpi')
+  // const ip = location.origin.split('dms.')[1]
   // const url = `ws://dms.${ip}/api/func-replay/frames?dataset=${dataset}`
-  const url = `ws://${location.hostname}/api/func-replay/frames?dataset=${dataset}`
+  let url = `ws://10.86.24.100:5000/api/frames?dataset=${dataset}`
+  if (kpi) {
+    url += `&kpi=${kpi}`
+  }
+  url = "ws://10.86.24.100:5000/frames?dataset=datasets/liangdao/20250104161837_1ff43abb04c690baebf593916d082948&kpi=flow_jy_kpi_20250113_101359_360425"
+  // const url = `ws://${location.hostname}/api/func-replay/frames?dataset=${dataset}`
   allWs = new WebSocket(url);
 
   allWs.onopen = function () {
@@ -286,7 +292,38 @@ function renderFrame(frameData) {
         }
       }
     }
+
+
+    // 渲染DUT数据
+    const odkeydut = Object.keys(splitInfo).find(it => it.indexOf('dut') > -1)
+    if (!splitInfo['perception'] && !odkeydut) return;
+    const namedut = odkeydut || 'perception'
+    const perceptiondut = result.slice(splitInfo[namedut][0],splitInfo[namedut][1])
+    const strdut = arrayBufferToString(perceptiondut)
+    const objdut = strdut && JSON.parse(strdut)
+    const datadut = objdut || []
+    group.clear();
+    if (objdut && objdut.length > 0) {
+      odAllGroup = renderDUTBox(objdut, odAllGroup, dataSet.activefame);
+      // 检查是否有框生成
+      if (odAllGroup.list.length > 0) {
+        odAllGroup = removeOdData(odAllGroup, dataSet.activefame);
+        if (odAllGroup.list[dataSet.activefame]) {
+          odAllGroup.list[dataSet.activefame].forEach((item, index) => {
+            odAllGroup[`allGroup_${dataSet.activefame}_${index}`] = new THREE.Group();
+            odAllGroup[`allGroup_${dataSet.activefame}_${index}`].add(item.mesh);
+            odAllGroup[`allGroup_${dataSet.activefame}_${index}`].add(item.line);
+            item.textSprite && odAllGroup[`allGroup_${dataSet.activefame}_${index}`].add(item.textSprite);
+            item.arrowHelper && odAllGroup[`allGroup_${dataSet.activefame}_${index}`].add(item.arrowHelper);
+            item.arrowTextMesh && odAllGroup[`allGroup_${dataSet.activefame}_${index}`].add(item.arrowTextMesh);
+            group.add(odAllGroup[`allGroup_${dataSet.activefame}_${index}`]);
+          })
+        }
+      }
+    }
   });
+
+  
 }
 
 //去除已经渲染过的od数据
