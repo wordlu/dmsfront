@@ -314,27 +314,22 @@ export default {
       // 标定文件 主杆 2号杆.... 9号杆
         {
           label: '标定数据集',
-          model: 'datasetValue0',
           value: 'emptydataset'
         },
         {
           label: '主杆',
-          model: 'datasetValue1',
           value: 'emptydataset'
         },
         {
           label: '杆2',
-          model: 'datasetValue2',
           value: 'emptydataset'
         },
         {
           label: '杆3',
-          model: 'datasetValue2',
           value: 'emptydataset'
         },
         {
           label: '杆4',
-          model: 'datasetValue2',
           value: 'emptydataset'
         },
         {
@@ -344,22 +339,18 @@ export default {
         },
         {
           label: '杆6',
-          model: 'datasetValue2',
           value: 'emptydataset'
         },
         {
           label: '杆7',
-          model: 'datasetValue2',
           value: 'emptydataset'
         },
         {
           label: '杆8',
-          model: 'datasetValue2',
           value: 'emptydataset'
         },
         {
           label: '杆9',
-          model: 'datasetValue2',
           value: 'emptydataset'
         },
 
