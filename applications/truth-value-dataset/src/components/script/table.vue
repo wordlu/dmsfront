@@ -7,7 +7,7 @@
     <div class="head">
       <div class="title">
         <i class="el-icon-s-order"></i>
-        <span>{{ $route.params.id == 'OBU' ? "车端" : "场端" }}({{ total }})</span>
+        <span>{{ getHeader() }}({{ total }})</span>
       </div>
       <div class="btn-area">
         <el-button size="mini" icon="el-icon-caret-right" class="create-task" @click="createTask">创建任务</el-button>
@@ -111,19 +111,32 @@
       width="30%" :before-close="handleClose">
       <span>
         <el-form :model="ruleForm" :rules="rules" ref="ruleForm" size="mini" label-width="100px" class="create-task">
-          <el-form-item label="数据集:" prop="datasetValue">
-            <div class="dataset-select">
-              <el-radio-group v-model="datasetcat" style="margin-bottom: 20px;" disabled>
-                <el-radio-button label="OBU">车端</el-radio-button>
-                <el-radio-button label="RSU">场端</el-radio-button>
-              </el-radio-group>
+          <div v-if="$route.params.id === 'RSU'">
+            <el-form-item :label="item.label+':'" :prop="item.value" v-for="item in datasetFormList" :key="item.label">
+              <div class="dataset-select" style="margin-bottom: 10px;">
+                <el-select v-model="item.value" placeholder="请选择">
+                  <el-option v-for="item in datasets" :key="item.id" :label="item.name" :value="item.id">
+                  </el-option>
+                </el-select>
+              </div>
+            </el-form-item>
+          </div>
+          <div v-else>
+            <el-form-item label="数据集: " :prop="datasetValue">
+              <div class="dataset-select">
+                <el-radio-group v-model="datasetcat" style="margin-bottom: 20px;" disabled>
+                  <el-radio-button label="OBU">车端</el-radio-button>
+                  <el-radio-button label="RSU">场端</el-radio-button>
+                </el-radio-group>
 
-              <el-select v-model="ruleForm.datasetValue" placeholder="请选择">
-                <el-option v-for="item in datasets" :key="item.id" :label="item.name" :value="item.id">
-                </el-option>
-              </el-select>
-            </div>
-          </el-form-item>
+                <el-select v-model="ruleForm.datasetValue" placeholder="请选择">
+                  <el-option v-for="item in datasets" :key="item.id" :label="item.name" :value="item.id">
+                  </el-option>
+                </el-select>
+              </div>
+            </el-form-item>
+          </div>
+
           <!-- 参数配置 -->
           <el-form-item label="" prop="script" v-if="showDetail" class="params-setup">
             <div class="title">参数配置:</div>
@@ -297,6 +310,60 @@ export default {
       accuracyData: {},
       hasPermissions: false, //拥有权限  允许获取list
       editIndex: -1,
+      datasetFormList: [
+      // 标定文件 主杆 2号杆.... 9号杆
+        {
+          label: '标定数据集',
+          model: 'datasetValue0',
+          value: 'emptydataset'
+        },
+        {
+          label: '主杆',
+          model: 'datasetValue1',
+          value: 'emptydataset'
+        },
+        {
+          label: '杆2',
+          model: 'datasetValue2',
+          value: 'emptydataset'
+        },
+        {
+          label: '杆3',
+          model: 'datasetValue2',
+          value: 'emptydataset'
+        },
+        {
+          label: '杆4',
+          model: 'datasetValue2',
+          value: 'emptydataset'
+        },
+        {
+          label: '杆5',
+          model: 'datasetValue2',
+          value: 'emptydataset'
+        },
+        {
+          label: '杆6',
+          model: 'datasetValue2',
+          value: 'emptydataset'
+        },
+        {
+          label: '杆7',
+          model: 'datasetValue2',
+          value: 'emptydataset'
+        },
+        {
+          label: '杆8',
+          model: 'datasetValue2',
+          value: 'emptydataset'
+        },
+        {
+          label: '杆9',
+          model: 'datasetValue2',
+          value: 'emptydataset'
+        },
+
+      ],
     }
   },
   watch: {
@@ -330,6 +397,9 @@ export default {
     this.datasetcat = this.$route.params.id
   },
   methods: {
+    getHeader() {
+      return this.$route.params.id == 'OBU' ? "车端" : (this.$route.type == 'online' ? "场端在线" : "场端离线")
+    },
     handleEdit(row, index) {
       this.editIndex = index
       // 延迟聚焦，确保 DOM 已经更新
@@ -411,27 +481,29 @@ export default {
     getIp() {
       let ip = ''
       if (this.datasetcat === "OBU") {
-        ip = this.ingress.find(it => it.description === '车端真值').ingress
+        ip = this.ingress.find(it => it.description === '车端真值')?.ingress
       } else if (this.datasetcat === "RSU") {
-        ip = this.ingress.find(it => it.description === '场端真值').ingress
+        const name = this.$route.query.type === 'online' ? '场端在线真值' : '场端真值'
+        ip = this.ingress.find(it => it.description === name)?.ingress
       }
       return ip
     },
     getFlowId() {
       let flowid = ''
       if (this.datasetcat === "OBU") {
-        flowid = this.ingress.find(it => it.description === '车端真值').flow_id
+        flowid = this.ingress.find(it => it.description === '车端真值')?.flow_id
       } else if (this.datasetcat === "RSU") {
-        flowid = this.ingress.find(it => it.description === '场端真值').flow_id
+        const name = this.$route.query.type === 'online' ? '场端在线真值' : '场端真值'
+        flowid = this.ingress.find(it => it.description === name)?.flow_id
       }
       return flowid
     },
     getTagId() {
       let id = ''
       if (this.datasetcat === "OBU") {
-        id = this.iconsall.find(it => it.name === '车端原始').id
+        id = this.iconsall.find(it => it.name === '车端原始')?.id
       } else if (this.datasetcat === "RSU") {
-        id = this.iconsall.find(it => it.name === '场端原始').id
+        id = this.iconsall.find(it => it.name === '场端原始')?.id
       }
       return id
     },
@@ -471,6 +543,15 @@ export default {
             owner: jsCookie.get('account'),
             parameters: this.execParams,
             input_node_datasets: input_node_datasets_array
+          }
+          if (this.$route.params.id === "RSU") {
+            postData.system_type = 'multi_input'
+            postData.input_node_datasets = this.datasetFormList.map(it => {
+              return {
+                "data_type": it.label,
+                "dataset": it.value || 'emptydataset'
+              }
+            })
           }
           updateFlowExecute(this.filterTagsVueIP, postData).then(res => {
             this.resetDialog()
