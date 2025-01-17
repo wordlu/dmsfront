@@ -60,8 +60,8 @@ export const initAllSocket = () => {
       dataSet.info = JSON.parse(evt.data);
       dataSet.activeCamInfo = Object.fromEntries(dataSet.info.devices.cam.map(it => [it, null]));
       dataSet.activeCam.cam = dataSet.info.devices.cam[0];
-      dataSet.lidarDevices = dataSet.info.devices?.pcd
-      dataSet.cameraDevices = dataSet.info.devices?.cam
+      dataSet.lidarDevices = dataSet.info.devices?.pcd || []
+      dataSet.cameraDevices = dataSet.info.devices?.cam || []
       dataSet.currentCamera = dataSet.info.devices.cam[0]
       allWsSend(0, 0, 1);
       dataSet.loading = false;
