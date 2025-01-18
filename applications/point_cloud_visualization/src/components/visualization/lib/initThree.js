@@ -10,6 +10,8 @@ let geometry_draco; // draco 图形对象
 let vertices = new Float32Array()//创建图形的顶点对象
 let attribue = new THREE.BufferAttribute(vertices, 3)//创建属性对象
 let renderObject = {}
+let fontsize = 150;
+
 //创建一个三维场景
 const scene = new THREE.Scene()
 //创建辅助坐标轴
@@ -21,12 +23,28 @@ const createLabelSprite = (text, position, rotation = new THREE.Vector3(0, 0, 0)
   const context = canvas.getContext('2d');
 
   // 设置 canvas 尺寸和样式
-  canvas.width = 400;  // 调整宽度以适应文字内容
-  canvas.height = 80;  // 高度较小即可
-  context.font = '80px Arial';  // 设置字体样式
+  const fontSize = fontsize || 150;  // 动态调整文字大小
+  console.log(fontSize)
+  context.font = `${fontSize}px Arial`;
+  // context.font = '80px Arial';  // 设置字体样式
   context.fillStyle = 'white';   // 文字颜色
   context.textAlign = 'center';  // 水平居中对齐
   context.textBaseline = 'middle';  // 垂直居中对齐
+  context.clearRect(0, 0, canvas.width, canvas.height);  // 清空画布
+
+  // 测量文字宽度
+  const textWidth = context.measureText(text).width;
+  const padding = 20;  // 增加一定的边距避免文字被裁剪
+
+  // 动态设置 canvas 尺寸
+  canvas.width = textWidth + padding;
+  canvas.height = fontSize + padding;
+
+  // 重新设置字体样式，确保文字绘制不会失效
+  context.font = `${fontSize}px Arial`;
+  context.fillStyle = 'white';
+  context.textAlign = 'center';
+  context.textBaseline = 'middle';
   context.clearRect(0, 0, canvas.width, canvas.height);  // 清空画布
 
   // 在 canvas 上绘制文字
@@ -37,11 +55,11 @@ const createLabelSprite = (text, position, rotation = new THREE.Vector3(0, 0, 0)
   texture.needsUpdate = true;
 
   // 创建精灵材质，使用纹理作为材质的 map
-  const material = new THREE.SpriteMaterial({ map: texture, transparent: true });
+  const material = new THREE.SpriteMaterial({ map: texture, transparent: true, depthTest: false, });
   const sprite = new THREE.Sprite(material);
 
-  // 调整精灵大小
-  sprite.scale.set(2, 0.5, 1);  // 根据需要调整比例
+  const scaleFactor = 0.01;  // 调整比例因子来控制精灵大小
+  sprite.scale.set(canvas.width * scaleFactor, canvas.height * scaleFactor, 1);
 
   // 设置精灵的位置和旋转
   sprite.position.copy(position);
@@ -106,6 +124,10 @@ export const setPointSize = (size) => {
   }
   // 重新渲染场景
   renderer.render(scene, camera);
+}
+
+export const setFontSize = (size) => {
+  fontsize = size
 }
 
 
@@ -185,7 +207,6 @@ export const renderODBox = (data,odAllGroup,frame,name) => {
     // odAllGroup.list.push(group)
     odAllGroup.list[frame] = group
   }
-  
   return odAllGroup;
 }
 

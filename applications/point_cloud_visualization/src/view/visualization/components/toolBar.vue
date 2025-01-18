@@ -1,12 +1,13 @@
 <script setup lang="ts">
 import { dataSetStore } from '@/pinia/dataSet.js';
-import { setCameraPosition, setPointSize } from '@/components/visualization/lib/initThree'
+import { setCameraPosition, setPointSize, setFontSize } from '@/components/visualization/lib/initThree'
 import { changeCamera } from '@/components/socket/socket';
 import { watch, ref } from 'vue';
 
 const dataSet = dataSetStore();
 const cameraDevices = ref(dataSet.cameraDevices)
-const num = ref(dataSet.pointSizeInit)
+const num = ref(0.04)
+const fontsize = ref(150)
 
 watch(()=>dataSet.cameraDevices,(newVal)=>{
   cameraDevices.value = newVal
@@ -23,6 +24,8 @@ const setCamera = (camera: any) => {
 
 const handleChange = (value: number) => {
   setPointSize(value)
+const handleFontChange = (value: number) => {
+  setFontSize(value)
 }
 </script>
 
@@ -45,6 +48,10 @@ const handleChange = (value: number) => {
     <div class="view-btns">
       <div style="margin-right: 10px;">点云大小：</div>
       <el-input-number size="small" v-model="num" :step="0.01" :min="0.01" :max="10" @change="handleChange" />
+    </div>
+    <div class="view-btns">
+      <div style="margin-right: 10px;">字体大小：</div>
+      <el-input-number size="small" v-model="fontsize" :step="1" :min="1" :max="1000" @change="handleFontChange" />
     </div>
   </div>
 </template>
