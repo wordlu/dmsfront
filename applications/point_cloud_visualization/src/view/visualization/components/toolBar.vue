@@ -24,6 +24,8 @@ const setCamera = (camera: any) => {
 
 const handleChange = (value: number) => {
   setPointSize(value)
+}
+
 const handleFontChange = (value: number) => {
   setFontSize(value)
 }
