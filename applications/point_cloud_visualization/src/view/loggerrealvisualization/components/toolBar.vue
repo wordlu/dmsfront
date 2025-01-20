@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { dataSetStore } from '@/pinia/dataSet.js';
-import { setCameraPosition } from '../../../components/visualization/lib/realInitThree'
+import { setCameraPosition, setFontSize } from '../../../components/visualization/lib/realInitThree'
 import { watch, ref } from 'vue';
 
 const dataSet = dataSetStore();
 const cameraDevices = ref(dataSet.cameraDevices)
+const fontsize = ref(150)
 
 watch(()=>dataSet.cameraDevices,(newVal)=>{
   cameraDevices.value = newVal
@@ -16,6 +17,10 @@ const viewChange = (view: string) => {
 
 const setCamera = (camera: any) => {
   dataSet.currentCamera = camera
+}
+
+const handleFontChange = (value: number) => {
+  setFontSize(value)
 }
 </script>
 
@@ -41,6 +46,12 @@ const setCamera = (camera: any) => {
         >YZ</el-button
       >
     </div>
+
+    <div class="view-btns">
+      <div style="margin-right: 10px;">字体大小：</div>
+      <el-input-number size="small" v-model="fontsize" :step="1" :min="1" :max="1000" @change="handleFontChange" />
+    </div>
+    
   </div>
 </template>
 

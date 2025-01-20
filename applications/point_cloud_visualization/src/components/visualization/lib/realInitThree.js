@@ -9,8 +9,7 @@ let geometry = new THREE.BufferGeometry()//创建图形对象
 let geometry_draco; // draco 图形对象
 let vertices = new Float32Array()//创建图形的顶点对象
 let attribue = new THREE.BufferAttribute(vertices, 3)//创建属性对象
-
-let loadedFont = null; // 用于存储已加载的字体
+let fontsize = 150;
 
 //创建一个三维场景
 const scene = new THREE.Scene()
@@ -24,7 +23,7 @@ const createLabelSprite = (text, position, rotation = new THREE.Vector3(0, 0, 0)
   const context = canvas.getContext('2d');
 
   // 设置 canvas 尺寸和样式
-  const fontSize = 40;  // 动态调整文字大小
+  const fontSize = fontsize || 150;  // 动态调整文字大小
   context.font = `${fontSize}px Arial`;
   // context.font = '80px Arial';  // 设置字体样式
   context.fillStyle = 'white';   // 文字颜色
@@ -55,7 +54,7 @@ const createLabelSprite = (text, position, rotation = new THREE.Vector3(0, 0, 0)
   texture.needsUpdate = true;
 
   // 创建精灵材质，使用纹理作为材质的 map
-  const material = new THREE.SpriteMaterial({ map: texture, transparent: true });
+  const material = new THREE.SpriteMaterial({ map: texture, transparent: true, depthTest: false, });
   const sprite = new THREE.Sprite(material);
 
   const scaleFactor = 0.01;  // 调整比例因子来控制精灵大小
@@ -113,6 +112,11 @@ export const setCameraPosition = (view) => {
     camera.position.set(0, 30, 0);
     camera.lookAt(new THREE.Vector3(0, 0, 0));
   }
+}
+
+
+export const setFontSize = (size) => {
+  fontsize = size
 }
 
 export const setControls = (camera) => {
