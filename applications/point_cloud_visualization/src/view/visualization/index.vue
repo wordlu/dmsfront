@@ -26,16 +26,6 @@ import { findAll } from '@/api/jsonApi'
 import gostore from '@/services/governance-store'
 
 const dataSet = dataSetStore();
-// const viewportData = ref<any>(null);
-
-// onMounted(async () => {
-//   const usingViewport = await findAll('logger/models/viewports', {include: 'devices', 'filter[using]': true})
-//   gostore.reset()
-//   gostore.sync(usingViewport.data)
-//   viewportData.value = gostore.findAll('viewports')[0]
-//   createHub(viewportData.value);
-// })
-
 initAllSocket()
 </script>
 

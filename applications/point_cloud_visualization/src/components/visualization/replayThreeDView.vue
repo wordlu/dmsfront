@@ -1,5 +1,16 @@
 <template>
   <div id="threeDView" ref="container">
+    <div class="loading-3d" v-if="loading">
+      <div class="preload-2">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <div class="loadingText">
+        {{ $t('数据解压中请耐心等待') }}...
+      </div>
+    </div>
     <div id="three" ></div>
   </div>
 </template>
@@ -12,6 +23,11 @@ import elementResizeDetectorMaker from 'element-resize-detector';
 import { allWsSend } from '../socket/replaysocket';
 import { dataSetStore } from '@/pinia/dataSet.js';
 const dataSet = dataSetStore();
+const loading = ref(dataSet.loading)
+
+watch(()=>dataSet.loading,(newVal)=>{
+  loading.value = newVal
+},{deep:true})
 
 const initThree = async () =>{
   let width = document.getElementById('threeDView').offsetWidth;
@@ -109,7 +125,8 @@ onMounted(()=>{
 })
 
 onBeforeUnmount(()=>{
-  allWsSend.close();
+  dataSet.loading = true;
+  allWsSend.close()
 })
 
 </script>

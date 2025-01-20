@@ -1,5 +1,4 @@
 import * as THREE from 'three'
-
 import DracoDecoderModule from './draco_decoder'
 import { dataSetStore } from '@/pinia/dataSet';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls'
@@ -17,6 +16,7 @@ const scene = new THREE.Scene()
 //创建辅助坐标轴
 const axesHelper = new THREE.AxesHelper(5)
 scene.add(axesHelper)
+
 const createLabelSprite = (text, position, rotation = new THREE.Vector3(0, 0, 0), group) => {
   // 创建 canvas 并获取其上下文
   const canvas = document.createElement('canvas');
@@ -212,6 +212,7 @@ export const renderODBox = (data,odAllGroup,frame,name) => {
 
 
 export const setPointCloud = (lidarDevices, initDisplays) => {
+  
   const colorsArray = ["#FF0000", "#00FF00", "#0000FF", "#7D4B8A", "#FFD321", "#ed09f5",   "#10f5e9", "#A9E15F", "#8B35F5",  "#039ef8", "#AFAADA", ]
   
   function initpoint(obj) {

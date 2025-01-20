@@ -91,12 +91,33 @@ export const createHub = (data)=>{
 
 // 初始化组合数据
 export const initAllSocket = ()=>{
-  allWs = new WebSocket(`${podUrl.value}frames`);
+  dataSet = dataSetStore();
+  currentSelectedSensor = getQueryString('currentSelectedSensor') ? JSON.parse(getQueryString('currentSelectedSensor')) : [];
+  dataSet.loading = true;
+  // allWs = new WebSocket(`${podUrl.value}frames`);
+  allWs = new WebSocket(`ws://loggertrash/api/func-replay/frames?dataset=${getQueryString('dataset')}`);
 
   allWs.onopen = function() {
     console.log("7:开启点云数据通道,并初始化第一帧点云数据")
-    allWsSend(0, 0, 1);
   };
+
+   allWs.onmessage = async function (evt) {
+      if (!dataSet.info?.frame_count) {
+        // 初始化数据
+        dataSet.info = JSON.parse(evt.data);
+        if (dataSet.info.devices?.cam) {
+          dataSet.activeCamInfo = Object.fromEntries(dataSet.info.devices?.cam?.map(it => [it, null]));
+          dataSet.activeCam.cam = dataSet.info.devices?.cam[0]
+          dataSet.currentCamera = dataSet.info.devices?.cam[0]
+        }
+        dataSet.lidarDevices = dataSet.info.devices?.pcd?.filter(it => currentSelectedSensor.includes(it)) || []
+        dataSet.cameraDevices = dataSet.info.devices?.cam?.filter(it => currentSelectedSensor.includes(it)) || []
+        allWsSend(0, 0, 1);
+        dataSet.loading = false;
+        return;
+      }
+      handleAllWsMessage(evt, play)
+    }
 
   allWs.onclose = function() {
     console.log("连接已关闭...");
@@ -254,11 +275,12 @@ function removeOdData(data,num){
 
 // 每次返回的数据帧数
 let request_count = 20
-export const allWsSend = (frame, play, request_count_val)=>{
+let play = false
+export const allWsSend = (frame, playvalue, request_count_val)=>{
+  play = playvalue;
   try{
     let options = {
-      "dataset": getQueryString('dataset'),
-      "devices": dataSet.info.devices,
+      "devices": Object.values(dataSet.info.devices).flat(),
       "request_index": frame,
       "request_count": request_count_val || request_count,
       "skip": 1
@@ -271,37 +293,39 @@ export const allWsSend = (frame, play, request_count_val)=>{
     } else {
       totalFrames+= request_count;
     }
-    allWs.onmessage = async function(evt) {
-      let savearr = true;      
-      // 根据后端返回数据格式区分 数据类型
-      if(typeof evt.data == 'string'){
-        splitInfo = JSON.parse(evt.data);
-        // 暂停中并且收到的帧数大于当前帧数，则过滤
-        if ((!play && splitInfo.frame_index !== dataSet.activefame) || splitInfo.frame_index > dataSet.info.frame_count) {
-          savearr = false;
-          return;
-        }
-        bufferedFrames.push({
-          splitInfo: splitInfo,
-          ArrayBufferData: null
-        })
-      }else{
-        if (!savearr || splitInfo.frame_index > dataSet.info.frame_count || !bufferedFrames[bufferedFrames.length - 1]) {
-          return;
-        }
-        // 将接收到的ArrayBuffer数据存储到缓冲区中
-        bufferedFrames[bufferedFrames.length - 1].ArrayBufferData = evt.data;
-      }
-      // 不是播放中直接渲染当前帧数据
-      if (!play) {
-        renderFrame(bufferedFrames[0]);
-      }
-    };
   }catch(err){
     console.error('Init allWsSend error:'+err);
   }
 }
 
+// websocket接收消息
+const handleAllWsMessage = (evt, play) => {
+
+  let savearr = true;      
+  // 根据后端返回数据格式区分 数据类型
+  if(typeof evt.data == 'string'){
+    splitInfo = JSON.parse(evt.data);
+    // 暂停中并且收到的帧数大于当前帧数，则过滤
+    if ((!play && splitInfo.frame_index !== dataSet.activefame) || splitInfo.frame_index > dataSet.info.frame_count) {
+      savearr = false;
+      return;
+    }
+    bufferedFrames.push({
+      splitInfo: splitInfo,
+      ArrayBufferData: null
+    })
+  }else{
+    if (!savearr || splitInfo.frame_index > dataSet.info.frame_count || !bufferedFrames[bufferedFrames.length - 1]) {
+      return;
+    }
+    // 将接收到的ArrayBuffer数据存储到缓冲区中
+    bufferedFrames[bufferedFrames.length - 1].ArrayBufferData = evt.data;
+  }
+  // 不是播放中直接渲染当前帧数据
+  if (!play) {
+    renderFrame(bufferedFrames[0]);
+  }
+}
 
 // 数据解析
 var reader = { 

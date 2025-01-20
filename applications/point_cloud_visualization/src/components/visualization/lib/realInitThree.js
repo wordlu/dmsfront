@@ -1,7 +1,5 @@
 import * as THREE from 'three'
-// import { FontLoader } from 'three/examples/jsm/loaders/FontLoader.js';
 import DracoDecoderModule from './draco_decoder'
-import { TextGeometry } from 'three/examples/jsm/geometries/TextGeometry.js';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls'
 
 let camera,controls;
@@ -181,20 +179,6 @@ export const renderODBox = (data,odAllGroup,frame) => {
     mesh.quaternion.copy(quaternion);
     line.quaternion.copy(quaternion);
 
-     // 创建 3D 文字
-    //  const textGeometry = new TextGeometry(item.type || 'Label', {
-    //   font: loadedFont,
-    //   size: 0.5,
-    //   height: 0.01,
-    //   curveSegments: 12,
-    //   bevelEnabled: false,
-    // });
-    // const textMaterial = new THREE.MeshBasicMaterial({ color: 0xffffff });
-    // const textMesh = new THREE.Mesh(textGeometry, textMaterial);
-
-    // textMesh.position.set(item.position_x, item.position_y + item.dimensions_y / 2 + 0.1, item.position_z);
-    // textMesh.quaternion.copy(quaternion); // 让文字跟随旋转
-
     const textSprite = createLabelSprite(
       item.type || 'box',
       new THREE.Vector3(item.position_x, item.position_y + item.dimensions_y / 2 + 0.2, item.position_z),
@@ -210,22 +194,6 @@ export const renderODBox = (data,odAllGroup,frame) => {
     const arrowLength = 3;
     const direction = new THREE.Vector3(Math.cos(euler.y), 0, Math.sin(euler.y));
     const arrowHelper = new THREE.ArrowHelper(direction, mesh.position, arrowLength, 0xffffff);
-    // scene.add(arrowHelper);
-
-     // 创建航向角文字标签
-    //  const textGeometry1 = new TextGeometry(`Heading: ${headingAngle.toFixed(2)}°`, {
-    //   font: loadedFont,
-    //   size: 0.5,
-    //   height: 0.01,
-    //   curveSegments: 12,
-    //   bevelEnabled: false,
-    // });
-    // const textMaterial1 = new THREE.MeshBasicMaterial({ color: 0xffffff });
-    // const arrowTextMesh = new THREE.Mesh(textGeometry1, textMaterial1);
-
-    // arrowTextMesh.position.set(item.position_x, item.position_y + item.dimensions_y / 2 + 0.8, item.position_z);
-    // arrowTextMesh.quaternion.copy(mesh.quaternion);
-
     // 把网格模型添加到场景中
     group.push({mesh: mesh,line: line,textSprite: textSprite, arrowHelper:arrowHelper })
   })
