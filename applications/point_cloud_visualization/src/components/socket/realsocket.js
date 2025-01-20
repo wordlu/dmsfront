@@ -134,7 +134,8 @@ export const connectWebSocket = (ip, type) => {
         // }
       } else if (type == 'camera') {
         if (dataSet.currentCamera.port == ip) {
-          let url = arrayBufferToBase64(result)
+          // let url = arrayBufferToBase64(result)
+          let url = result
           if(url){
             dataSet.activeCamInfo[type] = url
             // dataSet.activeCam.value = url
@@ -157,6 +158,7 @@ export const connectWebSocket = (ip, type) => {
         }
         const str = arrayBufferToString(result)
         const obj = JSON.parse(str)
+        group.clear()
         const data = obj && obj.objects ? obj.objects : []
         if (data && data.length > 0) {
           odAllGroup = renderODBox(data,odAllGroup,0);

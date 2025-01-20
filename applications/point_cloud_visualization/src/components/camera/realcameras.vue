@@ -12,6 +12,11 @@ const props = defineProps({
   timeoutLoading: Boolean
 });
 
+const cutActiveCam = (value)=>{
+  dataSet.activeCam.cam = value
+  dataSet.activeCam.value = dataSet.activeCamInfo[value]
+}
+
 watch(()=>props.timeoutLoading,(newVal)=>{
   if (newVal) {
     loading.value = false
@@ -26,16 +31,49 @@ watch(()=>dataSet.currentCamera,(newVal)=>{
 },{deep:true})
 
 watch(()=>dataSet.activeCamInfo,(newVal)=>{
+  activeCamInfo.value = dataSet.activeCamInfo
   loading.value = false
   showPic.value = true
+  for (const camKey in newVal) {
+    const buffer = newVal[camKey];
+    const myBlob = new Blob([buffer], { type: 'image' })
+
+    // 2. arrayBuffer 转 image
+    const canvas = document.getElementById(`canvas-${camKey}`);
+    if (!canvas) continue;
+    const ctx = canvas?.getContext("2d")
+    let objectURL = '';
+    const img = new Image()
+    objectURL && URL.revokeObjectURL(objectURL);
+    objectURL = URL.createObjectURL(myBlob); 
+    img.src = objectURL
+    img.onload = () => {
+      //设置高度自动
+      const fixedWidth = 300; // 固定宽度
+      const aspectRatio = img.height / img.width;
+      const autoHeight = fixedWidth * aspectRatio;
+
+      canvas.width = fixedWidth;
+      canvas.height = autoHeight;
+
+      ctx?.drawImage(img, 0, 0, fixedWidth, autoHeight);
+    }
+  }
 },{deep:true})
 
 </script>
 
 <template>
   <div id="realCameras">
-    <div class="cameras-item" v-for="(key,value) in activeCamInfo" :key="value">
+    <!-- <div class="cameras-item" v-for="(key,value) in activeCamInfo" :key="value">
       <img :src="key" alt="暂无图片" :onerror="imgOnError" style="width: 100%;" v-show="showPic">
+    </div> -->
+    <div 
+      class="cameras-item" 
+      v-for="(camData, camKey) in activeCamInfo" 
+      :key="camKey" 
+      @click="cutActiveCam(camKey)">
+      <canvas :id="`canvas-${camKey}`"></canvas>
     </div>
     <div class="text">{{ dataSet.currentCamera ? dataSet.currentCamera.slot : '' }}</div>
   </div>
