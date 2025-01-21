@@ -23,10 +23,12 @@ import elementResizeDetectorMaker from 'element-resize-detector';
 import { allWsSend } from '../socket/replaysocket';
 import { dataSetStore } from '@/pinia/dataSet.js';
 const dataSet = dataSetStore();
-const loading = ref(dataSet.loading)
-
+const loading = ref(true)
 watch(()=>dataSet.loading,(newVal)=>{
   loading.value = newVal
+  if(!newVal){
+    initThree()
+  }
 },{deep:true})
 
 const initThree = async () =>{
@@ -41,6 +43,7 @@ const initThree = async () =>{
   renderer.render(scene,camera); // 创建渲染器
   setControls(camera); // 创建轨道控制器
   document.getElementById('three')?.appendChild(renderer.domElement); // 将渲染器的 DOM 元素添加到指定的 div 中
+
   setPointCloud(dataSet.lidarDevices, dataSet.initDisplays); //  创建点云并添加到场景中
 
   var animate = function () {
@@ -119,9 +122,9 @@ const resizeRendererToDisplaySize = async(renderer) =>{
 }
 
 onMounted(()=>{
-  setTimeout(()=>{
-    initThree()
-  },100)
+  // setTimeout(()=>{
+  //   initThree()
+  // },100)
 })
 
 onBeforeUnmount(()=>{

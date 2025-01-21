@@ -4,7 +4,7 @@
     <div class="view">
       <div class="main">
         <div class="container">
-          <threeDView v-if="!dataSet.loading" />
+          <threeDView />
         </div>
         <cameras />
         <toolBarVue />
