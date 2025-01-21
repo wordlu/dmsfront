@@ -1,40 +1,54 @@
-<script setup lang="ts">
+<script setup>
 import { ref, watch } from 'vue';
-import { dataSetStore } from '../../pinia/dataSet';
+import { dataSetStore } from '@/pinia/dataSet';
 const dataSet = dataSetStore();
-const activeCamInfo = ref(dataSet.activeCamInfo);
-const showPic = ref(true);
-// const loading = ref(false);
-const imgOnError = (e) => {
-  showPic.value = false
-}
+const showName = ref(false)
 
-watch(()=>dataSet.currentCamera,(newVal)=>{
-  // loading.value = true
-  showPic.value = true
-},{deep:true})
+// 监听 activeCamInfo 的变化并更新 canvas
+watch(
+  () => dataSet.activeCamInfo,
+  (newVal) => {
+    // for (const camKey in newVal) {
+      // if (camKey !== dataSet.currentCamera) return;
+      const buffer = newVal[dataSet.currentCamera];
+      if (!buffer) return;
+      const myBlob = new Blob([buffer], { type: 'image' })
 
-watch(()=>dataSet.activeCamInfo,(newVal)=>{
-  // loading.value = false
-  showPic.value = true
-},{deep:true})
+      // 2. arrayBuffer 转 image
+      const canvas = document.getElementById(`canvas-${dataSet.currentCamera}`);
+      const ctx = canvas?.getContext("2d")
+      let objectURL = '';
+      const img = new Image()
+      objectURL && URL.revokeObjectURL(objectURL);
+      objectURL = URL.createObjectURL(myBlob); 
+      img.src = objectURL
+      img.onload = () => {
+        //设置高度自动
+        const fixedWidth = 300; // 固定宽度
+        const aspectRatio = img.height / img.width;
+        const autoHeight = fixedWidth * aspectRatio;
+        canvas.width = fixedWidth;
+        canvas.height = autoHeight;
 
+        ctx?.drawImage(img, 0, 0, fixedWidth, autoHeight);
+        showName.value = true
+      }
+    // }
+  },
+  { deep: true }
+);
 </script>
 
 <template>
-  <div id="replayCameras">
-    <div class="cameras-item" v-for="(key,value) in activeCamInfo" :key="value">
-      <img v-show="showPic && value === dataSet.currentCamera" :src="key" alt="暂无图片" :onerror="imgOnError" style="width: 100%;">
-    </div>
-    <div  v-show="showPic" class="text">{{ dataSet.currentCamera }}</div>
+  <div id="cameras">
+    <canvas :id="`canvas-${dataSet.currentCamera}`"></canvas>
+    <div v-show="showName" class="text">{{ dataSet.currentCamera || '' }}</div>
   </div>
 </template>
 
 <style lang="scss">
-#replayCameras{
+#cameras{
   width: 300px;
-  min-height: 150px;
-  // background: #191919;
   background: #000;
   position: absolute;
   left: 8px;
@@ -43,15 +57,6 @@ watch(()=>dataSet.activeCamInfo,(newVal)=>{
   display: flex;
   flex-wrap: wrap;
   color: #fff;
-
-  .cameras-item{
-    width: 100%;
-    height: 100%;
-    color: aliceblue;
-    // box-shadow: 0px 0px 2px 0px rgba(235, 233, 233, 0.2);
-    cursor: pointer;
-  }
-
   .text {
     width: 100%;
     text-align: center;

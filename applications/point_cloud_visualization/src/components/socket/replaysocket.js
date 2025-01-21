@@ -88,9 +88,9 @@ export const changeCamera = (camera) => {
   reader.readAs('ArrayBuffer',ArrayBufferData,function(result){
     // 渲染摄像头数据
     dataSet.cameraDevices.forEach((key,index)=>{
-      const res = result.slice(splitInfo[key][0],splitInfo[key][1])
+      const url = result.slice(splitInfo[key][0],splitInfo[key][1])
       if (camera == key) {
-        let url = arrayBufferToBase64(res)
+        // let url = arrayBufferToBase64(res)
         if (currentSelectedSensor.includes(key)) {
           if(url){
             dataSet.activeCamInfo[key] = url
@@ -156,9 +156,9 @@ function renderFrame(frameData) {
     })
     // 渲染摄像头数据
     dataSet.cameraDevices.forEach((key,index)=>{
-      const res = result.slice(splitInfo[key][0],splitInfo[key][1])
+      const url = result.slice(splitInfo[key][0],splitInfo[key][1])
       if (dataSet.currentCamera == key) {
-        let url = arrayBufferToBase64(res)
+        // let url = arrayBufferToBase64(res)
         if (currentSelectedSensor.includes(key)) {
           if(url){
             dataSet.activeCamInfo[key] = url
