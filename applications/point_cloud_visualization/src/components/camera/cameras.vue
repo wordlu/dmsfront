@@ -3,21 +3,13 @@ import { ref, watch } from 'vue';
 import { dataSetStore } from '@/pinia/dataSet';
 const dataSet = dataSetStore();
 const showName = ref(false)
-const cutActiveCam = (value)=>{
-  dataSet.activeCam.cam = value
-  dataSet.activeCam.value = dataSet.activeCamInfo[value]
-}
-// 监听 activeCamInfo 的变化并更新 canvas
 watch(
   () => dataSet.activeCamInfo,
   (newVal) => {
-    for (const camKey in newVal) {
-      if (camKey !== dataSet.currentCamera) return;
-      const buffer = newVal[camKey];
+      const buffer = newVal[dataSet.currentCamera];
+      if (!buffer) return;
       const myBlob = new Blob([buffer], { type: 'image' })
-
-      // 2. arrayBuffer 转 image
-      const canvas = document.getElementById(`canvas-${camKey}`);
+      const canvas = document.getElementById(`canvas-${dataSet.currentCamera}`);
       const ctx = canvas?.getContext("2d")
       let objectURL = '';
       const img = new Image()
@@ -35,7 +27,6 @@ watch(
         ctx?.drawImage(img, 0, 0, fixedWidth, autoHeight);
         showName.value = true
       }
-    }
   },
   { deep: true }
 );

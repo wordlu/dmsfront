@@ -4,17 +4,12 @@ import { dataSetStore } from '@/pinia/dataSet';
 const dataSet = dataSetStore();
 const showName = ref(false)
 
-// 监听 activeCamInfo 的变化并更新 canvas
 watch(
   () => dataSet.activeCamInfo,
   (newVal) => {
-    // for (const camKey in newVal) {
-      // if (camKey !== dataSet.currentCamera) return;
       const buffer = newVal[dataSet.currentCamera];
       if (!buffer) return;
       const myBlob = new Blob([buffer], { type: 'image' })
-
-      // 2. arrayBuffer 转 image
       const canvas = document.getElementById(`canvas-${dataSet.currentCamera}`);
       const ctx = canvas?.getContext("2d")
       let objectURL = '';
@@ -33,7 +28,6 @@ watch(
         ctx?.drawImage(img, 0, 0, fixedWidth, autoHeight);
         showName.value = true
       }
-    // }
   },
   { deep: true }
 );

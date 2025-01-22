@@ -1,51 +1,48 @@
-<script setup lang="ts">
-import { ref, watch, defineProps } from 'vue';
-import { dataSetStore } from '../../pinia/dataSet';
+<script setup>
+import { ref, watch } from 'vue';
+import { dataSetStore } from '@/pinia/dataSet';
 const dataSet = dataSetStore();
-const activeCamInfo = ref(dataSet.activeCamInfo);
-const showPic = ref(true);
-const loading = ref(false);
-const imgOnError = (e) => {
-  showPic.value = false
-}
-const props = defineProps({
-  timeoutLoading: Boolean
-});
+const showName = ref(false)
 
-watch(()=>props.timeoutLoading,(newVal)=>{
-  if (newVal) {
-    loading.value = false
-  }
-})
+watch(
+  () => dataSet.activeCamInfo,
+  (newVal) => {
+      const buffer = newVal[dataSet.currentCamera?.slot];
+      if (!buffer) return;
+      const myBlob = new Blob([buffer], { type: 'image' })
+      const canvas = document.getElementById(`canvas-${dataSet.currentCamera?.slot}`);
+      const ctx = canvas?.getContext("2d")
+      let objectURL = '';
+      const img = new Image()
+      objectURL && URL.revokeObjectURL(objectURL);
+      objectURL = URL.createObjectURL(myBlob); 
+      img.src = objectURL
+      img.onload = () => {
+        //设置高度自动
+        const fixedWidth = 300; // 固定宽度
+        const aspectRatio = img.height / img.width;
+        const autoHeight = fixedWidth * aspectRatio;
+        canvas.width = fixedWidth;
+        canvas.height = autoHeight;
 
-watch(()=>dataSet.currentCamera,(newVal)=>{
-  if (newVal) {
-    loading.value = true
-    showPic.value = true
-  }
-},{deep:true})
-
-watch(()=>dataSet.activeCamInfo,(newVal)=>{
-  loading.value = false
-  showPic.value = true
-},{deep:true})
-
+        ctx?.drawImage(img, 0, 0, fixedWidth, autoHeight);
+        showName.value = true
+      }
+  },
+  { deep: true }
+);
 </script>
 
 <template>
-  <div id="realCameras" v-loading="loading" element-loading-background="rgba(122, 122, 122, 0.8)">
-    <div class="cameras-item" v-for="(key,value) in activeCamInfo" :key="value">
-      <img :src="key" alt="暂无图片" :onerror="imgOnError" style="width: 100%;" v-show="showPic">
-    </div>
-    <div class="text">{{ dataSet.currentCamera ? dataSet.currentCamera.slot : '' }}</div>
+  <div id="cameras">
+    <canvas :id="`canvas-${dataSet.currentCamera?.slot}`"></canvas>
+    <div v-show="showName" class="text">{{ dataSet.currentCamera?.slot || '' }}</div>
   </div>
 </template>
 
 <style lang="scss">
-#realCameras{
+#cameras{
   width: 300px;
-  min-height: 150px;
-  // background: #191919;
   background: #000;
   position: absolute;
   left: 8px;
@@ -54,15 +51,6 @@ watch(()=>dataSet.activeCamInfo,(newVal)=>{
   display: flex;
   flex-wrap: wrap;
   color: #fff;
-
-  .cameras-item{
-    width: 100%;
-    height: 100%;
-    color: aliceblue;
-    // box-shadow: 0px 0px 2px 0px rgba(235, 233, 233, 0.2);
-    cursor: pointer;
-  }
-
   .text {
     width: 100%;
     text-align: center;
