@@ -83,6 +83,7 @@ let playInterval;
 
 export const changeCamera = (camera) => {
   const frameData = bufferedFrames.find(it => it.splitInfo.frame_index === dataSet.activefame);
+  if (!frameData) return;
   const ArrayBufferData = frameData.ArrayBufferData;
   const splitInfo = frameData.splitInfo;
   reader.readAs('ArrayBuffer',ArrayBufferData,function(result){
