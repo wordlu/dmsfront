@@ -1,9 +1,7 @@
 import * as THREE from 'three'
-import { FontLoader } from 'three/examples/jsm/loaders/FontLoader.js';
 import DracoDecoderModule from './draco_decoder'
-import { TextGeometry } from 'three/examples/jsm/geometries/TextGeometry.js';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls'
-import { dataSetStore } from './../../../pinia/dataSet';
+import { dataSetStore } from '@/pinia/dataSet';
 
 let camera,controls;
 let geometry = new THREE.BufferGeometry()//创建图形对象
@@ -11,25 +9,41 @@ let geometry_draco; // draco 图形对象
 let vertices = new Float32Array()//创建图形的顶点对象
 let attribue = new THREE.BufferAttribute(vertices, 3)//创建属性对象
 let renderObject = {}
+let fontsize = 150;
+
 //创建一个三维场景
 const scene = new THREE.Scene()
 //创建辅助坐标轴，X 轴为红色，Y 轴为绿色，Z 轴为蓝色。
 const axesHelper = new THREE.AxesHelper(5)
 scene.add(axesHelper)
 
-//添加坐标轴文字
 const createLabelSprite = (text, position, rotation = new THREE.Vector3(0, 0, 0), group) => {
   // 创建 canvas 并获取其上下文
   const canvas = document.createElement('canvas');
   const context = canvas.getContext('2d');
 
   // 设置 canvas 尺寸和样式
-  canvas.width = 400;  // 调整宽度以适应文字内容
-  canvas.height = 80;  // 高度较小即可
-  context.font = '80px Arial';  // 设置字体样式
+  const fontSize = fontsize || 150;  // 动态调整文字大小
+  context.font = `${fontSize}px Arial`;
+  // context.font = '80px Arial';  // 设置字体样式
   context.fillStyle = 'white';   // 文字颜色
   context.textAlign = 'center';  // 水平居中对齐
   context.textBaseline = 'middle';  // 垂直居中对齐
+  context.clearRect(0, 0, canvas.width, canvas.height);  // 清空画布
+
+  // 测量文字宽度
+  const textWidth = context.measureText(text).width;
+  const padding = 20;  // 增加一定的边距避免文字被裁剪
+
+  // 动态设置 canvas 尺寸
+  canvas.width = textWidth + padding;
+  canvas.height = fontSize + padding;
+
+  // 重新设置字体样式，确保文字绘制不会失效
+  context.font = `${fontSize}px Arial`;
+  context.fillStyle = 'white';
+  context.textAlign = 'center';
+  context.textBaseline = 'middle';
   context.clearRect(0, 0, canvas.width, canvas.height);  // 清空画布
 
   // 在 canvas 上绘制文字
@@ -40,11 +54,11 @@ const createLabelSprite = (text, position, rotation = new THREE.Vector3(0, 0, 0)
   texture.needsUpdate = true;
 
   // 创建精灵材质，使用纹理作为材质的 map
-  const material = new THREE.SpriteMaterial({ map: texture, transparent: true });
+  const material = new THREE.SpriteMaterial({ map: texture, transparent: true, depthTest: false, });
   const sprite = new THREE.Sprite(material);
 
-  // 调整精灵大小
-  sprite.scale.set(2, 0.5, 1);  // 根据需要调整比例
+  const scaleFactor = 0.01;  // 调整比例因子来控制精灵大小
+  sprite.scale.set(canvas.width * scaleFactor, canvas.height * scaleFactor, 1);
 
   // 设置精灵的位置和旋转
   sprite.position.copy(position);
@@ -58,34 +72,6 @@ const createLabelSprite = (text, position, rotation = new THREE.Vector3(0, 0, 0)
 createLabelSprite('X', new THREE.Vector3(5, 0, 0));  // X轴标识
 createLabelSprite('Y', new THREE.Vector3(0, 5, 0));  // Y轴标识
 createLabelSprite('Z', new THREE.Vector3(0, 0, 5));  // Z轴标识
-// //添加坐标轴文字
-// const loader = new FontLoader();
-// const createLabel = (text, position, rotation = new THREE.Vector3(0, 0, 0)) => {
-//   // ./src/components/visualization/lib/helvetiker_regular.typeface.json
-//   loader.load('http://loggertrash/pointcloud/helvetiker_regular.typeface.json', function (font) {
-//       const geometry = new TextGeometry(text, {
-//           font: font,
-//           size: 0.5,
-//           height: 0.01,
-//           curveSegments: 12,
-//           bevelEnabled: false,
-//       });
-
-//       const material = new THREE.MeshBasicMaterial({ color: 0xffffff });
-//       const mesh = new THREE.Mesh(geometry, material);
-//       mesh.position.copy(position);
-//       // 应用旋转
-//       mesh.rotation.set(rotation.x, rotation.y, rotation.z);
-//       scene.add(mesh);
-//   });
-// };
-
-// // 添加 XYZ 文字标识
-// createLabel('X', new THREE.Vector3(5, 0, 0));  // X轴标识
-// createLabel('Y', new THREE.Vector3(0, 5, 0));  // Y轴标识
-// createLabel('Z', new THREE.Vector3(-0.3, -0.3, 5), new THREE.Vector3(Math.PI / 2, 0, 0));  // Z轴标识
-
-
 // 渲染动画
 const animate = () => {
   requestAnimationFrame(animate)
@@ -96,8 +82,8 @@ const animate = () => {
 
 animate()
 
-// //创建一个WebGL渲染器
-const renderer = new THREE.WebGLRenderer()
+//创建一个WebGL渲染器
+const renderer = new THREE.WebGLRenderer({ antialias: true })
 
 export { scene , renderer , controls , camera}
 
@@ -106,7 +92,6 @@ export const setCamera = (width, height) => {
   camera = new THREE.PerspectiveCamera(80, width / height, 0.1, 3000)
   setCameraPosition('xy')
   camera.up.set(0, 0, 1)
-  // 在大多数属性发生改变之后，你将需要调用.updateProjectionMatrix来使得这些改变生效
   camera.updateProjectionMatrix()
   return camera;
 }
@@ -139,6 +124,10 @@ export const setPointSize = (size) => {
   renderer.render(scene, camera);
 }
 
+export const setFontSize = (size) => {
+  fontsize = size
+}
+
 export const setControls = (camera) => {
   controls = new OrbitControls(camera, renderer.domElement)
   controls.addEventListener('change',()=>{
@@ -154,10 +143,7 @@ export const setControlsEnable = (val) => {
 }
 
 export const setPointCloud = (lidarDevices, initDisplays) => {
-  function getRandomHexColor() {
-    const randomColor = Math.floor(Math.random() * 16777215).toString(16); // 16777215 是 #ffffff 的十进制表示
-    return `#${randomColor.padStart(6, '0')}`; // 确保颜色代码为6位
-  }
+  const colorsArray = ["#FF0000", "#00FF00", "#0000FF", "#7D4B8A", "#FFD321", "#ed09f5",   "#10f5e9", "#A9E15F", "#8B35F5",  "#039ef8", "#AFAADA", ]
   
   function initpoint(obj) {
     for (let key in obj) {
@@ -167,13 +153,12 @@ export const setPointCloud = (lidarDevices, initDisplays) => {
     }
   }
   lidarDevices.forEach((item,index)=>{
-    const colorvalue = initDisplays[item].color || getRandomHexColor()
-    const sizevalue = initDisplays[item].size || 0.01
+    const sizevalue = 0.05
     dataSetStore.pointSizeInit = sizevalue
     renderObject[item] = {
       geometry: new THREE.BufferGeometry(),
       material:  new THREE.PointsMaterial({
-        color: colorvalue,
+        color: colorsArray[index],
         size: sizevalue,
       })
     }
@@ -270,7 +255,7 @@ export const updateGeometry = (arrayBuffer, type) => {
 }
 
 export const clearGeometry = (type) => {
-  renderObject[type]['geometry'].setAttribute("position", new THREE.BufferAttribute(new Float32Array(0), 3))
+  renderObject[type] && renderObject[type]['geometry'].setAttribute("position", new THREE.BufferAttribute(new Float32Array(0), 3))
 }
 
 
@@ -304,9 +289,6 @@ export const renderODBox = (data,odAllGroup,frame) => {
       // 网格模型和网格模型对应的轮廓线框插入到场景中
       mesh.position.set(item.position_x, item.position_y, item.position_z)
       line.position.set(item.position_x, item.position_y, item.position_z)
-
-      // mesh.rotation.set(0, 0, item.yaw, "XZY");
-      // line.rotation.set(0, 0, item.yaw, "XZY");
 
       // 使用四元数旋转
       const quaternion = new THREE.Quaternion(

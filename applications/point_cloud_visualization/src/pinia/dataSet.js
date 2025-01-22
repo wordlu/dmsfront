@@ -26,7 +26,8 @@ export const dataSetStore = defineStore('dataSet', {
       cameraDevices:[],
       currentCamera:null,
       pageLoading: false,
-      pointSizeInit: 0
+      pointSizeInit: 0.04,
+      fontsizeInit: 100
     }
   },
   getters: { 

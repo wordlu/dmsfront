@@ -1,17 +1,35 @@
 <template>
   <div id="threeDView" ref="container">
+    <div class="loading-3d" v-if="loading">
+      <div class="preload-2">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <div class="loadingText">
+        {{ $t('数据解压中请耐心等待') }}...
+      </div>
+    </div>
     <div id="three" ></div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { onMounted , ref , computed , watch , onBeforeUnmount, defineProps } from 'vue';
+import { onMounted , ref , computed , watch , onBeforeUnmount } from 'vue';
 import * as THREE from 'three';
 import {camera, scene, renderer, setCamera, setControls, setPointCloud } from './lib/replayInitThree';
 import elementResizeDetectorMaker from 'element-resize-detector';
 import { allWsSend } from '../socket/replaysocket';
 import { dataSetStore } from '@/pinia/dataSet.js';
 const dataSet = dataSetStore();
+const loading = ref(true)
+watch(()=>dataSet.loading,(newVal)=>{
+  loading.value = newVal
+  if(!newVal){
+    initThree()
+  }
+},{deep:true})
 
 const initThree = async () =>{
   let width = document.getElementById('threeDView').offsetWidth;
@@ -25,6 +43,7 @@ const initThree = async () =>{
   renderer.render(scene,camera); // 创建渲染器
   setControls(camera); // 创建轨道控制器
   document.getElementById('three')?.appendChild(renderer.domElement); // 将渲染器的 DOM 元素添加到指定的 div 中
+
   setPointCloud(dataSet.lidarDevices, dataSet.initDisplays); //  创建点云并添加到场景中
 
   var animate = function () {
@@ -103,13 +122,14 @@ const resizeRendererToDisplaySize = async(renderer) =>{
 }
 
 onMounted(()=>{
-  setTimeout(()=>{
-    initThree()
-  },100)
+  // setTimeout(()=>{
+  //   initThree()
+  // },100)
 })
 
 onBeforeUnmount(()=>{
-  allWsSend.close();
+  dataSet.loading = true;
+  allWsSend.close()
 })
 
 </script>

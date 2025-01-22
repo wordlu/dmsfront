@@ -1,33 +1,78 @@
 import * as THREE from 'three'
-
 import DracoDecoderModule from './draco_decoder'
-
+import { dataSetStore } from '@/pinia/dataSet';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls'
 
 let camera,controls;
-
 let geometry = new THREE.BufferGeometry()//创建图形对象
 let geometry_draco; // draco 图形对象
 let vertices = new Float32Array()//创建图形的顶点对象
 let attribue = new THREE.BufferAttribute(vertices, 3)//创建属性对象
 let renderObject = {}
+let fontsize = 150;
 
 //创建一个三维场景
 const scene = new THREE.Scene()
-//添加光源
-const ambient = new THREE.AmbientLight(0x93BE2E, 0.5),
-light1 = new THREE.PointLight(0x93BE2E, 0.4),
-light2 = new THREE.PointLight(0x93BE2E, 0.4)
-
-scene.add(ambient)
-light1.position.set(1000,1000,1000)
-scene.add(light1)
-light2.position.set(-1000,-1000,-1000)
-scene.add(light2)
-
 //创建辅助坐标轴
-const axesHelper = new THREE.AxesHelper(10)
+const axesHelper = new THREE.AxesHelper(5)
 scene.add(axesHelper)
+
+const createLabelSprite = (text, position, rotation = new THREE.Vector3(0, 0, 0), group) => {
+  // 创建 canvas 并获取其上下文
+  const canvas = document.createElement('canvas');
+  const context = canvas.getContext('2d');
+
+  // 设置 canvas 尺寸和样式
+  const fontSize = fontsize || 150;  // 动态调整文字大小
+  console.log(fontSize)
+  context.font = `${fontSize}px Arial`;
+  // context.font = '80px Arial';  // 设置字体样式
+  context.fillStyle = 'white';   // 文字颜色
+  context.textAlign = 'center';  // 水平居中对齐
+  context.textBaseline = 'middle';  // 垂直居中对齐
+  context.clearRect(0, 0, canvas.width, canvas.height);  // 清空画布
+
+  // 测量文字宽度
+  const textWidth = context.measureText(text).width;
+  const padding = 20;  // 增加一定的边距避免文字被裁剪
+
+  // 动态设置 canvas 尺寸
+  canvas.width = textWidth + padding;
+  canvas.height = fontSize + padding;
+
+  // 重新设置字体样式，确保文字绘制不会失效
+  context.font = `${fontSize}px Arial`;
+  context.fillStyle = 'white';
+  context.textAlign = 'center';
+  context.textBaseline = 'middle';
+  context.clearRect(0, 0, canvas.width, canvas.height);  // 清空画布
+
+  // 在 canvas 上绘制文字
+  context.fillText(text, canvas.width / 2, canvas.height / 2);
+
+  // 创建纹理并使用 canvas 作为源
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.needsUpdate = true;
+
+  // 创建精灵材质，使用纹理作为材质的 map
+  const material = new THREE.SpriteMaterial({ map: texture, transparent: true, depthTest: false, });
+  const sprite = new THREE.Sprite(material);
+
+  const scaleFactor = 0.01;  // 调整比例因子来控制精灵大小
+  sprite.scale.set(canvas.width * scaleFactor, canvas.height * scaleFactor, 1);
+
+  // 设置精灵的位置和旋转
+  sprite.position.copy(position);
+  sprite.rotation.set(rotation.x, rotation.y, rotation.z);
+
+  if (group) return sprite;
+  // 将精灵添加到场景中
+  scene.add(sprite);
+};
+// 添加 XYZ 文字精灵
+createLabelSprite('X', new THREE.Vector3(5, 0, 0));  // X轴标识
+createLabelSprite('Y', new THREE.Vector3(0, 5, 0));  // Y轴标识
+createLabelSprite('Z', new THREE.Vector3(0, 0, 5));  // Z轴标识
 
 // 渲染动画
 const animate = () => {
@@ -39,22 +84,52 @@ const animate = () => {
 
 animate()
 
-// //创建一个WebGL渲染器
-const renderer = new THREE.WebGLRenderer()
+//创建一个WebGL渲染器
+const renderer = new THREE.WebGLRenderer({ antialias: true })
 
 export { scene , renderer , controls , camera }
 
 //创建相机
 export const setCamera = (width, height) => {
   camera = new THREE.PerspectiveCamera(80, width / height, 0.1, 3000)
-  camera.position.set(0, -10, 80)
-  camera.lookAt(0, 0, 0)
+  setCameraPosition('xy')
   camera.up.set(0, 0, 1)
-  
-  // 在大多数属性发生改变之后，你将需要调用.updateProjectionMatrix来使得这些改变生效
   camera.updateProjectionMatrix()
   return camera;
 }
+
+export const setCameraPosition = (view) => {
+  if (view === 'xy') {
+    // 正视图
+    camera.position.set(0, 0, 30);
+    camera.lookAt(new THREE.Vector3(0, 0, 0));
+  } else if (view === 'yz') {
+    // 左视图
+    camera.position.set(-30, 0, 0);
+    camera.lookAt(new THREE.Vector3(0, 0, 0));
+  } else {
+    // 俯视图
+    camera.position.set(0, 30, 0);
+    camera.lookAt(new THREE.Vector3(0, 0, 0));
+  }
+}
+
+export const setPointSize = (size) => {
+  // 遍历所有点云对象，调整它们的材质大小
+  for (let key in renderObject) {
+    if (renderObject[key].material) {
+      renderObject[key].material.size = size; // 修改点大小
+      renderObject[key].material.needsUpdate = true; // 确保材质更新
+    }
+  }
+  // 重新渲染场景
+  renderer.render(scene, camera);
+}
+
+export const setFontSize = (size) => {
+  fontsize = size
+}
+
 
 export const setControls = (camera) => {
   controls = new OrbitControls(camera, renderer.domElement)
@@ -64,114 +139,26 @@ export const setControls = (camera) => {
   return controls
 }
 
-//设置obj box框对象的方法
-export const renderObjBox = (data,allGroup) => {
-  let group = new Array()
-  data.forEach((item,index)=>{
-    // 创建一个立方体几何体
-    const geometry = new THREE.BoxGeometry(item.obj_dimension_x_dut, item.obj_dimension_y_dut, item.obj_dimension_z_dut);
-    // 创建一个材质
-    const material = new THREE.MeshBasicMaterial({
-      color: 0x67C23A,
-      transparent:true,
-      opacity:0.6
-    })
-
-    // 利用几何体和材质生成网格模型
-    const mesh = new THREE.Mesh(geometry, material);
-
-    // 立方体几何体box作为EdgesGeometry参数创建一个新的几何体
-    const edges = new THREE.EdgesGeometry(geometry);
-
-    // 立方体线框，不显示中间的斜线
-    const edgesMaterial = new THREE.LineBasicMaterial({
-      color: 0x67C23A
-    })
-
-    const line = new THREE.LineSegments(edges,edgesMaterial);
-
-    // 网格模型和网格模型对应的轮廓线框插入到场景中
-
-    mesh.position.x = item.obj_x_ref
-    mesh.position.y = item.obj_y_ref
-    mesh.position.z = item.obj_z_ref
-
-    line.position.x = item.obj_x_ref
-    line.position.y = item.obj_y_ref
-    line.position.z = item.obj_z_ref
-
-    //角度 = 弧度 * 180 / Math.PI
-    let angle = item.obj_yaw_ref * 180 / Math.PI
-
-    mesh.rotation.set(0, 0, item.obj_yaw_ref, "XZY");
-    line.rotation.set(0, 0, item.obj_yaw_ref, "XZY");
-    // 把网格模型添加到场景中
-    scene.add(mesh,line);
-    group.push({mesh:mesh,line:line})
-  })
-  allGroup.list.push(group)
-  return allGroup;
-}
-
-//设置obj box框对象的方法
-export const renderDUTBox = (data,dutAllGroup) => {
-  let group = new Array()
-  data.forEach((item,index)=>{
-    // 创建一个立方体几何体
-    const geometry = new THREE.BoxGeometry(item.obj_dimension_x_dut, item.obj_dimension_y_dut, item.obj_dimension_z_dut);
-    // 创建一个材质
-    const material = new THREE.MeshBasicMaterial({
-      color: 0x409EFF,
-      transparent:true,
-      opacity:0.6
-    })
-
-    // 利用几何体和材质生成网格模型
-    const mesh = new THREE.Mesh(geometry, material);
-
-    // 立方体几何体box作为EdgesGeometry参数创建一个新的几何体
-    const edges = new THREE.EdgesGeometry(geometry);
-
-    // 立方体线框，不显示中间的斜线
-    const edgesMaterial = new THREE.LineBasicMaterial({
-      color: 0x409EFF
-    })
-
-    const line = new THREE.LineSegments(edges,edgesMaterial);
-
-    // 网格模型和网格模型对应的轮廓线框插入到场景中
-
-    mesh.position.x = item.obj_x_dut
-    mesh.position.y = item.obj_y_dut
-    mesh.position.z = item.obj_z_dut
-
-    line.position.x = item.obj_x_dut
-    line.position.y = item.obj_y_dut
-    line.position.z = item.obj_z_dut
-
-    //角度 = 弧度 * 180 / Math.PI
-    let angle = item.obj_yaw_dut * 180 / Math.PI
-
-    mesh.rotation.set(0, 0, item.obj_yaw_dut, "XZY");
-    line.rotation.set(0, 0, item.obj_yaw_dut, "XZY");
-    // 把网格模型添加到场景中
-    scene.add(mesh,line);
-    group.push({mesh:mesh,line:line})
-  })
-  dutAllGroup.list.push(group)
-  return dutAllGroup;
+export const setControlsEnable = (val) => {
+  controls.enableRotate = val; // 禁用旋转
+  controls.enableZoom = val; // 禁用缩放
+  controls.enablePan = val; // 禁用平移 
 }
 
 //设置od box框对象方法
-export const renderODBox = (data,odAllGroup,frame) => {
+export const renderODBox = (data,odAllGroup,frame,name) => {
   if(!odAllGroup.list[frame]){
+    let colorvalue = 0xF47A20
+    if (name === 'dut' || name === 'ref') {
+      colorvalue = name === 'ref' ? 0x409EFF : 0x00ff73
+    }
     let group = new Array()
     data.forEach((item,index)=>{
       // 创建一个立方体几何体
-      const geometry = new THREE.BoxGeometry(item.dimension_x, item.dimension_y, item.dimension_z);
+      const geometry = new THREE.BoxGeometry(item.dimensions_x, item.dimensions_y, item.dimensions_z);
       // 创建一个材质
       const material = new THREE.MeshBasicMaterial({
-        color: 0xF47A20,
+        color: colorvalue,
         transparent:true,
         opacity:0.6
       })
@@ -184,54 +171,69 @@ export const renderODBox = (data,odAllGroup,frame) => {
 
       // 立方体线框，不显示中间的斜线
       const edgesMaterial = new THREE.LineBasicMaterial({
-        color: 0xF47A20
+        color: colorvalue
       })
 
       const line = new THREE.LineSegments(edges,edgesMaterial);
-
       // 网格模型和网格模型对应的轮廓线框插入到场景中
+      mesh.position.set(item.position_x, item.position_y, item.position_z)
+      line.position.set(item.position_x, item.position_y, item.position_z)
 
-      mesh.position.x = item.position_x
-      mesh.position.y = item.position_y
-      mesh.position.z = item.position_z
+      // 使用四元数旋转
+      const quaternion = new THREE.Quaternion(
+        item.orientation_x,
+        item.orientation_y,
+        item.orientation_z,
+        item.orientation_w
+      );
+      // 应用四元数到 Mesh 和 LineSegments
+      mesh.quaternion.copy(quaternion);
+      line.quaternion.copy(quaternion);
 
-      line.position.x = item.position_x
-      line.position.y = item.position_y
-      line.position.z = item.position_z
-
-      //角度 = 弧度 * 180 / Math.PI
-      let angle = item.yaw * 180 / Math.PI
-
-      mesh.rotation.set(0, 0, item.yaw, "XZY");
-      line.rotation.set(0, 0, item.yaw, "XZY");
+      const textSprite = createLabelSprite(
+        item.obj_type || 'box',
+        new THREE.Vector3(item.position_x, item.position_y + item.dimensions_y / 2 + 0.2, item.position_z),
+        quaternion,
+        true
+      );
+      
       // 把网格模型添加到场景中
-      // scene.add(mesh,line);
-      group.push({mesh:mesh,line:line})
+      group.push({
+        mesh:mesh,
+        line:line,
+        textSprite,
+      })
     })
     // odAllGroup.list.push(group)
     odAllGroup.list[frame] = group
   }
-  
   return odAllGroup;
 }
 
-export const setPointCloud = () => {
-  let material = new THREE.PointsMaterial({
-    color: 0x00ffff,//模型颜色
-    size: 0.1//模型大小
-  });//配置模型的材质对象        
-  function initpoint() {
-    let points = new THREE.Points(geometry, material)//将上述对象配置到点模型对象上
-    scene.add(points)
-  }
-  initpoint() //  创建点云并添加到场景中
-}
 
-// 原始点云创建
-export const DrawPoint = (arr) => {
-  attribue = new THREE.BufferAttribute(new Float32Array(arr), 3);
-  geometry.attributes.position = attribue;
-  geometry.dispose()
+export const setPointCloud = (lidarDevices, initDisplays) => {
+  
+  const colorsArray = ["#FF0000", "#00FF00", "#0000FF", "#7D4B8A", "#FFD321", "#ed09f5",   "#10f5e9", "#A9E15F", "#8B35F5",  "#039ef8", "#AFAADA", ]
+  
+  function initpoint(obj) {
+    for (let key in obj) {
+      let points = new THREE.Points(obj[key].geometry, obj[key].material)//将上述对象配置到点模型对象上
+      points.frustumCulled = false;
+      scene.add(points)
+    }
+  }
+  lidarDevices.forEach((item,index)=>{
+    const sizevalue = 0.05
+    dataSetStore.pointSizeInit = sizevalue
+    renderObject[item] = {
+      geometry: new THREE.BufferGeometry(),
+      material:  new THREE.PointsMaterial({
+        color: colorsArray[index],
+        size: sizevalue,
+      })
+    }
+  })
+  initpoint(renderObject) //  创建点云并添加到场景中
 }
 
 // Draco 解压pcd数据创建数据
@@ -298,40 +300,31 @@ export const DracoPoint = async (arr, type) =>{
   decoderModule.destroy(buffer);
 }
 
-function getRandomHexColor() {
-  const randomColor = Math.floor(Math.random() * 16777215).toString(16); // 16777215 是 #ffffff 的十进制表示
-  return `#${randomColor.padStart(6, '0')}`; // 确保颜色代码为6位
-}
-
-function renderObjectInitpoint(obj) {
-  const points = new THREE.Points(obj.geometry, obj.material); // 创建 Points 对象
-  points.frustumCulled = false;
-  scene.add(points); // 确保添加到 Three.js 场景中
-}
-
 function createGeometry(geometryData, type) {
   let attribute = geometryData
+  if(!attribute) return;
   let name = attribute.name
   let array = attribute.array
   let itemSize = attribute.itemSize
   if (type) {
-    if (!renderObject[type]) {
-      const colorvalue = getRandomHexColor()
-      const sizevalue = '0.2'
-      renderObject[type] = {
-        geometry: new THREE.BufferGeometry(),
-        material: new THREE.PointsMaterial({
-          color: colorvalue,//模型颜色
-          size: sizevalue//模型大小
-        })//配置模型的材质对象        
-      }
-      renderObjectInitpoint(renderObject[type])
-    }
-    console.log(type)
     renderObject[type]['geometry'].setAttribute(name, new THREE.BufferAttribute(array, itemSize))
   } else {
     geometry.setAttribute(name, new THREE.BufferAttribute(array, itemSize))
   }
+}
+export const updateGeometry = (arrayBuffer, type) => {
+  let name = 'position'
+  let itemSize = 3
+  let array = new Float32Array(arrayBuffer)
+  if (type) {
+    renderObject[type]['geometry'].setAttribute(name, new THREE.BufferAttribute(array, itemSize))
+  } else {
+    geometry.setAttribute(name, new THREE.BufferAttribute(array, itemSize))
+  }
+}
+
+export const clearGeometry = (type) => {
+  renderObject[type]['geometry'].setAttribute("position", new THREE.BufferAttribute(new Float32Array(0), 3))
 }
 
 function decodeAttribute(draco, decoder, dracoGeometry, attributeName, attributeType, attribute) {
