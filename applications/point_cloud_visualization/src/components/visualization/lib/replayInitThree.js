@@ -153,8 +153,8 @@ export const setPointCloud = (lidarDevices, initDisplays) => {
     }
   }
   lidarDevices.forEach((item,index)=>{
-    const sizevalue = 0.05
-    dataSetStore.pointSizeInit = sizevalue
+    const sizevalue = 0.04 //@wodelu:初始值未从后端获取
+    // dataSetStore.pointSizeInit = sizevalue
     renderObject[item] = {
       geometry: new THREE.BufferGeometry(),
       material:  new THREE.PointsMaterial({
