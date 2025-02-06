@@ -168,6 +168,10 @@ export const setPointCloud = (lidarDevices, initDisplays) => {
 
 // Draco 解压pcd数据创建数据
 export const DracoPoint = async (arr, type) =>{
+  if (arr.byteLength === 0) {
+    clearGeometry(type)
+    return;
+  }
   // 加载Draco解码器模块
   const decoderModule = await DracoDecoderModule();
   // 初始化解码缓冲区:将输入的数组arr转换为Uint8Array，并初始化解码缓冲区

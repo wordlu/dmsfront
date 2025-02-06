@@ -262,7 +262,7 @@ function renderFrame(frameData) {
     })
 
     // 渲染OD数据
-    dataSet.info?.devices?.od.forEach(odkey => {
+    dataSet.info?.devices?.od?.forEach(odkey => {
       const name = odkey
       const perception = result.slice(splitInfo[name][0],splitInfo[name][1])
       const str = arrayBufferToString(perception)

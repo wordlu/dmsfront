@@ -4,18 +4,13 @@ import { dataSetStore } from '@/pinia/dataSet';
 const dataSet = dataSetStore();
 const showName = ref(false)
 
-// 监听 activeCamInfo 的变化并更新 canvas
 watch(
   () => dataSet.activeCamInfo,
   (newVal) => {
-    // for (const camKey in newVal) {
-      // if (camKey !== dataSet.currentCamera) return;
-      const buffer = newVal[dataSet.currentCamera];
+      const buffer = newVal[dataSet.currentCamera?.slot];
       if (!buffer) return;
       const myBlob = new Blob([buffer], { type: 'image' })
-
-      // 2. arrayBuffer 转 image
-      const canvas = document.getElementById(`canvas-${dataSet.currentCamera}`);
+      const canvas = document.getElementById(`canvas-${dataSet.currentCamera?.slot}`);
       const ctx = canvas?.getContext("2d")
       let objectURL = '';
       const img = new Image()
@@ -33,7 +28,6 @@ watch(
         ctx?.drawImage(img, 0, 0, fixedWidth, autoHeight);
         showName.value = true
       }
-    // }
   },
   { deep: true }
 );
@@ -41,8 +35,8 @@ watch(
 
 <template>
   <div id="cameras">
-    <canvas :id="`canvas-${dataSet.currentCamera}`"></canvas>
-    <div v-show="showName" class="text">{{ dataSet.currentCamera || '' }}</div>
+    <canvas :id="`canvas-${dataSet.currentCamera?.slot}`"></canvas>
+    <div v-show="showName" class="text">{{ dataSet.currentCamera?.slot || '' }}</div>
   </div>
 </template>
 

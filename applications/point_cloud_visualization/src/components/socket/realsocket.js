@@ -124,9 +124,10 @@ export const connectWebSocket = (ip, type) => {
         DracoPoint(result, ip)
       } else if (type == 'camera') {
         if (dataSet.currentCamera.port == ip) {
-          let url = arrayBufferToBase64(result)
+          // let url = arrayBufferToBase64(result)
+          let url = result
           if(url){
-            dataSet.activeCamInfo[type] = url
+            dataSet.activeCamInfo[dataSet.currentCamera?.slot] = url
             // dataSet.activeCam.value = url
           }
         }
