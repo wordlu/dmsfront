@@ -80,7 +80,7 @@ module.exports = {
         //zhulu.dms
         // target: "http://zhulu.dms.liangdao.ai.10.86.14.200.nip.io",
 
-        target: "http://yz-gt.dms.10.86.14.157.nip.io/",
+        target: "http://jy-kpi.dms.10.86.14.200.nip.io/",
         changeOrigin: true,
         ws: true,
         pathRewrite:{
@@ -88,7 +88,7 @@ module.exports = {
         }
       },
       '/langs': {
-        target: "http://yz-gt.dms.10.86.14.157.nip.io/",
+        target: "http://jy-kpi.dms.10.86.14.200.nip.io/",
         changeOrigin: true,
         ws: true,
         pathRewrite:{
@@ -96,7 +96,7 @@ module.exports = {
         }
       },
       '/icon': {
-        target: 'http://yz-gt.dms.10.86.14.157.nip.io',
+        target: 'http://jy-kpi.dms.10.86.14.200.nip.io',
         // target: 'http://ca.dms.ld.10.86.14.200.sslip.io',
         changeOrigin: true,
         ws: true,
