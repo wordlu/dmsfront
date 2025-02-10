@@ -227,7 +227,8 @@ export const setPointCloud = (lidarDevices, initDisplays) => {
   lidarDevices.forEach((item,index)=>{
     const display = initDisplays.find(it => it.ip === item)
     const colorvalue = display && display.color ? display.color : getRandomHexColor()
-    const sizevalue = display && display.size ? display.size : 0.001
+    // const sizevalue = display && display.size ? display.size : 0.001
+    const sizevalue = 0.04 //@wodelu:初始值未从后端获取
     renderObject[item] = {
       geometry: new THREE.BufferGeometry(),
       material:  new THREE.PointsMaterial({
