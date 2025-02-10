@@ -179,23 +179,19 @@ export const renderODBox = (data,odAllGroup,frame) => {
     mesh.quaternion.copy(quaternion);
     line.quaternion.copy(quaternion);
 
-    const textSprite = createLabelSprite(
-      item.type || 'box',
-      new THREE.Vector3(item.position_x, item.position_y + item.dimensions_y / 2 + 0.2, item.position_z),
-      quaternion,
-      true
-    );
+    // const textSprite = createLabelSprite(
+    //   item.type || 'box',
+    //   new THREE.Vector3(item.position_x, item.position_y + item.dimensions_y / 2 + 0.2, item.position_z),
+    //   quaternion,
+    //   true
+    // );
 
-    const euler = new THREE.Euler();
-    euler.setFromQuaternion(new THREE.Quaternion(item.orientation_x, item.orientation_y, item.orientation_z, item.orientation_w));
-    const headingAngle = euler.y * (180 / Math.PI);  
-
-    // 创建航向角箭头
-    const arrowLength = 3;
-    const direction = new THREE.Vector3(Math.cos(euler.y), 0, Math.sin(euler.y));
-    const arrowHelper = new THREE.ArrowHelper(direction, mesh.position, arrowLength, 0xffffff);
+    // // 创建航向角箭头
+    // const arrowLength = 3;
+    // const direction = new THREE.Vector3(Math.cos(euler.y), 0, Math.sin(euler.y));
+    // const arrowHelper = new THREE.ArrowHelper(direction, mesh.position, arrowLength, 0xffffff);
     // 把网格模型添加到场景中
-    group.push({mesh: mesh,line: line,textSprite: textSprite, arrowHelper:arrowHelper })
+    group.push({mesh: mesh,line: line})
   })
   odAllGroup.list[frame] = group
   return odAllGroup;
