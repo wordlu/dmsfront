@@ -176,6 +176,7 @@ function renderFrame(frameData) {
     
     // 渲染OD数据
     if (!splitInfo['perception']) return;
+    if (!currentSelectedSensor.includes('perception')) return;
     const perception = result.slice(splitInfo['perception'][0],splitInfo['perception'][1])
     const str = arrayBufferToString(perception)
     const obj = str && JSON.parse(str)
