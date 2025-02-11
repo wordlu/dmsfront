@@ -143,8 +143,13 @@ export default {
               policy: "pagevehicleslists",
             },
             {
-              index: '/truthValueDataset/task/RSU',
-              title: '场端',
+              index: '/truthValueDataset/task/RSU?type=offline',
+              title: '场端离线',
+              policy: "pagevehicleslists",
+            },
+            {
+              index: '/truthValueDataset/task/RSU?type=online',
+              title: '场端在线',
               policy: "pagevehicleslists",
             }
           ]

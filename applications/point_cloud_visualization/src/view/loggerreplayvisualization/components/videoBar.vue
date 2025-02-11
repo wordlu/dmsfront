@@ -93,10 +93,10 @@ const downloadCurrentFrame = () => {
 
 const getTimeValue = (start_time, end_time) => {
   if (!start_time || !end_time || end_time < start_time) return '00:00:00';
-  const startTime = new Date(start_time);
-  const endTime = new Date(end_time);
+  const startTime = new Date(start_time * 1000);
+  const endTime = new Date(end_time * 1000);
   const durationMs = endTime - startTime;
-  const durationInSeconds = Math.round(durationMs);
+  const durationInSeconds = Math.round(durationMs / 1000);
   const hours = Math.floor(durationInSeconds / 3600);  // 计算小时
   const minutes = Math.floor((durationInSeconds % 3600) / 60);  // 计算分钟
   const seconds = durationInSeconds % 60;  // 计算秒数
@@ -328,6 +328,7 @@ const next=()=>{
       border: 1px solid #FFFFFF1F;
       width: 40px;
       height: 40px;
+      min-width: 40px;
       display: flex;
       align-items: center;
       justify-content: center;

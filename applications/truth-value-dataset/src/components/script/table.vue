@@ -7,7 +7,7 @@
     <div class="head">
       <div class="title">
         <i class="el-icon-s-order"></i>
-        <span>{{ $route.params.id == 'OBU' ? "车端" : "场端" }}({{ total }})</span>
+        <span>{{ getHeader() }}({{ total }})</span>
       </div>
       <div class="btn-area">
         <el-button size="mini" icon="el-icon-caret-right" class="create-task" @click="createTask">创建任务</el-button>
@@ -74,7 +74,14 @@
       </el-table-column>
       <el-table-column prop="description" show-overflow-tooltip align="center" label="描述">
         <template slot-scope="scope">
-          {{ scope.row.description }}
+          <span v-show="scope.$index !== editIndex" @click="handleEdit(scope.row, scope.$index)">{{ scope.row.description }}</span>
+          <el-input
+            :ref="`input-${scope.$index}`"
+            v-show="scope.$index === editIndex"
+            v-model="scope.row.description"
+            @blur="handleSave(scope.row)"
+            @keyup.enter.native="handleSave(scope.row)"
+          ></el-input>
         </template>
       </el-table-column>
       <el-table-column prop="name" label="操作" width="50">
@@ -104,19 +111,32 @@
       width="30%" :before-close="handleClose">
       <span>
         <el-form :model="ruleForm" :rules="rules" ref="ruleForm" size="mini" label-width="100px" class="create-task">
-          <el-form-item label="数据集:" prop="datasetValue">
-            <div class="dataset-select">
-              <el-radio-group v-model="datasetcat" style="margin-bottom: 20px;" disabled>
-                <el-radio-button label="OBU">车端</el-radio-button>
-                <el-radio-button label="RSU">场端</el-radio-button>
-              </el-radio-group>
+          <div v-if="$route.params.id === 'RSU'">
+            <el-form-item :label="item.label+':'" :prop="item.value" v-for="item in datasetFormList" :key="item.label">
+              <div class="dataset-select" style="margin-bottom: 10px;">
+                <el-select v-model="item.value" placeholder="请选择">
+                  <el-option v-for="item in datasets" :key="item.id" :label="item.name" :value="item.id">
+                  </el-option>
+                </el-select>
+              </div>
+            </el-form-item>
+          </div>
+          <div v-else>
+            <el-form-item label="数据集: " :prop="datasetValue">
+              <div class="dataset-select">
+                <el-radio-group v-model="datasetcat" style="margin-bottom: 20px;" disabled>
+                  <el-radio-button label="OBU">车端</el-radio-button>
+                  <el-radio-button label="RSU">场端</el-radio-button>
+                </el-radio-group>
 
-              <el-select v-model="ruleForm.datasetValue" placeholder="请选择">
-                <el-option v-for="item in datasets" :key="item.id" :label="item.name" :value="item.id">
-                </el-option>
-              </el-select>
-            </div>
-          </el-form-item>
+                <el-select v-model="ruleForm.datasetValue" placeholder="请选择">
+                  <el-option v-for="item in datasets" :key="item.id" :label="item.name" :value="item.id">
+                  </el-option>
+                </el-select>
+              </div>
+            </el-form-item>
+          </div>
+
           <!-- 参数配置 -->
           <el-form-item label="" prop="script" v-if="showDetail" class="params-setup">
             <div class="title">参数配置:</div>
@@ -171,18 +191,14 @@ import {
 } from '@/api/stepList'
 import tags from '@/components/tags/tags.vue'
 import jsCookie from 'js-cookie'
-// import insightpage from '@/components/d3BaseChartFilter/insightpage.vue'
-// import reassignTaskVue from './reassignTask.vue'
 import tagsVue from '@/components/tags/tags.vue'
 import filterTagsVue from '@/components/tags/filterTagsVue.vue'
 import { func_gts_task_list, fetchFlowExecute, func_gts_ingress } from '@/api/stepList'
-import { findAll } from '@/api/jsonApi'
+import { findAll, updateItem } from '@/api/jsonApi'
 
 export default {
   components: {
     tags,
-    // insightpage,
-    // reassignTaskVue,
     tagsVue,
     filterTagsVue
   },
@@ -292,7 +308,53 @@ export default {
         "off_working_time": "18:00"
       },
       accuracyData: {},
-      hasPermissions: false //拥有权限  允许获取list
+      hasPermissions: false, //拥有权限  允许获取list
+      editIndex: -1,
+      datasetFormList: [
+      // 标定文件 主杆 2号杆.... 9号杆
+        {
+          label: '标定数据集',
+          value: 'emptydataset'
+        },
+        {
+          label: '主杆',
+          value: 'emptydataset'
+        },
+        {
+          label: '杆2',
+          value: 'emptydataset'
+        },
+        {
+          label: '杆3',
+          value: 'emptydataset'
+        },
+        {
+          label: '杆4',
+          value: 'emptydataset'
+        },
+        {
+          label: '杆5',
+          model: 'datasetValue2',
+          value: 'emptydataset'
+        },
+        {
+          label: '杆6',
+          value: 'emptydataset'
+        },
+        {
+          label: '杆7',
+          value: 'emptydataset'
+        },
+        {
+          label: '杆8',
+          value: 'emptydataset'
+        },
+        {
+          label: '杆9',
+          value: 'emptydataset'
+        },
+
+      ],
     }
   },
   watch: {
@@ -326,6 +388,44 @@ export default {
     this.datasetcat = this.$route.params.id
   },
   methods: {
+    getHeader() {
+      return this.$route.params.id == 'OBU' ? "车端" : (this.$route.type == 'online' ? "场端在线" : "场端离线")
+    },
+    handleEdit(row, index) {
+      this.editIndex = index
+      // 延迟聚焦，确保 DOM 已经更新
+      this.$nextTick(() => {
+        const inputRef = this.$refs[`input-${index}`];
+        if (inputRef) {
+          inputRef?.focus();
+        }
+      });
+    },
+    handleSave(row) {
+      this.editIndex = -1
+      const desc = row.description || '--'
+      const params = {
+        data: {
+          type: 'executions',
+          id: row.id,
+          attributes: {
+            "description": desc,
+          }
+        }
+      }
+      updateItem(`${this.filterTagsVueIP}/api/ca_dms/models/executions`, params).then((res) => {
+        console.log(res)
+        this.getTaskList()
+      }).catch(err => {
+        console.error(err)
+        this.$message({
+          message: `修改描述失败`,
+          type: 'error'
+        });
+        this.getTaskList()
+      })
+    },
+
     isEmptyObject(obj) {
       return Object.keys(obj).length === 0 && obj.constructor === Object;
     },
@@ -372,27 +472,29 @@ export default {
     getIp() {
       let ip = ''
       if (this.datasetcat === "OBU") {
-        ip = this.ingress.find(it => it.description === '车端真值').ingress
+        ip = this.ingress.find(it => it.description === '车端真值')?.ingress
       } else if (this.datasetcat === "RSU") {
-        ip = this.ingress.find(it => it.description === '场端真值').ingress
+        const name = this.$route.query.type === 'online' ? '场端在线真值' : '场端真值'
+        ip = this.ingress.find(it => it.description === name)?.ingress
       }
       return ip
     },
     getFlowId() {
       let flowid = ''
       if (this.datasetcat === "OBU") {
-        flowid = this.ingress.find(it => it.description === '车端真值').flow_id
+        flowid = this.ingress.find(it => it.description === '车端真值')?.flow_id
       } else if (this.datasetcat === "RSU") {
-        flowid = this.ingress.find(it => it.description === '场端真值').flow_id
+        const name = this.$route.query.type === 'online' ? '场端在线真值' : '场端真值'
+        flowid = this.ingress.find(it => it.description === name)?.flow_id
       }
       return flowid
     },
     getTagId() {
       let id = ''
       if (this.datasetcat === "OBU") {
-        id = this.iconsall.find(it => it.name === '车端原始').id
+        id = this.iconsall.find(it => it.name === '车端原始')?.id
       } else if (this.datasetcat === "RSU") {
-        id = this.iconsall.find(it => it.name === '场端原始').id
+        id = this.iconsall.find(it => it.name === '场端原始')?.id
       }
       return id
     },
@@ -433,6 +535,15 @@ export default {
             parameters: this.execParams,
             input_node_datasets: input_node_datasets_array
           }
+          if (this.$route.params.id === "RSU") {
+            postData.system_type = 'multi_input'
+            postData.input_node_datasets = this.datasetFormList.map(it => {
+              return {
+                "data_type": it.label,
+                "dataset": it.value || 'emptydataset'
+              }
+            })
+          }
           updateFlowExecute(this.filterTagsVueIP, postData).then(res => {
             this.resetDialog()
             this.dialogVisible = false
@@ -463,6 +574,7 @@ export default {
         this.tableData = res.data.map(it => {
           const item = it.attributes
           item.id = it.id
+          item.description = item.description ? item.description : '--'
           return item
         })
       })

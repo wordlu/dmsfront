@@ -177,10 +177,16 @@ export default {
         // 数据可视化
         // this.$router.push(`/project/sceneView/${this.$route.params.id}`)
       }else if(command == '数据可视化'){
-        this.$router.push({name:'visualization',params:{
-          dataset:row.id,
-          app_name:'dataset'
-        }})
+        this.$router.push({
+          name:'visualization',
+          params:{
+            dataset:row.id,
+            app_name:'dataset'
+          },
+          query:{
+            datasetprefix: row.prefix,
+          }
+        })
       }else if(command == '删除'){  
         this.$confirm(this.$t(`common['确认删除']`)+'？','',{
         confirmButtonText:this.$t(`common['确认']`),

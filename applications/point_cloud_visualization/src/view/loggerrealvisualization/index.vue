@@ -21,12 +21,12 @@
 <script setup lang="ts">
 import toolBarVue from "./components/toolBar.vue";
 // import videoBarVue from "./components/videoBar.vue";
-import threeDView from "../../components/visualization/realthreeDView.vue";
-import cameras from "../../components/camera/realcameras.vue";
-import { connectWebSocketArray } from "../../components/socket/realsocket";
+import threeDView from "@/components/visualization/realthreeDView.vue";
+import cameras from "@/components/camera/cameras.vue";
+import { connectWebSocketArray } from "@/components/socket/realsocket";
 import { ref, watch, onMounted, onBeforeUnmount } from "vue";
 import { useRoute } from "vue-router";
-import { dataSetStore } from "../../pinia/dataSet";
+import { dataSetStore } from "@/pinia/dataSet";
 import { findAll } from '@/api/jsonApi'
 import gostore from '@/services/governance-store'
 import { ElMessage } from 'element-plus'

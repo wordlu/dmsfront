@@ -4,7 +4,7 @@
     <div class="view">
       <div class="main">
         <div class="container">
-          <threeDView v-if="viewportData" />
+          <threeDView />
         </div>
         <cameras />
         <toolBarVue />
@@ -17,23 +17,18 @@
 <script setup lang="ts">
 import videoBarVue from "./components/videoBar.vue";
 import toolBarVue from "./components/toolBar.vue";
-import threeDView from "../../components/visualization/replayThreeDView.vue";
-import cameras from "../../components/camera/replaycameras.vue";
-import { createHub } from '../../components/socket/replaysocket';
+import threeDView from "@/components/visualization/replayThreeDView.vue";
+import cameras from "@/components/camera/cameras.vue";
+import { createHub, initAllSocket } from '@/components/socket/replaysocket';
 import { ref , watch, onMounted } from 'vue';
-import { dataSetStore } from '../../pinia/dataSet';
+import { dataSetStore } from '@/pinia/dataSet';
 import { findAll } from '@/api/jsonApi'
 import gostore from '@/services/governance-store'
 
 const dataSet = dataSetStore();
-const viewportData = ref<any>(null);
 
 onMounted(async () => {
-  const usingViewport = await findAll('logger/models/viewports', {include: 'devices', 'filter[using]': true})
-  gostore.reset()
-  gostore.sync(usingViewport.data)
-  viewportData.value = gostore.findAll('viewports')[0]
-  createHub(viewportData.value);
+  initAllSocket()
 })
 </script>
 

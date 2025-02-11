@@ -1,7 +1,5 @@
 import * as THREE from 'three'
-// import { FontLoader } from 'three/examples/jsm/loaders/FontLoader.js';
 import DracoDecoderModule from './draco_decoder'
-import { TextGeometry } from 'three/examples/jsm/geometries/TextGeometry.js';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls'
 
 let camera,controls;
@@ -84,7 +82,7 @@ const animate = () => {
 animate()
 
 //创建一个WebGL渲染器
-const renderer = new THREE.WebGLRenderer()
+const renderer = new THREE.WebGLRenderer({ antialias: true })
 
 export { scene , renderer , controls , camera}
 
@@ -112,6 +110,18 @@ export const setCameraPosition = (view) => {
     camera.position.set(0, 30, 0);
     camera.lookAt(new THREE.Vector3(0, 0, 0));
   }
+}
+
+export const setPointSize = (size) => {
+  // 遍历所有点云对象，调整它们的材质大小
+  for (let key in renderObject) {
+    if (renderObject[key].material) {
+      renderObject[key].material.size = size; // 修改点大小
+      renderObject[key].material.needsUpdate = true; // 确保材质更新
+    }
+  }
+  // 重新渲染场景
+  renderer.render(scene, camera);
 }
 
 
@@ -232,7 +242,8 @@ export const setPointCloud = (lidarDevices, initDisplays) => {
   lidarDevices.forEach((item,index)=>{
     const display = initDisplays.find(it => it.ip === item)
     const colorvalue = display && display.color ? display.color : getRandomHexColor()
-    const sizevalue = display && display.size ? display.size : 0.001
+    // const sizevalue = display && display.size ? display.size : 0.001
+    const sizevalue = 0.04 //@wodelu:初始值未从后端获取
     renderObject[item] = {
       geometry: new THREE.BufferGeometry(),
       material:  new THREE.PointsMaterial({

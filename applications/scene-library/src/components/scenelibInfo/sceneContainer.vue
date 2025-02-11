@@ -1,7 +1,7 @@
 <template>
   <div id="sceneContainer">
     <!-- <div class="iframe-area"> -->
-      <iframe :src="iframeUrl" frameborder="0" style="width: 100%;height: 100%"></iframe>
+      <iframe v-if="datasetPrefix" :src="`/pointcloud/visualization?dataset=datasets${datasetPrefix}&app_name=${query.app_name}&endtime=${query.endtime}&starttime=${query.starttime}`" frameborder="0" style="width: 100%;height: 100%"></iframe>
     <!-- </div> -->
     <!-- <div class="timeline">
       <d3MosaicChart :sceneInfo="sceneInfo"/>
@@ -12,17 +12,18 @@
 <script setup>
 // import d3MosaicChart from "@/components/d3MosaicChart/timeline.vue"
 import { useRoute } from 'vue-router'
+import { onMounted, getCurrentInstance, ref } from 'vue'
+import { findItem } from '@/api/jsonApi'
 // import pointCloud from '@/views/scene/visualization.vue'
 const { query, params } = useRoute()
-
+const { proxy } = getCurrentInstance()
 const props = defineProps({
   sceneInfo: {
     type: Object,
     required: true
   }
 })
-
-const iframeUrl = `/pointcloud/visualization?dataset=${query.dataset}&app_name=${query.app_name}&endtime=${query.endtime}&starttime=${query.starttime}&client_name=${window.server.client_name}`
+const datasetPrefix = ref('')
 
 const getTitle = (item) => {
   return item.title ? item.title : item.type
@@ -43,6 +44,17 @@ const get_camera_video = () => {
   }
   return []
 }
+
+const getDatasetPrefix = async () => {
+
+  proxy.$api['findItem']('datasets', query.dataset).then(res=>{
+    datasetPrefix.value = res.attributes.prefix
+  })
+}
+
+onMounted(() => {
+  getDatasetPrefix()
+})
 
 </script>
 
