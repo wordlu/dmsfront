@@ -27,7 +27,9 @@ export const dataSetStore = defineStore('dataSet', {
       currentCamera:null,
       pageLoading: false,
       pointSizeInit: 0.04,
-      fontsizeInit: 100
+      fontsizeInit: 100,
+      leftLidarName: '',
+      rightLidarName: '',
     }
   },
   getters: { 

@@ -246,37 +246,6 @@ function renderFrame(frameData) {
       }
       
     })
-    
-    // // 渲染OD数据
-    // if (!splitInfo['perception']) return;
-    // if (!currentSelectedSensor.includes('perception')) return;
-    // const perception = result.slice(splitInfo['perception'][0],splitInfo['perception'][1])
-    // const str = arrayBufferToString(perception)
-    // const obj = str && JSON.parse(str)
-    // const data = obj || []
-    // group.clear();
-    // if (data && data.length > 0) {
-    //   // 生成车辆的框
-    //   odAllGroup = renderODBox(data,odAllGroup,dataSet.activefame);
-    //   odAllGroup = renderODBox1(data,odAllGroup,dataSet.activefame);
-    //   // 检查是否有框生成
-    //   if(odAllGroup.list.length > 0){
-    //     odAllGroup = removeOdData(odAllGroup,dataSet.activefame);
-    //     if (odAllGroup.list[dataSet.activefame]) {
-    //       odAllGroup.list[dataSet.activefame].forEach((item,index)=>{
-    //         odAllGroup[`allGroup_${dataSet.activefame}_${index}`] = new THREE.Group();
-    //         odAllGroup[`allGroup_${dataSet.activefame}_${index}`].add(item.mesh);
-    //         odAllGroup[`allGroup_${dataSet.activefame}_${index}`].add(item.line);
-    //         item.textSprite && odAllGroup[`allGroup_${dataSet.activefame}_${index}`].add(item.textSprite);
-    //         item.arrowHelper && odAllGroup[`allGroup_${dataSet.activefame}_${index}`].add(item.arrowHelper);
-    //         item.arrowTextMesh && odAllGroup[`allGroup_${dataSet.activefame}_${index}`].add(item.arrowTextMesh);
-    //         group.add(odAllGroup[`allGroup_${dataSet.activefame}_${index}`]);
-    //       })
-    //     }
-    //   }
-    // }
-
-
   });
 }
 

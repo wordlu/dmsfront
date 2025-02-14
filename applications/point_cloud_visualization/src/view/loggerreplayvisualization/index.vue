@@ -30,7 +30,7 @@
               <threeDView1 />
             </div>
             <!-- <cameras /> -->
-            <toolBarVue />
+            <toolBarVue1 />
           </div>
         </div>
       </div>
@@ -44,6 +44,7 @@
 import videoBarVue from "./components/videoBar.vue";
 import videoBarVue1 from "./components/videoBar1.vue";
 import toolBarVue from "./components/toolBar.vue";
+import toolBarVue1 from "./components/toolBar1.vue";
 import threeDView from "@/components/visualization/replayThreeDView.vue";
 import threeDView1 from "@/components/visualization/replayThreeDView1.vue";
 import cameras from "@/components/camera/cameras.vue";

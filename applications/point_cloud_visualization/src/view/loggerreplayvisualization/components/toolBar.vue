@@ -3,6 +3,8 @@ import { dataSetStore } from '@/pinia/dataSet.js';
 import { setCameraPosition, setPointSize } from '../../../components/visualization/lib/replayInitThree'
 import { changeCamera } from '../../../components/socket/replaysocket';
 import { watch, ref } from 'vue';
+import { useRouter , useRoute } from 'vue-router'
+const route = useRoute()
 
 const dataSet = dataSetStore();
 const cameraDevices = ref(dataSet.cameraDevices)
@@ -28,6 +30,9 @@ const handleChange = (value: number) => {
 
 <template>
   <div id="toolBar">
+    <div class="view-btns" v-show="route.query.viewportId == 'changcheng'">
+      <div>雷达：<span>{{ dataSet.lidarDevices[0] ? dataSet.lidarDevices[0] : ''}}</span></div>
+    </div>
     <div class="view-btns" v-show="cameraDevices.length>0">
       <div>摄像头：</div>
       <div class="camreas" v-for="camera in cameraDevices" :key="camera">
