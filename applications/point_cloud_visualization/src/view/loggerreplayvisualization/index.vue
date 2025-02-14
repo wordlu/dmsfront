@@ -29,7 +29,7 @@
             <div class="container">
               <threeDView1 />
             </div>
-            <cameras />
+            <!-- <cameras /> -->
             <toolBarVue />
           </div>
         </div>

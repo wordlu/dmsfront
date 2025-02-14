@@ -33,6 +33,9 @@ scene1.add(group1);
 let odAllGroup = { //当前帧目标物组合
   list:new Array()
 }
+let odAllGroup1 = { //当前帧目标物组合
+  list:new Array()
+}
 let currentSelectedSensor = []
 let currentLeftSelectedSensor = []
 let currentRightSelectedSensor = []
@@ -72,7 +75,7 @@ export const initAllSocket1 = ()=>{
         dataSet.cameraDevices = dataSet.info.devices?.cam?.filter(it => currentSelectedSensor.includes(it)) || []
         odDevices = dataSet.info.devices?.od?.filter(it => currentSelectedSensor.includes(it)) || []
         currentLeftSelectedSensor = [dataSet.lidarDevices[0]].concat(odDevices?.filter(it => it?.indexOf(dataSet.lidarDevices[0]) > -1) || [])
-        currentRightSelectedSensor = [dataSet.lidarDevices[1]].concat(odDevices?.filter(it => it?.indexOf(dataSet.lidarDevices[0]) > -1) || [])
+        currentRightSelectedSensor = [dataSet.lidarDevices[1]].concat(odDevices?.filter(it => it?.indexOf(dataSet.lidarDevices[1]) > -1) || [])
         allWsSend(0, 0, 1);
         dataSet.loading = false;
         return;
@@ -194,37 +197,54 @@ function renderFrame(frameData) {
       const name = odkey
       if (!currentSelectedSensor.includes(name)) return;
       const perception = result.slice(splitInfo[name][0],splitInfo[name][1])
+      
       const str = arrayBufferToString(perception)
       const obj = str && JSON.parse(str)
       const data = obj || []
       if (currentLeftSelectedSensor.includes(name)) {
         group.clear();
+        if (data && data.length > 0) {
+          // 生成车辆的框
+          odAllGroup = renderODBox(data, odAllGroup, dataSet.activefame, name);
+          // 检查是否有框生成
+          if (odAllGroup.list.length > 0) {
+            odAllGroup = removeOdData(odAllGroup, dataSet.activefame);
+            if (odAllGroup.list[dataSet.activefame]) {
+              odAllGroup.list[dataSet.activefame].forEach((item, index) => {
+                odAllGroup[`allGroup_${dataSet.activefame}_${index}`] = new THREE.Group();
+                odAllGroup[`allGroup_${dataSet.activefame}_${index}`].add(item.mesh);
+                odAllGroup[`allGroup_${dataSet.activefame}_${index}`].add(item.line);
+                item.textSprite && odAllGroup[`allGroup_${dataSet.activefame}_${index}`].add(item.textSprite);
+                item.arrowHelper && odAllGroup[`allGroup_${dataSet.activefame}_${index}`].add(item.arrowHelper);
+                item.arrowTextMesh && odAllGroup[`allGroup_${dataSet.activefame}_${index}`].add(item.arrowTextMesh);
+                group.add(odAllGroup[`allGroup_${dataSet.activefame}_${index}`]);
+              })
+            }
+          }
+        }
       } else if (currentRightSelectedSensor.includes(name)) {
         group1.clear();
-      }
-      if (data && data.length > 0) {
-        // 生成车辆的框
-        odAllGroup = renderODBox(data, odAllGroup, dataSet.activefame, name);
-        // 检查是否有框生成
-        if (odAllGroup.list.length > 0) {
-          odAllGroup = removeOdData(odAllGroup, dataSet.activefame);
-          if (odAllGroup.list[dataSet.activefame]) {
-            odAllGroup.list[dataSet.activefame].forEach((item, index) => {
-              odAllGroup[`allGroup_${dataSet.activefame}_${index}`] = new THREE.Group();
-              odAllGroup[`allGroup_${dataSet.activefame}_${index}`].add(item.mesh);
-              odAllGroup[`allGroup_${dataSet.activefame}_${index}`].add(item.line);
-              item.textSprite && odAllGroup[`allGroup_${dataSet.activefame}_${index}`].add(item.textSprite);
-              item.arrowHelper && odAllGroup[`allGroup_${dataSet.activefame}_${index}`].add(item.arrowHelper);
-              item.arrowTextMesh && odAllGroup[`allGroup_${dataSet.activefame}_${index}`].add(item.arrowTextMesh);
-              if (currentLeftSelectedSensor.includes(name)) {
-                group.add(odAllGroup[`allGroup_${dataSet.activefame}_${index}`]);
-              } else if (currentRightSelectedSensor.includes(name)) {
-                group1.add(odAllGroup[`allGroup_${dataSet.activefame}_${index}`]);
-              }
-            })
+        if (data && data.length > 0) {
+          // 生成车辆的框
+          odAllGroup1 = renderODBox1(data, odAllGroup1, dataSet.activefame, name);
+          // 检查是否有框生成
+          if (odAllGroup1.list.length > 0) {
+            odAllGroup1 = removeOdData(odAllGroup1, dataSet.activefame);
+            if (odAllGroup1.list[dataSet.activefame]) {
+              odAllGroup1.list[dataSet.activefame].forEach((item, index) => {
+                odAllGroup1[`allGroup_${dataSet.activefame}_${index}`] = new THREE.Group();
+                odAllGroup1[`allGroup_${dataSet.activefame}_${index}`].add(item.mesh);
+                odAllGroup1[`allGroup_${dataSet.activefame}_${index}`].add(item.line);
+                item.textSprite && odAllGroup1[`allGroup_${dataSet.activefame}_${index}`].add(item.textSprite);
+                item.arrowHelper && odAllGroup1[`allGroup_${dataSet.activefame}_${index}`].add(item.arrowHelper);
+                item.arrowTextMesh && odAllGroup1[`allGroup_${dataSet.activefame}_${index}`].add(item.arrowTextMesh);
+                group1.add(odAllGroup1[`allGroup_${dataSet.activefame}_${index}`]);
+              })
+            }
           }
         }
       }
+      
     })
     
     // // 渲染OD数据
