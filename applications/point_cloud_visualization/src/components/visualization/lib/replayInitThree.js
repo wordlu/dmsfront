@@ -304,8 +304,32 @@ export const renderODBox = (data,odAllGroup,frame) => {
       // 应用四元数到 Mesh 和 LineSegments
       mesh.quaternion.copy(quaternion);
       line.quaternion.copy(quaternion);
+      // 速度标签
+      function calculateSpeed() {
+        if (item.velocity_x !== 0 || item.velocity_y !== 0) {
+          const vx = item.velocity_x
+          const vy = item.velocity_y
+          return Math.sqrt(vx * vx + vy * vy) 
+        } 
+        return 0;
+      }
+      // 距离标签
+      function calculateDistance() {
+        const distense =  item.position_x * item.position_x + item.position_z * item.position_z + item.position_y * item.position_y
+        return Math.sqrt(distense)
+      }
+      const speed = calculateSpeed()
+      const distance = calculateDistance()
+      const dimensionsPoints = Math.floor(item.dimensions_points)
+      const text = `ID:${Number(item.obj_id)}, ${item.obj_type}, ${speed ? speed.toFixed(2) : '0' }m/s, ${distance ? distance.toFixed(2) : '0' }m, ${dimensionsPoints ? dimensionsPoints : 0 }`
+      const textSprite = createLabelSprite(
+        text,
+        new THREE.Vector3(item.position_x, item.position_y + item.dimensions_y / 2, item.position_z+1),
+        quaternion,
+        true
+      );
       // 把网格模型添加到场景中
-      group.push({mesh:mesh,line:line})
+      group.push({mesh,line,textSprite})
     })
     // odAllGroup.list.push(group)
     odAllGroup.list[frame] = group
