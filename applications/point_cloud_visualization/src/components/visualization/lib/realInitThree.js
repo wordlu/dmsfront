@@ -90,7 +90,7 @@ export { scene , renderer , controls , camera}
 export const setCamera = (width, height) => {
   camera = new THREE.PerspectiveCamera(80, width / height, 0.1, 3000)
   setCameraPosition('xy')
-  camera.up.set(1, 0, 0)
+  camera.up.set(0, 0, 1)
   camera.updateProjectionMatrix()
   return camera;
 }
