@@ -58,11 +58,13 @@ export const initAllSocket = () => {
     if (!dataSet.info?.frame_count) {
       // 初始化数据
       dataSet.info = JSON.parse(evt.data);
-      dataSet.activeCamInfo = Object.fromEntries(dataSet.info.devices.cam.map(it => [it, null]));
-      dataSet.activeCam.cam = dataSet.info.devices.cam[0];
+      if (dataSet.info.devices?.cam) {
+        dataSet.activeCamInfo = Object.fromEntries(dataSet.info.devices?.cam?.map(it => [it, null]));
+      }
+      dataSet.activeCam.cam = dataSet.info.devices?.cam ? dataSet.info.devices?.cam[0] : null;
       dataSet.lidarDevices = dataSet.info.devices?.pcd || []
       dataSet.cameraDevices = dataSet.info.devices?.cam || []
-      dataSet.currentCamera = dataSet.info.devices.cam[0]
+      dataSet.currentCamera = dataSet.info.devices?.cam ? dataSet.info.devices?.cam[0] : null;
       allWsSend(0, 0, 1);
       dataSet.loading = false;
       return;
