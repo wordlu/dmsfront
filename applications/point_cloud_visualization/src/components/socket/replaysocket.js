@@ -319,7 +319,8 @@ function parseTimestamp(timetamp){
 export function downloadFrame(frame_index) {
   const cameraDevices = dataSet.cameraDevices?.join(',') || ''
   const lidarDevices = dataSet.lidarDevices?.join(',') || ''
-  const devices = cameraDevices + ',' + lidarDevices
+  // const devices = cameraDevices + ',' + lidarDevices
+  const devices = cameraDevices ? cameraDevices + ',' + lidarDevices : lidarDevices
   const dataset = getQueryString('dataset')
   const url = `http://loggertrash/api/func-replay/download_frames?dataset=${dataset}&devices=${devices}&frame_index=${frame_index}`
   window.open(url, '_blank')
