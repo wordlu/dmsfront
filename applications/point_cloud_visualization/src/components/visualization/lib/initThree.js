@@ -189,9 +189,16 @@ export const renderODBox = (data,odAllGroup,frame,name) => {
       // 应用四元数到 Mesh 和 LineSegments
       mesh.quaternion.copy(quaternion);
       line.quaternion.copy(quaternion);
-
+      // 速度标签
+      function calculateSpeed() {
+        const vx = item.velocity_x || 0
+        const vy = item.velocity_y || 0
+        return Math.sqrt(vx * vx + vy * vy)
+      }
+      const speed = calculateSpeed()
+      const text = `ID:${item.obj_id}, ${item.obj_type}, ${speed ? speed.toFixed(2) : '0' }m/s`
       const textSprite = createLabelSprite(
-        item.obj_type || 'box',
+        text,
         new THREE.Vector3(item.position_x, item.position_y + item.dimensions_y / 2 + 0.2, item.position_z),
         quaternion,
         true
