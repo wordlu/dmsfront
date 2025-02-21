@@ -310,6 +310,50 @@ export default {
       accuracyData: {},
       hasPermissions: false, //拥有权限  允许获取list
       editIndex: -1,
+      resetDatasetFormList:[
+        {
+          label: '标定数据集',
+          value: 'emptydataset'
+        },
+        {
+          label: '主杆',
+          value: 'emptydataset'
+        },
+        {
+          label: '杆2',
+          value: 'emptydataset'
+        },
+        {
+          label: '杆3',
+          value: 'emptydataset'
+        },
+        {
+          label: '杆4',
+          value: 'emptydataset'
+        },
+        {
+          label: '杆5',
+          model: 'datasetValue2',
+          value: 'emptydataset'
+        },
+        {
+          label: '杆6',
+          value: 'emptydataset'
+        },
+        {
+          label: '杆7',
+          value: 'emptydataset'
+        },
+        {
+          label: '杆8',
+          value: 'emptydataset'
+        },
+        {
+          label: '杆9',
+          value: 'emptydataset'
+        },
+
+      ],
       datasetFormList: [
       // 标定文件 主杆 2号杆.... 9号杆
         {
@@ -389,7 +433,7 @@ export default {
   },
   methods: {
     getHeader() {
-      return this.$route.params.id == 'OBU' ? "车端" : (this.$route.type == 'online' ? "场端在线" : "场端离线")
+      return this.$route.params.id == 'OBU' ? "车端" : (this.$route.query.type == 'online' ? "场端在线" : "场端离线")
     },
     handleEdit(row, index) {
       this.editIndex = index
@@ -440,6 +484,7 @@ export default {
     resetDialog() {
       this.execParams = JSON.parse(JSON.stringify(this.resetExecParams))
       this.ruleForm = JSON.parse(JSON.stringify(this.resetRuleForm))
+      this.datasetFormList = JSON.parse(JSON.stringify(this.resetDatasetFormList))
     },
     handleClose(done) {
       this.$confirm(this.$t(`common['确认关闭']`) + '？', this.$t(`common['系统提示']`), {
@@ -536,6 +581,24 @@ export default {
             input_node_datasets: input_node_datasets_array
           }
           if (this.$route.params.id === "RSU") {
+            const data1 = this.datasetFormList.find(it => it.label === '标定数据集')
+            if (!data1.value || data1.value === 'emptydataset') {
+              this.$message({
+                message: `标定数据集不能为默认空白数据集`,
+                type: 'error'
+              });
+              this.fullscreenLoading = false
+              return;
+            }
+            const data2 = this.datasetFormList.find(it => it.label === '主杆')
+            if (!data2.value || data2.value === 'emptydataset') {
+              this.$message({
+                message: `主杆不能为默认空白数据集`,
+                type: 'error'
+              });
+              this.fullscreenLoading = false
+              return;
+            }
             postData.system_type = 'multi_input'
             postData.input_node_datasets = this.datasetFormList.map(it => {
               return {
@@ -641,7 +704,7 @@ export default {
     handleCommand(command, row) {
       const flowId = this.getFlowId()
       if (command == '数据详情') {
-        this.$router.push(`/project/projectTruthValueFlowHistory/${flowId}?executionId=${row.id}&reqip=${this.filterTagsVueIP}&redirect=truthValueDataset/task/${this.$route.params.id}`)
+        this.$router.push(`/project/projectTruthValueFlowHistory/${flowId}?executionId=${row.id}&reqip=${this.filterTagsVueIP}&redirect=truthValueDataset/task/${this.$route.params.id}&querytype=${this.$route.query.type}`)
       }
     }
   },
