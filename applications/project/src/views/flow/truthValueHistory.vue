@@ -127,9 +127,16 @@ export default {
     toAppPage(application_id){
       const urlParams = new URLSearchParams(window.location.search);
       const redirect = urlParams.get('redirect')
-      this.$router.push({
+      const querytype = urlParams.get('querytype')
+      const routerObj = {
         path:`/${redirect}`,
-      });
+      }
+      if (querytype) {
+        routerObj.query = {
+          type: querytype
+        }
+      }
+      this.$router.push(routerObj);
     },
     async getClickNode(info,node){
       if(node.type == 'outputCustom'){

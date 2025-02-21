@@ -433,7 +433,7 @@ export default {
   },
   methods: {
     getHeader() {
-      return this.$route.params.id == 'OBU' ? "车端" : (this.$route.type == 'online' ? "场端在线" : "场端离线")
+      return this.$route.params.id == 'OBU' ? "车端" : (this.$route.query.type == 'online' ? "场端在线" : "场端离线")
     },
     handleEdit(row, index) {
       this.editIndex = index
@@ -704,7 +704,7 @@ export default {
     handleCommand(command, row) {
       const flowId = this.getFlowId()
       if (command == '数据详情') {
-        this.$router.push(`/project/projectTruthValueFlowHistory/${flowId}?executionId=${row.id}&reqip=${this.filterTagsVueIP}&redirect=truthValueDataset/task/${this.$route.params.id}`)
+        this.$router.push(`/project/projectTruthValueFlowHistory/${flowId}?executionId=${row.id}&reqip=${this.filterTagsVueIP}&redirect=truthValueDataset/task/${this.$route.params.id}&querytype=${this.$route.query.type}`)
       }
     }
   },
