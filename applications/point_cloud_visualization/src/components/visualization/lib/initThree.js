@@ -193,10 +193,10 @@ export const renderODBox = (data,odAllGroup,frame,name) => {
       function calculateSpeed() {
         const vx = item.velocity_x || 0
         const vy = item.velocity_y || 0
-        return Math.sqrt(vx * vx + vy * vy)
+        return Math.sqrt(vx * vx + vy * vy) * 3.6
       }
       const speed = calculateSpeed()
-      const text = `ID:${item.obj_id}, ${item.obj_type}, ${speed ? speed.toFixed(2) : '0' }m/s`
+      const text = `ID:${item.obj_id}, ${item.obj_type}, ${speed ? speed.toFixed(2) : '0' }km/h`
       const textSprite = createLabelSprite(
         text,
         new THREE.Vector3(item.position_x, item.position_y + item.dimensions_y / 2 + 0.2, item.position_z),
@@ -235,7 +235,8 @@ export const setPointCloud = (lidarDevices, initDisplays) => {
     renderObject[item] = {
       geometry: new THREE.BufferGeometry(),
       material:  new THREE.PointsMaterial({
-        color: colorsArray[index],
+        // color: colorsArray[index],
+        color: 0xff0000,
         size: sizevalue,
       })
     }
@@ -245,6 +246,10 @@ export const setPointCloud = (lidarDevices, initDisplays) => {
 
 // Draco 解压pcd数据创建数据
 export const DracoPoint = async (arr, type) =>{
+  if (arr.byteLength === 0) {
+    clearGeometry(type)
+    return;
+  }
   // 加载Draco解码器模块
   const decoderModule = await DracoDecoderModule();
   // 初始化解码缓冲区:将输入的数组arr转换为Uint8Array，并初始化解码缓冲区
