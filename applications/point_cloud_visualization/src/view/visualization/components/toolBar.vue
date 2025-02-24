@@ -33,14 +33,14 @@ const handleFontChange = (value: number) => {
 
 <template>
   <div id="toolBar">
-    <div class="view-btns" v-show="cameraDevices.length>0">
+    <!-- <div class="view-btns" v-show="cameraDevices.length>0" >
       <div>摄像头：</div>
       <div class="camreas" v-for="camera in cameraDevices" :key="camera">
         <el-button class="camera-btn" :class="{ active: dataSet.currentCamera === camera }" size="small" @click="setCamera(camera)">
           {{ camera }}
         </el-button>
       </div>
-    </div>
+    </div> -->
     <div class="view-btns">
       <div style="margin-right: 10px;">视角：</div>
       <el-button circle @click="viewChange('xy')">XY</el-button>

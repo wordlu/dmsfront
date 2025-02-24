@@ -59,7 +59,7 @@ export const initAllSocket = () => {
       // 初始化数据
       dataSet.info = JSON.parse(evt.data);
       if (dataSet.info.devices?.cam) {
-        dataSet.activeCamInfo = Object.fromEntries(dataSet.info.devices?.cam?.map(it => [it, null]));
+        dataSet.activeCamInfo = Object.fromEntries(dataSet.info.devices?.cam?.map(it => [it, null]).reverse());
       }
       dataSet.activeCam.cam = dataSet.info.devices?.cam ? dataSet.info.devices?.cam[0] : null;
       dataSet.lidarDevices = dataSet.info.devices?.pcd || []
@@ -258,9 +258,9 @@ function renderFrame(frameData) {
     // 渲染摄像头数据
     dataSet.cameraDevices.forEach((key, index) => {
       const res = result.slice(splitInfo[key][0], splitInfo[key][1])
-      if (dataSet.currentCamera == key) {
+      // if (dataSet.currentCamera == key) {
         dataSet.activeCamInfo[key] = res
-      }
+      // }
     })
 
     // 渲染OD数据
