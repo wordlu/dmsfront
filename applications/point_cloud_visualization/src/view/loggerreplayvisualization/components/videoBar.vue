@@ -16,7 +16,8 @@
     </div>
     <div class="progress-area">
       <div class="progress-info">
-        <span class="download" v-show="!isStart" @click="downloadCurrentFrame">下载当前帧</span>
+        <!-- <span class="download" v-show="!isStart" @click="downloadCurrentFrame">下载当前帧</span> -->
+         <span class="download">摄像头：{{ dataSet.currentCamera?.slot || dataSet.currentCamera }}</span>
         {{ activeFrame }} / {{ currentTimeString }} / {{ time_value }}
       </div>
       <div class="Progress-thumbnails">
@@ -252,6 +253,8 @@ const next=()=>{
   flex-direction: column;
   align-items: center;
   width: 100%;
+  position: absolute;
+  bottom: 30px;
 
   .tooltip {
     position: absolute;
@@ -274,7 +277,7 @@ const next=()=>{
       font-size: 12px;
       position: absolute;
       right: 10px; 
-      bottom: 45px;
+      bottom: 25px;
 
       .download {
         margin-right: 10px;

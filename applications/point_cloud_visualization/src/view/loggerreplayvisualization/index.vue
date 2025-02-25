@@ -3,11 +3,11 @@
   <div id="thumbvisualization">
     <div class="view">
       <div class="main">
-        <div class="container">
+        <!-- <div class="container">
           <threeDView />
-        </div>
+        </div> -->
         <cameras />
-        <toolBarVue />
+        <!-- <toolBarVue /> -->
         <videoBarVue :currentScene="currentScene"/>
       </div>
     </div>
