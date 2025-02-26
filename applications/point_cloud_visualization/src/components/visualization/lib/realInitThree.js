@@ -2,15 +2,6 @@ import * as THREE from 'three'
 import DracoDecoderModule from './draco_decoder'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls'
 
-function getQueryString(name) {
-  var reg = new RegExp('(^|&)' + name + '=([^&]*)(&|$)', 'i');
-  var r = window.location.search.substr(1).match(reg);
-  if (r != null) {
-    return unescape(r[2]);
-  }
-  return null;
-}
-
 let camera,controls;
 let geometry = new THREE.BufferGeometry()//创建图形对象
 let geometry_draco; // draco 图形对象
