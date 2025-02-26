@@ -2,6 +2,15 @@ import * as THREE from 'three'
 import DracoDecoderModule from './draco_decoder'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls'
 
+function getQueryString(name) {
+  var reg = new RegExp('(^|&)' + name + '=([^&]*)(&|$)', 'i');
+  var r = window.location.search.substr(1).match(reg);
+  if (r != null) {
+    return unescape(r[2]);
+  }
+  return null;
+}
+
 let camera,controls;
 let geometry = new THREE.BufferGeometry()//创建图形对象
 let geometry_draco; // draco 图形对象
@@ -196,8 +205,13 @@ export const renderODBox = (data,odAllGroup,frame) => {
     }
     const speed = calculateSpeed()
     const distance = calculateDistance()
-    const dimensionsPoints = Math.floor(item.dimensions_points)
-    const text = `ID:${item.id}, ${item.type}, ${speed ? speed.toFixed(2) : '0' }m/s, ${distance ? distance.toFixed(2) : '0' }m, ${dimensionsPoints ? dimensionsPoints : 0 }`
+    const text = `ID:${item.id}, ${item.type}, ${speed ? speed.toFixed(2) : '0' }m/s, ${distance ? distance.toFixed(2) : '0' }m`
+    console.log(text)
+    const viewportId = getQueryString('viewportId')
+    if (viewportId === 'changcheng') {
+      const dimensionsPoints = Math.floor(item.dimensions_points)
+      text += `, ${dimensionsPoints ? dimensionsPoints : 0 }`
+    }
     const textSprite = createLabelSprite(
       text,
       new THREE.Vector3(item.position_x, item.position_y + item.dimensions_y / 2, item.position_z+1),
