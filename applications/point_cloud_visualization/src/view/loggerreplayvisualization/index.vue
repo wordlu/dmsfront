@@ -7,7 +7,7 @@
           <div class="container">
             <threeDView />
           </div>
-          <cameras />
+          <!-- <cameras /> -->
           <toolBarVue />
           <videoBarVue />
         </div>
