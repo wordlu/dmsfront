@@ -124,11 +124,11 @@ export default {
               title: '车端',
               policy: "pagedataSetListOBU",
             },
-            {
-              index: '/truthValueDataset/dataSetList/RSU',
-              title: '场端',
-              policy: "pagedataSetListRSU",
-            }
+            // {
+            //   index: '/truthValueDataset/dataSetList/RSU',
+            //   title: '场端',
+            //   policy: "pagedataSetListRSU",
+            // }
           ]
         },
         {
@@ -142,16 +142,16 @@ export default {
               title: '车端',
               policy: "pagevehicleslists",
             },
-            {
-              index: '/truthValueDataset/task/RSU?type=offline',
-              title: '场端离线',
-              policy: "pagevehicleslists",
-            },
-            {
-              index: '/truthValueDataset/task/RSU?type=online',
-              title: '场端在线',
-              policy: "pagevehicleslists",
-            }
+            // {
+            //   index: '/truthValueDataset/task/RSU?type=offline',
+            //   title: '场端离线',
+            //   policy: "pagevehicleslists",
+            // },
+            // {
+            //   index: '/truthValueDataset/task/RSU?type=online',
+            //   title: '场端在线',
+            //   policy: "pagevehicleslists",
+            // }
           ]
         },
         {
@@ -165,16 +165,11 @@ export default {
               title: '车端',
               policy: "pageoperationlines",
             },
-            {
-              index: '/truthValueDataset/kpi/RSU',
-              title: '场端',
-              policy: "pageoperationdispatchs",
-            },
             // {
-            //   index: '/truthValueDataset/kpi/DUT',
-            //   title: '场真车DUT',
-            //   policy: "pageoperationtasks",
-            // }
+            //   index: '/truthValueDataset/kpi/RSU',
+            //   title: '场端',
+            //   policy: "pageoperationdispatchs",
+            // },
           ]
         }
         ]
