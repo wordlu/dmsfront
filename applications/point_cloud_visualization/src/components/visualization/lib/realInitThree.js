@@ -196,8 +196,7 @@ export const renderODBox = (data,odAllGroup,frame) => {
     }
     const speed = calculateSpeed()
     const distance = calculateDistance()
-    const text = `ID:${item.id}, ${item.type}, ${speed ? speed.toFixed(2) : '0' }m/s, ${distance ? distance.toFixed(2) : '0' }m`
-    console.log(text)
+    let text = `ID:${item.id}, ${item.type}, ${speed ? speed.toFixed(2) : '0' }m/s, ${distance ? distance.toFixed(2) : '0' }m`
     const viewportId = getQueryString('viewportId')
     if (viewportId === 'changcheng') {
       const dimensionsPoints = Math.floor(item.dimensions_points)
