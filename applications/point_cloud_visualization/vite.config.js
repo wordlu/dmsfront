@@ -13,12 +13,11 @@ export default defineConfig({
     port: 5173, // 端口
     proxy: {
       '/api': {
-        target: 'http://ca.dms.ld.10.86.14.200.sslip.io', 
+        target: 'http://loggertrash',
+        ws: true,
         changeOrigin: true,
-        secure: true,
-        rewrite: (path) => path.replace(/^\/api/, '')
-      }
-    }
+      },
+    },
   },
   plugins: [vue()],
   resolve: {

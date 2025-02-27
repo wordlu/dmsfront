@@ -8,11 +8,11 @@
   >
     <div class="view">
       <div class="main">
-        <div class="container">
+        <!-- <div class="container">
           <threeDView  v-if="viewportData" />
-        </div>
+        </div> -->
         <cameras :timeoutLoading="timeoutLoading" />
-        <toolBarVue />
+        <!-- <toolBarVue /> -->
       </div>
     </div>
   </div>
@@ -22,7 +22,7 @@
 import toolBarVue from "./components/toolBar.vue";
 // import videoBarVue from "./components/videoBar.vue";
 import threeDView from "@/components/visualization/realthreeDView.vue";
-import cameras from "@/components/camera/cameras.vue";
+import cameras from "@/components/camera/realcameras.vue";
 import { connectWebSocketArray } from "@/components/socket/realsocket";
 import { ref, watch, onMounted, onBeforeUnmount } from "vue";
 import { useRoute } from "vue-router";
