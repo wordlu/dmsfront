@@ -21,6 +21,11 @@
       :header-cell-style="{ color:'#000000', 'line-hight':'50px', 'text-align': 'center'}"
       >
       <el-table-column
+        prop="bu"
+        label="项目归属BU"
+        align="center">
+      </el-table-column>
+      <el-table-column
         prop="projectname"
         label="项目"
         align="center">
