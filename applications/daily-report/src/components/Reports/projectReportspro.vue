@@ -87,7 +87,7 @@ export default {
       loading:false,
       headers:[
         {"projectname":"项目"},
-        {"account":"人员"},
+        {"name":"人员"},
         {"worktype1":"工时类型(一类)"},
         {"worktype2":"工时类型(二类)"},
         {"normaltime":"正常工时"},
