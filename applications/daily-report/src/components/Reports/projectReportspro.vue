@@ -31,7 +31,7 @@
         align="center">
       </el-table-column>
       <el-table-column
-        prop="account"
+        prop="name"
         label="人员"
         align="center">
       </el-table-column>
