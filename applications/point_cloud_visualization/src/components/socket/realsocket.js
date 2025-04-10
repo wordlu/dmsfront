@@ -256,6 +256,9 @@ const connectToAllIPs = (lists) => {
   }
   dataSet.initDisplays = displayArr
   lists.forEach((item,index) => {
+    if (dataSet.lidarDevices.length < 1 && item.type === "perception") {
+      return;
+    }
     connectWebSocket(item.port, item.type);
   });
 };
