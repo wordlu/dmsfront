@@ -26,12 +26,22 @@ const setCamera = (camera: any) => {
 const handleChange = (value: number) => {
   setPointSize(value)
 }
+
+const getAlgorithmicModel = (device: string) => {
+  if (device) {
+    const deviceInfo = dataSet?.info?.device_infos[device+'od']
+    if (deviceInfo) {
+      return deviceInfo?.driver?.name
+    }
+  }
+  return ''
+}
 </script>
 
 <template>
   <div id="toolBar">
     <div class="view-btns" v-show="route.query.viewportId == 'changcheng'">
-      <div>雷达：<span>{{ dataSet.lidarDevices[0] ? dataSet.lidarDevices[0] : ''}}</span></div>
+      <div>雷达：<span>{{ dataSet.lidarDevices[0] ? dataSet.lidarDevices[0] : ''}} ({{ getAlgorithmicModel(dataSet.lidarDevices[0]) }})</span></div>
     </div>
     <div class="view-btns" v-show="cameraDevices.length>0">
       <div>摄像头：</div>
