@@ -49,7 +49,7 @@ const getAlgorithmicModel = (device: string) => {
       </div>
     </div> -->
     <div class="view-btns" v-show="route.query.viewportId == 'changcheng'">
-      <div>雷达：<span>{{ dataSet.lidarDevices[1] ? dataSet.lidarDevices[1] : ''}} ({{ getAlgorithmicModel(dataSet.lidarDevices[0]) }})</span></div>
+      <div>雷达：<span>{{ dataSet.lidarDevices[1] ? dataSet.lidarDevices[1] : ''}} ({{ getAlgorithmicModel(dataSet.lidarDevices[1]) }})</span></div>
     </div>
     <div class="view-btns">
       <div style="margin-right: 10px;">视角：</div>
