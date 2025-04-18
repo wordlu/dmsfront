@@ -11,7 +11,7 @@
         <div class="container" v-show="!routeQuery.showCameras">
           <threeDView  v-if="viewportData" />
         </div>
-        <cameras v-show="!routeQuery.showCameras" :timeoutLoading="timeoutLoading" />
+        <cameras v-show="routeQuery.showCameras" :timeoutLoading="timeoutLoading" />
         <toolBarVue v-show="!routeQuery.showCameras" />
       </div>
     </div>
