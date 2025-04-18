@@ -191,6 +191,7 @@ watch(()=>dataSet.activefame,(newVal,oldVal)=>{
     }
     if(activeFrame.value >= frame_count.value){
       isStart.value = false;
+      document.querySelector('.Progress_line').style.width = document.querySelector('.Progress_back').offsetWidth + 'px'
       stopPlaying() // 停止播放
     }
   }
