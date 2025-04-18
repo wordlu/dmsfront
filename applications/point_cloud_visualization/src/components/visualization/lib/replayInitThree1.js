@@ -169,7 +169,7 @@ export const setPointCloud1 = (lidarDevices, initDisplays) => {
 // Draco 解压pcd数据创建数据
 export const DracoPoint1 = async (arr, type) =>{
   if (arr.byteLength === 0) {
-    clearGeometry(type)
+    clearGeometry1(type)
     return;
   }
   // 加载Draco解码器模块
