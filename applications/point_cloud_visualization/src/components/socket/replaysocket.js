@@ -41,6 +41,17 @@ let refAllGroup = { //当前帧目标物组合
 
 let isData = false;
 let viewportData = null;
+let doubleSpeed = 1;
+
+export const changeSpeedValue = (val) => {
+  if (val == '2.0x') {
+    doubleSpeed = 2
+  } else if (val == '3.0x') {
+    doubleSpeed = 3
+  } else {
+    doubleSpeed = 1
+  }
+}
 
 // 初始化组合数据
 export const initAllSocket = ()=>{
@@ -115,7 +126,7 @@ export const startPlaying = () => {
       let frameData = bufferedFrames.length > 1 ? bufferedFrames.shift() : bufferedFrames[0];
       renderFrame(frameData); // 渲染当前帧
       // 如果缓冲帧数少于5帧，并且上一次请求数据已经返回完毕，则请求下一批数据
-      if (bufferedFrames.length <= 5 && (bufferedFrames[bufferedFrames.length - 1]?.splitInfo?.frame_index >= (totalFrames-2) || !frameData)) {
+      if (bufferedFrames.length <= 5 && (bufferedFrames[bufferedFrames.length - 1]?.splitInfo?.frame_index >= (totalFrames-(doubleSpeed+1)) || !frameData)) {
         allWsSend(totalFrames, 1)
       }
     } else {
@@ -124,7 +135,7 @@ export const startPlaying = () => {
         dataSet.activefame = dataSet.info.frame_count
       }
     }
-  }, request_count*10); //每秒 10 帧
+  }, request_count*10/doubleSpeed); //每秒 10 帧
 }
 
 // 结束播放
@@ -236,7 +247,7 @@ export const allWsSend = (frame, playvalue, request_count_val)=>{
       "devices": Object.values(dataSet.info.devices).flat(),
       "request_index": frame,
       "request_count": request_count_val || request_count,
-      "skip": 1
+      "skip": doubleSpeed
     }
 
     allWs.send(JSON.stringify(options));
@@ -259,7 +270,7 @@ const handleAllWsMessage = (evt, play) => {
   if(typeof evt.data == 'string'){
     splitInfo = JSON.parse(evt.data);
     // 暂停中并且收到的帧数大于当前帧数，则过滤
-    if ((!play && splitInfo.frame_index !== dataSet.activefame) || splitInfo.frame_index > dataSet.info.frame_count) {
+    if ((!play && splitInfo.frame_index !== dataSet.activefame) || splitInfo.frame_index > dataSet.info.frame_count + doubleSpeed +1) {
       savearr = false;
       return;
     }

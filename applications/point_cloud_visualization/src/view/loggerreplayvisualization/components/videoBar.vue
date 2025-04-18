@@ -17,6 +17,21 @@
     <div class="progress-area">
       <div class="progress-info">
         <span class="download" v-show="!isStart" @click="downloadCurrentFrame">下载当前帧</span>
+        <el-popover
+          effect="dark"
+          placement="top"
+          :width="40"
+        >
+          <template #reference>
+            <el-button class="double-speed-btn" type="text" style="color: #fff;">{{ speed }}</el-button>
+          </template>
+          <div class="double-speed-popover">
+            <div class="item" @click="changeSpeed('1.0x')" :class="{ active: speed === '1.0x'}">1.0x</div>
+            <div class="item" @click="changeSpeed('2.0x')" :class="{ active: speed === '2.0x'}">2.0x</div>
+            <div class="item" @click="changeSpeed('3.0x')" :class="{ active: speed === '3.0x'}">3.0x</div>
+          </div>
+
+        </el-popover>
         {{ activeFrame }} / {{ currentTimeString }} / {{ time_value }}
       </div>
       <div class="Progress-thumbnails">
@@ -42,7 +57,7 @@
 <script setup>
 import { dataSetStore } from '../../../pinia/dataSet'
 import { ref , watch , computed } from 'vue'
-import { allWsSend, startPlaying, stopPlaying, downloadFrame } from '../../../components/socket/replaysocket'
+import { allWsSend, startPlaying, stopPlaying, downloadFrame, changeSpeedValue } from '../../../components/socket/replaysocket'
 import * as THREE from 'three';
 
 const startframe = ref(0)
@@ -75,6 +90,18 @@ const tooltipContent = ref('');
 watch(()=>dataSet.loading,(newVal)=>{
   loading.value = newVal
 },{deep:true})
+
+const speed = ref('1.0x')
+
+const changeSpeed = (val) => {
+  if (val !== speed.value) {
+    isStart.value = false;
+    stopPlaying() // 停止播放
+    speed.value = val
+    changeSpeedValue(val)
+  }
+}
+
 
 const step = computed(()=>{
   const num = document.querySelector('.Progress_back').offsetWidth / (frame_count.value)
@@ -165,6 +192,7 @@ watch(()=>dataSet.activefame,(newVal,oldVal)=>{
     }
     if(activeFrame.value >= frame_count.value){
       isStart.value = false;
+      document.querySelector('.Progress_line').style.width = document.querySelector('.Progress_back').offsetWidth + 'px'
       stopPlaying() // 停止播放
     }
   }
@@ -276,6 +304,15 @@ const next=()=>{
       right: 10px; 
       bottom: 45px;
 
+      display: flex;
+      align-items: center;
+
+      .double-speed-btn {
+        margin-right: 20px;
+        color: #fff;
+      }
+
+
       .download {
         margin-right: 10px;
         cursor: pointer;
@@ -368,5 +405,31 @@ const next=()=>{
       }
     }
   }
+}
+</style>
+
+
+<style lang="scss">
+.el-popover.el-popper.is-dark {
+  min-width: 60px !important;
+  width: 60px;
+
+  .double-speed-popover {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    .item {
+      cursor: pointer;
+      padding: 6px 0;
+    }
+    .item:hover {
+      color: #FF7900;
+    }
+    .active {
+      color: #FF7900;
+    }
+  }
+
 }
 </style>
