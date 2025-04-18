@@ -315,7 +315,7 @@ const handleAllWsMessage = (evt, play) => {
   if(typeof evt.data == 'string'){
     splitInfo = JSON.parse(evt.data);
     // 暂停中并且收到的帧数大于当前帧数，则过滤
-    if ((!play && splitInfo.frame_index !== dataSet.activefame) || splitInfo.frame_index > dataSet.info.frame_count) {
+    if ((!play && splitInfo.frame_index !== dataSet.activefame) || splitInfo.frame_index > dataSet.info.frame_count + doubleSpeed +1) {
       savearr = false;
       return;
     }
