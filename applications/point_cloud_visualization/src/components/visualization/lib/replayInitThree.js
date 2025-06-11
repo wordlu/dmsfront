@@ -48,7 +48,12 @@ export const drawRectangles = (rectangles) => {
 
     // 自动分配颜色（循环选择）
     const color = colors[index];
-    const material = new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide });
+    const material = new THREE.MeshBasicMaterial({ 
+      color, 
+      side: THREE.DoubleSide,
+      transparent: true,  // 开启透明通道
+      opacity: 0.5 
+    });
 
     // 创建 Mesh
     const mesh = new THREE.Mesh(geometry, material);
@@ -113,7 +118,7 @@ export const drawPolygons = (polygon) => {
   geometry.setPositions(points);
 
   const material = new LineMaterial({
-    color: 0xcfa4ff,
+    color: 0xffeb3b,
     linewidth: 3,
     dashed: false,
   });
