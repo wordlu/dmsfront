@@ -5,7 +5,7 @@ import { Post } from "../../api/api";
 import jsCookie from "js-cookie";
 import { ref , onMounted } from 'vue';
 import { dataSetStore } from '../../pinia/dataSet.js';
-import { DracoPoint, scene, clearGeometry, updateGeometry, renderODBox, drawRectangles  } from '../visualization/lib/replayInitThree';
+import { DracoPoint, scene, clearGeometry, updateGeometry, renderODBox, drawRectangles, drawPolygons  } from '../visualization/lib/replayInitThree';
 import * as THREE from 'three'
 
 function getQueryString(name) {
@@ -47,6 +47,11 @@ let viewportData = null;
 export const drawRectanglesAction = (data) => {
   drawRectangles(data)
 }
+
+export const drawPolygonsAction = (data) => {
+  drawPolygons(data, scene, { mode: 'stroke' });
+}
+
 
 // 初始化socket,原initSocket
 export const createHub = (data)=>{

@@ -4,6 +4,9 @@ import DracoDecoderModule from './draco_decoder'
 import { TextGeometry } from 'three/examples/jsm/geometries/TextGeometry.js';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls'
 
+import { Line2 } from 'three/examples/jsm/lines/Line2.js';
+import { LineMaterial } from 'three/examples/jsm/lines/LineMaterial.js';
+import { LineGeometry } from 'three/examples/jsm/lines/LineGeometry.js';
 let camera,controls;
 let geometry = new THREE.BufferGeometry()//创建图形对象
 let geometry_draco; // draco 图形对象
@@ -53,6 +56,45 @@ export const drawRectangles = (rectangles) => {
     scene.add(mesh);
   });
 }
+
+export const drawPolygons = (polygon) => {
+  if (!Array.isArray(polygon) || polygon.length < 3) {
+    console.error('多边形顶点数组格式错误:', polygon);
+    return;
+  }
+  for (const p of polygon) {
+    if (!Array.isArray(p) || p.length !== 2) {
+      console.error('顶点格式错误:', p);
+      return;
+    }
+  }
+
+  // 把点转换为扁平数组 [x1, y1, z1, x2, y2, z2, ...]
+  const points = [];
+  polygon.forEach(([x, y]) => {
+    points.push(x, y, 0);
+  });
+  // 闭合多边形，最后再加一次起点
+  points.push(polygon[0][0], polygon[0][1], 0);
+
+  const geometry = new LineGeometry();
+  geometry.setPositions(points);
+
+  const material = new LineMaterial({
+    color: 0xcfa4ff,
+    linewidth: 3,
+    dashed: false,
+  });
+
+  // 必须设置分辨率，否则线宽显示不正确
+  material.resolution.set(window.innerWidth, window.innerHeight);
+
+  const line = new Line2(geometry, material);
+  scene.add(line);
+
+  return line;
+}
+
 
 //添加坐标轴文字
 const createLabelSprite = (text, position, rotation = new THREE.Vector3(0, 0, 0), group) => {

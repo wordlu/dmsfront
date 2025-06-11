@@ -23,7 +23,7 @@ import toolBarVue from "./components/toolBar.vue";
 // import videoBarVue from "./components/videoBar.vue";
 import threeDView from "../../components/visualization/realthreeDView.vue";
 import cameras from "../../components/camera/realcameras.vue";
-import { connectWebSocketArray, drawRectanglesAction } from "../../components/socket/realsocket";
+import { connectWebSocketArray, drawRectanglesAction, drawPolygonsAction } from "../../components/socket/realsocket";
 import { ref, watch, onMounted, onBeforeUnmount } from "vue";
 import { useRoute } from "vue-router";
 import { dataSetStore } from "../../pinia/dataSet";
@@ -42,6 +42,12 @@ const getParking = async (id) => {
   findAll(`logger/models/viewports/${id}/parking`).then(res => {
     const data = res.data
     drawRectanglesAction(data)
+  })
+}
+const getObjlistRoi = async (id) => {
+  findAll(`logger/models/viewports/${id}/objlistRoi`).then(res => {
+    const data = res.data
+    drawPolygonsAction(data)
   })
 }
 function print(val) {
@@ -87,6 +93,7 @@ onMounted(async () => {
   gostore.sync(usingViewport.data)
   viewportData.value = gostore.findAll('viewports')[0]
   getParking(viewportData.value.id)
+  getObjlistRoi(viewportData.value.id)
   connectWebSocketArray(routeQuery.value.portarray, routeQuery.value.allports, viewportData.value);
   if (dataSet.pageLoading && !timer.value) {
     startTimeout();
