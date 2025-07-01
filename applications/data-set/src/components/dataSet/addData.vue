@@ -5,7 +5,7 @@
       :title="$t(`dataSet['新增数据集']`)"
       v-loading="loading"
       :visible.sync="addDataProps.dialogVisible"
-      width="480px"
+      width="500px"
       :before-close="handleClose">
       <span>
         <div class="tabs">
@@ -18,7 +18,7 @@
           </div>
         </div>
 
-        <el-form :model="ruleForm" :rules="rules" ref="ruleForm" size="mini" label-width="100px" class="demo-ruleForm">
+        <el-form :model="ruleForm" :rules="rules" ref="ruleForm" size="mini" label-width="130px" class="demo-ruleForm">
           <el-form-item :label="$t(`dataSet['数据集名称']`)" prop="name">
             <el-input v-model="ruleForm.name"></el-input>
           </el-form-item>

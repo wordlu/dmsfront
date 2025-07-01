@@ -1,6 +1,6 @@
 <template>
-  <div v-if="isExternal" :style="styleExternalIcon" class="svg-external-icon svg-icon" v-on="$attrs" />
-  <svg v-else :class="svgClass" aria-hidden="true" v-on="$attrs">
+  <div v-if="isExternal" :style="styleExternalIcon" class="svg-external-icon svg-icon" v-on="$attrs" ></div>
+  <svg v-else :class="svgClass" aria-hidden="true" v-on="$attrs" viewBox="0 0 44 44">
     <use :href="iconName" />
   </svg>
 </template>

@@ -83,7 +83,9 @@
           </div>
           
           <template #reference>
-            <el-button @click="envvisible = !envvisible">导出环境<el-icon style="width: 24px; height: 24px;"><Download /></el-icon></el-button>
+            <el-button @click="envvisible = !envvisible">
+              Export Environment<el-icon style="width: 24px; height: 24px;"><Download /></el-icon>
+            </el-button>
           </template>
         </el-popover>
 

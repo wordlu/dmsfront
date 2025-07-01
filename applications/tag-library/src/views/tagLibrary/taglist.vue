@@ -44,7 +44,7 @@
       :before-close="handleClose"
       append-to-body>
       <div>
-        <el-form :model="ruleForm" :rules="rules" ref="ruleForm" size="mini" label-width="100px" class="demo-ruleForm">
+        <el-form :model="ruleForm" :rules="rules" ref="ruleForm" size="mini" label-width="120px" class="demo-ruleForm">
           <el-form-item :label="$t(`common['标签名称']`)" prop="name">
             <el-input v-model="ruleForm.name"></el-input>
           </el-form-item>

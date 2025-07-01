@@ -26,14 +26,13 @@
           {{ scope.row.name }}
         </template>
       </el-table-column>
-      <el-table-column
+      <!-- <el-table-column
         prop="updated"
         label="备注">
         <template #default="scope">
-          <!-- {{ scope.row.notes }} -->
           {{ scope.row.category }}
         </template>
-      </el-table-column>
+      </el-table-column> -->
       <el-table-column
         prop="updated"
         label="时间">

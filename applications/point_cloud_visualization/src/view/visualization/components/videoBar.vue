@@ -1,22 +1,22 @@
 
 
 <template>
-  <div id="thumbnailsvideoBar">
+  <div id="visualization">
     <div class="control">
       <div class="control-prev-next" @click="prev">
-        上一帧
+        Previous Frame
       </div>
       <div class="control-stop" @click="start">
         <img src="../../../assets/pause.svg" alt="" v-if="isStart" />
         <img src="../../../assets/stop.svg" alt="" class="marginLeft3" v-else />
       </div>
       <div class="control-prev-next" @click="next">
-        下一帧
+        Next Frame
       </div>
     </div>
     <div class="progress-area">
       <div class="progress-info">
-        <span class="download" v-show="!isStart" @click="downloadCurrentFrame">下载当前帧</span>
+        <span class="download" v-show="!isStart" @click="downloadCurrentFrame">Download Current Frame</span>
         {{ activeFrame }} / {{ currentTimeString }} / {{ time_value }}
       </div>
       <div class="Progress-thumbnails">
@@ -241,7 +241,7 @@ const next=()=>{
 
 
 <style lang="scss">
-#thumbnailsvideoBar{
+#visualization{
   z-index: 999;
   color: #ffffff;
   width: calc(100% - 16px);
@@ -311,7 +311,7 @@ const next=()=>{
 
     .control-prev-next {
       margin: 0 10px;
-      min-width: 40px;
+      // min-width: 40px;
       font-size: 12px;
       cursor: pointer;
     }

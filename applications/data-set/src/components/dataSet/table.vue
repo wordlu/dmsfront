@@ -84,28 +84,28 @@ export default {
       total:0,
       activeRow:{},
       dataType:[{
-        name: '点云',
+        name: 'Point Cloud',
         value: 'pointCloud'
       }, {
-        name: '摄像头视频',
+        name: 'Camera Video',
         value: 'cameraVideo'
       }, {
-        name: '感知视频',
+        name: 'Perceptual Video',
         value: 'perceptualVideo'
       }, {
-        name: 'can',
+        name: 'Can',
         value: 'can'
       }, {
-        name: '高精惯导',
+        name: 'Inertial Navigation',
         value: 'inertialNavigation'
       }, {
-        name: '高精地图',
+        name: 'Map',
         value: 'map'
       }, {
-        name: '自动化标注成果',
+        name: 'Auto Labeling',
         value: 'autoLabeling'
       }, {
-        name: '人工标注成果',
+        name: 'Manual Labeling',
         value: 'manualLabeling'
       }],
       params:{

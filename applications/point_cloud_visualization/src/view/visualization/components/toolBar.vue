@@ -34,7 +34,7 @@ const handleFontChange = (value: number) => {
 <template>
   <div id="toolBar">
     <div class="view-btns" v-show="cameraDevices.length>0">
-      <div>摄像头：</div>
+      <div>Camera：</div>
       <div class="camreas" v-for="camera in cameraDevices" :key="camera">
         <el-button class="camera-btn" :class="{ active: dataSet.currentCamera === camera }" size="small" @click="setCamera(camera)">
           {{ camera }}
@@ -42,17 +42,17 @@ const handleFontChange = (value: number) => {
       </div>
     </div>
     <div class="view-btns">
-      <div style="margin-right: 10px;">视角：</div>
+      <div style="margin-right: 10px;">Perspective：</div>
       <el-button circle @click="viewChange('xy')">XY</el-button>
       <el-button circle @click="viewChange('xz')">XZ</el-button>
       <el-button circle @click="viewChange('yz')">YZ</el-button>
     </div>
     <div class="view-btns">
-      <div style="margin-right: 10px;">点云大小：</div>
+      <div style="margin-right: 10px;">Point cloud size：</div>
       <el-input-number size="small" v-model="num" :step="0.01" :min="0.01" :max="10" @change="handleChange" />
     </div>
     <div class="view-btns">
-      <div style="margin-right: 10px;">字体大小：</div>
+      <div style="margin-right: 10px;">Font size：</div>
       <el-input-number size="small" v-model="fontsize" :step="1" :min="1" :max="1000" @change="handleFontChange" />
     </div>
   </div>
